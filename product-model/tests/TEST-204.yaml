@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-042
+description: With a subscriber connected, run a command whose model rebuild fails after its events are written; the command fails, its events are removed, and the subscriber receives no notification.
+id: TEST-204
+last_event_id: EVT-20261219-0606
+revision: 1

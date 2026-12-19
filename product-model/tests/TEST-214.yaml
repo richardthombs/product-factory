@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-044
+description: Render the review page with a valid projection, then deliver validation errors through the update stream; the last valid projection stays on screen under a banner listing the errors, and the banner disappears when a valid projection arrives.
+id: TEST-214
+last_event_id: EVT-20261219-0616
+revision: 1

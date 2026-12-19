@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-050
-last_event_id: EVT-20261219-0034
+last_event_id: EVT-20261219-0611
 requirement_id: REQ-026
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-209
 text: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected.

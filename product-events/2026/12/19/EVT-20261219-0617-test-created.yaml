@@ -1,0 +1,18 @@
+id: EVT-20261219-0617
+type: TestCreated
+occurred_at: 2026-12-19T22:20:36.336Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-045
+        expected_revision: 1
+payload:
+  test_id: TEST-215
+  acceptance_criterion_id: AC-045
+  description: Render the review page, change what the server would return, and
+    press the refresh button; the page requests the projection again and shows
+    the new result.

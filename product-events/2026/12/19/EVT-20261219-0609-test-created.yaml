@@ -1,0 +1,18 @@
+id: EVT-20261219-0609
+type: TestCreated
+occurred_at: 2026-12-19T22:20:22.466Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-048
+        expected_revision: 1
+payload:
+  test_id: TEST-207
+  acceptance_criterion_id: AC-048
+  description: On macOS and Linux, leave a socket file at a repository's channel
+    address with nothing listening, then start a hub; it removes the stale file,
+    listens, and a subscriber receives notifications through it.

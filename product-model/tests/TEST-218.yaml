@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-191
+description: Run a vitest project that uses the product test reporter in a temporary repository with no hub listening; the run succeeds and the reporter spends no more than 200 milliseconds trying to notify.
+id: TEST-218
+last_event_id: EVT-20261219-0620
+revision: 1

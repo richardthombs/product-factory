@@ -1,0 +1,18 @@
+id: EVT-20261219-0620
+type: TestCreated
+occurred_at: 2026-12-19T22:20:41.505Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-191
+        expected_revision: 1
+payload:
+  test_id: TEST-218
+  acceptance_criterion_id: AC-191
+  description: Run a vitest project that uses the product test reporter in a
+    temporary repository with no hub listening; the run succeeds and the
+    reporter spends no more than 200 milliseconds trying to notify.

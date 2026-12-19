@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-047
+description: Start hubs for two temporary repositories with a subscriber on each, then run a command in the first; only the first repository's subscriber receives a notification.
+id: TEST-206
+last_event_id: EVT-20261219-0608
+revision: 1

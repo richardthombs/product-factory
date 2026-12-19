@@ -1,0 +1,18 @@
+id: EVT-20261219-0611
+type: TestCreated
+occurred_at: 2026-12-19T22:20:25.836Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-050
+        expected_revision: 1
+payload:
+  test_id: TEST-209
+  acceptance_criterion_id: AC-050
+  description: Start a hub for a temporary repository and then try to start a
+    second hub for the same repository; the second fails saying the channel is
+    in use, and a subscriber of the first still receives notifications.

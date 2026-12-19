@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 34
-- Requirements: 76
-- Acceptance Criteria: 189
-- Tests: 200
-- Projected from events: 725
-- Last event: EVT-20261219-0599 @ 2026-12-19T22:05:31.939Z
+- Requirements: 77
+- Acceptance Criteria: 191
+- Tests: 218
+- Projected from events: 746
+- Last event: EVT-20261219-0620 @ 2026-12-19T22:20:41.505Z
 
 # Capabilities
 
@@ -340,20 +340,20 @@ Requirements:
 
 - **REQ-023**: The system shall publish a notification identifying the appended event ids over the repository's local IPC channel whenever a product-tools command appends events to the event store.
   - Acceptance criteria:
-    - **AC-040**: Given a subscriber connected to the notification hub, when a command appends one or more events, then after the events have been written the subscriber receives one notification as a single line of JSON containing a schema version, the repository root and the appended event ids.
-    - **AC-041**: Given no notification hub is listening on the repository's channel, when a command appends events, then the command succeeds without reporting an error and waits no more than 200 milliseconds for the channel.
-    - **AC-042**: Given a command that fails and removes the events it wrote, when it finishes, then no event notification is published.
+    - **AC-040**: Given a subscriber connected to the notification hub, when a command appends one or more events, then after the events have been written the subscriber receives one notification as a single line of JSON containing a schema version, the repository root and the appended event ids. `TEST-201`.
+    - **AC-041**: Given no notification hub is listening on the repository's channel, when a command appends events, then the command succeeds without reporting an error and waits no more than 200 milliseconds for the channel. `TEST-202`, `TEST-203`.
+    - **AC-042**: Given a command that fails and removes the events it wrote, when it finishes, then no event notification is published. `TEST-204`.
 
 - **REQ-025**: The system shall derive the IPC channel address from the repository root, using a named pipe on Windows and a Unix domain socket on macOS and Linux, so that each clone and worktree has its own channel.
   - Acceptance criteria:
-    - **AC-046**: Given the tools run on Windows, macOS or Linux, when the channel address is derived for a repository root, then it is a named pipe on Windows and a Unix domain socket path of at most 100 characters on macOS and Linux, and the same root always yields the same address.
-    - **AC-047**: Given two clones or worktrees of the repository, when events are appended in one of them, then subscribers on the other's channel receive no notification.
-    - **AC-048**: Given a Unix domain socket file left behind by a hub that has exited, when a new hub starts for the same repository, then it removes the stale file and listens successfully.
+    - **AC-046**: Given the tools run on Windows, macOS or Linux, when the channel address is derived for a repository root, then it is a named pipe on Windows and a Unix domain socket path of at most 100 characters on macOS and Linux, and the same root always yields the same address. `TEST-205`.
+    - **AC-047**: Given two clones or worktrees of the repository, when events are appended in one of them, then subscribers on the other's channel receive no notification. `TEST-206`.
+    - **AC-048**: Given a Unix domain socket file left behind by a hub that has exited, when a new hub starts for the same repository, then it removes the stale file and listens successfully. `TEST-207`.
 
 - **REQ-026**: The system shall provide a notification hub that accepts publisher and subscriber connections on the repository's channel and forwards each published notification to every connected subscriber.
   - Acceptance criteria:
-    - **AC-049**: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it.
-    - **AC-050**: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected.
+    - **AC-049**: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it. `TEST-208`.
+    - **AC-050**: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected. `TEST-209`.
 
 ### FEAT-018 — Live-update the review UI (defining)
 
@@ -365,9 +365,14 @@ Requirements:
 
 - **REQ-024**: The system shall re-project the product model and push the updated projection to connected review UI clients when an event notification is received.
   - Acceptance criteria:
-    - **AC-043**: Given the review UI is open, when a command appends an event, then the UI shows the updated projection within two seconds without a page reload.
-    - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
-    - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
+    - **AC-043**: Given the review UI is open, when a command appends an event, then the UI shows the updated projection within two seconds without a page reload. `TEST-210`, `TEST-211`, `TEST-212`.
+    - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors. `TEST-213`, `TEST-214`.
+    - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result. `TEST-215`, `TEST-216`.
+
+- **REQ-077**: The product test reporter shall publish a notification over the repository's channel when a test run finishes, and the review UI shall then show the run's results without a page reload.
+  - Acceptance criteria:
+    - **AC-190**: Given the review UI is open, when a test run using the product test reporter finishes, then the UI shows the run's results within two seconds without a page reload. `TEST-217`.
+    - **AC-191**: Given no notification hub is listening on the repository's channel, when a test run using the product test reporter finishes, then the run is unaffected and the reporter waits no more than 200 milliseconds for the channel. `TEST-218`.
 
 ### FEAT-027 — Show test results in the review UI (implemented)
 

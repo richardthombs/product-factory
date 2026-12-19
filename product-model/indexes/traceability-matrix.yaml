@@ -466,34 +466,43 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-040
-                tests: []
+                tests:
+                  - TEST-201
                 text: Given a subscriber connected to the notification hub, when a command appends one or more events, then after the events have been written the subscriber receives one notification as a single line of JSON containing a schema version, the repository root and the appended event ids.
               - acceptance_criterion_id: AC-041
-                tests: []
+                tests:
+                  - TEST-202
+                  - TEST-203
                 text: Given no notification hub is listening on the repository's channel, when a command appends events, then the command succeeds without reporting an error and waits no more than 200 milliseconds for the channel.
               - acceptance_criterion_id: AC-042
-                tests: []
+                tests:
+                  - TEST-204
                 text: Given a command that fails and removes the events it wrote, when it finishes, then no event notification is published.
             description: The system shall publish a notification identifying the appended event ids over the repository's local IPC channel whenever a product-tools command appends events to the event store.
             requirement_id: REQ-023
           - acceptance_criteria:
               - acceptance_criterion_id: AC-046
-                tests: []
+                tests:
+                  - TEST-205
                 text: Given the tools run on Windows, macOS or Linux, when the channel address is derived for a repository root, then it is a named pipe on Windows and a Unix domain socket path of at most 100 characters on macOS and Linux, and the same root always yields the same address.
               - acceptance_criterion_id: AC-047
-                tests: []
+                tests:
+                  - TEST-206
                 text: Given two clones or worktrees of the repository, when events are appended in one of them, then subscribers on the other's channel receive no notification.
               - acceptance_criterion_id: AC-048
-                tests: []
+                tests:
+                  - TEST-207
                 text: Given a Unix domain socket file left behind by a hub that has exited, when a new hub starts for the same repository, then it removes the stale file and listens successfully.
             description: The system shall derive the IPC channel address from the repository root, using a named pipe on Windows and a Unix domain socket on macOS and Linux, so that each clone and worktree has its own channel.
             requirement_id: REQ-025
           - acceptance_criteria:
               - acceptance_criterion_id: AC-049
-                tests: []
+                tests:
+                  - TEST-208
                 text: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it.
               - acceptance_criterion_id: AC-050
-                tests: []
+                tests:
+                  - TEST-209
                 text: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected.
             description: The system shall provide a notification hub that accepts publisher and subscriber connections on the repository's channel and forwards each published notification to every connected subscriber.
             requirement_id: REQ-026
@@ -504,16 +513,34 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-043
-                tests: []
+                tests:
+                  - TEST-210
+                  - TEST-211
+                  - TEST-212
                 text: Given the review UI is open, when a command appends an event, then the UI shows the updated projection within two seconds without a page reload.
               - acceptance_criterion_id: AC-044
-                tests: []
+                tests:
+                  - TEST-213
+                  - TEST-214
                 text: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
               - acceptance_criterion_id: AC-045
-                tests: []
+                tests:
+                  - TEST-215
+                  - TEST-216
                 text: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
             description: The system shall re-project the product model and push the updated projection to connected review UI clients when an event notification is received.
             requirement_id: REQ-024
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-190
+                tests:
+                  - TEST-217
+                text: Given the review UI is open, when a test run using the product test reporter finishes, then the UI shows the run's results within two seconds without a page reload.
+              - acceptance_criterion_id: AC-191
+                tests:
+                  - TEST-218
+                text: Given no notification hub is listening on the repository's channel, when a test run using the product test reporter finishes, then the run is unaffected and the reporter waits no more than 200 milliseconds for the channel.
+            description: The product test reporter shall publish a notification over the repository's channel when a test run finishes, and the review UI shall then show the run's results without a page reload.
+            requirement_id: REQ-077
         status: defining
         status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
       - feature_id: FEAT-027
@@ -1186,7 +1213,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 725
-  last_event_id: EVT-20261219-0599
-  last_occurred_at: 2026-12-19T22:05:31.939Z
-  test_count: 200
+  event_count: 746
+  last_event_id: EVT-20261219-0620
+  last_occurred_at: 2026-12-19T22:20:41.505Z
+  test_count: 218

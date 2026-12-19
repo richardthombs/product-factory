@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-043
+description: Start two review servers for the same temporary repository; the second subscribes to the first one's hub, and when a command appends events both servers' update streams deliver the new projection.
+id: TEST-212
+last_event_id: EVT-20261219-0614
+revision: 1

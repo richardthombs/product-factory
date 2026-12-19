@@ -1,0 +1,18 @@
+id: EVT-20261219-0608
+type: TestCreated
+occurred_at: 2026-12-19T22:20:20.416Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-047
+        expected_revision: 1
+payload:
+  test_id: TEST-206
+  acceptance_criterion_id: AC-047
+  description: Start hubs for two temporary repositories with a subscriber on
+    each, then run a command in the first; only the first repository's
+    subscriber receives a notification.

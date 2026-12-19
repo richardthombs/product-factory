@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-050
+description: Start a hub for a temporary repository and then try to start a second hub for the same repository; the second fails saying the channel is in use, and a subscriber of the first still receives notifications.
+id: TEST-209
+last_event_id: EVT-20261219-0611
+revision: 1

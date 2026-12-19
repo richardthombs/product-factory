@@ -1,0 +1,19 @@
+id: EVT-20261219-0619
+type: TestCreated
+occurred_at: 2026-12-19T22:20:39.860Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-190
+        expected_revision: 1
+payload:
+  test_id: TEST-217
+  acceptance_criterion_id: AC-190
+  description: With a review server running for a temporary repository and its
+    update stream open, run a vitest project that uses the product test
+    reporter; within two seconds of the run finishing the stream delivers a
+    projection that includes the run's results.

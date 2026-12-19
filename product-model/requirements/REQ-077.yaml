@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-190
+  - AC-191
+description: The product test reporter shall publish a notification over the repository's channel when a test run finishes, and the review UI shall then show the run's results without a page reload.
+feature_id: FEAT-018
+id: REQ-077
+last_event_id: EVT-20261219-0602
+revision: 3

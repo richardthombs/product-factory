@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-190
+last_event_id: EVT-20261219-0619
+requirement_id: REQ-077
+revision: 2
+tests:
+  - TEST-217
+text: Given the review UI is open, when a test run using the product test reporter finishes, then the UI shows the run's results within two seconds without a page reload.

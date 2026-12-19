@@ -1,0 +1,18 @@
+id: EVT-20261219-0615
+type: TestCreated
+occurred_at: 2026-12-19T22:20:32.696Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-044
+        expected_revision: 1
+payload:
+  test_id: TEST-213
+  acceptance_criterion_id: AC-044
+  description: Open the update stream, then add an invalid event file and publish
+    a notification; the stream delivers the validation errors rather than a
+    projection.

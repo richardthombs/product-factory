@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-047
-last_event_id: EVT-20261219-0030
+last_event_id: EVT-20261219-0608
 requirement_id: REQ-025
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-206
 text: Given two clones or worktrees of the repository, when events are appended in one of them, then subscribers on the other's channel receive no notification.

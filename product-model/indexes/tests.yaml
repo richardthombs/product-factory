@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 200
+test_count: 218
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -744,3 +744,57 @@ tests:
   - acceptance_criterion_id: AC-189
     description: Add a second sample store to a temporary copy of the compatibility fixtures and run the compatibility test; it discovers and checks every store present, without the list of stores being written into the test.
     id: TEST-200
+  - acceptance_criterion_id: AC-040
+    description: Connect a subscriber to the hub for a temporary repository and run create-capability, then create-feature; the subscriber receives one notification per command, each a single line of JSON with schema version 1, the repository root and exactly the event ids written, and every named event file already exists when the notification arrives.
+    id: TEST-201
+  - acceptance_criterion_id: AC-041
+    description: Run a command against a temporary repository with no hub listening; it succeeds, reports no error, and its attempt to notify takes no more than 200 milliseconds.
+    id: TEST-202
+  - acceptance_criterion_id: AC-041
+    description: Publish a notification on a channel whose listener accepts the connection but never reads; publishing gives up within 200 milliseconds without throwing.
+    id: TEST-203
+  - acceptance_criterion_id: AC-042
+    description: With a subscriber connected, run a command whose model rebuild fails after its events are written; the command fails, its events are removed, and the subscriber receives no notification.
+    id: TEST-204
+  - acceptance_criterion_id: AC-046
+    description: Derive channel addresses for sample repository roots as on Windows, macOS and Linux; Windows gives a named pipe, macOS and Linux give a socket path of at most 100 characters even for a very long root, the same root always gives the same address, and different roots give different addresses.
+    id: TEST-205
+  - acceptance_criterion_id: AC-047
+    description: Start hubs for two temporary repositories with a subscriber on each, then run a command in the first; only the first repository's subscriber receives a notification.
+    id: TEST-206
+  - acceptance_criterion_id: AC-048
+    description: On macOS and Linux, leave a socket file at a repository's channel address with nothing listening, then start a hub; it removes the stale file, listens, and a subscriber receives notifications through it.
+    id: TEST-207
+  - acceptance_criterion_id: AC-049
+    description: Connect two subscribers to a hub and publish one notification; each subscriber receives it exactly once and the publisher receives nothing back.
+    id: TEST-208
+  - acceptance_criterion_id: AC-050
+    description: Start a hub for a temporary repository and then try to start a second hub for the same repository; the second fails saying the channel is in use, and a subscriber of the first still receives notifications.
+    id: TEST-209
+  - acceptance_criterion_id: AC-043
+    description: Open the review server's update stream for a temporary repository and run create-capability; within two seconds the stream delivers a projection that includes the new capability.
+    id: TEST-210
+  - acceptance_criterion_id: AC-043
+    description: Render the review page with a fake update stream, then deliver a newer projection through it; the page shows the newer projection without reloading or fetching again.
+    id: TEST-211
+  - acceptance_criterion_id: AC-043
+    description: Start two review servers for the same temporary repository; the second subscribes to the first one's hub, and when a command appends events both servers' update streams deliver the new projection.
+    id: TEST-212
+  - acceptance_criterion_id: AC-044
+    description: Open the update stream, then add an invalid event file and publish a notification; the stream delivers the validation errors rather than a projection.
+    id: TEST-213
+  - acceptance_criterion_id: AC-044
+    description: Render the review page with a valid projection, then deliver validation errors through the update stream; the last valid projection stays on screen under a banner listing the errors, and the banner disappears when a valid projection arrives.
+    id: TEST-214
+  - acceptance_criterion_id: AC-045
+    description: Render the review page, change what the server would return, and press the refresh button; the page requests the projection again and shows the new result.
+    id: TEST-215
+  - acceptance_criterion_id: AC-045
+    description: With the review server running, change the event files directly as a git checkout would and request the projection; it is re-projected from the event files and includes the change.
+    id: TEST-216
+  - acceptance_criterion_id: AC-190
+    description: With a review server running for a temporary repository and its update stream open, run a vitest project that uses the product test reporter; within two seconds of the run finishing the stream delivers a projection that includes the run's results.
+    id: TEST-217
+  - acceptance_criterion_id: AC-191
+    description: Run a vitest project that uses the product test reporter in a temporary repository with no hub listening; the run succeeds and the reporter spends no more than 200 milliseconds trying to notify.
+    id: TEST-218

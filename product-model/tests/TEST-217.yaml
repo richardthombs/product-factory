@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-190
+description: With a review server running for a temporary repository and its update stream open, run a vitest project that uses the product test reporter; within two seconds of the run finishing the stream delivers a projection that includes the run's results.
+id: TEST-217
+last_event_id: EVT-20261219-0619
+revision: 1

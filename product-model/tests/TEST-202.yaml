@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-041
+description: Run a command against a temporary repository with no hub listening; it succeeds, reports no error, and its attempt to notify takes no more than 200 milliseconds.
+id: TEST-202
+last_event_id: EVT-20261219-0604
+revision: 1

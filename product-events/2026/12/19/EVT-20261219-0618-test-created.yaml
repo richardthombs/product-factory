@@ -1,0 +1,18 @@
+id: EVT-20261219-0618
+type: TestCreated
+occurred_at: 2026-12-19T22:20:37.984Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-045
+        expected_revision: 2
+payload:
+  test_id: TEST-216
+  acceptance_criterion_id: AC-045
+  description: With the review server running, change the event files directly as
+    a git checkout would and request the projection; it is re-projected from the
+    event files and includes the change.

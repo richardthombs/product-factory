@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-043
+description: Open the review server's update stream for a temporary repository and run create-capability; within two seconds the stream delivers a projection that includes the new capability.
+id: TEST-210
+last_event_id: EVT-20261219-0612
+revision: 1

@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-045
-last_event_id: EVT-20261219-0019
+last_event_id: EVT-20261219-0618
 requirement_id: REQ-024
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-215
+  - TEST-216
 text: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.

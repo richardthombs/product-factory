@@ -1,0 +1,18 @@
+id: EVT-20261219-0604
+type: TestCreated
+occurred_at: 2026-12-19T22:20:13.548Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-041
+        expected_revision: 2
+payload:
+  test_id: TEST-202
+  acceptance_criterion_id: AC-041
+  description: Run a command against a temporary repository with no hub listening;
+    it succeeds, reports no error, and its attempt to notify takes no more than
+    200 milliseconds.

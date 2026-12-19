@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-046
+description: Derive channel addresses for sample repository roots as on Windows, macOS and Linux; Windows gives a named pipe, macOS and Linux give a socket path of at most 100 characters even for a very long root, the same root always gives the same address, and different roots give different addresses.
+id: TEST-205
+last_event_id: EVT-20261219-0607
+revision: 1

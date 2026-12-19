@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-044
+description: Open the update stream, then add an invalid event file and publish a notification; the stream delivers the validation errors rather than a projection.
+id: TEST-213
+last_event_id: EVT-20261219-0615
+revision: 1

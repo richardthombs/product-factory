@@ -1,0 +1,18 @@
+id: EVT-20261219-0613
+type: TestCreated
+occurred_at: 2026-12-19T22:20:29.344Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-043
+        expected_revision: 2
+payload:
+  test_id: TEST-211
+  acceptance_criterion_id: AC-043
+  description: Render the review page with a fake update stream, then deliver a
+    newer projection through it; the page shows the newer projection without
+    reloading or fetching again.

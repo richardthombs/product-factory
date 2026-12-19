@@ -1,0 +1,17 @@
+id: EVT-20261219-0610
+type: TestCreated
+occurred_at: 2026-12-19T22:20:24.197Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-049
+        expected_revision: 1
+payload:
+  test_id: TEST-208
+  acceptance_criterion_id: AC-049
+  description: Connect two subscribers to a hub and publish one notification; each
+    subscriber receives it exactly once and the publisher receives nothing back.

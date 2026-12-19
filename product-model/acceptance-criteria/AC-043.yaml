@@ -2,8 +2,11 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-043
-last_event_id: EVT-20261219-0017
+last_event_id: EVT-20261219-0614
 requirement_id: REQ-024
-revision: 1
-tests: []
+revision: 4
+tests:
+  - TEST-210
+  - TEST-211
+  - TEST-212
 text: Given the review UI is open, when a command appends an event, then the UI shows the updated projection within two seconds without a page reload.

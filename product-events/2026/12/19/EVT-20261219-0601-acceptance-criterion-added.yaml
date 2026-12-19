@@ -1,0 +1,18 @@
+id: EVT-20261219-0601
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:20:09.856Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-077
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-190
+  requirement_id: REQ-077
+  text: Given the review UI is open, when a test run using the product test
+    reporter finishes, then the UI shows the run's results within two seconds
+    without a page reload.

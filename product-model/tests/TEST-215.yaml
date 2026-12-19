@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-045
+description: Render the review page, change what the server would return, and press the refresh button; the page requests the projection again and shows the new result.
+id: TEST-215
+last_event_id: EVT-20261219-0617
+revision: 1

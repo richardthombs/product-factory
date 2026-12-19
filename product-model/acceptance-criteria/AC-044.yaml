@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-044
-last_event_id: EVT-20261219-0018
+last_event_id: EVT-20261219-0616
 requirement_id: REQ-024
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-213
+  - TEST-214
 text: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0614
+type: TestCreated
+occurred_at: 2026-12-19T22:20:31.055Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-043
+        expected_revision: 3
+payload:
+  test_id: TEST-212
+  acceptance_criterion_id: AC-043
+  description: Start two review servers for the same temporary repository; the
+    second subscribes to the first one's hub, and when a command appends events
+    both servers' update streams deliver the new projection.

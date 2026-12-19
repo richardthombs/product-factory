@@ -4,10 +4,11 @@
 capability_id: CAP-003
 description: Updates the review UI when product events are appended, without a page reload.
 id: FEAT-018
-last_event_id: EVT-20261219-0023
+last_event_id: EVT-20261219-0600
 name: Live-update the review UI
 requirement_ids:
   - REQ-024
-revision: 3
+  - REQ-077
+revision: 4
 status: defining
 status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.

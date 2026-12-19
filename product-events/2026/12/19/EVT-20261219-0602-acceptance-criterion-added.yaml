@@ -1,0 +1,19 @@
+id: EVT-20261219-0602
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:20:09.856Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-077
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-191
+  requirement_id: REQ-077
+  text: Given no notification hub is listening on the repository's channel, when a
+    test run using the product test reporter finishes, then the run is
+    unaffected and the reporter waits no more than 200 milliseconds for the
+    channel.

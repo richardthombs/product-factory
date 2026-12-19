@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-049
+description: Connect two subscribers to a hub and publish one notification; each subscriber receives it exactly once and the publisher receives nothing back.
+id: TEST-208
+last_event_id: EVT-20261219-0610
+revision: 1

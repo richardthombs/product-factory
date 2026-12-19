@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-041
-last_event_id: EVT-20261219-0027
+last_event_id: EVT-20261219-0605
 requirement_id: REQ-023
-revision: 2
-tests: []
+revision: 4
+tests:
+  - TEST-202
+  - TEST-203
 text: Given no notification hub is listening on the repository's channel, when a command appends events, then the command succeeds without reporting an error and waits no more than 200 milliseconds for the channel.

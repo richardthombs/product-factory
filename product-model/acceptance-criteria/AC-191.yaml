@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-191
+last_event_id: EVT-20261219-0620
+requirement_id: REQ-077
+revision: 2
+tests:
+  - TEST-218
+text: Given no notification hub is listening on the repository's channel, when a test run using the product test reporter finishes, then the run is unaffected and the reporter waits no more than 200 milliseconds for the channel.

@@ -1,0 +1,20 @@
+id: EVT-20261219-0603
+type: TestCreated
+occurred_at: 2026-12-19T22:20:11.809Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-040
+        expected_revision: 2
+payload:
+  test_id: TEST-201
+  acceptance_criterion_id: AC-040
+  description: Connect a subscriber to the hub for a temporary repository and run
+    create-capability, then create-feature; the subscriber receives one
+    notification per command, each a single line of JSON with schema version 1,
+    the repository root and exactly the event ids written, and every named event
+    file already exists when the notification arrives.

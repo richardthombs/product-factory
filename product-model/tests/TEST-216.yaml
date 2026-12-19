@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-045
+description: With the review server running, change the event files directly as a git checkout would and request the projection; it is re-projected from the event files and includes the change.
+id: TEST-216
+last_event_id: EVT-20261219-0618
+revision: 1
