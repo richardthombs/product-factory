@@ -6,8 +6,8 @@ acceptance_criterion_ids:
   - AC-132
   - AC-133
   - AC-134
-description: The system shall derive that a feature is verified when its recorded status is implemented, its test status is Passed, and it carries no Stale label.
+description: The system shall report, in npm run test-results, how many features recorded as implemented have each test status.
 feature_id: FEAT-025
 id: REQ-053
-last_event_id: EVT-20261219-0373
-revision: 6
+last_event_id: EVT-20261219-0410
+revision: 7

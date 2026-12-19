@@ -1,0 +1,17 @@
+id: EVT-20261219-0408
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T20:47:16.154Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 12
+payload:
+  feature_id: FEAT-025
+  status: evolving
+  reason: "Dropping the derived Verified status: implemented features show
+    Implemented followed by their test status."

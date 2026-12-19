@@ -5,8 +5,8 @@ acceptance_criterion_ids:
   - AC-135
   - AC-136
   - AC-137
-description: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
+description: The review UI shall show an implemented feature as Implemented followed by its test status, with no combined status badge.
 feature_id: FEAT-027
 id: REQ-054
-last_event_id: EVT-20261219-0351
-revision: 4
+last_event_id: EVT-20261219-0415
+revision: 5

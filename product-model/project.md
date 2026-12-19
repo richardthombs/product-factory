@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 56
 - Acceptance Criteria: 142
 - Tests: 135
-- Projected from events: 533
-- Last event: EVT-20261219-0407 @ 2026-12-19T20:33:37.403Z
+- Projected from events: 544
+- Last event: EVT-20261219-0418 @ 2026-12-19T20:47:32.507Z
 
 # Capabilities
 
@@ -343,10 +343,10 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (implemented)
+### FEAT-027 — Show test results in the review UI (evolving)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: Every node in the product tree has a test status rolled up from the tests beneath it.
+Status reason: Dropping the derived Verified status: implemented features show Implemented followed by their test status.
 
 
 Requirements:
@@ -369,11 +369,11 @@ Requirements:
     - **AC-120**: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage. `TEST-118`.
     - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids. `TEST-119`.
 
-- **REQ-054**: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
+- **REQ-054**: The review UI shall show an implemented feature as Implemented followed by its test status, with no combined status badge.
   - Acceptance criteria:
-    - **AC-135**: Given a verified feature, when it is shown in the review UI, then its status pill reads Verified with a tooltip saying it is implemented and all of its acceptance criteria are passing, and its details also show its recorded status, Implemented. `TEST-128`.
-    - **AC-136**: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented, followed by its test status. `TEST-129`.
-    - **AC-137**: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label. `TEST-130`.
+    - **AC-135**: Given an implemented feature whose test status is Passed, when it is shown in the review UI, then it shows an Implemented pill followed by a Passed pill, and no Verified badge appears. `TEST-128`.
+    - **AC-136**: Given an implemented feature whose test status is not Passed, when it is shown in the review UI, then it shows an Implemented pill followed by that test status. `TEST-129`.
+    - **AC-137**: Given an implemented feature with a flaky pass beneath it, when it is shown in the review UI, then Implemented and Passed are followed by a Flaky label. `TEST-130`.
 
 - **REQ-056**: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
   - Acceptance criteria:
@@ -476,10 +476,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (implemented)
+### FEAT-025 — Project test results (evolving)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Every node in the product tree has a test status rolled up from the tests beneath it.
+Status reason: Dropping the derived Verified status: implemented features show Implemented followed by their test status.
 
 
 Requirements:
@@ -509,12 +509,12 @@ Requirements:
     - **AC-107**: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label. `TEST-104`.
     - **AC-108**: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage. `TEST-105`.
 
-- **REQ-053**: The system shall derive that a feature is verified when its recorded status is implemented, its test status is Passed, and it carries no Stale label.
+- **REQ-053**: The system shall report, in npm run test-results, how many features recorded as implemented have each test status.
   - Acceptance criteria:
-    - **AC-131**: Given an implemented feature whose test status is Passed with no Stale label, when results are projected, then the feature is verified, and flagged flaky if it carries a Flaky label. `TEST-124`.
-    - **AC-132**: Given an implemented feature whose test status is Failed, Incomplete, No tests or Never run, or which carries a Stale label, when results are projected, then the feature is not verified. `TEST-125`.
-    - **AC-133**: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified. `TEST-126`.
-    - **AC-134**: Given test results, when npm run test-results is run, then it reports how many implemented features are verified. `TEST-127`.
+    - **AC-131**: Given implemented features with different test statuses, when npm run test-results is run, then it reports how many implemented features have each test status. `TEST-124`.
+    - **AC-132**: Given a feature whose recorded status is not implemented, such as evolving, when npm run test-results is run, then it is not counted among the implemented features, whatever its test status. `TEST-125`.
+    - **AC-133**: Given an implemented feature carrying a Stale label, when npm run test-results is run, then the report says how many implemented features are stale. `TEST-126`.
+    - **AC-134**: Given an implemented feature whose test status is not Passed, when npm run test-results is run, then it is listed by id with its test status. `TEST-127`.
 
 - **REQ-055**: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
   - Acceptance criteria:

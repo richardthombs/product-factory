@@ -1,0 +1,17 @@
+id: EVT-20261219-0412
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:47:22.357Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-132
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-132
+  text: Given a feature whose recorded status is not implemented, such as
+    evolving, when npm run test-results is run, then it is not counted among the
+    implemented features, whatever its test status.

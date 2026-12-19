@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-133
-last_event_id: EVT-20261219-0359
+last_event_id: EVT-20261219-0413
 requirement_id: REQ-053
-revision: 2
+revision: 3
 tests:
   - TEST-126
-text: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified.
+text: Given an implemented feature carrying a Stale label, when npm run test-results is run, then the report says how many implemented features are stale.

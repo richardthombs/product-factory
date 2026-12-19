@@ -1,0 +1,17 @@
+id: EVT-20261219-0417
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:47:30.980Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-136
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-136
+  text: Given an implemented feature whose test status is not Passed, when it is
+    shown in the review UI, then it shows an Implemented pill followed by that
+    test status.

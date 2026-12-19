@@ -566,16 +566,16 @@ capabilities:
               - acceptance_criterion_id: AC-135
                 tests:
                   - TEST-128
-                text: Given a verified feature, when it is shown in the review UI, then its status pill reads Verified with a tooltip saying it is implemented and all of its acceptance criteria are passing, and its details also show its recorded status, Implemented.
+                text: Given an implemented feature whose test status is Passed, when it is shown in the review UI, then it shows an Implemented pill followed by a Passed pill, and no Verified badge appears.
               - acceptance_criterion_id: AC-136
                 tests:
                   - TEST-129
-                text: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented, followed by its test status.
+                text: Given an implemented feature whose test status is not Passed, when it is shown in the review UI, then it shows an Implemented pill followed by that test status.
               - acceptance_criterion_id: AC-137
                 tests:
                   - TEST-130
-                text: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label.
-            description: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
+                text: Given an implemented feature with a flaky pass beneath it, when it is shown in the review UI, then Implemented and Passed are followed by a Flaky label.
+            description: The review UI shall show an implemented feature as Implemented followed by its test status, with no combined status badge.
             requirement_id: REQ-054
           - acceptance_criteria:
               - acceptance_criterion_id: AC-139
@@ -596,8 +596,8 @@ capabilities:
                 text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
             description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
             requirement_id: REQ-056
-        status: implemented
-        status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.
+        status: evolving
+        status_reason: "Dropping the derived Verified status: implemented features show Implemented followed by their test status."
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -813,20 +813,20 @@ capabilities:
               - acceptance_criterion_id: AC-131
                 tests:
                   - TEST-124
-                text: Given an implemented feature whose test status is Passed with no Stale label, when results are projected, then the feature is verified, and flagged flaky if it carries a Flaky label.
+                text: Given implemented features with different test statuses, when npm run test-results is run, then it reports how many implemented features have each test status.
               - acceptance_criterion_id: AC-132
                 tests:
                   - TEST-125
-                text: Given an implemented feature whose test status is Failed, Incomplete, No tests or Never run, or which carries a Stale label, when results are projected, then the feature is not verified.
+                text: Given a feature whose recorded status is not implemented, such as evolving, when npm run test-results is run, then it is not counted among the implemented features, whatever its test status.
               - acceptance_criterion_id: AC-133
                 tests:
                   - TEST-126
-                text: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified.
+                text: Given an implemented feature carrying a Stale label, when npm run test-results is run, then the report says how many implemented features are stale.
               - acceptance_criterion_id: AC-134
                 tests:
                   - TEST-127
-                text: Given test results, when npm run test-results is run, then it reports how many implemented features are verified.
-            description: The system shall derive that a feature is verified when its recorded status is implemented, its test status is Passed, and it carries no Stale label.
+                text: Given an implemented feature whose test status is not Passed, when npm run test-results is run, then it is listed by id with its test status.
+            description: The system shall report, in npm run test-results, how many features recorded as implemented have each test status.
             requirement_id: REQ-053
           - acceptance_criteria:
               - acceptance_criterion_id: AC-138
@@ -835,8 +835,8 @@ capabilities:
                 text: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
             description: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
             requirement_id: REQ-055
-        status: implemented
-        status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.
+        status: evolving
+        status_reason: "Dropping the derived Verified status: implemented features show Implemented followed by their test status."
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -874,7 +874,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 533
-  last_event_id: EVT-20261219-0407
-  last_occurred_at: 2026-12-19T20:33:37.403Z
+  event_count: 544
+  last_event_id: EVT-20261219-0418
+  last_occurred_at: 2026-12-19T20:47:32.507Z
   test_count: 135

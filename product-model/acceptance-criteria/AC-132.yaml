@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-132
-last_event_id: EVT-20261219-0385
+last_event_id: EVT-20261219-0412
 requirement_id: REQ-053
-revision: 3
+revision: 4
 tests:
   - TEST-125
-text: Given an implemented feature whose test status is Failed, Incomplete, No tests or Never run, or which carries a Stale label, when results are projected, then the feature is not verified.
+text: Given a feature whose recorded status is not implemented, such as evolving, when npm run test-results is run, then it is not counted among the implemented features, whatever its test status.

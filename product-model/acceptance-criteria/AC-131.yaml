@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-131
-last_event_id: EVT-20261219-0384
+last_event_id: EVT-20261219-0411
 requirement_id: REQ-053
-revision: 3
+revision: 4
 tests:
   - TEST-124
-text: Given an implemented feature whose test status is Passed with no Stale label, when results are projected, then the feature is verified, and flagged flaky if it carries a Flaky label.
+text: Given implemented features with different test statuses, when npm run test-results is run, then it reports how many implemented features have each test status.

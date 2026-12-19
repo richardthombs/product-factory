@@ -1,0 +1,17 @@
+id: EVT-20261219-0413
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:47:24.187Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-133
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-133
+  text: Given an implemented feature carrying a Stale label, when npm run
+    test-results is run, then the report says how many implemented features are
+    stale.

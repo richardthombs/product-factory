@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-137
-last_event_id: EVT-20261219-0363
+last_event_id: EVT-20261219-0418
 requirement_id: REQ-054
-revision: 2
+revision: 3
 tests:
   - TEST-130
-text: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label.
+text: Given an implemented feature with a flaky pass beneath it, when it is shown in the review UI, then Implemented and Passed are followed by a Flaky label.

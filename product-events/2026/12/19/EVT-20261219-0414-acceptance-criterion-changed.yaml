@@ -1,0 +1,16 @@
+id: EVT-20261219-0414
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:47:25.804Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-134
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-134
+  text: Given an implemented feature whose test status is not Passed, when npm run
+    test-results is run, then it is listed by id with its test status.
