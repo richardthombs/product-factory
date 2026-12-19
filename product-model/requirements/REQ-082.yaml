@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-204
+  - AC-205
+  - AC-206
+description: The GitHub Actions workflow that init installs shall run the tests on each expected platform in the configuration file, or on Linux alone if none are listed, and keep each platform's test results as an artifact.
+feature_id: FEAT-031
+id: REQ-082
+last_event_id: EVT-20261219-0648
+revision: 4

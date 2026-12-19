@@ -1,0 +1,18 @@
+id: EVT-20261219-0629
+type: RequirementAdded
+occurred_at: 2026-12-19T22:59:02.600Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-035
+        expected_revision: 1
+payload:
+  requirement_id: REQ-079
+  feature_id: FEAT-035
+  description: Each test run shall record the operating system, processor
+    architecture and runtime version it ran on, naming the operating systems
+    linux, windows and macos.

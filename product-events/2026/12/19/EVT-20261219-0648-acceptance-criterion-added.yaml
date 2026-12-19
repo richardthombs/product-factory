@@ -1,0 +1,18 @@
+id: EVT-20261219-0648
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:12.422Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-082
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-206
+  requirement_id: REQ-082
+  text: Given the workflow that init writes, when it runs, then each platform's
+    test-events folder is kept as an artifact named so that a github-actions
+    test result source configured by init finds it.

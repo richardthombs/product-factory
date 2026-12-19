@@ -1,0 +1,18 @@
+id: EVT-20261219-0626
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:00.696Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-078
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-192
+  requirement_id: REQ-078
+  text: Given a repository without product-factory.config.json, when any command
+    runs, then every setting has its default and no expected platforms or test
+    result sources are configured.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0641
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:08.545Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-081
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-201
+  requirement_id: REQ-081
+  text: Given a test skipped on an expected platform, when its test status is
+    derived, then it is labelled Skipped on that platform rather than Not run on
+    it.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0664
+type: RequirementChanged
+occurred_at: 2026-12-19T22:59:22.344Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-071
+        expected_revision: 3
+payload:
+  requirement_id: REQ-071
+  description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter
+    LGPL-3.0-or-later, and the files init generates and the JSON Schemas the
+    package publishes MIT-0, each stated in the package and in the files it
+    covers.

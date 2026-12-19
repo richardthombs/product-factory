@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-196
+  - AC-197
+  - AC-198
+  - AC-199
+description: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
+feature_id: FEAT-035
+id: REQ-080
+last_event_id: EVT-20261219-0637
+revision: 5

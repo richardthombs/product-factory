@@ -1,0 +1,19 @@
+id: EVT-20261219-0627
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:00.696Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-078
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-193
+  requirement_id: REQ-078
+  text: Given the published configuration schema, when each configuration example
+    in the documentation is checked against it, then it is valid; and when a
+    configuration with an unknown setting or a value of the wrong type is
+    checked, then it is invalid.

@@ -1,0 +1,19 @@
+id: EVT-20261219-0659
+type: RequirementAdded
+occurred_at: 2026-12-19T22:59:20.363Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-037
+        expected_revision: 4
+payload:
+  requirement_id: REQ-085
+  feature_id: FEAT-037
+  description: A github-actions source shall download the named artifact from runs
+    of the named workflow in the named repository for the current commit,
+    authenticating with the token held in the environment variable that the
+    configuration names.

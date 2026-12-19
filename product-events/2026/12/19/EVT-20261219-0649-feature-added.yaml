@@ -1,0 +1,19 @@
+id: EVT-20261219-0649
+type: FeatureAdded
+occurred_at: 2026-12-19T22:59:14.334Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 14
+payload:
+  feature_id: FEAT-037
+  capability_id: CAP-004
+  name: Import test results from other sources
+  description: Copies test runs from optional, configured sources, such as a
+    shared folder or GitHub Actions artifacts, into the local test-events folder
+    so they count alongside local runs.

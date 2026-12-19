@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-207
+  - AC-208
+  - AC-209
+  - AC-210
+  - AC-211
+description: The system shall provide fetch-test-results, which copies test runs from each source listed in the configuration file into the local test-events folder, leaving each run's file unchanged and recording which source it came from.
+feature_id: FEAT-037
+id: REQ-083
+last_event_id: EVT-20261219-0655
+revision: 6

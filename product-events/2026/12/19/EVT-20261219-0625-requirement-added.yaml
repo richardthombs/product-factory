@@ -1,0 +1,19 @@
+id: EVT-20261219-0625
+type: RequirementAdded
+occurred_at: 2026-12-19T22:59:00.696Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-030
+        expected_revision: 4
+payload:
+  requirement_id: REQ-078
+  feature_id: FEAT-030
+  description: The configuration file shall be a JSON file named
+    product-factory.config.json at the repository root, and the package shall
+    publish a JSON Schema describing every setting, including the test result
+    settings.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-194
+last_event_id: EVT-20261219-0630
+requirement_id: REQ-079
+revision: 1
+tests: []
+text: Given a test run on Linux, Windows or macOS, when its run_started event is written, then it records the operating system as linux, windows or macos, the processor architecture, and the runtime name and version.

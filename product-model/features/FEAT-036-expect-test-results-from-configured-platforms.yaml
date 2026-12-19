@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Lets a repository list the platforms it expects test results from, and labels tests that have no result from one of them.
+id: FEAT-036
+last_event_id: EVT-20261219-0644
+name: Expect test results from configured platforms
+requirement_ids:
+  - REQ-081
+revision: 3
+status: defining
+status_reason: Specified for platform-aware and imported test results; not yet reviewed.

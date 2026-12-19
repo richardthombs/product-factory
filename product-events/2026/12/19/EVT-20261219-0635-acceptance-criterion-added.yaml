@@ -1,0 +1,17 @@
+id: EVT-20261219-0635
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:06.665Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-080
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-197
+  requirement_id: REQ-080
+  text: Given a test that passed on Linux and was skipped on Windows, when its
+    test status is derived, then it is Passed and labelled Skipped on Windows.

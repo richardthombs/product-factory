@@ -1,0 +1,18 @@
+id: EVT-20261219-0630
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:02.600Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-079
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-194
+  requirement_id: REQ-079
+  text: Given a test run on Linux, Windows or macOS, when its run_started event is
+    written, then it records the operating system as linux, windows or macos,
+    the processor architecture, and the runtime name and version.

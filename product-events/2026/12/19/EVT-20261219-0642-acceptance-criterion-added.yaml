@@ -1,0 +1,17 @@
+id: EVT-20261219-0642
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:08.545Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-081
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-202
+  requirement_id: REQ-081
+  text: Given no expected platforms in the configuration, when test status is
+    derived, then no test is labelled as not run on a platform.

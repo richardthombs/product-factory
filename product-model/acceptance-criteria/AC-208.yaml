@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-208
+last_event_id: EVT-20261219-0652
+requirement_id: REQ-083
+revision: 1
+tests: []
+text: Given configured sources, when fetch-test-results runs twice, then each run is copied once and the second run copies nothing new.

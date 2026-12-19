@@ -1,0 +1,19 @@
+id: EVT-20261219-0628
+type: FeatureAdded
+occurred_at: 2026-12-19T22:59:02.600Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 12
+payload:
+  feature_id: FEAT-035
+  capability_id: CAP-004
+  name: Record the platform of test runs
+  description: Records which operating system, processor architecture and runtime
+    each test run used, and works out each test's status from its latest result
+    on every platform.

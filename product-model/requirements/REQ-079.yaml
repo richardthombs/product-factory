@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-194
+  - AC-195
+description: Each test run shall record the operating system, processor architecture and runtime version it ran on, naming the operating systems linux, windows and macos.
+feature_id: FEAT-035
+id: REQ-079
+last_event_id: EVT-20261219-0631
+revision: 3

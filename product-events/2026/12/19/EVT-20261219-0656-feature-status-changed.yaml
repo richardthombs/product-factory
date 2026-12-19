@@ -1,0 +1,16 @@
+id: EVT-20261219-0656
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T22:59:16.251Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-037
+        expected_revision: 2
+payload:
+  feature_id: FEAT-037
+  status: defining
+  reason: Specified for platform-aware and imported test results; not yet reviewed.

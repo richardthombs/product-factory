@@ -4,11 +4,12 @@
 capability_id: CAP-005
 description: Lets each repository choose where Product Factory keeps its files, and lets commands run from any folder in the repository.
 id: FEAT-030
-last_event_id: EVT-20261219-0482
+last_event_id: EVT-20261219-0625
 name: Configure Product Factory per repository
 requirement_ids:
   - REQ-062
   - REQ-063
-revision: 4
+  - REQ-078
+revision: 5
 status: defining
 status_reason: Specified for packaging Product Factory; not yet reviewed.

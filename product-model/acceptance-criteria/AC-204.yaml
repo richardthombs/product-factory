@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-204
+last_event_id: EVT-20261219-0646
+requirement_id: REQ-082
+revision: 1
+tests: []
+text: Given expected platforms linux, windows and macos, when init writes the workflow, then it runs the tests on Ubuntu, Windows and macOS runners.

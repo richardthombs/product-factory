@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-200
+last_event_id: EVT-20261219-0640
+requirement_id: REQ-081
+revision: 1
+tests: []
+text: Given expected platforms linux, windows and macos, and a test with results only from Linux and Windows, when its test status is derived, then it is labelled Not run on macOS and its status is unchanged.

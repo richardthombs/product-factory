@@ -1,0 +1,19 @@
+id: EVT-20261219-0639
+type: RequirementAdded
+occurred_at: 2026-12-19T22:59:08.545Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-036
+        expected_revision: 1
+payload:
+  requirement_id: REQ-081
+  feature_id: FEAT-036
+  description: The system shall read an optional list of expected platforms from
+    the configuration file and label each test that has no result from an
+    expected platform as not run on that platform, without changing its test
+    status.

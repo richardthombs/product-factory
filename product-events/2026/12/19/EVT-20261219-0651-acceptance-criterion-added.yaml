@@ -1,0 +1,17 @@
+id: EVT-20261219-0651
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:14.334Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-083
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-207
+  requirement_id: REQ-083
+  text: Given no sources in the configuration, when fetch-test-results runs, then
+    it reports that no sources are configured, writes nothing and succeeds.

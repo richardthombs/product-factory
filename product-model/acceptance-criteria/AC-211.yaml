@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-211
+last_event_id: EVT-20261219-0655
+requirement_id: REQ-083
+revision: 1
+tests: []
+text: Given a fetched file that is not a valid test result file, when it is imported, then it is skipped and reported, and the other files are imported.

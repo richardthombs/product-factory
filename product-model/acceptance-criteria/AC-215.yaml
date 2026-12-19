@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-215
+last_event_id: EVT-20261219-0662
+requirement_id: REQ-085
+revision: 1
+tests: []
+text: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable.

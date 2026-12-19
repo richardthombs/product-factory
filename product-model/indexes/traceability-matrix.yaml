@@ -935,6 +935,99 @@ capabilities:
             requirement_id: REQ-051
         status: defining
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
+      - feature_id: FEAT-035
+        feature_name: Record the platform of test runs
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-194
+                tests: []
+                text: Given a test run on Linux, Windows or macOS, when its run_started event is written, then it records the operating system as linux, windows or macos, the processor architecture, and the runtime name and version.
+              - acceptance_criterion_id: AC-195
+                tests: []
+                text: Given test result files written before platforms were recorded, when they are read, then they are valid and their runs count as one platform named unknown.
+            description: Each test run shall record the operating system, processor architecture and runtime version it ran on, naming the operating systems linux, windows and macos.
+            requirement_id: REQ-079
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-196
+                tests: []
+                text: Given a test whose latest result on Linux is failed and whose later latest result on Windows is passed, when its test status is derived, then it is Failed.
+              - acceptance_criterion_id: AC-197
+                tests: []
+                text: Given a test that passed on Linux and was skipped on Windows, when its test status is derived, then it is Passed and labelled Skipped on Windows.
+              - acceptance_criterion_id: AC-198
+                tests: []
+                text: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name.
+              - acceptance_criterion_id: AC-199
+                tests: []
+                text: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown.
+            description: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
+            requirement_id: REQ-080
+        status: defining
+        status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+      - feature_id: FEAT-036
+        feature_name: Expect test results from configured platforms
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-200
+                tests: []
+                text: Given expected platforms linux, windows and macos, and a test with results only from Linux and Windows, when its test status is derived, then it is labelled Not run on macOS and its status is unchanged.
+              - acceptance_criterion_id: AC-201
+                tests: []
+                text: Given a test skipped on an expected platform, when its test status is derived, then it is labelled Skipped on that platform rather than Not run on it.
+              - acceptance_criterion_id: AC-202
+                tests: []
+                text: Given no expected platforms in the configuration, when test status is derived, then no test is labelled as not run on a platform.
+              - acceptance_criterion_id: AC-203
+                tests: []
+                text: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label.
+            description: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
+            requirement_id: REQ-081
+        status: defining
+        status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+      - feature_id: FEAT-037
+        feature_name: Import test results from other sources
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-207
+                tests: []
+                text: Given no sources in the configuration, when fetch-test-results runs, then it reports that no sources are configured, writes nothing and succeeds.
+              - acceptance_criterion_id: AC-208
+                tests: []
+                text: Given configured sources, when fetch-test-results runs twice, then each run is copied once and the second run copies nothing new.
+              - acceptance_criterion_id: AC-209
+                tests: []
+                text: Given an imported run, when the review UI or test-results report shows its results, then they count like local results and show the name of the source they came from.
+              - acceptance_criterion_id: AC-210
+                tests: []
+                text: Given two sources of which one fails, when fetch-test-results runs, then the other source's runs are still copied, the failure is reported with the failing source's name, and the command exits non-zero.
+              - acceptance_criterion_id: AC-211
+                tests: []
+                text: Given a fetched file that is not a valid test result file, when it is imported, then it is skipped and reported, and the other files are imported.
+            description: The system shall provide fetch-test-results, which copies test runs from each source listed in the configuration file into the local test-events folder, leaving each run's file unchanged and recording which source it came from.
+            requirement_id: REQ-083
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-212
+                tests: []
+                text: Given a folder source whose folder contains test run files, when fetch-test-results runs, then every run file in it is imported; and given a folder that does not exist, then that source fails with a message naming the folder.
+            description: A folder source shall import every test run file in the folder named by its path.
+            requirement_id: REQ-084
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-213
+                tests: []
+                text: Given workflow runs for the current commit that have the named artifact, when fetch-test-results runs, then the test run files in each such artifact are imported.
+              - acceptance_criterion_id: AC-214
+                tests: []
+                text: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.
+              - acceptance_criterion_id: AC-215
+                tests: []
+                text: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable.
+              - acceptance_criterion_id: AC-216
+                tests: []
+                text: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
+            description: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
+            requirement_id: REQ-085
+        status: defining
+        status_reason: Specified for platform-aware and imported test results; not yet reviewed.
   - capability_id: CAP-005
     capability_name: Use Product Factory in other repositories
     features:
@@ -1008,6 +1101,15 @@ capabilities:
                 text: Given an invalid configuration file, when a command runs, then it stops with an error naming the problem and writes nothing.
             description: The system shall read an optional configuration file that sets the locations of the product events, product model, test events and branch-delta folders, defaulting to the standard layout.
             requirement_id: REQ-063
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-192
+                tests: []
+                text: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured.
+              - acceptance_criterion_id: AC-193
+                tests: []
+                text: Given the published configuration schema, when each configuration example in the documentation is checked against it, then it is valid; and when a configuration with an unknown setting or a value of the wrong type is checked, then it is invalid.
+            description: The configuration file shall be a JSON file named product-factory.config.json at the repository root, and the package shall publish a JSON Schema describing every setting, including the test result settings.
+            requirement_id: REQ-078
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-031
@@ -1101,6 +1203,18 @@ capabilities:
                 text: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks.
             description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and the workflow that init installs both run it.
             requirement_id: REQ-074
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-204
+                tests: []
+                text: Given expected platforms linux, windows and macos, when init writes the workflow, then it runs the tests on Ubuntu, Windows and macOS runners.
+              - acceptance_criterion_id: AC-205
+                tests: []
+                text: Given no expected platforms, when init writes the workflow, then it runs the tests on Ubuntu only.
+              - acceptance_criterion_id: AC-206
+                tests: []
+                text: Given the workflow that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that a github-actions test result source configured by init finds it.
+            description: The GitHub Actions workflow that init installs shall run the tests on each expected platform in the configuration file, or on Linux alone if none are listed, and keep each platform's test results as an artifact.
+            requirement_id: REQ-082
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-032
@@ -1149,7 +1263,7 @@ capabilities:
                 tests:
                   - TEST-186
                 text: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0.
-            description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the test result event JSON Schema MIT-0, each stated in the package and in the files it covers.
+            description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the JSON Schemas the package publishes MIT-0, each stated in the package and in the files it covers.
             requirement_id: REQ-071
           - acceptance_criteria:
               - acceptance_criterion_id: AC-177
@@ -1213,7 +1327,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 750
-  last_event_id: EVT-20261219-0624
-  last_occurred_at: 2026-12-19T22:31:52.270Z
+  event_count: 790
+  last_event_id: EVT-20261219-0664
+  last_occurred_at: 2026-12-19T22:59:22.344Z
   test_count: 218

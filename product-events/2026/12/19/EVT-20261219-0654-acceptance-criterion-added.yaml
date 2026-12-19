@@ -1,0 +1,18 @@
+id: EVT-20261219-0654
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:14.334Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-083
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-210
+  requirement_id: REQ-083
+  text: Given two sources of which one fails, when fetch-test-results runs, then
+    the other source's runs are still copied, the failure is reported with the
+    failing source's name, and the command exits non-zero.

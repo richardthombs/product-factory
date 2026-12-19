@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-206
+last_event_id: EVT-20261219-0648
+requirement_id: REQ-082
+revision: 1
+tests: []
+text: Given the workflow that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that a github-actions test result source configured by init finds it.

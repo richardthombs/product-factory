@@ -1,0 +1,19 @@
+id: EVT-20261219-0650
+type: RequirementAdded
+occurred_at: 2026-12-19T22:59:14.334Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-037
+        expected_revision: 1
+payload:
+  requirement_id: REQ-083
+  feature_id: FEAT-037
+  description: The system shall provide fetch-test-results, which copies test runs
+    from each source listed in the configuration file into the local test-events
+    folder, leaving each run's file unchanged and recording which source it came
+    from.

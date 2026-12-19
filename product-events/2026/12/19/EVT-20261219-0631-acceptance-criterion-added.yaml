@@ -1,0 +1,18 @@
+id: EVT-20261219-0631
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:02.600Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-079
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-195
+  requirement_id: REQ-079
+  text: Given test result files written before platforms were recorded, when they
+    are read, then they are valid and their runs count as one platform named
+    unknown.

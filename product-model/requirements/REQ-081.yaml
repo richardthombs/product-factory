@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-200
+  - AC-201
+  - AC-202
+  - AC-203
+description: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
+feature_id: FEAT-036
+id: REQ-081
+last_event_id: EVT-20261219-0643
+revision: 5

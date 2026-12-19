@@ -1,0 +1,17 @@
+id: EVT-20261219-0662
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:20.363Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-085
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-215
+  requirement_id: REQ-085
+  text: Given the named environment variable is not set, when fetch-test-results
+    runs, then the source fails with a message naming the variable.

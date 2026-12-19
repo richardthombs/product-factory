@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-213
+  - AC-214
+  - AC-215
+  - AC-216
+description: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
+feature_id: FEAT-037
+id: REQ-085
+last_event_id: EVT-20261219-0663
+revision: 5

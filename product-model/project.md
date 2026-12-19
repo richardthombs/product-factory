@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 5
-- Features: 34
-- Requirements: 77
-- Acceptance Criteria: 191
+- Features: 37
+- Requirements: 85
+- Acceptance Criteria: 216
 - Tests: 218
-- Projected from events: 750
-- Last event: EVT-20261219-0624 @ 2026-12-19T22:31:52.270Z
+- Projected from events: 790
+- Last event: EVT-20261219-0664 @ 2026-12-19T22:59:22.344Z
 
 # Capabilities
 
@@ -591,6 +591,68 @@ Requirements:
     - **AC-127**: Given an NUnit test with a [Retry] attribute that passes only after failing, when it runs, then its test_finished event has status passed and is flagged flaky.
     - **AC-128**: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.
 
+### FEAT-035 — Record the platform of test runs (defining)
+
+Records which operating system, processor architecture and runtime each test run used, and works out each test's status from its latest result on every platform.
+Status reason: Specified for platform-aware and imported test results; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-079**: Each test run shall record the operating system, processor architecture and runtime version it ran on, naming the operating systems linux, windows and macos.
+  - Acceptance criteria:
+    - **AC-194**: Given a test run on Linux, Windows or macOS, when its run_started event is written, then it records the operating system as linux, windows or macos, the processor architecture, and the runtime name and version.
+    - **AC-195**: Given test result files written before platforms were recorded, when they are read, then they are valid and their runs count as one platform named unknown.
+
+- **REQ-080**: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
+  - Acceptance criteria:
+    - **AC-196**: Given a test whose latest result on Linux is failed and whose later latest result on Windows is passed, when its test status is derived, then it is Failed.
+    - **AC-197**: Given a test that passed on Linux and was skipped on Windows, when its test status is derived, then it is Passed and labelled Skipped on Windows.
+    - **AC-198**: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name.
+    - **AC-199**: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown.
+
+### FEAT-036 — Expect test results from configured platforms (defining)
+
+Lets a repository list the platforms it expects test results from, and labels tests that have no result from one of them.
+Status reason: Specified for platform-aware and imported test results; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-081**: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
+  - Acceptance criteria:
+    - **AC-200**: Given expected platforms linux, windows and macos, and a test with results only from Linux and Windows, when its test status is derived, then it is labelled Not run on macOS and its status is unchanged.
+    - **AC-201**: Given a test skipped on an expected platform, when its test status is derived, then it is labelled Skipped on that platform rather than Not run on it.
+    - **AC-202**: Given no expected platforms in the configuration, when test status is derived, then no test is labelled as not run on a platform.
+    - **AC-203**: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label.
+
+### FEAT-037 — Import test results from other sources (defining)
+
+Copies test runs from optional, configured sources, such as a shared folder or GitHub Actions artifacts, into the local test-events folder so they count alongside local runs.
+Status reason: Specified for platform-aware and imported test results; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-083**: The system shall provide fetch-test-results, which copies test runs from each source listed in the configuration file into the local test-events folder, leaving each run's file unchanged and recording which source it came from.
+  - Acceptance criteria:
+    - **AC-207**: Given no sources in the configuration, when fetch-test-results runs, then it reports that no sources are configured, writes nothing and succeeds.
+    - **AC-208**: Given configured sources, when fetch-test-results runs twice, then each run is copied once and the second run copies nothing new.
+    - **AC-209**: Given an imported run, when the review UI or test-results report shows its results, then they count like local results and show the name of the source they came from.
+    - **AC-210**: Given two sources of which one fails, when fetch-test-results runs, then the other source's runs are still copied, the failure is reported with the failing source's name, and the command exits non-zero.
+    - **AC-211**: Given a fetched file that is not a valid test result file, when it is imported, then it is skipped and reported, and the other files are imported.
+
+- **REQ-084**: A folder source shall import every test run file in the folder named by its path.
+  - Acceptance criteria:
+    - **AC-212**: Given a folder source whose folder contains test run files, when fetch-test-results runs, then every run file in it is imported; and given a folder that does not exist, then that source fails with a message naming the folder.
+
+- **REQ-085**: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
+  - Acceptance criteria:
+    - **AC-213**: Given workflow runs for the current commit that have the named artifact, when fetch-test-results runs, then the test run files in each such artifact are imported.
+    - **AC-214**: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.
+    - **AC-215**: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable.
+    - **AC-216**: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
+
 ## CAP-005 — Use Product Factory in other repositories (shaping)
 
 Enables teams to install Product Factory into an existing repository as an npm package and use its commands, review UI and test reporting there.
@@ -638,6 +700,11 @@ Requirements:
     - **AC-155**: Given a configuration file naming other folders, when any command, the review UI or the test reporter runs, then it uses those folders. `TEST-155`, `TEST-156`.
     - **AC-156**: Given an invalid configuration file, when a command runs, then it stops with an error naming the problem and writes nothing. `TEST-157`.
 
+- **REQ-078**: The configuration file shall be a JSON file named product-factory.config.json at the repository root, and the package shall publish a JSON Schema describing every setting, including the test result settings.
+  - Acceptance criteria:
+    - **AC-192**: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured.
+    - **AC-193**: Given the published configuration schema, when each configuration example in the documentation is checked against it, then it is valid; and when a configuration with an unknown setting or a value of the wrong type is checked, then it is invalid.
+
 ### FEAT-031 — Set up an existing repository (defining)
 
 Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, checks and a pinned version.
@@ -678,6 +745,12 @@ Requirements:
     - **AC-182**: Given invalid events, an out-of-date committed model or a reconciliation conflict, when product-factory check is run, then it exits non-zero and says which check failed. `TEST-193`.
     - **AC-183**: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks. `TEST-194`.
 
+- **REQ-082**: The GitHub Actions workflow that init installs shall run the tests on each expected platform in the configuration file, or on Linux alone if none are listed, and keep each platform's test results as an artifact.
+  - Acceptance criteria:
+    - **AC-204**: Given expected platforms linux, windows and macos, when init writes the workflow, then it runs the tests on Ubuntu, Windows and macOS runners.
+    - **AC-205**: Given no expected platforms, when init writes the workflow, then it runs the tests on Ubuntu only.
+    - **AC-206**: Given the workflow that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that a github-actions test result source configured by init finds it.
+
 ### FEAT-032 — Serve the review UI from the package (defining)
 
 Serves the review UI from files built when the package is published, with no development server at runtime.
@@ -707,7 +780,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-174**: Given a packed package, when the release workflow runs, then it installs it into a new temporary Git repository and runs init, records a product and a capability, rebuilds, runs test-results and starts and stops the review UI, all successfully, before publishing. `TEST-183`, `TEST-184`.
 
-- **REQ-071**: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the test result event JSON Schema MIT-0, each stated in the package and in the files it covers.
+- **REQ-071**: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the JSON Schemas the package publishes MIT-0, each stated in the package and in the files it covers.
   - Acceptance criteria:
     - **AC-175**: Given the published package, when its licence information is inspected, then the package declares GPL-3.0-or-later for the tool, LGPL-3.0-or-later for the vitest reporter and MIT-0 for the templates and JSON Schema, and includes each licence text. `TEST-185`.
     - **AC-176**: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0. `TEST-186`.

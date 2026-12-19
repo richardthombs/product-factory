@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-192
+last_event_id: EVT-20261219-0626
+requirement_id: REQ-078
+revision: 1
+tests: []
+text: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured.

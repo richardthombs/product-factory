@@ -1,0 +1,18 @@
+id: EVT-20261219-0653
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:14.334Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-083
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-209
+  requirement_id: REQ-083
+  text: Given an imported run, when the review UI or test-results report shows its
+    results, then they count like local results and show the name of the source
+    they came from.

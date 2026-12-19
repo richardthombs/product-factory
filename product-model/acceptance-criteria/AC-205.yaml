@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-205
+last_event_id: EVT-20261219-0647
+requirement_id: REQ-082
+revision: 1
+tests: []
+text: Given no expected platforms, when init writes the workflow, then it runs the tests on Ubuntu only.

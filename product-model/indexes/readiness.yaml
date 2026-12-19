@@ -154,5 +154,17 @@ features:
     feature_id: FEAT-034
     status: defining
     status_reason: Specified for packaging Product Factory; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-035
+    status: defining
+    status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-036
+    status: defining
+    status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-037
+    status: defining
+    status_reason: Specified for platform-aware and imported test results; not yet reviewed.
 implementation_ready_features: []
 product_id: PROD-001

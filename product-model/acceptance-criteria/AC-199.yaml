@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-199
+last_event_id: EVT-20261219-0637
+requirement_id: REQ-080
+revision: 1
+tests: []
+text: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown.

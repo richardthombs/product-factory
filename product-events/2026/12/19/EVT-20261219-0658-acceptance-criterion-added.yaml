@@ -1,0 +1,19 @@
+id: EVT-20261219-0658
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:18.483Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-084
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-212
+  requirement_id: REQ-084
+  text: Given a folder source whose folder contains test run files, when
+    fetch-test-results runs, then every run file in it is imported; and given a
+    folder that does not exist, then that source fails with a message naming the
+    folder.

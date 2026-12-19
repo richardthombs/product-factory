@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-192
+  - AC-193
+description: The configuration file shall be a JSON file named product-factory.config.json at the repository root, and the package shall publish a JSON Schema describing every setting, including the test result settings.
+feature_id: FEAT-030
+id: REQ-078
+last_event_id: EVT-20261219-0627
+revision: 3

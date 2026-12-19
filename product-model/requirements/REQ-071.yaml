@@ -4,8 +4,8 @@
 acceptance_criterion_ids:
   - AC-175
   - AC-176
-description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the test result event JSON Schema MIT-0, each stated in the package and in the files it covers.
+description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the JSON Schemas the package publishes MIT-0, each stated in the package and in the files it covers.
 feature_id: FEAT-033
 id: REQ-071
-last_event_id: EVT-20261219-0519
-revision: 3
+last_event_id: EVT-20261219-0664
+revision: 4

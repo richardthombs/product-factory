@@ -1,0 +1,18 @@
+id: EVT-20261219-0638
+type: FeatureAdded
+occurred_at: 2026-12-19T22:59:08.545Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 13
+payload:
+  feature_id: FEAT-036
+  capability_id: CAP-004
+  name: Expect test results from configured platforms
+  description: Lets a repository list the platforms it expects test results from,
+    and labels tests that have no result from one of them.

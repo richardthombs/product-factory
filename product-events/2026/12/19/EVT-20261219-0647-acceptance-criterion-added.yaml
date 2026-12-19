@@ -1,0 +1,17 @@
+id: EVT-20261219-0647
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:12.422Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-082
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-205
+  requirement_id: REQ-082
+  text: Given no expected platforms, when init writes the workflow, then it runs
+    the tests on Ubuntu only.

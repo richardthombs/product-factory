@@ -1,0 +1,17 @@
+id: EVT-20261219-0643
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:59:08.545Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-081
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-203
+  requirement_id: REQ-081
+  text: Given a test labelled Not run on a platform, when the model tree is shown,
+    then every node above it carries the same label.
