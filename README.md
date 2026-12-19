@@ -1,0 +1,165 @@
+# Product Factory
+
+Product Factory keeps a product's definition — its capabilities, features, requirements, acceptance criteria and tests — as an append-only history of small YAML **events** stored in Git. A set of command-line tools validates that history and turns it into a readable, always-current model of the product.
+
+It is designed for teams where AI agents and people work on the same product together. Every product change is an explicit, reviewable file, and changes on a branch can be compared with, and checked against, `main` before they are merged.
+
+The repository describes itself: the product model in [`product-model/`](product-model/project.md) is the specification for Product Factory's own tooling.
+
+## Why event-sourced?
+
+- **Nothing is lost.** Changes are added as new events; history is never rewritten. You can always see what changed, when, by whom and why.
+- **Reviewable change.** A proposed product change is just a set of new event files on a branch, so it goes through normal pull-request review.
+- **Safe parallel work.** Events can record which version of an entity they expected to change. Before merging, the tools detect when `main` has moved on underneath a branch.
+- **Traceability.** Every acceptance criterion can be linked to the automated tests that prove it, and those tests are annotated in the source code.
+
+## Key ideas
+
+| Term | Meaning |
+| --- | --- |
+| **Event** | One YAML file in `product-events/` recording a single change, such as `FeatureAdded` or `RequirementChanged`. Events are the source of truth. |
+| **Product model** | The generated files in `product-model/` showing the current state. Produced by replaying the events. Never edited by hand. |
+| **Projection** | The step that replays events and writes the product model. |
+| **Branch delta** | The events that exist on your branch but not on the base branch — that is, the product change you are proposing. |
+| **Reconciliation** | A check that your branch's events still apply cleanly to the latest state of the base branch. |
+
+The product is structured as:
+
+```text
+Product → Capability → Feature → Requirement → Acceptance Criterion → Test
+```
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 24 or later (CI uses Node 24)
+- npm
+- Git
+
+### Install
+
+```bash
+git clone https://github.com/richardthombs/product-factory.git
+cd product-factory
+npm install
+```
+
+### Check everything works
+
+```bash
+npm test          # run the test suite
+npm run rebuild   # validate all events and regenerate product-model/
+```
+
+`npm run rebuild` should report success and leave `product-model/` unchanged.
+
+> **Windows:** if Git is set to convert line endings (`core.autocrlf=true`), every generated file may show as modified after a rebuild even though nothing has really changed. Check with `git diff --ignore-cr-at-eol --stat`; if that is empty, run `git checkout -- product-model` to tidy up.
+
+### Turn on the local merge checks (optional)
+
+```bash
+git config core.hooksPath .githooks
+```
+
+This makes Git run the tests, a rebuild and a reconciliation check before you push to, or merge into, `main`. See [`docs/local_git_hooks.md`](docs/local_git_hooks.md).
+
+### Explore the current product
+
+Start with [`product-model/project.md`](product-model/project.md), a single readable document showing every capability, feature, requirement, acceptance criterion and test. The YAML files under `product-model/` hold the same information in a machine-friendly form, and `product-model/indexes/` holds summary views such as the traceability matrix.
+
+## A worked example
+
+Propose a new feature on a branch, then check it before merging:
+
+```bash
+git switch -c feature/export-markdown
+
+# 1. Look at existing capabilities to choose a parent
+cat product-model/indexes/capability-map.yaml
+
+# 2. Add the feature, its first requirement and acceptance criteria
+npm run create-feature -- \
+  --capability CAP-001 \
+  --name "Export requirements to Markdown" \
+  --description "Exports structured requirements as Markdown." \
+  --requirement-description "The system shall export generated requirements as Markdown." \
+  --acceptance-criterion-text "Given a generated requirement set, when the user exports to Markdown, then a Markdown document is returned."
+
+# 3. See what your branch changes compared with main
+npm run branch-delta -- --base main
+
+# 4. Turn that change into implementation work packages
+npm run derive-work-packages -- --base main
+
+# 5. After writing a test, link it to the acceptance criterion
+npm run create-test -- \
+  --acceptance-criterion AC-035 \
+  --file product-tools/tests/exportMarkdown.test.ts \
+  --test-name "exports requirements as markdown"
+
+# 6. Before merging, check nothing on main conflicts with your change
+git fetch origin
+npm run reconcile-events -- --base origin/main
+```
+
+Every command that creates an event picks the next free IDs for you and regenerates `product-model/`. Commit the new event files and the regenerated model together.
+
+## Commands
+
+Run from the repository root. Arguments after `--` are passed to the tool.
+
+**Create**
+
+| Command | What it does |
+| --- | --- |
+| `npm run create-product` | Create the product (only when there are no events yet) |
+| `npm run create-capability` | Add a capability |
+| `npm run create-feature` | Add a feature with a first requirement and acceptance criteria |
+| `npm run create-requirement` | Add a requirement and acceptance criteria to an existing feature |
+| `npm run create-test` | Link a test to one or more acceptance criteria and annotate the test source |
+
+**Change**
+
+| Command | What it does |
+| --- | --- |
+| `npm run change-feature` | Change a feature's description |
+| `npm run change-requirement` | Change a requirement's description |
+| `npm run change-acceptance-criterion` | Change an acceptance criterion's text |
+| `npm run move-feature` | Move a feature to a different capability |
+| `npm run deprecate-feature` | Mark a feature as deprecated, keeping its history |
+| `npm run set-feature-status` | Change a feature's readiness status |
+| `npm run set-capability-status` | Change a capability's readiness status |
+
+**Validate, generate and compare**
+
+| Command | What it does |
+| --- | --- |
+| `npm run validate-events` | Check every event file against its schema and the repository's rules |
+| `npm run project-model` | Regenerate `product-model/` from events |
+| `npm run rebuild` | Validate and regenerate in one step — run this after any change |
+| `npm run branch-delta -- --base main` | Report the product change on this branch compared with the base |
+| `npm run derive-work-packages -- --base main` | Group the branch delta into implementation work packages |
+| `npm run reconcile-events -- --base main` | Fail if branch events conflict with newer changes on the base |
+| `npm test` | Run the test suite |
+
+Full options and examples for each command are in [`product-tools/README.md`](product-tools/README.md). Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` are written to the git-ignored `branch-delta/` folder.
+
+## Repository layout
+
+```text
+product-events/   Event history — the source of truth (product-events/YYYY/MM/DD/EVT-*.yaml)
+product-model/    Generated current-state model — read it, never edit it
+product-tools/    TypeScript command-line tools and their tests
+docs/             Design notes, specifications and workflow guides
+.githooks/        Optional local Git hooks that gate pushes and merges to main
+.github/          CI workflow
+```
+
+## Further reading
+
+- [`docs/product_change_and_delivery_workflow.md`](docs/product_change_and_delivery_workflow.md) — the end-to-end workflow for proposing and delivering product changes
+- [`docs/agentic_product_model_markdown.md`](docs/agentic_product_model_markdown.md) — the thinking behind the product model
+- [`docs/entity_event_versioning_and_reconciliation.md`](docs/entity_event_versioning_and_reconciliation.md) — how conflicting changes are detected
+- [`AGENTS.md`](AGENTS.md) — rules and workflows for AI agents working in this repository
+- [`CONTRIBUTORS.md`](CONTRIBUTORS.md) — how the code is organised and how to change it
