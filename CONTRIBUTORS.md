@@ -1,0 +1,217 @@
+# Contributing to Product Factory
+
+This guide explains how the code is organised, how to build and test it, and how to make common kinds of change. For what the project is and how to use it, see [`README.md`](README.md). AI agents should also follow [`AGENTS.md`](AGENTS.md).
+
+## Two kinds of contribution
+
+There are two quite different ways to change this repository. Keep them clear in your head:
+
+1. **Changing the product definition** — adding or refining capabilities, features, requirements, acceptance criteria or tests. You do this by adding **event files** using the `npm run create-*`, `change-*` and similar commands. You never edit `product-model/` directly.
+2. **Changing the tooling** — the TypeScript code under `product-tools/`. This is normal code work, with tests.
+
+Because the repository describes itself, a tooling change usually needs both. If you add a new command, record it as a feature with requirements and acceptance criteria, write the tests, and link them with `npm run create-test`.
+
+## Development setup
+
+You need Node.js 24 or later, npm and Git.
+
+```bash
+npm install
+git config core.hooksPath .githooks   # optional: local checks before pushing or merging to main
+```
+
+There is no compile step. All commands run TypeScript directly through [`tsx`](https://github.com/privatenumber/tsx), and `tsconfig.json` is set to `noEmit`.
+
+| Task | Command |
+| --- | --- |
+| Run the tests | `npm test` |
+| Run one test file | `npx vitest run product-tools/tests/createFeature.test.ts` |
+| Watch mode | `npx vitest` |
+| Type-check | `npx tsc -p tsconfig.json` |
+| Validate events and regenerate the model | `npm run rebuild` |
+
+Main dependencies: [`zod`](https://zod.dev) for event schemas, [`yaml`](https://eemeli.org/yaml/) for reading and writing YAML, and [`vitest`](https://vitest.dev) for tests.
+
+## How it works
+
+Everything follows one pipeline:
+
+```text
+product-events/**/*.yaml
+        │  load and parse                    validation/validateEvents.ts
+        ▼
+  schema check (zod)                         schemas/events.ts
+        │
+        ▼
+  sort by occurred_at, then id
+        │
+        ▼
+  repository rules                           validation/validateEvents.ts
+  (unique ids, references exist, tests resolve in source, concurrency preconditions)
+        │
+        ▼
+  replay into in-memory state                projection/replay.ts
+  (also tracks each entity's revision and last affecting event)
+        │
+        ▼
+  write product-model/                       projection/projectModel.ts, projectDocument.ts
+```
+
+The commands that create events (`commands/*.ts`) all follow the same pattern:
+
+1. Validate the existing event stream and refuse to continue if it is invalid.
+2. Check that the referenced entities exist.
+3. Allocate new IDs from the existing events (`util/ids.ts`).
+4. Write one YAML file per event under `product-events/YYYY/MM/DD/`, using the `wx` flag so an existing file is never overwritten.
+5. Regenerate `product-model/`.
+6. If anything fails, delete the files just written and regenerate again, so the repository is left as it was.
+
+The Git-aware tools build on the same pipeline:
+
+- **Branch delta** (`delta/`) loads the base branch's events with `git ls-tree` and `git show`, works out which events exist only on the current branch, replays both streams, and compares the resulting states. Changes are reported by their *net* effect, so an entity added and then refined on the same branch is reported once, as added.
+- **Work packages** (`work-packages/`) group the net branch delta by feature into implementation slices.
+- **Reconciliation** (`reconciliation/`) replays branch-only events on top of the base branch's latest state and checks each event's concurrency preconditions. Any mismatch is a conflict, and the command exits with a non-zero code.
+
+## Code layout
+
+```text
+product-tools/
+  src/
+    cli/              Thin entry points: parse --flags, call a command, print results. One per npm script.
+    commands/         Command implementations: validate → allocate ids → write events → rebuild.
+      concurrency.ts  Helpers for building concurrency preconditions.
+    schemas/
+      events.ts       Zod schemas for the event envelope and every payload type. Start here.
+    domain/
+      status.ts       Allowed feature and capability statuses.
+    validation/       Loads event files, orders them and enforces repository rules.
+    projection/       Replays events into state and writes product-model/.
+    delta/            Branch-delta calculation, Git access and report rendering.
+    work-packages/    Derives work packages from a branch delta.
+    reconciliation/   Checks branch events against the latest base-branch state.
+    util/             IDs, slugs, file listing, and helpers that add the "generated" header to YAML and Markdown.
+  tests/              Vitest tests, one file per command or area.
+  README.md           Detailed command reference.
+  IMPLEMENTATION_CHECKLIST.md
+```
+
+## The event format
+
+Every event file has the same envelope:
+
+```yaml
+id: EVT-20260601-0037              # EVT-<yyyymmdd>-<sequence>, unique
+type: AcceptanceCriterionChanged   # one of the types in schemas/events.ts
+occurred_at: 2026-06-01T09:26:00.000Z
+actor:
+  type: agent                      # agent | human | system
+  id: requirement_analyst
+source:                            # optional
+  change_proposal_id: CHG-002
+  conversation_id: ...
+metadata:                          # optional
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-027
+        expected_revision: 2
+        expected_last_entity_event_id: EVT-20260601-0030   # optional
+payload:
+  acceptance_criterion_id: AC-027
+  text: Given ...
+```
+
+Things to know:
+
+- **Order** comes from `occurred_at`, then `id` — not from file names or folders.
+- **Entity IDs** (`CAP-001`, `FEAT-014` and so on) are allocated as one more than the highest existing number, zero-padded to three digits. **Event IDs** are numbered per day, padded to four digits.
+- **Revisions** are not stored. Replay works them out: an entity's revision goes up by one for each event that affects it.
+- **History is append-only.** Once an event is on `main`, don't edit or delete it. Add a new event instead.
+
+## Tests
+
+Tests live in `product-tools/tests/` and follow a few conventions:
+
+- **Isolated temporary folders.** Each test creates its own `product-events/` and `product-model/` folders under the system temp directory with `mkdtemp`, and removes them in `afterEach`. Tests never touch the real event store.
+- **Fixed timestamps.** Pass `occurredAt` explicitly so generated IDs and output are predictable.
+- **Real Git where needed.** The branch-delta, reconciliation and work-package tests create throwaway Git repositories and run the CLI through `tsx` as a child process. They are slow, especially on Windows, which is why `vitest.config.ts` sets 60-second test and hook timeouts.
+- **Acceptance-criterion links.** Tests that prove an acceptance criterion carry a comment such as `// AC: AC-020, AC-022` directly above the `it(...)` call. Don't add or edit these by hand; use `npm run create-test` so the matching `TestCreated` events are recorded too.
+
+> **Renaming or deleting a linked test breaks the build.** For every recorded test, validation looks in the test file for exactly one line containing the recorded test name, and expects the `// AC:` comment on the line directly above it. If you rename, delete or duplicate a linked test, or separate it from its comment, `npm run rebuild` will fail until the event history matches. There is currently no `TestChanged` or `TestRemoved` event, so avoid renaming linked tests unless you are also adding that support.
+
+## Common changes
+
+### Adding a new command for an existing event type
+
+1. Add the implementation in `product-tools/src/commands/`, copying the closest existing command.
+2. Add a thin entry point in `product-tools/src/cli/`.
+3. Add the npm script to `package.json`.
+4. Add tests in `product-tools/tests/`.
+5. Document it in `product-tools/README.md`, `AGENTS.md` and, if it's user-facing, `README.md`.
+
+### Adding a new event type
+
+The event type has to be handled at every stage of the pipeline. Using `FeatureChanged` as a model, update:
+
+1. `schemas/events.ts` — the payload schema, the `type` enum in the envelope, and the discriminated union.
+2. `validation/validateEvents.ts` — reference checks, the entity it affects (for concurrency checks), and `summarizeEvents`.
+3. `projection/replay.ts` — how the event changes state, and which entity revision it increases.
+4. `projection/` writers, if the event introduces new fields to show.
+5. `delta/branchDelta.ts` — how the event contributes to net change and change categories.
+6. A command, entry point and npm script, as above.
+7. Tests for validation, replay or projection, and the command.
+8. Documentation: `AGENTS.md` ("Current Event Types in Scope"), `product-tools/README.md`, and `product-tools/IMPLEMENTATION_CHECKLIST.md` if relevant.
+
+A quick way to find every place an existing type is handled:
+
+```bash
+git grep -n '"FeatureChanged"' -- product-tools/src
+```
+
+### Changing what the generated model looks like
+
+Edit the writers in `projection/`. Then run `npm run rebuild` and commit the regenerated `product-model/` with your code change. CI fails if the committed model doesn't match what the tools generate.
+
+## Before you open a pull request
+
+Run:
+
+```bash
+npm test
+npx tsc -p tsconfig.json
+npm run rebuild
+git fetch origin
+npm run reconcile-events -- --base origin/main
+```
+
+Then check that:
+
+- [ ] New product behaviour is recorded as events, and the regenerated `product-model/` is committed.
+- [ ] New tests that prove acceptance criteria are linked with `npm run create-test`.
+- [ ] Documentation is updated (`README.md`, `AGENTS.md`, `product-tools/README.md`) if commands or behaviour changed.
+- [ ] No existing event files on `main` have been edited or deleted.
+
+## Continuous integration
+
+[`.github/workflows/product-model.yml`](.github/workflows/product-model.yml) runs on every pull request and every push to `main`:
+
+1. `npm ci`
+2. `npm test`
+3. `npm run rebuild`
+4. Fails if `product-model/` differs from what is committed.
+5. **Pull requests only:** fetches the target branch and runs `npm run reconcile-events` against it. If that fails, the `branch-delta/` reports are uploaded as a build artifact so you can see the conflict.
+
+The optional local hooks in `.githooks/` run similar checks before you push to, or merge into, `main`. They can be bypassed, so CI is the gate that counts.
+
+## Line endings on Windows
+
+The tools write files with Unix line endings (LF). With `core.autocrlf=true`, Git checks files out with Windows line endings (CRLF), so after a rebuild every generated file can look modified even though nothing has changed. Git normalises line endings when you commit, so this does no harm, but it makes `git status` noisy. To check:
+
+```bash
+git diff --ignore-cr-at-eol --stat   # empty means only line endings differ
+git checkout -- product-model        # restore a clean working tree
+```
+
+## Commit messages
+
+Use a short, imperative subject line ("Add change-feature command", "Raise vitest timeouts") and explain the reason in the body. Where practical, keep product-definition changes (events and the regenerated model) and tooling changes in separate commits.
