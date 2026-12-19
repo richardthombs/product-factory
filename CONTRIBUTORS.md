@@ -16,8 +16,7 @@ Because the repository describes itself, a tooling change usually needs both. If
 You need Node.js 24 or later, npm and Git.
 
 ```bash
-npm install
-git config core.hooksPath .githooks   # optional: local checks before pushing or merging to main
+npm install   # also enables the Git hooks in .githooks/ for this clone
 ```
 
 There is no compile step. All commands run TypeScript directly through [`tsx`](https://github.com/privatenumber/tsx), and `tsconfig.json` is set to `noEmit`.
@@ -90,6 +89,7 @@ product-tools/
     work-packages/    Derives work packages from a branch delta.
     reconciliation/   Checks branch events against the latest base-branch state.
     util/             IDs, slugs, file listing, and helpers that add the "generated" header to YAML and Markdown.
+  scripts/            Repository maintenance scripts (install-git-hooks.mjs, run by npm's prepare step).
   tests/              Vitest tests, one file per command or area.
   README.md           Detailed command reference.
   IMPLEMENTATION_CHECKLIST.md
@@ -201,7 +201,7 @@ Then check that:
 4. Fails if `product-model/` differs from what is committed.
 5. **Pull requests only:** fetches the target branch and runs `npm run reconcile-events` against it. If that fails, the `branch-delta/` reports are uploaded as a build artifact so you can see the conflict.
 
-The optional local hooks in `.githooks/` run similar checks before you push to, or merge into, `main`. They can be bypassed, so CI is the gate that counts.
+The local hooks in `.githooks/` (enabled by `npm install`) run similar checks before you push to, or merge into, `main`, including a check that the committed `product-model/` is up to date. They can be bypassed, so CI is the gate that counts. Hook files must stay executable and keep LF line endings; `.gitattributes` enforces the line endings.
 
 ## Line endings on Windows
 

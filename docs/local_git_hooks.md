@@ -23,7 +23,9 @@ The repository includes two local hook scripts under `.githooks/`:
 
 ## Install
 
-From the repository root, configure Git to use the committed hooks directory:
+The hooks are enabled automatically when you run `npm install`: the npm `prepare` script runs `product-tools/scripts/install-git-hooks.mjs`, which sets this clone's `core.hooksPath` to `.githooks`.
+
+To enable them manually instead, from the repository root:
 
 ```bash
 git config core.hooksPath .githooks
@@ -65,8 +67,11 @@ For pushes to `main`, it runs:
 git fetch <remote> main --quiet
 npm test
 npm run rebuild
+git diff --exit-code --ignore-cr-at-eol HEAD -- product-model
 npm run reconcile-events -- --base <remote>/main
 ```
+
+The `git diff` step fails if rebuilding changed `product-model/` compared with the commit being pushed, meaning the generated model was not committed alongside its events. Line-ending-only differences are ignored.
 
 If any step fails, the push is blocked.
 
@@ -100,8 +105,13 @@ When merging into local `main`, it runs:
 git fetch origin main --quiet
 npm test
 npm run rebuild
+git diff --exit-code --ignore-cr-at-eol -- product-model
 npm run reconcile-events -- --base origin/main
 ```
+
+The `git diff` step compares the rebuilt model with the staged merge result, so it fails if the merge left `product-model/` out of date with the merged events.
+
+`pre-merge-commit` only runs when `git merge` creates a merge commit without conflicts. It does not run for fast-forward merges, for merges where conflicts are resolved and committed manually, or for rebases. `pre-push` still checks those changes when they are pushed to `main`.
 
 If any step fails, the merge commit is blocked.
 
@@ -154,14 +164,15 @@ GIT_MAIN_GATE_REMOTE=<remote>
 ## Important Notes
 
 1. These hooks are local-only.
-2. They are not automatically active until `core.hooksPath` is configured.
-3. They can be bypassed locally, so CI must still enforce:
+2. They are active once `core.hooksPath` is set, which `npm install` does automatically.
+3. The hook files are stored with the executable bit set and, through `.gitattributes`, are always checked out with LF line endings so they run under any `sh`.
+4. They can be bypassed locally (for example with `git push --no-verify`), so CI must still enforce:
 
 ```bash
 npm run reconcile-events -- --base origin/main
 ```
 
-4. The reconciliation command currently behaves as follows:
+5. The reconciliation command currently behaves as follows:
    - clean reconciliation: exits successfully and produces no stdout/stderr or artifacts
    - non-clean reconciliation: exits non-zero, writes a stdout message, and writes reconciliation artifacts under `branch-delta/`
 

@@ -22,7 +22,8 @@
     "set-feature-status": "tsx product-tools/src/cli/set-feature-status.ts",
     "set-capability-status": "tsx product-tools/src/cli/set-capability-status.ts",
     "create-test": "tsx product-tools/src/cli/create-test.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepare": "node product-tools/scripts/install-git-hooks.mjs"
   },
   "dependencies": {
     "yaml": "^2.8.1",

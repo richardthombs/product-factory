@@ -56,13 +56,11 @@ npm run rebuild   # validate all events and regenerate product-model/
 
 > **Windows:** if Git is set to convert line endings (`core.autocrlf=true`), every generated file may show as modified after a rebuild even though nothing has really changed. Check with `git diff --ignore-cr-at-eol --stat`; if that is empty, run `git checkout -- product-model` to tidy up.
 
-### Turn on the local merge checks (optional)
+### Local merge checks
 
-```bash
-git config core.hooksPath .githooks
-```
+`npm install` also switches on the repository's Git hooks for your clone (it sets `core.hooksPath` to `.githooks`). Before you push to, or merge into, `main`, Git will then run the tests, rebuild the model, check that the committed model is up to date, and check for conflicts with the latest `main`. See [`docs/local_git_hooks.md`](docs/local_git_hooks.md).
 
-This makes Git run the tests, a rebuild and a reconciliation check before you push to, or merge into, `main`. See [`docs/local_git_hooks.md`](docs/local_git_hooks.md).
+To switch them off: `git config --unset core.hooksPath`.
 
 ### Explore the current product
 
@@ -152,7 +150,7 @@ product-events/   Event history — the source of truth (product-events/YYYY/MM/
 product-model/    Generated current-state model — read it, never edit it
 product-tools/    TypeScript command-line tools and their tests
 docs/             Design notes, specifications and workflow guides
-.githooks/        Optional local Git hooks that gate pushes and merges to main
+.githooks/        Git hooks that gate pushes and merges to main (enabled by npm install)
 .github/          CI workflow
 ```
 

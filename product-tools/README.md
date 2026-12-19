@@ -24,7 +24,7 @@ Local Git hook setup for gating merges to `main` is documented in:
 
 - `docs/local_git_hooks.md`
 
-Install the committed local hooks with:
+The hooks are enabled automatically by `npm install` (via the npm `prepare` script). To enable them manually:
 
 ```bash
 git config core.hooksPath .githooks

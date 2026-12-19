@@ -69,11 +69,7 @@ npm install
 
 Run this first in a fresh clone. No command works until dependencies are installed (`tsx` and `vitest` will be missing).
 
-Optionally enable the local merge-gating hooks (see `docs/local_git_hooks.md`):
-
-```bash
-git config core.hooksPath .githooks
-```
+`npm install` also enables the local merge-gating hooks by setting `core.hooksPath` to `.githooks` (see `docs/local_git_hooks.md`). Pushes to `main` will then run tests, rebuild, check that `product-model/` is committed and up to date, and reconcile against `origin/main`.
 
 ### Validate current event stream
 
