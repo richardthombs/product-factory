@@ -66,6 +66,14 @@ To switch them off: `git config --unset core.hooksPath`.
 
 Start with [`product-model/project.md`](product-model/project.md), a single readable document showing every capability, feature, requirement, acceptance criterion and test. The YAML files under `product-model/` hold the same information in a machine-friendly form, and `product-model/indexes/` holds summary views such as the traceability matrix.
 
+Or browse it in the review UI:
+
+```bash
+npm run review-ui   # then open http://127.0.0.1:5180/
+```
+
+The review UI builds the model straight from the event files each time the page loads, so it includes events that haven't been rebuilt into `product-model/` yet. The left panel shows the whole hierarchy. Select any item to see, on the right, its details, the full tree below it with complete text, and a changelog of every event that affected it, newest first. Labels such as **Shaping**, **In delivery** and **Untested** explain themselves when you hover over them or tab to them. Use `--port` to change the port and `--events-root` to point at a different events folder. It doesn't update by itself yet, so reload the page to see new events.
+
 ## A worked example
 
 Propose a new feature on a branch, then check it before merging:
@@ -140,6 +148,7 @@ Run from the repository root. Arguments after `--` are passed to the tool.
 | `npm run derive-work-packages -- --base main` | Group the branch delta into implementation work packages |
 | `npm run reconcile-events -- --base main` | Fail if branch events conflict with newer changes on the base |
 | `npm test` | Run the test suite |
+| `npm run review-ui` | Browse the product model in a web browser at `http://127.0.0.1:5180/` |
 
 Full options and examples for each command are in [`product-tools/README.md`](product-tools/README.md). Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` are written to the git-ignored `branch-delta/` folder.
 
@@ -149,6 +158,7 @@ Full options and examples for each command are in [`product-tools/README.md`](pr
 product-events/   Event history — the source of truth (product-events/YYYY/MM/DD/EVT-*.yaml)
 product-model/    Generated current-state model — read it, never edit it
 product-tools/    TypeScript command-line tools and their tests
+product-ui/       Web UI for reviewing the product model (React renderer and local server)
 docs/             Design notes, specifications and workflow guides
 .githooks/        Git hooks that gate pushes and merges to main (enabled by npm install)
 .github/          CI workflow

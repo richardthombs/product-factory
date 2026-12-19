@@ -122,6 +122,14 @@ npm run rebuild
 
 This is the default command to run after proposing a change.
 
+### Browse the product model in a web UI
+
+```bash
+npm run review-ui   # http://127.0.0.1:5180/  (options: --port, --events-root)
+```
+
+Serves a local review UI that projects `product-events/` in memory on every page load, so it reflects events that have not yet been rebuilt. It is for people; agents should keep reading `product-model/` or call `GET /api/projection` for JSON. The renderer in `product-ui/src/renderer/` may import only React and `product-ui/src/contract/`; a test enforces this.
+
 ### Run tests
 
 ```bash

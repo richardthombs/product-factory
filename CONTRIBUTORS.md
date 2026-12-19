@@ -29,7 +29,9 @@ There is no compile step. All commands run TypeScript directly through [`tsx`](h
 | Type-check | `npx tsc -p tsconfig.json` |
 | Validate events and regenerate the model | `npm run rebuild` |
 
-Main dependencies: [`zod`](https://zod.dev) for event schemas, [`yaml`](https://eemeli.org/yaml/) for reading and writing YAML, and [`vitest`](https://vitest.dev) for tests.
+Main dependencies: [`zod`](https://zod.dev) for event schemas, [`yaml`](https://eemeli.org/yaml/) for reading and writing YAML, and [`vitest`](https://vitest.dev) for tests. The review UI uses [React](https://react.dev) 19 and [Vite](https://vite.dev) 7, with [jsdom](https://github.com/jsdom/jsdom) and [Testing Library](https://testing-library.com) for component tests. Vite is pinned to 7 to match Vitest 3, which is also why `@vitejs/plugin-react` is pinned to 5.
+
+To work on the review UI, run `npm run review-ui`. Vite reloads the browser automatically when you edit files under `product-ui/src/`.
 
 ## How it works
 
@@ -93,6 +95,21 @@ product-tools/
   tests/              Vitest tests, one file per command or area.
   README.md           Detailed command reference.
   IMPLEMENTATION_CHECKLIST.md
+
+product-ui/                  The review UI (npm run review-ui).
+  index.html                 Browser page; loads src/client/main.tsx.
+  vite.config.ts             Vite configuration used by the review server.
+  src/
+    contract/
+      projectionViewModel.ts The data contract between server and renderer: a plain, JSON-serialisable,
+                             versioned view of the projected model. No dependencies.
+    renderer/                Reusable React components (.tsx). May import only React, the contract and
+                             each other; a test enforces this so the renderer can move into a larger framework.
+    client/                  Browser entry point: fetches /api/projection and renders it, plus styles.
+    server/                  Node server: validates and replays product-events/ in memory on every request
+                             (never reads product-model/), serves GET /api/projection, and runs Vite in
+                             middleware mode so the API and UI share one port.
+  tests/                     Renderer tests (jsdom), server tests and view-model tests, with a hand-written fixture.
 ```
 
 ## The event format
@@ -130,12 +147,13 @@ Things to know:
 
 ## Tests
 
-Tests live in `product-tools/tests/` and follow a few conventions:
+Tests live in `product-tools/tests/` and `product-ui/tests/`, and follow a few conventions:
 
-- **Isolated temporary folders.** Each test creates its own `product-events/` and `product-model/` folders under the system temp directory with `mkdtemp`, and removes them in `afterEach`. Tests never touch the real event store.
+- **Isolated temporary folders.** Each test creates its own `product-events/` and `product-model/` folders under the system temp directory with `mkdtemp`, and removes them in `afterEach`. Tests never write to the real event store. A few tests *read* it to check that validation and projection agree with the event files; they work out their expected counts from those files (`product-tools/tests/helpers/eventStreamFacts.ts`) so new product events don't break them.
 - **Fixed timestamps.** Pass `occurredAt` explicitly so generated IDs and output are predictable.
 - **Real Git where needed.** The branch-delta, reconciliation and work-package tests create throwaway Git repositories and run the CLI through `tsx` as a child process. They are slow, especially on Windows, which is why `vitest.config.ts` sets 60-second test and hook timeouts.
 - **Acceptance-criterion links.** Tests that prove an acceptance criterion carry a comment such as `// AC: AC-020, AC-022` directly above the `it(...)` call. Don't add or edit these by hand; use `npm run create-test` so the matching `TestCreated` events are recorded too.
+- **UI tests.** React component tests are `.test.tsx` files that start with `// @vitest-environment jsdom` and use Testing Library. They render from the fixture in `product-ui/tests/fixtures/`, not from the server, which proves the renderer needs nothing but the data contract.
 
 > **Renaming or deleting a linked test breaks the build.** For every recorded test, validation looks in the test file for exactly one line containing the recorded test name, and expects the `// AC:` comment on the line directly above it. If you rename, delete or duplicate a linked test, or separate it from its comment, `npm run rebuild` will fail until the event history matches. There is currently no `TestChanged` or `TestRemoved` event, so avoid renaming linked tests unless you are also adding that support.
 
