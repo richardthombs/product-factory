@@ -1,0 +1,17 @@
+id: EVT-20261219-0382
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:50.447Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-107
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-107
+  text: Given a node with a flaky, skipped or running test beneath it, when
+    results are rolled up, then it carries the same Flaky, Skipped or Running
+    label.

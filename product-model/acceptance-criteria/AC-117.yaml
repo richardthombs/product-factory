@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-117
-last_event_id: EVT-20261219-0316
+last_event_id: EVT-20261219-0386
 requirement_id: REQ-049
-revision: 2
+revision: 3
 tests:
   - TEST-115
-text: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified.
+text: Given a test with no result, when it is shown in the review UI, then its test status shows Never run in neutral grey, and so does every node above it whose worst status is Never run.

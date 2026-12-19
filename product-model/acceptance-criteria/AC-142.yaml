@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-142
+last_event_id: EVT-20261219-0378
+requirement_id: REQ-056
+revision: 1
+tests: []
+text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.

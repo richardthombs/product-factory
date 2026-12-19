@@ -543,11 +543,11 @@ capabilities:
               - acceptance_criterion_id: AC-117
                 tests:
                   - TEST-115
-                text: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified.
+                text: Given a test with no result, when it is shown in the review UI, then its test status shows Never run in neutral grey, and so does every node above it whose worst status is Never run.
               - acceptance_criterion_id: AC-118
                 tests:
                   - TEST-116
-                text: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified.
+                text: Given a node with no tests beneath it, when it is shown in the review UI, then its test status shows No tests, distinct from Never run.
               - acceptance_criterion_id: AC-119
                 tests:
                   - TEST-117
@@ -555,7 +555,7 @@ capabilities:
               - acceptance_criterion_id: AC-120
                 tests:
                   - TEST-118
-                text: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage.
+                text: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage.
               - acceptance_criterion_id: AC-121
                 tests:
                   - TEST-119
@@ -570,15 +570,30 @@ capabilities:
               - acceptance_criterion_id: AC-136
                 tests:
                   - TEST-129
-                text: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented.
+                text: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented, followed by its test status.
               - acceptance_criterion_id: AC-137
                 tests:
                   - TEST-130
                 text: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label.
             description: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
             requirement_id: REQ-054
-        status: implemented
-        status_reason: Verified is derived from test results instead of being recorded.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-139
+                tests: []
+                text: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it.
+              - acceptance_criterion_id: AC-140
+                tests: []
+                text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.
+              - acceptance_criterion_id: AC-141
+                tests: []
+                text: Given the product, when the review UI is opened, then the header shows the product's test status.
+              - acceptance_criterion_id: AC-142
+                tests: []
+                text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
+            description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
+            requirement_id: REQ-056
+        status: evolving
+        status_reason: Every node gets a test status rolled up from the tests beneath it.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -770,35 +785,35 @@ capabilities:
               - acceptance_criterion_id: AC-104
                 tests:
                   - TEST-100
-                text: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing.
+                text: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, No tests, Never run, Passed, where a test's own status is its last result, or Never run if it has none.
               - acceptance_criterion_id: AC-105
                 tests:
                   - TEST-101
-                text: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified.
+                text: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests.
               - acceptance_criterion_id: AC-106
                 tests:
                   - TEST-102
                   - TEST-103
-                text: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified.
+                text: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too.
               - acceptance_criterion_id: AC-107
                 tests:
                   - TEST-104
-                text: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky.
+                text: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label.
               - acceptance_criterion_id: AC-108
                 tests:
                   - TEST-105
-                text: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage.
-            description: The system shall roll test results up to acceptance criteria, requirements and features.
+                text: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage.
+            description: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
             requirement_id: REQ-046
           - acceptance_criteria:
               - acceptance_criterion_id: AC-131
                 tests:
                   - TEST-124
-                text: Given an implemented feature whose acceptance criteria are all passing, when results are projected, then the feature is verified, and flagged flaky if any of those results were flaky passes.
+                text: Given an implemented feature whose test status is Passed with no Stale label, when results are projected, then the feature is verified, and flagged flaky if it carries a Flaky label.
               - acceptance_criterion_id: AC-132
                 tests:
                   - TEST-125
-                text: Given an implemented feature with an acceptance criterion that is failing, not yet verified or has no test linked, or with no acceptance criteria, when results are projected, then the feature is not verified.
+                text: Given an implemented feature whose test status is Failed, Incomplete, No tests or Never run, or which carries a Stale label, when results are projected, then the feature is not verified.
               - acceptance_criterion_id: AC-133
                 tests:
                   - TEST-126
@@ -807,10 +822,16 @@ capabilities:
                 tests:
                   - TEST-127
                 text: Given test results, when npm run test-results is run, then it reports how many implemented features are verified.
-            description: The system shall derive that a feature is verified when its recorded status is implemented, it has at least one acceptance criterion, and every one of its acceptance criteria is passing.
+            description: The system shall derive that a feature is verified when its recorded status is implemented, its test status is Passed, and it carries no Stale label.
             requirement_id: REQ-053
-        status: implemented
-        status_reason: Verified is derived from test results instead of being recorded.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-138
+                tests: []
+                text: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
+            description: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
+            requirement_id: REQ-055
+        status: evolving
+        status_reason: Every node gets a test status rolled up from the tests beneath it.
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -848,7 +869,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 493
-  last_event_id: EVT-20261219-0367
-  last_occurred_at: 2026-12-19T19:59:39.419Z
+  event_count: 515
+  last_event_id: EVT-20261219-0389
+  last_occurred_at: 2026-12-19T20:23:59.537Z
   test_count: 130

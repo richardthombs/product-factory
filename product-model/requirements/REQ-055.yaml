@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-138
+description: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
+feature_id: FEAT-025
+id: REQ-055
+last_event_id: EVT-20261219-0372
+revision: 2

@@ -1,0 +1,16 @@
+id: EVT-20261219-0380
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:47.941Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-105
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-105
+  text: Given a node with no tests anywhere beneath it, when results are rolled
+    up, then its test status is No tests.

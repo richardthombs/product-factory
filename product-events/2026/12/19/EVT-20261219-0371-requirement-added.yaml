@@ -1,0 +1,17 @@
+id: EVT-20261219-0371
+type: RequirementAdded
+occurred_at: 2026-12-19T20:23:22.613Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 10
+payload:
+  requirement_id: REQ-055
+  feature_id: FEAT-025
+  description: The system shall leave deprecated features and deprecated
+    capabilities out of the test status of the nodes above them.

@@ -7,8 +7,8 @@ acceptance_criterion_ids:
   - AC-106
   - AC-107
   - AC-108
-description: The system shall roll test results up to acceptance criteria, requirements and features.
+description: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
 feature_id: FEAT-025
 id: REQ-046
-last_event_id: EVT-20261219-0177
-revision: 6
+last_event_id: EVT-20261219-0370
+revision: 7

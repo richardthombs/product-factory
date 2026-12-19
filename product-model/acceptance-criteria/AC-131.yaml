@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-131
-last_event_id: EVT-20261219-0357
+last_event_id: EVT-20261219-0384
 requirement_id: REQ-053
-revision: 2
+revision: 3
 tests:
   - TEST-124
-text: Given an implemented feature whose acceptance criteria are all passing, when results are projected, then the feature is verified, and flagged flaky if any of those results were flaky passes.
+text: Given an implemented feature whose test status is Passed with no Stale label, when results are projected, then the feature is verified, and flagged flaky if it carries a Flaky label.

@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-108
-last_event_id: EVT-20261219-0305
+last_event_id: EVT-20261219-0383
 requirement_id: REQ-046
-revision: 2
+revision: 3
 tests:
   - TEST-105
-text: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage.
+text: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage.

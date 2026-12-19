@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-132
-last_event_id: EVT-20261219-0358
+last_event_id: EVT-20261219-0385
 requirement_id: REQ-053
-revision: 2
+revision: 3
 tests:
   - TEST-125
-text: Given an implemented feature with an acceptance criterion that is failing, not yet verified or has no test linked, or with no acceptance criteria, when results are projected, then the feature is not verified.
+text: Given an implemented feature whose test status is Failed, Incomplete, No tests or Never run, or which carries a Stale label, when results are projected, then the feature is not verified.

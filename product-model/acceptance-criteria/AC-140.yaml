@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-140
+last_event_id: EVT-20261219-0376
+requirement_id: REQ-056
+revision: 1
+tests: []
+text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.

@@ -6,8 +6,8 @@ acceptance_criterion_ids:
   - AC-132
   - AC-133
   - AC-134
-description: The system shall derive that a feature is verified when its recorded status is implemented, it has at least one acceptance criterion, and every one of its acceptance criteria is passing.
+description: The system shall derive that a feature is verified when its recorded status is implemented, its test status is Passed, and it carries no Stale label.
 feature_id: FEAT-025
 id: REQ-053
-last_event_id: EVT-20261219-0347
-revision: 5
+last_event_id: EVT-20261219-0373
+revision: 6

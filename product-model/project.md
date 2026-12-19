@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 4
 - Features: 28
-- Requirements: 54
-- Acceptance Criteria: 137
+- Requirements: 56
+- Acceptance Criteria: 142
 - Tests: 130
-- Projected from events: 493
-- Last event: EVT-20261219-0367 @ 2026-12-19T19:59:39.419Z
+- Projected from events: 515
+- Last event: EVT-20261219-0389 @ 2026-12-19T20:23:59.537Z
 
 # Capabilities
 
@@ -343,10 +343,10 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (implemented)
+### FEAT-027 — Show test results in the review UI (evolving)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: Verified is derived from test results instead of being recorded.
+Status reason: Every node gets a test status rolled up from the tests beneath it.
 
 
 Requirements:
@@ -363,17 +363,24 @@ Requirements:
 
 - **REQ-049**: The review UI shall never show a missing result as a pass or a failure.
   - Acceptance criteria:
-    - **AC-117**: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified. `TEST-115`.
-    - **AC-118**: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified. `TEST-116`.
+    - **AC-117**: Given a test with no result, when it is shown in the review UI, then its test status shows Never run in neutral grey, and so does every node above it whose worst status is Never run. `TEST-115`.
+    - **AC-118**: Given a node with no tests beneath it, when it is shown in the review UI, then its test status shows No tests, distinct from Never run. `TEST-116`.
     - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting. `TEST-117`.
-    - **AC-120**: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage. `TEST-118`.
+    - **AC-120**: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage. `TEST-118`.
     - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids. `TEST-119`.
 
 - **REQ-054**: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
   - Acceptance criteria:
     - **AC-135**: Given a verified feature, when it is shown in the review UI, then its status pill reads Verified with a tooltip saying it is implemented and all of its acceptance criteria are passing, and its details also show its recorded status, Implemented. `TEST-128`.
-    - **AC-136**: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented. `TEST-129`.
+    - **AC-136**: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented, followed by its test status. `TEST-129`.
     - **AC-137**: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label. `TEST-130`.
+
+- **REQ-056**: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
+  - Acceptance criteria:
+    - **AC-139**: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it.
+    - **AC-140**: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.
+    - **AC-141**: Given the product, when the review UI is opened, then the header shows the product's test status.
+    - **AC-142**: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
 
 ## CAP-004 — Verify product behaviour with test results (partially_delivered)
 
@@ -469,10 +476,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (implemented)
+### FEAT-025 — Project test results (evolving)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Verified is derived from test results instead of being recorded.
+Status reason: Every node gets a test status rolled up from the tests beneath it.
 
 
 Requirements:
@@ -494,20 +501,24 @@ Requirements:
     - **AC-102**: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete. `TEST-098`.
     - **AC-103**: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running. `TEST-099`.
 
-- **REQ-046**: The system shall roll test results up to acceptance criteria, requirements and features.
+- **REQ-046**: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
   - Acceptance criteria:
-    - **AC-104**: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing. `TEST-100`.
-    - **AC-105**: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified. `TEST-101`.
-    - **AC-106**: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified. `TEST-102`, `TEST-103`.
-    - **AC-107**: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky. `TEST-104`.
-    - **AC-108**: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage. `TEST-105`.
+    - **AC-104**: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, No tests, Never run, Passed, where a test's own status is its last result, or Never run if it has none. `TEST-100`.
+    - **AC-105**: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests. `TEST-101`.
+    - **AC-106**: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too. `TEST-102`, `TEST-103`.
+    - **AC-107**: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label. `TEST-104`.
+    - **AC-108**: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage. `TEST-105`.
 
-- **REQ-053**: The system shall derive that a feature is verified when its recorded status is implemented, it has at least one acceptance criterion, and every one of its acceptance criteria is passing.
+- **REQ-053**: The system shall derive that a feature is verified when its recorded status is implemented, its test status is Passed, and it carries no Stale label.
   - Acceptance criteria:
-    - **AC-131**: Given an implemented feature whose acceptance criteria are all passing, when results are projected, then the feature is verified, and flagged flaky if any of those results were flaky passes. `TEST-124`.
-    - **AC-132**: Given an implemented feature with an acceptance criterion that is failing, not yet verified or has no test linked, or with no acceptance criteria, when results are projected, then the feature is not verified. `TEST-125`.
+    - **AC-131**: Given an implemented feature whose test status is Passed with no Stale label, when results are projected, then the feature is verified, and flagged flaky if it carries a Flaky label. `TEST-124`.
+    - **AC-132**: Given an implemented feature whose test status is Failed, Incomplete, No tests or Never run, or which carries a Stale label, when results are projected, then the feature is not verified. `TEST-125`.
     - **AC-133**: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified. `TEST-126`.
     - **AC-134**: Given test results, when npm run test-results is run, then it reports how many implemented features are verified. `TEST-127`.
+
+- **REQ-055**: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
+  - Acceptance criteria:
+    - **AC-138**: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
 
 ### FEAT-026 — Compact old test runs (deprecated)
 

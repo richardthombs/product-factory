@@ -2,10 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-106
-last_event_id: EVT-20261219-0303
+last_event_id: EVT-20261219-0381
 requirement_id: REQ-046
-revision: 3
+revision: 4
 tests:
   - TEST-102
   - TEST-103
-text: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified.
+text: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too.

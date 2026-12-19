@@ -1,0 +1,16 @@
+id: EVT-20261219-0387
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:56.903Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-118
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-118
+  text: Given a node with no tests beneath it, when it is shown in the review UI,
+    then its test status shows No tests, distinct from Never run.

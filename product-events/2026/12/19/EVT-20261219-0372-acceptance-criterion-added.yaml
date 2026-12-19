@@ -1,0 +1,18 @@
+id: EVT-20261219-0372
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T20:23:22.613Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-055
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-138
+  requirement_id: REQ-055
+  text: Given a capability with a deprecated feature whose tests are failing, when
+    results are rolled up, then neither the capability's nor the product's test
+    status is affected by that feature.

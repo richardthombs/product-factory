@@ -1,0 +1,17 @@
+id: EVT-20261219-0370
+type: RequirementChanged
+occurred_at: 2026-12-19T20:23:21.307Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-046
+        expected_revision: 6
+payload:
+  requirement_id: REQ-046
+  description: The system shall give every node in the product tree (test,
+    acceptance criterion, requirement, feature, capability and product) a test
+    status that is worked out from the tests beneath it and never recorded.

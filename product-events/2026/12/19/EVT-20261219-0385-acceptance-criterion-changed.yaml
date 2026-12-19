@@ -1,0 +1,17 @@
+id: EVT-20261219-0385
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:54.351Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-132
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-132
+  text: Given an implemented feature whose test status is Failed, Incomplete, No
+    tests or Never run, or which carries a Stale label, when results are
+    projected, then the feature is not verified.

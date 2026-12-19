@@ -1,0 +1,17 @@
+id: EVT-20261219-0388
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:58.230Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-120
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-120
+  text: Given a requirement, feature, capability or the product, when it is shown
+    in the review UI, then it shows how many of its acceptance criteria have
+    each test status, not a single percentage.

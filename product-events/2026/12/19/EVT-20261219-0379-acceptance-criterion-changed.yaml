@@ -1,0 +1,18 @@
+id: EVT-20261219-0379
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:46.673Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-104
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-104
+  text: Given a node with tests beneath it, when results are rolled up, then its
+    test status is the worst status among its children, in the order Failed,
+    Incomplete, No tests, Never run, Passed, where a test's own status is its
+    last result, or Never run if it has none.

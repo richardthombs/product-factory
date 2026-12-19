@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-139
+  - AC-140
+  - AC-141
+  - AC-142
+description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
+feature_id: FEAT-027
+id: REQ-056
+last_event_id: EVT-20261219-0378
+revision: 5

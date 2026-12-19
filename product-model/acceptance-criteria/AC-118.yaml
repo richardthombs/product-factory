@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-118
-last_event_id: EVT-20261219-0317
+last_event_id: EVT-20261219-0387
 requirement_id: REQ-049
-revision: 2
+revision: 3
 tests:
   - TEST-116
-text: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified.
+text: Given a node with no tests beneath it, when it is shown in the review UI, then its test status shows No tests, distinct from Never run.

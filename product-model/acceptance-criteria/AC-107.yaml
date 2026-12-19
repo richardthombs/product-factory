@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-107
-last_event_id: EVT-20261219-0304
+last_event_id: EVT-20261219-0382
 requirement_id: REQ-046
-revision: 2
+revision: 3
 tests:
   - TEST-104
-text: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky.
+text: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label.

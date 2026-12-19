@@ -1,0 +1,17 @@
+id: EVT-20261219-0377
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T20:23:25.175Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-056
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-141
+  requirement_id: REQ-056
+  text: Given the product, when the review UI is opened, then the header shows the
+    product's test status.

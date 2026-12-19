@@ -1,0 +1,17 @@
+id: EVT-20261219-0386
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:55.608Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-117
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-117
+  text: Given a test with no result, when it is shown in the review UI, then its
+    test status shows Never run in neutral grey, and so does every node above it
+    whose worst status is Never run.

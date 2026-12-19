@@ -1,0 +1,18 @@
+id: EVT-20261219-0381
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T20:23:49.193Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-106
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-106
+  text: Given a test whose last result came from a commit before its acceptance
+    criterion last changed, when results are rolled up, then the test keeps its
+    status and is labelled Stale, and every node above it carries the Stale
+    label too.
