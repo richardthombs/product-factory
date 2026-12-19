@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-133
+description: Project an evolving feature whose acceptance criteria all pass; it is not verified.
+id: TEST-126
+last_event_id: EVT-20261219-0359
+revision: 1

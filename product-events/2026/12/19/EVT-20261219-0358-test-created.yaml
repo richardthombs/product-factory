@@ -1,0 +1,18 @@
+id: EVT-20261219-0358
+type: TestCreated
+occurred_at: 2026-12-19T19:59:27.006Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-132
+        expected_revision: 1
+payload:
+  test_id: TEST-125
+  acceptance_criterion_id: AC-132
+  description: Project implemented features with an untested acceptance criterion,
+    a test that has never run, a failing test, and no acceptance criteria at
+    all; none is verified, while the same feature with everything passing is.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0360
+type: TestCreated
+occurred_at: 2026-12-19T19:59:29.597Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-134
+        expected_revision: 1
+payload:
+  test_id: TEST-127
+  acceptance_criterion_id: AC-134
+  description: Run npm run test-results with one implemented feature whose tests
+    all pass; it reports 1 of 1 implemented features verified.

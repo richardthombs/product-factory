@@ -1,0 +1,16 @@
+id: EVT-20261219-0365
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T19:59:36.925Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 8
+payload:
+  feature_id: FEAT-025
+  status: implemented
+  reason: Verified is derived from test results instead of being recorded.

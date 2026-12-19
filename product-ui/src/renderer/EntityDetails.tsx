@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ChangeView, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
-import { ResultBadge, TestResultSummary, VerificationBadge, VerificationCounts, formatAge } from "./TestResults.js";
+import { FlakyBadge, TestResultSummary, VerificationBadge, VerificationCounts, formatAge } from "./TestResults.js";
 import {
   childrenOf,
   ENTITY_KIND_LABELS,
@@ -51,8 +51,14 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         {entity.kind === "capability" || entity.kind === "feature" ? (
           <>
             <Fact label="Status">
-              <StatusBadge status={entity.status} description={statusDescription(entity, projection)} />
+              <StatusBadge status={entityStatus(entity) ?? entity.status} description={statusDescription(entity, projection)} />
+              {entity.kind === "feature" && entity.verifiedFlaky ? <> <FlakyBadge /></> : null}
             </Fact>
+            {entity.kind === "feature" && entity.verified ? (
+              <Fact label="Recorded status">
+                <StatusBadge status={entity.status} description={projection.glossary?.featureStatuses[entity.status] ?? null} />
+              </Fact>
+            ) : null}
             {entity.statusReason ? <Fact label="Status reason">{entity.statusReason}</Fact> : null}
           </>
         ) : null}
@@ -164,6 +170,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
               <>
                 {" "}
                 <StatusBadge status={status} description={statusDescription(entity, projection)} />
+                {entity.kind === "feature" && entity.verifiedFlaky ? <> <FlakyBadge /></> : null}
               </>
             ) : null}
           </Heading>

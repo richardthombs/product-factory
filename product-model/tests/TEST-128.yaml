@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-135
+description: Show a verified feature in the review UI; its pill reads Verified with the verified explanation as its tooltip, and its details also show the recorded status Implemented.
+id: TEST-128
+last_event_id: EVT-20261219-0361
+revision: 1

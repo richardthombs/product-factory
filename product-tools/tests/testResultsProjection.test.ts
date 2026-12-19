@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, rmSync, utimesSync, writeFileSync } from "node
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import YAML from "yaml";
 import { afterEach, describe, expect, it } from "vitest";
 import { changeAcceptanceCriterion } from "../src/commands/changeAcceptanceCriterion.js";
 import { createCapability } from "../src/commands/createCapability.js";
@@ -10,6 +11,7 @@ import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
 import { createRequirement } from "../src/commands/createRequirement.js";
 import { createTest } from "../src/commands/createTest.js";
+import { setFeatureStatus } from "../src/commands/setFeatureStatus.js";
 import { replayEvents } from "../src/projection/replay.js";
 import { createGitFacts, type GitFacts } from "../src/testResults/gitFacts.js";
 import { projectTestResults, type ProjectTestResultsOptions } from "../src/testResults/projectResults.js";
@@ -372,5 +374,83 @@ describe("test results projection", () => {
     expect(results.requirements.get("REQ-001")).toEqual({ passing: 1, failing: 1, notVerified: 0, noTest: 1 });
     expect(results.requirements.get("REQ-002")).toEqual({ passing: 0, failing: 0, notVerified: 1, noTest: 0 });
     expect(results.features.get("FEAT-001")).toEqual({ passing: 1, failing: 1, notVerified: 1, noTest: 1 });
+  });
+
+  describe("derived verified status", () => {
+    /** Re-reads the event store after commands have changed it. */
+    async function refreshed(store: Awaited<ReturnType<typeof modelStore>>) {
+      const validation = await validateEvents(store.eventsRoot);
+      expect(validation.errors).toEqual([]);
+      return { ...store, validation, state: replayEvents(validation.events) };
+    }
+
+    /** Gives AC-003 a test, so every acceptance criterion of FEAT-001 has one, and records FEAT-001 with a status. */
+    async function fullyTestedFeature(status: "implemented" | "evolving") {
+      const store = await modelStore();
+      await createTest({ acceptanceCriterionId: "AC-003", description: "S5", occurredAt: "2026-06-01T09:05:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
+      await setFeatureStatus({ featureId: "FEAT-001", status, occurredAt: "2026-06-01T09:06:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
+      return refreshed(store);
+    }
+
+    const allTests = ["TEST-001", "TEST-002", "TEST-003", "TEST-004", "TEST-005"];
+
+    it("marks an implemented feature whose acceptance criteria all pass as verified, and flags flaky passes [TEST-124]", async () => {
+      const store = await fullyTestedFeature("implemented");
+      writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]));
+      expect((await project(store)).featureVerification.get("FEAT-001")).toEqual({ verified: true, flaky: false });
+
+      writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-002", "passed", { flaky: true }]]);
+      expect((await project(store)).featureVerification.get("FEAT-001")).toEqual({ verified: true, flaky: true });
+    });
+
+    it("does not mark an implemented feature verified while any acceptance criterion is failing, not yet verified or untested, or when it has none [TEST-125]", async () => {
+      // AC-003 has no test linked.
+      const untested = await modelStore();
+      await setFeatureStatus({ featureId: "FEAT-001", status: "implemented", occurredAt: "2026-06-01T09:06:00.000Z", eventsRoot: untested.eventsRoot, modelRoot: untested.modelRoot });
+      const untestedStore = await refreshed(untested);
+      writeRun(untestedStore.testEventsDir, "run-1", "2026-06-02T09:00:00Z", ["TEST-001", "TEST-002", "TEST-003", "TEST-004"].map((id) => [id, "passed"]));
+      expect((await project(untestedStore)).featureVerification.get("FEAT-001")?.verified).toBe(false);
+
+      const store = await fullyTestedFeature("implemented");
+      // TEST-005 has never run: not yet verified.
+      writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", ["TEST-001", "TEST-002", "TEST-003", "TEST-004"].map((id) => [id, "passed"]));
+      expect((await project(store)).featureVerification.get("FEAT-001")?.verified).toBe(false);
+      // Everything passes: verified. Then one fails: no longer verified.
+      writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-005", "passed"]]);
+      expect((await project(store)).featureVerification.get("FEAT-001")?.verified).toBe(true);
+      writeRun(store.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-004", "failed"]]);
+      expect((await project(store)).featureVerification.get("FEAT-001")?.verified).toBe(false);
+
+      // A feature with no acceptance criteria at all.
+      const empty = await modelStore();
+      writeFileSync(
+        path.join(empty.eventsRoot, "2026", "06", "01", "EVT-20260601-0099-feature-added.yaml"),
+        YAML.stringify({ id: "EVT-20260601-0099", type: "FeatureAdded", occurred_at: "2026-06-01T09:07:00.000Z", actor: { type: "agent", id: "t" }, payload: { feature_id: "FEAT-002", capability_id: "CAP-001", name: "Empty", description: "No requirements." } }),
+      );
+      await setFeatureStatus({ featureId: "FEAT-002", status: "implemented", occurredAt: "2026-06-01T09:08:00.000Z", eventsRoot: empty.eventsRoot, modelRoot: empty.modelRoot });
+      expect((await project(await refreshed(empty))).featureVerification.get("FEAT-002")).toEqual({ verified: false, flaky: false });
+    });
+
+    it("never marks a feature verified unless its recorded status is implemented [TEST-126]", async () => {
+      const store = await fullyTestedFeature("evolving");
+      writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]));
+
+      const results = await project(store);
+      expect(results.features.get("FEAT-001")).toEqual({ passing: 4, failing: 0, notVerified: 0, noTest: 0 });
+      expect(results.featureVerification.get("FEAT-001")?.verified).toBe(false);
+    });
+
+    it("reports how many implemented features are verified in npm run test-results [TEST-127]", async () => {
+      const store = await fullyTestedFeature("implemented");
+      writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]));
+      const repoRoot = path.resolve(import.meta.dirname, "..", "..");
+      const cli = spawnSync(
+        process.execPath,
+        ["--import", "tsx", "product-tools/src/cli/test-results.ts", "--events-root", store.eventsRoot, "--test-events-dir", store.testEventsDir],
+        { cwd: repoRoot, encoding: "utf8" },
+      );
+      expect(cli.status, cli.stderr).toBe(0);
+      expect(cli.stdout).toContain("- features: 1 of 1 implemented feature(s) verified");
+    });
   });
 });

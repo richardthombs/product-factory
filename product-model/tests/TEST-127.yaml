@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-134
+description: Run npm run test-results with one implemented feature whose tests all pass; it reports 1 of 1 implemented features verified.
+id: TEST-127
+last_event_id: EVT-20261219-0360
+revision: 1

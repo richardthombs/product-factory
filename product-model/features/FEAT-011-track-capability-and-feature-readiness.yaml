@@ -4,11 +4,11 @@
 capability_id: CAP-001
 description: Represents capability and feature status transitions for planning and delivery workflow.
 id: FEAT-011
-last_event_id: EVT-20261219-0352
+last_event_id: EVT-20261219-0364
 name: Track capability and feature readiness
 requirement_ids:
   - REQ-011
   - REQ-052
-revision: 4
-status: evolving
-status_reason: Verified becomes a status derived from test results instead of a recorded one.
+revision: 5
+status: implemented
+status_reason: Verified is derived from test results instead of being recorded.

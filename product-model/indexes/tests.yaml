@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 121
+test_count: 130
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -507,3 +507,30 @@ tests:
   - acceptance_criterion_id: AC-123
     description: Delete run files one at a time; each test's last result and last pass fall back to the remaining runs, and to never run when none remain.
     id: TEST-121
+  - acceptance_criterion_id: AC-129
+    description: Run set-feature-status with status verified; it fails with an explanation pointing to implemented, and no event file is written.
+    id: TEST-122
+  - acceptance_criterion_id: AC-130
+    description: Validate a hand-written FeatureStatusChanged event with status verified; validation reports an invalid status.
+    id: TEST-123
+  - acceptance_criterion_id: AC-131
+    description: Project an implemented feature whose tests all pass; it is verified, and becomes verified and flaky after one test passes only on retry.
+    id: TEST-124
+  - acceptance_criterion_id: AC-132
+    description: Project implemented features with an untested acceptance criterion, a test that has never run, a failing test, and no acceptance criteria at all; none is verified, while the same feature with everything passing is.
+    id: TEST-125
+  - acceptance_criterion_id: AC-133
+    description: Project an evolving feature whose acceptance criteria all pass; it is not verified.
+    id: TEST-126
+  - acceptance_criterion_id: AC-134
+    description: Run npm run test-results with one implemented feature whose tests all pass; it reports 1 of 1 implemented features verified.
+    id: TEST-127
+  - acceptance_criterion_id: AC-135
+    description: Show a verified feature in the review UI; its pill reads Verified with the verified explanation as its tooltip, and its details also show the recorded status Implemented.
+    id: TEST-128
+  - acceptance_criterion_id: AC-136
+    description: Show an implemented feature that is not verified; its pill and status read Implemented and no separate recorded status is shown.
+    id: TEST-129
+  - acceptance_criterion_id: AC-137
+    description: Show a verified feature with a flaky pass; Verified appears with a Flaky label and its tooltip, and the label disappears when no pass was flaky.
+    id: TEST-130

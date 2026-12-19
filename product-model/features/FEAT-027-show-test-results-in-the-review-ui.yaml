@@ -4,12 +4,12 @@
 capability_id: CAP-003
 description: Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
 id: FEAT-027
-last_event_id: EVT-20261219-0354
+last_event_id: EVT-20261219-0366
 name: Show test results in the review UI
 requirement_ids:
   - REQ-048
   - REQ-049
   - REQ-054
-revision: 7
-status: evolving
-status_reason: Verified becomes a status derived from test results instead of a recorded one.
+revision: 8
+status: implemented
+status_reason: Verified is derived from test results instead of being recorded.

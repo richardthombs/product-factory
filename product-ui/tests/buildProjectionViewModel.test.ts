@@ -113,7 +113,8 @@ describe("buildProjectionViewModel", () => {
     const { glossary } = buildProjectionViewModel(replayEvents(events), events);
 
     expect(Object.keys(glossary.capabilityStatuses).sort()).toEqual([...CAPABILITY_STATUSES].sort());
-    expect(Object.keys(glossary.featureStatuses).sort()).toEqual([...FEATURE_STATUSES].sort());
+    // Every recorded feature status, plus "verified", which is shown but never recorded.
+    expect(Object.keys(glossary.featureStatuses).sort()).toEqual([...FEATURE_STATUSES, "verified"].sort());
     for (const description of [...Object.values(glossary.capabilityStatuses), ...Object.values(glossary.featureStatuses)]) {
       expect(description.trim().length).toBeGreaterThan(10);
     }

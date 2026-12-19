@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-136
+description: Show an implemented feature that is not verified; its pill and status read Implemented and no separate recorded status is shown.
+id: TEST-129
+last_event_id: EVT-20261219-0362
+revision: 1

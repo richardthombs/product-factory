@@ -1,0 +1,17 @@
+id: EVT-20261219-0362
+type: TestCreated
+occurred_at: 2026-12-19T19:59:32.619Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-136
+        expected_revision: 1
+payload:
+  test_id: TEST-129
+  acceptance_criterion_id: AC-136
+  description: Show an implemented feature that is not verified; its pill and
+    status read Implemented and no separate recorded status is shown.

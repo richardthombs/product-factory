@@ -11,7 +11,7 @@ capabilities:
     status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
   - capability_id: CAP-004
     status: partially_delivered
-    status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, Rust and JUnit reporting are still being defined.
+    status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -46,8 +46,8 @@ features:
     status: active
   - capability_id: CAP-001
     feature_id: FEAT-011
-    status: evolving
-    status_reason: Verified becomes a status derived from test results instead of a recorded one.
+    status: implemented
+    status_reason: Verified is derived from test results instead of being recorded.
   - capability_id: CAP-002
     feature_id: FEAT-012
     status: active
@@ -99,8 +99,8 @@ features:
     status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
   - capability_id: CAP-004
     feature_id: FEAT-025
-    status: evolving
-    status_reason: Verified becomes a status derived from test results instead of a recorded one.
+    status: implemented
+    status_reason: Verified is derived from test results instead of being recorded.
   - capability_id: CAP-004
     deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
     feature_id: FEAT-026
@@ -108,8 +108,8 @@ features:
     status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
   - capability_id: CAP-003
     feature_id: FEAT-027
-    status: evolving
-    status_reason: Verified becomes a status derived from test results instead of a recorded one.
+    status: implemented
+    status_reason: Verified is derived from test results instead of being recorded.
   - capability_id: CAP-004
     feature_id: FEAT-028
     status: defining

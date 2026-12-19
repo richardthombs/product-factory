@@ -257,5 +257,54 @@ describe("test results in the review UI", () => {
     expect(orphan.textContent).toContain("Failed");
     expect(orphan.textContent).toContain("boom");
   });
-});
 
+  describe("derived verified status", () => {
+    const VERIFIED_MEANING = "Implemented, and every one of its acceptance criteria is passing according to the latest test results.";
+
+    function projectionWithFeature(options: { verified: boolean; flaky?: boolean }): ProjectionViewModel {
+      const projection = projectionWithResults();
+      projection.glossary.featureStatuses.implemented = "Built, with test scenarios for its acceptance criteria.";
+      projection.glossary.featureStatuses.verified = VERIFIED_MEANING;
+      const feature = projection.capabilities[0].features[0];
+      feature.status = "implemented";
+      feature.verified = options.verified;
+      feature.verifiedFlaky = options.flaky ?? false;
+      return projection;
+    }
+
+    function featureStatusPill(): Element {
+      const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
+      return row.querySelector(".pf-badge--status")!;
+    }
+
+    it("shows a verified feature as Verified with an explanation, and still shows its recorded status [TEST-128]", () => {
+      const details = renderAndSelect(projectionWithFeature({ verified: true }), "FEAT-001");
+
+      expect(visibleText(featureStatusPill())).toBe("Verified");
+      expect(tooltipOf(featureStatusPill())).toBe(VERIFIED_MEANING);
+      expect(visibleText(fact(details, "Status"))).toBe("Verified");
+      expect(visibleText(fact(details, "Recorded status"))).toBe("Implemented");
+    });
+
+    it("shows an implemented feature that is not verified as Implemented [TEST-129]", () => {
+      const details = renderAndSelect(projectionWithFeature({ verified: false }), "FEAT-001");
+
+      expect(visibleText(featureStatusPill())).toBe("Implemented");
+      expect(visibleText(fact(details, "Status"))).toBe("Implemented");
+      expect(within(details).queryByText("Recorded status")).toBeNull();
+    });
+
+    it("shows a Flaky label next to Verified when a verified feature relies on a flaky pass [TEST-130]", () => {
+      const details = renderAndSelect(projectionWithFeature({ verified: true, flaky: true }), "FEAT-001");
+
+      const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
+      expect(row.querySelector('[data-flag="flaky"]')).not.toBeNull();
+      expect(visibleText(fact(details, "Status"))).toBe("Verified Flaky");
+      expect(tooltipOf(fact(details, "Status").querySelector('[data-flag="flaky"]')!)).toBe(TEST_RESULT_DESCRIPTIONS.flaky);
+
+      cleanup();
+      renderAndSelect(projectionWithFeature({ verified: true }), "FEAT-001");
+      expect(document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row [data-flag="flaky"]')).toBeNull();
+    });
+  });
+});

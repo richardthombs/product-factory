@@ -76,6 +76,11 @@ export function ResultBadge({ results }: { results: TestResultsView }) {
   );
 }
 
+/** Warns that a verified feature relies on at least one flaky pass. */
+export function FlakyBadge() {
+  return <FlagPill kind="flaky" />;
+}
+
 type FlagKind = "flaky" | "stale" | "skipped" | "running" | "dirty" | "otherBranch";
 
 function FlagPill({ kind, label }: { kind: FlagKind; label?: string }) {

@@ -47,5 +47,5 @@ capabilities:
       - FEAT-026
       - FEAT-028
     status: partially_delivered
-    status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, Rust and JUnit reporting are still being defined.
+    status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
 product_id: PROD-001

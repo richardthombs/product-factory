@@ -44,6 +44,10 @@ async function main(): Promise<void> {
       `${countAcceptanceCriteria("not_verified")} not yet verified, ${countAcceptanceCriteria("no_test")} with no test linked`,
   );
 
+  const implemented = [...state.features.values()].filter((feature) => feature.status === "implemented");
+  const verified = implemented.filter((feature) => results.featureVerification.get(feature.id)?.verified);
+  console.log(`- features: ${verified.length} of ${implemented.length} implemented feature(s) verified`);
+
   const failing = tests.filter((test) => test.lastResult?.status === "failed" || test.lastResult?.status === "incomplete");
   for (const test of failing) {
     console.log(`- ${test.lastResult?.status}: ${test.testId} since ${test.failingSince}: ${test.lastResult?.message ?? ""}`);

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-129
+description: Run set-feature-status with status verified; it fails with an explanation pointing to implemented, and no event file is written.
+id: TEST-122
+last_event_id: EVT-20261219-0355
+revision: 1

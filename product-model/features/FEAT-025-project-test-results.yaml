@@ -4,13 +4,13 @@
 capability_id: CAP-004
 description: Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
 id: FEAT-025
-last_event_id: EVT-20261219-0353
+last_event_id: EVT-20261219-0365
 name: Project test results
 requirement_ids:
   - REQ-044
   - REQ-045
   - REQ-046
   - REQ-053
-revision: 8
-status: evolving
-status_reason: Verified becomes a status derived from test results instead of a recorded one.
+revision: 9
+status: implemented
+status_reason: Verified is derived from test results instead of being recorded.

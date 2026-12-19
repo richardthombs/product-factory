@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-136
-last_event_id: EVT-20261219-0350
+last_event_id: EVT-20261219-0362
 requirement_id: REQ-054
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-129
 text: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented.

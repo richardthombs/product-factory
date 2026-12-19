@@ -1,0 +1,18 @@
+id: EVT-20261219-0361
+type: TestCreated
+occurred_at: 2026-12-19T19:59:31.197Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-135
+        expected_revision: 1
+payload:
+  test_id: TEST-128
+  acceptance_criterion_id: AC-135
+  description: Show a verified feature in the review UI; its pill reads Verified
+    with the verified explanation as its tooltip, and its details also show the
+    recorded status Implemented.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0356
+type: TestCreated
+occurred_at: 2026-12-19T19:59:24.150Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-130
+        expected_revision: 1
+payload:
+  test_id: TEST-123
+  acceptance_criterion_id: AC-130
+  description: Validate a hand-written FeatureStatusChanged event with status
+    verified; validation reports an invalid status.

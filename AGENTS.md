@@ -563,7 +563,7 @@ metadata:
         expected_last_entity_event_id: EVT-20260601-0030  # optional
 ```
 
-Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `verified`, `evolving`, `deprecated`.
+Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `evolving`, `deprecated`. Recorded statuses stop at `implemented`: a feature is shown as **Verified** in the review UI and `npm run test-results` while it is `implemented` and test results show every one of its acceptance criteria passing. `verified` cannot be recorded.
 
 Capability statuses: `active`, `proposed`, `shaping`, `scoped`, `partially_delivered`, `delivered`, `evolving`, `deprecated`.
 

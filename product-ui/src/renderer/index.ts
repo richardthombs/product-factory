@@ -18,6 +18,7 @@ export {
   type ProjectionIndex,
 } from "./projectionIndex.js";
 export {
+  FlakyBadge,
   formatAge,
   ResultBadge,
   TEST_RESULT_DESCRIPTIONS,

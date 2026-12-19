@@ -1,0 +1,18 @@
+id: EVT-20261219-0363
+type: TestCreated
+occurred_at: 2026-12-19T19:59:33.910Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-137
+        expected_revision: 1
+payload:
+  test_id: TEST-130
+  acceptance_criterion_id: AC-137
+  description: Show a verified feature with a flaky pass; Verified appears with a
+    Flaky label and its tooltip, and the label disappears when no pass was
+    flaky.

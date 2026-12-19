@@ -134,8 +134,15 @@ export function entitySummary(entity: EntityView): string {
   }
 }
 
+/**
+ * The status to show. An implemented feature whose acceptance criteria are all
+ * passing is shown as "verified", although that is never its recorded status.
+ */
 export function entityStatus(entity: EntityView): string | null {
-  return entity.kind === "capability" || entity.kind === "feature" ? entity.status : null;
+  if (entity.kind === "feature") {
+    return entity.verified ? "verified" : entity.status;
+  }
+  return entity.kind === "capability" ? entity.status : null;
 }
 
 /** Meaning of the entity's status from the projection glossary, or null when unknown or not applicable. */
@@ -144,7 +151,7 @@ export function statusDescription(entity: EntityView, projection: ProjectionView
     return projection.glossary?.capabilityStatuses[entity.status] ?? null;
   }
   if (entity.kind === "feature") {
-    return projection.glossary?.featureStatuses[entity.status] ?? null;
+    return projection.glossary?.featureStatuses[entityStatus(entity) ?? entity.status] ?? null;
   }
   return null;
 }

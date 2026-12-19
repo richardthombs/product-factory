@@ -1,6 +1,8 @@
 import {
   CAPABILITY_STATUS_DESCRIPTIONS,
+  DERIVED_VERIFIED_STATUS,
   FEATURE_STATUS_DESCRIPTIONS,
+  VERIFIED_FEATURE_DESCRIPTION,
 } from "../../../product-tools/src/domain/status.js";
 import { getEntityRevision } from "../../../product-tools/src/projection/replay.js";
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
@@ -156,6 +158,8 @@ export function buildProjectionViewModel(
       changes: changesOf("feature", feature.id),
       requirements: [...feature.requirementIds].sort().map(requirementView),
       verification: countsView(testResults.features.get(feature.id)),
+      verified: testResults.featureVerification.get(feature.id)?.verified ?? false,
+      verifiedFlaky: testResults.featureVerification.get(feature.id)?.flaky ?? false,
     };
   };
 
@@ -183,7 +187,8 @@ export function buildProjectionViewModel(
     },
     glossary: {
       capabilityStatuses: { ...CAPABILITY_STATUS_DESCRIPTIONS },
-      featureStatuses: { ...FEATURE_STATUS_DESCRIPTIONS },
+      // "verified" is shown but never recorded, so it has its own description.
+      featureStatuses: { ...FEATURE_STATUS_DESCRIPTIONS, [DERIVED_VERIFIED_STATUS]: VERIFIED_FEATURE_DESCRIPTION },
     },
     product: {
       kind: "product",

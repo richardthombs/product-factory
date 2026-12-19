@@ -133,6 +133,8 @@ export function createProjectionFixture(): ProjectionViewModel {
               },
             ],
             verification: { passing: 0, failing: 0, notVerified: 1, noTest: 1 },
+            verified: false,
+            verifiedFlaky: false,
           },
         ],
       },

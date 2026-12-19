@@ -59,6 +59,13 @@ export type ResultCounts = {
   noTest: number;
 };
 
+/** Whether a feature is verified: recorded as implemented, with every acceptance criterion passing. */
+export type FeatureVerification = {
+  verified: boolean;
+  /** A verified feature with at least one flaky passing result. */
+  flaky: boolean;
+};
+
 export type TestResultsProjection = {
   /** False when the test-events folder does not exist. */
   folderExists: boolean;
@@ -71,6 +78,7 @@ export type TestResultsProjection = {
   acceptanceCriteria: Map<string, AcceptanceCriterionRollup>;
   requirements: Map<string, ResultCounts>;
   features: Map<string, ResultCounts>;
+  featureVerification: Map<string, FeatureVerification>;
 };
 
 export type ProjectTestResultsOptions = {
@@ -220,9 +228,17 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   }
 
   const features = new Map<string, ResultCounts>();
+  const featureVerification = new Map<string, FeatureVerification>();
   for (const feature of state.features.values()) {
     const acceptanceCriterionIds = feature.requirementIds.flatMap((id) => state.requirements.get(id)?.acceptanceCriterionIds ?? []);
-    features.set(feature.id, countAcceptanceCriteria(acceptanceCriterionIds.map((id) => acceptanceCriteria.get(id))));
+    const rollups = acceptanceCriterionIds.map((id) => acceptanceCriteria.get(id));
+    features.set(feature.id, countAcceptanceCriteria(rollups));
+
+    // Only a feature recorded as implemented can be verified; evolving features have work under way.
+    const verified = feature.status === "implemented"
+      && rollups.length > 0
+      && rollups.every((rollup) => rollup?.status === "passing");
+    featureVerification.set(feature.id, { verified, flaky: verified && rollups.some((rollup) => rollup?.flaky) });
   }
 
   return {
@@ -234,6 +250,7 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     acceptanceCriteria,
     requirements,
     features,
+    featureVerification,
   };
 }
 

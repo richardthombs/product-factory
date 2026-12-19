@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-133
-last_event_id: EVT-20261219-0346
+last_event_id: EVT-20261219-0359
 requirement_id: REQ-053
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-126
 text: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified.

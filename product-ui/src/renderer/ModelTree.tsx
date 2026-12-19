@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { EntityKind, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
 import { childrenOf, entityStatus, entitySummary, statusDescription } from "./projectionIndex.js";
-import { ResultBadge, VerificationBadge } from "./TestResults.js";
+import { FlakyBadge, ResultBadge, VerificationBadge } from "./TestResults.js";
 
 export type ModelTreeProps = {
   projection: ProjectionViewModel;
@@ -75,6 +75,7 @@ export function ModelTree({ projection, selectedId, onSelect, revealIds = [] }: 
             <span className="pf-tree__summary">{entitySummary(entity)}</span>
           </button>
           {status ? <StatusBadge status={status} description={statusDescription(entity, projection)} /> : null}
+          {entity.kind === "feature" && entity.verifiedFlaky ? <FlakyBadge /> : null}
           {entity.kind === "acceptance_criterion" ? <VerificationBadge verification={entity.verification} /> : null}
           {entity.kind === "test" ? <ResultBadge results={entity.results} /> : null}
         </div>

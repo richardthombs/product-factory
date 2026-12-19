@@ -1,0 +1,17 @@
+id: EVT-20261219-0355
+type: TestCreated
+occurred_at: 2026-12-19T19:59:22.664Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-129
+        expected_revision: 1
+payload:
+  test_id: TEST-122
+  acceptance_criterion_id: AC-129
+  description: Run set-feature-status with status verified; it fails with an
+    explanation pointing to implemented, and no event file is written.

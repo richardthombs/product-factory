@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-134
-last_event_id: EVT-20261219-0347
+last_event_id: EVT-20261219-0360
 requirement_id: REQ-053
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-127
 text: Given test results, when npm run test-results is run, then it reports how many implemented features are verified.

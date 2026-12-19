@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-130
+description: Validate a hand-written FeatureStatusChanged event with status verified; validation reports an invalid status.
+id: TEST-123
+last_event_id: EVT-20261219-0356
+revision: 1

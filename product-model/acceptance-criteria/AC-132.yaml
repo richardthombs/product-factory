@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-132
-last_event_id: EVT-20261219-0345
+last_event_id: EVT-20261219-0358
 requirement_id: REQ-053
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-125
 text: Given an implemented feature with an acceptance criterion that is failing, not yet verified or has no test linked, or with no acceptance criteria, when results are projected, then the feature is not verified.
