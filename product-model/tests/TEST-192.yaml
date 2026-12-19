@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-181
+description: Run product-factory check against a base branch in a temporary repository with valid events, a committed up-to-date model and no conflicting branch events; it exits 0.
+id: TEST-192
+last_event_id: EVT-20261219-0583
+revision: 1

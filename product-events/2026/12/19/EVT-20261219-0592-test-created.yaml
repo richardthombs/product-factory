@@ -1,0 +1,18 @@
+id: EVT-20261219-0592
+type: TestCreated
+occurred_at: 2026-12-19T22:05:24.655Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-186
+        expected_revision: 1
+payload:
+  test_id: TEST-197
+  acceptance_criterion_id: AC-186
+  description: Run product-factory --version; the output includes the newest event
+    format version the release supports, which matches the version new events
+    record.

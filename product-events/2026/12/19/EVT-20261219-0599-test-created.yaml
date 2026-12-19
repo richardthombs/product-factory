@@ -1,0 +1,18 @@
+id: EVT-20261219-0599
+type: TestCreated
+occurred_at: 2026-12-19T22:05:31.939Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-189
+        expected_revision: 1
+payload:
+  test_id: TEST-200
+  acceptance_criterion_id: AC-189
+  description: Add a second sample store to a temporary copy of the compatibility
+    fixtures and run the compatibility test; it discovers and checks every store
+    present, without the list of stores being written into the test.

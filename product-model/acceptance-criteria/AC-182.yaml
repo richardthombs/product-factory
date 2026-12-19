@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-182
+last_event_id: EVT-20261219-0584
+requirement_id: REQ-074
+revision: 2
+tests:
+  - TEST-193
+text: Given invalid events, an out-of-date committed model or a reconciliation conflict, when product-factory check is run, then it exits non-zero and says which check failed.

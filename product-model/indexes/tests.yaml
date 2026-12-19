@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 191
+test_count: 200
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -717,3 +717,30 @@ tests:
   - acceptance_criterion_id: AC-180
     description: Generate the AGENTS.md block that init would write and compare it with the block in this repository's AGENTS.md; the delimiters and the text between them are identical.
     id: TEST-191
+  - acceptance_criterion_id: AC-181
+    description: Run product-factory check against a base branch in a temporary repository with valid events, a committed up-to-date model and no conflicting branch events; it exits 0.
+    id: TEST-192
+  - acceptance_criterion_id: AC-182
+    description: "Run product-factory check in three temporary repositories: one with an invalid event, one with a stale committed model and one with a reconciliation conflict; each exits non-zero and names the failing check, and the model is left as committed."
+    id: TEST-193
+  - acceptance_criterion_id: AC-183
+    description: After init, read the pre-push hook and the workflow file; each invokes product-factory check and neither lists validation, rebuild or reconciliation commands of its own.
+    id: TEST-194
+  - acceptance_criterion_id: AC-184
+    description: Run every command that writes product events against a temporary store; each event written records the current event format version.
+    id: TEST-195
+  - acceptance_criterion_id: AC-185
+    description: Validate and project a temporary store whose events record no format version; they are accepted as version 1 and the event files are byte-for-byte unchanged.
+    id: TEST-196
+  - acceptance_criterion_id: AC-186
+    description: Run product-factory --version; the output includes the newest event format version the release supports, which matches the version new events record.
+    id: TEST-197
+  - acceptance_criterion_id: AC-187
+    description: Run the fixture command with a packed package; it writes a sample store named after the package version, containing every event type, whose events all record that release's event format version.
+    id: TEST-198
+  - acceptance_criterion_id: AC-188
+    description: Run the release workflow's fixture check for tag v1.2.3 with and without a sample store named 1.2.3 in the compatibility fixtures; it fails without one, the publish step is never reached, and it passes with one.
+    id: TEST-199
+  - acceptance_criterion_id: AC-189
+    description: Add a second sample store to a temporary copy of the compatibility fixtures and run the compatibility test; it discovers and checks every store present, without the list of stores being written into the test.
+    id: TEST-200

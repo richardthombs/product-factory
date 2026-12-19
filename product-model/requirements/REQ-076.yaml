@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-187
+  - AC-188
+  - AC-189
+description: Each release shall add a sample event store written by that release to the repository's compatibility fixtures, and every later release shall be tested against all of them before it is published.
+feature_id: FEAT-033
+id: REQ-076
+last_event_id: EVT-20261219-0596
+revision: 4

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-181
+last_event_id: EVT-20261219-0583
+requirement_id: REQ-074
+revision: 2
+tests:
+  - TEST-192
+text: Given a repository whose events are valid, whose committed model is up to date and which has no reconciliation conflicts, when product-factory check is run with a base branch, then it exits successfully.

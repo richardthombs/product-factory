@@ -1,0 +1,18 @@
+id: EVT-20261219-0597
+type: TestCreated
+occurred_at: 2026-12-19T22:05:28.278Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-187
+        expected_revision: 1
+payload:
+  test_id: TEST-198
+  acceptance_criterion_id: AC-187
+  description: Run the fixture command with a packed package; it writes a sample
+    store named after the package version, containing every event type, whose
+    events all record that release's event format version.

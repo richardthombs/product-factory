@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-184
+last_event_id: EVT-20261219-0590
+requirement_id: REQ-075
+revision: 2
+tests:
+  - TEST-195
+text: Given any command that writes a product event, when the event is written, then it records the current event format version.

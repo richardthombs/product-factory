@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-186
+last_event_id: EVT-20261219-0592
+requirement_id: REQ-075
+revision: 2
+tests:
+  - TEST-197
+text: Given the installed release, when product-factory --version is run, then it shows the newest event format version it supports.

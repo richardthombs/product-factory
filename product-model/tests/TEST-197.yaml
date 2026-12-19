@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-186
+description: Run product-factory --version; the output includes the newest event format version the release supports, which matches the version new events record.
+id: TEST-197
+last_event_id: EVT-20261219-0592
+revision: 1

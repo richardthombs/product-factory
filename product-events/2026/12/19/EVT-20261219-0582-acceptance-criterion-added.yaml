@@ -1,0 +1,18 @@
+id: EVT-20261219-0582
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:05:11.760Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-074
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-183
+  requirement_id: REQ-074
+  text: Given init has been run, when the pre-push hook and workflow it installed
+    are inspected, then both run product-factory check rather than their own
+    list of checks.

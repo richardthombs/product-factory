@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-182
+description: "Run product-factory check in three temporary repositories: one with an invalid event, one with a stale committed model and one with a reconciliation conflict; each exits non-zero and names the failing check, and the model is left as committed."
+id: TEST-193
+last_event_id: EVT-20261219-0584
+revision: 1

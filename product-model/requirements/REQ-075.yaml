@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-184
+  - AC-185
+  - AC-186
+description: Every product event shall record the version of the event format it was written in, and each release shall state the newest event format version it supports.
+feature_id: FEAT-033
+id: REQ-075
+last_event_id: EVT-20261219-0589
+revision: 4

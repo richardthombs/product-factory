@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-185
+last_event_id: EVT-20261219-0591
+requirement_id: REQ-075
+revision: 2
+tests:
+  - TEST-196
+text: Given a product event with no recorded format version, when it is validated, then it is treated as event format version 1 and accepted without being rewritten.

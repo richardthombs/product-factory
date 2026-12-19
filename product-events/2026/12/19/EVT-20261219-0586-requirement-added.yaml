@@ -1,0 +1,18 @@
+id: EVT-20261219-0586
+type: RequirementAdded
+occurred_at: 2026-12-19T22:05:19.302Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 6
+payload:
+  requirement_id: REQ-075
+  feature_id: FEAT-033
+  description: Every product event shall record the version of the event format it
+    was written in, and each release shall state the newest event format version
+    it supports.

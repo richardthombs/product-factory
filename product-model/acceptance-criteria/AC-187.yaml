@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-187
+last_event_id: EVT-20261219-0597
+requirement_id: REQ-076
+revision: 2
+tests:
+  - TEST-198
+text: Given the fixture command is run with a release's package, when it completes, then it writes a sample event store using every event type, named after that release's version, using only that release's commands.

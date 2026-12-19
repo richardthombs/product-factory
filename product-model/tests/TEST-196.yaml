@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-185
+description: Validate and project a temporary store whose events record no format version; they are accepted as version 1 and the event files are byte-for-byte unchanged.
+id: TEST-196
+last_event_id: EVT-20261219-0591
+revision: 1

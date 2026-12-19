@@ -1,0 +1,18 @@
+id: EVT-20261219-0593
+type: RequirementAdded
+occurred_at: 2026-12-19T22:05:26.347Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 7
+payload:
+  requirement_id: REQ-076
+  feature_id: FEAT-033
+  description: Each release shall add a sample event store written by that release
+    to the repository's compatibility fixtures, and every later release shall be
+    tested against all of them before it is published.

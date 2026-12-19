@@ -1,0 +1,19 @@
+id: EVT-20261219-0584
+type: TestCreated
+occurred_at: 2026-12-19T22:05:15.475Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-182
+        expected_revision: 1
+payload:
+  test_id: TEST-193
+  acceptance_criterion_id: AC-182
+  description: "Run product-factory check in three temporary repositories: one
+    with an invalid event, one with a stale committed model and one with a
+    reconciliation conflict; each exits non-zero and names the failing check,
+    and the model is left as committed."

@@ -1,0 +1,18 @@
+id: EVT-20261219-0591
+type: TestCreated
+occurred_at: 2026-12-19T22:05:22.858Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-185
+        expected_revision: 1
+payload:
+  test_id: TEST-196
+  acceptance_criterion_id: AC-185
+  description: Validate and project a temporary store whose events record no
+    format version; they are accepted as version 1 and the event files are
+    byte-for-byte unchanged.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-183
+last_event_id: EVT-20261219-0585
+requirement_id: REQ-074
+revision: 2
+tests:
+  - TEST-194
+text: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks.

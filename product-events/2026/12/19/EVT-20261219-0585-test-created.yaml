@@ -1,0 +1,18 @@
+id: EVT-20261219-0585
+type: TestCreated
+occurred_at: 2026-12-19T22:05:17.515Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-183
+        expected_revision: 1
+payload:
+  test_id: TEST-194
+  acceptance_criterion_id: AC-183
+  description: After init, read the pre-push hook and the workflow file; each
+    invokes product-factory check and neither lists validation, rebuild or
+    reconciliation commands of its own.

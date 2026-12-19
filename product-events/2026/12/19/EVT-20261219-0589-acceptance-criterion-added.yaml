@@ -1,0 +1,17 @@
+id: EVT-20261219-0589
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:05:19.302Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-075
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-186
+  requirement_id: REQ-075
+  text: Given the installed release, when product-factory --version is run, then
+    it shows the newest event format version it supports.

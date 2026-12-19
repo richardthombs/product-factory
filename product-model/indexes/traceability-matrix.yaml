@@ -1059,6 +1059,21 @@ capabilities:
                 text: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them.
             description: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
             requirement_id: REQ-067
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-181
+                tests:
+                  - TEST-192
+                text: Given a repository whose events are valid, whose committed model is up to date and which has no reconciliation conflicts, when product-factory check is run with a base branch, then it exits successfully.
+              - acceptance_criterion_id: AC-182
+                tests:
+                  - TEST-193
+                text: Given invalid events, an out-of-date committed model or a reconciliation conflict, when product-factory check is run, then it exits non-zero and says which check failed.
+              - acceptance_criterion_id: AC-183
+                tests:
+                  - TEST-194
+                text: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks.
+            description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and the workflow that init installs both run it.
+            requirement_id: REQ-074
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-032
@@ -1121,6 +1136,36 @@ capabilities:
                 text: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade.
             description: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
             requirement_id: REQ-072
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-184
+                tests:
+                  - TEST-195
+                text: Given any command that writes a product event, when the event is written, then it records the current event format version.
+              - acceptance_criterion_id: AC-185
+                tests:
+                  - TEST-196
+                text: Given a product event with no recorded format version, when it is validated, then it is treated as event format version 1 and accepted without being rewritten.
+              - acceptance_criterion_id: AC-186
+                tests:
+                  - TEST-197
+                text: Given the installed release, when product-factory --version is run, then it shows the newest event format version it supports.
+            description: Every product event shall record the version of the event format it was written in, and each release shall state the newest event format version it supports.
+            requirement_id: REQ-075
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-187
+                tests:
+                  - TEST-198
+                text: Given the fixture command is run with a release's package, when it completes, then it writes a sample event store using every event type, named after that release's version, using only that release's commands.
+              - acceptance_criterion_id: AC-188
+                tests:
+                  - TEST-199
+                text: Given a version tag, when the release workflow runs, then it fails and publishes nothing unless the compatibility fixtures include a sample store written by that version.
+              - acceptance_criterion_id: AC-189
+                tests:
+                  - TEST-200
+                text: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code.
+            description: Each release shall add a sample event store written by that release to the repository's compatibility fixtures, and every later release shall be tested against all of them before it is published.
+            requirement_id: REQ-076
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-034
@@ -1141,7 +1186,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 704
-  last_event_id: EVT-20261219-0578
-  last_occurred_at: 2026-12-19T21:59:17.129Z
-  test_count: 191
+  event_count: 725
+  last_event_id: EVT-20261219-0599
+  last_occurred_at: 2026-12-19T22:05:31.939Z
+  test_count: 200

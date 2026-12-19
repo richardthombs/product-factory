@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-189
+description: Add a second sample store to a temporary copy of the compatibility fixtures and run the compatibility test; it discovers and checks every store present, without the list of stores being written into the test.
+id: TEST-200
+last_event_id: EVT-20261219-0599
+revision: 1

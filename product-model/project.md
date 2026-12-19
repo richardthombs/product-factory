@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 34
-- Requirements: 73
-- Acceptance Criteria: 180
-- Tests: 191
-- Projected from events: 704
-- Last event: EVT-20261219-0578 @ 2026-12-19T21:59:17.129Z
+- Requirements: 76
+- Acceptance Criteria: 189
+- Tests: 200
+- Projected from events: 725
+- Last event: EVT-20261219-0599 @ 2026-12-19T22:05:31.939Z
 
 # Capabilities
 
@@ -667,6 +667,12 @@ Requirements:
     - **AC-169**: Given a repository with a package.json, when init is run, then the package is added as a development dependency at the exact running version. `TEST-175`.
     - **AC-170**: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them. `TEST-176`.
 
+- **REQ-074**: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and the workflow that init installs both run it.
+  - Acceptance criteria:
+    - **AC-181**: Given a repository whose events are valid, whose committed model is up to date and which has no reconciliation conflicts, when product-factory check is run with a base branch, then it exits successfully. `TEST-192`.
+    - **AC-182**: Given invalid events, an out-of-date committed model or a reconciliation conflict, when product-factory check is run, then it exits non-zero and says which check failed. `TEST-193`.
+    - **AC-183**: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks. `TEST-194`.
+
 ### FEAT-032 — Serve the review UI from the package (defining)
 
 Serves the review UI from files built when the package is published, with no development server at runtime.
@@ -705,6 +711,18 @@ Requirements:
   - Acceptance criteria:
     - **AC-177**: Given an event store written by an earlier release, when a later release validates and projects it, then it succeeds without the store being changed. `TEST-187`.
     - **AC-178**: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade. `TEST-188`, `TEST-189`.
+
+- **REQ-075**: Every product event shall record the version of the event format it was written in, and each release shall state the newest event format version it supports.
+  - Acceptance criteria:
+    - **AC-184**: Given any command that writes a product event, when the event is written, then it records the current event format version. `TEST-195`.
+    - **AC-185**: Given a product event with no recorded format version, when it is validated, then it is treated as event format version 1 and accepted without being rewritten. `TEST-196`.
+    - **AC-186**: Given the installed release, when product-factory --version is run, then it shows the newest event format version it supports. `TEST-197`.
+
+- **REQ-076**: Each release shall add a sample event store written by that release to the repository's compatibility fixtures, and every later release shall be tested against all of them before it is published.
+  - Acceptance criteria:
+    - **AC-187**: Given the fixture command is run with a release's package, when it completes, then it writes a sample event store using every event type, named after that release's version, using only that release's commands. `TEST-198`.
+    - **AC-188**: Given a version tag, when the release workflow runs, then it fails and publishes nothing unless the compatibility fixtures include a sample store written by that version. `TEST-199`.
+    - **AC-189**: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code. `TEST-200`.
 
 ### FEAT-034 — Use the packaged tooling in this repository (defining)
 

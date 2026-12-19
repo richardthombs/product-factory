@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-187
+description: Run the fixture command with a packed package; it writes a sample store named after the package version, containing every event type, whose events all record that release's event format version.
+id: TEST-198
+last_event_id: EVT-20261219-0597
+revision: 1

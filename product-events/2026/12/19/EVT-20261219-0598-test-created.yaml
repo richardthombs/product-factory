@@ -1,0 +1,18 @@
+id: EVT-20261219-0598
+type: TestCreated
+occurred_at: 2026-12-19T22:05:30.059Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-188
+        expected_revision: 1
+payload:
+  test_id: TEST-199
+  acceptance_criterion_id: AC-188
+  description: Run the release workflow's fixture check for tag v1.2.3 with and
+    without a sample store named 1.2.3 in the compatibility fixtures; it fails
+    without one, the publish step is never reached, and it passes with one.

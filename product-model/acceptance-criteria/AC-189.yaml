@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-189
+last_event_id: EVT-20261219-0599
+requirement_id: REQ-076
+revision: 2
+tests:
+  - TEST-200
+text: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code.

@@ -4,13 +4,14 @@
 capability_id: CAP-005
 description: "Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, checks and a pinned version."
 id: FEAT-031
-last_event_id: EVT-20261219-0503
+last_event_id: EVT-20261219-0579
 name: Set up an existing repository
 requirement_ids:
   - REQ-064
   - REQ-065
   - REQ-066
   - REQ-067
-revision: 6
+  - REQ-074
+revision: 7
 status: defining
 status_reason: Specified for packaging Product Factory; not yet reviewed.

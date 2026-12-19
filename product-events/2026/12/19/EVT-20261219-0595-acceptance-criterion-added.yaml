@@ -1,0 +1,18 @@
+id: EVT-20261219-0595
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:05:26.347Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-076
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-188
+  requirement_id: REQ-076
+  text: Given a version tag, when the release workflow runs, then it fails and
+    publishes nothing unless the compatibility fixtures include a sample store
+    written by that version.

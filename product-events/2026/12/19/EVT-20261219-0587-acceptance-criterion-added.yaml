@@ -1,0 +1,17 @@
+id: EVT-20261219-0587
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:05:19.302Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-075
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-184
+  requirement_id: REQ-075
+  text: Given any command that writes a product event, when the event is written,
+    then it records the current event format version.

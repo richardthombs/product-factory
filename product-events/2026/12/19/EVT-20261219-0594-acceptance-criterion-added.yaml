@@ -1,0 +1,18 @@
+id: EVT-20261219-0594
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:05:26.347Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-076
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-187
+  requirement_id: REQ-076
+  text: Given the fixture command is run with a release's package, when it
+    completes, then it writes a sample event store using every event type, named
+    after that release's version, using only that release's commands.

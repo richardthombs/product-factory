@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-188
+description: Run the release workflow's fixture check for tag v1.2.3 with and without a sample store named 1.2.3 in the compatibility fixtures; it fails without one, the publish step is never reached, and it passes with one.
+id: TEST-199
+last_event_id: EVT-20261219-0598
+revision: 1

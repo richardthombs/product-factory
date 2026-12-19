@@ -1,0 +1,18 @@
+id: EVT-20261219-0588
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T22:05:19.302Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-075
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-185
+  requirement_id: REQ-075
+  text: Given a product event with no recorded format version, when it is
+    validated, then it is treated as event format version 1 and accepted without
+    being rewritten.

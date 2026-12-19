@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-188
+last_event_id: EVT-20261219-0598
+requirement_id: REQ-076
+revision: 2
+tests:
+  - TEST-199
+text: Given a version tag, when the release workflow runs, then it fails and publishes nothing unless the compatibility fixtures include a sample store written by that version.
