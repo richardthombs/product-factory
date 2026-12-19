@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-081
+description: Run a vitest fixture with marked passing and skipped tests; each gets test_started and test_finished events with the right status.
+id: TEST-084
+last_event_id: EVT-20261219-0211
+revision: 1

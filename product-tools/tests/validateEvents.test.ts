@@ -12,8 +12,7 @@ afterEach(async () => {
 });
 
 describe("validateEvents", () => {
-// AC: AC-005
-  it("validates the current self-described event stream", async () => {
+  it("validates the current self-described event stream [TEST-005]", async () => {
     const root = path.resolve(process.cwd(), "product-events");
     const result = await validateEvents(root);
 
@@ -24,8 +23,7 @@ describe("validateEvents", () => {
     expect(facts.countsByType.ProductCreated).toBe(1);
   });
 
-// AC: AC-032
-  it("accepts valid concurrency preconditions that reference prior events for the same entity", async () => {
+  it("accepts valid concurrency preconditions that reference prior events for the same entity [TEST-036]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "validate-events-concurrency-valid-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     tempDirs.push(tempRoot);
@@ -99,8 +97,7 @@ describe("validateEvents", () => {
     expect(result.errors).toEqual([]);
   });
 
-// AC: AC-033
-  it("reports invalid concurrency preconditions that reference missing entities or unrelated last events", async () => {
+  it("reports invalid concurrency preconditions that reference missing entities or unrelated last events [TEST-037]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "validate-events-concurrency-invalid-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     tempDirs.push(tempRoot);

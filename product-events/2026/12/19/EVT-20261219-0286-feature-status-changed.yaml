@@ -1,0 +1,17 @@
+id: EVT-20261219-0286
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T17:46:25.874Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-007
+        expected_revision: 6
+payload:
+  feature_id: FEAT-007
+  status: implemented
+  reason: Tests are scenarios with descriptions; create-test and change-test never
+    touch source code, and validation no longer checks test source.

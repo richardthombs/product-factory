@@ -1,0 +1,18 @@
+id: EVT-20261219-0210
+type: TestCreated
+occurred_at: 2026-12-19T17:41:27.783Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-080
+        expected_revision: 1
+payload:
+  test_id: TEST-083
+  acceptance_criterion_id: AC-080
+  description: Read run files whose names sort opposite to their run ids, with
+    equal timestamps and sequence numbers 9 and 10; events come back ordered by
+    time, run id and numeric sequence.

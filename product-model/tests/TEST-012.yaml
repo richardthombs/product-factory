@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-007
+description: Validates events and regenerates the product model successfully.
 file_path: product-tools/tests/rebuild.test.ts
 id: TEST-012
-last_event_id: EVT-20260531-0042
-revision: 1
+last_event_id: EVT-20261219-0227
+revision: 2
 test_name: validates events and regenerates the product model successfully

@@ -1,0 +1,16 @@
+id: EVT-20261219-0229
+type: TestChanged
+occurred_at: 2026-12-19T17:41:58.637Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-014
+        expected_revision: 1
+payload:
+  test_id: TEST-014
+  description: Records an AcceptanceCriterionChanged event and projects the
+    updated acceptance criterion text.

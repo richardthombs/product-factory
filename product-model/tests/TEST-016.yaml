@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-015
+description: Marks an existing feature as deprecated and projects the deprecation metadata.
 file_path: product-tools/tests/deprecateFeature.test.ts
 id: TEST-016
-last_event_id: EVT-20260531-0058
-revision: 1
+last_event_id: EVT-20261219-0231
+revision: 2
 test_name: marks an existing feature as deprecated and projects the deprecation metadata

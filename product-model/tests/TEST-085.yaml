@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-082
+description: Run a vitest fixture with a marked test that fails an assertion and one that throws; each gets a failed test_finished event carrying the failure message.
+id: TEST-085
+last_event_id: EVT-20261219-0212
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-075
+description: Validate test_finished events with the TEST id, status or duration removed, an unknown status, a non-TEST id, and a failed status without a message; each is rejected.
+id: TEST-078
+last_event_id: EVT-20261219-0205
+revision: 1

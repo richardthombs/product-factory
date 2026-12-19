@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("changeAcceptanceCriterion", () => {
-// AC: AC-013
-  it("records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text", async () => {
+  it("records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text [TEST-014]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "change-acceptance-criterion-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

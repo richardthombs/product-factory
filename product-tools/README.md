@@ -241,28 +241,31 @@ What the helper does:
 - writes a `CapabilityStatusChanged` event
 - rebuilds `product-model/`
 
-To create one or more test artifacts for acceptance criteria and annotate the test source:
+To record a test scenario for an acceptance criterion:
 
 ```bash
 npm run create-test -- \
   --acceptance-criterion AC-008 \
-  --acceptance-criterion AC-009 \
-  --file product-tools/tests/projectModel.test.ts \
-  --test-name "projects the current self-described event stream into deterministic YAML files"
+  --description "Record a test scenario; one TestCreated event is written and no source file changes."
 ```
 
 What the helper does:
 
-- finds the unique test line matching `--test-name`
-- inserts or updates a nearby annotation comment in the form `// AC: AC-008, AC-009`
-- records one `TestCreated` event per acceptance criterion
-- allocates one `TEST-*` id per created test artifact
-- stores the simple test model as:
-  - `test_id`
-  - `acceptance_criterion_id`
-  - `file_path`
-  - `test_name`
+- verifies the acceptance criterion exists and has no scenario with the same description
+- allocates the next `TEST-*` id and `EVT-*` id
+- writes a `TestCreated` event with `test_id`, `acceptance_criterion_id` and `description`
+- never reads or changes source code
 - rebuilds `product-model/`
+
+The test that implements the scenario names its TEST id in square brackets, for example `it("exports headings [TEST-071]", …)`. `ProductTestReporter` (`src/testResults/vitestReporter.ts`) writes the results of marked tests to the git-ignored `test-events/` folder, in the format defined by `schemas/test-result-event.v1.schema.json`.
+
+To reword a scenario without changing its TEST id:
+
+```bash
+npm run change-test -- --test TEST-071 --description "A clearer description."
+```
+
+This verifies the test exists and writes a `TestChanged` event.
 
 ## Current scope
 
@@ -281,6 +284,7 @@ Implemented event types:
 - `FeatureStatusChanged`
 - `CapabilityStatusChanged`
 - `TestCreated`
+- `TestChanged`
 
 Implemented checks:
 
@@ -298,9 +302,8 @@ Implemented checks:
 - feature status changes must reference existing features and valid statuses
 - capability status changes must reference existing capabilities and valid statuses
 - linked acceptance criteria exist before tests are created
-- linked test files resolve
-- linked test names resolve uniquely in source
-- linked tests are annotated with nearby `// AC: ...` comments
+- a new test has a scenario description; older tests record both a file path and a test name (test source is not checked)
+- changed tests must already exist
 - test ids are unique
 - concurrency preconditions reference existing entities in replay order
 - `expected_last_entity_event_id`, when present, references a prior event that affected that same entity

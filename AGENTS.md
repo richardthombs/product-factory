@@ -374,30 +374,29 @@ Use this when a capability moves between shaping, scoping, delivery, or deprecat
 
 ---
 
-## 12. Create a test for one or more acceptance criteria
+## 12. Create a test scenario for an acceptance criterion
 
 ```bash
 npm run create-test -- \
   --acceptance-criterion AC-008 \
-  --acceptance-criterion AC-009 \
-  --file product-tools/tests/projectModel.test.ts \
-  --test-name "projects the current self-described event stream into deterministic YAML files"
+  --description "Record a test scenario for an acceptance criterion; one TestCreated event is written and no source file changes."
 ```
 
 What it does:
 
-- finds the unique test line matching `--test-name`
-- inserts or updates a nearby annotation comment such as `// AC: AC-008, AC-009`
-- writes one `TestCreated` event per acceptance criterion
-- allocates one `TEST-*` id per created test artifact
-- records the test using:
-  - `test_id`
-  - `acceptance_criterion_id`
-  - `file_path`
-  - `test_name`
+- verifies the acceptance criterion exists
+- allocates the next `TEST-*` id and `EVT-*` id
+- writes one `TestCreated` event recording `test_id`, `acceptance_criterion_id` and `description`
+- never reads or changes source code
 - rebuilds `product-model/`
 
-Use this command instead of manually editing test annotations or hand-authoring test events.
+Then mark the test code that implements the scenario with its TEST id (see "Test scenarios and results" below). To reword a scenario later without changing its TEST id:
+
+```bash
+npm run change-test -- --test TEST-071 --description "A clearer description of the scenario."
+```
+
+This writes a `TestChanged` event. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
 
 ---
 
@@ -440,6 +439,7 @@ Use:
 - `set-feature-status`
 - `set-capability-status`
 - `create-test`
+- `change-test`
 
 Prefer these over manual event authoring.
 
@@ -521,6 +521,7 @@ The current vertical slice supports:
 - `FeatureStatusChanged`
 - `CapabilityStatusChanged`
 - `TestCreated`
+- `TestChanged`
 
 The current model depth is:
 
@@ -528,21 +529,24 @@ The current model depth is:
 Product -> Capability -> Feature -> Requirement -> Acceptance Criterion -> Test
 ```
 
-Tests are first-class product artifacts with a simple locator model:
+## Test scenarios and results
 
-- `test_id`
-- `acceptance_criterion_id`
-- `file_path`
-- `test_name`
+A test in the product model is a **scenario**: a TEST id under one acceptance criterion, with a description of what it checks. The product model never points at source code.
 
-When creating tests for acceptance criteria, use `create-test` so the source file is also annotated with a nearby comment like:
+The test code points at the scenario instead. A vitest test implements a scenario when its own name contains the TEST id in square brackets:
 
 ```ts
-// AC: AC-008, AC-009
-it("example test", async () => {
+it("replays events in timestamp order regardless of their ids and file names [TEST-067]", async () => {
   // ...
 });
 ```
+
+- A test that implements two scenarios names both: `[TEST-021] [TEST-024]`.
+- The test does not mention acceptance criteria; the model records which acceptance criterion each scenario belongs to.
+- When tests run, `ProductTestReporter` (configured in `vitest.config.ts`) writes a result event for each marked test to `test-events/<run_id>.jsonl`. This folder is git-ignored and is never part of product history. The format is the JSON Schema in `product-tools/schemas/test-result-event.v1.schema.json`.
+- Renaming a test is safe as long as the marker stays in its name.
+
+Older tests created before scenarios had descriptions also record `file_path` and `test_name`. Those fields are kept for history but are no longer checked.
 
 Do not assume rename, deployment, release, or incident events exist unless you add them explicitly. Feature description changes, feature moves, feature deprecation, and capability/feature status changes are in scope.
 
@@ -600,7 +604,10 @@ Use `set-feature-status`.
 Use `set-capability-status`.
 
 ### If asked to create test coverage for an acceptance criterion
-Use `create-test` so the test file is annotated and the test artifact event is recorded consistently.
+Use `create-test` to record the scenario, then put its `[TEST-nnn]` marker in the name of the test that implements it.
+
+### If asked to reword a test scenario
+Use `change-test`.
 
 ### If asked to inspect what product changes a branch proposes
 Use `branch-delta` relative to the appropriate base branch.

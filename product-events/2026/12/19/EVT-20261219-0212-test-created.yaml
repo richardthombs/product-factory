@@ -1,0 +1,18 @@
+id: EVT-20261219-0212
+type: TestCreated
+occurred_at: 2026-12-19T17:41:29.945Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-082
+        expected_revision: 1
+payload:
+  test_id: TEST-085
+  acceptance_criterion_id: AC-082
+  description: Run a vitest fixture with a marked test that fails an assertion and
+    one that throws; each gets a failed test_finished event carrying the failure
+    message.

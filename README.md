@@ -11,7 +11,7 @@ The repository describes itself: the product model in [`product-model/`](product
 - **Nothing is lost.** Changes are added as new events; history is never rewritten. You can always see what changed, when, by whom and why.
 - **Reviewable change.** A proposed product change is just a set of new event files on a branch, so it goes through normal pull-request review.
 - **Safe parallel work.** Events can record which version of an entity they expected to change. Before merging, the tools detect when `main` has moved on underneath a branch.
-- **Traceability.** Every acceptance criterion can be linked to the automated tests that prove it, and those tests are annotated in the source code.
+- **Traceability.** Every acceptance criterion can have test scenarios. Tests name the scenario they implement with a `[TEST-nnn]` marker and report their results to a local, git-ignored `test-events/` folder.
 
 ## Key ideas
 
@@ -98,11 +98,11 @@ npm run branch-delta -- --base main
 # 4. Turn that change into implementation work packages
 npm run derive-work-packages -- --base main
 
-# 5. After writing a test, link it to the acceptance criterion
+# 5. Record a test scenario for an acceptance criterion, then put its
+#    [TEST-nnn] marker in the name of the test that implements it
 npm run create-test -- \
   --acceptance-criterion AC-035 \
-  --file product-tools/tests/exportMarkdown.test.ts \
-  --test-name "exports requirements as markdown"
+  --description "Export a requirement set and check the Markdown headings."
 
 # 6. Before merging, check nothing on main conflicts with your change
 git fetch origin
@@ -123,7 +123,7 @@ Run from the repository root. Arguments after `--` are passed to the tool.
 | `npm run create-capability` | Add a capability |
 | `npm run create-feature` | Add a feature with a first requirement and acceptance criteria |
 | `npm run create-requirement` | Add a requirement and acceptance criteria to an existing feature |
-| `npm run create-test` | Link a test to one or more acceptance criteria and annotate the test source |
+| `npm run create-test` | Record a test scenario for an acceptance criterion |
 
 **Change**
 
@@ -132,6 +132,7 @@ Run from the repository root. Arguments after `--` are passed to the tool.
 | `npm run change-feature` | Change a feature's description |
 | `npm run change-requirement` | Change a requirement's description |
 | `npm run change-acceptance-criterion` | Change an acceptance criterion's text |
+| `npm run change-test` | Change a test scenario's description |
 | `npm run move-feature` | Move a feature to a different capability |
 | `npm run deprecate-feature` | Mark a feature as deprecated, keeping its history |
 | `npm run set-feature-status` | Change a feature's readiness status |

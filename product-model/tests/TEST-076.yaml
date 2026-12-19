@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-073
+description: Validate test result events against the JSON Schema with each envelope field removed in turn, an unknown schema version, a zero sequence number, a non-UTC timestamp and an unknown type; each is rejected.
+id: TEST-076
+last_event_id: EVT-20261219-0203
+revision: 1

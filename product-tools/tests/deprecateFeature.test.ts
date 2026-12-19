@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("deprecateFeature", () => {
-// AC: AC-015
-  it("marks an existing feature as deprecated and projects the deprecation metadata", async () => {
+  it("marks an existing feature as deprecated and projects the deprecation metadata [TEST-016]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "deprecate-feature-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

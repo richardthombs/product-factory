@@ -1,0 +1,18 @@
+id: EVT-20261219-0199
+type: TestCreated
+occurred_at: 2026-12-19T17:41:15.225Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-069
+        expected_revision: 1
+payload:
+  test_id: TEST-072
+  acceptance_criterion_id: AC-069
+  description: Change the description of an existing scenario with change-test; a
+    TestChanged event is recorded and the projected test keeps its TEST id,
+    shows the new description and is at revision 2.

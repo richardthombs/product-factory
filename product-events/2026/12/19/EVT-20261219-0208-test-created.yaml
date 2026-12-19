@@ -1,0 +1,19 @@
+id: EVT-20261219-0208
+type: TestCreated
+occurred_at: 2026-12-19T17:41:25.330Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-078
+        expected_revision: 1
+payload:
+  test_id: TEST-081
+  acceptance_criterion_id: AC-078
+  description: Resolve the test-events folder from a bin/Debug folder under a .git
+    checkout and from a crate folder under a product-events checkout, and with
+    PRODUCT_TEST_EVENTS_DIR set; the first two resolve to the checkout root, the
+    third to the override.

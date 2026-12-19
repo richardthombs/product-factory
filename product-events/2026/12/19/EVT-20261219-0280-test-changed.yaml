@@ -1,0 +1,15 @@
+id: EVT-20261219-0280
+type: TestChanged
+occurred_at: 2026-12-19T17:42:59.771Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-065
+        expected_revision: 1
+payload:
+  test_id: TEST-065
+  description: Uses an explicit UTC occurred-at value unchanged for every event.

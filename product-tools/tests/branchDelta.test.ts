@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("branchDelta", () => {
-// AC: AC-018
-  it("reports product events unique to the current branch relative to a base branch", async () => {
+  it("reports product events unique to the current branch relative to a base branch [TEST-019]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "branch-delta-"));
     tempDirs.push(repoRoot);
 
@@ -154,8 +153,7 @@ describe("branchDelta", () => {
     });
   });
 
-// AC: AC-020, AC-022
-  it("reports the changed entities grouped by entity type and change kind", async () => {
+  it("reports the changed entities grouped by entity type and change kind [TEST-021] [TEST-024]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "branch-delta-changed-entities-"));
     tempDirs.push(repoRoot);
 
@@ -641,8 +639,7 @@ describe("branchDelta", () => {
     ]);
   });
 
-// AC: AC-021
-  it("reports inferred change categories present in the branch delta", async () => {
+  it("reports inferred change categories present in the branch delta [TEST-022]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "branch-delta-categories-"));
     tempDirs.push(repoRoot);
 
@@ -821,8 +818,7 @@ describe("branchDelta", () => {
     ]);
   });
 
-// AC: AC-022, AC-023
-  it("writes standard branch-delta artifacts to product-model", async () => {
+  it("writes standard branch-delta artifacts to product-model [TEST-023] [TEST-025]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "branch-delta-artifacts-"));
     tempDirs.push(repoRoot);
 
@@ -881,8 +877,7 @@ describe("branchDelta", () => {
     expect(markdown).toContain("## CAP-001 — Branch delta reporting (added)");
   });
 
-// AC: AC-019
-  it("fails when the base branch cannot be resolved", async () => {
+  it("fails when the base branch cannot be resolved [TEST-020]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "branch-delta-missing-base-"));
     tempDirs.push(repoRoot);
 

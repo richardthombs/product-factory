@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-070
-last_event_id: EVT-20261219-0113
+last_event_id: EVT-20261219-0200
 requirement_id: REQ-035
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-073
 text: Given a TEST id that does not exist, when change-test is run, then the command fails and no event is written.

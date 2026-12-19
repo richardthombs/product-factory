@@ -1,0 +1,18 @@
+id: EVT-20261219-0202
+type: TestCreated
+occurred_at: 2026-12-19T17:41:18.576Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-072
+        expected_revision: 1
+payload:
+  test_id: TEST-075
+  acceptance_criterion_id: AC-072
+  description: Validate a legacy TestCreated event with a file path and test name
+    but no description; it is accepted, while one with only a file path is
+    rejected.

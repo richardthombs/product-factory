@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-084
-last_event_id: EVT-20261219-0138
+last_event_id: EVT-20261219-0214
 requirement_id: REQ-040
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-087
 text: Given a vitest run, when it starts and ends, then run_started and run_finished events are written before and after all of its test events.

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-073
-last_event_id: EVT-20261219-0122
+last_event_id: EVT-20261219-0203
 requirement_id: REQ-037
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-076
 text: Given a test result event, when it is validated against the schema, then it must carry a schema version, its event type, a run id, a sequence number within the run, and an occurred_at UTC timestamp ending in Z.

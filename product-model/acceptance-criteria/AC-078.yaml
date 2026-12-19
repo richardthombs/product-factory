@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-078
-last_event_id: EVT-20261219-0129
+last_event_id: EVT-20261219-0208
 requirement_id: REQ-038
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-081
 text: Given a test process started in a subfolder such as bin/Debug or a crate folder, when it writes events, then it finds the checkout root by walking up to a folder containing .git or product-events, unless the PRODUCT_TEST_EVENTS_DIR environment variable names a different folder.

@@ -1,0 +1,16 @@
+id: EVT-20261219-0285
+type: TestChanged
+occurred_at: 2026-12-19T17:43:06.631Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-070
+        expected_revision: 1
+payload:
+  test_id: TEST-070
+  description: Applies accepted base-branch events before branch-only events dated
+    earlier than them.

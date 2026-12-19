@@ -1,0 +1,18 @@
+id: EVT-20261219-0205
+type: TestCreated
+occurred_at: 2026-12-19T17:41:21.994Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-075
+        expected_revision: 1
+payload:
+  test_id: TEST-078
+  acceptance_criterion_id: AC-075
+  description: Validate test_finished events with the TEST id, status or duration
+    removed, an unknown status, a non-TEST id, and a failed status without a
+    message; each is rejected.

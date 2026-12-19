@@ -1,0 +1,18 @@
+id: EVT-20261219-0207
+type: TestCreated
+occurred_at: 2026-12-19T17:41:24.243Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-077
+        expected_revision: 1
+payload:
+  test_id: TEST-080
+  acceptance_criterion_id: AC-077
+  description: Append half an event to a run file, as if the process stopped
+    mid-write; reading the folder returns every earlier event and reports only
+    the cut-short last line.

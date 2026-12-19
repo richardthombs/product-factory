@@ -1,0 +1,15 @@
+id: EVT-20261219-0282
+type: TestChanged
+occurred_at: 2026-12-19T17:43:02.397Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-067
+        expected_revision: 1
+payload:
+  test_id: TEST-067
+  description: Replays events in timestamp order regardless of their ids and file names.

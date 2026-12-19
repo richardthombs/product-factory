@@ -34,8 +34,7 @@ function detailsPanel(): HTMLElement {
 }
 
 describe("ProductModelView", () => {
-// AC: AC-035
-  it("renders the product hierarchy from capabilities down to linked tests", () => {
+  it("renders the product hierarchy from capabilities down to linked tests [TEST-040]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
     expandInTree("FEAT-001");
 
@@ -51,8 +50,7 @@ describe("ProductModelView", () => {
     expect(treeItem("AC-001").contains(treeItem("TEST-001"))).toBe(true);
   });
 
-// AC: AC-036
-  it("shows status, derived revision and last affecting event for the selected entity", () => {
+  it("shows status, derived revision and last affecting event for the selected entity [TEST-045]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
     expandInTree("FEAT-001");
 
@@ -72,8 +70,7 @@ describe("ProductModelView", () => {
     expect(detailsPanel().textContent).toContain("exports requirements as markdown");
   });
 
-// AC: AC-037
-  it("marks acceptance criteria that have no linked tests as untested", () => {
+  it("marks acceptance criteria that have no linked tests as untested [TEST-046]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
     expandInTree("FEAT-001");
 
@@ -89,8 +86,7 @@ describe("ProductModelView", () => {
     expect(detailsPanel().textContent).toContain("No tests are linked to this acceptance criterion.");
   });
 
-// AC: AC-039
-  it("renders from a serialised projection document without network access", () => {
+  it("renders from a serialised projection document without network access [TEST-047]", () => {
     const fetchSpy = vi.fn(() => {
       throw new Error("The renderer must not use the network");
     });
@@ -104,8 +100,7 @@ describe("ProductModelView", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-// AC: AC-039
-  it("keeps renderer imports limited to React and the projection contract", async () => {
+  it("keeps renderer imports limited to React and the projection contract [TEST-048]", async () => {
     const rendererRoot = path.resolve(import.meta.dirname, "../src/renderer");
     const files = (await readdir(rendererRoot)).filter((file) => /\.tsx?$/.test(file));
     expect(files.length).toBeGreaterThan(0);
@@ -123,8 +118,7 @@ describe("ProductModelView", () => {
     }
   });
 
-// AC: AC-051
-  it("shows the selected entity followed by its full tree of descendants with complete text", () => {
+  it("shows the selected entity followed by its full tree of descendants with complete text [TEST-050]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
 
     selectInTree("FEAT-001");
@@ -153,8 +147,7 @@ describe("ProductModelView", () => {
     expect(capabilityContents.querySelector('[data-entity-id="REQ-001"] > h5')?.textContent).toContain("REQ-001");
   });
 
-// AC: AC-051
-  it("does not indent the document in the details panel", async () => {
+  it("does not indent the document in the details panel [TEST-059]", async () => {
     const styles = await readFile(path.resolve(import.meta.dirname, "../src/client/styles.css"), "utf8");
     const documentRules = [...styles.matchAll(/([^{}]*\.pf-doc[^{}]*)\{([^}]*)\}/g)];
     expect(documentRules.length).toBeGreaterThan(0);
@@ -174,8 +167,7 @@ describe("ProductModelView", () => {
     }
   });
 
-// AC: AC-052
-  it("selects a descendant when it is chosen in the tree below the selected entity", () => {
+  it("selects a descendant when it is chosen in the tree below the selected entity [TEST-051]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
 
     selectInTree("CAP-001");
@@ -187,8 +179,7 @@ describe("ProductModelView", () => {
     expect(treeItem("AC-001").querySelector('[aria-current="true"]')).not.toBeNull();
   });
 
-// AC: AC-053
-  it("explains status and untested labels with tooltips on hover and focus", async () => {
+  it("explains status and untested labels with tooltips on hover and focus [TEST-052]", async () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
     expandInTree("FEAT-001");
 
@@ -217,8 +208,7 @@ describe("ProductModelView", () => {
     expect(styles).toContain(".pf-tooltip:focus-within > .pf-tooltip__content");
   });
 
-// AC: AC-054
-  it("displays every label in sentence case", () => {
+  it("displays every label in sentence case [TEST-053]", () => {
     const projection = createProjectionFixture();
     projection.capabilities.push({
       ...projection.capabilities[0],
@@ -242,8 +232,7 @@ describe("ProductModelView", () => {
     }
   });
 
-// AC: AC-056
-  it("lists the selected entity's changelog newest first with event id, time, actor and change", () => {
+  it("lists the selected entity's changelog newest first with event id, time, actor and change [TEST-055]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
 
     selectInTree("FEAT-001");
@@ -265,8 +254,7 @@ describe("ProductModelView", () => {
     expect(newest.textContent).toContain("Implementation started.");
   });
 
-// AC: AC-058
-  it("opens the navigation tree with capabilities expanded and features collapsed", () => {
+  it("opens the navigation tree with capabilities expanded and features collapsed [TEST-060]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
 
     const capabilityToggle = screen.getByRole("button", { name: "Collapse CAP-001" });
@@ -282,8 +270,7 @@ describe("ProductModelView", () => {
     expect(treeItem("TEST-001")).toBeTruthy();
   });
 
-// AC: AC-059
-  it("reveals a selected entity hidden in a collapsed part of the navigation tree", () => {
+  it("reveals a selected entity hidden in a collapsed part of the navigation tree [TEST-061]", () => {
     render(<ProductModelView projection={createProjectionFixture()} />);
     expect(document.querySelector('.pf-review__tree [data-entity-id="TEST-001"]')).toBeNull();
 

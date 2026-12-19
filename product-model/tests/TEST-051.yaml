@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-052
+description: Selects a descendant when it is chosen in the tree below the selected entity.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-051
-last_event_id: EVT-20261219-0060
-revision: 1
+last_event_id: EVT-20261219-0266
+revision: 2
 test_name: selects a descendant when it is chosen in the tree below the selected entity

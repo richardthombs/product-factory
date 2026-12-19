@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-039
+description: Keeps renderer imports limited to React and the projection contract.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-048
-last_event_id: EVT-20261219-0045
-revision: 1
+last_event_id: EVT-20261219-0263
+revision: 2
 test_name: keeps renderer imports limited to React and the projection contract

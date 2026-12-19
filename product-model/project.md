@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 27
 - Requirements: 49
 - Acceptance Criteria: 121
-- Tests: 70
-- Projected from events: 323
-- Last event: EVT-20261219-0197 @ 2026-12-19T17:21:56.510Z
+- Tests: 88
+- Projected from events: 414
+- Last event: EVT-20261219-0288 @ 2026-12-19T17:46:29.917Z
 
 # Capabilities
 
@@ -150,10 +150,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-007**: Given a valid event stream, when rebuild is run, then the system validates events and regenerates the product model successfully. `TEST-012`.
 
-### FEAT-007 — Create tests for acceptance criteria (evolving)
+### FEAT-007 — Create tests for acceptance criteria (implemented)
 
 Defines test scenarios for acceptance criteria. Each scenario has a TEST id and a description of what it checks; the test code refers to the TEST id, and the product model never reads or changes source code.
-Status reason: Tests become scenarios identified by TEST id; source annotations and source validation are being removed.
+Status reason: Tests are scenarios with descriptions; create-test and change-test never touch source code, and validation no longer checks test source.
 
 
 Requirements:
@@ -161,17 +161,17 @@ Requirements:
 - **REQ-007**: The system shall provide a create-test command that records a test scenario for one acceptance criterion, with a new TEST id and a scenario description, without reading or changing any source file.
   - Acceptance criteria:
     - **AC-008**: Given an acceptance criterion id and a scenario description, when create-test is run, then one TestCreated event is recorded with a new TEST id, the acceptance criterion id and the description, and no source file is read or changed. `TEST-009`.
-    - **AC-009**: Given recorded test scenarios, when project-model is run, then the generated model lists each TEST id under its acceptance criterion and projects each test with its scenario description, or with its recorded file path and test name if it was created before scenario descriptions existed. `TEST-007`.
+    - **AC-009**: Given recorded test scenarios, when project-model is run, then the generated model lists each TEST id under its acceptance criterion and projects each test with its scenario description, or with its recorded file path and test name if it was created before scenario descriptions existed. `TEST-007`, `TEST-071`.
 
 - **REQ-035**: The system shall let the description of an existing test scenario be changed while keeping its TEST id.
   - Acceptance criteria:
-    - **AC-069**: Given an existing TEST id and a new scenario description, when change-test is run, then a TestChanged event is recorded and the projected test shows the new description with its revision increased by one.
-    - **AC-070**: Given a TEST id that does not exist, when change-test is run, then the command fails and no event is written.
+    - **AC-069**: Given an existing TEST id and a new scenario description, when change-test is run, then a TestChanged event is recorded and the projected test shows the new description with its revision increased by one. `TEST-072`.
+    - **AC-070**: Given a TEST id that does not exist, when change-test is run, then the command fails and no event is written. `TEST-073`.
 
 - **REQ-036**: The system shall no longer check test source code when validating product events, while keeping earlier TestCreated events that record a file path and test name valid.
   - Acceptance criteria:
-    - **AC-071**: Given a TestCreated event whose recorded file or test name has since been renamed or removed, when validate-events is run, then no error is reported for it.
-    - **AC-072**: Given a TestCreated event recorded before scenario descriptions existed, with a file path and test name but no description, when validate-events is run, then it is accepted.
+    - **AC-071**: Given a TestCreated event whose recorded file or test name has since been renamed or removed, when validate-events is run, then no error is reported for it. `TEST-074`.
+    - **AC-072**: Given a TestCreated event recorded before scenario descriptions existed, with a file path and test name but no description, when validate-events is run, then it is accepted. `TEST-075`.
 
 ### FEAT-012 — Report branch delta
 
@@ -368,46 +368,46 @@ Enables users to see, for each test scenario, acceptance criterion, requirement 
 Status reason: Proposed from the test results design discussion; scope and first features are under review.
 
 
-### FEAT-020 — Define the test result event format (defining)
+### FEAT-020 — Define the test result event format (implemented)
 
 Defines a versioned, language-neutral format for the events that test runs write, how they are ordered, and where they are stored.
-Status reason: Specified from the test results design discussion; not yet reviewed.
+Status reason: JSON Schema, TestRunWriter and reader for git-ignored per-run JSON Lines files are in place.
 
 
 Requirements:
 
 - **REQ-037**: The system shall define a versioned, language-neutral JSON Schema for test result events, covering run_started, test_started, test_finished and run_finished.
   - Acceptance criteria:
-    - **AC-073**: Given a test result event, when it is validated against the schema, then it must carry a schema version, its event type, a run id, a sequence number within the run, and an occurred_at UTC timestamp ending in Z.
-    - **AC-074**: Given a run_started event, when it is validated against the schema, then it must record the commit SHA, the branch, whether the working tree had uncommitted changes, and whether the run was local or in CI.
-    - **AC-075**: Given a test_finished event, when it is validated against the schema, then it must record the TEST id, a status of passed, failed or skipped, and the duration, plus a short failure message when the status is failed.
+    - **AC-073**: Given a test result event, when it is validated against the schema, then it must carry a schema version, its event type, a run id, a sequence number within the run, and an occurred_at UTC timestamp ending in Z. `TEST-076`.
+    - **AC-074**: Given a run_started event, when it is validated against the schema, then it must record the commit SHA, the branch, whether the working tree had uncommitted changes, and whether the run was local or in CI. `TEST-077`.
+    - **AC-075**: Given a test_finished event, when it is validated against the schema, then it must record the TEST id, a status of passed, failed or skipped, and the duration, plus a short failure message when the status is failed. `TEST-078`.
 
 - **REQ-038**: The system shall store the events of each test run as UTF-8 JSON Lines in a git-ignored test-events folder at the checkout root, one file per run named after the run id, and never in product-events or product-model.
   - Acceptance criteria:
-    - **AC-076**: Given two test runs at the same time, when they write events, then each run writes only to its own file.
-    - **AC-077**: Given a test run that stops part-way through, when its file is read, then every line written before it stopped is still a complete, valid event.
-    - **AC-078**: Given a test process started in a subfolder such as bin/Debug or a crate folder, when it writes events, then it finds the checkout root by walking up to a folder containing .git or product-events, unless the PRODUCT_TEST_EVENTS_DIR environment variable names a different folder.
-    - **AC-079**: Given a fresh clone, when tests have run and git status is checked, then the test-events folder is ignored by git and nothing has been added to product-events or product-model.
+    - **AC-076**: Given two test runs at the same time, when they write events, then each run writes only to its own file. `TEST-079`.
+    - **AC-077**: Given a test run that stops part-way through, when its file is read, then every line written before it stopped is still a complete, valid event. `TEST-080`.
+    - **AC-078**: Given a test process started in a subfolder such as bin/Debug or a crate folder, when it writes events, then it finds the checkout root by walking up to a folder containing .git or product-events, unless the PRODUCT_TEST_EVENTS_DIR environment variable names a different folder. `TEST-081`.
+    - **AC-079**: Given a fresh clone, when tests have run and git status is checked, then the test-events folder is ignored by git and nothing has been added to product-events or product-model. `TEST-082`.
 
 - **REQ-039**: The system shall order test result events by occurred_at as a point in time, then by run id, then by sequence number compared as a number.
   - Acceptance criteria:
-    - **AC-080**: Given events from several runs, some with the same occurred_at, when they are read, then they are ordered by occurred_at, then run id, then numeric sequence number, whatever the file names or the order the files were read in.
+    - **AC-080**: Given events from several runs, some with the same occurred_at, when they are read, then they are ordered by occurred_at, then run id, then numeric sequence number, whatever the file names or the order the files were read in. `TEST-083`.
 
-### FEAT-021 — Report vitest results (defining)
+### FEAT-021 — Report vitest results (implemented)
 
 Lets a vitest test be marked with a TEST id and reports its result as test result events, without the test knowing which acceptance criterion it verifies.
-Status reason: Specified from the test results design discussion; not yet reviewed.
+Status reason: ProductTestReporter reports results for tests marked [TEST-nnn]; this repository uses it.
 
 
 Requirements:
 
 - **REQ-040**: The system shall provide a vitest integration that lets a test be marked with one or more TEST ids and writes test result events for each marked test it runs.
   - Acceptance criteria:
-    - **AC-081**: Given a vitest test marked with a TEST id, when it runs, then test_started and test_finished events are written for that TEST id, with a status of passed, failed or skipped.
-    - **AC-082**: Given a marked vitest test that fails an assertion or throws, when it runs, then a test_finished event with status failed and a short failure message is written for its TEST id.
-    - **AC-083**: Given a vitest test marked with two TEST ids, when it runs, then each TEST id gets its own test_started and test_finished events with the same status and duration.
-    - **AC-084**: Given a vitest run, when it starts and ends, then run_started and run_finished events are written before and after all of its test events.
-    - **AC-085**: Given a vitest test with no TEST id marker, when it runs, then no test result events are written for it.
+    - **AC-081**: Given a vitest test marked with a TEST id, when it runs, then test_started and test_finished events are written for that TEST id, with a status of passed, failed or skipped. `TEST-084`.
+    - **AC-082**: Given a marked vitest test that fails an assertion or throws, when it runs, then a test_finished event with status failed and a short failure message is written for its TEST id. `TEST-085`.
+    - **AC-083**: Given a vitest test marked with two TEST ids, when it runs, then each TEST id gets its own test_started and test_finished events with the same status and duration. `TEST-086`.
+    - **AC-084**: Given a vitest run, when it starts and ends, then run_started and run_finished events are written before and after all of its test events. `TEST-087`.
+    - **AC-085**: Given a vitest test with no TEST id marker, when it runs, then no test result events are written for it. `TEST-088`.
 
 ### FEAT-022 — Report xUnit results (defining)
 

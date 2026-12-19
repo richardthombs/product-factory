@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-036
+description: Builds a nested projection view model with derived revisions and linked tests.
 file_path: product-ui/tests/buildProjectionViewModel.test.ts
 id: TEST-044
-last_event_id: EVT-20261219-0041
-revision: 1
+last_event_id: EVT-20261219-0259
+revision: 2
 test_name: builds a nested projection view model with derived revisions and linked tests

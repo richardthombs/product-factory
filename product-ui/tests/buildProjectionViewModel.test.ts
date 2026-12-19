@@ -40,8 +40,7 @@ function sampleEvents(): LoadedEvent[] {
 }
 
 describe("buildProjectionViewModel", () => {
-// AC: AC-035, AC-036
-  it("builds a nested projection view model with derived revisions and linked tests", () => {
+  it("builds a nested projection view model with derived revisions and linked tests [TEST-043] [TEST-044]", () => {
     const events = sampleEvents();
     const model = buildProjectionViewModel(replayEvents(events), events, {
       branch: "main",
@@ -93,16 +92,14 @@ describe("buildProjectionViewModel", () => {
     expect(untested.tests).toEqual([]);
   });
 
-// AC: AC-039
-  it("produces a plain JSON-serialisable document", () => {
+  it("produces a plain JSON-serialisable document [TEST-049]", () => {
     const events = sampleEvents();
     const model = buildProjectionViewModel(replayEvents(events), events);
 
     expect(JSON.parse(JSON.stringify(model))).toEqual(model);
   });
 
-// AC: AC-055
-  it("includes a description of every capability and feature status", () => {
+  it("includes a description of every capability and feature status [TEST-054]", () => {
     const events = sampleEvents();
     const { glossary } = buildProjectionViewModel(replayEvents(events), events);
 
@@ -113,8 +110,7 @@ describe("buildProjectionViewModel", () => {
     }
   });
 
-// AC: AC-056
-  it("describes each change from the affected entity's point of view", () => {
+  it("describes each change from the affected entity's point of view [TEST-056]", () => {
     const events = sampleEvents();
     const model = buildProjectionViewModel(replayEvents(events), events);
     const feature = model.capabilities[0].features[0];
@@ -147,14 +143,12 @@ describe("buildProjectionViewModel", () => {
     ]);
   });
 
-// AC: AC-057
-  it("keeps each changelog consistent with the entity's derived revision", () => {
+  it("keeps each changelog consistent with the entity's derived revision [TEST-057]", () => {
     const events = sampleEvents();
     expectChangelogsMatchRevisions(buildProjectionViewModel(replayEvents(events), events));
   });
 
-// AC: AC-057
-  it("keeps every changelog in the repository's own event stream consistent with derived revisions", async () => {
+  it("keeps every changelog in the repository's own event stream consistent with derived revisions [TEST-058]", async () => {
     const validation = await validateEvents(path.resolve(process.cwd(), "product-events"));
     expect(validation.errors).toEqual([]);
 

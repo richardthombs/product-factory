@@ -1,0 +1,16 @@
+id: EVT-20261219-0279
+type: TestChanged
+occurred_at: 2026-12-19T17:42:58.395Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-064
+        expected_revision: 1
+payload:
+  test_id: TEST-064
+  description: Allows an immediate change to entities that a command has just
+    created or linked.

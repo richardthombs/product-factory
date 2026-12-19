@@ -4,8 +4,7 @@ import type { ProductEvent } from "../src/schemas/events.js";
 import type { LoadedEvent } from "../src/validation/types.js";
 
 describe("replay entity revisions", () => {
-// AC: AC-034
-  it("derives deterministic revisions and last entity event ids from replay", () => {
+  it("derives deterministic revisions and last entity event ids from replay [TEST-030]", () => {
     const events: LoadedEvent[] = [
       loaded({
         id: "EVT-20260601-0001",

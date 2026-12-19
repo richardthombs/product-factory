@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-077
+description: Append half an event to a run file, as if the process stopped mid-write; reading the folder returns every earlier event and reports only the cut-short last line.
+id: TEST-080
+last_event_id: EVT-20261219-0207
+revision: 1

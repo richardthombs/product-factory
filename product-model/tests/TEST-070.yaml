@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-068
+description: Applies accepted base-branch events before branch-only events dated earlier than them.
 file_path: product-tools/tests/reconciliation.test.ts
 id: TEST-070
-last_event_id: EVT-20261219-0105
-revision: 1
+last_event_id: EVT-20261219-0285
+revision: 2
 test_name: applies accepted base-branch events before branch-only events dated earlier than them

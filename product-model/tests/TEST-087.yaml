@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-084
+description: Run a vitest fixture; the run file starts with run_started, ends with run_finished, and every event shares one run id with consecutive sequence numbers.
+id: TEST-087
+last_event_id: EVT-20261219-0214
+revision: 1

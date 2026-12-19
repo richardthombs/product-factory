@@ -1,0 +1,15 @@
+id: EVT-20261219-0250
+type: TestChanged
+occurred_at: 2026-12-19T17:42:23.026Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-035
+        expected_revision: 1
+payload:
+  test_id: TEST-035
+  description: Returns a non-zero exit code when reconciliation conflicts are found.

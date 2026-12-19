@@ -17,8 +17,7 @@ afterEach(async () => {
 });
 
 describe("reconcileEvents", () => {
-// AC: AC-027
-  it("reconciles a clean branch against the latest main entity revisions", async () => {
+  it("reconciles a clean branch against the latest main entity revisions [TEST-031]", async () => {
     const repoRoot = await initRepo("reconcile-clean-");
 
     await writeEvent(repoRoot, "product-events/2026/06/01/EVT-20260601-0001-product-created.yaml", {
@@ -101,8 +100,7 @@ describe("reconcileEvents", () => {
     expect(report.base_commit).toMatch(/^[a-f0-9]{40}$/);
   });
 
-// AC: AC-028
-  it("detects a stale branch event when the accepted entity revision has advanced on main", async () => {
+  it("detects a stale branch event when the accepted entity revision has advanced on main [TEST-032]", async () => {
     const repoRoot = await initRepo("reconcile-stale-");
 
     await writeBaseRequirementState(repoRoot);
@@ -176,8 +174,7 @@ describe("reconcileEvents", () => {
     ]);
   });
 
-// AC: AC-029
-  it("treats expected_last_entity_event_id as entity-specific rather than stream-global", async () => {
+  it("treats expected_last_entity_event_id as entity-specific rather than stream-global [TEST-033]", async () => {
     const repoRoot = await initRepo("reconcile-entity-specific-");
 
     await writeBaseRequirementState(repoRoot);
@@ -232,8 +229,7 @@ describe("reconcileEvents", () => {
     expect(report.clean_event_ids).toEqual(["EVT-20260601-0007"]);
   });
 
-// AC: AC-030
-  it("writes reconciliation artifacts to branch-delta by default", async () => {
+  it("writes reconciliation artifacts to branch-delta by default [TEST-034]", async () => {
     const repoRoot = await initRepo("reconcile-artifacts-");
 
     await writeBaseRequirementState(repoRoot);
@@ -277,8 +273,7 @@ describe("reconcileEvents", () => {
     expect(path.dirname(result.markdownPath)).toBe(path.join(repoRoot, "branch-delta"));
   });
 
-// AC: AC-027
-  it("exits cleanly without stdout, stderr, or artifacts when reconciliation is clean", async () => {
+  it("exits cleanly without stdout, stderr, or artifacts when reconciliation is clean [TEST-038]", async () => {
     const repoRoot = await initRepo("reconcile-cli-clean-");
 
     await writeBaseRequirementState(repoRoot);
@@ -321,8 +316,7 @@ describe("reconcileEvents", () => {
     await expect(readFile(path.join(repoRoot, "branch-delta", "reconciliation.md"), "utf8")).rejects.toThrow();
   });
 
-// AC: AC-030, AC-031
-  it("returns a non-zero exit code when reconciliation conflicts are found", async () => {
+  it("returns a non-zero exit code when reconciliation conflicts are found [TEST-035] [TEST-039]", async () => {
     const repoRoot = await initRepo("reconcile-cli-failure-");
 
     await writeBaseRequirementState(repoRoot);
@@ -387,8 +381,7 @@ describe("reconcileEvents", () => {
     expect(markdownArtifact).toContain("Manual reconciliation is required before merge.");
   });
 
-// AC: AC-068
-  it("applies accepted base-branch events before branch-only events dated earlier than them", async () => {
+  it("applies accepted base-branch events before branch-only events dated earlier than them [TEST-070]", async () => {
     const repoRoot = await initRepo("reconcile-base-first-");
 
     // Accepted state on main: REQ-001 reaches revision 3 with a change dated 09:10.

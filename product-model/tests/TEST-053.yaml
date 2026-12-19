@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-054
+description: Displays every label in sentence case.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-053
-last_event_id: EVT-20261219-0062
-revision: 1
+last_event_id: EVT-20261219-0268
+revision: 2
 test_name: displays every label in sentence case

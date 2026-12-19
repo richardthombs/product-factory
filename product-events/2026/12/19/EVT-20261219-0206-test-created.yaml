@@ -1,0 +1,17 @@
+id: EVT-20261219-0206
+type: TestCreated
+occurred_at: 2026-12-19T17:41:23.138Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-076
+        expected_revision: 1
+payload:
+  test_id: TEST-079
+  acceptance_criterion_id: AC-076
+  description: Start two test runs in the same folder and interleave their events;
+    each run has its own file containing only its own events, numbered from 1.

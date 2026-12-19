@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-079
-last_event_id: EVT-20261219-0130
+last_event_id: EVT-20261219-0209
 requirement_id: REQ-038
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-082
 text: Given a fresh clone, when tests have run and git status is checked, then the test-events folder is ignored by git and nothing has been added to product-events or product-model.

@@ -1,0 +1,15 @@
+id: EVT-20261219-0238
+type: TestChanged
+occurred_at: 2026-12-19T17:42:09.434Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-023
+        expected_revision: 1
+payload:
+  test_id: TEST-023
+  description: Writes standard branch-delta artifacts to product-model.

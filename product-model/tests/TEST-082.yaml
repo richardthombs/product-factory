@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-079
+description: Clone the repository, write a test run, then run git status; the working tree is clean.
+id: TEST-082
+last_event_id: EVT-20261219-0209
+revision: 1

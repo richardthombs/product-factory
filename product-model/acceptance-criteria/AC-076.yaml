@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-076
-last_event_id: EVT-20261219-0127
+last_event_id: EVT-20261219-0206
 requirement_id: REQ-038
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-079
 text: Given two test runs at the same time, when they write events, then each run writes only to its own file.

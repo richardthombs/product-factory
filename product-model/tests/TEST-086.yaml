@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-083
+description: Run a vitest fixture test marked with two TEST ids; each id gets its own test_started and test_finished events with identical status and duration.
+id: TEST-086
+last_event_id: EVT-20261219-0213
+revision: 1

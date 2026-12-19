@@ -4,12 +4,12 @@
 capability_id: CAP-004
 description: Defines a versioned, language-neutral format for the events that test runs write, how they are ordered, and where they are stored.
 id: FEAT-020
-last_event_id: EVT-20261219-0131
+last_event_id: EVT-20261219-0287
 name: Define the test result event format
 requirement_ids:
   - REQ-037
   - REQ-038
   - REQ-039
-revision: 5
-status: defining
-status_reason: Specified from the test results design discussion; not yet reviewed.
+revision: 6
+status: implemented
+status_reason: JSON Schema, TestRunWriter and reader for git-ignored per-run JSON Lines files are in place.

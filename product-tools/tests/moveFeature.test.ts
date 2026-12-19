@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("moveFeature", () => {
-// AC: AC-014
-  it("moves an existing feature to another capability and projects the updated hierarchy", async () => {
+  it("moves an existing feature to another capability and projects the updated hierarchy [TEST-015]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "move-feature-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

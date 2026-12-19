@@ -65,7 +65,7 @@ async function snapshotFiles(root: string): Promise<Map<string, string>> {
 }
 
 describe("test scenarios", () => {
-  it("records a test scenario for one acceptance criterion without touching any source file", async () => {
+  it("records a test scenario for one acceptance criterion without touching any source file [TEST-009]", async () => {
     const store = await storeWithAcceptanceCriterion("test-scenario-create-");
     const sourceRoot = path.join(store.root, "src");
     await mkdir(sourceRoot, { recursive: true });
@@ -99,7 +99,7 @@ describe("test scenarios", () => {
     ).rejects.toThrow(/does not exist/);
   });
 
-  it("projects each test with its scenario description, or with the file path and test name of a legacy test", async () => {
+  it("projects each test with its scenario description, or with the file path and test name of a legacy test [TEST-071]", async () => {
     const store = await storeWithAcceptanceCriterion("test-scenario-project-");
     await writeLegacyTestCreated(store.eventsRoot, "src/legacy.test.ts", "legacy behaviour");
     await createTest({ acceptanceCriterionId: "AC-001", description: "A described scenario.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
@@ -115,7 +115,7 @@ describe("test scenarios", () => {
     expect(acceptanceCriterion.tests).toEqual(["TEST-001", "TEST-002"]);
   });
 
-  it("changes a test scenario description and keeps its TEST id", async () => {
+  it("changes a test scenario description and keeps its TEST id [TEST-072]", async () => {
     const store = await storeWithAcceptanceCriterion("test-scenario-change-");
     await createTest({ acceptanceCriterionId: "AC-001", description: "First wording.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
 
@@ -128,7 +128,7 @@ describe("test scenarios", () => {
     expect(projected).toMatchObject({ id: "TEST-001", description: "Second wording.", revision: 2, last_event_id: result.eventId });
   });
 
-  it("fails to change a test that does not exist without writing an event", async () => {
+  it("fails to change a test that does not exist without writing an event [TEST-073]", async () => {
     const store = await storeWithAcceptanceCriterion("test-scenario-change-missing-");
     const before = (await listFilesRecursive(store.eventsRoot)).length;
 
@@ -138,7 +138,7 @@ describe("test scenarios", () => {
     expect((await listFilesRecursive(store.eventsRoot)).length).toBe(before);
   });
 
-  it("does not check test source code when validating legacy test events", async () => {
+  it("does not check test source code when validating legacy test events [TEST-074]", async () => {
     const store = await storeWithAcceptanceCriterion("test-scenario-legacy-source-");
     // The recorded file does not exist at all, and nothing annotates the test.
     await writeLegacyTestCreated(store.eventsRoot, "src/renamed-or-removed.test.ts", "a test that was renamed");
@@ -148,7 +148,7 @@ describe("test scenarios", () => {
     await expect(projectModel(store.eventsRoot, store.modelRoot)).resolves.toMatchObject({ testCount: 1 });
   });
 
-  it("accepts legacy TestCreated events that have a file path and test name but no description", async () => {
+  it("accepts legacy TestCreated events that have a file path and test name but no description [TEST-075]", async () => {
     const store = await storeWithAcceptanceCriterion("test-scenario-legacy-shape-");
     await writeLegacyTestCreated(store.eventsRoot, "src/legacy.test.ts", "legacy behaviour");
 

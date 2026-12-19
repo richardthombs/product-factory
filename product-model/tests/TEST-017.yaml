@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-016
+description: Records a feature status transition and projects readiness metadata.
 file_path: product-tools/tests/setFeatureStatus.test.ts
 id: TEST-017
-last_event_id: EVT-20260531-0059
-revision: 1
+last_event_id: EVT-20261219-0232
+revision: 2
 test_name: records a feature status transition and projects readiness metadata

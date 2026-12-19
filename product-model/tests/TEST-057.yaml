@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-057
+description: Keeps each changelog consistent with the entity's derived revision.
 file_path: product-ui/tests/buildProjectionViewModel.test.ts
 id: TEST-057
-last_event_id: EVT-20261219-0066
-revision: 1
+last_event_id: EVT-20261219-0272
+revision: 2
 test_name: keeps each changelog consistent with the entity's derived revision

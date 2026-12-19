@@ -1,0 +1,17 @@
+id: EVT-20261219-0215
+type: TestCreated
+occurred_at: 2026-12-19T17:41:33.515Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-085
+        expected_revision: 1
+payload:
+  test_id: TEST-088
+  acceptance_criterion_id: AC-085
+  description: Run a vitest fixture that includes an unmarked test; no event
+    mentions it and only the marked TEST ids appear.

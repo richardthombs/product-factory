@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-022
+description: Reports the changed entities grouped by entity type and change kind.
 file_path: product-tools/tests/branchDelta.test.ts
 id: TEST-024
-last_event_id: EVT-20260531-0076
-revision: 1
+last_event_id: EVT-20261219-0239
+revision: 2
 test_name: reports the changed entities grouped by entity type and change kind

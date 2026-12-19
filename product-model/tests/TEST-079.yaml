@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-076
+description: Start two test runs in the same folder and interleave their events; each run has its own file containing only its own events, numbered from 1.
+id: TEST-079
+last_event_id: EVT-20261219-0206
+revision: 1

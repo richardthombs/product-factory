@@ -1,0 +1,16 @@
+id: EVT-20261219-0248
+type: TestChanged
+occurred_at: 2026-12-19T17:42:20.850Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-033
+        expected_revision: 1
+payload:
+  test_id: TEST-033
+  description: Treats expected_last_entity_event_id as entity-specific rather than
+    stream-global.

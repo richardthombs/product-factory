@@ -1,0 +1,16 @@
+id: EVT-20261219-0230
+type: TestChanged
+occurred_at: 2026-12-19T17:41:59.885Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-015
+        expected_revision: 1
+payload:
+  test_id: TEST-015
+  description: Moves an existing feature to another capability and projects the
+    updated hierarchy.

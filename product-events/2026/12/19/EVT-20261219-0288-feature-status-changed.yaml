@@ -1,0 +1,17 @@
+id: EVT-20261219-0288
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T17:46:29.917Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-021
+        expected_revision: 3
+payload:
+  feature_id: FEAT-021
+  status: implemented
+  reason: ProductTestReporter reports results for tests marked [TEST-nnn]; this
+    repository uses it.

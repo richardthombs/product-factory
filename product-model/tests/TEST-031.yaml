@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-027
+description: Reconciles a clean branch against the latest main entity revisions.
 file_path: product-tools/tests/reconciliation.test.ts
 id: TEST-031
-last_event_id: EVT-20260601-0030
-revision: 1
+last_event_id: EVT-20261219-0246
+revision: 2
 test_name: it("reconciles a clean branch against the latest main entity revisions"

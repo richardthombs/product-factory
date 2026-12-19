@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-021
+description: Reports inferred change categories present in the branch delta.
 file_path: product-tools/tests/branchDelta.test.ts
 id: TEST-022
-last_event_id: EVT-20260531-0071
-revision: 1
+last_event_id: EVT-20261219-0237
+revision: 2
 test_name: reports inferred change categories present in the branch delta

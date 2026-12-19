@@ -1,0 +1,17 @@
+id: EVT-20261219-0201
+type: TestCreated
+occurred_at: 2026-12-19T17:41:17.506Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-071
+        expected_revision: 1
+payload:
+  test_id: TEST-074
+  acceptance_criterion_id: AC-071
+  description: Validate a legacy TestCreated event whose recorded test file does
+    not exist; validation and projection both succeed.

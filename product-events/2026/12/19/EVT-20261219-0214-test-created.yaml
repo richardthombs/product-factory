@@ -1,0 +1,18 @@
+id: EVT-20261219-0214
+type: TestCreated
+occurred_at: 2026-12-19T17:41:32.429Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-084
+        expected_revision: 1
+payload:
+  test_id: TEST-087
+  acceptance_criterion_id: AC-084
+  description: Run a vitest fixture; the run file starts with run_started, ends
+    with run_finished, and every event shares one run id with consecutive
+    sequence numbers.

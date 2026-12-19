@@ -14,8 +14,7 @@ afterEach(async () => {
 });
 
 describe("setCapabilityStatus", () => {
-// AC: AC-017
-  it("records a capability status transition and projects the updated capability state", async () => {
+  it("records a capability status transition and projects the updated capability state [TEST-018]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "set-capability-status-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

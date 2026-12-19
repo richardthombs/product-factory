@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-074
+description: Validate run_started events with commit, branch, dirty or source removed, or with invalid values; each is rejected, while null commit and branch are accepted.
+id: TEST-077
+last_event_id: EVT-20261219-0204
+revision: 1

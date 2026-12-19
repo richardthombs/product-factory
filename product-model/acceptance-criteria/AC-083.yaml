@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-083
-last_event_id: EVT-20261219-0137
+last_event_id: EVT-20261219-0213
 requirement_id: REQ-040
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-086
 text: Given a vitest test marked with two TEST ids, when it runs, then each TEST id gets its own test_started and test_finished events with the same status and duration.

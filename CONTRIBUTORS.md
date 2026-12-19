@@ -9,7 +9,7 @@ There are two quite different ways to change this repository. Keep them clear in
 1. **Changing the product definition** — adding or refining capabilities, features, requirements, acceptance criteria or tests. You do this by adding **event files** using the `npm run create-*`, `change-*` and similar commands. You never edit `product-model/` directly.
 2. **Changing the tooling** — the TypeScript code under `product-tools/`. This is normal code work, with tests.
 
-Because the repository describes itself, a tooling change usually needs both. If you add a new command, record it as a feature with requirements and acceptance criteria, write the tests, and link them with `npm run create-test`.
+Because the repository describes itself, a tooling change usually needs both. If you add a new command, record it as a feature with requirements and acceptance criteria, record a test scenario for each acceptance criterion with `npm run create-test`, and put the scenario's `[TEST-nnn]` marker in the name of the test that implements it.
 
 ## Development setup
 
@@ -154,10 +154,11 @@ Tests live in `product-tools/tests/` and `product-ui/tests/`, and follow a few c
 - **Isolated temporary folders.** Each test creates its own `product-events/` and `product-model/` folders under the system temp directory with `mkdtemp`, and removes them in `afterEach`. Tests never write to the real event store. A few tests *read* it to check that validation and projection agree with the event files; they work out their expected counts from those files (`product-tools/tests/helpers/eventStreamFacts.ts`) so new product events don't break them.
 - **Fixed timestamps.** Pass `occurredAt` explicitly so generated IDs and output are predictable.
 - **Real Git where needed.** The branch-delta, reconciliation and work-package tests create throwaway Git repositories and run the CLI through `tsx` as a child process. They are slow, especially on Windows, which is why `vitest.config.ts` sets 60-second test and hook timeouts.
-- **Acceptance-criterion links.** Tests that prove an acceptance criterion carry a comment such as `// AC: AC-020, AC-022` directly above the `it(...)` call. Don't add or edit these by hand; use `npm run create-test` so the matching `TestCreated` events are recorded too.
+- **TEST markers.** A test that implements a product test scenario has the scenario's TEST id in square brackets in its name, such as `it("reports inferred change categories [TEST-022]", …)`. Record the scenario first with `npm run create-test`; it prints the TEST id to use. A test implementing two scenarios names both. The test never mentions acceptance criteria.
+- **Test results.** `vitest.config.ts` adds `ProductTestReporter`, which writes a result event for every marked test to `test-events/<run_id>.jsonl` at the repository root. The folder is git-ignored. The format is defined by `product-tools/schemas/test-result-event.v1.schema.json`; set `PRODUCT_TEST_EVENTS_DIR` to write somewhere else.
 - **UI tests.** React component tests are `.test.tsx` files that start with `// @vitest-environment jsdom` and use Testing Library. They render from the fixture in `product-ui/tests/fixtures/`, not from the server, which proves the renderer needs nothing but the data contract.
 
-> **Renaming or deleting a linked test breaks the build.** For every recorded test, validation looks in the test file for exactly one line containing the recorded test name, and expects the `// AC:` comment on the line directly above it. If you rename, delete or duplicate a linked test, or separate it from its comment, `npm run rebuild` will fail until the event history matches. There is currently no `TestChanged` or `TestRemoved` event, so avoid renaming linked tests unless you are also adding that support.
+> **Keep the marker when renaming a test.** Validation no longer reads test source, so renaming or moving a test never breaks the build. But if the `[TEST-nnn]` marker is lost, that scenario stops receiving results. Use `npm run change-test` to reword a scenario; its TEST id stays the same.
 
 ## Common changes
 
@@ -207,7 +208,7 @@ npm run reconcile-events -- --base origin/main
 Then check that:
 
 - [ ] New product behaviour is recorded as events, and the regenerated `product-model/` is committed.
-- [ ] New tests that prove acceptance criteria are linked with `npm run create-test`.
+- [ ] Acceptance criteria have test scenarios recorded with `npm run create-test`, and the tests that implement them carry their `[TEST-nnn]` markers.
 - [ ] Documentation is updated (`README.md`, `AGENTS.md`, `product-tools/README.md`) if commands or behaviour changed.
 - [ ] No existing event files on `main` have been edited or deleted.
 

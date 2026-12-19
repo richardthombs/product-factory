@@ -36,7 +36,7 @@ async function readJsonLines(file: string): Promise<Array<Record<string, unknown
 }
 
 describe("test result event format", () => {
-  it("requires every event to carry a schema version, type, run id, sequence number and UTC timestamp", () => {
+  it("requires every event to carry a schema version, type, run id, sequence number and UTC timestamp [TEST-076]", () => {
     expect(validateTestResultEvent(runStarted)).toEqual([]);
     expect(validateTestResultEvent({ ...envelope, type: "run_finished" })).toEqual([]);
 
@@ -49,7 +49,7 @@ describe("test result event format", () => {
     expect(validateTestResultEvent({ ...envelope, type: "something_else" })).not.toEqual([]);
   });
 
-  it("requires run_started to record the commit, branch, uncommitted-changes flag and run source", () => {
+  it("requires run_started to record the commit, branch, uncommitted-changes flag and run source [TEST-077]", () => {
     for (const key of ["commit", "branch", "dirty", "source"] as const) {
       expect(validateTestResultEvent(without(runStarted, key)), key).not.toEqual([]);
     }
@@ -59,7 +59,7 @@ describe("test result event format", () => {
     expect(validateTestResultEvent({ ...runStarted, source: "laptop" })).not.toEqual([]);
   });
 
-  it("requires test_finished to record the TEST id, status and duration, and a message when the test failed", () => {
+  it("requires test_finished to record the TEST id, status and duration, and a message when the test failed [TEST-078]", () => {
     expect(validateTestResultEvent(testFinished)).toEqual([]);
     for (const key of ["test_id", "status", "duration_ms"] as const) {
       expect(validateTestResultEvent(without(testFinished, key)), key).not.toEqual([]);
@@ -73,7 +73,7 @@ describe("test result event format", () => {
 });
 
 describe("test result storage", () => {
-  it("writes each of two simultaneous runs only to its own file", async () => {
+  it("writes each of two simultaneous runs only to its own file [TEST-079]", async () => {
     const eventsDir = await tempDir("test-events-parallel-");
     const first = TestRunWriter.start({ eventsDir, git, source: "local" });
     const second = TestRunWriter.start({ eventsDir, git, source: "local" });
@@ -97,7 +97,7 @@ describe("test result storage", () => {
     }
   });
 
-  it("keeps every line written before a run stopped part-way readable", async () => {
+  it("keeps every line written before a run stopped part-way readable [TEST-080]", async () => {
     const eventsDir = await tempDir("test-events-crash-");
     const writer = TestRunWriter.start({ eventsDir, git, source: "local" });
     writer.testStarted("TEST-001");
@@ -111,7 +111,7 @@ describe("test result storage", () => {
     expect(read.problems).toEqual([expect.objectContaining({ line: 5, message: expect.stringMatching(/Incomplete last line/) })]);
   });
 
-  it("finds the checkout root from a subfolder, unless PRODUCT_TEST_EVENTS_DIR chooses another folder", async () => {
+  it("finds the checkout root from a subfolder, unless PRODUCT_TEST_EVENTS_DIR chooses another folder [TEST-081]", async () => {
     const gitCheckout = await tempDir("test-events-root-git-");
     mkdirSync(path.join(gitCheckout, ".git"));
     mkdirSync(path.join(gitCheckout, "src", "App", "bin", "Debug"), { recursive: true });
@@ -131,7 +131,7 @@ describe("test result storage", () => {
     expect(path.dirname(writer.file)).toBe(path.join(gitCheckout, "test-events"));
   });
 
-  it("is ignored by git in a fresh clone and adds nothing to product history", async () => {
+  it("is ignored by git in a fresh clone and adds nothing to product history [TEST-082]", async () => {
     const repoRoot = path.resolve(import.meta.dirname, "..", "..");
     const clone = path.join(await tempDir("test-events-clone-"), "clone");
     execFileSync("git", ["clone", "--quiet", "--no-hardlinks", repoRoot, clone], { stdio: "ignore" });
@@ -149,7 +149,7 @@ describe("test result storage", () => {
     expect(status).toBe("");
   });
 
-  it("orders events by time, then run id, then numeric sequence, whatever the files are called", async () => {
+  it("orders events by time, then run id, then numeric sequence, whatever the files are called [TEST-083]", async () => {
     const eventsDir = await tempDir("test-events-order-");
     const at = "2026-06-01T09:00:00.000Z";
     const line = (runId: string, sequence: number, occurredAt = at) =>

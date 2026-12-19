@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-030
+description: Returns a non-zero exit code when reconciliation conflicts are found.
 file_path: product-tools/tests/reconciliation.test.ts
 id: TEST-039
-last_event_id: EVT-20260601-0040
-revision: 1
+last_event_id: EVT-20261219-0254
+revision: 2
 test_name: it("returns a non-zero exit code when reconciliation conflicts are found"

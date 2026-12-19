@@ -1,0 +1,18 @@
+id: EVT-20261219-0198
+type: TestCreated
+occurred_at: 2026-12-19T17:41:13.858Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-009
+        expected_revision: 3
+payload:
+  test_id: TEST-071
+  acceptance_criterion_id: AC-009
+  description: Project one legacy test (file path and test name, no description)
+    and one described scenario under the same acceptance criterion; each test
+    file shows its own fields and the acceptance criterion lists both TEST ids.

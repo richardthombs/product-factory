@@ -1,0 +1,15 @@
+id: EVT-20261219-0255
+type: TestChanged
+occurred_at: 2026-12-19T17:42:28.844Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-040
+        expected_revision: 1
+payload:
+  test_id: TEST-040
+  description: Renders the product hierarchy from capabilities down to linked tests.

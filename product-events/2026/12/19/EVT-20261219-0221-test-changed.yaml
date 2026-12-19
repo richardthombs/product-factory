@@ -1,0 +1,16 @@
+id: EVT-20261219-0221
+type: TestChanged
+occurred_at: 2026-12-19T17:41:49.289Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-006
+        expected_revision: 1
+payload:
+  test_id: TEST-006
+  description: Projects the current self-described event stream into deterministic
+    YAML files.

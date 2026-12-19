@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("setFeatureStatus", () => {
-// AC: AC-016
-  it("records a feature status transition and projects readiness metadata", async () => {
+  it("records a feature status transition and projects readiness metadata [TEST-017]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "set-feature-status-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

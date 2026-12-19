@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-062
+description: Allows an immediate change to entities that a command has just created or linked.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-064
-last_event_id: EVT-20261219-0099
-revision: 1
+last_event_id: EVT-20261219-0279
+revision: 2
 test_name: allows an immediate change to entities that a command has just created or linked

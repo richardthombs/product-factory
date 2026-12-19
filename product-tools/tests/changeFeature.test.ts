@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("changeFeature", () => {
-// AC: AC-026
-  it("records a FeatureChanged event and projects the updated feature description", async () => {
+  it("records a FeatureChanged event and projects the updated feature description [TEST-029]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "change-feature-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

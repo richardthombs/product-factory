@@ -1,0 +1,15 @@
+id: EVT-20261219-0237
+type: TestChanged
+occurred_at: 2026-12-19T17:42:08.325Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-022
+        expected_revision: 1
+payload:
+  test_id: TEST-022
+  description: Reports inferred change categories present in the branch delta.

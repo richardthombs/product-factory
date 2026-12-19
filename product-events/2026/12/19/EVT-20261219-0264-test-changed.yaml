@@ -1,0 +1,15 @@
+id: EVT-20261219-0264
+type: TestChanged
+occurred_at: 2026-12-19T17:42:39.382Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-049
+        expected_revision: 1
+payload:
+  test_id: TEST-049
+  description: Produces a plain JSON-serialisable document.

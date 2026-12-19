@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-060
+description: Gives every event from one command a single timestamp and replays them in sequence order.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-062
-last_event_id: EVT-20261219-0097
-revision: 1
+last_event_id: EVT-20261219-0277
+revision: 2
 test_name: gives every event from one command a single timestamp and replays them in sequence order

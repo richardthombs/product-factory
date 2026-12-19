@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-006
+description: Produces identical output across repeated rebuilds.
 file_path: product-tools/tests/projectModel.test.ts
 id: TEST-008
-last_event_id: EVT-20260531-0034
-revision: 1
+last_event_id: EVT-20261219-0223
+revision: 2
 test_name: produces identical output across repeated rebuilds

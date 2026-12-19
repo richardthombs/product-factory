@@ -1,0 +1,17 @@
+id: EVT-20261219-0209
+type: TestCreated
+occurred_at: 2026-12-19T17:41:26.626Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-079
+        expected_revision: 1
+payload:
+  test_id: TEST-082
+  acceptance_criterion_id: AC-079
+  description: Clone the repository, write a test run, then run git status; the
+    working tree is clean.

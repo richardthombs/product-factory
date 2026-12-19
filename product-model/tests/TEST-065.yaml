@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-063
+description: Uses an explicit UTC occurred-at value unchanged for every event.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-065
-last_event_id: EVT-20261219-0100
-revision: 1
+last_event_id: EVT-20261219-0280
+revision: 2
 test_name: uses an explicit UTC occurred-at value unchanged for every event

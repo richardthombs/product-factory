@@ -1,0 +1,16 @@
+id: EVT-20261219-0265
+type: TestChanged
+occurred_at: 2026-12-19T17:42:40.551Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-050
+        expected_revision: 1
+payload:
+  test_id: TEST-050
+  description: Shows the selected entity followed by its full tree of descendants
+    with complete text.

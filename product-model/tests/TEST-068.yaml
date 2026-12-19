@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-066
+description: Rejects event files whose occurred_at is not a UTC timestamp.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-068
-last_event_id: EVT-20261219-0103
-revision: 1
+last_event_id: EVT-20261219-0283
+revision: 2
 test_name: rejects event files whose occurred_at is not a UTC timestamp

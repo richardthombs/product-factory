@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-035
+description: Renders the product hierarchy from capabilities down to linked tests.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-040
-last_event_id: EVT-20261219-0037
-revision: 1
+last_event_id: EVT-20261219-0255
+revision: 2
 test_name: renders the product hierarchy from capabilities down to linked tests

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-039
+description: Renders from a serialised projection document without network access.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-047
-last_event_id: EVT-20261219-0044
-revision: 1
+last_event_id: EVT-20261219-0262
+revision: 2
 test_name: renders from a serialised projection document without network access

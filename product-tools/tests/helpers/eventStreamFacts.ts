@@ -9,6 +9,8 @@ export type EventStreamFacts = {
   countsByType: Record<ProductEvent["type"], number>;
   lastEventId: string;
   lastOccurredAt: string;
+  /** Ids of the events that name each test in their payload (TestCreated and TestChanged), oldest first. */
+  testEventIds: Map<string, string[]>;
   /** Expected projection summary, derived from event counts. Valid while no event type removes entities. */
   expectedSummary: {
     eventCount: number;
@@ -33,7 +35,7 @@ export async function readEventStreamFacts(eventsRoot: string): Promise<EventStr
     .map((file) => path.join(eventsRoot, file));
 
   const events = await Promise.all(
-    files.map(async (file) => YAML.parse(await readFile(file, "utf8")) as { id: string; type: ProductEvent["type"]; occurred_at: string }),
+    files.map(async (file) => YAML.parse(await readFile(file, "utf8")) as { id: string; type: ProductEvent["type"]; occurred_at: string; payload: Record<string, unknown> }),
   );
 
   const countsByType = summarizeEvents([]);
@@ -43,9 +45,18 @@ export async function readEventStreamFacts(eventsRoot: string): Promise<EventStr
 
   // Ordered independently of the code under test: time as an instant, then numeric sequence number.
   const sequence = (id: string) => Number(/-(\d+)$/.exec(id)?.[1] ?? Number.NaN);
-  const last = [...events].sort(
+  const ordered = [...events].sort(
     (a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at) || sequence(a.id) - sequence(b.id) || a.id.localeCompare(b.id),
-  ).at(-1);
+  );
+  const last = ordered.at(-1);
+
+  const testEventIds = new Map<string, string[]>();
+  for (const event of ordered) {
+    const testId = event.payload?.test_id;
+    if (typeof testId === "string") {
+      testEventIds.set(testId, [...(testEventIds.get(testId) ?? []), event.id]);
+    }
+  }
   if (!last) {
     throw new Error(`No events found under ${eventsRoot}`);
   }
@@ -55,6 +66,7 @@ export async function readEventStreamFacts(eventsRoot: string): Promise<EventStr
     countsByType,
     lastEventId: last.id,
     lastOccurredAt: last.occurred_at,
+    testEventIds,
     expectedSummary: {
       eventCount: events.length,
       capabilityCount: countsByType.CapabilityAdded,

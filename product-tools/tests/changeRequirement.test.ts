@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("changeRequirement", () => {
-// AC: AC-012
-  it("records a RequirementChanged event and projects the updated requirement description", async () => {
+  it("records a RequirementChanged event and projects the updated requirement description [TEST-013]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "change-requirement-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-070
+description: Run change-test for a TEST id that is not in the model; the command fails and the number of event files is unchanged.
+id: TEST-073
+last_event_id: EVT-20261219-0200
+revision: 1

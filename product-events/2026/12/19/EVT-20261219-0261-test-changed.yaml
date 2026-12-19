@@ -1,0 +1,15 @@
+id: EVT-20261219-0261
+type: TestChanged
+occurred_at: 2026-12-19T17:42:35.954Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-046
+        expected_revision: 1
+payload:
+  test_id: TEST-046
+  description: Marks acceptance criteria that have no linked tests as untested.

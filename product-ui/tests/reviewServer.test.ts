@@ -53,8 +53,7 @@ async function getProjection(server: ReviewServer): Promise<{ status: number; bo
 }
 
 describe("review server", () => {
-// AC: AC-035, AC-038
-  it("serves the projection of the current event files without requiring a rebuild", async () => {
+  it("serves the projection of the current event files without requiring a rebuild [TEST-041] [TEST-042]", async () => {
     const { eventsRoot, modelRoot } = await seedEventStore();
 
     // Remove the generated model and add an event that has never been projected.

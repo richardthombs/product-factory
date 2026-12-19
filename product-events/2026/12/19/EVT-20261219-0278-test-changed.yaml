@@ -1,0 +1,15 @@
+id: EVT-20261219-0278
+type: TestChanged
+occurred_at: 2026-12-19T17:42:56.933Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-063
+        expected_revision: 1
+payload:
+  test_id: TEST-063
+  description: Never dates a new event before the latest event in the store.

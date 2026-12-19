@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-028
+description: Detects a stale branch event when the accepted entity revision has advanced on main.
 file_path: product-tools/tests/reconciliation.test.ts
 id: TEST-032
-last_event_id: EVT-20260601-0031
-revision: 1
+last_event_id: EVT-20261219-0247
+revision: 2
 test_name: it("detects a stale branch event when the accepted entity revision has advanced on main"

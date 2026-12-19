@@ -2,285 +2,409 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 70
+test_count: 88
 tests:
   - acceptance_criterion_id: AC-001
+    description: Creates the initial product in an empty event store and rebuilds the model.
     file_path: product-tools/tests/createProduct.test.ts
     id: TEST-001
     test_name: creates the initial product in an empty event store and rebuilds the model
   - acceptance_criterion_id: AC-002
+    description: Allocates the next capability id and rebuilds the model.
     file_path: product-tools/tests/createCapability.test.ts
     id: TEST-002
     test_name: allocates the next capability id and rebuilds the model
   - acceptance_criterion_id: AC-003
+    description: Allocates ids automatically and creates multiple acceptance criteria.
     file_path: product-tools/tests/createFeature.test.ts
     id: TEST-003
     test_name: allocates ids automatically and creates multiple acceptance criteria
   - acceptance_criterion_id: AC-004
+    description: Allocates ids automatically and creates multiple acceptance criteria.
     file_path: product-tools/tests/createFeature.test.ts
     id: TEST-004
     test_name: allocates ids automatically and creates multiple acceptance criteria
   - acceptance_criterion_id: AC-005
+    description: Validates the current self-described event stream.
     file_path: product-tools/tests/validateEvents.test.ts
     id: TEST-005
     test_name: validates the current self-described event stream
   - acceptance_criterion_id: AC-006
+    description: Projects the current self-described event stream into deterministic YAML files.
     file_path: product-tools/tests/projectModel.test.ts
     id: TEST-006
     test_name: projects the current self-described event stream into deterministic YAML files
   - acceptance_criterion_id: AC-009
+    description: Projects the current self-described event stream into deterministic YAML files.
     file_path: product-tools/tests/projectModel.test.ts
     id: TEST-007
     test_name: projects the current self-described event stream into deterministic YAML files
   - acceptance_criterion_id: AC-006
+    description: Produces identical output across repeated rebuilds.
     file_path: product-tools/tests/projectModel.test.ts
     id: TEST-008
     test_name: produces identical output across repeated rebuilds
   - acceptance_criterion_id: AC-008
+    description: Record a test scenario for an acceptance criterion with create-test; one TestCreated event with a new TEST id and the description is written, no source file changes, and duplicate or unknown acceptance criteria are rejected.
     file_path: product-tools/tests/createTest.test.ts
     id: TEST-009
     test_name: annotates a test and records created test artifacts
   - acceptance_criterion_id: AC-010
+    description: Allocates ids automatically and creates acceptance criteria for an existing feature.
     file_path: product-tools/tests/createRequirement.test.ts
     id: TEST-010
     test_name: allocates ids automatically and creates acceptance criteria for an existing feature
   - acceptance_criterion_id: AC-011
+    description: Allocates ids automatically and creates acceptance criteria for an existing feature.
     file_path: product-tools/tests/createRequirement.test.ts
     id: TEST-011
     test_name: allocates ids automatically and creates acceptance criteria for an existing feature
   - acceptance_criterion_id: AC-007
+    description: Validates events and regenerates the product model successfully.
     file_path: product-tools/tests/rebuild.test.ts
     id: TEST-012
     test_name: validates events and regenerates the product model successfully
   - acceptance_criterion_id: AC-012
+    description: Records a RequirementChanged event and projects the updated requirement description.
     file_path: product-tools/tests/changeRequirement.test.ts
     id: TEST-013
     test_name: records a RequirementChanged event and projects the updated requirement description
   - acceptance_criterion_id: AC-013
+    description: Records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text.
     file_path: product-tools/tests/changeAcceptanceCriterion.test.ts
     id: TEST-014
     test_name: records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text
   - acceptance_criterion_id: AC-014
+    description: Moves an existing feature to another capability and projects the updated hierarchy.
     file_path: product-tools/tests/moveFeature.test.ts
     id: TEST-015
     test_name: moves an existing feature to another capability and projects the updated hierarchy
   - acceptance_criterion_id: AC-015
+    description: Marks an existing feature as deprecated and projects the deprecation metadata.
     file_path: product-tools/tests/deprecateFeature.test.ts
     id: TEST-016
     test_name: marks an existing feature as deprecated and projects the deprecation metadata
   - acceptance_criterion_id: AC-016
+    description: Records a feature status transition and projects readiness metadata.
     file_path: product-tools/tests/setFeatureStatus.test.ts
     id: TEST-017
     test_name: records a feature status transition and projects readiness metadata
   - acceptance_criterion_id: AC-017
+    description: Records a capability status transition and projects the updated capability state.
     file_path: product-tools/tests/setCapabilityStatus.test.ts
     id: TEST-018
     test_name: records a capability status transition and projects the updated capability state
   - acceptance_criterion_id: AC-018
+    description: Reports product events unique to the current branch relative to a base branch.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-019
     test_name: reports product events unique to the current branch relative to a base branch
   - acceptance_criterion_id: AC-019
+    description: Fails when the base branch cannot be resolved.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-020
     test_name: fails when the base branch cannot be resolved
   - acceptance_criterion_id: AC-020
+    description: Reports the changed entities grouped by entity type and change kind.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-021
     test_name: reports the changed entities grouped by entity type and change kind
   - acceptance_criterion_id: AC-021
+    description: Reports inferred change categories present in the branch delta.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-022
     test_name: reports inferred change categories present in the branch delta
   - acceptance_criterion_id: AC-022
+    description: Writes standard branch-delta artifacts to product-model.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-023
     test_name: writes standard branch-delta artifacts to product-model
   - acceptance_criterion_id: AC-022
+    description: Reports the changed entities grouped by entity type and change kind.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-024
     test_name: reports the changed entities grouped by entity type and change kind
   - acceptance_criterion_id: AC-023
+    description: Writes standard branch-delta artifacts to product-model.
     file_path: product-tools/tests/branchDelta.test.ts
     id: TEST-025
     test_name: writes standard branch-delta artifacts to product-model
   - acceptance_criterion_id: AC-023
+    description: Renders explicit labels for added, changed, moved, deprecated, and status transitions.
     file_path: product-tools/tests/renderBranchDelta.test.ts
     id: TEST-026
     test_name: renders explicit labels for added, changed, moved, deprecated, and status transitions
   - acceptance_criterion_id: AC-024
+    description: Groups changed scope under one feature into a deterministic work package.
     file_path: product-tools/tests/deriveWorkPackages.test.ts
     id: TEST-027
     test_name: groups changed scope under one feature into a deterministic work package
   - acceptance_criterion_id: AC-025
+    description: Writes deterministic work-package artifacts for multiple derived packages.
     file_path: product-tools/tests/deriveWorkPackages.test.ts
     id: TEST-028
     test_name: writes deterministic work-package artifacts for multiple derived packages
   - acceptance_criterion_id: AC-026
+    description: Records a FeatureChanged event and projects the updated feature description.
     file_path: product-tools/tests/changeFeature.test.ts
     id: TEST-029
     test_name: records a FeatureChanged event and projects the updated feature description
   - acceptance_criterion_id: AC-034
+    description: Derives deterministic revisions and last entity event ids from replay.
     file_path: product-tools/tests/revisionReplay.test.ts
     id: TEST-030
     test_name: it("derives deterministic revisions and last entity event ids from replay"
   - acceptance_criterion_id: AC-027
+    description: Reconciles a clean branch against the latest main entity revisions.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-031
     test_name: it("reconciles a clean branch against the latest main entity revisions"
   - acceptance_criterion_id: AC-028
+    description: Detects a stale branch event when the accepted entity revision has advanced on main.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-032
     test_name: it("detects a stale branch event when the accepted entity revision has advanced on main"
   - acceptance_criterion_id: AC-029
+    description: Treats expected_last_entity_event_id as entity-specific rather than stream-global.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-033
     test_name: it("treats expected_last_entity_event_id as entity-specific rather than stream-global"
   - acceptance_criterion_id: AC-030
+    description: Writes reconciliation artifacts to branch-delta by default.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-034
     test_name: it("writes reconciliation artifacts to branch-delta by default"
   - acceptance_criterion_id: AC-031
+    description: Returns a non-zero exit code when reconciliation conflicts are found.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-035
     test_name: it("returns a non-zero exit code when reconciliation conflicts are found"
   - acceptance_criterion_id: AC-032
+    description: Accepts valid concurrency preconditions that reference prior events for the same entity.
     file_path: product-tools/tests/validateEvents.test.ts
     id: TEST-036
     test_name: it("accepts valid concurrency preconditions that reference prior events for the same entity"
   - acceptance_criterion_id: AC-033
+    description: Reports invalid concurrency preconditions that reference missing entities or unrelated last events.
     file_path: product-tools/tests/validateEvents.test.ts
     id: TEST-037
     test_name: it("reports invalid concurrency preconditions that reference missing entities or unrelated last events"
   - acceptance_criterion_id: AC-027
+    description: Exits cleanly without stdout, stderr, or artifacts when reconciliation is clean.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-038
     test_name: it("exits cleanly without stdout, stderr, or artifacts when reconciliation is clean"
   - acceptance_criterion_id: AC-030
+    description: Returns a non-zero exit code when reconciliation conflicts are found.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-039
     test_name: it("returns a non-zero exit code when reconciliation conflicts are found"
   - acceptance_criterion_id: AC-035
+    description: Renders the product hierarchy from capabilities down to linked tests.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-040
     test_name: renders the product hierarchy from capabilities down to linked tests
   - acceptance_criterion_id: AC-035
+    description: Serves the projection of the current event files without requiring a rebuild.
     file_path: product-ui/tests/reviewServer.test.ts
     id: TEST-041
     test_name: serves the projection of the current event files without requiring a rebuild
   - acceptance_criterion_id: AC-038
+    description: Serves the projection of the current event files without requiring a rebuild.
     file_path: product-ui/tests/reviewServer.test.ts
     id: TEST-042
     test_name: serves the projection of the current event files without requiring a rebuild
   - acceptance_criterion_id: AC-035
+    description: Builds a nested projection view model with derived revisions and linked tests.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-043
     test_name: builds a nested projection view model with derived revisions and linked tests
   - acceptance_criterion_id: AC-036
+    description: Builds a nested projection view model with derived revisions and linked tests.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-044
     test_name: builds a nested projection view model with derived revisions and linked tests
   - acceptance_criterion_id: AC-036
+    description: Shows status, derived revision and last affecting event for the selected entity.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-045
     test_name: shows status, derived revision and last affecting event for the selected entity
   - acceptance_criterion_id: AC-037
+    description: Marks acceptance criteria that have no linked tests as untested.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-046
     test_name: marks acceptance criteria that have no linked tests as untested
   - acceptance_criterion_id: AC-039
+    description: Renders from a serialised projection document without network access.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-047
     test_name: renders from a serialised projection document without network access
   - acceptance_criterion_id: AC-039
+    description: Keeps renderer imports limited to React and the projection contract.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-048
     test_name: keeps renderer imports limited to React and the projection contract
   - acceptance_criterion_id: AC-039
+    description: Produces a plain JSON-serialisable document.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-049
     test_name: produces a plain JSON-serialisable document
   - acceptance_criterion_id: AC-051
+    description: Shows the selected entity followed by its full tree of descendants with complete text.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-050
     test_name: shows the selected entity followed by its full tree of descendants with complete text
   - acceptance_criterion_id: AC-052
+    description: Selects a descendant when it is chosen in the tree below the selected entity.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-051
     test_name: selects a descendant when it is chosen in the tree below the selected entity
   - acceptance_criterion_id: AC-053
+    description: Explains status and untested labels with tooltips on hover and focus.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-052
     test_name: explains status and untested labels with tooltips on hover and focus
   - acceptance_criterion_id: AC-054
+    description: Displays every label in sentence case.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-053
     test_name: displays every label in sentence case
   - acceptance_criterion_id: AC-055
+    description: Includes a description of every capability and feature status.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-054
     test_name: includes a description of every capability and feature status
   - acceptance_criterion_id: AC-056
+    description: Lists the selected entity's changelog newest first with event id, time, actor and change.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-055
     test_name: lists the selected entity's changelog newest first with event id, time, actor and change
   - acceptance_criterion_id: AC-056
+    description: Describes each change from the affected entity's point of view.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-056
     test_name: describes each change from the affected entity's point of view
   - acceptance_criterion_id: AC-057
+    description: Keeps each changelog consistent with the entity's derived revision.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-057
     test_name: keeps each changelog consistent with the entity's derived revision
   - acceptance_criterion_id: AC-057
+    description: Keeps every changelog in the repository's own event stream consistent with derived revisions.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-058
     test_name: keeps every changelog in the repository's own event stream consistent with derived revisions
   - acceptance_criterion_id: AC-051
+    description: Does not indent the document in the details panel.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-059
     test_name: does not indent the document in the details panel
   - acceptance_criterion_id: AC-058
+    description: Opens the navigation tree with capabilities expanded and features collapsed.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-060
     test_name: opens the navigation tree with capabilities expanded and features collapsed
   - acceptance_criterion_id: AC-059
+    description: Reveals a selected entity hidden in a collapsed part of the navigation tree.
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-061
     test_name: reveals a selected entity hidden in a collapsed part of the navigation tree
   - acceptance_criterion_id: AC-060
+    description: Gives every event from one command a single timestamp and replays them in sequence order.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-062
     test_name: gives every event from one command a single timestamp and replays them in sequence order
   - acceptance_criterion_id: AC-061
+    description: Never dates a new event before the latest event in the store.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-063
     test_name: never dates a new event before the latest event in the store
   - acceptance_criterion_id: AC-062
+    description: Allows an immediate change to entities that a command has just created or linked.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-064
     test_name: allows an immediate change to entities that a command has just created or linked
   - acceptance_criterion_id: AC-063
+    description: Uses an explicit UTC occurred-at value unchanged for every event.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-065
     test_name: uses an explicit UTC occurred-at value unchanged for every event
   - acceptance_criterion_id: AC-064
+    description: Orders sequence numbers numerically when timestamps are equal.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-066
     test_name: orders sequence numbers numerically when timestamps are equal
   - acceptance_criterion_id: AC-065
+    description: Replays events in timestamp order regardless of their ids and file names.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-067
     test_name: replays events in timestamp order regardless of their ids and file names
   - acceptance_criterion_id: AC-066
+    description: Rejects event files whose occurred_at is not a UTC timestamp.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-068
     test_name: rejects event files whose occurred_at is not a UTC timestamp
   - acceptance_criterion_id: AC-067
+    description: Rejects a non-UTC occurred-at option in every command without writing any events.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-069
     test_name: rejects a non-UTC occurred-at option in every command without writing any events
   - acceptance_criterion_id: AC-068
+    description: Applies accepted base-branch events before branch-only events dated earlier than them.
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-070
     test_name: applies accepted base-branch events before branch-only events dated earlier than them
+  - acceptance_criterion_id: AC-009
+    description: Project one legacy test (file path and test name, no description) and one described scenario under the same acceptance criterion; each test file shows its own fields and the acceptance criterion lists both TEST ids.
+    id: TEST-071
+  - acceptance_criterion_id: AC-069
+    description: Change the description of an existing scenario with change-test; a TestChanged event is recorded and the projected test keeps its TEST id, shows the new description and is at revision 2.
+    id: TEST-072
+  - acceptance_criterion_id: AC-070
+    description: Run change-test for a TEST id that is not in the model; the command fails and the number of event files is unchanged.
+    id: TEST-073
+  - acceptance_criterion_id: AC-071
+    description: Validate a legacy TestCreated event whose recorded test file does not exist; validation and projection both succeed.
+    id: TEST-074
+  - acceptance_criterion_id: AC-072
+    description: Validate a legacy TestCreated event with a file path and test name but no description; it is accepted, while one with only a file path is rejected.
+    id: TEST-075
+  - acceptance_criterion_id: AC-073
+    description: Validate test result events against the JSON Schema with each envelope field removed in turn, an unknown schema version, a zero sequence number, a non-UTC timestamp and an unknown type; each is rejected.
+    id: TEST-076
+  - acceptance_criterion_id: AC-074
+    description: Validate run_started events with commit, branch, dirty or source removed, or with invalid values; each is rejected, while null commit and branch are accepted.
+    id: TEST-077
+  - acceptance_criterion_id: AC-075
+    description: Validate test_finished events with the TEST id, status or duration removed, an unknown status, a non-TEST id, and a failed status without a message; each is rejected.
+    id: TEST-078
+  - acceptance_criterion_id: AC-076
+    description: Start two test runs in the same folder and interleave their events; each run has its own file containing only its own events, numbered from 1.
+    id: TEST-079
+  - acceptance_criterion_id: AC-077
+    description: Append half an event to a run file, as if the process stopped mid-write; reading the folder returns every earlier event and reports only the cut-short last line.
+    id: TEST-080
+  - acceptance_criterion_id: AC-078
+    description: Resolve the test-events folder from a bin/Debug folder under a .git checkout and from a crate folder under a product-events checkout, and with PRODUCT_TEST_EVENTS_DIR set; the first two resolve to the checkout root, the third to the override.
+    id: TEST-081
+  - acceptance_criterion_id: AC-079
+    description: Clone the repository, write a test run, then run git status; the working tree is clean.
+    id: TEST-082
+  - acceptance_criterion_id: AC-080
+    description: Read run files whose names sort opposite to their run ids, with equal timestamps and sequence numbers 9 and 10; events come back ordered by time, run id and numeric sequence.
+    id: TEST-083
+  - acceptance_criterion_id: AC-081
+    description: Run a vitest fixture with marked passing and skipped tests; each gets test_started and test_finished events with the right status.
+    id: TEST-084
+  - acceptance_criterion_id: AC-082
+    description: Run a vitest fixture with a marked test that fails an assertion and one that throws; each gets a failed test_finished event carrying the failure message.
+    id: TEST-085
+  - acceptance_criterion_id: AC-083
+    description: Run a vitest fixture test marked with two TEST ids; each id gets its own test_started and test_finished events with identical status and duration.
+    id: TEST-086
+  - acceptance_criterion_id: AC-084
+    description: Run a vitest fixture; the run file starts with run_started, ends with run_finished, and every event shares one run id with consecutive sequence numbers.
+    id: TEST-087
+  - acceptance_criterion_id: AC-085
+    description: Run a vitest fixture that includes an unmarked test; no event mentions it and only the marked TEST ids appear.
+    id: TEST-088

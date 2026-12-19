@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-069
+description: Change the description of an existing scenario with change-test; a TestChanged event is recorded and the projected test keeps its TEST id, shows the new description and is at revision 2.
+id: TEST-072
+last_event_id: EVT-20261219-0199
+revision: 1

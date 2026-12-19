@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-053
+description: Explains status and untested labels with tooltips on hover and focus.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-052
-last_event_id: EVT-20261219-0061
-revision: 1
+last_event_id: EVT-20261219-0267
+revision: 2
 test_name: explains status and untested labels with tooltips on hover and focus

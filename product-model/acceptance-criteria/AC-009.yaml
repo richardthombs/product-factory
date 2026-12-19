@@ -2,9 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-009
-last_event_id: EVT-20261219-0110
+last_event_id: EVT-20261219-0198
 requirement_id: REQ-007
-revision: 3
+revision: 4
 tests:
   - TEST-007
+  - TEST-071
 text: Given recorded test scenarios, when project-model is run, then the generated model lists each TEST id under its acceptance criterion and projects each test with its scenario description, or with its recorded file path and test name if it was created before scenario descriptions existed.

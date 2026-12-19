@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-056
+description: Lists the selected entity's changelog newest first with event id, time, actor and change.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-055
-last_event_id: EVT-20261219-0064
-revision: 1
+last_event_id: EVT-20261219-0270
+revision: 2
 test_name: lists the selected entity's changelog newest first with event id, time, actor and change

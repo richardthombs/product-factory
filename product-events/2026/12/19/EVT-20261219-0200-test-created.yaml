@@ -1,0 +1,17 @@
+id: EVT-20261219-0200
+type: TestCreated
+occurred_at: 2026-12-19T17:41:16.302Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-070
+        expected_revision: 1
+payload:
+  test_id: TEST-073
+  acceptance_criterion_id: AC-070
+  description: Run change-test for a TEST id that is not in the model; the command
+    fails and the number of event files is unchanged.

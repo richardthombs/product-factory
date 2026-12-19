@@ -1,0 +1,17 @@
+id: EVT-20261219-0287
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T17:46:27.975Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-020
+        expected_revision: 5
+payload:
+  feature_id: FEAT-020
+  status: implemented
+  reason: JSON Schema, TestRunWriter and reader for git-ignored per-run JSON Lines
+    files are in place.

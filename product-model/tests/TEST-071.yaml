@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-009
+description: Project one legacy test (file path and test name, no description) and one described scenario under the same acceptance criterion; each test file shows its own fields and the acceptance criterion lists both TEST ids.
+id: TEST-071
+last_event_id: EVT-20261219-0198
+revision: 1

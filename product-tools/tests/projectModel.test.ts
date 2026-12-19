@@ -12,8 +12,7 @@ afterEach(async () => {
 });
 
 describe("projectModel", () => {
-// AC: AC-006, AC-009
-  it("projects the current self-described event stream into deterministic YAML files", async () => {
+  it("projects the current self-described event stream into deterministic YAML files [TEST-006] [TEST-007]", async () => {
     const eventsRoot = path.resolve(process.cwd(), "product-events");
     const modelRoot = await mkdtemp(path.join(os.tmpdir(), "product-model-"));
     tempDirs.push(modelRoot);
@@ -184,13 +183,15 @@ describe("projectModel", () => {
 
     const testFile = await readFile(path.join(modelRoot, "tests", "TEST-029.yaml"), "utf8");
     expect(testFile).toContain("acceptance_criterion_id: AC-026");
-    expect(testFile).toContain("revision: 1");
-    expect(testFile).toContain("last_event_id: EVT-20260601-0015");
+    // TEST-029 was created by EVT-20260601-0015; later TestChanged events raise its revision.
+    const test029Events = facts.testEventIds.get("TEST-029") ?? [];
+    expect(test029Events[0]).toBe("EVT-20260601-0015");
+    expect(testFile).toContain(`revision: ${test029Events.length}`);
+    expect(testFile).toContain(`last_event_id: ${test029Events.at(-1)}`);
     expect(testFile).not.toContain("line_number:");
   });
 
-// AC: AC-006
-  it("produces identical output across repeated rebuilds", async () => {
+  it("produces identical output across repeated rebuilds [TEST-008]", async () => {
     const eventsRoot = path.resolve(process.cwd(), "product-events");
     const firstModelRoot = await mkdtemp(path.join(os.tmpdir(), "product-model-first-"));
     const secondModelRoot = await mkdtemp(path.join(os.tmpdir(), "product-model-second-"));

@@ -12,8 +12,7 @@ afterEach(async () => {
 });
 
 describe("rebuildModel", () => {
-// AC: AC-007
-  it("validates events and regenerates the product model successfully", async () => {
+  it("validates events and regenerates the product model successfully [TEST-012]", async () => {
     const eventsRoot = path.resolve(process.cwd(), "product-events");
     const modelRoot = await mkdtemp(path.join(os.tmpdir(), "rebuild-model-"));
     tempDirs.push(modelRoot);

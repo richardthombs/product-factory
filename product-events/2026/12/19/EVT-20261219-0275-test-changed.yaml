@@ -1,0 +1,15 @@
+id: EVT-20261219-0275
+type: TestChanged
+occurred_at: 2026-12-19T17:42:53.154Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-060
+        expected_revision: 1
+payload:
+  test_id: TEST-060
+  description: Opens the navigation tree with capabilities expanded and features collapsed.

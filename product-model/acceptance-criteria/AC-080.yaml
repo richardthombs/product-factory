@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-080
-last_event_id: EVT-20261219-0132
+last_event_id: EVT-20261219-0210
 requirement_id: REQ-039
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-083
 text: Given events from several runs, some with the same occurred_at, when they are read, then they are ordered by occurred_at, then run id, then numeric sequence number, whatever the file names or the order the files were read in.

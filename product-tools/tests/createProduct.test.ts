@@ -12,8 +12,7 @@ afterEach(async () => {
 });
 
 describe("createProduct", () => {
-// AC: AC-001
-  it("creates the initial product in an empty event store and rebuilds the model", async () => {
+  it("creates the initial product in an empty event store and rebuilds the model [TEST-001]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "create-product-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

@@ -13,8 +13,7 @@ afterEach(async () => {
 });
 
 describe("createCapability", () => {
-// AC: AC-002
-  it("allocates the next capability id and rebuilds the model", async () => {
+  it("allocates the next capability id and rebuilds the model [TEST-002]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "create-capability-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

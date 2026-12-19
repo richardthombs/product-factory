@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-051
+description: Does not indent the document in the details panel.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-059
-last_event_id: EVT-20261219-0071
-revision: 1
+last_event_id: EVT-20261219-0274
+revision: 2
 test_name: does not indent the document in the details panel

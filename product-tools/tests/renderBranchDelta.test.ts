@@ -3,8 +3,7 @@ import { renderBranchDeltaDocument } from "../src/delta/renderBranchDelta.js";
 import type { BranchDeltaReport } from "../src/delta/types.js";
 
 describe("renderBranchDeltaDocument", () => {
-// AC: AC-023
-  it("renders explicit labels for added, changed, moved, deprecated, and status transitions", () => {
+  it("renders explicit labels for added, changed, moved, deprecated, and status transitions [TEST-026]", () => {
     const report: BranchDeltaReport = {
       base_branch: "main",
       current_branch: "feature/example",

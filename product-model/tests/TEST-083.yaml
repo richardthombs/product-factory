@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-080
+description: Read run files whose names sort opposite to their run ids, with equal timestamps and sequence numbers 9 and 10; events come back ordered by time, run id and numeric sequence.
+id: TEST-083
+last_event_id: EVT-20261219-0210
+revision: 1

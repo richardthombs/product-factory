@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-037
+description: Marks acceptance criteria that have no linked tests as untested.
 file_path: product-ui/tests/productModelView.test.tsx
 id: TEST-046
-last_event_id: EVT-20261219-0043
-revision: 1
+last_event_id: EVT-20261219-0261
+revision: 2
 test_name: marks acceptance criteria that have no linked tests as untested

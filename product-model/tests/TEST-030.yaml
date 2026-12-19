@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-034
+description: Derives deterministic revisions and last entity event ids from replay.
 file_path: product-tools/tests/revisionReplay.test.ts
 id: TEST-030
-last_event_id: EVT-20260601-0029
-revision: 1
+last_event_id: EVT-20261219-0245
+revision: 2
 test_name: it("derives deterministic revisions and last entity event ids from replay"

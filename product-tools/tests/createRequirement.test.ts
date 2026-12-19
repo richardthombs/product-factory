@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("createRequirement", () => {
-// AC: AC-010, AC-011
-  it("allocates ids automatically and creates acceptance criteria for an existing feature", async () => {
+  it("allocates ids automatically and creates acceptance criteria for an existing feature [TEST-010] [TEST-011]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "create-requirement-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

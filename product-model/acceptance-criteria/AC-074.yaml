@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-074
-last_event_id: EVT-20261219-0123
+last_event_id: EVT-20261219-0204
 requirement_id: REQ-037
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-077
 text: Given a run_started event, when it is validated against the schema, then it must record the commit SHA, the branch, whether the working tree had uncommitted changes, and whether the run was local or in CI.

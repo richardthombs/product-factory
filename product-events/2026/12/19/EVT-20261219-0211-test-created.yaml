@@ -1,0 +1,17 @@
+id: EVT-20261219-0211
+type: TestCreated
+occurred_at: 2026-12-19T17:41:28.868Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-081
+        expected_revision: 1
+payload:
+  test_id: TEST-084
+  acceptance_criterion_id: AC-081
+  description: Run a vitest fixture with marked passing and skipped tests; each
+    gets test_started and test_finished events with the right status.

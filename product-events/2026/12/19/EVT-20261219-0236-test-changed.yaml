@@ -1,0 +1,15 @@
+id: EVT-20261219-0236
+type: TestChanged
+occurred_at: 2026-12-19T17:42:07.155Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-021
+        expected_revision: 1
+payload:
+  test_id: TEST-021
+  description: Reports the changed entities grouped by entity type and change kind.

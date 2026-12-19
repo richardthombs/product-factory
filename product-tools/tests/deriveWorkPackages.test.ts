@@ -15,8 +15,7 @@ afterEach(async () => {
 });
 
 describe("deriveWorkPackages", () => {
-// AC: AC-024
-  it("groups changed scope under one feature into a deterministic work package", async () => {
+  it("groups changed scope under one feature into a deterministic work package [TEST-027]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "derive-work-packages-single-feature-"));
     tempDirs.push(repoRoot);
 
@@ -168,8 +167,7 @@ describe("deriveWorkPackages", () => {
     });
   });
 
-// AC: AC-025
-  it("writes deterministic work-package artifacts for multiple derived packages", async () => {
+  it("writes deterministic work-package artifacts for multiple derived packages [TEST-028]", async () => {
     const repoRoot = await mkdtemp(path.join(os.tmpdir(), "derive-work-packages-artifacts-"));
     tempDirs.push(repoRoot);
 

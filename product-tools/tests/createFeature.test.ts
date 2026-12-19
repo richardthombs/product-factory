@@ -14,8 +14,7 @@ afterEach(async () => {
 });
 
 describe("createFeature", () => {
-// AC: AC-003, AC-004
-  it("allocates ids automatically and creates multiple acceptance criteria", async () => {
+  it("allocates ids automatically and creates multiple acceptance criteria [TEST-003] [TEST-004]", async () => {
     const tempRoot = await mkdtemp(path.join(os.tmpdir(), "create-feature-"));
     const eventsRoot = path.join(tempRoot, "product-events");
     const modelRoot = path.join(tempRoot, "product-model");

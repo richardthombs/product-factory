@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-067
+description: Rejects a non-UTC occurred-at option in every command without writing any events.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-069
-last_event_id: EVT-20261219-0104
-revision: 1
+last_event_id: EVT-20261219-0284
+revision: 2
 test_name: rejects a non-UTC occurred-at option in every command without writing any events

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-013
+description: Records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text.
 file_path: product-tools/tests/changeAcceptanceCriterion.test.ts
 id: TEST-014
-last_event_id: EVT-20260531-0048
-revision: 1
+last_event_id: EVT-20261219-0229
+revision: 2
 test_name: records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text

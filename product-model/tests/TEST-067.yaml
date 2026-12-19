@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-065
+description: Replays events in timestamp order regardless of their ids and file names.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-067
-last_event_id: EVT-20261219-0102
-revision: 1
+last_event_id: EVT-20261219-0282
+revision: 2
 test_name: replays events in timestamp order regardless of their ids and file names

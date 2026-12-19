@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-064
+description: Orders sequence numbers numerically when timestamps are equal.
 file_path: product-tools/tests/eventOrdering.test.ts
 id: TEST-066
-last_event_id: EVT-20261219-0101
-revision: 1
+last_event_id: EVT-20261219-0281
+revision: 2
 test_name: orders sequence numbers numerically when timestamps are equal
