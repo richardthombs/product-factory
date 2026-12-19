@@ -44,7 +44,7 @@ product-events/**/*.yaml
   schema check (zod)                         schemas/events.ts
         │
         ▼
-  sort by occurred_at, then id
+  sort by occurred_at (UTC instant), then id (numeric sequence)
         │
         ▼
   repository rules                           validation/validateEvents.ts
@@ -140,7 +140,9 @@ payload:
 
 Things to know:
 
-- **Order** comes from `occurred_at`, then `id` — not from file names or folders.
+- **Order** comes from `occurred_at` as a point in time, then from the event ID, with its sequence number compared as a number (so `…-9999` comes before `…-10000`). File names and folders don't matter. This rule lives in `compareLoadedEvents` and is used everywhere events are validated, projected, compared or reconciled. The one deliberate difference is `reconcile-events`, which replays all base-branch events first and then applies branch-only events on top.
+- **Timestamps are UTC.** `occurred_at` must end in `Z`, for example `2026-06-01T09:00:00.000Z`. Offsets and zone-less times are rejected, in event files and in `--occurred-at`.
+- **One timestamp per command.** Every event written by one command shares a single timestamp, chosen by `allocateOccurredAt` in `product-tools/src/util/eventTime.ts`: the current time, but never earlier than the latest event already in the store. Their sequential IDs give their order. Use this helper in any new command rather than `new Date()`.
 - **Entity IDs** (`CAP-001`, `FEAT-014` and so on) are allocated as one more than the highest existing number, zero-padded to three digits. **Event IDs** are numbered per day, padded to four digits.
 - **Revisions** are not stored. Replay works them out: an entity's revision goes up by one for each event that affects it.
 - **History is append-only.** Once an event is on `main`, don't edit or delete it. Add a new event instead.

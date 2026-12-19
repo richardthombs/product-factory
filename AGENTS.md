@@ -483,8 +483,9 @@ If you manually author event files:
 2. keep one event per file
 3. place files under `/product-events/YYYY/MM/DD/`
 4. use deterministic, reviewable names
-5. run `npm run rebuild`
-6. run `npm test` if tooling changed
+5. give `occurred_at` a UTC timestamp ending in `Z`, no earlier than the latest event that affects the same entities; events are replayed by `occurred_at`, then by event ID with the sequence number compared numerically
+6. run `npm run rebuild`
+7. run `npm test` if tooling changed
 
 Do **not** manually edit generated YAML to reflect the change.
 
