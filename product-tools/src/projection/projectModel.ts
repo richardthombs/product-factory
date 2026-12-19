@@ -205,8 +205,7 @@ async function writeTestFiles(modelRoot: string, state: ProductModelState): Prom
       const document = {
         id: test.id,
         acceptance_criterion_id: test.acceptanceCriterionId,
-        file_path: test.filePath,
-        test_name: test.testName,
+        ...testDetails(test),
         revision: revision.revision,
         last_event_id: revision.lastEventId,
       };
@@ -252,8 +251,7 @@ async function writeIndexes(modelRoot: string, state: ProductModelState, summary
     tests: sortById([...state.tests.values()]).map((test) => ({
       id: test.id,
       acceptance_criterion_id: test.acceptanceCriterionId,
-      file_path: test.filePath,
-      test_name: test.testName,
+      ...testDetails(test),
     })),
   };
 
@@ -334,6 +332,15 @@ function buildTestIdsForAcceptanceCriterion(state: ProductModelState, acceptance
   return sortById(
     [...state.tests.values()].filter((test) => test.acceptanceCriterionId === acceptanceCriterionId),
   ).map((test) => test.id);
+}
+
+/** The scenario description, plus the file path and test name recorded by tests created before descriptions existed. */
+function testDetails(test: { description?: string; filePath?: string; testName?: string }) {
+  return {
+    ...(test.description !== undefined ? { description: test.description } : {}),
+    ...(test.filePath !== undefined ? { file_path: test.filePath } : {}),
+    ...(test.testName !== undefined ? { test_name: test.testName } : {}),
+  };
 }
 
 async function writeGeneratedYaml(filePath: string, document: unknown): Promise<void> {

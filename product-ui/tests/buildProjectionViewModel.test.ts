@@ -74,6 +74,7 @@ describe("buildProjectionViewModel", () => {
       {
         kind: "test",
         id: "TEST-001",
+        description: null,
         filePath: "tests/a.test.ts",
         testName: "covers the first criterion",
         revision: { revision: 1, lastEventId: "EVT-20260601-0008" },
@@ -83,7 +84,7 @@ describe("buildProjectionViewModel", () => {
             eventType: "TestCreated",
             occurredAt: "2026-06-01T10:07:00.000Z",
             actor: { type: "agent", id: "test" },
-            summary: "Test linked",
+            summary: "Test created",
             detail: "covers the first criterion (tests/a.test.ts)",
           },
         ],
@@ -141,7 +142,7 @@ describe("buildProjectionViewModel", () => {
       ["Requirement added", "Original."],
     ]);
     expect(requirement.acceptanceCriteria[0].changes.map((change) => change.summary)).toEqual([
-      "Test TEST-001 linked",
+      "Test TEST-001 created",
       "Acceptance criterion added",
     ]);
   });

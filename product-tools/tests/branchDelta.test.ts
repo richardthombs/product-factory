@@ -89,6 +89,7 @@ describe("branchDelta", () => {
         acceptance_criteria_added: 0,
         acceptance_criteria_changed: 0,
         tests_added: 0,
+        tests_changed: 0,
       },
       change_categories: ["extend"],
       branch_only_events: [
@@ -129,6 +130,7 @@ describe("branchDelta", () => {
         },
         tests: {
           added: [],
+          changed: [],
         },
       },
       impacted_entities: {
@@ -292,6 +294,7 @@ describe("branchDelta", () => {
       acceptance_criteria_added: 0,
       acceptance_criteria_changed: 1,
       tests_added: 0,
+      tests_changed: 0,
     });
     expect(report.changed_entities).toEqual({
       capabilities: {
@@ -320,6 +323,7 @@ describe("branchDelta", () => {
       },
       tests: {
         added: [],
+        changed: [],
       },
     });
     expect(report.impacted_entities).toEqual({
@@ -447,6 +451,7 @@ describe("branchDelta", () => {
       acceptance_criteria_added: 1,
       acceptance_criteria_changed: 0,
       tests_added: 0,
+      tests_changed: 0,
     });
     expect(report.change_categories).toEqual(["extend"]);
     expect(report.changed_entities.requirements).toEqual({
@@ -595,6 +600,7 @@ describe("branchDelta", () => {
       acceptance_criteria_added: 0,
       acceptance_criteria_changed: 0,
       tests_added: 0,
+      tests_changed: 0,
     });
     expect(report.change_categories).toEqual(["extend"]);
     expect(report.changed_entities.capabilities).toEqual({

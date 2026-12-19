@@ -113,7 +113,7 @@ export function entitySummary(entity: EntityView): string {
     case "acceptance_criterion":
       return entity.text;
     case "test":
-      return entity.testName;
+      return entity.description ?? entity.testName ?? entity.id;
   }
 }
 

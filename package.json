@@ -22,6 +22,7 @@
     "set-feature-status": "tsx product-tools/src/cli/set-feature-status.ts",
     "set-capability-status": "tsx product-tools/src/cli/set-capability-status.ts",
     "create-test": "tsx product-tools/src/cli/create-test.ts",
+    "change-test": "tsx product-tools/src/cli/change-test.ts",
     "review-ui": "tsx product-ui/src/server/cli.ts",
     "test": "vitest run",
     "prepare": "node product-tools/scripts/install-git-hooks.mjs"

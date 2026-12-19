@@ -5,9 +5,8 @@ import { createTest } from "../commands/createTest.js";
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const result = await createTest({
-    acceptanceCriterionIds: args["acceptance-criterion"] ?? [],
-    filePath: requiredArg(args, "file"),
-    testName: requiredArg(args, "test-name"),
+    acceptanceCriterionId: requiredArg(args, "acceptance-criterion"),
+    description: requiredArg(args, "description"),
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
     changeProposalId: singleArg(args, "change-proposal-id"),
@@ -17,15 +16,12 @@ async function main(): Promise<void> {
     modelRoot: resolveOptionalPath(singleArg(args, "model-root")),
   });
 
-  console.log("Created test artifacts for acceptance criteria.");
-  console.log(`- tests: ${result.testIds.join(", ")}`);
-  console.log(`- acceptance criteria: ${result.acceptanceCriterionIds.join(", ")}`);
-  console.log(`- file: ${result.filePath}`);
-  console.log(`- test: ${result.testName}`);
-  console.log(`- events: ${result.eventIds.join(", ")}`);
-  for (const file of result.files) {
-    console.log(`- wrote: ${file}`);
-  }
+  console.log("Created test scenario.");
+  console.log(`- test: ${result.testId}`);
+  console.log(`- acceptance criterion: ${result.acceptanceCriterionId}`);
+  console.log(`- event: ${result.eventId}`);
+  console.log(`- wrote: ${result.file}`);
+  console.log(`Mark the test code that implements this scenario with [${result.testId}].`);
 }
 
 function parseArgs(argv: string[]): Record<string, string[]> {
@@ -34,7 +30,7 @@ function parseArgs(argv: string[]): Record<string, string[]> {
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index];
     if (!token.startsWith("--")) {
-      throw new Error(`Unexpected argument '${token}'. Expected flags like --file value`);
+      throw new Error(`Unexpected argument '${token}'. Expected flags like --description value`);
     }
 
     const key = token.slice(2);
@@ -64,7 +60,7 @@ function singleArg(args: Record<string, string[]>, key: string): string | undefi
   if (!values || values.length === 0) {
     return undefined;
   }
-  if (values.length > 1 && key !== "acceptance-criterion") {
+  if (values.length > 1) {
     throw new Error(`Argument --${key} may only be provided once`);
   }
   return values[0];
@@ -78,3 +74,4 @@ main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
 });
+

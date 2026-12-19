@@ -64,8 +64,9 @@ export function buildProjectionViewModel(
     tests.push({
       kind: "test",
       id: test.id,
-      filePath: test.filePath,
-      testName: test.testName,
+      description: test.description ?? null,
+      filePath: test.filePath ?? null,
+      testName: test.testName ?? null,
       revision: revisionOf("test", test.id),
       changes: changesOf("test", test.id),
     });
@@ -197,10 +198,14 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
     case "FeatureStatusChanged":
     case "CapabilityStatusChanged":
       return [`Status changed to ${formatStatusLabel(event.payload.status)}`, event.payload.reason ?? null];
-    case "TestCreated":
+    case "TestCreated": {
+      const detail = event.payload.description ?? `${event.payload.test_name} (${event.payload.file_path})`;
       return entityId === event.payload.test_id
-        ? ["Test linked", `${event.payload.test_name} (${event.payload.file_path})`]
-        : [`Test ${event.payload.test_id} linked`, event.payload.test_name];
+        ? ["Test created", detail]
+        : [`Test ${event.payload.test_id} created`, detail];
+    }
+    case "TestChanged":
+      return ["Description changed", event.payload.description];
   }
 }
 

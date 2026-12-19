@@ -424,11 +424,11 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
           });
         }
 
-        const signature = [
-          loaded.event.payload.acceptance_criterion_id,
-          loaded.event.payload.file_path,
-          loaded.event.payload.test_name,
-        ].join("|");
+        // Legacy tests are identified by where they were; scenarios by what they check.
+        const payload = loaded.event.payload;
+        const signature = payload.description !== undefined
+          ? [payload.acceptance_criterion_id, payload.description].join("|")
+          : [payload.acceptance_criterion_id, payload.file_path, payload.test_name].join("|");
         if (testSignatures.has(signature)) {
           errors.push({
             path: loaded.path,
@@ -442,8 +442,23 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         if (entityIds.acceptance_criterion.has(loaded.event.payload.acceptance_criterion_id)) {
           recordEventImpact(eventHistory, "acceptance_criterion", loaded.event.payload.acceptance_criterion_id, loaded.event.id);
         }
-
-        errors.push(...await validateTestSource(loaded));
+        break;
+      }
+      case "TestChanged": {
+        if (!productCreated) {
+          errors.push({
+            path: loaded.path,
+            message: "TestChanged requires ProductCreated to exist first",
+          });
+        }
+        if (!entityIds.test.has(loaded.event.payload.test_id)) {
+          errors.push({
+            path: loaded.path,
+            message: `TestChanged references missing test '${loaded.event.payload.test_id}'`,
+          });
+        } else {
+          recordEventImpact(eventHistory, "test", loaded.event.payload.test_id, loaded.event.id);
+        }
         break;
       }
       default: {
@@ -523,60 +538,6 @@ function recordEventImpact(
   history[entityType].set(entityId, [...current, eventId]);
 }
 
-async function validateTestSource(loaded: LoadedEvent): Promise<ValidationError[]> {
-  if (loaded.event.type !== "TestCreated") {
-    return [];
-  }
-
-  const errors: ValidationError[] = [];
-  const payload = loaded.event.payload;
-  const filePath = path.resolve(process.cwd(), payload.file_path);
-
-  try {
-    const content = await readFile(filePath, "utf8");
-    const lines = content.split(/\r?\n/);
-    const match = lines
-      .map((line, index) => ({ line, index }))
-      .filter(({ line }) => line.includes(payload.test_name));
-
-    if (match.length === 0) {
-      errors.push({
-        path: loaded.path,
-        message: `Could not find a test line containing '${payload.test_name}' in '${payload.file_path}'`,
-      });
-      return errors;
-    }
-
-    if (match.length > 1) {
-      errors.push({
-        path: loaded.path,
-        message: `Found multiple test lines containing '${payload.test_name}' in '${payload.file_path}'`,
-      });
-      return errors;
-    }
-
-    const testLineIndex = match[0].index;
-    const annotationLine = lines[testLineIndex - 1] ?? "";
-    const acceptanceCriterionId = payload.acceptance_criterion_id;
-    if (!annotationLine.includes(`AC: ${acceptanceCriterionId}`)
-      && !annotationLine.includes(`, ${acceptanceCriterionId}`)
-      && !annotationLine.includes(`${acceptanceCriterionId},`)) {
-      errors.push({
-        path: loaded.path,
-        message: `Expected AC annotation immediately above test '${payload.test_name}' in '${payload.file_path}'`,
-      });
-    }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    errors.push({
-      path: loaded.path,
-      message: `Could not validate linked test source '${payload.file_path}': ${message}`,
-    });
-  }
-
-  return errors;
-}
-
 function recordUniqueEntity(
   seen: Map<string, string>,
   id: string,
@@ -620,6 +581,7 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       FeatureStatusChanged: 0,
       CapabilityStatusChanged: 0,
       TestCreated: 0,
+      TestChanged: 0,
     },
   );
 }

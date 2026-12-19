@@ -43,8 +43,11 @@ export type AcceptanceCriterionState = {
 export type TestState = {
   id: string;
   acceptanceCriterionId: string;
-  filePath: string;
-  testName: string;
+  /** What the test scenario checks. Absent only for tests created before scenarios had descriptions. */
+  description?: string;
+  /** Recorded only by tests created before scenarios had descriptions. */
+  filePath?: string;
+  testName?: string;
 };
 
 export type EntityRevisionState = {

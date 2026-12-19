@@ -46,8 +46,11 @@ export type GlossaryView = {
 export type TestView = {
   kind: "test";
   id: string;
-  filePath: string;
-  testName: string;
+  /** What the test scenario checks. Null only for tests created before scenarios had descriptions. */
+  description: string | null;
+  /** Recorded only by tests created before scenarios had descriptions; otherwise null. */
+  filePath: string | null;
+  testName: string | null;
   revision: RevisionView | null;
   /** Newest first. */
   changes: ChangeView[];

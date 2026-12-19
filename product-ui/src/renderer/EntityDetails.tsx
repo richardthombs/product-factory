@@ -57,10 +57,13 @@ export function EntityDetails({ projection, entry, onSelect }: EntityDetailsProp
         ) : null}
         {entity.kind === "test" ? (
           <>
-            <Fact label="File">
-              <code>{entity.filePath}</code>
-            </Fact>
-            <Fact label="Test name">{entity.testName}</Fact>
+            <Fact label="Scenario">{entity.description ?? "No description recorded"}</Fact>
+            {entity.filePath ? (
+              <Fact label="File">
+                <code>{entity.filePath}</code>
+              </Fact>
+            ) : null}
+            {entity.testName ? <Fact label="Test name">{entity.testName}</Fact> : null}
           </>
         ) : null}
         <Fact label="Revision">{entity.revision ? entity.revision.revision : "Unknown"}</Fact>
@@ -164,8 +167,15 @@ function DocumentEntity({ entity, depth, projection, onSelect }: DocumentEntityP
     case "test":
       return (
         <p className="pf-doc__test" data-entity-id={entity.id}>
-          Tested by {idLink} <span className="pf-doc__test-name">{entity.testName}</span>{" "}
-          <code className="pf-doc__test-file">{entity.filePath}</code>
+          Tested by {idLink}{" "}
+          {entity.description ? (
+            <span className="pf-doc__test-name">{entity.description}</span>
+          ) : (
+            <>
+              <span className="pf-doc__test-name">{entity.testName}</span>{" "}
+              <code className="pf-doc__test-file">{entity.filePath}</code>
+            </>
+          )}
         </p>
       );
   }

@@ -38,6 +38,7 @@ export type BranchDeltaSummary = {
   acceptance_criteria_added: number;
   acceptance_criteria_changed: number;
   tests_added: number;
+  tests_changed: number;
 };
 
 export type BranchDeltaChangedEntities = {
@@ -63,6 +64,7 @@ export type BranchDeltaChangedEntities = {
   };
   tests: {
     added: Array<{ test_id: string }>;
+    changed: Array<{ test_id: string }>;
   };
 };
 

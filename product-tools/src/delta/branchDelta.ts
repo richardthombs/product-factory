@@ -94,6 +94,7 @@ function buildChangedEntities(
     },
     tests: {
       added: [],
+      changed: [],
     },
   };
 
@@ -158,6 +159,9 @@ function buildChangedEntities(
       case "TestCreated":
         changedEntities.tests.added.push({ test_id: event.payload.test_id });
         break;
+      case "TestChanged":
+        changedEntities.tests.changed.push({ test_id: event.payload.test_id });
+        break;
       default:
         assertNever(event);
     }
@@ -193,6 +197,9 @@ function buildChangedEntities(
   changedEntities.acceptance_criteria.changed = changedEntities.acceptance_criteria.changed.filter(
     (item) => !addedAcceptanceCriterionIds.has(item.acceptance_criterion_id),
   );
+
+  const addedTestIds = new Set(changedEntities.tests.added.map((item) => item.test_id));
+  changedEntities.tests.changed = changedEntities.tests.changed.filter((item) => !addedTestIds.has(item.test_id));
 
   return changedEntities;
 }
@@ -337,6 +344,9 @@ function buildImpactedEntities(
   for (const test of changedEntities.tests.added) {
     addTestImpact(test.test_id);
   }
+  for (const test of changedEntities.tests.changed) {
+    addTestImpact(test.test_id);
+  }
 
   return {
     capability_ids: [...capabilityIds].sort(),
@@ -371,7 +381,10 @@ function buildContextualChanges(
     ...changedEntities.acceptance_criteria.added.map((item) => item.acceptance_criterion_id),
     ...changedEntities.acceptance_criteria.changed.map((item) => item.acceptance_criterion_id),
   ]);
-  const changedTestIds = new Set(changedEntities.tests.added.map((item) => item.test_id));
+  const changedTestIds = new Set([
+    ...changedEntities.tests.added.map((item) => item.test_id),
+    ...changedEntities.tests.changed.map((item) => item.test_id),
+  ]);
 
   const featureMoveById = new Map(changedEntities.features.moved.map((item) => [item.feature_id, item]));
   const featureDeprecationById = new Map(changedEntities.features.deprecated.map((item) => [item.feature_id, item]));
@@ -581,6 +594,7 @@ function summarizeChangedEntities(changedEntities: BranchDeltaChangedEntities): 
     acceptance_criteria_added: changedEntities.acceptance_criteria.added.length,
     acceptance_criteria_changed: changedEntities.acceptance_criteria.changed.length,
     tests_added: changedEntities.tests.added.length,
+    tests_changed: changedEntities.tests.changed.length,
   };
 }
 
@@ -617,6 +631,8 @@ function inferChangeCategories(
       case "TestCreated":
         categories.add("verify");
         break;
+      case "TestChanged":
+        break;
       case "FeatureStatusChanged":
       case "CapabilityStatusChanged":
         break;
@@ -632,6 +648,7 @@ function inferChangeCategories(
     changedEntities.features.changed.length > 0
     || changedEntities.requirements.changed.length > 0
     || changedEntities.acceptance_criteria.changed.length > 0
+    || changedEntities.tests.changed.length > 0
   ) {
     categories.add("refine");
   }
@@ -710,6 +727,11 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
       return {
         ...emptyEntityRefs(),
         acceptance_criterion_ids: [event.payload.acceptance_criterion_id],
+        test_ids: [event.payload.test_id],
+      };
+    case "TestChanged":
+      return {
+        ...emptyEntityRefs(),
         test_ids: [event.payload.test_id],
       };
     default:

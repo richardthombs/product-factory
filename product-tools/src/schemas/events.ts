@@ -165,8 +165,34 @@ export const testCreatedPayloadSchema = z
   .object({
     test_id: testIdSchema,
     acceptance_criterion_id: acceptanceCriterionIdSchema,
-    file_path: z.string().min(1),
-    test_name: z.string().min(1),
+    // A test is a scenario: a description of what it checks. The test code refers to the TEST id.
+    description: z.string().min(1).optional(),
+    // Recorded only by TestCreated events written before tests had scenario descriptions.
+    file_path: z.string().min(1).optional(),
+    test_name: z.string().min(1).optional(),
+  })
+  .strict()
+  .superRefine((value, context) => {
+    const hasLocator = value.file_path !== undefined || value.test_name !== undefined;
+    if (hasLocator && (value.file_path === undefined || value.test_name === undefined)) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "file_path and test_name must be given together",
+      });
+    }
+    if (value.description === undefined && !hasLocator) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["description"],
+        message: "a test scenario description is required",
+      });
+    }
+  });
+
+export const testChangedPayloadSchema = z
+  .object({
+    test_id: testIdSchema,
+    description: z.string().min(1),
   })
   .strict();
 
@@ -187,6 +213,7 @@ const baseEventSchema = z
       "FeatureStatusChanged",
       "CapabilityStatusChanged",
       "TestCreated",
+      "TestChanged",
     ]),
     occurred_at: isoTimestamp,
     actor: actorSchema,
@@ -248,6 +275,10 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("TestCreated"),
     payload: testCreatedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("TestChanged"),
+    payload: testChangedPayloadSchema,
   }),
 ]);
 

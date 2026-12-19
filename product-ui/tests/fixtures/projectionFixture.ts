@@ -99,6 +99,8 @@ export function createProjectionFixture(): ProjectionViewModel {
                       {
                         kind: "test",
                         id: "TEST-001",
+                        // A test created before scenarios had descriptions.
+                        description: null,
                         filePath: "tests/export.test.ts",
                         testName: "exports requirements as markdown",
                         revision: { revision: 1, lastEventId: "EVT-20260601-0007" },

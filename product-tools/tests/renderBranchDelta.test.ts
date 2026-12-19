@@ -27,6 +27,7 @@ describe("renderBranchDeltaDocument", () => {
         acceptance_criteria_added: 0,
         acceptance_criteria_changed: 1,
         tests_added: 0,
+        tests_changed: 0,
       },
       change_categories: ["refine", "reshape", "deprecate", "readiness"],
       branch_only_events: [],
@@ -53,6 +54,7 @@ describe("renderBranchDeltaDocument", () => {
         },
         tests: {
           added: [],
+          changed: [],
         },
       },
       impacted_entities: {
@@ -135,6 +137,7 @@ describe("renderBranchDeltaDocument", () => {
         acceptance_criteria_added: 1,
         acceptance_criteria_changed: 0,
         tests_added: 0,
+        tests_changed: 0,
       },
       change_categories: ["extend"],
       branch_only_events: [],
@@ -161,6 +164,7 @@ describe("renderBranchDeltaDocument", () => {
         },
         tests: {
           added: [],
+          changed: [],
         },
       },
       impacted_entities: {

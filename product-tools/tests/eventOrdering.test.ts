@@ -1,10 +1,11 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import YAML from "yaml";
 import { afterEach, describe, expect, it } from "vitest";
 import { changeAcceptanceCriterion } from "../src/commands/changeAcceptanceCriterion.js";
 import { changeRequirement } from "../src/commands/changeRequirement.js";
+import { changeTest } from "../src/commands/changeTest.js";
 import { createCapability } from "../src/commands/createCapability.js";
 import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
@@ -37,17 +38,6 @@ async function seedCapability(store: Store, capabilityOccurredAt = "2026-06-01T0
   const { eventsRoot, modelRoot } = store;
   await createProduct({ name: "P", description: "Product.", occurredAt: "2026-06-01T09:00:00.000Z", eventsRoot, modelRoot });
   await createCapability({ name: "C", description: "Capability.", occurredAt: capabilityOccurredAt, eventsRoot, modelRoot });
-}
-
-async function writeSampleTestFile(store: Store): Promise<string> {
-  const testFile = path.join(store.root, "tests", "sample.test.ts");
-  await mkdir(path.dirname(testFile), { recursive: true });
-  await writeFile(
-    testFile,
-    ['import { it } from "vitest";', "", 'it("covers both criteria", () => {});', ""].join("\n"),
-    "utf8",
-  );
-  return testFile;
 }
 
 async function eventsById(eventsRoot: string): Promise<Map<string, ProductEvent>> {
@@ -108,18 +98,10 @@ describe("event ordering", () => {
       eventsRoot,
       modelRoot,
     });
-    const testFile = await writeSampleTestFile(store);
-    const tests = await createTest({
-      acceptanceCriterionIds: ["AC-001", "AC-002"],
-      filePath: testFile,
-      testName: "covers both criteria",
-      eventsRoot,
-      modelRoot,
-    });
 
     const events = await eventsById(eventsRoot);
     const order = await replayOrder(eventsRoot);
-    for (const eventIds of [feature.eventIds, requirement.eventIds, tests.eventIds]) {
+    for (const eventIds of [feature.eventIds, requirement.eventIds]) {
       expect(eventIds.length).toBeGreaterThan(1);
       const timestamps = new Set(eventIds.map((id) => events.get(id)!.occurred_at));
       expect(timestamps.size, eventIds.join(", ")).toBe(1);
@@ -183,8 +165,8 @@ describe("event ordering", () => {
     await changeRequirement({ requirementId: requirement.requirementId, description: "R2 refined", eventsRoot, modelRoot });
     await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-005", text: "A5 refined", eventsRoot, modelRoot });
 
-    const testFile = await writeSampleTestFile(store);
-    await createTest({ acceptanceCriterionIds: ["AC-001", "AC-002"], filePath: testFile, testName: "covers both criteria", eventsRoot, modelRoot });
+    const test = await createTest({ acceptanceCriterionId: "AC-002", description: "Scenario for A2", eventsRoot, modelRoot });
+    await changeTest({ testId: test.testId, description: "Scenario for A2, refined", eventsRoot, modelRoot });
     await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-002", text: "A2 refined", eventsRoot, modelRoot });
     await setFeatureStatus({ featureId: "FEAT-001", status: "implemented", eventsRoot, modelRoot });
 
@@ -304,15 +286,13 @@ describe("event ordering", () => {
       eventsRoot,
       modelRoot,
     });
-    const testFile = await writeSampleTestFile(store);
-    const originalTestSource = await readFile(testFile, "utf8");
     const before = await eventFileCount(eventsRoot);
 
     const attempts: Array<[string, () => Promise<unknown>]> = [
       ["create-capability", () => createCapability({ name: "C2", description: "C2", occurredAt: invalid, eventsRoot, modelRoot })],
       ["create-feature", () => createFeature({ capabilityId: "CAP-001", name: "F2", description: "F2", requirementDescription: "R", acceptanceCriterionTexts: ["A"], occurredAt: invalid, eventsRoot, modelRoot })],
       ["create-requirement", () => createRequirement({ featureId: "FEAT-001", description: "R", acceptanceCriterionTexts: ["A"], occurredAt: invalid, eventsRoot, modelRoot })],
-      ["create-test", () => createTest({ acceptanceCriterionIds: ["AC-001"], filePath: testFile, testName: "covers both criteria", occurredAt: invalid, eventsRoot, modelRoot })],
+      ["create-test", () => createTest({ acceptanceCriterionId: "AC-001", description: "Scenario", occurredAt: invalid, eventsRoot, modelRoot })],
       ["change-acceptance-criterion", () => changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 refined", occurredAt: invalid, eventsRoot, modelRoot })],
       ["set-feature-status", () => setFeatureStatus({ featureId: "FEAT-001", status: "defining", occurredAt: invalid, eventsRoot, modelRoot })],
       ["set-capability-status", () => setCapabilityStatus({ capabilityId: "CAP-001", status: "shaping", occurredAt: "2026-06-01T11:00:00", eventsRoot, modelRoot })],
@@ -322,10 +302,10 @@ describe("event ordering", () => {
     }
 
     expect(await eventFileCount(eventsRoot)).toBe(before);
-    expect(await readFile(testFile, "utf8")).toBe(originalTestSource);
     expect((await validateEvents(eventsRoot)).errors).toEqual([]);
   });
 });
+
 
 
 

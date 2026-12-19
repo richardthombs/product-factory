@@ -273,13 +273,24 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       const nextTest: TestState = {
         id: event.payload.test_id,
         acceptanceCriterionId: acceptanceCriterion.id,
-        filePath: event.payload.file_path,
-        testName: event.payload.test_name,
+        ...(event.payload.description !== undefined ? { description: event.payload.description } : {}),
+        ...(event.payload.file_path !== undefined ? { filePath: event.payload.file_path } : {}),
+        ...(event.payload.test_name !== undefined ? { testName: event.payload.test_name } : {}),
       };
 
       state.tests.set(nextTest.id, nextTest);
       touchEntity(state.entityRevisions, "test", nextTest.id, event.id);
       touchEntity(state.entityRevisions, "acceptance_criterion", acceptanceCriterion.id, event.id);
+      break;
+    }
+    case "TestChanged": {
+      const test = state.tests.get(event.payload.test_id);
+      if (!test) {
+        throw new Error(`Cannot replay TestChanged from ${path}: missing test '${event.payload.test_id}'`);
+      }
+
+      test.description = event.payload.description;
+      touchEntity(state.entityRevisions, "test", test.id, event.id);
       break;
     }
     default: {
