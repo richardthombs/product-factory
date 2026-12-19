@@ -10,8 +10,8 @@ capabilities:
     status: shaping
     status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
   - capability_id: CAP-004
-    status: shaping
-    status_reason: Proposed from the test results design discussion; scope and first features are under review.
+    status: partially_delivered
+    status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, Rust and JUnit reporting are still being defined.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001

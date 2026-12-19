@@ -11,8 +11,8 @@ feature_ids:
   - FEAT-025
   - FEAT-026
 id: CAP-004
-last_event_id: EVT-20261219-0178
+last_event_id: EVT-20261219-0330
 name: Verify product behaviour with test results
-revision: 9
-status: shaping
-status_reason: Proposed from the test results design discussion; scope and first features are under review.
+revision: 10
+status: partially_delivered
+status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, Rust and JUnit reporting are still being defined.

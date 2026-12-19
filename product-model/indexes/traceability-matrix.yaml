@@ -778,7 +778,7 @@ capabilities:
         status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
 product_id: PROD-001
 projected_from:
-  event_count: 455
-  last_event_id: EVT-20261219-0329
-  last_occurred_at: 2026-12-19T19:11:26.034Z
+  event_count: 456
+  last_event_id: EVT-20261219-0330
+  last_occurred_at: 2026-12-19T19:13:55.084Z
   test_count: 121

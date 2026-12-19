@@ -1,0 +1,18 @@
+id: EVT-20261219-0330
+type: CapabilityStatusChanged
+occurred_at: 2026-12-19T19:13:55.084Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 9
+payload:
+  capability_id: CAP-004
+  status: partially_delivered
+  reason: Scenario tests, the result event format, vitest reporting, the results
+    projection and the review UI are implemented; xUnit, Rust and JUnit
+    reporting are still being defined.

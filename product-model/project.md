@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 50
 - Acceptance Criteria: 123
 - Tests: 121
-- Projected from events: 455
-- Last event: EVT-20261219-0329 @ 2026-12-19T19:11:26.034Z
+- Projected from events: 456
+- Last event: EVT-20261219-0330 @ 2026-12-19T19:13:55.084Z
 
 # Capabilities
 
@@ -362,10 +362,10 @@ Requirements:
     - **AC-120**: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage. `TEST-118`.
     - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids. `TEST-119`.
 
-## CAP-004 — Verify product behaviour with test results (shaping)
+## CAP-004 — Verify product behaviour with test results (partially_delivered)
 
 Enables users to see, for each test scenario, acceptance criterion, requirement and feature, whether its tests have run and are passing, using results that the test code reports against TEST ids.
-Status reason: Proposed from the test results design discussion; scope and first features are under review.
+Status reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, Rust and JUnit reporting are still being defined.
 
 
 ### FEAT-020 — Define the test result event format (implemented)

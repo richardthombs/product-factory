@@ -45,6 +45,6 @@ capabilities:
       - FEAT-024
       - FEAT-025
       - FEAT-026
-    status: shaping
-    status_reason: Proposed from the test results design discussion; scope and first features are under review.
+    status: partially_delivered
+    status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, Rust and JUnit reporting are still being defined.
 product_id: PROD-001
