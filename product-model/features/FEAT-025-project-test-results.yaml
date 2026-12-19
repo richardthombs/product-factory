@@ -4,7 +4,7 @@
 capability_id: CAP-004
 description: Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
 id: FEAT-025
-last_event_id: EVT-20261219-0426
+last_event_id: EVT-20261219-0432
 name: Project test results
 requirement_ids:
   - REQ-044
@@ -12,6 +12,7 @@ requirement_ids:
   - REQ-046
   - REQ-053
   - REQ-055
-revision: 14
-status: implemented
-status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
+  - REQ-057
+revision: 16
+status: evolving
+status_reason: Distinguishing No tests from Partial coverage.

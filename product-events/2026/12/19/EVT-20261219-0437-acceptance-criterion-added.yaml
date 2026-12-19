@@ -1,0 +1,18 @@
+id: EVT-20261219-0437
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T20:59:26.251Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-058
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-146
+  requirement_id: REQ-058
+  text: Given a node with Partial coverage, when it is shown in the review UI,
+    then its test status reads Partial coverage in the warning colour, with a
+    tooltip explaining that some acceptance criteria beneath it have no tests.

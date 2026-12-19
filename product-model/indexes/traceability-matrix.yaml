@@ -596,8 +596,17 @@ capabilities:
                 text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
             description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
             requirement_id: REQ-056
-        status: implemented
-        status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-145
+                tests: []
+                text: Given a node with no tests beneath it, when it is shown in the review UI, then its test status reads No tests in red.
+              - acceptance_criterion_id: AC-146
+                tests: []
+                text: Given a node with Partial coverage, when it is shown in the review UI, then its test status reads Partial coverage in the warning colour, with a tooltip explaining that some acceptance criteria beneath it have no tests.
+            description: The review UI shall show No tests in red and Partial coverage in the warning colour.
+            requirement_id: REQ-058
+        status: evolving
+        status_reason: Distinguishing No tests from Partial coverage.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -789,11 +798,11 @@ capabilities:
               - acceptance_criterion_id: AC-104
                 tests:
                   - TEST-100
-                text: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, No tests, Never run, Passed, where a test's own status is its last result, or Never run if it has none.
+                text: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, Partial coverage, Never run, Passed, where a child with no tests counts as Partial coverage, and a test's own status is its last result, or Never run if it has none.
               - acceptance_criterion_id: AC-105
                 tests:
                   - TEST-101
-                text: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests.
+                text: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests, even when it has children.
               - acceptance_criterion_id: AC-106
                 tests:
                   - TEST-102
@@ -835,8 +844,17 @@ capabilities:
                 text: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
             description: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
             requirement_id: REQ-055
-        status: implemented
-        status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-143
+                tests: []
+                text: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it.
+              - acceptance_criterion_id: AC-144
+                tests: []
+                text: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none.
+            description: The system shall distinguish a node with no tests beneath it (No tests) from one with some tests but at least one acceptance criterion without any (Partial coverage).
+            requirement_id: REQ-057
+        status: evolving
+        status_reason: Distinguishing No tests from Partial coverage.
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -874,7 +892,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 553
-  last_event_id: EVT-20261219-0427
-  last_occurred_at: 2026-12-19T20:50:35.359Z
+  event_count: 563
+  last_event_id: EVT-20261219-0437
+  last_occurred_at: 2026-12-19T20:59:26.251Z
   test_count: 135

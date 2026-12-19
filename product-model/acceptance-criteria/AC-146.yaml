@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-146
+last_event_id: EVT-20261219-0437
+requirement_id: REQ-058
+revision: 1
+tests: []
+text: Given a node with Partial coverage, when it is shown in the review UI, then its test status reads Partial coverage in the warning colour, with a tooltip explaining that some acceptance criteria beneath it have no tests.

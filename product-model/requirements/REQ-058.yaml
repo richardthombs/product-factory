@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-145
+  - AC-146
+description: The review UI shall show No tests in red and Partial coverage in the warning colour.
+feature_id: FEAT-027
+id: REQ-058
+last_event_id: EVT-20261219-0437
+revision: 3

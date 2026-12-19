@@ -1,0 +1,19 @@
+id: EVT-20261219-0433
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T20:59:24.857Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-057
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-143
+  requirement_id: REQ-057
+  text: Given a requirement, feature, capability or the product with at least one
+    test beneath it and at least one acceptance criterion without tests, when
+    results are rolled up, then its test status is Partial coverage, unless
+    Failed or Incomplete ranks above it.

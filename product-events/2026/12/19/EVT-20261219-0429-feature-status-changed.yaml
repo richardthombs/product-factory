@@ -1,0 +1,16 @@
+id: EVT-20261219-0429
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T20:59:20.615Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-027
+        expected_revision: 13
+payload:
+  feature_id: FEAT-027
+  status: evolving
+  reason: Distinguishing No tests from Partial coverage.

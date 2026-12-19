@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-145
+last_event_id: EVT-20261219-0436
+requirement_id: REQ-058
+revision: 1
+tests: []
+text: Given a node with no tests beneath it, when it is shown in the review UI, then its test status reads No tests in red.

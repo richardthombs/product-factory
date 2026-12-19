@@ -1,0 +1,17 @@
+id: EVT-20261219-0434
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T20:59:24.857Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-057
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-144
+  requirement_id: REQ-057
+  text: Given an acceptance criterion, when results are rolled up, then its test
+    status is never Partial coverage, because it either has tests or has none.

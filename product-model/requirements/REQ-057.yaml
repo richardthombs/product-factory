@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-143
+  - AC-144
+description: The system shall distinguish a node with no tests beneath it (No tests) from one with some tests but at least one acceptance criterion without any (Partial coverage).
+feature_id: FEAT-025
+id: REQ-057
+last_event_id: EVT-20261219-0434
+revision: 3

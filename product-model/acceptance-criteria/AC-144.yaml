@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-144
+last_event_id: EVT-20261219-0434
+requirement_id: REQ-057
+revision: 1
+tests: []
+text: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none.

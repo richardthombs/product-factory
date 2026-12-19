@@ -99,8 +99,8 @@ features:
     status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
   - capability_id: CAP-004
     feature_id: FEAT-025
-    status: implemented
-    status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
+    status: evolving
+    status_reason: Distinguishing No tests from Partial coverage.
   - capability_id: CAP-004
     deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
     feature_id: FEAT-026
@@ -108,8 +108,8 @@ features:
     status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
   - capability_id: CAP-003
     feature_id: FEAT-027
-    status: implemented
-    status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
+    status: evolving
+    status_reason: Distinguishing No tests from Partial coverage.
   - capability_id: CAP-004
     feature_id: FEAT-028
     status: defining
