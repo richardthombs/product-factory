@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-195
+description: Read a result file whose run_started has no platform alongside newer Windows runs; the file is valid, its results count on Windows, and a later Windows result replaces an older unrecorded failure.
+id: TEST-223
+last_event_id: EVT-20261219-0670
+revision: 1

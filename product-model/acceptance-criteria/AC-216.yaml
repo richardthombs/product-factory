@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-216
-last_event_id: EVT-20261219-0663
+last_event_id: EVT-20261219-0692
 requirement_id: REQ-085
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-245
 text: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.

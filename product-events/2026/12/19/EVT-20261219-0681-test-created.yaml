@@ -1,0 +1,17 @@
+id: EVT-20261219-0681
+type: TestCreated
+occurred_at: 2026-12-19T23:05:25.216Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-205
+        expected_revision: 1
+payload:
+  test_id: TEST-234
+  acceptance_criterion_id: AC-205
+  description: Run init in a temporary repository with no expected platforms; the
+    workflow it writes runs the tests on ubuntu-latest only.

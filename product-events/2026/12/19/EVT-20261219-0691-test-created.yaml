@@ -1,0 +1,18 @@
+id: EVT-20261219-0691
+type: TestCreated
+occurred_at: 2026-12-19T23:05:46.724Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-215
+        expected_revision: 1
+payload:
+  test_id: TEST-244
+  acceptance_criterion_id: AC-215
+  description: Run fetch-test-results with a github-actions source whose token
+    variable is not set; the source fails with a message naming the variable and
+    nothing is requested from the API.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-205
+description: Run init in a temporary repository with no expected platforms; the workflow it writes runs the tests on ubuntu-latest only.
+id: TEST-234
+last_event_id: EVT-20261219-0681
+revision: 1

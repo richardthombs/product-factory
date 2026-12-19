@@ -1,0 +1,18 @@
+id: EVT-20261219-0676
+type: TestCreated
+occurred_at: 2026-12-19T23:05:14.084Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-200
+        expected_revision: 1
+payload:
+  test_id: TEST-229
+  acceptance_criterion_id: AC-200
+  description: With expected platforms linux, windows and macos and results only
+    from Linux and Windows, project test results; the test keeps its status and
+    is labelled Not run on macOS.

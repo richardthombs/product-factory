@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-209
+description: Import a run from a source named shared, then project and render the results; the run counts like a local run and its result names the shared source.
+id: TEST-238
+last_event_id: EVT-20261219-0685
+revision: 1

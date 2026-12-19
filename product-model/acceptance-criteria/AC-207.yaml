@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-207
-last_event_id: EVT-20261219-0651
+last_event_id: EVT-20261219-0683
 requirement_id: REQ-083
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-236
 text: Given no sources in the configuration, when fetch-test-results runs, then it reports that no sources are configured, writes nothing and succeeds.

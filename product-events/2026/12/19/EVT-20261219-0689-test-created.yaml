@@ -1,0 +1,18 @@
+id: EVT-20261219-0689
+type: TestCreated
+occurred_at: 2026-12-19T23:05:42.355Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-213
+        expected_revision: 1
+payload:
+  test_id: TEST-242
+  acceptance_criterion_id: AC-213
+  description: Against a fake GitHub API offering two workflow runs for the
+    current commit, each with test-events artifacts for two platforms, run
+    fetch-test-results; the run files inside all four artifacts are imported.

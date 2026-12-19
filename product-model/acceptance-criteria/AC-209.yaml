@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-209
-last_event_id: EVT-20261219-0653
+last_event_id: EVT-20261219-0685
 requirement_id: REQ-083
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-238
 text: Given an imported run, when the review UI or test-results report shows its results, then they count like local results and show the name of the source they came from.

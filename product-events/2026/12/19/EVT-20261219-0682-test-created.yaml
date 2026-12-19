@@ -1,0 +1,18 @@
+id: EVT-20261219-0682
+type: TestCreated
+occurred_at: 2026-12-19T23:05:27.213Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-206
+        expected_revision: 1
+payload:
+  test_id: TEST-235
+  acceptance_criterion_id: AC-206
+  description: Read the workflow init writes; every test job uploads its
+    test-events folder as an artifact whose name the github-actions source
+    configured by init matches.

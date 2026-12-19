@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-205
-last_event_id: EVT-20261219-0647
+last_event_id: EVT-20261219-0681
 requirement_id: REQ-082
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-234
 text: Given no expected platforms, when init writes the workflow, then it runs the tests on Ubuntu only.

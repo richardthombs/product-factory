@@ -1,0 +1,18 @@
+id: EVT-20261219-0679
+type: TestCreated
+occurred_at: 2026-12-19T23:05:20.544Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-203
+        expected_revision: 1
+payload:
+  test_id: TEST-232
+  acceptance_criterion_id: AC-203
+  description: With an expected platform that one test has no result from, project
+    test results and render the tree; its acceptance criterion, requirement,
+    feature, capability and product all carry the Not run on label.

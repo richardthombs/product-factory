@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-198
+description: Render a test whose results came from Linux and Windows; its details list each platform by name with that platform's latest result.
+id: TEST-227
+last_event_id: EVT-20261219-0674
+revision: 1

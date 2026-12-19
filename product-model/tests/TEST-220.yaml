@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-193
+description: Check every JSON example in the configuration documentation against the published configuration schema; each is valid.
+id: TEST-220
+last_event_id: EVT-20261219-0667
+revision: 1

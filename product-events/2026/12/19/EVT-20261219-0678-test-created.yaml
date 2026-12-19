@@ -1,0 +1,17 @@
+id: EVT-20261219-0678
+type: TestCreated
+occurred_at: 2026-12-19T23:05:18.503Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-202
+        expected_revision: 1
+payload:
+  test_id: TEST-231
+  acceptance_criterion_id: AC-202
+  description: Project results from Linux only with no expected platforms
+    configured; no test or other node is labelled as not run on a platform.

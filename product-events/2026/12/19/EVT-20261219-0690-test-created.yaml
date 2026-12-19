@@ -1,0 +1,18 @@
+id: EVT-20261219-0690
+type: TestCreated
+occurred_at: 2026-12-19T23:05:44.409Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-214
+        expected_revision: 1
+payload:
+  test_id: TEST-243
+  acceptance_criterion_id: AC-214
+  description: Against a fake GitHub API with workflow runs only for other
+    commits, run fetch-test-results; nothing is imported and the source reports
+    that no runs were found for the current commit.

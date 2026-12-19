@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-196
-last_event_id: EVT-20261219-0634
+last_event_id: EVT-20261219-0672
 requirement_id: REQ-080
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-225
 text: Given a test whose latest result on Linux is failed and whose later latest result on Windows is passed, when its test status is derived, then it is Failed.

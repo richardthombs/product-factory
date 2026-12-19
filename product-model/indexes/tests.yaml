@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 218
+test_count: 245
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -798,3 +798,84 @@ tests:
   - acceptance_criterion_id: AC-191
     description: Run a vitest project that uses the product test reporter in a temporary repository with no hub listening; the run succeeds and the reporter spends no more than 200 milliseconds trying to notify.
     id: TEST-218
+  - acceptance_criterion_id: AC-192
+    description: In a temporary repository without product-factory.config.json, load the configuration and project test results; there are no expected platforms or sources, and fetch-test-results reports that no sources are configured.
+    id: TEST-219
+  - acceptance_criterion_id: AC-193
+    description: Check every JSON example in the configuration documentation against the published configuration schema; each is valid.
+    id: TEST-220
+  - acceptance_criterion_id: AC-193
+    description: Check configurations with an unknown setting, a misspelt platform, a source of unknown type, a github-actions source without tokenVariable and two sources with the same name; each is rejected with a message naming the file and the setting.
+    id: TEST-221
+  - acceptance_criterion_id: AC-194
+    description: Start test runs with the writer as on linux, win32 and darwin; each run_started event records the operating system as linux, windows or macos, with the processor architecture, the runtime node and its version, and is valid against the schema.
+    id: TEST-222
+  - acceptance_criterion_id: AC-195
+    description: Read a result file whose run_started has no platform alongside newer Windows runs; the file is valid, its results count on Windows, and a later Windows result replaces an older unrecorded failure.
+    id: TEST-223
+  - acceptance_criterion_id: AC-195
+    description: Read result files none of which record a platform; their results count on one platform named unknown and the projection reports no platform names.
+    id: TEST-224
+  - acceptance_criterion_id: AC-196
+    description: Project a failed result from a Linux run followed by a passed result from a later Windows run; the test is Failed and its last result is the Linux failure.
+    id: TEST-225
+  - acceptance_criterion_id: AC-197
+    description: Project a passed result from Linux and a later skipped result from Windows; the test is Passed and labelled Skipped on Windows, and the label is carried up to its acceptance criterion.
+    id: TEST-226
+  - acceptance_criterion_id: AC-198
+    description: Render a test whose results came from Linux and Windows; its details list each platform by name with that platform's latest result.
+    id: TEST-227
+  - acceptance_criterion_id: AC-199
+    description: Build and render a projection whose results all came from one platform; no platform names appear on the page and Skipped labels have no platform.
+    id: TEST-228
+  - acceptance_criterion_id: AC-200
+    description: With expected platforms linux, windows and macos and results only from Linux and Windows, project test results; the test keeps its status and is labelled Not run on macOS.
+    id: TEST-229
+  - acceptance_criterion_id: AC-201
+    description: With expected platforms linux and windows, project a test that passed on Linux and was skipped on Windows; it is labelled Skipped on Windows and not Not run on Windows.
+    id: TEST-230
+  - acceptance_criterion_id: AC-202
+    description: Project results from Linux only with no expected platforms configured; no test or other node is labelled as not run on a platform.
+    id: TEST-231
+  - acceptance_criterion_id: AC-203
+    description: With an expected platform that one test has no result from, project test results and render the tree; its acceptance criterion, requirement, feature, capability and product all carry the Not run on label.
+    id: TEST-232
+  - acceptance_criterion_id: AC-204
+    description: Run init in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.
+    id: TEST-233
+  - acceptance_criterion_id: AC-205
+    description: Run init in a temporary repository with no expected platforms; the workflow it writes runs the tests on ubuntu-latest only.
+    id: TEST-234
+  - acceptance_criterion_id: AC-206
+    description: Read the workflow init writes; every test job uploads its test-events folder as an artifact whose name the github-actions source configured by init matches.
+    id: TEST-235
+  - acceptance_criterion_id: AC-207
+    description: Run fetch-test-results in a temporary repository whose configuration has no sources; it exits 0, says no sources are configured and creates no test-events folder.
+    id: TEST-236
+  - acceptance_criterion_id: AC-208
+    description: Run fetch-test-results twice against a folder source with two runs; the first run imports both, the second imports none, and each run file exists once.
+    id: TEST-237
+  - acceptance_criterion_id: AC-209
+    description: Import a run from a source named shared, then project and render the results; the run counts like a local run and its result names the shared source.
+    id: TEST-238
+  - acceptance_criterion_id: AC-210
+    description: Configure a folder source that exists and one that does not, and run fetch-test-results; the first source's runs are imported, the missing one is reported by name, and the exit code is non-zero.
+    id: TEST-239
+  - acceptance_criterion_id: AC-211
+    description: Put a valid run file, a file with an invalid line and a file that is not JSON in a folder source and run fetch-test-results; the valid run is imported and each other file is reported as skipped.
+    id: TEST-240
+  - acceptance_criterion_id: AC-212
+    description: Run fetch-test-results with a folder source given as a path relative to the repository root; every run file in it is imported.
+    id: TEST-241
+  - acceptance_criterion_id: AC-213
+    description: Against a fake GitHub API offering two workflow runs for the current commit, each with test-events artifacts for two platforms, run fetch-test-results; the run files inside all four artifacts are imported.
+    id: TEST-242
+  - acceptance_criterion_id: AC-214
+    description: Against a fake GitHub API with workflow runs only for other commits, run fetch-test-results; nothing is imported and the source reports that no runs were found for the current commit.
+    id: TEST-243
+  - acceptance_criterion_id: AC-215
+    description: Run fetch-test-results with a github-actions source whose token variable is not set; the source fails with a message naming the variable and nothing is requested from the API.
+    id: TEST-244
+  - acceptance_criterion_id: AC-216
+    description: Run fetch-test-results against a fake GitHub API with a distinctive token, including a failing request; the token appears in no output and in no file under the repository, and is sent only in the Authorization header.
+    id: TEST-245

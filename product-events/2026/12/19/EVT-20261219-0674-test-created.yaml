@@ -1,0 +1,17 @@
+id: EVT-20261219-0674
+type: TestCreated
+occurred_at: 2026-12-19T23:05:09.508Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-198
+        expected_revision: 1
+payload:
+  test_id: TEST-227
+  acceptance_criterion_id: AC-198
+  description: Render a test whose results came from Linux and Windows; its
+    details list each platform by name with that platform's latest result.

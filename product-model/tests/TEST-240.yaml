@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-211
+description: Put a valid run file, a file with an invalid line and a file that is not JSON in a folder source and run fetch-test-results; the valid run is imported and each other file is reported as skipped.
+id: TEST-240
+last_event_id: EVT-20261219-0687
+revision: 1

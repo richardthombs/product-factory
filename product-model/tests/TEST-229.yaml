@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-200
+description: With expected platforms linux, windows and macos and results only from Linux and Windows, project test results; the test keeps its status and is labelled Not run on macOS.
+id: TEST-229
+last_event_id: EVT-20261219-0676
+revision: 1

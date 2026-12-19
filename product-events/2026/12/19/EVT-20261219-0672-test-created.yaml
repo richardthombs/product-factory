@@ -1,0 +1,18 @@
+id: EVT-20261219-0672
+type: TestCreated
+occurred_at: 2026-12-19T23:05:05.081Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-196
+        expected_revision: 1
+payload:
+  test_id: TEST-225
+  acceptance_criterion_id: AC-196
+  description: Project a failed result from a Linux run followed by a passed
+    result from a later Windows run; the test is Failed and its last result is
+    the Linux failure.

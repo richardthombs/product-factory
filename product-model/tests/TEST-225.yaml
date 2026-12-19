@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-196
+description: Project a failed result from a Linux run followed by a passed result from a later Windows run; the test is Failed and its last result is the Linux failure.
+id: TEST-225
+last_event_id: EVT-20261219-0672
+revision: 1

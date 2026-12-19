@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-208
+description: Run fetch-test-results twice against a folder source with two runs; the first run imports both, the second imports none, and each run file exists once.
+id: TEST-237
+last_event_id: EVT-20261219-0684
+revision: 1

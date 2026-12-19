@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-210
+description: Configure a folder source that exists and one that does not, and run fetch-test-results; the first source's runs are imported, the missing one is reported by name, and the exit code is non-zero.
+id: TEST-239
+last_event_id: EVT-20261219-0686
+revision: 1

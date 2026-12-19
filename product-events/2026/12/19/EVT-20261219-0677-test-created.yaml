@@ -1,0 +1,18 @@
+id: EVT-20261219-0677
+type: TestCreated
+occurred_at: 2026-12-19T23:05:16.391Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-201
+        expected_revision: 1
+payload:
+  test_id: TEST-230
+  acceptance_criterion_id: AC-201
+  description: With expected platforms linux and windows, project a test that
+    passed on Linux and was skipped on Windows; it is labelled Skipped on
+    Windows and not Not run on Windows.

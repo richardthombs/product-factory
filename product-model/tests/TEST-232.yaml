@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-203
+description: With an expected platform that one test has no result from, project test results and render the tree; its acceptance criterion, requirement, feature, capability and product all carry the Not run on label.
+id: TEST-232
+last_event_id: EVT-20261219-0679
+revision: 1

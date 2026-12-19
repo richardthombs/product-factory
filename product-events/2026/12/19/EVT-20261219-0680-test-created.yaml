@@ -1,0 +1,18 @@
+id: EVT-20261219-0680
+type: TestCreated
+occurred_at: 2026-12-19T23:05:23.195Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-204
+        expected_revision: 1
+payload:
+  test_id: TEST-233
+  acceptance_criterion_id: AC-204
+  description: Run init in a temporary repository whose configuration expects
+    linux, windows and macos; the workflow it writes runs the tests on
+    ubuntu-latest, windows-latest and macos-latest.

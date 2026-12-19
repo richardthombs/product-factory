@@ -1,0 +1,19 @@
+id: EVT-20261219-0669
+type: TestCreated
+occurred_at: 2026-12-19T23:04:57.664Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-194
+        expected_revision: 1
+payload:
+  test_id: TEST-222
+  acceptance_criterion_id: AC-194
+  description: Start test runs with the writer as on linux, win32 and darwin; each
+    run_started event records the operating system as linux, windows or macos,
+    with the processor architecture, the runtime node and its version, and is
+    valid against the schema.

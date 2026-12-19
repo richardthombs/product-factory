@@ -1,0 +1,18 @@
+id: EVT-20261219-0670
+type: TestCreated
+occurred_at: 2026-12-19T23:05:00.115Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-195
+        expected_revision: 2
+payload:
+  test_id: TEST-223
+  acceptance_criterion_id: AC-195
+  description: Read a result file whose run_started has no platform alongside
+    newer Windows runs; the file is valid, its results count on Windows, and a
+    later Windows result replaces an older unrecorded failure.

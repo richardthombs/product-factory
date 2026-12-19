@@ -1,0 +1,17 @@
+id: EVT-20261219-0688
+type: TestCreated
+occurred_at: 2026-12-19T23:05:40.291Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-212
+        expected_revision: 1
+payload:
+  test_id: TEST-241
+  acceptance_criterion_id: AC-212
+  description: Run fetch-test-results with a folder source given as a path
+    relative to the repository root; every run file in it is imported.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0686
+type: TestCreated
+occurred_at: 2026-12-19T23:05:36.020Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-210
+        expected_revision: 1
+payload:
+  test_id: TEST-239
+  acceptance_criterion_id: AC-210
+  description: Configure a folder source that exists and one that does not, and
+    run fetch-test-results; the first source's runs are imported, the missing
+    one is reported by name, and the exit code is non-zero.

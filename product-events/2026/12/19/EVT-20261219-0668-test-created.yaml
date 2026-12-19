@@ -1,0 +1,19 @@
+id: EVT-20261219-0668
+type: TestCreated
+occurred_at: 2026-12-19T23:04:55.417Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-193
+        expected_revision: 2
+payload:
+  test_id: TEST-221
+  acceptance_criterion_id: AC-193
+  description: Check configurations with an unknown setting, a misspelt platform,
+    a source of unknown type, a github-actions source without tokenVariable and
+    two sources with the same name; each is rejected with a message naming the
+    file and the setting.

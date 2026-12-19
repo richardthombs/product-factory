@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-198
-last_event_id: EVT-20261219-0636
+last_event_id: EVT-20261219-0674
 requirement_id: REQ-080
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-227
 text: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name.

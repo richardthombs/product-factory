@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-210
-last_event_id: EVT-20261219-0654
+last_event_id: EVT-20261219-0686
 requirement_id: REQ-083
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-239
 text: Given two sources of which one fails, when fetch-test-results runs, then the other source's runs are still copied, the failure is reported with the failing source's name, and the command exits non-zero.

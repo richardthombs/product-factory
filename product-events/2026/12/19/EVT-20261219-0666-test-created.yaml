@@ -1,0 +1,18 @@
+id: EVT-20261219-0666
+type: TestCreated
+occurred_at: 2026-12-19T23:04:50.774Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-192
+        expected_revision: 1
+payload:
+  test_id: TEST-219
+  acceptance_criterion_id: AC-192
+  description: In a temporary repository without product-factory.config.json, load
+    the configuration and project test results; there are no expected platforms
+    or sources, and fetch-test-results reports that no sources are configured.

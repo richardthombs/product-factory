@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-192
+description: In a temporary repository without product-factory.config.json, load the configuration and project test results; there are no expected platforms or sources, and fetch-test-results reports that no sources are configured.
+id: TEST-219
+last_event_id: EVT-20261219-0666
+revision: 1

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-214
-last_event_id: EVT-20261219-0661
+last_event_id: EVT-20261219-0690
 requirement_id: REQ-085
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-243
 text: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-202
-last_event_id: EVT-20261219-0642
+last_event_id: EVT-20261219-0678
 requirement_id: REQ-081
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-231
 text: Given no expected platforms in the configuration, when test status is derived, then no test is labelled as not run on a platform.

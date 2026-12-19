@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-193
+description: Check configurations with an unknown setting, a misspelt platform, a source of unknown type, a github-actions source without tokenVariable and two sources with the same name; each is rejected with a message naming the file and the setting.
+id: TEST-221
+last_event_id: EVT-20261219-0668
+revision: 1

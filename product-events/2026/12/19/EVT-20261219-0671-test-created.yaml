@@ -1,0 +1,18 @@
+id: EVT-20261219-0671
+type: TestCreated
+occurred_at: 2026-12-19T23:05:02.408Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-195
+        expected_revision: 3
+payload:
+  test_id: TEST-224
+  acceptance_criterion_id: AC-195
+  description: Read result files none of which record a platform; their results
+    count on one platform named unknown and the projection reports no platform
+    names.

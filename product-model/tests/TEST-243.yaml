@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-214
+description: Against a fake GitHub API with workflow runs only for other commits, run fetch-test-results; nothing is imported and the source reports that no runs were found for the current commit.
+id: TEST-243
+last_event_id: EVT-20261219-0690
+revision: 1

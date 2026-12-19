@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-207
+description: Run fetch-test-results in a temporary repository whose configuration has no sources; it exits 0, says no sources are configured and creates no test-events folder.
+id: TEST-236
+last_event_id: EVT-20261219-0683
+revision: 1

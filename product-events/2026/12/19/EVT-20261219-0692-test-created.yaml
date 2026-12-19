@@ -1,0 +1,18 @@
+id: EVT-20261219-0692
+type: TestCreated
+occurred_at: 2026-12-19T23:05:48.813Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-216
+        expected_revision: 1
+payload:
+  test_id: TEST-245
+  acceptance_criterion_id: AC-216
+  description: Run fetch-test-results against a fake GitHub API with a distinctive
+    token, including a failing request; the token appears in no output and in no
+    file under the repository, and is sent only in the Authorization header.

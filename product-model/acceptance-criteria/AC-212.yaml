@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-212
-last_event_id: EVT-20261219-0658
+last_event_id: EVT-20261219-0688
 requirement_id: REQ-084
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-241
 text: Given a folder source whose folder contains test run files, when fetch-test-results runs, then every run file in it is imported; and given a folder that does not exist, then that source fails with a message naming the folder.

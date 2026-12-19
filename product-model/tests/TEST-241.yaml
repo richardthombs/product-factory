@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-212
+description: Run fetch-test-results with a folder source given as a path relative to the repository root; every run file in it is imported.
+id: TEST-241
+last_event_id: EVT-20261219-0688
+revision: 1

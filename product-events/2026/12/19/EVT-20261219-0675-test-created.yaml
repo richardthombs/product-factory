@@ -1,0 +1,18 @@
+id: EVT-20261219-0675
+type: TestCreated
+occurred_at: 2026-12-19T23:05:11.960Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-199
+        expected_revision: 1
+payload:
+  test_id: TEST-228
+  acceptance_criterion_id: AC-199
+  description: Build and render a projection whose results all came from one
+    platform; no platform names appear on the page and Skipped labels have no
+    platform.

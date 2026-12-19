@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-216
+description: Run fetch-test-results against a fake GitHub API with a distinctive token, including a failing request; the token appears in no output and in no file under the repository, and is sent only in the Authorization header.
+id: TEST-245
+last_event_id: EVT-20261219-0692
+revision: 1

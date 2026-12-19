@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-199
+description: Build and render a projection whose results all came from one platform; no platform names appear on the page and Skipped labels have no platform.
+id: TEST-228
+last_event_id: EVT-20261219-0675
+revision: 1

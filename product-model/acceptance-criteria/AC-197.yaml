@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-197
-last_event_id: EVT-20261219-0635
+last_event_id: EVT-20261219-0673
 requirement_id: REQ-080
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-226
 text: Given a test that passed on Linux and was skipped on Windows, when its test status is derived, then it is Passed and labelled Skipped on Windows.

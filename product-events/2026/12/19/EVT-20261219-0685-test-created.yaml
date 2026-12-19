@@ -1,0 +1,18 @@
+id: EVT-20261219-0685
+type: TestCreated
+occurred_at: 2026-12-19T23:05:33.673Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-209
+        expected_revision: 1
+payload:
+  test_id: TEST-238
+  acceptance_criterion_id: AC-209
+  description: Import a run from a source named shared, then project and render
+    the results; the run counts like a local run and its result names the shared
+    source.

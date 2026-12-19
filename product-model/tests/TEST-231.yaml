@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-202
+description: Project results from Linux only with no expected platforms configured; no test or other node is labelled as not run on a platform.
+id: TEST-231
+last_event_id: EVT-20261219-0678
+revision: 1

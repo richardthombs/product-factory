@@ -1,0 +1,18 @@
+id: EVT-20261219-0683
+type: TestCreated
+occurred_at: 2026-12-19T23:05:29.570Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-207
+        expected_revision: 1
+payload:
+  test_id: TEST-236
+  acceptance_criterion_id: AC-207
+  description: Run fetch-test-results in a temporary repository whose
+    configuration has no sources; it exits 0, says no sources are configured and
+    creates no test-events folder.

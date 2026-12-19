@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-194
+description: Start test runs with the writer as on linux, win32 and darwin; each run_started event records the operating system as linux, windows or macos, with the processor architecture, the runtime node and its version, and is valid against the schema.
+id: TEST-222
+last_event_id: EVT-20261219-0669
+revision: 1

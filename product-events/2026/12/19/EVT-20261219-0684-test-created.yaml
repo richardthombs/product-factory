@@ -1,0 +1,18 @@
+id: EVT-20261219-0684
+type: TestCreated
+occurred_at: 2026-12-19T23:05:31.618Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-208
+        expected_revision: 1
+payload:
+  test_id: TEST-237
+  acceptance_criterion_id: AC-208
+  description: Run fetch-test-results twice against a folder source with two runs;
+    the first run imports both, the second imports none, and each run file
+    exists once.
