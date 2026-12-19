@@ -596,8 +596,8 @@ capabilities:
                 text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
             description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
             requirement_id: REQ-056
-        status: evolving
-        status_reason: "Dropping the derived Verified status: implemented features show Implemented followed by their test status."
+        status: implemented
+        status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -835,8 +835,8 @@ capabilities:
                 text: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
             description: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
             requirement_id: REQ-055
-        status: evolving
-        status_reason: "Dropping the derived Verified status: implemented features show Implemented followed by their test status."
+        status: implemented
+        status_reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -874,7 +874,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 544
-  last_event_id: EVT-20261219-0418
-  last_occurred_at: 2026-12-19T20:47:32.507Z
+  event_count: 553
+  last_event_id: EVT-20261219-0427
+  last_occurred_at: 2026-12-19T20:50:35.359Z
   test_count: 135

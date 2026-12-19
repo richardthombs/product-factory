@@ -48,9 +48,18 @@ async function main(): Promise<void> {
     );
   }
 
-  const implemented = [...state.features.values()].filter((feature) => feature.status === "implemented");
-  const verified = implemented.filter((feature) => results.featureVerification.get(feature.id)?.verified);
-  console.log(`- features: ${verified.length} of ${implemented.length} implemented feature(s) verified`);
+  // Features recorded as implemented, by test status. Other recorded statuses are left out.
+  const implemented = [...state.features.values()]
+    .filter((feature) => feature.status === "implemented")
+    .map((feature) => ({ id: feature.id, testStatus: results.testStatuses.get(feature.id) }));
+  const byStatus = (status: string) => implemented.filter((feature) => feature.testStatus?.status === status).length;
+  console.log(
+    `- implemented features: ${byStatus("passed")} passed, ${byStatus("failed")} failed, ${byStatus("incomplete")} incomplete, ` +
+      `${byStatus("never_run")} never run, ${byStatus("no_tests")} with no tests, ${implemented.filter((feature) => feature.testStatus?.stale).length} stale`,
+  );
+  for (const feature of implemented.filter((candidate) => candidate.testStatus?.status !== "passed")) {
+    console.log(`- implemented but ${formatStatus(feature.testStatus?.status ?? "no_tests").toLowerCase()}: ${feature.id}`);
+  }
 
   const failing = tests.filter((test) => test.lastResult?.status === "failed" || test.lastResult?.status === "incomplete");
   for (const test of failing) {

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-136
-description: Show an implemented feature that is not verified; its pill reads Implemented and is followed by its test status pill.
+description: Show an implemented feature whose test status is Failed; it shows Implemented then Failed.
 id: TEST-129
-last_event_id: EVT-20261219-0405
-revision: 2
+last_event_id: EVT-20261219-0424
+revision: 3

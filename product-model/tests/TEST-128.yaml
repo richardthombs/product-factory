@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-135
-description: Show a verified feature in the review UI; its pill reads Verified with the verified explanation as its tooltip, and its details also show the recorded status Implemented.
+description: Show an implemented feature whose test status is Passed; it shows Implemented then Passed, each with its tooltip, and no Verified badge appears.
 id: TEST-128
-last_event_id: EVT-20261219-0361
-revision: 1
+last_event_id: EVT-20261219-0423
+revision: 2

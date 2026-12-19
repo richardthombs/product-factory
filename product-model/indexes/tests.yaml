@@ -514,25 +514,25 @@ tests:
     description: Validate a hand-written FeatureStatusChanged event with status verified; validation reports an invalid status.
     id: TEST-123
   - acceptance_criterion_id: AC-131
-    description: Project an implemented feature whose tests all pass; it is verified, and becomes verified and flaky after one test passes only on retry.
+    description: Run npm run test-results with one implemented feature passing and another failing; it reports 1 passed and 1 failed implemented feature.
     id: TEST-124
   - acceptance_criterion_id: AC-132
-    description: Project implemented features that have an untested acceptance criterion, a never-run test, a failed test, an incomplete test, a stale result, or no acceptance criteria; none is verified, while the same feature with everything passing and current is.
+    description: Run npm run test-results with an evolving feature whose tests all pass; it is not counted among implemented features.
     id: TEST-125
   - acceptance_criterion_id: AC-133
-    description: Project an evolving feature whose acceptance criteria all pass; it is not verified.
+    description: In a real Git repository, change an acceptance criterion of an implemented feature after its tests ran; npm run test-results then reports 1 stale implemented feature.
     id: TEST-126
   - acceptance_criterion_id: AC-134
-    description: Run npm run test-results with one implemented feature whose tests all pass; it reports 1 of 1 implemented features verified.
+    description: Run npm run test-results with an implemented feature whose tests pass, then fail; it is listed as implemented but failed only once a test fails.
     id: TEST-127
   - acceptance_criterion_id: AC-135
-    description: Show a verified feature in the review UI; its pill reads Verified with the verified explanation as its tooltip, and its details also show the recorded status Implemented.
+    description: Show an implemented feature whose test status is Passed; it shows Implemented then Passed, each with its tooltip, and no Verified badge appears.
     id: TEST-128
   - acceptance_criterion_id: AC-136
-    description: Show an implemented feature that is not verified; its pill reads Implemented and is followed by its test status pill.
+    description: Show an implemented feature whose test status is Failed; it shows Implemented then Failed.
     id: TEST-129
   - acceptance_criterion_id: AC-137
-    description: Show a verified feature with a flaky pass; Verified appears with a Flaky label and its tooltip, and the label disappears when no pass was flaky.
+    description: Show an implemented feature with a flaky pass; Implemented and Passed are followed by a Flaky label with its explanation.
     id: TEST-130
   - acceptance_criterion_id: AC-138
     description: Give a capability a second feature whose test fails, then deprecate that feature; the capability and product go from Failed to Passed, and their counts ignore it.

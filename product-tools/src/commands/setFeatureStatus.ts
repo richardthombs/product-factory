@@ -1,7 +1,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import YAML from "yaml";
-import { DEFAULT_FEATURE_STATUS, DERIVED_VERIFIED_STATUS, FEATURE_STATUSES, type FeatureStatus } from "../domain/status.js";
+import { DEFAULT_FEATURE_STATUS, FEATURE_STATUSES, type FeatureStatus } from "../domain/status.js";
 import { replayEvents } from "../projection/replay.js";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
 import { nextEventId } from "../util/ids.js";
@@ -49,9 +49,9 @@ export async function setFeatureStatus(options: SetFeatureStatusOptions): Promis
     throw new Error(`Feature '${options.featureId}' does not exist`);
   }
 
-  if ((options.status as string) === DERIVED_VERIFIED_STATUS) {
+  if ((options.status as string) === "verified") {
     throw new Error(
-      "Feature status 'verified' cannot be recorded. Record 'implemented'; the feature is shown as verified while test results show all of its acceptance criteria passing.",
+      "Feature status 'verified' cannot be recorded. Record 'implemented'; the feature's test status, worked out from test results, shows whether its acceptance criteria pass.",
     );
   }
 

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-131
-description: Project an implemented feature whose tests all pass; it is verified, and becomes verified and flaky after one test passes only on retry.
+description: Run npm run test-results with one implemented feature passing and another failing; it reports 1 passed and 1 failed implemented feature.
 id: TEST-124
-last_event_id: EVT-20261219-0357
-revision: 1
+last_event_id: EVT-20261219-0419
+revision: 2

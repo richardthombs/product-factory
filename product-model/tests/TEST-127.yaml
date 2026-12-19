@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-134
-description: Run npm run test-results with one implemented feature whose tests all pass; it reports 1 of 1 implemented features verified.
+description: Run npm run test-results with an implemented feature whose tests pass, then fail; it is listed as implemented but failed only once a test fails.
 id: TEST-127
-last_event_id: EVT-20261219-0360
-revision: 1
+last_event_id: EVT-20261219-0422
+revision: 2

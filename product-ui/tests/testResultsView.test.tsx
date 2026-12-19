@@ -322,61 +322,47 @@ describe("test results in the review UI", () => {
     expect(orphan.textContent).toContain("boom");
   });
 
-  describe("derived verified status", () => {
-    const VERIFIED_MEANING = "Implemented, and every one of its acceptance criteria is passing according to the latest test results.";
-
-    function projectionWithFeature(options: { verified: boolean; flaky?: boolean }): ProjectionViewModel {
+  describe("implemented features", () => {
+    function projectionWithFeature(status: "passed" | "failed", flaky = false): ProjectionViewModel {
       const projection = projectionWithResults();
       projection.glossary.featureStatuses.implemented = "Built, with test scenarios for its acceptance criteria.";
-      projection.glossary.featureStatuses.verified = VERIFIED_MEANING;
       const feature = projection.capabilities[0].features[0];
       feature.status = "implemented";
-      feature.verified = options.verified;
-      feature.verifiedFlaky = options.flaky ?? false;
-      feature.testStatus = testStatus(options.verified ? "passed" : "failed", { flaky: options.flaky ?? false });
+      feature.testStatus = testStatus(status, { flaky });
       return projection;
     }
 
-    function featureStatusPill(): Element {
+    function featureRowPills(): Element[] {
       const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
-      return row.querySelector(".pf-badge--status")!;
+      return [...row.querySelectorAll(".pf-badge")];
     }
 
-    it("shows a verified feature as Verified with an explanation, and still shows its recorded status [TEST-128]", () => {
-      const details = renderAndSelect(projectionWithFeature({ verified: true }), "FEAT-001");
+    it("shows an implemented feature whose test status is Passed as Implemented followed by Passed, with no Verified badge [TEST-128]", () => {
+      const details = renderAndSelect(projectionWithFeature("passed"), "FEAT-001");
 
-      expect(visibleText(featureStatusPill())).toBe("Verified");
-      expect(tooltipOf(featureStatusPill())).toBe(VERIFIED_MEANING);
-      expect(visibleText(fact(details, "Status"))).toBe("Verified");
-      expect(visibleText(fact(details, "Recorded status"))).toBe("Implemented");
-    });
-
-    it("shows an implemented feature that is not verified as Implemented [TEST-129]", () => {
-      const details = renderAndSelect(projectionWithFeature({ verified: false }), "FEAT-001");
-
-      expect(visibleText(featureStatusPill())).toBe("Implemented");
-      const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
-      const pills = [...row.querySelectorAll(".pf-badge")];
-      expect(pills.indexOf(featureStatusPill())).toBe(0);
-      expect(pills[1].getAttribute("data-test-status")).toBe("failed");
+      expect(featureRowPills().map((pill) => visibleText(pill))).toEqual(["Implemented", "Passed"]);
+      expect(tooltipOf(featureRowPills()[0])).toBe("Built, with test scenarios for its acceptance criteria.");
+      expect(tooltipOf(featureRowPills()[1])).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.passed);
       expect(visibleText(fact(details, "Status"))).toBe("Implemented");
-      expect(within(details).queryByText("Recorded status")).toBeNull();
+      expect(visibleText(fact(details, "Test status"))).toBe("Passed");
+      expect(document.body.textContent).not.toContain("Verified");
     });
 
-    it("shows a Flaky label next to Verified when a verified feature relies on a flaky pass [TEST-130]", () => {
-      const details = renderAndSelect(projectionWithFeature({ verified: true, flaky: true }), "FEAT-001");
+    it("shows an implemented feature whose test status is not Passed as Implemented followed by that status [TEST-129]", () => {
+      renderAndSelect(projectionWithFeature("failed"), "FEAT-001");
 
-      const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
-      expect(row.querySelector('[data-flag="flaky"]')).not.toBeNull();
-      expect(visibleText(row)).toContain("Verified Flaky");
-      expect(visibleText(fact(details, "Status"))).toBe("Verified");
+      expect(featureRowPills().map((pill) => visibleText(pill))).toEqual(["Implemented", "Failed"]);
+      expect(featureRowPills()[1].getAttribute("data-test-status")).toBe("failed");
+    });
+
+    it("shows a Flaky label after Implemented and Passed when a feature relies on a flaky pass [TEST-130]", () => {
+      const details = renderAndSelect(projectionWithFeature("passed", true), "FEAT-001");
+
+      expect(featureRowPills().map((pill) => visibleText(pill))).toEqual(["Implemented", "Passed", "Flaky"]);
       expect(visibleText(fact(details, "Test status"))).toBe("Passed Flaky");
       expect(tooltipOf(fact(details, "Test status").querySelector('[data-flag="flaky"]')!)).toContain("retried");
-
-      cleanup();
-      renderAndSelect(projectionWithFeature({ verified: true }), "FEAT-001");
-      expect(document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row [data-flag="flaky"]')).toBeNull();
     });
   });
 });
+
 

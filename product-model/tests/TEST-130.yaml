@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-137
-description: Show a verified feature with a flaky pass; Verified appears with a Flaky label and its tooltip, and the label disappears when no pass was flaky.
+description: Show an implemented feature with a flaky pass; Implemented and Passed are followed by a Flaky label with its explanation.
 id: TEST-130
-last_event_id: EVT-20261219-0363
-revision: 1
+last_event_id: EVT-20261219-0425
+revision: 2

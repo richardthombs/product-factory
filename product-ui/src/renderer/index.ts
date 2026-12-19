@@ -19,7 +19,6 @@ export {
 } from "./projectionIndex.js";
 export { NodeStatus, type NodeStatusProps } from "./NodeStatus.js";
 export {
-  FlakyBadge,
   formatAge,
   GROUP_TEST_STATUS_DESCRIPTIONS,
   ResultBadge,

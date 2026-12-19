@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-133
-description: Project an evolving feature whose acceptance criteria all pass; it is not verified.
+description: In a real Git repository, change an acceptance criterion of an implemented feature after its tests ran; npm run test-results then reports 1 stale implemented feature.
 id: TEST-126
-last_event_id: EVT-20261219-0359
-revision: 1
+last_event_id: EVT-20261219-0421
+revision: 2

@@ -1,0 +1,16 @@
+id: EVT-20261219-0424
+type: TestChanged
+occurred_at: 2026-12-19T20:50:22.318Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-129
+        expected_revision: 2
+payload:
+  test_id: TEST-129
+  description: Show an implemented feature whose test status is Failed; it shows
+    Implemented then Failed.

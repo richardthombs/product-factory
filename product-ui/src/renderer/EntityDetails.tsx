@@ -52,13 +52,8 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         {entity.kind === "capability" || entity.kind === "feature" ? (
           <>
             <Fact label="Status">
-              <StatusBadge status={entityStatus(entity) ?? entity.status} description={statusDescription(entity, projection)} />
+              <StatusBadge status={entity.status} description={statusDescription(entity, projection)} />
             </Fact>
-            {entity.kind === "feature" && entity.verified ? (
-              <Fact label="Recorded status">
-                <StatusBadge status={entity.status} description={projection.glossary?.featureStatuses[entity.status] ?? null} />
-              </Fact>
-            ) : null}
             {entity.statusReason ? <Fact label="Status reason">{entity.statusReason}</Fact> : null}
           </>
         ) : null}

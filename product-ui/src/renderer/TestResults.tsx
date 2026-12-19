@@ -47,11 +47,8 @@ const GROUP_LABEL_DESCRIPTIONS = {
   running: "A test run that has not finished yet is running at least one test beneath this.",
 } as const;
 
-/**
- * A node's test status followed by any labels carried up from the tests beneath it.
- * Pass `hideStatus` to show only the labels, for example next to a Verified feature.
- */
-export function TestStatusPills({ testStatus, kind, hideStatus = false }: { testStatus: NodeTestStatusView; kind: EntityKind; hideStatus?: boolean }) {
+/** A node's test status followed by any labels carried up from the tests beneath it. */
+export function TestStatusPills({ testStatus, kind }: { testStatus: NodeTestStatusView; kind: EntityKind }) {
   const single = kind === "test";
   const description = single
     ? TEST_RESULT_DESCRIPTIONS[testStatus.status === "no_tests" ? "never_run" : testStatus.status]
@@ -59,14 +56,12 @@ export function TestStatusPills({ testStatus, kind, hideStatus = false }: { test
   const labels = (["stale", "flaky", "skipped", "running"] as const).filter((label) => testStatus[label]);
   return (
     <span className="pf-test-status">
-      {hideStatus ? null : (
-        <Pill
-          className={`pf-badge--test-status pf-badge--test-status-${testStatus.status}`}
-          label={TEST_STATUS_LABELS[testStatus.status]}
-          description={description}
-          data={{ "data-test-status": testStatus.status }}
-        />
-      )}
+      <Pill
+        className={`pf-badge--test-status pf-badge--test-status-${testStatus.status}`}
+        label={TEST_STATUS_LABELS[testStatus.status]}
+        description={description}
+        data={{ "data-test-status": testStatus.status }}
+      />
       {labels.map((label) => (
         <span key={label}>
           {" "}
@@ -104,11 +99,6 @@ export function ResultBadge({ results }: { results: TestResultsView }) {
       data={{ "data-result": status }}
     />
   );
-}
-
-/** Warns that a verified feature relies on at least one flaky pass. */
-export function FlakyBadge() {
-  return <FlagPill kind="flaky" />;
 }
 
 type FlagKind = "flaky" | "stale" | "skipped" | "running" | "dirty" | "otherBranch";

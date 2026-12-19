@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-132
-description: Project implemented features that have an untested acceptance criterion, a never-run test, a failed test, an incomplete test, a stale result, or no acceptance criteria; none is verified, while the same feature with everything passing and current is.
+description: Run npm run test-results with an evolving feature whose tests all pass; it is not counted among implemented features.
 id: TEST-125
-last_event_id: EVT-20261219-0404
-revision: 2
+last_event_id: EVT-20261219-0420
+revision: 3

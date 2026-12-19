@@ -1,0 +1,16 @@
+id: EVT-20261219-0425
+type: TestChanged
+occurred_at: 2026-12-19T20:50:23.665Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-130
+        expected_revision: 1
+payload:
+  test_id: TEST-130
+  description: Show an implemented feature with a flaky pass; Implemented and
+    Passed are followed by a Flaky label with its explanation.

@@ -238,7 +238,6 @@ code {
 
 /* Done. */
 .pf-badge--status-implemented,
-.pf-badge--status-verified,
 .pf-badge--status-delivered {
   border-color: #4ac26b66;
   background: #dafbe1;
@@ -621,3 +620,4 @@ code {
   left: auto;
   right: 0;
 }
+

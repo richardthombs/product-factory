@@ -66,13 +66,6 @@ export type NodeTestStatus = { status: TestStatus } & TestStatusLabels;
 /** How many acceptance criteria beneath a node have each test status. Never a percentage. */
 export type TestStatusCounts = Record<TestStatus, number>;
 
-/** Whether a feature is verified: recorded as implemented, Passed, and not Stale. */
-export type FeatureVerification = {
-  verified: boolean;
-  /** A verified feature with a flaky pass beneath it. */
-  flaky: boolean;
-};
-
 export type TestResultsProjection = {
   /** False when the test-events folder does not exist. */
   folderExists: boolean;
@@ -86,7 +79,6 @@ export type TestResultsProjection = {
   testStatuses: Map<string, NodeTestStatus>;
   /** For the product, capabilities, features and requirements: their acceptance criteria counted by test status. */
   testStatusCounts: Map<string, TestStatusCounts>;
-  featureVerification: Map<string, FeatureVerification>;
 };
 
 export type ProjectTestResultsOptions = {
@@ -241,15 +233,9 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   }
 
   const acceptanceCriteriaOfFeature = (id: string) => (state.features.get(id)?.requirementIds ?? []).flatMap(acceptanceCriteriaOfRequirement);
-  const featureVerification = new Map<string, FeatureVerification>();
   for (const feature of state.features.values()) {
-    const status = rollUp(feature.requirementIds.map((id) => testStatuses.get(id)));
-    testStatuses.set(feature.id, status);
+    testStatuses.set(feature.id, rollUp(feature.requirementIds.map((id) => testStatuses.get(id))));
     testStatusCounts.set(feature.id, countFor(acceptanceCriteriaOfFeature(feature.id)));
-
-    // Only a feature recorded as implemented can be verified; evolving features have work under way.
-    const verified = feature.status === "implemented" && status.status === "passed" && !status.stale;
-    featureVerification.set(feature.id, { verified, flaky: verified && status.flaky });
   }
 
   // Deprecated features and capabilities no longer count towards the nodes above them.
@@ -276,7 +262,6 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     orphans,
     testStatuses,
     testStatusCounts,
-    featureVerification,
   };
 }
 

@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 56
 - Acceptance Criteria: 142
 - Tests: 135
-- Projected from events: 544
-- Last event: EVT-20261219-0418 @ 2026-12-19T20:47:32.507Z
+- Projected from events: 553
+- Last event: EVT-20261219-0427 @ 2026-12-19T20:50:35.359Z
 
 # Capabilities
 
@@ -343,10 +343,10 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (evolving)
+### FEAT-027 — Show test results in the review UI (implemented)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: Dropping the derived Verified status: implemented features show Implemented followed by their test status.
+Status reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
 
 
 Requirements:
@@ -476,10 +476,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (evolving)
+### FEAT-025 — Project test results (implemented)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Dropping the derived Verified status: implemented features show Implemented followed by their test status.
+Status reason: Implemented features show Implemented followed by their test status; there is no combined Verified badge.
 
 
 Requirements:

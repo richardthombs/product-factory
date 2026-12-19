@@ -162,13 +162,6 @@ export type FeatureView = {
   requirements: RequirementView[];
   testStatus: NodeTestStatusView;
   testStatusCounts: TestStatusCountsView;
-  /**
-   * Worked out from test results, never recorded: the recorded status is implemented
-   * and every acceptance criterion is passing. The UI then shows the status as Verified.
-   */
-  verified: boolean;
-  /** A verified feature with at least one flaky passing result. */
-  verifiedFlaky: boolean;
 };
 
 export type CapabilityView = {

@@ -155,8 +155,6 @@ export function createProjectionFixture(): ProjectionViewModel {
             ],
             testStatus: testStatus("no_tests"),
             testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
-            verified: false,
-            verifiedFlaky: false,
           },
         ],
         testStatus: testStatus("no_tests"),
@@ -166,4 +164,5 @@ export function createProjectionFixture(): ProjectionViewModel {
     testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [] },
   };
 }
+
 

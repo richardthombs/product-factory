@@ -1,0 +1,17 @@
+id: EVT-20261219-0423
+type: TestChanged
+occurred_at: 2026-12-19T20:50:20.755Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-128
+        expected_revision: 1
+payload:
+  test_id: TEST-128
+  description: Show an implemented feature whose test status is Passed; it shows
+    Implemented then Passed, each with its tooltip, and no Verified badge
+    appears.
