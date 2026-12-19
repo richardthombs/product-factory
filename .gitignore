@@ -2,3 +2,4 @@ node_modules/
 coverage/
 .vitest/
 branch-delta/
+product-ui/dist/

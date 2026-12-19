@@ -1,0 +1,129 @@
+import type { ChangeView, ProjectionViewModel } from "../../src/contract/projectionViewModel.js";
+
+function change(eventNumber: number, eventType: string, summary: string, detail: string | null = null): ChangeView {
+  const id = String(eventNumber).padStart(4, "0");
+  return {
+    eventId: `EVT-20260601-${id}`,
+    eventType,
+    occurredAt: `2026-06-01T10:${String(eventNumber).padStart(2, "0")}:00.000Z`,
+    actor: { type: "agent", id: "fixture_author" },
+    summary,
+    detail,
+  };
+}
+
+/**
+ * A small, hand-written projection view model. Renderer tests use this instead
+ * of the server so that they prove the components need nothing but the document.
+ * Each entity's changelog is newest first and its length matches its revision.
+ */
+export function createProjectionFixture(): ProjectionViewModel {
+  return {
+    schemaVersion: 1,
+    generatedAt: "2026-06-01T12:00:00.000Z",
+    source: {
+      branch: "feature/example",
+      eventCount: 9,
+      lastEventId: "EVT-20260601-0009",
+      lastOccurredAt: "2026-06-01T10:09:00.000Z",
+    },
+    glossary: {
+      capabilityStatuses: {
+        active: "Fixture meaning of active capabilities.",
+        shaping: "Fixture meaning of shaping: boundaries still being worked out.",
+      },
+      featureStatuses: {
+        active: "Fixture meaning of active features.",
+        in_delivery: "Fixture meaning of in delivery: being built.",
+      },
+    },
+    product: {
+      kind: "product",
+      id: "PROD-001",
+      name: "Example Product",
+      description: "A product used to test the review UI.",
+      revision: { revision: 1, lastEventId: "EVT-20260601-0001" },
+      changes: [change(1, "ProductCreated", "Product created", "Example Product")],
+    },
+    capabilities: [
+      {
+        kind: "capability",
+        id: "CAP-001",
+        name: "Export documents",
+        description: "Lets users export product documents.",
+        status: "shaping",
+        statusReason: "Scope still under discussion.",
+        revision: { revision: 3, lastEventId: "EVT-20260601-0008" },
+        changes: [
+          change(8, "CapabilityStatusChanged", "Status changed to Shaping", "Scope still under discussion."),
+          change(3, "FeatureAdded", "Feature FEAT-001 added", "Export to Markdown"),
+          change(2, "CapabilityAdded", "Capability added", "Export documents"),
+        ],
+        features: [
+          {
+            kind: "feature",
+            id: "FEAT-001",
+            name: "Export to Markdown",
+            description: "Exports requirements as Markdown.",
+            status: "in_delivery",
+            statusReason: "Implementation started.",
+            deprecatedReason: null,
+            revision: { revision: 3, lastEventId: "EVT-20260601-0009" },
+            changes: [
+              change(9, "FeatureStatusChanged", "Status changed to In delivery", "Implementation started."),
+              change(4, "RequirementAdded", "Requirement REQ-001 added", "The system shall export requirements as Markdown."),
+              change(3, "FeatureAdded", "Feature added", "Export to Markdown"),
+            ],
+            requirements: [
+              {
+                kind: "requirement",
+                id: "REQ-001",
+                description: "The system shall export requirements as Markdown.",
+                revision: { revision: 3, lastEventId: "EVT-20260601-0006" },
+                changes: [
+                  change(6, "AcceptanceCriterionAdded", "Acceptance criterion AC-002 added", "Given exported Markdown, when viewed, then headings are preserved."),
+                  change(5, "AcceptanceCriterionAdded", "Acceptance criterion AC-001 added", "Given requirements, when exported, then Markdown is returned."),
+                  change(4, "RequirementAdded", "Requirement added", "The system shall export requirements as Markdown."),
+                ],
+                acceptanceCriteria: [
+                  {
+                    kind: "acceptance_criterion",
+                    id: "AC-001",
+                    text: "Given requirements, when exported, then Markdown is returned.",
+                    revision: { revision: 2, lastEventId: "EVT-20260601-0007" },
+                    changes: [
+                      change(7, "TestCreated", "Test TEST-001 linked", "exports requirements as markdown"),
+                      change(5, "AcceptanceCriterionAdded", "Acceptance criterion added", "Given requirements, when exported, then Markdown is returned."),
+                    ],
+                    tests: [
+                      {
+                        kind: "test",
+                        id: "TEST-001",
+                        filePath: "tests/export.test.ts",
+                        testName: "exports requirements as markdown",
+                        revision: { revision: 1, lastEventId: "EVT-20260601-0007" },
+                        changes: [
+                          change(7, "TestCreated", "Test linked", "exports requirements as markdown (tests/export.test.ts)"),
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    kind: "acceptance_criterion",
+                    id: "AC-002",
+                    text: "Given exported Markdown, when viewed, then headings are preserved.",
+                    revision: { revision: 1, lastEventId: "EVT-20260601-0006" },
+                    changes: [
+                      change(6, "AcceptanceCriterionAdded", "Acceptance criterion added", "Given exported Markdown, when viewed, then headings are preserved."),
+                    ],
+                    tests: [],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}

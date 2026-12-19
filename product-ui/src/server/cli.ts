@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+import path from "node:path";
+import { DEFAULT_REVIEW_HOST, DEFAULT_REVIEW_PORT, startReviewServer } from "./reviewServer.js";
+
+async function main(): Promise<void> {
+  const args = parseArgs(process.argv.slice(2));
+  const eventsRoot = args["events-root"] ? path.resolve(process.cwd(), args["events-root"]) : undefined;
+  const port = args.port ? Number.parseInt(args.port, 10) : DEFAULT_REVIEW_PORT;
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error(`Invalid --port '${args.port}'`);
+  }
+
+  const server = await startReviewServer({
+    eventsRoot,
+    port,
+    host: args.host ?? DEFAULT_REVIEW_HOST,
+  });
+
+  console.log(`Product model review UI running at ${server.url}`);
+  console.log("Press Ctrl+C to stop.");
+
+  const shutdown = () => {
+    server.close().finally(() => process.exit(0));
+  };
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
+}
+
+function parseArgs(argv: string[]): Record<string, string> {
+  const parsed: Record<string, string> = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (!token.startsWith("--")) {
+      throw new Error(`Unexpected argument '${token}'. Expected flags like --port 5180`);
+    }
+    const value = argv[index + 1];
+    if (!value || value.startsWith("--")) {
+      throw new Error(`Missing value for ${token}`);
+    }
+    parsed[token.slice(2)] = value;
+    index += 1;
+  }
+  return parsed;
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

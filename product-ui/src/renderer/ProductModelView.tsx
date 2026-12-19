@@ -1,0 +1,84 @@
+import { useMemo, useState } from "react";
+import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
+import { EntityDetails } from "./EntityDetails.js";
+import { ModelTree } from "./ModelTree.js";
+import { indexProjection } from "./projectionIndex.js";
+
+export type ProductModelViewProps = {
+  projection: ProjectionViewModel;
+  /** Controlled selection. Omit to let the component manage selection itself. */
+  selectedId?: string;
+  /** Initial selection when uncontrolled. Defaults to the product. */
+  defaultSelectedId?: string;
+  onSelect?: (id: string) => void;
+};
+
+/**
+ * Renders a projected product model: a summary header, a collapsible hierarchy
+ * and a details panel for the selected entity. Its only input is the projection
+ * view model; it never reads the event store, file system or server.
+ */
+export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect }: ProductModelViewProps) {
+  const index = useMemo(() => indexProjection(projection), [projection]);
+  const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
+
+  const requestedId = selectedId ?? internalSelectedId;
+  const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
+
+  const select = (id: string) => {
+    setInternalSelectedId(id);
+    onSelect?.(id);
+  };
+
+  const { counts } = index;
+  const { source } = projection;
+
+  return (
+    <div className="pf-review">
+      <header className="pf-review__header">
+        <div>
+          <h1 className="pf-review__title">
+            <button type="button" className="pf-link" onClick={() => select(projection.product.id)}>
+              {projection.product.name}
+            </button>
+          </h1>
+          <p className="pf-review__description">{projection.product.description}</p>
+        </div>
+        <dl className="pf-review__summary" aria-label="Projection summary">
+          <SummaryItem label="Branch" value={source.branch ?? "unknown"} />
+          <SummaryItem label="Capabilities" value={counts.capabilities} />
+          <SummaryItem label="Features" value={counts.features} />
+          <SummaryItem label="Requirements" value={counts.requirements} />
+          <SummaryItem label="Acceptance criteria" value={counts.acceptanceCriteria} />
+          <SummaryItem label="Tests" value={counts.tests} />
+          <SummaryItem label="Untested criteria" value={counts.untestedAcceptanceCriteria} />
+        </dl>
+        <p className="pf-review__source">
+          Last event <code>{source.lastEventId}</code> at {source.lastOccurredAt}
+        </p>
+      </header>
+      <div className="pf-review__body">
+        <nav className="pf-review__tree" aria-label="Product model">
+          <ModelTree
+            projection={projection}
+            selectedId={entry.entity.id}
+            onSelect={select}
+            revealIds={entry.ancestors.map((ancestor) => ancestor.id)}
+          />
+        </nav>
+        <section className="pf-review__details" aria-label="Entity details">
+          <EntityDetails projection={projection} entry={entry} onSelect={select} />
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function SummaryItem({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="pf-review__summary-item">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  );
+}

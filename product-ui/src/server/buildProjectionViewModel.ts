@@ -1,0 +1,216 @@
+import {
+  CAPABILITY_STATUS_DESCRIPTIONS,
+  FEATURE_STATUS_DESCRIPTIONS,
+} from "../../../product-tools/src/domain/status.js";
+import { getEntityRevision } from "../../../product-tools/src/projection/replay.js";
+import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
+import type { EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
+import type { LoadedEvent } from "../../../product-tools/src/validation/types.js";
+import {
+  formatStatusLabel,
+  PROJECTION_VIEW_MODEL_SCHEMA_VERSION,
+  type AcceptanceCriterionView,
+  type CapabilityView,
+  type ChangeView,
+  type FeatureView,
+  type ProjectionViewModel,
+  type RequirementView,
+  type RevisionView,
+  type TestView,
+} from "../contract/projectionViewModel.js";
+
+export type BuildProjectionViewModelOptions = {
+  branch?: string | null;
+  generatedAt?: string;
+};
+
+/**
+ * Converts replayed product state into the plain, JSON-serialisable view model
+ * consumed by the review UI renderer. Entities are ordered by id, matching
+ * product-model/project.md. Each entity's changelog lists exactly the events
+ * that replay counted towards its revision, newest first.
+ */
+export function buildProjectionViewModel(
+  state: ProductModelState,
+  events: LoadedEvent[],
+  options: BuildProjectionViewModelOptions = {},
+): ProjectionViewModel {
+  const lastEvent = events.at(-1);
+  if (!lastEvent) {
+    throw new Error("Cannot build a projection view model from an empty event stream");
+  }
+
+  const eventsById = new Map(events.map(({ event }) => [event.id, event]));
+  const revisionOf = (entityType: EntityType, entityId: string): RevisionView | null => {
+    const revision = getEntityRevision(state, entityType, entityId);
+    return revision ? { revision: revision.revision, lastEventId: revision.lastEventId } : null;
+  };
+  const changesOf = (entityType: EntityType, entityId: string): ChangeView[] => {
+    const eventIds = getEntityRevision(state, entityType, entityId)?.eventIds ?? [];
+    return eventIds
+      .map((eventId) => {
+        const event = eventsById.get(eventId);
+        if (!event) {
+          throw new Error(`Missing event '${eventId}' while building the changelog for ${entityId}`);
+        }
+        return describeChange(event, entityId);
+      })
+      .reverse();
+  };
+
+  const testsByAcceptanceCriterion = new Map<string, TestView[]>();
+  for (const test of [...state.tests.values()].sort(byId)) {
+    const tests = testsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? [];
+    tests.push({
+      kind: "test",
+      id: test.id,
+      filePath: test.filePath,
+      testName: test.testName,
+      revision: revisionOf("test", test.id),
+      changes: changesOf("test", test.id),
+    });
+    testsByAcceptanceCriterion.set(test.acceptanceCriterionId, tests);
+  }
+
+  const acceptanceCriterionView = (id: string): AcceptanceCriterionView => {
+    const criterion = required(state.acceptanceCriteria.get(id), "acceptance criterion", id);
+    return {
+      kind: "acceptance_criterion",
+      id: criterion.id,
+      text: criterion.text,
+      revision: revisionOf("acceptance_criterion", criterion.id),
+      changes: changesOf("acceptance_criterion", criterion.id),
+      tests: testsByAcceptanceCriterion.get(criterion.id) ?? [],
+    };
+  };
+
+  const requirementView = (id: string): RequirementView => {
+    const requirement = required(state.requirements.get(id), "requirement", id);
+    return {
+      kind: "requirement",
+      id: requirement.id,
+      description: requirement.description,
+      revision: revisionOf("requirement", requirement.id),
+      changes: changesOf("requirement", requirement.id),
+      acceptanceCriteria: [...requirement.acceptanceCriterionIds].sort().map(acceptanceCriterionView),
+    };
+  };
+
+  const featureView = (id: string): FeatureView => {
+    const feature = required(state.features.get(id), "feature", id);
+    return {
+      kind: "feature",
+      id: feature.id,
+      name: feature.name,
+      description: feature.description,
+      status: feature.status,
+      statusReason: feature.statusReason ?? null,
+      deprecatedReason: feature.deprecatedReason ?? null,
+      revision: revisionOf("feature", feature.id),
+      changes: changesOf("feature", feature.id),
+      requirements: [...feature.requirementIds].sort().map(requirementView),
+    };
+  };
+
+  const capabilities: CapabilityView[] = [...state.capabilities.values()].sort(byId).map((capability) => ({
+    kind: "capability",
+    id: capability.id,
+    name: capability.name,
+    description: capability.description,
+    status: capability.status,
+    statusReason: capability.statusReason ?? null,
+    revision: revisionOf("capability", capability.id),
+    changes: changesOf("capability", capability.id),
+    features: [...capability.featureIds].sort().map(featureView),
+  }));
+
+  return {
+    schemaVersion: PROJECTION_VIEW_MODEL_SCHEMA_VERSION,
+    generatedAt: options.generatedAt ?? new Date().toISOString(),
+    source: {
+      branch: options.branch ?? null,
+      eventCount: events.length,
+      lastEventId: lastEvent.event.id,
+      lastOccurredAt: lastEvent.event.occurred_at,
+    },
+    glossary: {
+      capabilityStatuses: { ...CAPABILITY_STATUS_DESCRIPTIONS },
+      featureStatuses: { ...FEATURE_STATUS_DESCRIPTIONS },
+    },
+    product: {
+      kind: "product",
+      id: state.product.id,
+      name: state.product.name,
+      description: state.product.description,
+      revision: revisionOf("product", state.product.id),
+      changes: changesOf("product", state.product.id),
+    },
+    capabilities,
+  };
+}
+
+/** Describes an event from the point of view of one entity it affected. */
+export function describeChange(event: ProductEvent, entityId: string): ChangeView {
+  const [summary, detail] = summarise(event, entityId);
+  return {
+    eventId: event.id,
+    eventType: event.type,
+    occurredAt: event.occurred_at,
+    actor: { type: event.actor.type, id: event.actor.id },
+    summary,
+    detail,
+  };
+}
+
+function summarise(event: ProductEvent, entityId: string): [string, string | null] {
+  switch (event.type) {
+    case "ProductCreated":
+      return ["Product created", event.payload.name];
+    case "CapabilityAdded":
+      return ["Capability added", event.payload.name];
+    case "FeatureAdded":
+      return entityId === event.payload.feature_id
+        ? ["Feature added", event.payload.name]
+        : [`Feature ${event.payload.feature_id} added`, event.payload.name];
+    case "RequirementAdded":
+      return entityId === event.payload.requirement_id
+        ? ["Requirement added", event.payload.description]
+        : [`Requirement ${event.payload.requirement_id} added`, event.payload.description];
+    case "AcceptanceCriterionAdded":
+      return entityId === event.payload.acceptance_criterion_id
+        ? ["Acceptance criterion added", event.payload.text]
+        : [`Acceptance criterion ${event.payload.acceptance_criterion_id} added`, event.payload.text];
+    case "FeatureChanged":
+    case "RequirementChanged":
+      return ["Description changed", event.payload.description];
+    case "AcceptanceCriterionChanged":
+      return ["Text changed", event.payload.text];
+    case "FeatureMovedToCapability":
+      if (entityId === event.payload.feature_id) {
+        return [`Moved to ${event.payload.capability_id}`, null];
+      }
+      return entityId === event.payload.capability_id
+        ? [`Feature ${event.payload.feature_id} moved in`, null]
+        : [`Feature ${event.payload.feature_id} moved out`, null];
+    case "FeatureDeprecated":
+      return ["Deprecated", event.payload.reason];
+    case "FeatureStatusChanged":
+    case "CapabilityStatusChanged":
+      return [`Status changed to ${formatStatusLabel(event.payload.status)}`, event.payload.reason ?? null];
+    case "TestCreated":
+      return entityId === event.payload.test_id
+        ? ["Test linked", `${event.payload.test_name} (${event.payload.file_path})`]
+        : [`Test ${event.payload.test_id} linked`, event.payload.test_name];
+  }
+}
+
+function required<T>(value: T | undefined, label: string, id: string): T {
+  if (!value) {
+    throw new Error(`Missing ${label} '${id}' while building the projection view model`);
+  }
+  return value;
+}
+
+function byId(a: { id: string }, b: { id: string }): number {
+  return a.id.localeCompare(b.id);
+}

@@ -9,7 +9,18 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "noEmit": true,
-    "types": ["node", "vitest/globals"]
+    "types": ["node", "vitest/globals"],
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["product-tools/src/**/*.ts", "product-tools/tests/**/*.ts"]
+  "include": [
+    "product-tools/src/**/*.ts",
+    "product-tools/tests/**/*.ts",
+    "product-ui/src/**/*.ts",
+    "product-ui/src/**/*.tsx",
+    "product-ui/tests/**/*.ts",
+    "product-ui/tests/**/*.tsx",
+    "product-ui/vite.config.ts",
+    "vitest.config.ts"
+  ]
 }

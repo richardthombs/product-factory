@@ -1,0 +1,533 @@
+:root {
+  --pf-bg: #f7f7f8;
+  --pf-panel: #ffffff;
+  --pf-text: #1f2328;
+  --pf-muted: #656d76;
+  --pf-border: #d0d7de;
+  --pf-accent: #0969da;
+  --pf-selected: #ddf4ff;
+  --pf-warning-bg: #fff8c5;
+  --pf-warning-text: #7d4e00;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--pf-text);
+  background: var(--pf-bg);
+}
+
+body {
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.pf-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--pf-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pf-link:hover {
+  text-decoration: underline;
+}
+
+.pf-message {
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 1rem 1.5rem;
+  background: var(--pf-panel);
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+}
+
+.pf-message--error {
+  border-color: #cf222e;
+}
+
+/* Layout */
+
+.pf-review {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.pf-review__header {
+  padding: 1rem 1.5rem;
+  background: var(--pf-panel);
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-review__title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.pf-review__title .pf-link {
+  color: inherit;
+}
+
+.pf-review__description,
+.pf-review__source {
+  margin: 0.25rem 0 0;
+  color: var(--pf-muted);
+}
+
+.pf-review__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.pf-review__summary-item dt {
+  font-size: 0.75rem;
+  color: var(--pf-muted);
+}
+
+.pf-review__summary-item dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pf-review__body {
+  display: grid;
+  grid-template-columns: minmax(22rem, 2fr) 3fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.pf-review__tree,
+.pf-review__details {
+  overflow: auto;
+}
+
+.pf-review__tree {
+  padding: 1rem;
+  border-right: 1px solid var(--pf-border);
+  background: var(--pf-panel);
+}
+
+.pf-review__details {
+  padding: 1.5rem 2.5rem 4rem;
+}
+
+/* Tree (left-hand navigation) */
+
+.pf-tree__root,
+.pf-tree__children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-tree__children {
+  padding-left: 1.1rem;
+}
+
+.pf-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.pf-tree__row > .pf-tooltip {
+  margin-left: 0.25rem;
+}
+
+.pf-tree__toggle {
+  flex: none;
+  width: 1.1rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--pf-muted);
+  cursor: pointer;
+}
+
+.pf-tree__label {
+  display: flex;
+  /* Line the smaller monospace id up with the title on the same text baseline. */
+  align-items: baseline;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf-tree__label:hover {
+  background: var(--pf-bg);
+}
+
+.pf-tree__label[aria-current="true"] {
+  background: var(--pf-selected);
+}
+
+.pf-tree__id {
+  flex: none;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+  color: var(--pf-muted);
+}
+
+.pf-tree__summary {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pf-tree__item--capability > .pf-tree__row {
+  font-weight: 600;
+}
+
+/* Badges (pills). Colour groups a status by stage; the tooltip gives its exact meaning. */
+
+.pf-badge {
+  flex: none;
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pf-badge--status {
+  /* Default and "active": neutral. */
+  border-color: #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+}
+
+/* Being defined. */
+.pf-badge--status-proposed,
+.pf-badge--status-defining,
+.pf-badge--status-shaping {
+  border-color: #54aeff66;
+  background: #ddf4ff;
+  color: #0550ae;
+}
+
+/* Agreed and being built or extended. */
+.pf-badge--status-implementation_ready,
+.pf-badge--status-scoped,
+.pf-badge--status-in_delivery,
+.pf-badge--status-partially_delivered,
+.pf-badge--status-evolving {
+  border-color: #c297ff66;
+  background: #fbefff;
+  color: #6639ba;
+}
+
+/* Done. */
+.pf-badge--status-implemented,
+.pf-badge--status-verified,
+.pf-badge--status-delivered {
+  border-color: #4ac26b66;
+  background: #dafbe1;
+  color: #116329;
+}
+
+.pf-badge--status-deprecated {
+  border-color: #d0d7de;
+  background: #eaeef2;
+  color: #57606a;
+  text-decoration: line-through;
+}
+
+.pf-badge--untested {
+  border-color: #d4a72c66;
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+/* Details panel */
+
+.pf-details__entity {
+  max-width: 50rem;
+}
+
+.pf-details__breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.pf-details__breadcrumbs .pf-link:not(:last-child)::after {
+  content: " ›";
+  color: var(--pf-muted);
+}
+
+.pf-details__kind {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pf-muted);
+}
+
+.pf-details__title {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.pf-details__id {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.pf-details__description {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.pf-details__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 1.25rem 0 0;
+}
+
+.pf-details__fact {
+  display: contents;
+}
+
+.pf-details__fact dt {
+  color: var(--pf-muted);
+}
+
+.pf-details__fact dd {
+  margin: 0;
+}
+
+.pf-details__notice--untested {
+  margin: 1.25rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+/* Contents and Changelog: major sections, separated by a rule and generous space. */
+
+.pf-details__section {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--pf-border);
+}
+
+.pf-details__section-title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pf-muted);
+}
+
+/*
+ * Contents, written as a document. Nothing is indented: each level is shown by
+ * heading size and by how much space comes before it (more space, more significant).
+ */
+
+.pf-doc__section {
+  margin: 0;
+  padding: 0;
+}
+
+.pf-doc__section--capability {
+  margin-top: 2.75rem;
+}
+
+.pf-doc__section--feature {
+  margin-top: 2.25rem;
+}
+
+.pf-doc__section--requirement {
+  margin-top: 1.6rem;
+}
+
+.pf-doc__section--acceptance_criterion {
+  margin-top: 0.85rem;
+}
+
+/* The first item under the "Contents" title needs less space than its siblings. */
+.pf-doc > .pf-doc__section:first-of-type {
+  margin-top: 1rem;
+}
+
+.pf-doc__heading {
+  margin: 0 0 0.4rem;
+  line-height: 1.3;
+}
+
+.pf-doc__heading--capability {
+  font-size: 1.35rem;
+}
+
+.pf-doc__heading--feature {
+  font-size: 1.15rem;
+}
+
+.pf-doc__heading--requirement {
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pf-muted);
+}
+
+.pf-doc__heading--requirement .pf-doc__id {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/*
+ * Id links follow their surrounding text: same size, line height and weight.
+ * Only the typeface differs, with a little space either side.
+ */
+.pf-doc__id {
+  padding: 0 0.15em;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+
+.pf-doc__id:first-child {
+  padding: 0 0.15em 0 0;
+}
+
+.pf-doc__text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.pf-doc__text--requirement {
+  font-weight: 500;
+}
+
+.pf-doc__test {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--pf-muted);
+}
+
+.pf-doc__test-name {
+  color: var(--pf-text);
+}
+
+.pf-doc__test-file {
+  font-size: 0.8rem;
+  color: var(--pf-muted);
+  /* Keep paths whole; breaking at hyphens makes them misleading. */
+  white-space: nowrap;
+}
+
+/* Changelog */
+
+.pf-changelog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-changelog__entry {
+  margin-top: 1.1rem;
+}
+
+.pf-changelog__summary {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pf-changelog__detail {
+  margin: 0.15rem 0 0;
+  line-height: 1.55;
+}
+
+.pf-changelog__meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--pf-muted);
+}
+
+.pf-changelog__empty {
+  margin: 1rem 0 0;
+  color: var(--pf-muted);
+}
+
+/* Tooltips */
+
+.pf-tooltip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
+.pf-tooltip__trigger {
+  display: inline-flex;
+  border-radius: 999px;
+  cursor: help;
+}
+
+.pf-tooltip__trigger:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 1px;
+}
+
+.pf-tooltip__content {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: 18rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: #24292f;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease-in;
+  pointer-events: none;
+}
+
+.pf-tooltip:hover > .pf-tooltip__content,
+.pf-tooltip:focus-within > .pf-tooltip__content {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Labels sit at the right-hand end of tree rows, so open their tooltips leftwards to stay inside the panel. */
+.pf-review__tree .pf-tooltip__content {
+  left: auto;
+  right: 0;
+}
