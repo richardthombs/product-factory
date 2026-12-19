@@ -54,7 +54,7 @@ npm run rebuild   # validate all events and regenerate product-model/
 
 `npm run rebuild` should report success and leave `product-model/` unchanged.
 
-> **Windows:** if Git is set to convert line endings (`core.autocrlf=true`), every generated file may show as modified after a rebuild even though nothing has really changed. Check with `git diff --ignore-cr-at-eol --stat`; if that is empty, run `git checkout -- product-model` to tidy up.
+> **Windows:** `.gitattributes` makes Git check out `product-model/` and the hook scripts with Unix line endings, to match what the tools write. If you cloned before that rule was added, refresh those files once so a rebuild doesn't mark every generated file as changed: delete the `product-model/` folder, then run `git checkout -- product-model`.
 
 ### Local merge checks
 

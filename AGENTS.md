@@ -625,5 +625,5 @@ A product-model change is not done until:
 
 ## Windows Notes
 
-- **Line endings.** With `core.autocrlf=true`, `npm run rebuild` may make every file under `product-model/` show as modified even though only line endings differ. Check with `git diff --ignore-cr-at-eol --stat`. If that is empty, there is no real change, and `git checkout -- product-model` restores a clean tree.
+- **Line endings.** `.gitattributes` forces LF line endings for `product-model/**`, matching what `npm run rebuild` writes, so a rebuild should not mark generated files as modified. If every generated file shows as modified after a rebuild, the clone predates that rule: delete `product-model/` and run `git checkout -- product-model` once. Do not commit line-ending-only changes.
 - **Test timeouts.** Tests that create temporary Git repositories (`branchDelta`, `reconciliation`, `deriveWorkPackages`) are slow on Windows. `vitest.config.ts` raises the test and hook timeouts to 60 seconds for this reason; do not lower them without checking on Windows.

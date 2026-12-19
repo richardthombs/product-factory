@@ -205,12 +205,16 @@ The local hooks in `.githooks/` (enabled by `npm install`) run similar checks be
 
 ## Line endings on Windows
 
-The tools write files with Unix line endings (LF). With `core.autocrlf=true`, Git checks files out with Windows line endings (CRLF), so after a rebuild every generated file can look modified even though nothing has changed. Git normalises line endings when you commit, so this does no harm, but it makes `git status` noisy. To check:
+The tools write files with Unix line endings (LF). With `core.autocrlf=true`, Git would normally check files out with Windows line endings (CRLF), so every rebuild would make all the generated files look modified. To prevent this, `.gitattributes` forces LF for `product-model/**` (and for `.githooks/*`, which must use LF to run under `sh`).
+
+If you cloned before that rule was added, refresh the generated files once:
 
 ```bash
-git diff --ignore-cr-at-eol --stat   # empty means only line endings differ
-git checkout -- product-model        # restore a clean working tree
+rm -rf product-model                 # PowerShell: Remove-Item -Recurse -Force product-model
+git checkout -- product-model
 ```
+
+If you add another generated folder, add a matching `eol=lf` rule to `.gitattributes`.
 
 ## Commit messages
 
