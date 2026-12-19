@@ -4,12 +4,12 @@
 capability_id: CAP-004
 description: Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
 id: FEAT-025
-last_event_id: EVT-20261219-0172
+last_event_id: EVT-20261219-0306
 name: Project test results
 requirement_ids:
   - REQ-044
   - REQ-045
   - REQ-046
-revision: 5
-status: defining
-status_reason: Specified from the test results design discussion; not yet reviewed.
+revision: 6
+status: implemented
+status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 88
+test_count: 105
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -408,3 +408,54 @@ tests:
   - acceptance_criterion_id: AC-085
     description: Run a vitest fixture that includes an unmarked test; no event mentions it and only the marked TEST ids appear.
     id: TEST-088
+  - acceptance_criterion_id: AC-093
+    description: Project a pass from one run and a failure from a later run on another branch with uncommitted changes; the last result carries every run detail of the failure and the last pass is kept separately.
+    id: TEST-089
+  - acceptance_criterion_id: AC-094
+    description: Project a run reporting two tests and a later run reporting only one of them; the other keeps its earlier result.
+    id: TEST-090
+  - acceptance_criterion_id: AC-095
+    description: Project two runs whose file names sort opposite to their times; the later run supplies the last result.
+    id: TEST-091
+  - acceptance_criterion_id: AC-096
+    description: Project a pass and a failure followed by runs that skip both tests; the last results are unchanged and marked skipped since the first skipping run, until a later pass clears it.
+    id: TEST-092
+  - acceptance_criterion_id: AC-097
+    description: "Project parameterised cases in one run: passed, failed and passed counts as failed; skipped twice as skipped; passed and skipped as passed."
+    id: TEST-093
+  - acceptance_criterion_id: AC-098
+    description: Project a pass reported as flaky next to a plain pass; only the first is flagged flaky.
+    id: TEST-094
+  - acceptance_criterion_id: AC-099
+    description: Project a run file and an identical copy of it; there is one run and the test duration is not doubled.
+    id: TEST-095
+  - acceptance_criterion_id: AC-100
+    description: Project a result for TEST-999, which is not in the model; it is listed as an orphan with its result.
+    id: TEST-096
+  - acceptance_criterion_id: AC-101
+    description: Project results in memory and with the test-results command; the product events, product model and test-events folders are byte-for-byte unchanged.
+    id: TEST-097
+  - acceptance_criterion_id: AC-102
+    description: Project a run with run_finished in which a test started but never finished; its last result is incomplete and its last pass is kept.
+    id: TEST-098
+  - acceptance_criterion_id: AC-103
+    description: Project an unfinished run one minute and thirty minutes after its file last changed; first the test is running with its earlier result kept, then it is incomplete.
+    id: TEST-099
+  - acceptance_criterion_id: AC-104
+    description: Roll up acceptance criteria through a sequence of runs; any failure or incomplete test makes one failing, a missing or skipped-only result makes it not yet verified, otherwise it is passing.
+    id: TEST-100
+  - acceptance_criterion_id: AC-105
+    description: Roll up an acceptance criterion without tests; it is reported as no test, distinct from one whose tests have not run.
+    id: TEST-101
+  - acceptance_criterion_id: AC-106
+    description: Project results from a commit that does not contain the latest version of AC-001; its test results are stale and AC-001 is not yet verified, while AC-002 stays passing.
+    id: TEST-102
+  - acceptance_criterion_id: AC-106
+    description: In a real Git repository, change AC-001 in a commit after the one the results came from; its test results are stale, other results are not, and the commit distance is one.
+    id: TEST-103
+  - acceptance_criterion_id: AC-107
+    description: Roll up an acceptance criterion whose tests all pass, one flakily; it is passing and flagged flaky.
+    id: TEST-104
+  - acceptance_criterion_id: AC-108
+    description: Roll up a requirement and a feature; each reports counts of acceptance criteria passing, failing, not yet verified and with no test.
+    id: TEST-105

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-093
+description: Project a pass from one run and a failure from a later run on another branch with uncommitted changes; the last result carries every run detail of the failure and the last pass is kept separately.
+id: TEST-089
+last_event_id: EVT-20261219-0289
+revision: 1

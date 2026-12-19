@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-103
+description: Project an unfinished run one minute and thirty minutes after its file last changed; first the test is running with its earlier result kept, then it is incomplete.
+id: TEST-099
+last_event_id: EVT-20261219-0299
+revision: 1

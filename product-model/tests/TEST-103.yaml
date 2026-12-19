@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-106
+description: In a real Git repository, change AC-001 in a commit after the one the results came from; its test results are stale, other results are not, and the commit distance is one.
+id: TEST-103
+last_event_id: EVT-20261219-0303
+revision: 1

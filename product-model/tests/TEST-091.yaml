@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-095
+description: Project two runs whose file names sort opposite to their times; the later run supplies the last result.
+id: TEST-091
+last_event_id: EVT-20261219-0291
+revision: 1

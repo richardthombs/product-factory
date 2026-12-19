@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-107
-last_event_id: EVT-20261219-0176
+last_event_id: EVT-20261219-0304
 requirement_id: REQ-046
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-104
 text: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky.

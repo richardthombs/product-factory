@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-098
-last_event_id: EVT-20261219-0164
+last_event_id: EVT-20261219-0294
 requirement_id: REQ-044
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-094
 text: Given a test_finished event that the test framework reported as passing only after a retry, when results are projected, then the result is passed and flagged as flaky.

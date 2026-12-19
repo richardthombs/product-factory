@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-103
-last_event_id: EVT-20261219-0171
+last_event_id: EVT-20261219-0299
 requirement_id: REQ-045
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-099
 text: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running.

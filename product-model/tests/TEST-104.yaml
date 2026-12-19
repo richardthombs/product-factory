@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-107
+description: Roll up an acceptance criterion whose tests all pass, one flakily; it is passing and flagged flaky.
+id: TEST-104
+last_event_id: EVT-20261219-0304
+revision: 1

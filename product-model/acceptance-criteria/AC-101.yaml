@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-101
-last_event_id: EVT-20261219-0167
+last_event_id: EVT-20261219-0297
 requirement_id: REQ-044
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-097
 text: Given a test-events folder, when results are projected, then the results view is built from that folder alone and nothing is written to product-events or product-model.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-105
+description: Roll up an acceptance criterion without tests; it is reported as no test, distinct from one whose tests have not run.
+id: TEST-101
+last_event_id: EVT-20261219-0301
+revision: 1

@@ -1,0 +1,17 @@
+id: EVT-20261219-0294
+type: TestCreated
+occurred_at: 2026-12-19T17:51:19.428Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-098
+        expected_revision: 1
+payload:
+  test_id: TEST-094
+  acceptance_criterion_id: AC-098
+  description: Project a pass reported as flaky next to a plain pass; only the
+    first is flagged flaky.

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-097
-last_event_id: EVT-20261219-0163
+last_event_id: EVT-20261219-0293
 requirement_id: REQ-044
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-093
 text: Given several test_finished events for one TEST id in one run, such as parameterised cases, when results are projected, then that run counts as failed if any of them failed, as skipped if all were skipped, and otherwise as passed.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-099
+description: Project a run file and an identical copy of it; there is one run and the test duration is not doubled.
+id: TEST-095
+last_event_id: EVT-20261219-0295
+revision: 1

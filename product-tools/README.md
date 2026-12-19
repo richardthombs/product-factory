@@ -267,6 +267,14 @@ npm run change-test -- --test TEST-071 --description "A clearer description."
 
 This verifies the test exists and writes a `TestChanged` event.
 
+To see the latest results:
+
+```bash
+npm run test-results
+```
+
+This reads `test-events/`, works out each test's last result and last pass, and rolls them up to acceptance criteria (passing, failing, not yet verified, or no test linked), requirements and features. A result is stale when its acceptance criterion changed in a commit after the one the result came from. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
+
 ## Current scope
 
 Implemented event types:

@@ -665,63 +665,80 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-093
-                tests: []
+                tests:
+                  - TEST-089
                 text: Given events from several runs, when results are projected, then each TEST id has a last result recording status, finish time, commit, branch, uncommitted-changes flag, run id, duration, failure message and local or CI source, and separately its last pass.
               - acceptance_criterion_id: AC-094
-                tests: []
+                tests:
+                  - TEST-090
                 text: Given a run that reported only some tests, when results are projected, then only those tests change and every other test keeps its earlier result.
               - acceptance_criterion_id: AC-095
-                tests: []
+                tests:
+                  - TEST-091
                 text: Given two results for the same TEST id from different runs, when results are projected, then the one that comes later in test result event order is the last result.
               - acceptance_criterion_id: AC-096
-                tests: []
+                tests:
+                  - TEST-092
                 text: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run.
               - acceptance_criterion_id: AC-097
-                tests: []
+                tests:
+                  - TEST-093
                 text: Given several test_finished events for one TEST id in one run, such as parameterised cases, when results are projected, then that run counts as failed if any of them failed, as skipped if all were skipped, and otherwise as passed.
               - acceptance_criterion_id: AC-098
-                tests: []
+                tests:
+                  - TEST-094
                 text: Given a test_finished event that the test framework reported as passing only after a retry, when results are projected, then the result is passed and flagged as flaky.
               - acceptance_criterion_id: AC-099
-                tests: []
+                tests:
+                  - TEST-095
                 text: Given the same event read twice, identified by its run id and sequence number, when results are projected, then it is counted only once.
               - acceptance_criterion_id: AC-100
-                tests: []
+                tests:
+                  - TEST-096
                 text: Given a result for a TEST id that is not in the product model, when results are projected, then it is listed as an orphan result and not discarded.
               - acceptance_criterion_id: AC-101
-                tests: []
+                tests:
+                  - TEST-097
                 text: Given a test-events folder, when results are projected, then the results view is built from that folder alone and nothing is written to product-events or product-model.
             description: The system shall project test result events into a results view holding, for each TEST id, its last result and its last pass, without writing to product-events or product-model.
             requirement_id: REQ-044
           - acceptance_criteria:
               - acceptance_criterion_id: AC-102
-                tests: []
+                tests:
+                  - TEST-098
                 text: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete.
               - acceptance_criterion_id: AC-103
-                tests: []
+                tests:
+                  - TEST-099
                 text: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running.
             description: The system shall record a test that started but did not finish as incomplete, and a test in a run that may still be going as running.
             requirement_id: REQ-045
           - acceptance_criteria:
               - acceptance_criterion_id: AC-104
-                tests: []
+                tests:
+                  - TEST-100
                 text: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing.
               - acceptance_criterion_id: AC-105
-                tests: []
+                tests:
+                  - TEST-101
                 text: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified.
               - acceptance_criterion_id: AC-106
-                tests: []
+                tests:
+                  - TEST-102
+                  - TEST-103
                 text: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified.
               - acceptance_criterion_id: AC-107
-                tests: []
+                tests:
+                  - TEST-104
                 text: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky.
               - acceptance_criterion_id: AC-108
-                tests: []
+                tests:
+                  - TEST-105
                 text: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage.
             description: The system shall roll test results up to acceptance criteria, requirements and features.
             requirement_id: REQ-046
-        status: defining
-        status_reason: Specified from the test results design discussion; not yet reviewed.
+        status: implemented
+        status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
       - feature_id: FEAT-026
         feature_name: Compact old test runs
         requirements:
@@ -735,7 +752,7 @@ capabilities:
         status_reason: Specified from the test results design discussion; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 414
-  last_event_id: EVT-20261219-0288
-  last_occurred_at: 2026-12-19T17:46:29.917Z
-  test_count: 88
+  event_count: 432
+  last_event_id: EVT-20261219-0306
+  last_occurred_at: 2026-12-19T17:51:51.000Z
+  test_count: 105

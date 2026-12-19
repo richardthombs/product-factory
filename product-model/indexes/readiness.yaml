@@ -97,8 +97,8 @@ features:
     status_reason: Specified from the test results design discussion; not yet reviewed.
   - capability_id: CAP-004
     feature_id: FEAT-025
-    status: defining
-    status_reason: Specified from the test results design discussion; not yet reviewed.
+    status: implemented
+    status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
   - capability_id: CAP-004
     feature_id: FEAT-026
     status: defining

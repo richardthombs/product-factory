@@ -1,0 +1,17 @@
+id: EVT-20261219-0295
+type: TestCreated
+occurred_at: 2026-12-19T17:51:20.815Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-099
+        expected_revision: 1
+payload:
+  test_id: TEST-095
+  acceptance_criterion_id: AC-099
+  description: Project a run file and an identical copy of it; there is one run
+    and the test duration is not doubled.

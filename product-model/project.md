@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 27
 - Requirements: 49
 - Acceptance Criteria: 121
-- Tests: 88
-- Projected from events: 414
-- Last event: EVT-20261219-0288 @ 2026-12-19T17:46:29.917Z
+- Tests: 105
+- Projected from events: 432
+- Last event: EVT-20261219-0306 @ 2026-12-19T17:51:51.000Z
 
 # Capabilities
 
@@ -449,38 +449,38 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (defining)
+### FEAT-025 — Project test results (implemented)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Specified from the test results design discussion; not yet reviewed.
+Status reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
 
 
 Requirements:
 
 - **REQ-044**: The system shall project test result events into a results view holding, for each TEST id, its last result and its last pass, without writing to product-events or product-model.
   - Acceptance criteria:
-    - **AC-093**: Given events from several runs, when results are projected, then each TEST id has a last result recording status, finish time, commit, branch, uncommitted-changes flag, run id, duration, failure message and local or CI source, and separately its last pass.
-    - **AC-094**: Given a run that reported only some tests, when results are projected, then only those tests change and every other test keeps its earlier result.
-    - **AC-095**: Given two results for the same TEST id from different runs, when results are projected, then the one that comes later in test result event order is the last result.
-    - **AC-096**: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run.
-    - **AC-097**: Given several test_finished events for one TEST id in one run, such as parameterised cases, when results are projected, then that run counts as failed if any of them failed, as skipped if all were skipped, and otherwise as passed.
-    - **AC-098**: Given a test_finished event that the test framework reported as passing only after a retry, when results are projected, then the result is passed and flagged as flaky.
-    - **AC-099**: Given the same event read twice, identified by its run id and sequence number, when results are projected, then it is counted only once.
-    - **AC-100**: Given a result for a TEST id that is not in the product model, when results are projected, then it is listed as an orphan result and not discarded.
-    - **AC-101**: Given a test-events folder, when results are projected, then the results view is built from that folder alone and nothing is written to product-events or product-model.
+    - **AC-093**: Given events from several runs, when results are projected, then each TEST id has a last result recording status, finish time, commit, branch, uncommitted-changes flag, run id, duration, failure message and local or CI source, and separately its last pass. `TEST-089`.
+    - **AC-094**: Given a run that reported only some tests, when results are projected, then only those tests change and every other test keeps its earlier result. `TEST-090`.
+    - **AC-095**: Given two results for the same TEST id from different runs, when results are projected, then the one that comes later in test result event order is the last result. `TEST-091`.
+    - **AC-096**: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run. `TEST-092`.
+    - **AC-097**: Given several test_finished events for one TEST id in one run, such as parameterised cases, when results are projected, then that run counts as failed if any of them failed, as skipped if all were skipped, and otherwise as passed. `TEST-093`.
+    - **AC-098**: Given a test_finished event that the test framework reported as passing only after a retry, when results are projected, then the result is passed and flagged as flaky. `TEST-094`.
+    - **AC-099**: Given the same event read twice, identified by its run id and sequence number, when results are projected, then it is counted only once. `TEST-095`.
+    - **AC-100**: Given a result for a TEST id that is not in the product model, when results are projected, then it is listed as an orphan result and not discarded. `TEST-096`.
+    - **AC-101**: Given a test-events folder, when results are projected, then the results view is built from that folder alone and nothing is written to product-events or product-model. `TEST-097`.
 
 - **REQ-045**: The system shall record a test that started but did not finish as incomplete, and a test in a run that may still be going as running.
   - Acceptance criteria:
-    - **AC-102**: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete.
-    - **AC-103**: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running.
+    - **AC-102**: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete. `TEST-098`.
+    - **AC-103**: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running. `TEST-099`.
 
 - **REQ-046**: The system shall roll test results up to acceptance criteria, requirements and features.
   - Acceptance criteria:
-    - **AC-104**: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing.
-    - **AC-105**: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified.
-    - **AC-106**: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified.
-    - **AC-107**: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky.
-    - **AC-108**: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage.
+    - **AC-104**: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing. `TEST-100`.
+    - **AC-105**: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified. `TEST-101`.
+    - **AC-106**: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified. `TEST-102`, `TEST-103`.
+    - **AC-107**: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky. `TEST-104`.
+    - **AC-108**: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage. `TEST-105`.
 
 ### FEAT-026 — Compact old test runs (defining)
 

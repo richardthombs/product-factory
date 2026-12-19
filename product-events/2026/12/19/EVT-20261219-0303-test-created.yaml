@@ -1,0 +1,18 @@
+id: EVT-20261219-0303
+type: TestCreated
+occurred_at: 2026-12-19T17:51:30.602Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-106
+        expected_revision: 2
+payload:
+  test_id: TEST-103
+  acceptance_criterion_id: AC-106
+  description: In a real Git repository, change AC-001 in a commit after the one
+    the results came from; its test results are stale, other results are not,
+    and the commit distance is one.

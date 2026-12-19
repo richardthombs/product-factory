@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-102
+description: Project a run with run_finished in which a test started but never finished; its last result is incomplete and its last pass is kept.
+id: TEST-098
+last_event_id: EVT-20261219-0298
+revision: 1

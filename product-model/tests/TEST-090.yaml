@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-094
+description: Project a run reporting two tests and a later run reporting only one of them; the other keeps its earlier result.
+id: TEST-090
+last_event_id: EVT-20261219-0290
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-098
+description: Project a pass reported as flaky next to a plain pass; only the first is flagged flaky.
+id: TEST-094
+last_event_id: EVT-20261219-0294
+revision: 1

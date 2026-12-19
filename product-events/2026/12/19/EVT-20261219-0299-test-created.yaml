@@ -1,0 +1,18 @@
+id: EVT-20261219-0299
+type: TestCreated
+occurred_at: 2026-12-19T17:51:25.527Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-103
+        expected_revision: 1
+payload:
+  test_id: TEST-099
+  acceptance_criterion_id: AC-103
+  description: Project an unfinished run one minute and thirty minutes after its
+    file last changed; first the test is running with its earlier result kept,
+    then it is incomplete.

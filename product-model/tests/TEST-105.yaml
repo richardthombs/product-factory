@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-108
+description: Roll up a requirement and a feature; each reports counts of acceptance criteria passing, failing, not yet verified and with no test.
+id: TEST-105
+last_event_id: EVT-20261219-0305
+revision: 1

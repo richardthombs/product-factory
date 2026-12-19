@@ -1,0 +1,17 @@
+id: EVT-20261219-0296
+type: TestCreated
+occurred_at: 2026-12-19T17:51:22.007Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-100
+        expected_revision: 1
+payload:
+  test_id: TEST-096
+  acceptance_criterion_id: AC-100
+  description: Project a result for TEST-999, which is not in the model; it is
+    listed as an orphan with its result.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-097
+description: "Project parameterised cases in one run: passed, failed and passed counts as failed; skipped twice as skipped; passed and skipped as passed."
+id: TEST-093
+last_event_id: EVT-20261219-0293
+revision: 1

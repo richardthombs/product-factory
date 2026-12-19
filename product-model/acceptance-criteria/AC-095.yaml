@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-095
-last_event_id: EVT-20261219-0161
+last_event_id: EVT-20261219-0291
 requirement_id: REQ-044
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-091
 text: Given two results for the same TEST id from different runs, when results are projected, then the one that comes later in test result event order is the last result.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0297
+type: TestCreated
+occurred_at: 2026-12-19T17:51:23.170Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-101
+        expected_revision: 1
+payload:
+  test_id: TEST-097
+  acceptance_criterion_id: AC-101
+  description: Project results in memory and with the test-results command; the
+    product events, product model and test-events folders are byte-for-byte
+    unchanged.

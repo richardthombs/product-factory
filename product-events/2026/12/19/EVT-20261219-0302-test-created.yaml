@@ -1,0 +1,18 @@
+id: EVT-20261219-0302
+type: TestCreated
+occurred_at: 2026-12-19T17:51:29.407Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-106
+        expected_revision: 1
+payload:
+  test_id: TEST-102
+  acceptance_criterion_id: AC-106
+  description: Project results from a commit that does not contain the latest
+    version of AC-001; its test results are stale and AC-001 is not yet
+    verified, while AC-002 stays passing.

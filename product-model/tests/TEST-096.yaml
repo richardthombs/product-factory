@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-100
+description: Project a result for TEST-999, which is not in the model; it is listed as an orphan with its result.
+id: TEST-096
+last_event_id: EVT-20261219-0296
+revision: 1

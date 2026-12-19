@@ -1,0 +1,18 @@
+id: EVT-20261219-0306
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T17:51:51.000Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 5
+payload:
+  feature_id: FEAT-025
+  status: implemented
+  reason: Results are projected in memory from test-events/ with last result, last
+    pass, skips, incomplete and running tests, orphans, stale detection and
+    roll-up; npm run test-results prints them.

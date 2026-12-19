@@ -1,0 +1,357 @@
+import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { changeAcceptanceCriterion } from "../src/commands/changeAcceptanceCriterion.js";
+import { createCapability } from "../src/commands/createCapability.js";
+import { createFeature } from "../src/commands/createFeature.js";
+import { createProduct } from "../src/commands/createProduct.js";
+import { createRequirement } from "../src/commands/createRequirement.js";
+import { createTest } from "../src/commands/createTest.js";
+import { replayEvents } from "../src/projection/replay.js";
+import { createGitFacts, type GitFacts } from "../src/testResults/gitFacts.js";
+import { projectTestResults, type ProjectTestResultsOptions } from "../src/testResults/projectResults.js";
+import { readTestEvents } from "../src/testResults/reader.js";
+import { listFilesRecursive } from "../src/util/fs.js";
+import { validateEvents } from "../src/validation/validateEvents.js";
+
+const tempDirs: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(tempDirs.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
+});
+
+const COMMIT_A = "a".repeat(40);
+const COMMIT_B = "b".repeat(40);
+
+/**
+ * A model with:
+ * - FEAT-001 / REQ-001: AC-001 (TEST-001, TEST-002), AC-002 (TEST-003), AC-003 (no test)
+ * - FEAT-001 / REQ-002: AC-004 (TEST-004)
+ */
+async function modelStore() {
+  const root = await mkdtemp(path.join(os.tmpdir(), "test-results-"));
+  tempDirs.push(root);
+  const eventsRoot = path.join(root, "product-events");
+  const modelRoot = path.join(root, "product-model");
+  const testEventsDir = path.join(root, "test-events");
+  mkdirSync(testEventsDir);
+  const common = { eventsRoot, modelRoot };
+
+  await createProduct({ name: "P", description: "Product.", occurredAt: "2026-06-01T09:00:00.000Z", ...common });
+  await createCapability({ name: "C", description: "Capability.", occurredAt: "2026-06-01T09:01:00.000Z", ...common });
+  await createFeature({
+    capabilityId: "CAP-001",
+    name: "F",
+    description: "Feature.",
+    requirementDescription: "R1",
+    acceptanceCriterionTexts: ["A1", "A2", "A3"],
+    occurredAt: "2026-06-01T09:02:00.000Z",
+    ...common,
+  });
+  await createRequirement({ featureId: "FEAT-001", description: "R2", acceptanceCriterionTexts: ["A4"], occurredAt: "2026-06-01T09:03:00.000Z", ...common });
+  for (const [ac, description] of [["AC-001", "S1"], ["AC-001", "S2"], ["AC-002", "S3"], ["AC-004", "S4"]]) {
+    await createTest({ acceptanceCriterionId: ac, description, occurredAt: "2026-06-01T09:04:00.000Z", ...common });
+  }
+
+  const validation = await validateEvents(eventsRoot);
+  expect(validation.errors).toEqual([]);
+  return { root, eventsRoot, modelRoot, testEventsDir, validation, state: replayEvents(validation.events) };
+}
+
+type Line = Record<string, unknown>;
+
+/** Writes one run file. Each entry is [TEST id, outcome]; "started" writes only test_started. */
+function writeRun(
+  testEventsDir: string,
+  runId: string,
+  startAt: string,
+  entries: Array<[string, "passed" | "failed" | "skipped" | "started", Partial<Line>?]>,
+  options: { commit?: string; finished?: boolean; branch?: string; dirty?: boolean; fileName?: string } = {},
+): string {
+  let sequence = 0;
+  let time = Date.parse(startAt);
+  const line = (body: Line) => JSON.stringify({ schema_version: 1, run_id: runId, sequence: ++sequence, occurred_at: new Date((time += 1000)).toISOString(), ...body });
+  const lines = [line({ type: "run_started", commit: options.commit ?? COMMIT_A, branch: options.branch ?? "main", dirty: options.dirty ?? false, source: "local" })];
+  for (const [testId, outcome, extra] of entries) {
+    lines.push(line({ type: "test_started", test_id: testId }));
+    if (outcome !== "started") {
+      lines.push(line({ type: "test_finished", test_id: testId, status: outcome, duration_ms: 10, ...(outcome === "failed" ? { message: `${testId} failed` } : {}), ...extra }));
+    }
+  }
+  if (options.finished !== false) {
+    lines.push(line({ type: "run_finished" }));
+  }
+  const file = path.join(testEventsDir, options.fileName ?? `${runId}.jsonl`);
+  writeFileSync(file, `${lines.join("\n")}\n`);
+  return file;
+}
+
+async function project(store: Awaited<ReturnType<typeof modelStore>>, extra: Partial<ProjectTestResultsOptions> = {}) {
+  return projectTestResults({
+    read: await readTestEvents(store.testEventsDir),
+    state: store.state,
+    productEvents: store.validation.events,
+    repoRoot: store.root,
+    ...extra,
+  });
+}
+
+describe("test results projection", () => {
+  it("keeps each test's last result with its run details, and its last pass separately [TEST-089]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]], { commit: COMMIT_A });
+    writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "failed"]], { commit: COMMIT_B, branch: "feature/x", dirty: true });
+
+    const test = (await project(store)).tests.get("TEST-001");
+    expect(test?.lastResult).toEqual({
+      status: "failed",
+      finishedAt: "2026-06-03T09:00:03.000Z",
+      runId: "run-2",
+      commit: COMMIT_B,
+      branch: "feature/x",
+      dirty: true,
+      source: "local",
+      durationMs: 10,
+      message: "TEST-001 failed",
+      flaky: false,
+    });
+    expect(test?.lastPassed).toMatchObject({ status: "passed", runId: "run-1", commit: COMMIT_A, finishedAt: "2026-06-02T09:00:03.000Z" });
+    expect(test?.failingSince).toBe("2026-06-03T09:00:03.000Z");
+  });
+
+  it("changes only the tests a partial run reported [TEST-090]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "passed"]]);
+    writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "failed"]]);
+
+    const results = await project(store);
+    expect(results.tests.get("TEST-001")?.lastResult).toMatchObject({ status: "failed", runId: "run-2" });
+    expect(results.tests.get("TEST-003")?.lastResult).toMatchObject({ status: "passed", runId: "run-1" });
+  });
+
+  it("takes the result that comes later in event order as the last result [TEST-091]", async () => {
+    const store = await modelStore();
+    // File names sort opposite to the times inside them.
+    writeRun(store.testEventsDir, "run-late", "2026-06-03T09:00:00Z", [["TEST-001", "passed"]], { fileName: "a.jsonl" });
+    writeRun(store.testEventsDir, "run-early", "2026-06-02T09:00:00Z", [["TEST-001", "failed"]], { fileName: "b.jsonl" });
+
+    expect((await project(store)).tests.get("TEST-001")?.lastResult).toMatchObject({ status: "passed", runId: "run-late" });
+  });
+
+  it("keeps an earlier pass or failure as the last result when a later run skips the test [TEST-092]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "failed"]]);
+    writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "skipped"], ["TEST-003", "skipped"]]);
+    writeRun(store.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-001", "skipped"]]);
+
+    const results = await project(store);
+    expect(results.tests.get("TEST-001")).toMatchObject({ lastResult: { status: "passed", runId: "run-1" }, skippedSince: "2026-06-03T09:00:03.000Z" });
+    expect(results.tests.get("TEST-003")).toMatchObject({ lastResult: { status: "failed", runId: "run-1" }, skippedSince: "2026-06-03T09:00:05.000Z" });
+
+    writeRun(store.testEventsDir, "run-4", "2026-06-05T09:00:00Z", [["TEST-001", "passed"]]);
+    expect((await project(store)).tests.get("TEST-001")).toMatchObject({ lastResult: { runId: "run-4" }, skippedSince: null });
+  });
+
+  it("collapses several results for one TEST id in one run into one outcome [TEST-093]", async () => {
+    const store = await modelStore();
+    // Parameterised cases: one failure fails the run for that TEST id; all skipped is skipped; otherwise passed.
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [
+      ["TEST-001", "passed"], ["TEST-001", "failed"], ["TEST-001", "passed"],
+      ["TEST-002", "skipped"], ["TEST-002", "skipped"],
+      ["TEST-003", "passed"], ["TEST-003", "skipped"],
+    ]);
+
+    const results = await project(store);
+    expect(results.tests.get("TEST-001")?.lastResult).toMatchObject({ status: "failed", durationMs: 30, message: "TEST-001 failed" });
+    expect(results.tests.get("TEST-002")).toMatchObject({ lastResult: null, skippedSince: expect.any(String) });
+    expect(results.tests.get("TEST-003")?.lastResult).toMatchObject({ status: "passed" });
+  });
+
+  it("flags a pass that needed a retry as flaky [TEST-094]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed", { flaky: true }], ["TEST-002", "passed"]]);
+
+    const results = await project(store);
+    expect(results.tests.get("TEST-001")?.lastResult).toMatchObject({ status: "passed", flaky: true });
+    expect(results.tests.get("TEST-002")?.lastResult).toMatchObject({ status: "passed", flaky: false });
+  });
+
+  it("counts an event read twice only once [TEST-095]", async () => {
+    const store = await modelStore();
+    const file = writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
+    // The same run appears again, as it would in a compacted file next to its original.
+    copyFileSync(file, path.join(store.testEventsDir, "compacted.jsonl"));
+
+    const results = await project(store);
+    expect(results.runCount).toBe(1);
+    expect(results.tests.get("TEST-001")?.lastResult).toMatchObject({ status: "passed", durationMs: 10 });
+  });
+
+  it("lists results for TEST ids that are not in the product model as orphans [TEST-096]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-999", "failed"]]);
+
+    const results = await project(store);
+    expect([...results.orphans.keys()]).toEqual(["TEST-999"]);
+    expect(results.orphans.get("TEST-999")?.lastResult).toMatchObject({ status: "failed" });
+    expect(results.tests.has("TEST-999")).toBe(false);
+  });
+
+  it("builds results from the test-events folder alone and writes nothing to product-events or product-model [TEST-097]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "failed"]]);
+    const snapshot = async () => Promise.all(
+      [store.eventsRoot, store.modelRoot, store.testEventsDir].map(async (directory) => {
+        const files = await listFilesRecursive(directory);
+        return Promise.all(files.map(async (file) => `${file}:${await readFile(file, "utf8")}`));
+      }),
+    );
+    const before = await snapshot();
+
+    const results = await project(store);
+    const repoRoot = path.resolve(import.meta.dirname, "..", "..");
+    const cli = spawnSync(
+      process.execPath,
+      ["--import", "tsx", "product-tools/src/cli/test-results.ts", "--events-root", store.eventsRoot, "--test-events-dir", store.testEventsDir],
+      { cwd: repoRoot, encoding: "utf8" },
+    );
+
+    expect(results.tests.get("TEST-003")?.lastResult?.status).toBe("failed");
+    expect(cli.status, cli.stderr).toBe(0);
+    expect(cli.stdout).toContain("1 passed, 1 failed");
+    expect(await snapshot()).toEqual(before);
+  });
+
+  it("records a test that started but never finished in a finished run as incomplete [TEST-098]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
+    writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "started"]], { finished: true });
+
+    const test = (await project(store)).tests.get("TEST-001");
+    expect(test?.lastResult).toMatchObject({ status: "incomplete", runId: "run-2" });
+    expect(test?.lastPassed).toMatchObject({ runId: "run-1" });
+  });
+
+  it("treats unfinished tests in an unfinished run as running until its file has been quiet for 30 minutes [TEST-099]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
+    const file = writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "started"]], { finished: false });
+    const modified = new Date("2026-06-03T09:00:05Z");
+    utimesSync(file, modified, modified);
+
+    const soon = (await project(store, { now: new Date(modified.getTime() + 60_000) })).tests.get("TEST-001");
+    expect(soon).toMatchObject({ lastResult: { status: "passed", runId: "run-1" }, running: { runId: "run-2" } });
+
+    const later = (await project(store, { now: new Date(modified.getTime() + 30 * 60_000) })).tests.get("TEST-001");
+    expect(later).toMatchObject({ lastResult: { status: "incomplete", runId: "run-2" }, running: null });
+  });
+
+  it("rolls test results up to acceptance criteria: failing, then not yet verified, then passing [TEST-100]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "passed"], ["TEST-004", "failed"]]);
+    let results = await project(store);
+    // AC-001 has TEST-002 with no result yet.
+    expect(results.acceptanceCriteria.get("AC-001")?.status).toBe("not_verified");
+    expect(results.acceptanceCriteria.get("AC-002")?.status).toBe("passing");
+    expect(results.acceptanceCriteria.get("AC-004")?.status).toBe("failing");
+
+    writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-002", "skipped"], ["TEST-004", "started"]]);
+    results = await project(store);
+    expect(results.acceptanceCriteria.get("AC-001")?.status).toBe("not_verified");
+    expect(results.acceptanceCriteria.get("AC-004")?.status).toBe("failing");
+
+    writeRun(store.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-002", "passed"], ["TEST-004", "passed"]]);
+    results = await project(store);
+    expect(results.acceptanceCriteria.get("AC-001")?.status).toBe("passing");
+    expect(results.acceptanceCriteria.get("AC-004")?.status).toBe("passing");
+
+    writeRun(store.testEventsDir, "run-4", "2026-06-05T09:00:00Z", [["TEST-001", "failed"]]);
+    expect((await project(store)).acceptanceCriteria.get("AC-001")?.status).toBe("failing");
+  });
+
+  it("reports an acceptance criterion with no linked tests as having no test [TEST-101]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
+
+    const results = await project(store);
+    expect(results.acceptanceCriteria.get("AC-003")).toEqual({ status: "no_test", flaky: false, stale: false });
+    expect(results.acceptanceCriteria.get("AC-002")?.status).toBe("not_verified");
+  });
+
+  it("flags a result as stale when its acceptance criterion changed after the result's commit [TEST-102]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "passed"]], { commit: COMMIT_A });
+    // At COMMIT_A, every event file existed except the one that last set AC-001's text.
+    const ac001Event = store.validation.events
+      .filter(({ event }) => event.type === "AcceptanceCriterionAdded" && event.payload.acceptance_criterion_id === "AC-001")
+      .map(({ path: file }) => path.relative(store.root, file).replaceAll("\\", "/"))[0];
+    const allEventFiles = store.validation.events.map(({ path: file }) => path.relative(store.root, file).replaceAll("\\", "/"));
+    const git: GitFacts = {
+      headCommit: () => COMMIT_B,
+      filesAtCommit: (commit) => (commit === COMMIT_A ? new Set(allEventFiles.filter((file) => file !== ac001Event)) : null),
+      commitsBetween: () => 1,
+    };
+
+    const results = await project(store, { git });
+    expect(results.tests.get("TEST-001")?.stale).toBe(true);
+    expect(results.tests.get("TEST-003")?.stale).toBe(false);
+    expect(results.acceptanceCriteria.get("AC-001")).toMatchObject({ status: "not_verified", stale: true });
+    expect(results.acceptanceCriteria.get("AC-002")).toMatchObject({ status: "passing", stale: false });
+  });
+
+  it("detects stale results from a real Git history when an acceptance criterion is changed in a later commit [TEST-103]", async () => {
+    const store = await modelStore();
+    const git = (...args: string[]) => {
+      const result = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: store.root, encoding: "utf8" });
+      expect(result.status, result.stderr).toBe(0);
+      return result.stdout.trim();
+    };
+    git("init", "--quiet", "--initial-branch=main");
+    git("add", "product-events");
+    git("commit", "--quiet", "-m", "model");
+    const resultCommit = git("rev-parse", "HEAD");
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "passed"]], { commit: resultCommit });
+
+    // AC-001's text changes in the next commit, after the tests ran.
+    await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 changed", occurredAt: "2026-06-03T09:00:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
+    git("add", "product-events");
+    git("commit", "--quiet", "-m", "change AC-001");
+
+    const validation = await validateEvents(store.eventsRoot);
+    const facts = createGitFacts(store.root);
+    const results = projectTestResults({
+      read: await readTestEvents(store.testEventsDir),
+      state: replayEvents(validation.events),
+      productEvents: validation.events,
+      repoRoot: store.root,
+      git: facts,
+    });
+
+    expect(facts.commitsBetween(resultCommit, facts.headCommit() ?? "")).toBe(1);
+    expect(results.tests.get("TEST-001")?.stale).toBe(true);
+    expect(results.tests.get("TEST-003")?.stale).toBe(false);
+    expect(results.acceptanceCriteria.get("AC-001")).toMatchObject({ status: "not_verified", stale: true });
+  });
+
+  it("keeps a passing acceptance criterion with a flaky result passing and flags it flaky [TEST-104]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed", { flaky: true }], ["TEST-002", "passed"], ["TEST-003", "passed"]]);
+
+    const results = await project(store);
+    expect(results.acceptanceCriteria.get("AC-001")).toEqual({ status: "passing", flaky: true, stale: false });
+    expect(results.acceptanceCriteria.get("AC-002")).toEqual({ status: "passing", flaky: false, stale: false });
+  });
+
+  it("counts a requirement's and a feature's acceptance criteria by state instead of a percentage [TEST-105]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "failed"]]);
+
+    const results = await project(store);
+    expect(results.requirements.get("REQ-001")).toEqual({ passing: 1, failing: 1, notVerified: 0, noTest: 1 });
+    expect(results.requirements.get("REQ-002")).toEqual({ passing: 0, failing: 0, notVerified: 1, noTest: 0 });
+    expect(results.features.get("FEAT-001")).toEqual({ passing: 1, failing: 1, notVerified: 1, noTest: 1 });
+  });
+});

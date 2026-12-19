@@ -1,0 +1,17 @@
+id: EVT-20261219-0301
+type: TestCreated
+occurred_at: 2026-12-19T17:51:28.205Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-105
+        expected_revision: 1
+payload:
+  test_id: TEST-101
+  acceptance_criterion_id: AC-105
+  description: Roll up an acceptance criterion without tests; it is reported as no
+    test, distinct from one whose tests have not run.
