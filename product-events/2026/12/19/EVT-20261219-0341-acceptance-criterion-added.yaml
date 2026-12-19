@@ -1,0 +1,17 @@
+id: EVT-20261219-0341
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:54:40.011Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-052
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-129
+  requirement_id: REQ-052
+  text: Given a feature, when set-feature-status is run with status verified, then
+    the command fails with an explanation and no event is written.

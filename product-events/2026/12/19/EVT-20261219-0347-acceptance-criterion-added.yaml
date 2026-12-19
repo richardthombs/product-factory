@@ -1,0 +1,17 @@
+id: EVT-20261219-0347
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:54:41.473Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-053
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-134
+  requirement_id: REQ-053
+  text: Given test results, when npm run test-results is run, then it reports how
+    many implemented features are verified.

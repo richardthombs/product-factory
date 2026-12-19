@@ -1,0 +1,17 @@
+id: EVT-20261219-0340
+type: RequirementAdded
+occurred_at: 2026-12-19T19:54:40.011Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-011
+        expected_revision: 2
+payload:
+  requirement_id: REQ-052
+  feature_id: FEAT-011
+  description: The system shall record feature statuses only up to implemented;
+    verified is not a recorded status but is derived from test results.

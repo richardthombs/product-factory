@@ -101,7 +101,17 @@ capabilities:
                 text: Given an existing capability, when the set-capability-status helper is run with a new status, then the system records a CapabilityStatusChanged event and projects the updated capability readiness state.
             description: The system shall record capability and feature status changes and project the resulting readiness metadata.
             requirement_id: REQ-011
-        status: active
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-129
+                tests: []
+                text: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written.
+              - acceptance_criterion_id: AC-130
+                tests: []
+                text: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported.
+            description: The system shall record feature statuses only up to implemented; verified is not a recorded status but is derived from test results.
+            requirement_id: REQ-052
+        status: evolving
+        status_reason: Verified becomes a status derived from test results instead of a recorded one.
       - feature_id: FEAT-014
         feature_name: Change existing feature descriptions
         requirements:
@@ -550,8 +560,20 @@ capabilities:
                 text: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids.
             description: The review UI shall never show a missing result as a pass or a failure.
             requirement_id: REQ-049
-        status: implemented
-        status_reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-135
+                tests: []
+                text: Given a verified feature, when it is shown in the review UI, then its status pill reads Verified with a tooltip saying it is implemented and all of its acceptance criteria are passing, and its details also show its recorded status, Implemented.
+              - acceptance_criterion_id: AC-136
+                tests: []
+                text: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented.
+              - acceptance_criterion_id: AC-137
+                tests: []
+                text: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label.
+            description: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
+            requirement_id: REQ-054
+        status: evolving
+        status_reason: Verified becomes a status derived from test results instead of a recorded one.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -763,8 +785,23 @@ capabilities:
                 text: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage.
             description: The system shall roll test results up to acceptance criteria, requirements and features.
             requirement_id: REQ-046
-        status: implemented
-        status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-131
+                tests: []
+                text: Given an implemented feature whose acceptance criteria are all passing, when results are projected, then the feature is verified, and flagged flaky if any of those results were flaky passes.
+              - acceptance_criterion_id: AC-132
+                tests: []
+                text: Given an implemented feature with an acceptance criterion that is failing, not yet verified or has no test linked, or with no acceptance criteria, when results are projected, then the feature is not verified.
+              - acceptance_criterion_id: AC-133
+                tests: []
+                text: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified.
+              - acceptance_criterion_id: AC-134
+                tests: []
+                text: Given test results, when npm run test-results is run, then it reports how many implemented features are verified.
+            description: The system shall derive that a feature is verified when its recorded status is implemented, it has at least one acceptance criterion, and every one of its acceptance criteria is passing.
+            requirement_id: REQ-053
+        status: evolving
+        status_reason: Verified becomes a status derived from test results instead of a recorded one.
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -802,7 +839,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 465
-  last_event_id: EVT-20261219-0339
-  last_occurred_at: 2026-12-19T19:20:44.966Z
+  event_count: 480
+  last_event_id: EVT-20261219-0354
+  last_occurred_at: 2026-12-19T19:54:46.810Z
   test_count: 121

@@ -1,0 +1,18 @@
+id: EVT-20261219-0343
+type: RequirementAdded
+occurred_at: 2026-12-19T19:54:41.473Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 6
+payload:
+  requirement_id: REQ-053
+  feature_id: FEAT-025
+  description: The system shall derive that a feature is verified when its
+    recorded status is implemented, it has at least one acceptance criterion,
+    and every one of its acceptance criteria is passing.

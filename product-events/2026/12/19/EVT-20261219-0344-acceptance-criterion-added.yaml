@@ -1,0 +1,18 @@
+id: EVT-20261219-0344
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:54:41.473Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-053
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-131
+  requirement_id: REQ-053
+  text: Given an implemented feature whose acceptance criteria are all passing,
+    when results are projected, then the feature is verified, and flagged flaky
+    if any of those results were flaky passes.

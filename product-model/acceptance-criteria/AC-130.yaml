@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-130
+last_event_id: EVT-20261219-0342
+requirement_id: REQ-052
+revision: 1
+tests: []
+text: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported.

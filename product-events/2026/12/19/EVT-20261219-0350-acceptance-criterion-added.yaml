@@ -1,0 +1,17 @@
+id: EVT-20261219-0350
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:54:42.732Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-054
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-136
+  requirement_id: REQ-054
+  text: Given an implemented feature that is not verified, when it is shown in the
+    review UI, then its status pill reads Implemented.

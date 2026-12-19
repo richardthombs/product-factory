@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-129
+last_event_id: EVT-20261219-0341
+requirement_id: REQ-052
+revision: 1
+tests: []
+text: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written.

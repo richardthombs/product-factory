@@ -1,0 +1,18 @@
+id: EVT-20261219-0346
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:54:41.473Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-053
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-133
+  requirement_id: REQ-053
+  text: Given a feature with a recorded status other than implemented, such as
+    evolving, whose acceptance criteria are all passing, when results are
+    projected, then the feature is not verified.

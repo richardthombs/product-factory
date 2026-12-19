@@ -46,7 +46,8 @@ features:
     status: active
   - capability_id: CAP-001
     feature_id: FEAT-011
-    status: active
+    status: evolving
+    status_reason: Verified becomes a status derived from test results instead of a recorded one.
   - capability_id: CAP-002
     feature_id: FEAT-012
     status: active
@@ -98,8 +99,8 @@ features:
     status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
   - capability_id: CAP-004
     feature_id: FEAT-025
-    status: implemented
-    status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
+    status: evolving
+    status_reason: Verified becomes a status derived from test results instead of a recorded one.
   - capability_id: CAP-004
     deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
     feature_id: FEAT-026
@@ -107,8 +108,8 @@ features:
     status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
   - capability_id: CAP-003
     feature_id: FEAT-027
-    status: implemented
-    status_reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
+    status: evolving
+    status_reason: Verified becomes a status derived from test results instead of a recorded one.
   - capability_id: CAP-004
     feature_id: FEAT-028
     status: defining

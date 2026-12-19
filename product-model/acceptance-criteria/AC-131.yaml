@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-131
+last_event_id: EVT-20261219-0344
+requirement_id: REQ-053
+revision: 1
+tests: []
+text: Given an implemented feature whose acceptance criteria are all passing, when results are projected, then the feature is verified, and flagged flaky if any of those results were flaky passes.

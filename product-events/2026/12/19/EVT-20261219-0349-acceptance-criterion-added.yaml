@@ -1,0 +1,19 @@
+id: EVT-20261219-0349
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:54:42.732Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-054
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-135
+  requirement_id: REQ-054
+  text: Given a verified feature, when it is shown in the review UI, then its
+    status pill reads Verified with a tooltip saying it is implemented and all
+    of its acceptance criteria are passing, and its details also show its
+    recorded status, Implemented.

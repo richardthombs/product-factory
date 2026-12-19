@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 4
 - Features: 28
-- Requirements: 51
-- Acceptance Criteria: 128
+- Requirements: 54
+- Acceptance Criteria: 137
 - Tests: 121
-- Projected from events: 465
-- Last event: EVT-20261219-0339 @ 2026-12-19T19:20:44.966Z
+- Projected from events: 480
+- Last event: EVT-20261219-0354 @ 2026-12-19T19:54:46.810Z
 
 # Capabilities
 
@@ -86,9 +86,11 @@ Requirements:
     - **AC-014**: Given an existing feature and a target capability, when the move-feature helper is run, then the system records a FeatureMovedToCapability event and projects the feature under the target capability. `TEST-015`.
     - **AC-015**: Given an existing feature, when the deprecate-feature helper is run with a reason, then the system records a FeatureDeprecated event and projects the feature as deprecated with its deprecation reason. `TEST-016`.
 
-### FEAT-011 — Track capability and feature readiness
+### FEAT-011 — Track capability and feature readiness (evolving)
 
 Represents capability and feature status transitions for planning and delivery workflow.
+Status reason: Verified becomes a status derived from test results instead of a recorded one.
+
 
 Requirements:
 
@@ -96,6 +98,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-016**: Given an existing feature, when the set-feature-status helper is run with a new status, then the system records a FeatureStatusChanged event and projects the updated feature readiness state. `TEST-017`.
     - **AC-017**: Given an existing capability, when the set-capability-status helper is run with a new status, then the system records a CapabilityStatusChanged event and projects the updated capability readiness state. `TEST-018`.
+
+- **REQ-052**: The system shall record feature statuses only up to implemented; verified is not a recorded status but is derived from test results.
+  - Acceptance criteria:
+    - **AC-129**: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written.
+    - **AC-130**: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported.
 
 ### FEAT-014 — Change existing feature descriptions
 
@@ -336,10 +343,10 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (implemented)
+### FEAT-027 — Show test results in the review UI (evolving)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
+Status reason: Verified becomes a status derived from test results instead of a recorded one.
 
 
 Requirements:
@@ -361,6 +368,12 @@ Requirements:
     - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting. `TEST-117`.
     - **AC-120**: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage. `TEST-118`.
     - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids. `TEST-119`.
+
+- **REQ-054**: The review UI shall show an implemented feature whose acceptance criteria are all passing as Verified.
+  - Acceptance criteria:
+    - **AC-135**: Given a verified feature, when it is shown in the review UI, then its status pill reads Verified with a tooltip saying it is implemented and all of its acceptance criteria are passing, and its details also show its recorded status, Implemented.
+    - **AC-136**: Given an implemented feature that is not verified, when it is shown in the review UI, then its status pill reads Implemented.
+    - **AC-137**: Given a verified feature with a flaky test result, when it is shown in the review UI, then it shows Verified together with a Flaky label.
 
 ## CAP-004 — Verify product behaviour with test results (partially_delivered)
 
@@ -456,10 +469,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (implemented)
+### FEAT-025 — Project test results (evolving)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
+Status reason: Verified becomes a status derived from test results instead of a recorded one.
 
 
 Requirements:
@@ -488,6 +501,13 @@ Requirements:
     - **AC-106**: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified. `TEST-102`, `TEST-103`.
     - **AC-107**: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky. `TEST-104`.
     - **AC-108**: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage. `TEST-105`.
+
+- **REQ-053**: The system shall derive that a feature is verified when its recorded status is implemented, it has at least one acceptance criterion, and every one of its acceptance criteria is passing.
+  - Acceptance criteria:
+    - **AC-131**: Given an implemented feature whose acceptance criteria are all passing, when results are projected, then the feature is verified, and flagged flaky if any of those results were flaky passes.
+    - **AC-132**: Given an implemented feature with an acceptance criterion that is failing, not yet verified or has no test linked, or with no acceptance criteria, when results are projected, then the feature is not verified.
+    - **AC-133**: Given a feature with a recorded status other than implemented, such as evolving, whose acceptance criteria are all passing, when results are projected, then the feature is not verified.
+    - **AC-134**: Given test results, when npm run test-results is run, then it reports how many implemented features are verified.
 
 ### FEAT-026 — Compact old test runs (deprecated)
 
