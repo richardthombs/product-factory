@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 85
 - Acceptance Criteria: 216
 - Tests: 245
-- Projected from events: 818
-- Last event: EVT-20261219-0692 @ 2026-12-19T23:05:48.813Z
+- Projected from events: 821
+- Last event: EVT-20261219-0695 @ 2026-12-19T23:24:16.840Z
 
 # Capabilities
 
@@ -591,10 +591,10 @@ Requirements:
     - **AC-127**: Given an NUnit test with a [Retry] attribute that passes only after failing, when it runs, then its test_finished event has status passed and is flagged flaky.
     - **AC-128**: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.
 
-### FEAT-035 — Record the platform of test runs (defining)
+### FEAT-035 — Record the platform of test runs (implemented)
 
 Records which operating system, processor architecture and runtime each test run used, and works out each test's status from its latest result on every platform.
-Status reason: Specified for platform-aware and imported test results; not yet reviewed.
+Status reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
 
 
 Requirements:
@@ -611,10 +611,10 @@ Requirements:
     - **AC-198**: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name. `TEST-227`.
     - **AC-199**: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown. `TEST-228`.
 
-### FEAT-036 — Expect test results from configured platforms (defining)
+### FEAT-036 — Expect test results from configured platforms (implemented)
 
 Lets a repository list the platforms it expects test results from, and labels tests that have no result from one of them.
-Status reason: Specified for platform-aware and imported test results; not yet reviewed.
+Status reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
 
 
 Requirements:
@@ -626,10 +626,10 @@ Requirements:
     - **AC-202**: Given no expected platforms in the configuration, when test status is derived, then no test is labelled as not run on a platform. `TEST-231`.
     - **AC-203**: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label. `TEST-232`.
 
-### FEAT-037 — Import test results from other sources (defining)
+### FEAT-037 — Import test results from other sources (implemented)
 
 Copies test runs from optional, configured sources, such as a shared folder or GitHub Actions artifacts, into the local test-events folder so they count alongside local runs.
-Status reason: Specified for platform-aware and imported test results; not yet reviewed.
+Status reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
 
 
 Requirements:

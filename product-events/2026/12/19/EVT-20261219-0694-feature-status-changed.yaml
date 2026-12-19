@@ -1,0 +1,16 @@
+id: EVT-20261219-0694
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T23:24:14.125Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-036
+        expected_revision: 3
+payload:
+  feature_id: FEAT-036
+  status: implemented
+  reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.

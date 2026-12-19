@@ -4,12 +4,12 @@
 capability_id: CAP-004
 description: Copies test runs from optional, configured sources, such as a shared folder or GitHub Actions artifacts, into the local test-events folder so they count alongside local runs.
 id: FEAT-037
-last_event_id: EVT-20261219-0659
+last_event_id: EVT-20261219-0695
 name: Import test results from other sources
 requirement_ids:
   - REQ-083
   - REQ-084
   - REQ-085
-revision: 5
-status: defining
-status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+revision: 6
+status: implemented
+status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.

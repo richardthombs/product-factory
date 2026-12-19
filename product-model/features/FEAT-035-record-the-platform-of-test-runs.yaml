@@ -4,11 +4,11 @@
 capability_id: CAP-004
 description: Records which operating system, processor architecture and runtime each test run used, and works out each test's status from its latest result on every platform.
 id: FEAT-035
-last_event_id: EVT-20261219-0633
+last_event_id: EVT-20261219-0693
 name: Record the platform of test runs
 requirement_ids:
   - REQ-079
   - REQ-080
-revision: 4
-status: defining
-status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+revision: 5
+status: implemented
+status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.

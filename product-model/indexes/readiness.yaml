@@ -156,15 +156,15 @@ features:
     status_reason: Specified for packaging Product Factory; not yet reviewed.
   - capability_id: CAP-004
     feature_id: FEAT-035
-    status: defining
-    status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+    status: implemented
+    status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
   - capability_id: CAP-004
     feature_id: FEAT-036
-    status: defining
-    status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+    status: implemented
+    status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
   - capability_id: CAP-004
     feature_id: FEAT-037
-    status: defining
-    status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+    status: implemented
+    status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
 implementation_ready_features: []
 product_id: PROD-001

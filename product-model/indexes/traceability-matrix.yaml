@@ -969,8 +969,8 @@ capabilities:
                 text: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown.
             description: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
             requirement_id: REQ-080
-        status: defining
-        status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+        status: implemented
+        status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
       - feature_id: FEAT-036
         feature_name: Expect test results from configured platforms
         requirements:
@@ -993,8 +993,8 @@ capabilities:
                 text: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label.
             description: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
             requirement_id: REQ-081
-        status: defining
-        status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+        status: implemented
+        status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
       - feature_id: FEAT-037
         feature_name: Import test results from other sources
         requirements:
@@ -1047,8 +1047,8 @@ capabilities:
                 text: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
             description: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
             requirement_id: REQ-085
-        status: defining
-        status_reason: Specified for platform-aware and imported test results; not yet reviewed.
+        status: implemented
+        status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
   - capability_id: CAP-005
     capability_name: Use Product Factory in other repositories
     features:
@@ -1354,7 +1354,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 818
-  last_event_id: EVT-20261219-0692
-  last_occurred_at: 2026-12-19T23:05:48.813Z
+  event_count: 821
+  last_event_id: EVT-20261219-0695
+  last_occurred_at: 2026-12-19T23:24:16.840Z
   test_count: 245
