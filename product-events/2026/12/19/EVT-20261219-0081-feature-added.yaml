@@ -1,0 +1,18 @@
+id: EVT-20261219-0081
+type: FeatureAdded
+occurred_at: 2026-12-19T15:28:07.632Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-002
+        expected_revision: 8
+payload:
+  feature_id: FEAT-019
+  capability_id: CAP-002
+  name: Order product events deterministically
+  description: Gives every product event a timestamp and a position in replay
+    order that do not depend on clock skew, command timing or time zones.

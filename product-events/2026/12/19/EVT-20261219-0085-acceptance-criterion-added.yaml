@@ -1,0 +1,18 @@
+id: EVT-20261219-0085
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:11.632Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-031
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-062
+  requirement_id: REQ-031
+  text: Given events just written by create-feature, create-requirement or
+    create-test, when another command immediately changes an entity they
+    created, then the change succeeds.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0095
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T15:28:58.380Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-019
+        expected_revision: 4
+payload:
+  feature_id: FEAT-019
+  status: implementation_ready
+  reason: "Ordering behaviour agreed: consistent command timestamps, numeric
+    sequence ordering and UTC-only timestamps."

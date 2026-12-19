@@ -1,0 +1,19 @@
+id: EVT-20261219-0088
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:34.872Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-032
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-064
+  requirement_id: REQ-032
+  text: Given two events on the same day with the same timestamp whose sequence
+    numbers have different numbers of digits, such as EVT-20260601-9999 and
+    EVT-20260601-10000, when they are replayed, then the event with the lower
+    sequence number is applied first.

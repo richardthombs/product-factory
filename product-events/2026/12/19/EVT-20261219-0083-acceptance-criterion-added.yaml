@@ -1,0 +1,18 @@
+id: EVT-20261219-0083
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:09.632Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-031
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-060
+  requirement_id: REQ-031
+  text: Given a command that writes several events, when it runs without an
+    explicit occurred-at value, then all of its events share one UTC timestamp
+    and replay in the order of their sequence numbers.

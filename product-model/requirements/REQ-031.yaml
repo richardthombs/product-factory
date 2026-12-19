@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-060
+  - AC-061
+  - AC-062
+  - AC-063
+description: The system shall timestamp events written by product-tools commands so that they are never ordered before existing history.
+feature_id: FEAT-019
+id: REQ-031
+last_event_id: EVT-20261219-0086
+revision: 5

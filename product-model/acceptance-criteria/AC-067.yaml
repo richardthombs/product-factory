@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-067
+last_event_id: EVT-20261219-0092
+requirement_id: REQ-033
+revision: 1
+tests: []
+text: Given an occurred-at option that is not a UTC timestamp ending in Z, when any product-tools command is run with it, then the command fails without writing any events.

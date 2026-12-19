@@ -1,0 +1,18 @@
+id: EVT-20261219-0089
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:35.872Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-032
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-065
+  requirement_id: REQ-032
+  text: Given events whose ids are not in the same order as their timestamps, when
+    they are validated or projected, then they are replayed in timestamp order
+    regardless of their file names or ids.

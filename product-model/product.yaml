@@ -6,15 +6,15 @@ capability_ids:
   - CAP-002
   - CAP-003
 counts:
-  acceptance_criteria: 59
+  acceptance_criteria: 68
   capabilities: 3
-  events: 206
-  features: 18
-  requirements: 30
+  events: 221
+  features: 19
+  requirements: 34
   tests: 61
 description: Event-sourced product knowledge system for agent-driven software delivery.
 id: PROD-001
 name: Product Factory
 projection:
-  last_event_id: EVT-20261219-0080
-  last_occurred_at: 2026-12-19T14:51:31.178Z
+  last_event_id: EVT-20261219-0095
+  last_occurred_at: 2026-12-19T15:28:58.380Z

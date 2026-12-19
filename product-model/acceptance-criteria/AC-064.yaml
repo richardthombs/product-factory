@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-064
+last_event_id: EVT-20261219-0088
+requirement_id: REQ-032
+revision: 1
+tests: []
+text: Given two events on the same day with the same timestamp whose sequence numbers have different numbers of digits, such as EVT-20260601-9999 and EVT-20260601-10000, when they are replayed, then the event with the lower sequence number is applied first.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0087
+type: RequirementAdded
+occurred_at: 2026-12-19T15:28:33.872Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-019
+        expected_revision: 2
+payload:
+  requirement_id: REQ-032
+  feature_id: FEAT-019
+  description: The system shall replay product events ordered by occurred_at as a
+    point in time and then by event id, comparing sequence numbers numerically,
+    wherever events are validated, projected, compared or reconciled.

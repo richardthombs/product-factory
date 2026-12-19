@@ -1,0 +1,17 @@
+id: EVT-20261219-0086
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:12.632Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-031
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-063
+  requirement_id: REQ-031
+  text: Given an explicit UTC occurred-at value, when a command writes events,
+    then every event it writes uses that timestamp unchanged.

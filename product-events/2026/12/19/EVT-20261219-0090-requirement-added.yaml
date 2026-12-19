@@ -1,0 +1,17 @@
+id: EVT-20261219-0090
+type: RequirementAdded
+occurred_at: 2026-12-19T15:28:42.303Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-019
+        expected_revision: 3
+payload:
+  requirement_id: REQ-033
+  feature_id: FEAT-019
+  description: The system shall accept only UTC timestamps, written with a
+    trailing Z, as occurred_at values.

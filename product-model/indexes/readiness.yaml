@@ -67,5 +67,10 @@ features:
     feature_id: FEAT-018
     status: defining
     status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
-implementation_ready_features: []
+  - capability_id: CAP-002
+    feature_id: FEAT-019
+    status: implementation_ready
+    status_reason: "Ordering behaviour agreed: consistent command timestamps, numeric sequence ordering and UTC-only timestamps."
+implementation_ready_features:
+  - FEAT-019
 product_id: PROD-001

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-064
+  - AC-065
+description: The system shall replay product events ordered by occurred_at as a point in time and then by event id, comparing sequence numbers numerically, wherever events are validated, projected, compared or reconciled.
+feature_id: FEAT-019
+id: REQ-032
+last_event_id: EVT-20261219-0089
+revision: 3

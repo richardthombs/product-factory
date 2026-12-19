@@ -1,0 +1,18 @@
+id: EVT-20261219-0094
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:51.396Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-034
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-068
+  requirement_id: REQ-034
+  text: Given a branch-only event dated earlier than an accepted base-branch
+    event, when reconcile-events is run, then the base-branch event is applied
+    before the branch-only event.

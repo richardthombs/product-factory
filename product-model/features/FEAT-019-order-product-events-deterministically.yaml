@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-002
+description: Gives every product event a timestamp and a position in replay order that do not depend on clock skew, command timing or time zones.
+id: FEAT-019
+last_event_id: EVT-20261219-0095
+name: Order product events deterministically
+requirement_ids:
+  - REQ-031
+  - REQ-032
+  - REQ-033
+revision: 5
+status: implementation_ready
+status_reason: "Ordering behaviour agreed: consistent command timestamps, numeric sequence ordering and UTC-only timestamps."

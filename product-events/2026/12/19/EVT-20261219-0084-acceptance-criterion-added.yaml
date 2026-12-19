@@ -1,0 +1,18 @@
+id: EVT-20261219-0084
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:10.632Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-031
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-061
+  requirement_id: REQ-031
+  text: Given the latest event in the store is dated later than the current time,
+    when a command writes an event without an explicit occurred-at value, then
+    the new event is dated no earlier than that latest event.

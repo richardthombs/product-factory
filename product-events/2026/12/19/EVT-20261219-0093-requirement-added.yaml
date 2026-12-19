@@ -1,0 +1,18 @@
+id: EVT-20261219-0093
+type: RequirementAdded
+occurred_at: 2026-12-19T15:28:50.396Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-015
+        expected_revision: 3
+payload:
+  requirement_id: REQ-034
+  feature_id: FEAT-015
+  description: The system shall reconcile a branch by replaying every accepted
+    base-branch event first and then applying the branch-only events, in replay
+    order, on top of that state.

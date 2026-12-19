@@ -1,0 +1,18 @@
+id: EVT-20261219-0091
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:43.303Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-033
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-066
+  requirement_id: REQ-033
+  text: Given an event file whose occurred_at has a time zone offset other than Z
+    or has no time zone, when validate-events is run, then it reports a
+    validation error for that event.

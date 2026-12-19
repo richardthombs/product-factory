@@ -1,0 +1,17 @@
+id: EVT-20261219-0082
+type: RequirementAdded
+occurred_at: 2026-12-19T15:28:08.632Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-019
+        expected_revision: 1
+payload:
+  requirement_id: REQ-031
+  feature_id: FEAT-019
+  description: The system shall timestamp events written by product-tools commands
+    so that they are never ordered before existing history.

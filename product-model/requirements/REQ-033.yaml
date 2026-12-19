@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-066
+  - AC-067
+description: The system shall accept only UTC timestamps, written with a trailing Z, as occurred_at values.
+feature_id: FEAT-019
+id: REQ-033
+last_event_id: EVT-20261219-0092
+revision: 3

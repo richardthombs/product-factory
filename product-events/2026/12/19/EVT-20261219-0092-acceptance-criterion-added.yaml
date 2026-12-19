@@ -1,0 +1,18 @@
+id: EVT-20261219-0092
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T15:28:44.303Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-033
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-067
+  requirement_id: REQ-033
+  text: Given an occurred-at option that is not a UTC timestamp ending in Z, when
+    any product-tools command is run with it, then the command fails without
+    writing any events.
