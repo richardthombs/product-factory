@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-143
+description: Roll up a feature with tested acceptance criteria plus an untested requirement; the feature, capability and product are Partial coverage until a test is incomplete or fails, which then rank above it.
+id: TEST-136
+last_event_id: EVT-20261219-0438
+revision: 1

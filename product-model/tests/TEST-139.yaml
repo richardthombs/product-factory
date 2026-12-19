@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-145
+description: Show an acceptance criterion with no tests; its No tests pill uses the same red as Failed.
+id: TEST-139
+last_event_id: EVT-20261219-0441
+revision: 1

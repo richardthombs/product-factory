@@ -1,0 +1,17 @@
+id: EVT-20261219-0441
+type: TestCreated
+occurred_at: 2026-12-19T21:02:35.778Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-145
+        expected_revision: 1
+payload:
+  test_id: TEST-139
+  acceptance_criterion_id: AC-145
+  description: Show an acceptance criterion with no tests; its No tests pill uses
+    the same red as Failed.

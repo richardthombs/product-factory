@@ -2,9 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-105
-last_event_id: EVT-20261219-0431
+last_event_id: EVT-20261219-0439
 requirement_id: REQ-046
-revision: 4
+revision: 5
 tests:
   - TEST-101
+  - TEST-137
 text: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests, even when it has children.

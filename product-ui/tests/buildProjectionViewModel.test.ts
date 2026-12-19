@@ -100,9 +100,10 @@ describe("buildProjectionViewModel", () => {
     expect(tested.tests[0].testStatus).toEqual({ status: "never_run", ...noLabels });
     expect(tested.testStatus).toEqual({ status: "never_run", ...noLabels });
     expect(untested.testStatus).toEqual({ status: "no_tests", ...noLabels });
-    expect(requirement.testStatus).toEqual({ status: "no_tests", ...noLabels });
+    // AC-001 has a test, AC-002 has none.
+    expect(requirement.testStatus).toEqual({ status: "partial_coverage", ...noLabels });
     expect(requirement.testStatusCounts).toEqual({ passed: 0, failed: 0, incomplete: 0, never_run: 1, no_tests: 1 });
-    expect(model.product.testStatus.status).toBe("no_tests");
+    expect(model.product.testStatus.status).toBe("partial_coverage");
     expect(model.testResults).toMatchObject({ received: false, runCount: 0, orphans: [] });
   });
 
@@ -219,6 +220,7 @@ function expectChangelogsMatchRevisions(model: ProjectionViewModel): void {
   visit(model.product);
   expect(checked).toBeGreaterThan(1);
 }
+
 
 
 

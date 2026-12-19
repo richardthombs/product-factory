@@ -94,9 +94,11 @@ export type TestResultsView = {
 /**
  * Every node in the product tree has a test status, worked out from the tests
  * beneath it and never recorded. A test's comes from its last result; every
- * other node takes the worst of its children's, in the order listed here.
+ * other node takes the worst of its children's. No tests means exactly zero
+ * tests beneath the node; Partial coverage means some tests, but at least one
+ * acceptance criterion without any.
  */
-export const TEST_STATUSES = ["failed", "incomplete", "no_tests", "never_run", "passed"] as const;
+export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_tests", "never_run", "passed"] as const;
 export type TestStatus = (typeof TEST_STATUSES)[number];
 
 export type NodeTestStatusView = {
@@ -109,7 +111,7 @@ export type NodeTestStatusView = {
 };
 
 /** How many acceptance criteria beneath a node have each test status. Deliberately not a percentage. */
-export type TestStatusCountsView = Record<TestStatus, number>;
+export type TestStatusCountsView = Record<Exclude<TestStatus, "partial_coverage">, number>;
 
 export type OrphanResultView = {
   /** A TEST id that test code reported but the product model does not contain. */

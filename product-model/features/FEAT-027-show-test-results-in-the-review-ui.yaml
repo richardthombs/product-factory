@@ -4,7 +4,7 @@
 capability_id: CAP-003
 description: Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
 id: FEAT-027
-last_event_id: EVT-20261219-0435
+last_event_id: EVT-20261219-0446
 name: Show test results in the review UI
 requirement_ids:
   - REQ-048
@@ -12,6 +12,6 @@ requirement_ids:
   - REQ-054
   - REQ-056
   - REQ-058
-revision: 15
-status: evolving
-status_reason: Distinguishing No tests from Partial coverage.
+revision: 16
+status: implemented
+status_reason: No tests and Partial coverage are distinguished.

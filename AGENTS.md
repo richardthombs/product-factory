@@ -563,7 +563,7 @@ metadata:
         expected_last_entity_event_id: EVT-20260601-0030  # optional
 ```
 
-Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `evolving`, `deprecated`. Recorded statuses stop at `implemented`; `verified` cannot be recorded. Instead, every node has a test status (Failed, Incomplete, No tests, Never run or Passed), worked out from the tests beneath it and shown after its recorded status, so a fully tested feature shows `Implemented` `Passed`. Recorded and test statuses are never combined into one badge.
+Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `evolving`, `deprecated`. Recorded statuses stop at `implemented`; `verified` cannot be recorded. Instead, every node has a test status (Failed, Incomplete, Partial coverage, No tests, Never run or Passed; No tests means exactly zero tests beneath it, Partial coverage means some tests but at least one acceptance criterion without any), worked out from the tests beneath it and shown after its recorded status, so a fully tested feature shows `Implemented` `Passed`. Recorded and test statuses are never combined into one badge.
 
 Capability statuses: `active`, `proposed`, `shaping`, `scoped`, `partially_delivered`, `delivered`, `evolving`, `deprecated`.
 

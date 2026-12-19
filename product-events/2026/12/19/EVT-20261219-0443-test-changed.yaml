@@ -1,0 +1,17 @@
+id: EVT-20261219-0443
+type: TestChanged
+occurred_at: 2026-12-19T21:02:49.001Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-100
+        expected_revision: 2
+payload:
+  test_id: TEST-100
+  description: Roll up a model through several runs; each node takes the worst
+    status beneath it, with Partial coverage above Never run, Incomplete above
+    Partial coverage and Failed above all.

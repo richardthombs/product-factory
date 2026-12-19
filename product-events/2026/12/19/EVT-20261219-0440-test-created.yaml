@@ -1,0 +1,17 @@
+id: EVT-20261219-0440
+type: TestCreated
+occurred_at: 2026-12-19T21:02:33.905Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-144
+        expected_revision: 1
+payload:
+  test_id: TEST-138
+  acceptance_criterion_id: AC-144
+  description: Roll up acceptance criteria with all, some and none of their tests
+    run; none is Partial coverage, and counts never include it.

@@ -1,0 +1,16 @@
+id: EVT-20261219-0444
+type: TestChanged
+occurred_at: 2026-12-19T21:02:50.623Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-116
+        expected_revision: 2
+payload:
+  test_id: TEST-116
+  description: Show an acceptance criterion and a requirement with no tests; both
+    read No tests, with explanations different from Never run.

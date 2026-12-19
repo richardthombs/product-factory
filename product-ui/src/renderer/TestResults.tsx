@@ -28,6 +28,7 @@ export const TEST_STATUS_LABELS: Record<TestStatus, string> = {
   failed: "Failed",
   incomplete: "Incomplete",
   never_run: "Never run",
+  partial_coverage: "Partial coverage",
   no_tests: "No tests",
 };
 
@@ -36,7 +37,8 @@ export const GROUP_TEST_STATUS_DESCRIPTIONS: Record<TestStatus, string> = {
   passed: "Every test beneath this passed the last time it ran.",
   failed: "At least one test beneath this failed the last time it ran.",
   incomplete: "No test beneath this failed, but at least one started and never finished.",
-  no_tests: UNTESTED_DESCRIPTION,
+  partial_coverage: "Some acceptance criteria beneath this have tests, but at least one has none, so it is not fully tested. None has failed.",
+  no_tests: "None of the acceptance criteria beneath this has a test yet.",
   never_run: "Tests exist beneath this, but at least one has never run or has only been skipped. None has failed.",
 };
 
@@ -51,8 +53,10 @@ const GROUP_LABEL_DESCRIPTIONS = {
 export function TestStatusPills({ testStatus, kind }: { testStatus: NodeTestStatusView; kind: EntityKind }) {
   const single = kind === "test";
   const description = single
-    ? TEST_RESULT_DESCRIPTIONS[testStatus.status === "no_tests" ? "never_run" : testStatus.status]
-    : GROUP_TEST_STATUS_DESCRIPTIONS[testStatus.status];
+    ? TEST_RESULT_DESCRIPTIONS[testStatus.status === "no_tests" || testStatus.status === "partial_coverage" ? "never_run" : testStatus.status]
+    : kind === "acceptance_criterion" && testStatus.status === "no_tests"
+      ? UNTESTED_DESCRIPTION
+      : GROUP_TEST_STATUS_DESCRIPTIONS[testStatus.status];
   const labels = (["stale", "flaky", "skipped", "running"] as const).filter((label) => testStatus[label]);
   return (
     <span className="pf-test-status">
@@ -200,7 +204,7 @@ function ResultFlags({ results, result, branch, now }: { results: TestResultsVie
 
 /** Counts of acceptance criteria by test status, worst first. Never a percentage. */
 export function TestStatusCounts({ counts }: { counts: TestStatusCountsView }) {
-  const order: TestStatus[] = ["passed", "failed", "incomplete", "never_run", "no_tests"];
+  const order: Array<keyof TestStatusCountsView> = ["passed", "failed", "incomplete", "never_run", "no_tests"];
   return (
     <span className="pf-counts" aria-label="Acceptance criteria by test status">
       {order.map((status, index) => (

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-118
-description: Show an acceptance criterion with no tests; it shows No tests, with an explanation different from Never run.
+description: Show an acceptance criterion and a requirement with no tests; both read No tests, with explanations different from Never run.
 id: TEST-116
-last_event_id: EVT-20261219-0402
-revision: 2
+last_event_id: EVT-20261219-0444
+revision: 3

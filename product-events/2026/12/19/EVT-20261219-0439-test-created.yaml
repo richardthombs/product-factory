@@ -1,0 +1,17 @@
+id: EVT-20261219-0439
+type: TestCreated
+occurred_at: 2026-12-19T21:02:32.317Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-105
+        expected_revision: 4
+payload:
+  test_id: TEST-137
+  acceptance_criterion_id: AC-105
+  description: Roll up a requirement and a feature that have acceptance criteria
+    but no tests; both are No tests, not Partial coverage.

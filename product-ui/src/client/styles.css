@@ -251,8 +251,9 @@ code {
   text-decoration: line-through;
 }
 
+/* Partial coverage: some tests, but gaps. */
 .pf-badge--untested,
-.pf-badge--test-status-no_tests {
+.pf-badge--test-status-partial_coverage {
   border-color: #d4a72c66;
   background: var(--pf-warning-bg);
   color: var(--pf-warning-text);
@@ -270,7 +271,8 @@ code {
 .pf-badge--result-failed,
 .pf-badge--result-incomplete,
 .pf-badge--test-status-failed,
-.pf-badge--test-status-incomplete {
+.pf-badge--test-status-incomplete,
+.pf-badge--test-status-no_tests {
   border-color: #ff818266;
   background: #ffebe9;
   color: #a40e26;

@@ -55,7 +55,8 @@ async function main(): Promise<void> {
   const byStatus = (status: string) => implemented.filter((feature) => feature.testStatus?.status === status).length;
   console.log(
     `- implemented features: ${byStatus("passed")} passed, ${byStatus("failed")} failed, ${byStatus("incomplete")} incomplete, ` +
-      `${byStatus("never_run")} never run, ${byStatus("no_tests")} with no tests, ${implemented.filter((feature) => feature.testStatus?.stale).length} stale`,
+      `${byStatus("never_run")} never run, ${byStatus("partial_coverage")} with partial coverage, ${byStatus("no_tests")} with no tests, ` +
+      `${implemented.filter((feature) => feature.testStatus?.stale).length} stale`,
   );
   for (const feature of implemented.filter((candidate) => candidate.testStatus?.status !== "passed")) {
     console.log(`- implemented but ${formatStatus(feature.testStatus?.status ?? "no_tests").toLowerCase()}: ${feature.id}`);

@@ -273,7 +273,7 @@ To see the latest results:
 npm run test-results
 ```
 
-This reads `test-events/` and works out each test's last result and last pass. Every node in the product tree then gets a **test status**, never recorded: a test's comes from its last result, and every other node takes the worst status beneath it, in the order Failed, Incomplete, No tests, Never run, Passed. Stale, Flaky, Skipped and Running are carried up as labels, and deprecated features and capabilities are left out. A result is stale when its acceptance criterion changed in a commit after the one the result came from. It also counts the features recorded as `implemented` by test status and lists any that are not Passed. `verified` is never a recorded status. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
+This reads `test-events/` and works out each test's last result and last pass. Every node in the product tree then gets a **test status**, never recorded: a test's comes from its last result, and every other node takes the worst status beneath it, in the order Failed, Incomplete, Partial coverage, Never run, Passed. A node with exactly zero tests beneath it is No tests; one with some tests but at least one acceptance criterion without any is Partial coverage. Stale, Flaky, Skipped and Running are carried up as labels, and deprecated features and capabilities are left out. A result is stale when its acceptance criterion changed in a commit after the one the result came from. It also counts the features recorded as `implemented` by test status and lists any that are not Passed. `verified` is never a recorded status. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
 
 ## Current scope
 

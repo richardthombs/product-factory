@@ -280,7 +280,7 @@ describe("test results projection", () => {
     expect(later).toMatchObject({ lastResult: { status: "incomplete", runId: "run-2" }, running: null });
   });
 
-  it("gives each node the worst test status beneath it: Failed, then Incomplete, then No tests, then Never run, then Passed [TEST-100]", async () => {
+  it("gives each node the worst test status beneath it: Failed, then Incomplete, then Partial coverage, then Never run, then Passed [TEST-100]", async () => {
     const store = await modelStore();
     // REQ-001: AC-001 (TEST-001, TEST-002), AC-002 (TEST-003), AC-003 (no tests). REQ-002: AC-004 (TEST-004).
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "passed"], ["TEST-004", "failed"]]);
@@ -290,14 +290,14 @@ describe("test results projection", () => {
     expect(statusOf(results, "AC-001")).toBe("never_run");
     expect(statusOf(results, "AC-002")).toBe("passed");
     expect(statusOf(results, "AC-004")).toBe("failed");
-    // No tests (AC-003) ranks above Never run (AC-001).
-    expect(statusOf(results, "REQ-001")).toBe("no_tests");
+    // AC-003 has no tests, so REQ-001 is Partial coverage, which ranks above Never run (AC-001).
+    expect(statusOf(results, "REQ-001")).toBe("partial_coverage");
     expect(statusOf(results, "REQ-002")).toBe("failed");
     for (const id of ["FEAT-001", "CAP-001", "PROD-001"]) {
       expect(statusOf(results, id), id).toBe("failed");
     }
 
-    // Incomplete ranks above No tests but below Failed.
+    // Incomplete ranks above Partial coverage but below Failed.
     writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-004", "started"]]);
     results = await project(store);
     expect(statusOf(results, "AC-004")).toBe("incomplete");
@@ -307,7 +307,7 @@ describe("test results projection", () => {
     results = await project(store);
     expect(statusOf(results, "AC-001")).toBe("passed");
     expect(statusOf(results, "REQ-002")).toBe("passed");
-    expect(statusOf(results, "FEAT-001")).toBe("no_tests");
+    expect(statusOf(results, "FEAT-001")).toBe("partial_coverage");
   });
 
   it("gives a node with no tests beneath it the status No tests [TEST-101]", async () => {
@@ -432,6 +432,46 @@ describe("test results projection", () => {
     expect(results.testStatusCounts.get("CAP-001")).toEqual({ passed: 4, failed: 0, incomplete: 0, never_run: 0, no_tests: 0 });
   });
 
+  it("gives nodes with some tests but an untested acceptance criterion Partial coverage, unless Failed or Incomplete ranks above it [TEST-136] [TEST-137]", async () => {
+    const store = await modelStore();
+    const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
+    // REQ-003 under FEAT-001 has no tests at all; FEAT-002 has no tests anywhere.
+    await createRequirement({ featureId: "FEAT-001", description: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:05:00.000Z", ...common });
+    await createFeature({ capabilityId: "CAP-001", name: "Untested", description: "No tests yet.", requirementDescription: "R4", acceptanceCriterionTexts: ["A6"], occurredAt: "2026-06-01T09:06:00.000Z", ...common });
+    await createTest({ acceptanceCriterionId: "AC-003", description: "S5", occurredAt: "2026-06-01T09:07:00.000Z", ...common });
+    const current = await refreshedStore(store);
+    writeRun(current.testEventsDir, "run-1", "2026-06-02T09:00:00Z", ["TEST-001", "TEST-002", "TEST-003", "TEST-004", "TEST-005"].map((id) => [id, "passed"]));
+
+    let results = await project(current);
+    expect(statusOf(results, "REQ-003")).toBe("no_tests");
+    expect(statusOf(results, "FEAT-002")).toBe("no_tests");
+    for (const id of ["FEAT-001", "CAP-001", "PROD-001"]) {
+      expect(statusOf(results, id), id).toBe("partial_coverage");
+    }
+
+    writeRun(current.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-004", "started"]]);
+    results = await project(current);
+    expect(statusOf(results, "FEAT-001")).toBe("incomplete");
+    writeRun(current.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-004", "failed"]]);
+    results = await project(current);
+    expect(statusOf(results, "FEAT-001")).toBe("failed");
+    expect(statusOf(results, "CAP-001")).toBe("failed");
+  });
+
+  it("never gives an acceptance criterion Partial coverage [TEST-138]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
+
+    const results = await project(store);
+    // AC-001 has one passed and one never-run test; AC-003 has none.
+    expect(statusOf(results, "AC-001")).toBe("never_run");
+    expect(statusOf(results, "AC-003")).toBe("no_tests");
+    for (const id of ["AC-001", "AC-002", "AC-003", "AC-004"]) {
+      expect(statusOf(results, id), id).not.toBe("partial_coverage");
+    }
+    expect(Object.keys(results.testStatusCounts.get("REQ-001") ?? {})).not.toContain("partial_coverage");
+  });
+
   describe("implemented features in npm run test-results", () => {
     const repoRoot = path.resolve(import.meta.dirname, "..", "..");
     const allTests = ["TEST-001", "TEST-002", "TEST-003", "TEST-004", "TEST-005"];
@@ -462,7 +502,7 @@ describe("test results projection", () => {
       await setFeatureStatus({ featureId: "FEAT-002", status: "implemented", occurredAt: "2026-06-01T09:09:00.000Z", ...common });
       writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [...allTests.map((id): [string, "passed"] => [id, "passed"]), ["TEST-006", "failed"]]);
 
-      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 1 failed, 0 incomplete, 0 never run, 0 with no tests, 0 stale");
+      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 1 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 0 stale");
     });
 
     it("leaves features not recorded as implemented out of the implemented feature counts [TEST-125]", async () => {
@@ -470,7 +510,7 @@ describe("test results projection", () => {
       writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]));
 
       expect((await project(store)).testStatuses.get("FEAT-001")?.status).toBe("passed");
-      expect(testResultsCli(store)).toContain("- implemented features: 0 passed, 0 failed, 0 incomplete, 0 never run, 0 with no tests, 0 stale");
+      expect(testResultsCli(store)).toContain("- implemented features: 0 passed, 0 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 0 stale");
     });
 
     it("says how many implemented features are stale [TEST-126]", async () => {
@@ -484,13 +524,13 @@ describe("test results projection", () => {
       git("add", "product-events");
       git("commit", "--quiet", "-m", "model");
       writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]), { commit: git("rev-parse", "HEAD") });
-      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 0 failed, 0 incomplete, 0 never run, 0 with no tests, 0 stale");
+      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 0 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 0 stale");
 
       // AC-001's wording changes after the tests ran.
       await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 changed", occurredAt: "2026-06-03T09:00:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
       git("add", "product-events");
       git("commit", "--quiet", "-m", "change AC-001");
-      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 0 failed, 0 incomplete, 0 never run, 0 with no tests, 1 stale");
+      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 0 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 1 stale");
     });
 
     it("lists implemented features whose test status is not Passed [TEST-127]", async () => {
@@ -503,5 +543,7 @@ describe("test results projection", () => {
     });
   });
 });
+
+
 
 

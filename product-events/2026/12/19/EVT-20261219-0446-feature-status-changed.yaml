@@ -1,0 +1,16 @@
+id: EVT-20261219-0446
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T21:03:04.769Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-027
+        expected_revision: 15
+payload:
+  feature_id: FEAT-027
+  status: implemented
+  reason: No tests and Partial coverage are distinguished.

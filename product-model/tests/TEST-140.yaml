@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-146
+description: Show a requirement with one tested and one untested acceptance criterion; it reads Partial coverage in the warning colour, with a tooltip saying at least one has no tests.
+id: TEST-140
+last_event_id: EVT-20261219-0442
+revision: 1

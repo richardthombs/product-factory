@@ -43,11 +43,20 @@ export type TestResultState = {
 
 /**
  * The test status of a node in the product tree. Never recorded: it is worked
- * out from the tests beneath the node. Listed worst first, which is the order
- * used to roll statuses up: a node takes the worst status among its children.
+ * out from the tests beneath the node.
+ * - No tests: exactly zero tests beneath the node.
+ * - Partial coverage: some tests beneath it, but at least one acceptance criterion has none.
+ *   Acceptance criteria themselves are never partially covered.
  */
-export const TEST_STATUSES = ["failed", "incomplete", "no_tests", "never_run", "passed"] as const;
+export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_tests", "never_run", "passed"] as const;
 export type TestStatus = (typeof TEST_STATUSES)[number];
+
+/** Worst first: a node with tests beneath it takes the worst of these among its children. */
+export const ROLL_UP_ORDER: readonly TestStatus[] = ["failed", "incomplete", "partial_coverage", "never_run", "passed"];
+
+/** The statuses an acceptance criterion can have, so the ones its ancestors count it by. */
+export type AcceptanceCriterionTestStatus = Exclude<TestStatus, "partial_coverage">;
+export const ACCEPTANCE_CRITERION_TEST_STATUSES: readonly AcceptanceCriterionTestStatus[] = ["failed", "incomplete", "no_tests", "never_run", "passed"];
 
 /** Labels carried up from any test beneath a node. */
 export type TestStatusLabels = {
@@ -64,7 +73,7 @@ export type TestStatusLabels = {
 export type NodeTestStatus = { status: TestStatus } & TestStatusLabels;
 
 /** How many acceptance criteria beneath a node have each test status. Never a percentage. */
-export type TestStatusCounts = Record<TestStatus, number>;
+export type TestStatusCounts = Record<AcceptanceCriterionTestStatus, number>;
 
 export type TestResultsProjection = {
   /** False when the test-events folder does not exist. */
@@ -332,16 +341,20 @@ function testNodeStatus(test: TestResultState): NodeTestStatus {
   };
 }
 
-/** The worst status among the children, with every label any of them carries. A node with no children has no tests. */
+/**
+ * The worst status among the children, with every label any of them carries.
+ * A node with no tests anywhere beneath it has No tests; otherwise a child with
+ * no tests makes the node at best Partial coverage.
+ */
 function rollUp(children: Array<NodeTestStatus | undefined>): NodeTestStatus {
   const known = children.filter((child): child is NodeTestStatus => child !== undefined);
-  if (known.length === 0) {
+  if (known.every((child) => child.status === "no_tests")) {
     return { status: "no_tests", stale: false, flaky: false, skipped: false, running: false };
   }
-  const worst = known.reduce((current, child) =>
-    TEST_STATUSES.indexOf(child.status) < TEST_STATUSES.indexOf(current) ? child.status : current, known[0].status);
+  const rank = (status: TestStatus) => ROLL_UP_ORDER.indexOf(status === "no_tests" ? "partial_coverage" : status);
+  const worst = known.reduce((current, child) => (rank(child.status) < rank(current) ? child.status : current), known[0].status);
   return {
-    status: worst,
+    status: worst === "no_tests" ? "partial_coverage" : worst,
     stale: known.some((child) => child.stale),
     flaky: known.some((child) => child.flaky),
     skipped: known.some((child) => child.skipped),
@@ -349,10 +362,12 @@ function rollUp(children: Array<NodeTestStatus | undefined>): NodeTestStatus {
   };
 }
 
+/** Counts acceptance criteria, which are never Partial coverage. */
 function countByStatus(statuses: Array<NodeTestStatus | undefined>): TestStatusCounts {
-  const counts = Object.fromEntries(TEST_STATUSES.map((status) => [status, 0])) as TestStatusCounts;
+  const counts = Object.fromEntries(ACCEPTANCE_CRITERION_TEST_STATUSES.map((status) => [status, 0])) as TestStatusCounts;
   for (const node of statuses) {
-    counts[node?.status ?? "no_tests"] += 1;
+    const status = node?.status ?? "no_tests";
+    counts[status === "partial_coverage" ? "no_tests" : status] += 1;
   }
   return counts;
 }

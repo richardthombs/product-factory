@@ -7,7 +7,16 @@ import type {
   TestResultsView,
   TestView,
 } from "../src/contract/projectionViewModel.js";
-import { GROUP_TEST_STATUS_DESCRIPTIONS, ProductModelView, TEST_RESULT_DESCRIPTIONS } from "../src/renderer/index.js";
+import { GROUP_TEST_STATUS_DESCRIPTIONS, ProductModelView, TEST_RESULT_DESCRIPTIONS, UNTESTED_DESCRIPTION } from "../src/renderer/index.js";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+/** The declarations of the stylesheet rule whose selector list includes a class. */
+function colourRuleFor(className: string): string {
+  const css = readFileSync(path.resolve(import.meta.dirname, "..", "src", "client", "styles.css"), "utf8");
+  const rule = css.split("}").find((block) => block.split("{")[0].split(",").some((selector) => selector.trim() === `.${className}`));
+  return rule?.split("{")[1]?.trim() ?? "";
+}
 import { createProjectionFixture, neverRun, statusCounts, testStatus } from "./fixtures/projectionFixture.js";
 
 afterEach(cleanup);
@@ -235,13 +244,39 @@ describe("test results in the review UI", () => {
   });
 
   it("shows No tests for a node with no tests beneath it, distinct from Never run [TEST-116]", () => {
-    renderAndSelect(projectionWithResults(), "AC-002");
+    const projection = projectionWithResults();
+    projection.capabilities[0].features[0].requirements[0].testStatus = testStatus("no_tests");
+    renderAndSelect(projection, "AC-002");
     const row = document.querySelector('.pf-review__tree [data-entity-id="AC-002"] > .pf-tree__row')!;
     const badge = row.querySelector("[data-test-status]")!;
     expect(badge.getAttribute("data-test-status")).toBe("no_tests");
     expect(visibleText(badge)).toBe("No tests");
-    expect(tooltipOf(badge)).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.no_tests);
+    expect(tooltipOf(badge)).toBe(UNTESTED_DESCRIPTION);
+
+    const requirement = document.querySelector('.pf-review__tree [data-entity-id="REQ-001"] > .pf-tree__row [data-test-status]')!;
+    expect(visibleText(requirement)).toBe("No tests");
+    expect(tooltipOf(requirement)).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.no_tests);
     expect(GROUP_TEST_STATUS_DESCRIPTIONS.no_tests).not.toBe(GROUP_TEST_STATUS_DESCRIPTIONS.never_run);
+  });
+
+  it("shows No tests in red [TEST-139]", async () => {
+    render(<ProductModelView projection={createProjectionFixture()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
+    const badge = document.querySelector('.pf-review__tree [data-entity-id="AC-002"] > .pf-tree__row [data-test-status="no_tests"]')!;
+    expect(badge.className).toContain("pf-badge--test-status-no_tests");
+    expect(colourRuleFor("pf-badge--test-status-no_tests")).toBe(colourRuleFor("pf-badge--test-status-failed"));
+    expect(colourRuleFor("pf-badge--test-status-failed")).toContain("#a40e26");
+  });
+
+  it("shows Partial coverage in the warning colour, explaining that some acceptance criteria have no tests [TEST-140]", () => {
+    render(<ProductModelView projection={createProjectionFixture()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
+    const badge = document.querySelector('.pf-review__tree [data-entity-id="REQ-001"] > .pf-tree__row [data-test-status]')!;
+    expect(badge.getAttribute("data-test-status")).toBe("partial_coverage");
+    expect(visibleText(badge)).toBe("Partial coverage");
+    expect(tooltipOf(badge)).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.partial_coverage);
+    expect(GROUP_TEST_STATUS_DESCRIPTIONS.partial_coverage).toContain("at least one has none");
+    expect(colourRuleFor("pf-badge--test-status-partial_coverage")).toContain("var(--pf-warning-text)");
   });
 
   it("explains how to set up test reporting when no test runs have been received [TEST-117]", () => {
@@ -364,5 +399,6 @@ describe("test results in the review UI", () => {
     });
   });
 });
+
 
 

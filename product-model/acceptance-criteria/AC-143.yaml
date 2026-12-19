@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-143
-last_event_id: EVT-20261219-0433
+last_event_id: EVT-20261219-0438
 requirement_id: REQ-057
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-136
 text: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it.

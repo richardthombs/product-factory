@@ -598,15 +598,17 @@ capabilities:
             requirement_id: REQ-056
           - acceptance_criteria:
               - acceptance_criterion_id: AC-145
-                tests: []
+                tests:
+                  - TEST-139
                 text: Given a node with no tests beneath it, when it is shown in the review UI, then its test status reads No tests in red.
               - acceptance_criterion_id: AC-146
-                tests: []
+                tests:
+                  - TEST-140
                 text: Given a node with Partial coverage, when it is shown in the review UI, then its test status reads Partial coverage in the warning colour, with a tooltip explaining that some acceptance criteria beneath it have no tests.
             description: The review UI shall show No tests in red and Partial coverage in the warning colour.
             requirement_id: REQ-058
-        status: evolving
-        status_reason: Distinguishing No tests from Partial coverage.
+        status: implemented
+        status_reason: No tests and Partial coverage are distinguished.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -802,6 +804,7 @@ capabilities:
               - acceptance_criterion_id: AC-105
                 tests:
                   - TEST-101
+                  - TEST-137
                 text: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests, even when it has children.
               - acceptance_criterion_id: AC-106
                 tests:
@@ -846,15 +849,17 @@ capabilities:
             requirement_id: REQ-055
           - acceptance_criteria:
               - acceptance_criterion_id: AC-143
-                tests: []
+                tests:
+                  - TEST-136
                 text: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it.
               - acceptance_criterion_id: AC-144
-                tests: []
+                tests:
+                  - TEST-138
                 text: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none.
             description: The system shall distinguish a node with no tests beneath it (No tests) from one with some tests but at least one acceptance criterion without any (Partial coverage).
             requirement_id: REQ-057
-        status: evolving
-        status_reason: Distinguishing No tests from Partial coverage.
+        status: implemented
+        status_reason: No tests and Partial coverage are distinguished.
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -892,7 +897,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 563
-  last_event_id: EVT-20261219-0437
-  last_occurred_at: 2026-12-19T20:59:26.251Z
-  test_count: 135
+  event_count: 572
+  last_event_id: EVT-20261219-0446
+  last_occurred_at: 2026-12-19T21:03:04.769Z
+  test_count: 140

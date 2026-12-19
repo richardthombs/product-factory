@@ -66,7 +66,7 @@ export function createProjectionFixture(): ProjectionViewModel {
       description: "A product used to test the review UI.",
       revision: { revision: 1, lastEventId: "EVT-20260601-0001" },
       changes: [change(1, "ProductCreated", "Product created", "Example Product")],
-      testStatus: testStatus("no_tests"),
+      testStatus: testStatus("partial_coverage"),
       testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
     },
     capabilities: [
@@ -149,20 +149,21 @@ export function createProjectionFixture(): ProjectionViewModel {
                     testStatus: testStatus("no_tests"),
                   },
                 ],
-                testStatus: testStatus("no_tests"),
+                testStatus: testStatus("partial_coverage"),
                 testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
               },
             ],
-            testStatus: testStatus("no_tests"),
+            testStatus: testStatus("partial_coverage"),
             testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
           },
         ],
-        testStatus: testStatus("no_tests"),
+        testStatus: testStatus("partial_coverage"),
         testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
       },
     ],
     testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [] },
   };
 }
+
 
 

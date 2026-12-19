@@ -1,0 +1,18 @@
+id: EVT-20261219-0438
+type: TestCreated
+occurred_at: 2026-12-19T21:02:30.758Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-143
+        expected_revision: 1
+payload:
+  test_id: TEST-136
+  acceptance_criterion_id: AC-143
+  description: Roll up a feature with tested acceptance criteria plus an untested
+    requirement; the feature, capability and product are Partial coverage until
+    a test is incomplete or fails, which then rank above it.

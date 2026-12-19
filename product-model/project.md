@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 28
 - Requirements: 58
 - Acceptance Criteria: 146
-- Tests: 135
-- Projected from events: 563
-- Last event: EVT-20261219-0437 @ 2026-12-19T20:59:26.251Z
+- Tests: 140
+- Projected from events: 572
+- Last event: EVT-20261219-0446 @ 2026-12-19T21:03:04.769Z
 
 # Capabilities
 
@@ -343,10 +343,10 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (evolving)
+### FEAT-027 — Show test results in the review UI (implemented)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: Distinguishing No tests from Partial coverage.
+Status reason: No tests and Partial coverage are distinguished.
 
 
 Requirements:
@@ -384,8 +384,8 @@ Requirements:
 
 - **REQ-058**: The review UI shall show No tests in red and Partial coverage in the warning colour.
   - Acceptance criteria:
-    - **AC-145**: Given a node with no tests beneath it, when it is shown in the review UI, then its test status reads No tests in red.
-    - **AC-146**: Given a node with Partial coverage, when it is shown in the review UI, then its test status reads Partial coverage in the warning colour, with a tooltip explaining that some acceptance criteria beneath it have no tests.
+    - **AC-145**: Given a node with no tests beneath it, when it is shown in the review UI, then its test status reads No tests in red. `TEST-139`.
+    - **AC-146**: Given a node with Partial coverage, when it is shown in the review UI, then its test status reads Partial coverage in the warning colour, with a tooltip explaining that some acceptance criteria beneath it have no tests. `TEST-140`.
 
 ## CAP-004 — Verify product behaviour with test results (partially_delivered)
 
@@ -481,10 +481,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (evolving)
+### FEAT-025 — Project test results (implemented)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Distinguishing No tests from Partial coverage.
+Status reason: No tests and Partial coverage are distinguished.
 
 
 Requirements:
@@ -509,7 +509,7 @@ Requirements:
 - **REQ-046**: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
   - Acceptance criteria:
     - **AC-104**: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, Partial coverage, Never run, Passed, where a child with no tests counts as Partial coverage, and a test's own status is its last result, or Never run if it has none. `TEST-100`.
-    - **AC-105**: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests, even when it has children. `TEST-101`.
+    - **AC-105**: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests, even when it has children. `TEST-101`, `TEST-137`.
     - **AC-106**: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too. `TEST-102`, `TEST-103`.
     - **AC-107**: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label. `TEST-104`.
     - **AC-108**: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage. `TEST-105`.
@@ -527,8 +527,8 @@ Requirements:
 
 - **REQ-057**: The system shall distinguish a node with no tests beneath it (No tests) from one with some tests but at least one acceptance criterion without any (Partial coverage).
   - Acceptance criteria:
-    - **AC-143**: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it.
-    - **AC-144**: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none.
+    - **AC-143**: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it. `TEST-136`.
+    - **AC-144**: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none. `TEST-138`.
 
 ### FEAT-026 — Compact old test runs (deprecated)
 
