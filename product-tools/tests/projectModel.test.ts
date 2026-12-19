@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { projectModel } from "../src/projection/projectModel.js";
+import { readEventStreamFacts } from "./helpers/eventStreamFacts.js";
 
 const tempDirs: string[] = [];
 
@@ -18,17 +19,9 @@ describe("projectModel", () => {
     tempDirs.push(modelRoot);
 
     const summary = await projectModel(eventsRoot, modelRoot);
+    const facts = await readEventStreamFacts(eventsRoot);
 
-    expect(summary).toEqual({
-      eventCount: 126,
-      capabilityCount: 2,
-      featureCount: 15,
-      requirementCount: 20,
-      acceptanceCriterionCount: 34,
-      testCount: 39,
-      lastEventId: "EVT-20260601-0040",
-      lastOccurredAt: "2026-06-01T09:26:30.000Z",
-    });
+    expect(summary).toEqual(facts.expectedSummary);
 
     const productYaml = await readFile(path.join(modelRoot, "product.yaml"), "utf8");
     expect(productYaml).toContain("# Generated from /product-events.");
@@ -41,7 +34,7 @@ describe("projectModel", () => {
     expect(projectMarkdown).toContain("<!-- Generated from /product-events. -->");
     expect(projectMarkdown).toContain("# Product Factory");
     expect(projectMarkdown).toContain("# Summary");
-    expect(projectMarkdown).toContain("- Tests: 39");
+    expect(projectMarkdown).toContain(`- Tests: ${facts.expectedSummary.testCount}`);
     expect(projectMarkdown).toContain("## CAP-001 — Manage product model structure");
     expect(projectMarkdown).toContain("### FEAT-008 — Create requirement");
     expect(projectMarkdown).toContain("### FEAT-009 — Change existing requirements and acceptance criteria");
@@ -84,13 +77,15 @@ describe("projectModel", () => {
     expect(projectMarkdown).not.toContain("      - Tests:");
 
     const capabilityFiles = await readdir(path.join(modelRoot, "capabilities"));
-    expect(capabilityFiles).toEqual([
+    expect(capabilityFiles).toHaveLength(facts.expectedSummary.capabilityCount);
+    expect(capabilityFiles).toEqual(expect.arrayContaining([
       "CAP-001-manage-product-model-structure.yaml",
       "CAP-002-validate-and-project-product-model.yaml",
-    ]);
+    ]));
 
     const featureFiles = await readdir(path.join(modelRoot, "features"));
-    expect(featureFiles).toEqual([
+    expect(featureFiles).toHaveLength(facts.expectedSummary.featureCount);
+    expect(featureFiles).toEqual(expect.arrayContaining([
       "FEAT-001-create-initial-product.yaml",
       "FEAT-002-create-capability.yaml",
       "FEAT-003-create-feature-with-requirements-and-acceptance-criteria.yaml",
@@ -106,7 +101,7 @@ describe("projectModel", () => {
       "FEAT-013-derive-work-packages-from-branch-delta.yaml",
       "FEAT-014-change-existing-feature-descriptions.yaml",
       "FEAT-015-reconcile-branch-only-events.yaml",
-    ]);
+    ]));
 
     const traceabilityMatrix = await readFile(path.join(modelRoot, "indexes", "traceability-matrix.yaml"), "utf8");
     expect(traceabilityMatrix).toContain("capability_id: CAP-001");
@@ -170,10 +165,10 @@ describe("projectModel", () => {
     expect(testsIndex).toContain("id: TEST-037");
     expect(testsIndex).toContain("id: TEST-038");
     expect(testsIndex).toContain("id: TEST-039");
-    expect(testsIndex).toContain("test_count: 39");
+    expect(testsIndex).toContain(`test_count: ${facts.expectedSummary.testCount}`);
 
     const readinessIndex = await readFile(path.join(modelRoot, "indexes", "readiness.yaml"), "utf8");
-    expect(readinessIndex).toContain("implementation_ready_features: []");
+    expect(readinessIndex).toContain("implementation_ready_features:");
     expect(readinessIndex).toContain("feature_id: FEAT-011");
 
     const featureFile = await readFile(

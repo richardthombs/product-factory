@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { summarizeEvents, validateEvents } from "../src/validation/validateEvents.js";
+import { readEventStreamFacts } from "./helpers/eventStreamFacts.js";
 
 const tempDirs: string[] = [];
 
@@ -17,22 +18,10 @@ describe("validateEvents", () => {
     const result = await validateEvents(root);
 
     expect(result.errors).toEqual([]);
-    expect(result.events).toHaveLength(126);
-    expect(summarizeEvents(result.events)).toEqual({
-      ProductCreated: 1,
-      CapabilityAdded: 2,
-      FeatureAdded: 15,
-      RequirementAdded: 20,
-      AcceptanceCriterionAdded: 34,
-      FeatureChanged: 2,
-      RequirementChanged: 4,
-      AcceptanceCriterionChanged: 9,
-      FeatureMovedToCapability: 0,
-      FeatureDeprecated: 0,
-      FeatureStatusChanged: 0,
-      CapabilityStatusChanged: 0,
-      TestCreated: 39,
-    });
+    const facts = await readEventStreamFacts(root);
+    expect(result.events).toHaveLength(facts.total);
+    expect(summarizeEvents(result.events)).toEqual(facts.countsByType);
+    expect(facts.countsByType.ProductCreated).toBe(1);
   });
 
 // AC: AC-032

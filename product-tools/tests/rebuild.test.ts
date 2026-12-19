@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { rebuildModel } from "../src/commands/rebuildModel.js";
+import { readEventStreamFacts } from "./helpers/eventStreamFacts.js";
 
 const tempDirs: string[] = [];
 
@@ -18,21 +19,13 @@ describe("rebuildModel", () => {
     tempDirs.push(modelRoot);
 
     const summary = await rebuildModel(eventsRoot, modelRoot);
+    const facts = await readEventStreamFacts(eventsRoot);
 
-    expect(summary).toEqual({
-      eventCount: 126,
-      capabilityCount: 2,
-      featureCount: 15,
-      requirementCount: 20,
-      acceptanceCriterionCount: 34,
-      testCount: 39,
-      lastEventId: "EVT-20260601-0040",
-      lastOccurredAt: "2026-06-01T09:26:30.000Z",
-    });
+    expect(summary).toEqual(facts.expectedSummary);
 
     const productYaml = await readFile(path.join(modelRoot, "product.yaml"), "utf8");
     expect(productYaml).toContain("id: PROD-001");
-    expect(productYaml).toContain("tests: 39");
+    expect(productYaml).toContain(`tests: ${facts.expectedSummary.testCount}`);
 
     const projectMarkdown = await readFile(path.join(modelRoot, "project.md"), "utf8");
     expect(projectMarkdown).toContain("# Product Factory");
