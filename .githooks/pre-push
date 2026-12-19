@@ -23,4 +23,8 @@ printf '%s\n' "pre-push: gating push to ${REMOTE_NAME}/${TARGET_BRANCH}" >&2
 git fetch "${REMOTE_NAME}" "${TARGET_BRANCH}" --quiet
 npm test
 npm run rebuild
+git diff --exit-code --ignore-cr-at-eol HEAD -- product-model || {
+  printf '%s\n' "pre-push: product-model/ is out of date with product-events/. Run 'npm run rebuild' and commit the result." >&2
+  exit 1
+}
 npm run reconcile-events -- --base "${REMOTE_NAME}/${TARGET_BRANCH}"
