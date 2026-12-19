@@ -1,0 +1,19 @@
+id: EVT-20261219-0154
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:45.316Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-043
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-091
+  requirement_id: REQ-043
+  text: Given a JUnit XML report whose test cases carry a product_test_id
+    property, when it is converted, then one run file is written containing run
+    events and a test_started and test_finished event for each of those test
+    cases.

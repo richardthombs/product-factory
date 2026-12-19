@@ -1,0 +1,17 @@
+id: EVT-20261219-0160
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-044
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-094
+  requirement_id: REQ-044
+  text: Given a run that reported only some tests, when results are projected,
+    then only those tests change and every other test keeps its earlier result.

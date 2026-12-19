@@ -1,0 +1,18 @@
+id: EVT-20261219-0109
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T17:21:24.284Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-008
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-008
+  text: Given an acceptance criterion id and a scenario description, when
+    create-test is run, then one TestCreated event is recorded with a new TEST
+    id, the acceptance criterion id and the description, and no source file is
+    read or changed.

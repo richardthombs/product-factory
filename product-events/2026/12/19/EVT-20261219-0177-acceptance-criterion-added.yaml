@@ -1,0 +1,18 @@
+id: EVT-20261219-0177
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:50.773Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-046
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-108
+  requirement_id: REQ-046
+  text: Given a requirement or feature, when results are rolled up, then it
+    reports how many of its acceptance criteria are passing, failing, not yet
+    verified, and have no test linked, rather than a single percentage.

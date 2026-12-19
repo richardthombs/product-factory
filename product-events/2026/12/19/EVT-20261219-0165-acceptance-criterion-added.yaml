@@ -1,0 +1,17 @@
+id: EVT-20261219-0165
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-044
+        expected_revision: 7
+payload:
+  acceptance_criterion_id: AC-099
+  requirement_id: REQ-044
+  text: Given the same event read twice, identified by its run id and sequence
+    number, when results are projected, then it is counted only once.

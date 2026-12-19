@@ -1,0 +1,18 @@
+id: EVT-20261219-0110
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T17:21:25.133Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-009
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-009
+  text: Given recorded test scenarios, when project-model is run, then the
+    generated model lists each TEST id under its acceptance criterion and
+    projects each test with its scenario description, or with its recorded file
+    path and test name if it was created before scenario descriptions existed.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0138
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:37.663Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-040
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-084
+  requirement_id: REQ-040
+  text: Given a vitest run, when it starts and ends, then run_started and
+    run_finished events are written before and after all of its test events.

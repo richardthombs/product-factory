@@ -1,0 +1,18 @@
+id: EVT-20261219-0126
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:35.264Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-020
+        expected_revision: 3
+payload:
+  requirement_id: REQ-038
+  feature_id: FEAT-020
+  description: The system shall store the events of each test run as UTF-8 JSON
+    Lines in a git-ignored test-events folder at the checkout root, one file per
+    run named after the run id, and never in product-events or product-model.

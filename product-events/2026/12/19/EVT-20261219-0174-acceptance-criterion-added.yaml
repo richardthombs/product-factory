@@ -1,0 +1,18 @@
+id: EVT-20261219-0174
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:50.773Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-046
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-105
+  requirement_id: REQ-046
+  text: Given an acceptance criterion with no linked tests, when results are
+    rolled up, then it is reported as having no test linked, separately from not
+    yet verified.

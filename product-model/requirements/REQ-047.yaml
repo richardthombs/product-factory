@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-109
+description: The system shall compact old test run files without changing the projected results.
+feature_id: FEAT-026
+id: REQ-047
+last_event_id: EVT-20261219-0180
+revision: 2

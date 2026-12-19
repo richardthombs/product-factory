@@ -1,0 +1,18 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables users to see, for each test scenario, acceptance criterion, requirement and feature, whether its tests have run and are passing, using results that the test code reports against TEST ids.
+feature_ids:
+  - FEAT-020
+  - FEAT-021
+  - FEAT-022
+  - FEAT-023
+  - FEAT-024
+  - FEAT-025
+  - FEAT-026
+id: CAP-004
+last_event_id: EVT-20261219-0178
+name: Verify product behaviour with test results
+revision: 9
+status: shaping
+status_reason: Proposed from the test results design discussion; scope and first features are under review.

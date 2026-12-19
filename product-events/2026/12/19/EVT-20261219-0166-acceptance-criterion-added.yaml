@@ -1,0 +1,18 @@
+id: EVT-20261219-0166
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-044
+        expected_revision: 8
+payload:
+  acceptance_criterion_id: AC-100
+  requirement_id: REQ-044
+  text: Given a result for a TEST id that is not in the product model, when
+    results are projected, then it is listed as an orphan result and not
+    discarded.

@@ -6,9 +6,10 @@ feature_ids:
   - FEAT-016
   - FEAT-017
   - FEAT-018
+  - FEAT-027
 id: CAP-003
-last_event_id: EVT-20261219-0020
+last_event_id: EVT-20261219-0182
 name: Review product model
-revision: 5
+revision: 6
 status: shaping
 status_reason: Proposed on feature/model-review-ui; scope and first features are under review.

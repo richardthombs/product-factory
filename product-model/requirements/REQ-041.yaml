@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-086
+  - AC-087
+description: The system shall provide an xUnit integration that writes test result events for tests marked with one or more ProductTest attributes.
+feature_id: FEAT-022
+id: REQ-041
+last_event_id: EVT-20261219-0144
+revision: 3

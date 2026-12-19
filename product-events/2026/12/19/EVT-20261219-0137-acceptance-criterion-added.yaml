@@ -1,0 +1,18 @@
+id: EVT-20261219-0137
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:37.663Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-040
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-083
+  requirement_id: REQ-040
+  text: Given a vitest test marked with two TEST ids, when it runs, then each TEST
+    id gets its own test_started and test_finished events with the same status
+    and duration.

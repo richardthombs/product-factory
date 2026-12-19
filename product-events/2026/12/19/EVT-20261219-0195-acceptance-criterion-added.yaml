@@ -1,0 +1,18 @@
+id: EVT-20261219-0195
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:56.510Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-049
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-119
+  requirement_id: REQ-049
+  text: Given a missing or empty test-events folder, when the review UI is opened,
+    then it shows that no test runs have been received yet, with instructions
+    for setting up test reporting.

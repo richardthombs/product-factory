@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-102
+last_event_id: EVT-20261219-0170
+requirement_id: REQ-045
+revision: 1
+tests: []
+text: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete.

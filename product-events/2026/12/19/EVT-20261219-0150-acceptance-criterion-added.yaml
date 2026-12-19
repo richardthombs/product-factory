@@ -1,0 +1,17 @@
+id: EVT-20261219-0150
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:42.958Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-042
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-090
+  requirement_id: REQ-042
+  text: Given a Rust test marked with two TEST ids, when it runs, then each TEST
+    id gets its own events with the same status and duration.

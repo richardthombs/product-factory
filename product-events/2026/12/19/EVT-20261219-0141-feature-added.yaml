@@ -1,0 +1,18 @@
+id: EVT-20261219-0141
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:40.737Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 4
+payload:
+  feature_id: FEAT-022
+  capability_id: CAP-004
+  name: Report xUnit results
+  description: Lets a C# xUnit test be marked with a TEST id attribute and reports
+    its result as test result events.

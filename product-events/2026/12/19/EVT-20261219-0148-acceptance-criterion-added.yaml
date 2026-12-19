@@ -1,0 +1,17 @@
+id: EVT-20261219-0148
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:42.958Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-042
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-088
+  requirement_id: REQ-042
+  text: 'Given a Rust test marked #[product_test("TEST-nnn")], when it runs, then
+    test_started and test_finished events are written for that TEST id.'

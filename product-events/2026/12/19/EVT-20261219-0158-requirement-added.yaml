@@ -1,0 +1,18 @@
+id: EVT-20261219-0158
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 1
+payload:
+  requirement_id: REQ-044
+  feature_id: FEAT-025
+  description: The system shall project test result events into a results view
+    holding, for each TEST id, its last result and its last pass, without
+    writing to product-events or product-model.

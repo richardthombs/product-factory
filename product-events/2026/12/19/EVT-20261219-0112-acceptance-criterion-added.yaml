@@ -1,0 +1,18 @@
+id: EVT-20261219-0112
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:26.322Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-035
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-069
+  requirement_id: REQ-035
+  text: Given an existing TEST id and a new scenario description, when change-test
+    is run, then a TestChanged event is recorded and the projected test shows
+    the new description with its revision increased by one.

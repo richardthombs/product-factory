@@ -1,0 +1,17 @@
+id: EVT-20261219-0147
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:42.958Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-023
+        expected_revision: 1
+payload:
+  requirement_id: REQ-042
+  feature_id: FEAT-023
+  description: The system shall provide a Rust attribute macro, product_test, that
+    writes test result events for the test it marks.

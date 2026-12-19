@@ -4,8 +4,8 @@
 acceptance_criterion_ids:
   - AC-008
   - AC-009
-description: The system shall provide a create-test helper that annotates tests with acceptance criterion ids and records test artifacts with test id, file path, and test name.
+description: The system shall provide a create-test command that records a test scenario for one acceptance criterion, with a new TEST id and a scenario description, without reading or changing any source file.
 feature_id: FEAT-007
 id: REQ-007
-last_event_id: EVT-20260531-0026
-revision: 3
+last_event_id: EVT-20261219-0108
+revision: 4

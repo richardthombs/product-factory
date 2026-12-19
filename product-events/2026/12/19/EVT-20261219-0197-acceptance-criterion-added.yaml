@@ -1,0 +1,17 @@
+id: EVT-20261219-0197
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:56.510Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-049
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-121
+  requirement_id: REQ-049
+  text: Given orphan results, when the review UI is opened, then they are listed
+    separately with their TEST ids.

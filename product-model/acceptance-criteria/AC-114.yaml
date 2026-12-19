@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-114
+last_event_id: EVT-20261219-0188
+requirement_id: REQ-048
+revision: 1
+tests: []
+text: Given a result from another branch or from a working tree with uncommitted changes, when it is shown in the review UI, then it is labelled as such.

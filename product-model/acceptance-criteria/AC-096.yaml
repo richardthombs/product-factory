@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-096
+last_event_id: EVT-20261219-0162
+requirement_id: REQ-044
+revision: 1
+tests: []
+text: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run.

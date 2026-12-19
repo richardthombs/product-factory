@@ -8,13 +8,13 @@ Event-sourced product knowledge system for agent-driven software delivery.
 # Summary
 
 - Product ID: PROD-001
-- Capabilities: 3
-- Features: 19
-- Requirements: 34
-- Acceptance Criteria: 68
+- Capabilities: 4
+- Features: 27
+- Requirements: 49
+- Acceptance Criteria: 121
 - Tests: 70
-- Projected from events: 232
-- Last event: EVT-20261219-0106 @ 2026-12-19T15:38:07.350Z
+- Projected from events: 323
+- Last event: EVT-20261219-0197 @ 2026-12-19T17:21:56.510Z
 
 # Capabilities
 
@@ -150,16 +150,28 @@ Requirements:
   - Acceptance criteria:
     - **AC-007**: Given a valid event stream, when rebuild is run, then the system validates events and regenerates the product model successfully. `TEST-012`.
 
-### FEAT-007 — Create tests for acceptance criteria
+### FEAT-007 — Create tests for acceptance criteria (evolving)
 
-Creates test artifacts for acceptance criteria using filename and test name, and annotates tests with AC ids.
+Defines test scenarios for acceptance criteria. Each scenario has a TEST id and a description of what it checks; the test code refers to the TEST id, and the product model never reads or changes source code.
+Status reason: Tests become scenarios identified by TEST id; source annotations and source validation are being removed.
+
 
 Requirements:
 
-- **REQ-007**: The system shall provide a create-test helper that annotates tests with acceptance criterion ids and records test artifacts with test id, file path, and test name.
+- **REQ-007**: The system shall provide a create-test command that records a test scenario for one acceptance criterion, with a new TEST id and a scenario description, without reading or changing any source file.
   - Acceptance criteria:
-    - **AC-008**: Given one or more acceptance criterion ids, a test file, and a test name, when the create-test helper is run, then the test is annotated with the acceptance criterion ids and one TestCreated event is recorded for each id. `TEST-009`.
-    - **AC-009**: Given created tests and acceptance criteria, when project-model is run, then the generated model includes test ids under the relevant acceptance criteria and projects each test artifact with file path and test name. `TEST-007`.
+    - **AC-008**: Given an acceptance criterion id and a scenario description, when create-test is run, then one TestCreated event is recorded with a new TEST id, the acceptance criterion id and the description, and no source file is read or changed. `TEST-009`.
+    - **AC-009**: Given recorded test scenarios, when project-model is run, then the generated model lists each TEST id under its acceptance criterion and projects each test with its scenario description, or with its recorded file path and test name if it was created before scenario descriptions existed. `TEST-007`.
+
+- **REQ-035**: The system shall let the description of an existing test scenario be changed while keeping its TEST id.
+  - Acceptance criteria:
+    - **AC-069**: Given an existing TEST id and a new scenario description, when change-test is run, then a TestChanged event is recorded and the projected test shows the new description with its revision increased by one.
+    - **AC-070**: Given a TEST id that does not exist, when change-test is run, then the command fails and no event is written.
+
+- **REQ-036**: The system shall no longer check test source code when validating product events, while keeping earlier TestCreated events that record a file path and test name valid.
+  - Acceptance criteria:
+    - **AC-071**: Given a TestCreated event whose recorded file or test name has since been renamed or removed, when validate-events is run, then no error is reported for it.
+    - **AC-072**: Given a TestCreated event recorded before scenario descriptions existed, with a file path and test name but no description, when validate-events is run, then it is accepted.
 
 ### FEAT-012 — Report branch delta
 
@@ -323,3 +335,161 @@ Requirements:
     - **AC-043**: Given the review UI is open, when a command appends an event, then the UI shows the updated projection within two seconds without a page reload.
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
+
+### FEAT-027 — Show test results in the review UI (defining)
+
+Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-048**: The review UI shall show each test scenario with its last result and how long ago it was produced.
+  - Acceptance criteria:
+    - **AC-110**: Given a test scenario, when it is shown in the review UI, then its description is shown, or its recorded file path and test name if it has no description.
+    - **AC-111**: Given a test with a result, when it is shown in the review UI, then its status and age in time are shown, such as passed 3 days ago.
+    - **AC-112**: Given a result whose commit is reachable from the checked-out commit, when it is shown in the review UI, then its age in commits is also shown, such as passed 3 commits ago.
+    - **AC-113**: Given a result whose commit is not reachable from the checked-out commit, for example from another branch, a squash merge or a shallow clone, when it is shown in the review UI, then its branch or short commit is shown instead of a commit count.
+    - **AC-114**: Given a result from another branch or from a working tree with uncommitted changes, when it is shown in the review UI, then it is labelled as such.
+    - **AC-115**: Given a test that last failed and has passed before, when it is shown in the review UI, then it shows failing since its first failure and when it last passed.
+    - **AC-116**: Given a stale, flaky, skipped, incomplete or running result, when it is shown in the review UI, then it is labelled with that state and a tooltip explaining it.
+
+- **REQ-049**: The review UI shall never show a missing result as a pass or a failure.
+  - Acceptance criteria:
+    - **AC-117**: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified.
+    - **AC-118**: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified.
+    - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting.
+    - **AC-120**: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage.
+    - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids.
+
+## CAP-004 — Verify product behaviour with test results (shaping)
+
+Enables users to see, for each test scenario, acceptance criterion, requirement and feature, whether its tests have run and are passing, using results that the test code reports against TEST ids.
+Status reason: Proposed from the test results design discussion; scope and first features are under review.
+
+
+### FEAT-020 — Define the test result event format (defining)
+
+Defines a versioned, language-neutral format for the events that test runs write, how they are ordered, and where they are stored.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-037**: The system shall define a versioned, language-neutral JSON Schema for test result events, covering run_started, test_started, test_finished and run_finished.
+  - Acceptance criteria:
+    - **AC-073**: Given a test result event, when it is validated against the schema, then it must carry a schema version, its event type, a run id, a sequence number within the run, and an occurred_at UTC timestamp ending in Z.
+    - **AC-074**: Given a run_started event, when it is validated against the schema, then it must record the commit SHA, the branch, whether the working tree had uncommitted changes, and whether the run was local or in CI.
+    - **AC-075**: Given a test_finished event, when it is validated against the schema, then it must record the TEST id, a status of passed, failed or skipped, and the duration, plus a short failure message when the status is failed.
+
+- **REQ-038**: The system shall store the events of each test run as UTF-8 JSON Lines in a git-ignored test-events folder at the checkout root, one file per run named after the run id, and never in product-events or product-model.
+  - Acceptance criteria:
+    - **AC-076**: Given two test runs at the same time, when they write events, then each run writes only to its own file.
+    - **AC-077**: Given a test run that stops part-way through, when its file is read, then every line written before it stopped is still a complete, valid event.
+    - **AC-078**: Given a test process started in a subfolder such as bin/Debug or a crate folder, when it writes events, then it finds the checkout root by walking up to a folder containing .git or product-events, unless the PRODUCT_TEST_EVENTS_DIR environment variable names a different folder.
+    - **AC-079**: Given a fresh clone, when tests have run and git status is checked, then the test-events folder is ignored by git and nothing has been added to product-events or product-model.
+
+- **REQ-039**: The system shall order test result events by occurred_at as a point in time, then by run id, then by sequence number compared as a number.
+  - Acceptance criteria:
+    - **AC-080**: Given events from several runs, some with the same occurred_at, when they are read, then they are ordered by occurred_at, then run id, then numeric sequence number, whatever the file names or the order the files were read in.
+
+### FEAT-021 — Report vitest results (defining)
+
+Lets a vitest test be marked with a TEST id and reports its result as test result events, without the test knowing which acceptance criterion it verifies.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-040**: The system shall provide a vitest integration that lets a test be marked with one or more TEST ids and writes test result events for each marked test it runs.
+  - Acceptance criteria:
+    - **AC-081**: Given a vitest test marked with a TEST id, when it runs, then test_started and test_finished events are written for that TEST id, with a status of passed, failed or skipped.
+    - **AC-082**: Given a marked vitest test that fails an assertion or throws, when it runs, then a test_finished event with status failed and a short failure message is written for its TEST id.
+    - **AC-083**: Given a vitest test marked with two TEST ids, when it runs, then each TEST id gets its own test_started and test_finished events with the same status and duration.
+    - **AC-084**: Given a vitest run, when it starts and ends, then run_started and run_finished events are written before and after all of its test events.
+    - **AC-085**: Given a vitest test with no TEST id marker, when it runs, then no test result events are written for it.
+
+### FEAT-022 — Report xUnit results (defining)
+
+Lets a C# xUnit test be marked with a TEST id attribute and reports its result as test result events.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-041**: The system shall provide an xUnit integration that writes test result events for tests marked with one or more ProductTest attributes.
+  - Acceptance criteria:
+    - **AC-086**: Given an xUnit test with a [ProductTest("TEST-nnn")] attribute, when it runs, then test_started and test_finished events are written for that TEST id, including a failure message when it fails.
+    - **AC-087**: Given an xUnit test with two ProductTest attributes, when it runs, then each TEST id gets its own events with the same status and duration.
+
+### FEAT-023 — Report Rust test results (defining)
+
+Lets a Rust test be marked with a TEST id attribute macro and reports its result as test result events.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-042**: The system shall provide a Rust attribute macro, product_test, that writes test result events for the test it marks.
+  - Acceptance criteria:
+    - **AC-088**: Given a Rust test marked #[product_test("TEST-nnn")], when it runs, then test_started and test_finished events are written for that TEST id.
+    - **AC-089**: Given a marked Rust test that panics, when it runs, then a test_finished event with status failed and the panic message is written.
+    - **AC-090**: Given a Rust test marked with two TEST ids, when it runs, then each TEST id gets its own events with the same status and duration.
+
+### FEAT-024 — Convert JUnit XML results (defining)
+
+Converts JUnit XML reports into test result events, for test frameworks without their own integration.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-043**: The system shall convert a JUnit XML report into a test run file, using a product_test_id property on each test case to identify its TEST id.
+  - Acceptance criteria:
+    - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
+    - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
+
+### FEAT-025 — Project test results (defining)
+
+Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-044**: The system shall project test result events into a results view holding, for each TEST id, its last result and its last pass, without writing to product-events or product-model.
+  - Acceptance criteria:
+    - **AC-093**: Given events from several runs, when results are projected, then each TEST id has a last result recording status, finish time, commit, branch, uncommitted-changes flag, run id, duration, failure message and local or CI source, and separately its last pass.
+    - **AC-094**: Given a run that reported only some tests, when results are projected, then only those tests change and every other test keeps its earlier result.
+    - **AC-095**: Given two results for the same TEST id from different runs, when results are projected, then the one that comes later in test result event order is the last result.
+    - **AC-096**: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run.
+    - **AC-097**: Given several test_finished events for one TEST id in one run, such as parameterised cases, when results are projected, then that run counts as failed if any of them failed, as skipped if all were skipped, and otherwise as passed.
+    - **AC-098**: Given a test_finished event that the test framework reported as passing only after a retry, when results are projected, then the result is passed and flagged as flaky.
+    - **AC-099**: Given the same event read twice, identified by its run id and sequence number, when results are projected, then it is counted only once.
+    - **AC-100**: Given a result for a TEST id that is not in the product model, when results are projected, then it is listed as an orphan result and not discarded.
+    - **AC-101**: Given a test-events folder, when results are projected, then the results view is built from that folder alone and nothing is written to product-events or product-model.
+
+- **REQ-045**: The system shall record a test that started but did not finish as incomplete, and a test in a run that may still be going as running.
+  - Acceptance criteria:
+    - **AC-102**: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete.
+    - **AC-103**: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running.
+
+- **REQ-046**: The system shall roll test results up to acceptance criteria, requirements and features.
+  - Acceptance criteria:
+    - **AC-104**: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing.
+    - **AC-105**: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified.
+    - **AC-106**: Given an acceptance criterion changed in a commit after the commit a test result came from, when results are rolled up, then that result is flagged stale and the acceptance criterion counts as not yet verified.
+    - **AC-107**: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky.
+    - **AC-108**: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage.
+
+### FEAT-026 — Compact old test runs (defining)
+
+Reduces the number of stored test run files without changing the projected results.
+Status reason: Specified from the test results design discussion; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-047**: The system shall compact old test run files without changing the projected results.
+  - Acceptance criteria:
+    - **AC-109**: Given test run files older than a chosen age, when compaction is run, then they are replaced by a compacted file and the projected results are identical before and after.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0142
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:40.737Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-022
+        expected_revision: 1
+payload:
+  requirement_id: REQ-041
+  feature_id: FEAT-022
+  description: The system shall provide an xUnit integration that writes test
+    result events for tests marked with one or more ProductTest attributes.

@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-088
+  - AC-089
+  - AC-090
+description: The system shall provide a Rust attribute macro, product_test, that writes test result events for the test it marks.
+feature_id: FEAT-023
+id: REQ-042
+last_event_id: EVT-20261219-0150
+revision: 4

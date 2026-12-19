@@ -1,0 +1,18 @@
+id: EVT-20261219-0182
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:54.072Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-003
+        expected_revision: 5
+payload:
+  feature_id: FEAT-027
+  capability_id: CAP-003
+  name: Show test results in the review UI
+  description: Shows each test scenario with its last result, and acceptance
+    criterion, requirement and feature roll-ups, in the review UI.

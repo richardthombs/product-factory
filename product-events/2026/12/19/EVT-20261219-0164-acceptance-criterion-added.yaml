@@ -1,0 +1,18 @@
+id: EVT-20261219-0164
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-044
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-098
+  requirement_id: REQ-044
+  text: Given a test_finished event that the test framework reported as passing
+    only after a retry, when results are projected, then the result is passed
+    and flagged as flaky.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0170
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:49.566Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-045
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-102
+  requirement_id: REQ-045
+  text: Given a run with a run_finished event, when a test has a test_started
+    event but no test_finished event in that run, then its result for that run
+    is incomplete.

@@ -1,0 +1,19 @@
+id: EVT-20261219-0133
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:37.663Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 3
+payload:
+  feature_id: FEAT-021
+  capability_id: CAP-004
+  name: Report vitest results
+  description: Lets a vitest test be marked with a TEST id and reports its result
+    as test result events, without the test knowing which acceptance criterion
+    it verifies.

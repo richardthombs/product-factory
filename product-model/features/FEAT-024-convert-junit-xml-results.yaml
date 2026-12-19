@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Converts JUnit XML reports into test result events, for test frameworks without their own integration.
+id: FEAT-024
+last_event_id: EVT-20261219-0156
+name: Convert JUnit XML results
+requirement_ids:
+  - REQ-043
+revision: 3
+status: defining
+status_reason: Specified from the test results design discussion; not yet reviewed.

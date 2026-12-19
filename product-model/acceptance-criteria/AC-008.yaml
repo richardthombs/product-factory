@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-008
-last_event_id: EVT-20260531-0035
+last_event_id: EVT-20261219-0109
 requirement_id: REQ-007
-revision: 2
+revision: 3
 tests:
   - TEST-009
-text: Given one or more acceptance criterion ids, a test file, and a test name, when the create-test helper is run, then the test is annotated with the acceptance criterion ids and one TestCreated event is recorded for each id.
+text: Given an acceptance criterion id and a scenario description, when create-test is run, then one TestCreated event is recorded with a new TEST id, the acceptance criterion id and the description, and no source file is read or changed.

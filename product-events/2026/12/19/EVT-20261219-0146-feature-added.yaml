@@ -1,0 +1,18 @@
+id: EVT-20261219-0146
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:42.958Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 5
+payload:
+  feature_id: FEAT-023
+  capability_id: CAP-004
+  name: Report Rust test results
+  description: Lets a Rust test be marked with a TEST id attribute macro and
+    reports its result as test result events.

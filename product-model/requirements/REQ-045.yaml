@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-102
+  - AC-103
+description: The system shall record a test that started but did not finish as incomplete, and a test in a run that may still be going as running.
+feature_id: FEAT-025
+id: REQ-045
+last_event_id: EVT-20261219-0171
+revision: 3

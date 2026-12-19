@@ -1,0 +1,17 @@
+id: EVT-20261219-0139
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:37.663Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-040
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-085
+  requirement_id: REQ-040
+  text: Given a vitest test with no TEST id marker, when it runs, then no test
+    result events are written for it.

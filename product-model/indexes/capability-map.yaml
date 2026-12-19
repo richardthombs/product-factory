@@ -32,6 +32,19 @@ capabilities:
       - FEAT-016
       - FEAT-017
       - FEAT-018
+      - FEAT-027
     status: shaping
     status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
+  - capability_id: CAP-004
+    capability_name: Verify product behaviour with test results
+    feature_ids:
+      - FEAT-020
+      - FEAT-021
+      - FEAT-022
+      - FEAT-023
+      - FEAT-024
+      - FEAT-025
+      - FEAT-026
+    status: shaping
+    status_reason: Proposed from the test results design discussion; scope and first features are under review.
 product_id: PROD-001

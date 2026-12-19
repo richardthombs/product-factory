@@ -1,0 +1,18 @@
+id: EVT-20261219-0115
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:27.609Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-036
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-071
+  requirement_id: REQ-036
+  text: Given a TestCreated event whose recorded file or test name has since been
+    renamed or removed, when validate-events is run, then no error is reported
+    for it.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0171
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:49.566Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-045
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-103
+  requirement_id: REQ-045
+  text: Given a run without a run_finished event whose file has not changed for 30
+    minutes, when results are projected, then its unfinished tests are
+    incomplete; if the file changed more recently, they are shown as running.

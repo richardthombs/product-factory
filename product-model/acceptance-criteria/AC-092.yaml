@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-092
+last_event_id: EVT-20261219-0155
+requirement_id: REQ-043
+revision: 1
+tests: []
+text: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.

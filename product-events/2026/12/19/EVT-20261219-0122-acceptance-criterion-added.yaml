@@ -1,0 +1,18 @@
+id: EVT-20261219-0122
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:32.976Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-037
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-073
+  requirement_id: REQ-037
+  text: Given a test result event, when it is validated against the schema, then
+    it must carry a schema version, its event type, a run id, a sequence number
+    within the run, and an occurred_at UTC timestamp ending in Z.

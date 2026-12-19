@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-094
+last_event_id: EVT-20261219-0160
+requirement_id: REQ-044
+revision: 1
+tests: []
+text: Given a run that reported only some tests, when results are projected, then only those tests change and every other test keeps its earlier result.

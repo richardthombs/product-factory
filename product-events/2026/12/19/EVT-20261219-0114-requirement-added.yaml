@@ -1,0 +1,18 @@
+id: EVT-20261219-0114
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:27.609Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-007
+        expected_revision: 4
+payload:
+  requirement_id: REQ-036
+  feature_id: FEAT-007
+  description: The system shall no longer check test source code when validating
+    product events, while keeping earlier TestCreated events that record a file
+    path and test name valid.

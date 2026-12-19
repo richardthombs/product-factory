@@ -1,0 +1,18 @@
+id: EVT-20261219-0189
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:54.072Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-048
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-115
+  requirement_id: REQ-048
+  text: Given a test that last failed and has passed before, when it is shown in
+    the review UI, then it shows failing since its first failure and when it
+    last passed.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-105
+last_event_id: EVT-20261219-0174
+requirement_id: REQ-046
+revision: 1
+tests: []
+text: Given an acceptance criterion with no linked tests, when results are rolled up, then it is reported as having no test linked, separately from not yet verified.

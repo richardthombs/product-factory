@@ -1,0 +1,17 @@
+id: EVT-20261219-0127
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:35.264Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-038
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-076
+  requirement_id: REQ-038
+  text: Given two test runs at the same time, when they write events, then each
+    run writes only to its own file.

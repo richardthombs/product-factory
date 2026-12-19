@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-076
+  - AC-077
+  - AC-078
+  - AC-079
+description: The system shall store the events of each test run as UTF-8 JSON Lines in a git-ignored test-events folder at the checkout root, one file per run named after the run id, and never in product-events or product-model.
+feature_id: FEAT-020
+id: REQ-038
+last_event_id: EVT-20261219-0130
+revision: 5

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-104
+last_event_id: EVT-20261219-0173
+requirement_id: REQ-046
+revision: 1
+tests: []
+text: Given an acceptance criterion with linked tests, when results are rolled up, then it is failing if any test last failed or is incomplete, otherwise not yet verified if any test has no result or has only been skipped, and otherwise passing.

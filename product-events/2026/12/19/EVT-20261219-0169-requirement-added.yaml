@@ -1,0 +1,17 @@
+id: EVT-20261219-0169
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:49.566Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 3
+payload:
+  requirement_id: REQ-045
+  feature_id: FEAT-025
+  description: The system shall record a test that started but did not finish as
+    incomplete, and a test in a run that may still be going as running.

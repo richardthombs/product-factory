@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-117
+  - AC-118
+  - AC-119
+  - AC-120
+  - AC-121
+description: The review UI shall never show a missing result as a pass or a failure.
+feature_id: FEAT-027
+id: REQ-049
+last_event_id: EVT-20261219-0197
+revision: 6

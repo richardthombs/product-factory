@@ -1,0 +1,18 @@
+id: EVT-20261219-0178
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:51.816Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 8
+payload:
+  feature_id: FEAT-026
+  capability_id: CAP-004
+  name: Compact old test runs
+  description: Reduces the number of stored test run files without changing the
+    projected results.

@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Lets a vitest test be marked with a TEST id and reports its result as test result events, without the test knowing which acceptance criterion it verifies.
+id: FEAT-021
+last_event_id: EVT-20261219-0140
+name: Report vitest results
+requirement_ids:
+  - REQ-040
+revision: 3
+status: defining
+status_reason: Specified from the test results design discussion; not yet reviewed.

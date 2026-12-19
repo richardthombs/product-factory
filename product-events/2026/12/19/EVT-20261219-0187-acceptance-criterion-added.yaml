@@ -1,0 +1,19 @@
+id: EVT-20261219-0187
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:54.072Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-048
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-113
+  requirement_id: REQ-048
+  text: Given a result whose commit is not reachable from the checked-out commit,
+    for example from another branch, a squash merge or a shallow clone, when it
+    is shown in the review UI, then its branch or short commit is shown instead
+    of a commit count.

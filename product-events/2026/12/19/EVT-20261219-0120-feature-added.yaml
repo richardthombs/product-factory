@@ -1,0 +1,18 @@
+id: EVT-20261219-0120
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:32.976Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 2
+payload:
+  feature_id: FEAT-020
+  capability_id: CAP-004
+  name: Define the test result event format
+  description: Defines a versioned, language-neutral format for the events that
+    test runs write, how they are ordered, and where they are stored.

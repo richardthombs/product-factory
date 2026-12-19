@@ -1,0 +1,17 @@
+id: EVT-20261219-0113
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:26.322Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-035
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-070
+  requirement_id: REQ-035
+  text: Given a TEST id that does not exist, when change-test is run, then the
+    command fails and no event is written.

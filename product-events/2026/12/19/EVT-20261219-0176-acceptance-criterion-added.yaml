@@ -1,0 +1,17 @@
+id: EVT-20261219-0176
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:50.773Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-046
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-107
+  requirement_id: REQ-046
+  text: Given a passing acceptance criterion with a flaky test result, when
+    results are rolled up, then it remains passing and is flagged flaky.

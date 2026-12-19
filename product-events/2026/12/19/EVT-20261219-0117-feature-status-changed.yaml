@@ -1,0 +1,17 @@
+id: EVT-20261219-0117
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T17:21:28.862Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-007
+        expected_revision: 5
+payload:
+  feature_id: FEAT-007
+  status: evolving
+  reason: Tests become scenarios identified by TEST id; source annotations and
+    source validation are being removed.

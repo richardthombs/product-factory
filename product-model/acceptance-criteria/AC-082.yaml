@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-082
+last_event_id: EVT-20261219-0136
+requirement_id: REQ-040
+revision: 1
+tests: []
+text: Given a marked vitest test that fails an assertion or throws, when it runs, then a test_finished event with status failed and a short failure message is written for its TEST id.

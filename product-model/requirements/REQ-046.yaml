@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-104
+  - AC-105
+  - AC-106
+  - AC-107
+  - AC-108
+description: The system shall roll test results up to acceptance criteria, requirements and features.
+feature_id: FEAT-025
+id: REQ-046
+last_event_id: EVT-20261219-0177
+revision: 6

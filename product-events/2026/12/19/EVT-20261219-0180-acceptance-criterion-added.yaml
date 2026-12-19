@@ -1,0 +1,18 @@
+id: EVT-20261219-0180
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:51.816Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-047
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-109
+  requirement_id: REQ-047
+  text: Given test run files older than a chosen age, when compaction is run, then
+    they are replaced by a compacted file and the projected results are
+    identical before and after.

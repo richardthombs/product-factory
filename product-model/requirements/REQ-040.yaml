@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-081
+  - AC-082
+  - AC-083
+  - AC-084
+  - AC-085
+description: The system shall provide a vitest integration that lets a test be marked with one or more TEST ids and writes test result events for each marked test it runs.
+feature_id: FEAT-021
+id: REQ-040
+last_event_id: EVT-20261219-0139
+revision: 6

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-072
+last_event_id: EVT-20261219-0116
+requirement_id: REQ-036
+revision: 1
+tests: []
+text: Given a TestCreated event recorded before scenario descriptions existed, with a file path and test name but no description, when validate-events is run, then it is accepted.

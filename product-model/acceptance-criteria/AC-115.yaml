@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-115
+last_event_id: EVT-20261219-0189
+requirement_id: REQ-048
+revision: 1
+tests: []
+text: Given a test that last failed and has passed before, when it is shown in the review UI, then it shows failing since its first failure and when it last passed.

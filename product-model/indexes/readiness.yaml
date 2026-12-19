@@ -9,6 +9,9 @@ capabilities:
   - capability_id: CAP-003
     status: shaping
     status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
+  - capability_id: CAP-004
+    status: shaping
+    status_reason: Proposed from the test results design discussion; scope and first features are under review.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -30,7 +33,8 @@ features:
     status: active
   - capability_id: CAP-002
     feature_id: FEAT-007
-    status: active
+    status: evolving
+    status_reason: Tests become scenarios identified by TEST id; source annotations and source validation are being removed.
   - capability_id: CAP-001
     feature_id: FEAT-008
     status: active
@@ -71,5 +75,37 @@ features:
     feature_id: FEAT-019
     status: implemented
     status_reason: Commands share one non-regressing UTC timestamp per command; replay orders by instant then numeric sequence; non-UTC timestamps rejected.
+  - capability_id: CAP-004
+    feature_id: FEAT-020
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-021
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-022
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-023
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-024
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-025
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-004
+    feature_id: FEAT-026
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
+  - capability_id: CAP-003
+    feature_id: FEAT-027
+    status: defining
+    status_reason: Specified from the test results design discussion; not yet reviewed.
 implementation_ready_features: []
 product_id: PROD-001

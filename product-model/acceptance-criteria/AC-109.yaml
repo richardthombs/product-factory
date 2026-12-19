@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-109
+last_event_id: EVT-20261219-0180
+requirement_id: REQ-047
+revision: 1
+tests: []
+text: Given test run files older than a chosen age, when compaction is run, then they are replaced by a compacted file and the projected results are identical before and after.

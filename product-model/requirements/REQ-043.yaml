@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-091
+  - AC-092
+description: The system shall convert a JUnit XML report into a test run file, using a product_test_id property on each test case to identify its TEST id.
+feature_id: FEAT-024
+id: REQ-043
+last_event_id: EVT-20261219-0155
+revision: 3

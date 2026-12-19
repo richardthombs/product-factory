@@ -1,0 +1,17 @@
+id: EVT-20261219-0153
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:45.316Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-024
+        expected_revision: 1
+payload:
+  requirement_id: REQ-043
+  feature_id: FEAT-024
+  description: The system shall convert a JUnit XML report into a test run file,
+    using a product_test_id property on each test case to identify its TEST id.

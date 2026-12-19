@@ -1,0 +1,16 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-110
+  - AC-111
+  - AC-112
+  - AC-113
+  - AC-114
+  - AC-115
+  - AC-116
+description: The review UI shall show each test scenario with its last result and how long ago it was produced.
+feature_id: FEAT-027
+id: REQ-048
+last_event_id: EVT-20261219-0190
+revision: 8

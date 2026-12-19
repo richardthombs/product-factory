@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-085
+last_event_id: EVT-20261219-0139
+requirement_id: REQ-040
+revision: 1
+tests: []
+text: Given a vitest test with no TEST id marker, when it runs, then no test result events are written for it.

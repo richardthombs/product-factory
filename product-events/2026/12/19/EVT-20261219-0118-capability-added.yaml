@@ -1,0 +1,12 @@
+id: EVT-20261219-0118
+type: CapabilityAdded
+occurred_at: 2026-12-19T17:21:30.097Z
+actor:
+  type: agent
+  id: capability_modeller
+payload:
+  capability_id: CAP-004
+  name: Verify product behaviour with test results
+  description: Enables users to see, for each test scenario, acceptance criterion,
+    requirement and feature, whether its tests have run and are passing, using
+    results that the test code reports against TEST ids.

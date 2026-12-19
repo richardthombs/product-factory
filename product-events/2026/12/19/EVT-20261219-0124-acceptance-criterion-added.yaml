@@ -1,0 +1,18 @@
+id: EVT-20261219-0124
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:32.976Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-037
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-075
+  requirement_id: REQ-037
+  text: Given a test_finished event, when it is validated against the schema, then
+    it must record the TEST id, a status of passed, failed or skipped, and the
+    duration, plus a short failure message when the status is failed.

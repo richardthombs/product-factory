@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-089
+last_event_id: EVT-20261219-0149
+requirement_id: REQ-042
+revision: 1
+tests: []
+text: Given a marked Rust test that panics, when it runs, then a test_finished event with status failed and the panic message is written.

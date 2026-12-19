@@ -2,11 +2,14 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-002
-description: Creates test artifacts for acceptance criteria using filename and test name, and annotates tests with AC ids.
+description: Defines test scenarios for acceptance criteria. Each scenario has a TEST id and a description of what it checks; the test code refers to the TEST id, and the product model never reads or changes source code.
 id: FEAT-007
-last_event_id: EVT-20260531-0024
+last_event_id: EVT-20261219-0117
 name: Create tests for acceptance criteria
 requirement_ids:
   - REQ-007
-revision: 2
-status: active
+  - REQ-035
+  - REQ-036
+revision: 6
+status: evolving
+status_reason: Tests become scenarios identified by TEST id; source annotations and source validation are being removed.

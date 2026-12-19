@@ -1,0 +1,18 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-093
+  - AC-094
+  - AC-095
+  - AC-096
+  - AC-097
+  - AC-098
+  - AC-099
+  - AC-100
+  - AC-101
+description: The system shall project test result events into a results view holding, for each TEST id, its last result and its last pass, without writing to product-events or product-model.
+feature_id: FEAT-025
+id: REQ-044
+last_event_id: EVT-20261219-0167
+revision: 10

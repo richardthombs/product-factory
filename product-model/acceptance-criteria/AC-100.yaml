@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-100
+last_event_id: EVT-20261219-0166
+requirement_id: REQ-044
+revision: 1
+tests: []
+text: Given a result for a TEST id that is not in the product model, when results are projected, then it is listed as an orphan result and not discarded.

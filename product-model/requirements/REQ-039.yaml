@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-080
+description: The system shall order test result events by occurred_at as a point in time, then by run id, then by sequence number compared as a number.
+feature_id: FEAT-020
+id: REQ-039
+last_event_id: EVT-20261219-0132
+revision: 2

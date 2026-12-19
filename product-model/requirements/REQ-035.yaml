@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-069
+  - AC-070
+description: The system shall let the description of an existing test scenario be changed while keeping its TEST id.
+feature_id: FEAT-007
+id: REQ-035
+last_event_id: EVT-20261219-0113
+revision: 3

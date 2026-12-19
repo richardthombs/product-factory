@@ -1,0 +1,17 @@
+id: EVT-20261219-0107
+type: FeatureChanged
+occurred_at: 2026-12-19T17:21:22.371Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-007
+        expected_revision: 2
+payload:
+  feature_id: FEAT-007
+  description: Defines test scenarios for acceptance criteria. Each scenario has a
+    TEST id and a description of what it checks; the test code refers to the
+    TEST id, and the product model never reads or changes source code.

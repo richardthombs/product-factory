@@ -1,0 +1,17 @@
+id: EVT-20261219-0128
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:35.264Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-038
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-077
+  requirement_id: REQ-038
+  text: Given a test run that stops part-way through, when its file is read, then
+    every line written before it stopped is still a complete, valid event.

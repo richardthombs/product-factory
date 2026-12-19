@@ -1,0 +1,17 @@
+id: EVT-20261219-0179
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:51.816Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-026
+        expected_revision: 1
+payload:
+  requirement_id: REQ-047
+  feature_id: FEAT-026
+  description: The system shall compact old test run files without changing the
+    projected results.

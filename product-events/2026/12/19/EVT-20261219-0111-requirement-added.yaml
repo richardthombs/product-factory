@@ -1,0 +1,17 @@
+id: EVT-20261219-0111
+type: RequirementAdded
+occurred_at: 2026-12-19T17:21:26.322Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-007
+        expected_revision: 3
+payload:
+  requirement_id: REQ-035
+  feature_id: FEAT-007
+  description: The system shall let the description of an existing test scenario
+    be changed while keeping its TEST id.

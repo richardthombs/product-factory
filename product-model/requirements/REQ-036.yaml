@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-071
+  - AC-072
+description: The system shall no longer check test source code when validating product events, while keeping earlier TestCreated events that record a file path and test name valid.
+feature_id: FEAT-007
+id: REQ-036
+last_event_id: EVT-20261219-0116
+revision: 3

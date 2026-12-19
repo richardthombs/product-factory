@@ -1,0 +1,17 @@
+id: EVT-20261219-0119
+type: CapabilityStatusChanged
+occurred_at: 2026-12-19T17:21:31.346Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 1
+payload:
+  capability_id: CAP-004
+  status: shaping
+  reason: Proposed from the test results design discussion; scope and first
+    features are under review.

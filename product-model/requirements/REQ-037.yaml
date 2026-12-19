@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-073
+  - AC-074
+  - AC-075
+description: The system shall define a versioned, language-neutral JSON Schema for test result events, covering run_started, test_started, test_finished and run_finished.
+feature_id: FEAT-020
+id: REQ-037
+last_event_id: EVT-20261219-0124
+revision: 4

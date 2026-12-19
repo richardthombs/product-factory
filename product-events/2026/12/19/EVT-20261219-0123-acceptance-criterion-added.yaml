@@ -1,0 +1,18 @@
+id: EVT-20261219-0123
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:32.976Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-037
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-074
+  requirement_id: REQ-037
+  text: Given a run_started event, when it is validated against the schema, then
+    it must record the commit SHA, the branch, whether the working tree had
+    uncommitted changes, and whether the run was local or in CI.

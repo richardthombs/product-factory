@@ -1,0 +1,19 @@
+id: EVT-20261219-0157
+type: FeatureAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 7
+payload:
+  feature_id: FEAT-025
+  capability_id: CAP-004
+  name: Project test results
+  description: Builds a view of the latest result for every TEST id from the
+    test-events folder, and rolls the results up to acceptance criteria,
+    requirements and features.

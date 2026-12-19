@@ -1,0 +1,18 @@
+id: EVT-20261219-0162
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:47.323Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-044
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-096
+  requirement_id: REQ-044
+  text: Given a skipped result after an earlier pass or failure, when results are
+    projected, then the last result remains that pass or failure and the test is
+    also marked as skipped since the skipping run.

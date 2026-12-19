@@ -1,0 +1,17 @@
+id: EVT-20261219-0144
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T17:21:40.737Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-041
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-087
+  requirement_id: REQ-041
+  text: Given an xUnit test with two ProductTest attributes, when it runs, then
+    each TEST id gets its own events with the same status and duration.

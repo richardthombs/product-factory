@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-075
+last_event_id: EVT-20261219-0124
+requirement_id: REQ-037
+revision: 1
+tests: []
+text: Given a test_finished event, when it is validated against the schema, then it must record the TEST id, a status of passed, failed or skipped, and the duration, plus a short failure message when the status is failed.
