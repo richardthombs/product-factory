@@ -78,7 +78,7 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string)
       productEvents: validation.events,
       repoRoot,
       git,
-      expectedPlatforms: config.testResults.platforms,
+      platforms: config.testResults.platforms,
     });
     return {
       status: "ok",

@@ -54,8 +54,8 @@ export type TestView = {
   revision: RevisionView | null;
   /** Newest first. */
   changes: ChangeView[];
-  /** What the test code last reported for this scenario. */
-  results: TestResultsView;
+  /** What the test code last reported for this scenario, on each platform. */
+  results: PlatformResultsView[];
   testStatus: NodeTestStatusView;
 };
 
@@ -81,14 +81,7 @@ export type TestResultView = {
   importedFrom: string | null;
 };
 
-/** A test's latest result on one platform. */
-export type PlatformResultsView = {
-  platform: string;
-  lastResult: TestResultView | null;
-  skippedSince: string | null;
-  runningSince: string | null;
-  stale: boolean;
-};
+
 
 export type TestResultsView = {
   /** Null when the test has never produced a pass, failure or incomplete result. */
@@ -102,12 +95,14 @@ export type TestResultsView = {
   runningSince: string | null;
   /** The acceptance criterion changed after the commit the last result came from. */
   stale: boolean;
-  /**
-   * The latest result on each platform. Empty when every result came from one
-   * platform. lastResult above is the worst of these.
-   */
-  platforms: PlatformResultsView[];
 };
+
+/**
+ * A test's results on one platform, from that platform's runs alone. Platform
+ * null appears only when no platforms are declared, for a test that has no
+ * results on any platform.
+ */
+export type PlatformResultsView = TestResultsView & { platform: string | null };
 
 /**
  * Every node in the product tree has a test status, worked out from the tests
@@ -119,26 +114,46 @@ export type TestResultsView = {
 export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_tests", "never_run", "passed"] as const;
 export type TestStatus = (typeof TEST_STATUSES)[number];
 
-export type NodeTestStatusView = {
+/** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
+export type CoverageView = "no_tests" | "partial_coverage" | "covered";
+
+/** What the tests beneath a node last did on one platform, ignoring coverage. */
+export type ResultStatusView = "failed" | "incomplete" | "never_run" | "passed";
+
+/** A node's test status on one platform. Platforms are never combined into one result. */
+export type PlatformTestStatusView = {
+  /**
+   * The declared platform. When none are declared, a platform that produced
+   * results beneath the node, or null for tests that have none anywhere.
+   */
+  platform: string | null;
+  /** The worst result of the tests beneath the node on this platform. */
+  result: ResultStatusView;
+  /** The result combined with coverage, in the order Failed, Incomplete, Partial coverage, Never run, Passed. */
   status: TestStatus;
-  /** Labels carried up from any test beneath the node. */
+  /** Labels carried up from any test beneath the node on this platform. */
   stale: boolean;
   flaky: boolean;
   skipped: boolean;
   running: boolean;
-  /** Platforms on which recent runs skipped a test beneath the node. Empty when every result came from one platform. */
-  skippedOn: string[];
-  /** Expected platforms that a test beneath the node, with results elsewhere, has no result from. */
-  notRunOn: string[];
+};
+
+export type NodeTestStatusView = {
+  coverage: CoverageView;
+  /** One entry for each platform the node has results for. Empty when there are no tests beneath it. */
+  platforms: PlatformTestStatusView[];
 };
 
 /** How many acceptance criteria beneath a node have each test status. Deliberately not a percentage. */
 export type TestStatusCountsView = Record<Exclude<TestStatus, "partial_coverage">, number>;
 
+/** Acceptance criteria counted by test status on one platform. Criteria without tests count as No tests on every platform. */
+export type PlatformTestStatusCountsView = { platform: string | null; counts: TestStatusCountsView };
+
 export type OrphanResultView = {
   /** A TEST id that test code reported but the product model does not contain. */
   testId: string;
-  results: TestResultsView;
+  results: PlatformResultsView[];
 };
 
 export type TestResultsSourceView = {
@@ -150,10 +165,12 @@ export type TestResultsSourceView = {
   /** Lines in the folder that could not be read and were skipped. */
   unreadableLines: number;
   orphans: OrphanResultView[];
-  /** Operating systems that runs recorded, in display order. */
-  platforms: string[];
-  /** Platforms results are expected from, from the repository's configuration. */
-  expectedPlatforms: string[];
+  /** Platforms declared in the repository's configuration, in its order. Empty when none are declared. */
+  declaredPlatforms: string[];
+  /** Platforms that runs recorded, with "unrecorded" for runs that recorded none. */
+  recordedPlatforms: string[];
+  /** Runs on platforms that are not declared, which count towards no result. */
+  ignoredRunCount: number;
 };
 
 export type AcceptanceCriterionView = {
@@ -174,7 +191,7 @@ export type RequirementView = {
   changes: ChangeView[];
   acceptanceCriteria: AcceptanceCriterionView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: TestStatusCountsView;
+  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type FeatureView = {
@@ -189,7 +206,7 @@ export type FeatureView = {
   changes: ChangeView[];
   requirements: RequirementView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: TestStatusCountsView;
+  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type CapabilityView = {
@@ -203,7 +220,7 @@ export type CapabilityView = {
   changes: ChangeView[];
   features: FeatureView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: TestStatusCountsView;
+  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type ProductView = {
@@ -214,7 +231,7 @@ export type ProductView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: TestStatusCountsView;
+  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type ProjectionSourceView = {
@@ -264,8 +281,8 @@ export function formatPlatformName(platform: string): string {
       return "Windows";
     case "macos":
       return "macOS";
-    case "unknown":
-      return "an unrecorded platform";
+    case "unrecorded":
+      return "Unrecorded platform";
     default:
       return platform;
   }

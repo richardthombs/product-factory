@@ -16,7 +16,7 @@ import { setFeatureStatus } from "../src/commands/setFeatureStatus.js";
 import { replayEvents } from "../src/projection/replay.js";
 import { createGitFacts, type GitFacts } from "../src/testResults/gitFacts.js";
 import { currentPlatform, operatingSystemName, validateTestResultEvent } from "../src/testResults/events.js";
-import { projectTestResults, UNKNOWN_PLATFORM, type ProjectTestResultsOptions, type TestResultsProjection } from "../src/testResults/projectResults.js";
+import { projectTestResults, UNRECORDED_PLATFORM, type NodeTestStatus, type ProjectTestResultsOptions, type TestResultsProjection } from "../src/testResults/projectResults.js";
 import { TestRunWriter } from "../src/testResults/writer.js";
 import { readTestEvents } from "../src/testResults/reader.js";
 import { listFilesRecursive } from "../src/util/fs.js";
@@ -95,7 +95,7 @@ function writeRun(
   return file;
 }
 
-const statusOf = (results: TestResultsProjection, id: string) => results.testStatuses.get(id)?.status;
+const statusOf = (results: OnePlatform, id: string) => results.testStatuses.get(id)?.status;
 
 /** Re-reads the event store after commands have changed it. */
 async function refreshedStore(store: Awaited<ReturnType<typeof modelStore>>) {
@@ -104,7 +104,8 @@ async function refreshedStore(store: Awaited<ReturnType<typeof modelStore>>) {
   return { ...store, validation, state: replayEvents(validation.events) };
 }
 
-async function project(store: Awaited<ReturnType<typeof modelStore>>, extra: Partial<ProjectTestResultsOptions> = {}) {
+/** The projection with every platform, as the review UI receives it. */
+async function projectAll(store: Awaited<ReturnType<typeof modelStore>>, extra: Partial<ProjectTestResultsOptions> = {}): Promise<TestResultsProjection> {
   return projectTestResults({
     read: await readTestEvents(store.testEventsDir),
     state: store.state,
@@ -112,6 +113,35 @@ async function project(store: Awaited<ReturnType<typeof modelStore>>, extra: Par
     repoRoot: store.root,
     ...extra,
   });
+}
+
+/**
+ * The roll-up rules apply on each platform separately. These tests check them
+ * on one declared platform, linux, on which results from runs that recorded no
+ * platform count, so every node has exactly one result.
+ */
+async function project(store: Awaited<ReturnType<typeof modelStore>>, extra: Partial<ProjectTestResultsOptions> = {}) {
+  return onePlatform(await projectAll(store, { platforms: ["linux"], ...extra }));
+}
+
+type OnePlatform = ReturnType<typeof onePlatform>;
+
+function onePlatform(results: TestResultsProjection) {
+  const single = (status: NodeTestStatus) => {
+    if (status.coverage === "no_tests") {
+      return { status: "no_tests" as const, stale: false, flaky: false, skipped: false, running: false };
+    }
+    expect(status.platforms).toHaveLength(1);
+    const { platform: _platform, result: _result, ...rest } = status.platforms[0];
+    return rest;
+  };
+  return {
+    ...results,
+    tests: new Map([...results.tests].map(([id, entries]) => [id, entries[0]])),
+    orphans: new Map([...results.orphans].map(([id, entries]) => [id, entries[0]])),
+    testStatuses: new Map([...results.testStatuses].map(([id, status]) => [id, single(status)])),
+    testStatusCounts: new Map([...results.testStatusCounts].map(([id, entries]) => [id, entries[0].counts])),
+  };
 }
 
 describe("test results projection", () => {
@@ -320,7 +350,7 @@ describe("test results projection", () => {
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
 
     const results = await project(store);
-    expect(results.testStatuses.get("AC-003")).toEqual({ status: "no_tests", stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] });
+    expect(results.testStatuses.get("AC-003")).toEqual({ status: "no_tests", stale: false, flaky: false, skipped: false, running: false });
     expect(statusOf(results, "AC-002")).toBe("never_run");
   });
 
@@ -370,13 +400,14 @@ describe("test results projection", () => {
 
     const validation = await validateEvents(store.eventsRoot);
     const facts = createGitFacts(store.root);
-    const results = projectTestResults({
+    const results = onePlatform(projectTestResults({
       read: await readTestEvents(store.testEventsDir),
       state: replayEvents(validation.events),
       productEvents: validation.events,
       repoRoot: store.root,
       git: facts,
-    });
+      platforms: ["linux"],
+    }));
 
     expect(facts.commitsBetween(resultCommit, facts.headCommit() ?? "")).toBe(1);
     expect(results.tests.get("TEST-001")?.stale).toBe(true);
@@ -551,6 +582,10 @@ describe("test results projection", () => {
 
 describe("test results by platform", () => {
   const git = { commit: null, branch: "main", dirty: false };
+  const resultsOn = (results: TestResultsProjection, testId: string) =>
+    Object.fromEntries((results.tests.get(testId) ?? []).map((entry) => [entry.platform ?? "none", entry.lastResult?.status ?? "never_run"]));
+  const statusesOn = (results: TestResultsProjection, id: string) =>
+    Object.fromEntries((results.testStatuses.get(id)?.platforms ?? []).map((entry) => [entry.platform ?? "none", entry.result]));
 
   it("records the operating system, architecture and runtime of each run [TEST-222]", async () => {
     const store = await modelStore();
@@ -570,94 +605,109 @@ describe("test results by platform", () => {
     expect(started.platform).toEqual({ os: operatingSystemName(process.platform), arch: process.arch, runtime: "node", runtime_version: process.versions.node });
   });
 
-  it("counts results from runs without a platform on every recorded platform, so later results replace them [TEST-223]", async () => {
+  it("counts results from runs without a platform on every declared platform, where newer results replace them [TEST-223]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-old", "2026-06-02T09:00:00Z", [["TEST-001", "failed"], ["TEST-003", "passed"]]);
     writeRun(store.testEventsDir, "run-new", "2026-06-03T09:00:00Z", [["TEST-001", "passed"]], { platform: "windows" });
 
-    const read = await readTestEvents(store.testEventsDir);
-    expect(read.problems).toEqual([]);
-    const results = await project(store);
-    expect(results.platforms).toEqual(["windows"]);
-    expect(results.tests.get("TEST-001")?.lastResult).toMatchObject({ status: "passed", runId: "run-new", platform: "windows" });
-    expect(results.tests.get("TEST-001")?.platforms.map((platform) => platform.platform)).toEqual(["windows"]);
-    // A result recorded without a platform still counts on Windows.
-    expect(results.tests.get("TEST-003")?.lastResult).toMatchObject({ status: "passed", runId: "run-old", platform: null });
+    expect((await readTestEvents(store.testEventsDir)).problems).toEqual([]);
+    const results = await projectAll(store, { platforms: ["linux", "windows"] });
+    expect(resultsOn(results, "TEST-001")).toEqual({ linux: "failed", windows: "passed" });
+    expect(results.tests.get("TEST-001")?.find((entry) => entry.platform === "windows")?.lastResult).toMatchObject({ runId: "run-new" });
+    expect(resultsOn(results, "TEST-003")).toEqual({ linux: "passed", windows: "passed" });
   });
 
-  it("puts results on one platform named unknown when no run recorded a platform [TEST-224]", async () => {
+  it("gives results from runs without a platform to every declared platform alike [TEST-224]", async () => {
     const store = await modelStore();
-    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
-    writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "failed"]]);
+    writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "failed"]]);
 
-    const results = await project(store);
-    expect(results.platforms).toEqual([]);
-    expect(results.tests.get("TEST-001")?.platforms.map((platform) => platform.platform)).toEqual([UNKNOWN_PLATFORM]);
-    expect(statusOf(results, "TEST-001")).toBe("failed");
-    expect(results.testStatuses.get("TEST-001")?.notRunOn).toEqual([]);
+    const results = await projectAll(store, { platforms: ["linux", "macos"] });
+    expect(resultsOn(results, "TEST-001")).toEqual({ linux: "passed", macos: "passed" });
+    expect(resultsOn(results, "TEST-003")).toEqual({ linux: "failed", macos: "failed" });
+    expect(resultsOn(results, "TEST-002")).toEqual({ linux: "never_run", macos: "never_run" });
   });
 
-  it("keeps a failure on one platform even when another platform passes later [TEST-225]", async () => {
+  it("keeps each declared platform's result apart, never combining them [TEST-225]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "failed"]], { platform: "linux" });
     writeRun(store.testEventsDir, "run-windows", "2026-06-03T09:00:00Z", [["TEST-001", "passed"]], { platform: "windows" });
 
-    const results = await project(store);
-    expect(statusOf(results, "TEST-001")).toBe("failed");
-    expect(results.tests.get("TEST-001")?.lastResult).toMatchObject({ status: "failed", platform: "linux", runId: "run-linux" });
-    expect(results.tests.get("TEST-001")?.lastPassed).toMatchObject({ platform: "windows" });
-    expect(statusOf(results, "AC-001")).toBe("failed");
+    const results = await projectAll(store, { platforms: ["linux", "windows"] });
+    expect(resultsOn(results, "TEST-001")).toEqual({ linux: "failed", windows: "passed" });
+    expect(statusesOn(results, "TEST-001")).toEqual({ linux: "failed", windows: "passed" });
+    expect(statusesOn(results, "AC-001")).toEqual({ linux: "failed", windows: "never_run" });
+    // A node's status is only ever per platform.
+    expect(Object.keys(results.testStatuses.get("TEST-001")!)).toEqual(["coverage", "platforms"]);
   });
 
-  it("keeps a pass when another platform skips the test, labelled Skipped on that platform [TEST-226]", async () => {
+  it("shows a skip on one platform without affecting another platform's pass [TEST-226]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]], { platform: "linux" });
     writeRun(store.testEventsDir, "run-windows", "2026-06-03T09:00:00Z", [["TEST-001", "skipped"]], { platform: "windows" });
 
-    const results = await project(store);
-    expect(results.testStatuses.get("TEST-001")).toMatchObject({ status: "passed", skipped: true, skippedOn: ["windows"] });
-    expect(results.testStatuses.get("AC-001")).toMatchObject({ skipped: true, skippedOn: ["windows"] });
+    const results = await projectAll(store, { platforms: ["linux", "windows"] });
+    const [linux, windows] = results.testStatuses.get("TEST-001")!.platforms;
+    expect(linux).toMatchObject({ platform: "linux", result: "passed", skipped: false });
+    expect(windows).toMatchObject({ platform: "windows", result: "never_run", skipped: true });
   });
 
-  it("labels a test with no result from an expected platform Not run on it, without changing its status [TEST-229]", async () => {
+  it("makes a test never run on a declared platform it has no result from [TEST-229]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]], { platform: "linux" });
     writeRun(store.testEventsDir, "run-windows", "2026-06-03T09:00:00Z", [["TEST-001", "passed"]], { platform: "windows" });
 
-    const results = await project(store, { expectedPlatforms: ["linux", "windows", "macos"] });
-    expect(results.testStatuses.get("TEST-001")).toMatchObject({ status: "passed", notRunOn: ["macos"] });
-    expect(results.expectedPlatforms).toEqual(["linux", "windows", "macos"]);
+    const results = await projectAll(store, { platforms: ["linux", "windows", "macos"] });
+    expect(resultsOn(results, "TEST-001")).toEqual({ linux: "passed", windows: "passed", macos: "never_run" });
+    expect(results.declaredPlatforms).toEqual(["linux", "windows", "macos"]);
   });
 
-  it("labels a test skipped on an expected platform Skipped on it, not Not run on it [TEST-230]", async () => {
+  it("ignores runs on platforms that are not declared, and the report says how many [TEST-230]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]], { platform: "linux" });
-    writeRun(store.testEventsDir, "run-windows", "2026-06-03T09:00:00Z", [["TEST-001", "skipped"]], { platform: "windows" });
+    writeRun(store.testEventsDir, "run-macos", "2026-06-03T09:00:00Z", [["TEST-001", "failed"], ["TEST-003", "failed"]], { platform: "macos" });
 
-    const results = await project(store, { expectedPlatforms: ["linux", "windows"] });
-    expect(results.testStatuses.get("TEST-001")).toMatchObject({ status: "passed", skippedOn: ["windows"], notRunOn: [] });
+    const results = await projectAll(store, { platforms: ["linux", "windows"] });
+    expect(results.ignoredRunCount).toBe(1);
+    expect(resultsOn(results, "TEST-001")).toEqual({ linux: "passed", windows: "never_run" });
+    expect(resultsOn(results, "TEST-003")).toEqual({ linux: "never_run", windows: "never_run" });
+
+    writeFileSync(path.join(store.root, "product-factory.config.json"), JSON.stringify({ testResults: { platforms: ["linux", "windows"] } }));
+    const report = spawnSync(
+      process.execPath,
+      ["--import", "tsx", path.join(import.meta.dirname, "..", "src", "cli", "test-results.ts"), "--events-root", store.eventsRoot, "--test-events-dir", store.testEventsDir],
+      { cwd: path.resolve(import.meta.dirname, "..", ".."), encoding: "utf8" },
+    );
+    expect(report.status, report.stderr).toBe(0);
+    expect(report.stdout).toContain("ignored 1 run(s) from platforms that are not declared");
   });
 
-  it("labels nothing as not run on a platform when no platforms are expected [TEST-231]", async () => {
-    const store = await modelStore();
-    writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "failed"]], { platform: "linux" });
-
-    const results = await project(store);
-    expect(results.testStatuses.size).toBeGreaterThan(5);
-    for (const [id, status] of results.testStatuses) {
-      expect(status.notRunOn, id).toEqual([]);
-    }
-  });
-
-  it("carries a Not run on label up to every node above the test [TEST-232]", async () => {
+  it("without declared platforms, gives each node a result only for the platforms that ran its tests [TEST-231]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]], { platform: "linux" });
+    writeRun(store.testEventsDir, "run-windows", "2026-06-03T09:00:00Z", [["TEST-003", "failed"]], { platform: "windows" });
 
-    const results = await project(store, { expectedPlatforms: ["linux", "windows"] });
-    for (const id of ["TEST-001", "AC-001", "REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(results.testStatuses.get(id)?.notRunOn, id).toEqual(["windows"]);
+    const results = await projectAll(store);
+    expect(resultsOn(results, "TEST-001")).toEqual({ linux: "passed" });
+    expect(resultsOn(results, "TEST-003")).toEqual({ windows: "failed" });
+    expect(resultsOn(results, "TEST-002")).toEqual({ none: "never_run" });
+    expect(statusesOn(results, "REQ-001")).toEqual({ linux: "passed", windows: "failed", none: "never_run" });
+    expect(results.recordedPlatforms).toEqual(["linux", "windows"]);
+
+    // Runs that recorded no platform appear as an unrecorded platform.
+    writeRun(store.testEventsDir, "run-old", "2026-06-04T09:00:00Z", [["TEST-004", "passed"]]);
+    expect(resultsOn(await projectAll(store), "TEST-004")).toEqual({ [UNRECORDED_PLATFORM]: "passed" });
+  });
+
+  it("rolls each platform up the tree separately [TEST-232]", async () => {
+    const store = await modelStore();
+    writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [["TEST-001", "failed"], ["TEST-002", "passed"], ["TEST-003", "passed"], ["TEST-004", "passed"]], { platform: "linux" });
+    writeRun(store.testEventsDir, "run-windows", "2026-06-03T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "passed"], ["TEST-004", "passed"]], { platform: "windows" });
+
+    const results = await projectAll(store, { platforms: ["linux", "windows"] });
+    for (const id of ["AC-001", "REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
+      expect(statusesOn(results, id), id).toEqual({ linux: "failed", windows: "passed" });
     }
-    // A test that has never run anywhere is already Never run, and is not labelled.
-    expect(results.testStatuses.get("TEST-004")?.notRunOn).toEqual([]);
+    // Coverage is shown once, apart from the platforms: AC-003 has no tests.
+    expect(results.testStatuses.get("PROD-001")?.coverage).toBe("partial_coverage");
   });
 });

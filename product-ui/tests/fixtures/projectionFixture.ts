@@ -1,25 +1,44 @@
 import type {
   ChangeView,
   NodeTestStatusView,
+  PlatformResultsView,
+  PlatformTestStatusCountsView,
+  PlatformTestStatusView,
   ProjectionViewModel,
-  TestResultsView,
   TestStatus,
   TestStatusCountsView,
 } from "../../src/contract/projectionViewModel.js";
 
-/** A node's test status, with any labels set. */
-export function testStatus(status: TestStatus, labels: Partial<Omit<NodeTestStatusView, "status">> = {}): NodeTestStatusView {
-  return { status, stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [], ...labels };
+export type StatusLabels = Partial<Pick<PlatformTestStatusView, "stale" | "flaky" | "skipped" | "running">>;
+
+/**
+ * A node's test status with one result: on no particular platform unless one
+ * is given. No tests and Partial coverage set the coverage; a partially
+ * covered node's tested criteria have never run.
+ */
+export function testStatus(status: TestStatus, labels: StatusLabels = {}, platform: string | null = null): NodeTestStatusView {
+  if (status === "no_tests") {
+    return { coverage: "no_tests", platforms: [] };
+  }
+  return {
+    coverage: status === "partial_coverage" ? "partial_coverage" : "covered",
+    platforms: [platformStatus(status === "partial_coverage" ? "never_run" : status, labels, platform)],
+  };
 }
 
-/** Acceptance criteria counted by test status; unspecified statuses are zero. */
-export function statusCounts(counts: Partial<TestStatusCountsView> = {}): TestStatusCountsView {
-  return { passed: 0, failed: 0, incomplete: 0, never_run: 0, no_tests: 0, ...counts };
+/** One platform's entry in a node's test status. */
+export function platformStatus(result: PlatformTestStatusView["result"], labels: StatusLabels = {}, platform: string | null = null): PlatformTestStatusView {
+  return { platform, result, status: result, stale: false, flaky: false, skipped: false, running: false, ...labels };
 }
 
-/** Results of a test that has never run. */
-export function neverRun(): TestResultsView {
-  return { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false, platforms: [] };
+/** Acceptance criteria counted by test status, with no platform; unspecified statuses are zero. */
+export function statusCounts(counts: Partial<TestStatusCountsView> = {}, platform: string | null = null): PlatformTestStatusCountsView[] {
+  return [{ platform, counts: { passed: 0, failed: 0, incomplete: 0, never_run: 0, no_tests: 0, ...counts } }];
+}
+
+/** Results of a test that has never run anywhere. */
+export function neverRun(): PlatformResultsView[] {
+  return [{ platform: null, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }];
 }
 
 function change(eventNumber: number, eventType: string, summary: string, detail: string | null = null): ChangeView {
@@ -161,7 +180,7 @@ export function createProjectionFixture(): ProjectionViewModel {
         testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
       },
     ],
-    testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [], platforms: [], expectedPlatforms: [] },
+    testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [], declaredPlatforms: [], recordedPlatforms: [], ignoredRunCount: 0 },
   };
 }
 

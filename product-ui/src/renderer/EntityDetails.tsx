@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import type { ChangeView, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
+import { Fragment, type ReactNode } from "react";
+import { formatPlatformName, type ChangeView, type EntityView, type ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
 import { NodeStatus } from "./NodeStatus.js";
 import { TestResultSummary, TestStatusCounts, TestStatusPills, formatAge } from "./TestResults.js";
@@ -82,21 +82,30 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
             <Fact label="Last result">
               <TestResultSummary results={entity.results} now={now} branch={branch} />
             </Fact>
-            {entity.results.lastPassed && entity.results.lastResult?.status !== "passed" ? (
-              <Fact label="Last passed">{formatAge(entity.results.lastPassed.finishedAt, now)}</Fact>
-            ) : null}
-            {entity.results.lastResult ? (
-              <Fact label="Run">
-                <code>{entity.results.lastResult.runId}</code>
-                {entity.results.lastResult.commit ? (
-                  <>
-                    {" at "}
-                    <code>{entity.results.lastResult.commit.slice(0, 7)}</code>
-                  </>
-                ) : null}
-                {entity.results.lastResult.source ? ` (${entity.results.lastResult.source})` : null}
-              </Fact>
-            ) : null}
+            {entity.results.map((results) => {
+              // With more than one platform, each platform's facts are named after it.
+              const on = entity.results.length > 1 && results.platform ? ` on ${formatPlatformName(results.platform)}` : "";
+              const last = results.lastResult;
+              return (
+                <Fragment key={results.platform ?? "none"}>
+                  {results.lastPassed && last?.status !== "passed" ? (
+                    <Fact label={`Last passed${on}`}>{formatAge(results.lastPassed.finishedAt, now)}</Fact>
+                  ) : null}
+                  {last ? (
+                    <Fact label={`Run${on}`}>
+                      <code>{last.runId}</code>
+                      {last.commit ? (
+                        <>
+                          {" at "}
+                          <code>{last.commit.slice(0, 7)}</code>
+                        </>
+                      ) : null}
+                      {last.source ? ` (${last.source})` : null}
+                    </Fact>
+                  ) : null}
+                </Fragment>
+              );
+            })}
           </>
         ) : null}
         <Fact label="Revision">{entity.revision ? entity.revision.revision : "Unknown"}</Fact>
@@ -194,8 +203,9 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
         </section>
       );
     case "test":
+      // A div, not a paragraph: results from several platforms are a list.
       return (
-        <p className="pf-doc__test" data-entity-id={entity.id}>
+        <div className="pf-doc__test" data-entity-id={entity.id}>
           Tested by {idLink}{" "}
           {entity.description ? (
             <span className="pf-doc__test-name">{entity.description}</span>
@@ -206,7 +216,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
             </>
           )}{" "}
           <TestResultSummary results={entity.results} now={now} branch={projection.source.branch} />
-        </p>
+        </div>
       );
   }
 }

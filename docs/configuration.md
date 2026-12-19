@@ -4,9 +4,9 @@ A repository can add an optional `product-factory.config.json` file at its root.
 
 The file is JSON, checked against the schema in [`product-tools/schemas/product-factory.config.v1.schema.json`](../product-tools/schemas/product-factory.config.v1.schema.json). Point `$schema` at it so your editor can check and complete the file. A command that finds a problem in the file stops and names the setting at fault. The review UI shows the problem instead of the model until it is fixed.
 
-## Expected platforms
+## Platforms
 
-List the operating systems your tests should run on. A test that has results from some platforms but none from a listed one is labelled **Not run on** that platform, for example *Not run on macOS*. The label is carried up the tree, and does not change the test status: it shows a gap, not a failure.
+Every test run records the operating system it ran on, and results from different platforms are never combined. List the operating systems your tests should run on, and every node in the review UI shows one result for each of them, in the order listed: an icon for the platform, then its result, such as Passed on Windows and Failed on macOS. A listed platform with no result for a test shows Never run. Runs on platforms you have not listed are ignored, and `npm run test-results` says how many.
 
 ```json
 {
@@ -17,7 +17,9 @@ List the operating systems your tests should run on. A test that has results fro
 }
 ```
 
-Leave `platforms` out to expect no particular platform. Every test run records the platform it ran on either way, and a test's status is the worst of its latest results on each platform, so a failure on Linux is never hidden by a later pass on Windows.
+Leave `platforms` out to expect no particular platform. Each node then shows a result only for the platforms that actually ran the tests beneath it, and a test that has never run anywhere shows Never run without a platform.
+
+Results from runs recorded before platforms were count on every listed platform; with none listed, they are shown as an unrecorded platform. Whether every acceptance criterion has tests is shown once, as No tests or Partial coverage, apart from the platform results.
 
 ## Test result sources
 

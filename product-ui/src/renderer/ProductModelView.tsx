@@ -3,7 +3,7 @@ import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { EntityDetails } from "./EntityDetails.js";
 import { ModelTree } from "./ModelTree.js";
 import { indexProjection } from "./projectionIndex.js";
-import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
+import { TestResultsNotice, TestStatusCounts, TestStatusPills } from "./TestResults.js";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -58,11 +58,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
           <SummaryItem label="Acceptance criteria" value={counts.acceptanceCriteria} />
           <SummaryItem label="Tests" value={counts.tests} />
           <SummaryItem label="Test status" value={<TestStatusPills testStatus={projection.product.testStatus} kind="product" />} />
-          <SummaryItem label="Passed" value={projection.product.testStatusCounts.passed} />
-          <SummaryItem label="Failed" value={projection.product.testStatusCounts.failed} />
-          <SummaryItem label="Incomplete" value={projection.product.testStatusCounts.incomplete} />
-          <SummaryItem label="Never run" value={projection.product.testStatusCounts.never_run} />
-          <SummaryItem label="No tests" value={projection.product.testStatusCounts.no_tests} />
+          <SummaryItem label="Acceptance criteria by result" value={<TestStatusCounts counts={projection.product.testStatusCounts} />} />
         </dl>
         <p className="pf-review__source">
           Last event <code>{source.lastEventId}</code> at {source.lastOccurredAt}

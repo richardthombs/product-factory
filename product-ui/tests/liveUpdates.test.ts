@@ -206,6 +206,6 @@ describe("live review updates", () => {
     const pushed = await stream.next((response) => response.status === "ok" && response.projection.testResults.runCount === 1, 2000);
     if (pushed.status !== "ok") throw new Error("expected a projection");
     const criterion = pushed.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
-    expect(criterion.tests[0].results.lastResult).toMatchObject({ status: "passed" });
+    expect(criterion.tests[0].results[0].lastResult).toMatchObject({ status: "passed" });
   });
 });

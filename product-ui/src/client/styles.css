@@ -362,8 +362,7 @@ code {
 }
 
 .pf-badge--flag-stale,
-.pf-badge--flag-flaky,
-.pf-badge--flag-notRunOn {
+.pf-badge--flag-flaky {
   border-color: #d4a72c66;
   color: var(--pf-warning-text);
 }
@@ -378,10 +377,40 @@ code {
   margin: 0.15rem 0;
 }
 
-.pf-platforms__name {
+/* Hidden on screen, still read by screen readers. */
+.pf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pf-platform-icon {
   display: inline-block;
-  min-width: 4.5rem;
-  color: var(--pf-muted);
+  margin-right: 0.3em;
+  line-height: 1;
+}
+
+.pf-platform-icon svg {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+}
+
+.pf-counts-by-platform {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pf-counts-by-platform__platform {
+  display: inline-block;
+  min-width: 1.5em;
 }
 
 .pf-result__age {

@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type {
+  PlatformResultsView,
   ProjectionViewModel,
   TestResultView,
   TestResultsView,
@@ -44,12 +45,13 @@ function result(overrides: Partial<TestResultView>): TestResultView {
   };
 }
 
-function results(overrides: Partial<TestResultsView>): TestResultsView {
-  return { ...neverRun(), ...overrides };
+/** A test's results on no particular platform. */
+function results(overrides: Partial<TestResultsView>): PlatformResultsView[] {
+  return [{ ...neverRun()[0], ...overrides }];
 }
 
 /** A test's status follows from its results, as the server would work it out. */
-function statusFromResults(testResults: TestResultsView) {
+function statusFromResults([testResults]: PlatformResultsView[]) {
   return testStatus(testResults.lastResult?.status ?? "never_run", {
     stale: testResults.stale,
     flaky: testResults.lastResult?.flaky ?? false,
@@ -58,7 +60,7 @@ function statusFromResults(testResults: TestResultsView) {
   });
 }
 
-function test(id: string, description: string | null, testResults: TestResultsView): TestView {
+function test(id: string, description: string | null, testResults: PlatformResultsView[]): TestView {
   return { kind: "test", id, description, filePath: null, testName: null, revision: null, changes: [], results: testResults, testStatus: statusFromResults(testResults) };
 }
 
@@ -121,8 +123,9 @@ function projectionWithResults(): ProjectionViewModel {
     runCount: 3,
     folder: "test-events",
     unreadableLines: 0,
-    platforms: [],
-    expectedPlatforms: [],
+    declaredPlatforms: [],
+    recordedPlatforms: [],
+    ignoredRunCount: 0,
     orphans: [{ testId: "TEST-999", results: results({ lastResult: result({ status: "failed", message: "boom", finishedAt: ago(1) }), failingSince: ago(1) }) }],
   };
   return projection;
@@ -185,7 +188,7 @@ describe("test results in the review UI", () => {
 
     const projection = projectionWithResults();
     const unreachable = projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[2];
-    unreachable.results.lastResult = result({ commitsAgo: null, branch: null, commit: "abcdef1234567890abcdef1234567890abcdef12" });
+    unreachable.results[0].lastResult = result({ commitsAgo: null, branch: null, commit: "abcdef1234567890abcdef1234567890abcdef12" });
     details = renderAndSelect(projection, "TEST-003");
     expect(fact(details, "Last result").textContent).toContain("3 days ago · at abcdef1");
   });

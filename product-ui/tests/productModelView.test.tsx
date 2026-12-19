@@ -80,7 +80,7 @@ describe("ProductModelView", () => {
     expect(testedRow.querySelector('[data-test-status="no_tests"]')).toBeNull();
 
     const summary = screen.getByLabelText("Projection summary");
-    expect(within(summary).getByText("No tests", { selector: "dt" }).nextElementSibling?.textContent).toBe("1");
+    expect(summary.querySelector('[data-count="no_tests"]')?.textContent).toMatch(/1 no tests$/);
 
     selectInTree("AC-002");
     expect(detailsPanel().textContent).toContain("No tests are linked to this acceptance criterion.");

@@ -9,8 +9,8 @@ import type { LoadedEvent } from "../../../product-tools/src/validation/types.js
 import type { GitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
 import {
   projectTestResults,
+  type PlatformResultState,
   type TestResult,
-  type TestResultState,
   type TestResultsProjection,
 } from "../../../product-tools/src/testResults/projectResults.js";
 import {
@@ -24,9 +24,9 @@ import {
   type RequirementView,
   type RevisionView,
   type TestResultView,
-  type TestResultsView,
   type NodeTestStatusView,
-  type TestStatusCountsView,
+  type PlatformResultsView,
+  type PlatformTestStatusCountsView,
   type TestView,
 } from "../contract/projectionViewModel.js";
 
@@ -82,8 +82,6 @@ export function buildProjectionViewModel(
     repoRoot: "",
   });
   const head = options.git?.headCommit() ?? null;
-  // Platform names mean something only when results come from more than one platform.
-  const multiplePlatforms = testResults.platforms.length > 1;
   const resultView = (result: TestResult | null): TestResultView | null =>
     result
       ? {
@@ -102,32 +100,23 @@ export function buildProjectionViewModel(
           importedFrom: result.importedFrom,
         }
       : null;
-  const resultsView = (results: TestResultState | undefined): TestResultsView => ({
-    lastResult: resultView(results?.lastResult ?? null),
-    lastPassed: resultView(results?.lastPassed ?? null),
-    failingSince: results?.failingSince ?? null,
-    skippedSince: results?.skippedSince ?? null,
-    runningSince: results?.running?.startedAt ?? null,
-    stale: results?.stale ?? false,
-    platforms: multiplePlatforms
-      ? (results?.platforms ?? []).map((platform) => ({
-          platform: platform.platform,
-          lastResult: resultView(platform.lastResult),
-          skippedSince: platform.skippedSince,
-          runningSince: platform.running?.startedAt ?? null,
-          stale: platform.stale,
-        }))
-      : [],
-  });
+  const resultsView = (results: PlatformResultState[]): PlatformResultsView[] =>
+    results.map((result) => ({
+      platform: result.platform,
+      lastResult: resultView(result.lastResult),
+      lastPassed: resultView(result.lastPassed),
+      failingSince: result.failingSince,
+      skippedSince: result.skippedSince,
+      runningSince: result.running?.startedAt ?? null,
+      stale: result.stale,
+    }));
   const testStatusOf = (id: string): NodeTestStatusView => {
     const status = testResults.testStatuses.get(id);
-    if (!status) {
-      return { status: "no_tests", stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] };
-    }
-    return { ...status, skippedOn: multiplePlatforms ? status.skippedOn : [] };
+    return status ? { coverage: status.coverage, platforms: status.platforms.map((platform) => ({ ...platform })) } : { coverage: "no_tests", platforms: [] };
   };
-  const countsOf = (id: string): TestStatusCountsView =>
-    testResults.testStatusCounts.get(id) ?? { failed: 0, incomplete: 0, no_tests: 0, never_run: 0, passed: 0 };
+  const countsOf = (id: string): PlatformTestStatusCountsView[] =>
+    (testResults.testStatusCounts.get(id) ?? [{ platform: null, counts: { failed: 0, incomplete: 0, no_tests: 0, never_run: 0, passed: 0 } }])
+      .map(({ platform, counts }) => ({ platform, counts: { ...counts } }));
 
   const testsByAcceptanceCriterion = new Map<string, TestView[]>();
   for (const test of [...state.tests.values()].sort(byId)) {
@@ -140,7 +129,7 @@ export function buildProjectionViewModel(
       testName: test.testName ?? null,
       revision: revisionOf("test", test.id),
       changes: changesOf("test", test.id),
-      results: resultsView(testResults.tests.get(test.id)),
+      results: resultsView(testResults.tests.get(test.id) ?? []),
       testStatus: testStatusOf(test.id),
     });
     testsByAcceptanceCriterion.set(test.acceptanceCriterionId, tests);
@@ -235,9 +224,10 @@ export function buildProjectionViewModel(
       runCount: testResults.runCount,
       folder: options.testEventsFolder ?? "test-events",
       unreadableLines: testResults.problems.length,
-      orphans: [...testResults.orphans.values()].map((orphan) => ({ testId: orphan.testId, results: resultsView(orphan) })),
-      platforms: testResults.platforms,
-      expectedPlatforms: testResults.expectedPlatforms,
+      orphans: [...testResults.orphans].map(([testId, results]) => ({ testId, results: resultsView(results) })),
+      declaredPlatforms: testResults.declaredPlatforms,
+      recordedPlatforms: testResults.recordedPlatforms,
+      ignoredRunCount: testResults.ignoredRunCount,
     },
   };
 }

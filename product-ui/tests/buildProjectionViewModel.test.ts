@@ -93,19 +93,20 @@ describe("buildProjectionViewModel", () => {
           },
         ],
         // Built without test results, so the test has never run.
-        results: { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false, platforms: [] },
-        testStatus: { status: "never_run", stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] },
+        results: [{ platform: null, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }],
+        testStatus: { coverage: "covered", platforms: [{ platform: null, result: "never_run", status: "never_run", stale: false, flaky: false, skipped: false, running: false }] },
       },
     ]);
     expect(untested.tests).toEqual([]);
-    const noLabels = { stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] };
-    expect(tested.tests[0].testStatus).toEqual({ status: "never_run", ...noLabels });
-    expect(tested.testStatus).toEqual({ status: "never_run", ...noLabels });
-    expect(untested.testStatus).toEqual({ status: "no_tests", ...noLabels });
+    // Built without test results and without declared platforms, so the test has never run anywhere: one entry, no platform.
+    const neverRunAnywhere = { platform: null, result: "never_run", status: "never_run", stale: false, flaky: false, skipped: false, running: false };
+    expect(tested.tests[0].testStatus).toEqual({ coverage: "covered", platforms: [neverRunAnywhere] });
+    expect(tested.testStatus).toEqual({ coverage: "covered", platforms: [neverRunAnywhere] });
+    expect(untested.testStatus).toEqual({ coverage: "no_tests", platforms: [] });
     // AC-001 has a test, AC-002 has none.
-    expect(requirement.testStatus).toEqual({ status: "partial_coverage", ...noLabels });
-    expect(requirement.testStatusCounts).toEqual({ passed: 0, failed: 0, incomplete: 0, never_run: 1, no_tests: 1 });
-    expect(model.product.testStatus.status).toBe("partial_coverage");
+    expect(requirement.testStatus).toEqual({ coverage: "partial_coverage", platforms: [{ ...neverRunAnywhere, status: "partial_coverage" }] });
+    expect(requirement.testStatusCounts).toEqual([{ platform: null, counts: { passed: 0, failed: 0, incomplete: 0, never_run: 1, no_tests: 1 } }]);
+    expect(model.product.testStatus.coverage).toBe("partial_coverage");
     expect(model.testResults).toMatchObject({ received: false, runCount: 0, orphans: [] });
   });
 
@@ -206,13 +207,13 @@ describe("buildProjectionViewModel", () => {
     const model = buildProjectionViewModel(state, events, { testResults, git });
     const test = model.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0];
     expect(model.source.commit).toBe(head);
-    expect(test.results.lastResult).toMatchObject({ runId: "run-2", commit: unreachable, commitsAgo: null });
-    expect(test.results.lastPassed).toMatchObject({ runId: "run-2" });
+    expect(test.results[0].lastResult).toMatchObject({ runId: "run-2", commit: unreachable, commitsAgo: null });
+    expect(test.results[0].lastPassed).toMatchObject({ runId: "run-2" });
 
     // With only the reachable run, the distance is known.
     const onlyReachable = projectTestResults({ read: { ...read, events: read.events.slice(0, 2) }, state, productEvents: events, repoRoot: "", git });
     const reachableModel = buildProjectionViewModel(state, events, { testResults: onlyReachable, git });
-    expect(reachableModel.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0].results.lastResult).toMatchObject({ commitsAgo: 4 });
+    expect(reachableModel.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0].results[0].lastResult).toMatchObject({ commitsAgo: 4 });
   });
 });
 
