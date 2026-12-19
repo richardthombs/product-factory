@@ -78,7 +78,7 @@ features:
   - capability_id: CAP-004
     feature_id: FEAT-020
     status: implemented
-    status_reason: JSON Schema, TestRunWriter and reader for git-ignored per-run JSON Lines files are in place.
+    status_reason: The test-events folder is specified and tested as disposable.
   - capability_id: CAP-004
     feature_id: FEAT-021
     status: implemented
@@ -100,9 +100,10 @@ features:
     status: implemented
     status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
   - capability_id: CAP-004
+    deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
     feature_id: FEAT-026
-    status: defining
-    status_reason: Specified from the test results design discussion; not yet reviewed.
+    status: deprecated
+    status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
   - capability_id: CAP-003
     feature_id: FEAT-027
     status: implemented

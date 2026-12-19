@@ -1,0 +1,17 @@
+id: EVT-20261219-0325
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:10:31.319Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-050
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-123
+  requirement_id: REQ-050
+  text: Given some run files have been deleted, when results are projected, then
+    each test's last result and last pass come only from the remaining files.

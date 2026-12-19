@@ -1,0 +1,16 @@
+id: EVT-20261219-0322
+type: FeatureDeprecated
+occurred_at: 2026-12-19T19:10:29.310Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-026
+        expected_revision: 3
+payload:
+  feature_id: FEAT-026
+  reason: test-events/ is ephemeral and git-ignored; clearing it is the intended
+    way to reclaim space, so compaction is not needed.

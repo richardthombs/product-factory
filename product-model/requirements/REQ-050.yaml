@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-122
+  - AC-123
+description: "The system shall treat the test-events folder as disposable: deleting any or all of its run files loses only the results they held and never causes an error."
+feature_id: FEAT-020
+id: REQ-050
+last_event_id: EVT-20261219-0325
+revision: 3

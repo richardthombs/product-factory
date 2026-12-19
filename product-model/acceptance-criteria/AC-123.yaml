@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-123
+last_event_id: EVT-20261219-0328
+requirement_id: REQ-050
+revision: 2
+tests:
+  - TEST-121
+text: Given some run files have been deleted, when results are projected, then each test's last result and last pass come only from the remaining files.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0328
+type: TestCreated
+occurred_at: 2026-12-19T19:11:24.039Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-123
+        expected_revision: 1
+payload:
+  test_id: TEST-121
+  acceptance_criterion_id: AC-123
+  description: Delete run files one at a time; each test's last result and last
+    pass fall back to the remaining runs, and to never run when none remain.

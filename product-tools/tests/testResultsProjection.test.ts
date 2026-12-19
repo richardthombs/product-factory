@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -223,6 +223,25 @@ describe("test results projection", () => {
     expect(cli.status, cli.stderr).toBe(0);
     expect(cli.stdout).toContain("1 passed, 1 failed");
     expect(await snapshot()).toEqual(before);
+  });
+
+  it("takes each test's last result and last pass only from the run files that remain after some are deleted [TEST-121]", async () => {
+    const store = await modelStore();
+    const first = writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "passed"]]);
+    const second = writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-001", "failed"]]);
+    writeRun(store.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-003", "passed"]]);
+    expect((await project(store)).tests.get("TEST-001")).toMatchObject({ lastResult: { status: "failed", runId: "run-2" }, lastPassed: { runId: "run-1" } });
+
+    rmSync(second);
+    let results = await project(store);
+    expect(results.runCount).toBe(2);
+    expect(results.tests.get("TEST-001")).toMatchObject({ lastResult: { status: "passed", runId: "run-1" }, lastPassed: { runId: "run-1" }, failingSince: null });
+
+    rmSync(first);
+    results = await project(store);
+    expect(results.tests.get("TEST-001")).toMatchObject({ lastResult: null, lastPassed: null });
+    expect(results.tests.get("TEST-003")?.lastResult).toMatchObject({ runId: "run-3" });
+    expect(results.problems).toEqual([]);
   });
 
   it("records a test that started but never finished in a finished run as incomplete [TEST-098]", async () => {

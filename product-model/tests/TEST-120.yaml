@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-122
+description: Delete the test-events folder while the review server is running; the next request shows the test as never run with no error, and the next test run recreates the folder and its result appears.
+id: TEST-120
+last_event_id: EVT-20261219-0327
+revision: 1

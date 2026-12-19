@@ -157,4 +157,37 @@ describe("review server", () => {
     expect(testOf(body.projection).tests[0].results.lastResult).toMatchObject({ status: "passed", runId: "run-1", finishedAt: "2026-06-02T09:00:03.000Z" });
     expect(testOf(body.projection).verification.status).toBe("passing");
   });
+
+  it("shows every test as never run after the test-events folder is deleted, and the next run recreates it [TEST-120]", async () => {
+    const { eventsRoot } = await seedEventStore();
+    const { createTest } = await import("../../product-tools/src/commands/createTest.js");
+    const { TestRunWriter } = await import("../../product-tools/src/testResults/writer.js");
+    await createTest({ eventsRoot, modelRoot: path.join(path.dirname(eventsRoot), "product-model"), acceptanceCriterionId: "AC-001", description: "Export and check.", occurredAt: "2026-06-01T12:30:00.000Z" });
+    const testEventsDir = path.join(path.dirname(eventsRoot), "test-events");
+    const git = { commit: null, branch: "main", dirty: false };
+    const runOnce = () => {
+      const writer = TestRunWriter.start({ eventsDir: testEventsDir, git, source: "local" });
+      writer.testStarted("TEST-001");
+      writer.testFinished({ testId: "TEST-001", status: "passed", durationMs: 1 });
+      writer.finish();
+    };
+    const server = await startReviewServer({ eventsRoot, port: 0, serveUi: false });
+    servers.push(server);
+    const lastResultAndReceived = async () => {
+      const { status, body } = await getProjection(server);
+      if (body.status !== "ok") throw new Error(`expected a projection, got ${status}`);
+      const criterion = body.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
+      return { received: body.projection.testResults.received, lastResult: criterion.tests[0].results.lastResult, verification: criterion.verification.status };
+    };
+
+    runOnce();
+    expect(await lastResultAndReceived()).toMatchObject({ received: true, lastResult: { status: "passed" }, verification: "passing" });
+
+    await rm(testEventsDir, { recursive: true, force: true });
+    expect(await lastResultAndReceived()).toEqual({ received: false, lastResult: null, verification: "not_verified" });
+
+    runOnce();
+    await access(testEventsDir);
+    expect(await lastResultAndReceived()).toMatchObject({ received: true, lastResult: { status: "passed" } });
+  });
 });

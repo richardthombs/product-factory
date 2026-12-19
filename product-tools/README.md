@@ -257,7 +257,7 @@ What the helper does:
 - never reads or changes source code
 - rebuilds `product-model/`
 
-The test that implements the scenario names its TEST id in square brackets, for example `it("exports headings [TEST-071]", …)`. `ProductTestReporter` (`src/testResults/vitestReporter.ts`) writes the results of marked tests to the git-ignored `test-events/` folder, in the format defined by `schemas/test-result-event.v1.schema.json`.
+The test that implements the scenario names its TEST id in square brackets, for example `it("exports headings [TEST-071]", …)`. `ProductTestReporter` (`src/testResults/vitestReporter.ts`) writes the results of marked tests to the git-ignored `test-events/` folder, in the format defined by `schemas/test-result-event.v1.schema.json`. The folder is disposable: delete it or any run files to reclaim space, and only the results they held are forgotten.
 
 To reword a scenario without changing its TEST id:
 

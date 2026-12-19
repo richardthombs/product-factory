@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 4
 - Features: 27
-- Requirements: 49
-- Acceptance Criteria: 121
-- Tests: 119
-- Projected from events: 447
-- Last event: EVT-20261219-0321 @ 2026-12-19T18:02:14.106Z
+- Requirements: 50
+- Acceptance Criteria: 123
+- Tests: 121
+- Projected from events: 455
+- Last event: EVT-20261219-0329 @ 2026-12-19T19:11:26.034Z
 
 # Capabilities
 
@@ -371,7 +371,7 @@ Status reason: Proposed from the test results design discussion; scope and first
 ### FEAT-020 — Define the test result event format (implemented)
 
 Defines a versioned, language-neutral format for the events that test runs write, how they are ordered, and where they are stored.
-Status reason: JSON Schema, TestRunWriter and reader for git-ignored per-run JSON Lines files are in place.
+Status reason: The test-events folder is specified and tested as disposable.
 
 
 Requirements:
@@ -392,6 +392,11 @@ Requirements:
 - **REQ-039**: The system shall order test result events by occurred_at as a point in time, then by run id, then by sequence number compared as a number.
   - Acceptance criteria:
     - **AC-080**: Given events from several runs, some with the same occurred_at, when they are read, then they are ordered by occurred_at, then run id, then numeric sequence number, whatever the file names or the order the files were read in. `TEST-083`.
+
+- **REQ-050**: The system shall treat the test-events folder as disposable: deleting any or all of its run files loses only the results they held and never causes an error.
+  - Acceptance criteria:
+    - **AC-122**: Given the test-events folder has been deleted, when results are projected or the review UI is opened, then every test shows as never run without an error, and the next test run creates the folder again. `TEST-120`.
+    - **AC-123**: Given some run files have been deleted, when results are projected, then each test's last result and last pass come only from the remaining files. `TEST-121`.
 
 ### FEAT-021 — Report vitest results (implemented)
 
@@ -482,10 +487,12 @@ Requirements:
     - **AC-107**: Given a passing acceptance criterion with a flaky test result, when results are rolled up, then it remains passing and is flagged flaky. `TEST-104`.
     - **AC-108**: Given a requirement or feature, when results are rolled up, then it reports how many of its acceptance criteria are passing, failing, not yet verified, and have no test linked, rather than a single percentage. `TEST-105`.
 
-### FEAT-026 — Compact old test runs (defining)
+### FEAT-026 — Compact old test runs (deprecated)
 
 Reduces the number of stored test run files without changing the projected results.
-Status reason: Specified from the test results design discussion; not yet reviewed.
+Status reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
+
+Deprecated reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
 
 
 Requirements:

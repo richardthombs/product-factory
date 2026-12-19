@@ -2,12 +2,13 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-004
+deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
 description: Reduces the number of stored test run files without changing the projected results.
 id: FEAT-026
-last_event_id: EVT-20261219-0181
+last_event_id: EVT-20261219-0322
 name: Compact old test runs
 requirement_ids:
   - REQ-047
-revision: 3
-status: defining
-status_reason: Specified from the test results design discussion; not yet reviewed.
+revision: 4
+status: deprecated
+status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.

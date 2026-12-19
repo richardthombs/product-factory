@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 119
+test_count: 121
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -501,3 +501,9 @@ tests:
   - acceptance_criterion_id: AC-121
     description: Open the review UI with a result for TEST-999, which is not in the model; it is listed separately with its result.
     id: TEST-119
+  - acceptance_criterion_id: AC-122
+    description: Delete the test-events folder while the review server is running; the next request shows the test as never run with no error, and the next test run recreates the folder and its result appears.
+    id: TEST-120
+  - acceptance_criterion_id: AC-123
+    description: Delete run files one at a time; each test's last result and last pass fall back to the remaining runs, and to never run when none remain.
+    id: TEST-121

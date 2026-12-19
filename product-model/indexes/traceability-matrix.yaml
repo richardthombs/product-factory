@@ -599,8 +599,19 @@ capabilities:
                 text: Given events from several runs, some with the same occurred_at, when they are read, then they are ordered by occurred_at, then run id, then numeric sequence number, whatever the file names or the order the files were read in.
             description: The system shall order test result events by occurred_at as a point in time, then by run id, then by sequence number compared as a number.
             requirement_id: REQ-039
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-122
+                tests:
+                  - TEST-120
+                text: Given the test-events folder has been deleted, when results are projected or the review UI is opened, then every test shows as never run without an error, and the next test run creates the folder again.
+              - acceptance_criterion_id: AC-123
+                tests:
+                  - TEST-121
+                text: Given some run files have been deleted, when results are projected, then each test's last result and last pass come only from the remaining files.
+            description: "The system shall treat the test-events folder as disposable: deleting any or all of its run files loses only the results they held and never causes an error."
+            requirement_id: REQ-050
         status: implemented
-        status_reason: JSON Schema, TestRunWriter and reader for git-ignored per-run JSON Lines files are in place.
+        status_reason: The test-events folder is specified and tested as disposable.
       - feature_id: FEAT-021
         feature_name: Report vitest results
         requirements:
@@ -753,7 +764,8 @@ capabilities:
             requirement_id: REQ-046
         status: implemented
         status_reason: Results are projected in memory from test-events/ with last result, last pass, skips, incomplete and running tests, orphans, stale detection and roll-up; npm run test-results prints them.
-      - feature_id: FEAT-026
+      - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
+        feature_id: FEAT-026
         feature_name: Compact old test runs
         requirements:
           - acceptance_criteria:
@@ -762,11 +774,11 @@ capabilities:
                 text: Given test run files older than a chosen age, when compaction is run, then they are replaced by a compacted file and the projected results are identical before and after.
             description: The system shall compact old test run files without changing the projected results.
             requirement_id: REQ-047
-        status: defining
-        status_reason: Specified from the test results design discussion; not yet reviewed.
+        status: deprecated
+        status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
 product_id: PROD-001
 projected_from:
-  event_count: 447
-  last_event_id: EVT-20261219-0321
-  last_occurred_at: 2026-12-19T18:02:14.106Z
-  test_count: 119
+  event_count: 455
+  last_event_id: EVT-20261219-0329
+  last_occurred_at: 2026-12-19T19:11:26.034Z
+  test_count: 121

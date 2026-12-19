@@ -545,6 +545,7 @@ it("replays events in timestamp order regardless of their ids and file names [TE
 - The test does not mention acceptance criteria; the model records which acceptance criterion each scenario belongs to.
 - When tests run, `ProductTestReporter` (configured in `vitest.config.ts`) writes a result event for each marked test to `test-events/<run_id>.jsonl`. This folder is git-ignored and is never part of product history. The format is the JSON Schema in `product-tools/schemas/test-result-event.v1.schema.json`.
 - Renaming a test is safe as long as the marker stays in its name.
+- \	est-events/\ is disposable. Deleting it, or old run files in it, only forgets those results; the next test run recreates it.
 
 Older tests created before scenarios had descriptions also record `file_path` and `test_name`. Those fields are kept for history but are no longer checked.
 

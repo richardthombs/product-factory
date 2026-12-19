@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-122
+last_event_id: EVT-20261219-0327
+requirement_id: REQ-050
+revision: 2
+tests:
+  - TEST-120
+text: Given the test-events folder has been deleted, when results are projected or the review UI is opened, then every test shows as never run without an error, and the next test run creates the folder again.

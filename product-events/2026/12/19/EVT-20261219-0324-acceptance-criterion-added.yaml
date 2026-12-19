@@ -1,0 +1,18 @@
+id: EVT-20261219-0324
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:10:31.319Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-050
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-122
+  requirement_id: REQ-050
+  text: Given the test-events folder has been deleted, when results are projected
+    or the review UI is opened, then every test shows as never run without an
+    error, and the next test run creates the folder again.
