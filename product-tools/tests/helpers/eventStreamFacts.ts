@@ -11,6 +11,8 @@ export type EventStreamFacts = {
   lastOccurredAt: string;
   /** Ids of the events that name each test in their payload (TestCreated and TestChanged), oldest first. */
   testEventIds: Map<string, string[]>;
+  /** Ids of the events whose payload names an entity in the given field, such as feature_id, oldest first. */
+  eventIdsFor(payloadField: string, entityId: string): string[];
   /** Expected projection summary, derived from event counts. Valid while no event type removes entities. */
   expectedSummary: {
     eventCount: number;
@@ -67,6 +69,8 @@ export async function readEventStreamFacts(eventsRoot: string): Promise<EventStr
     lastEventId: last.id,
     lastOccurredAt: last.occurred_at,
     testEventIds,
+    eventIdsFor: (payloadField, entityId) =>
+      ordered.filter((event) => event.payload?.[payloadField] === entityId).map((event) => event.id),
     expectedSummary: {
       eventCount: events.length,
       capabilityCount: countsByType.CapabilityAdded,

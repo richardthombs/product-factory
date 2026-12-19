@@ -174,8 +174,11 @@ describe("projectModel", () => {
       path.join(modelRoot, "features", "FEAT-014-change-existing-feature-descriptions.yaml"),
       "utf8",
     );
-    expect(featureFile).toContain("revision: 2");
-    expect(featureFile).toContain("last_event_id: EVT-20260601-0013");
+    // Every event naming FEAT-014 affects it, including later status changes.
+    const feat014Events = facts.eventIdsFor("feature_id", "FEAT-014");
+    expect(feat014Events).toContain("EVT-20260601-0013");
+    expect(featureFile).toContain(`revision: ${feat014Events.length}`);
+    expect(featureFile).toContain(`last_event_id: ${feat014Events.at(-1)}`);
 
     const requirementFile = await readFile(path.join(modelRoot, "requirements", "REQ-016.yaml"), "utf8");
     expect(requirementFile).toContain("revision: 2");
