@@ -31,3 +31,19 @@ jobs:
 
       - name: Verify generated output is committed
         run: git diff --exit-code -- product-model
+
+      - name: Fetch base branch
+        if: github.event_name == 'pull_request'
+        run: git fetch origin "${{ github.base_ref }}" --depth=1
+
+      - name: Reconcile branch events against base branch
+        if: github.event_name == 'pull_request'
+        run: npm run reconcile-events -- --base "origin/${{ github.base_ref }}"
+
+      - name: Upload reconciliation artifacts
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconciliation
+          path: branch-delta/
+          if-no-files-found: ignore
