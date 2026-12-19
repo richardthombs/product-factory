@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-203
-description: With an expected platform that one test has no result from, project test results and render the tree; its acceptance criterion, requirement, feature, capability and product all carry the Not run on label.
+description: With declared platforms linux and windows and a test that failed on Linux and passed on Windows, project and render the tree; its acceptance criterion, requirement, feature, capability and product show Failed for Linux and Passed for Windows.
 id: TEST-232
-last_event_id: EVT-20261219-0679
-revision: 1
+last_event_id: EVT-20261219-0720
+revision: 2

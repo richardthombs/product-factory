@@ -1,0 +1,18 @@
+id: EVT-20261219-0708
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:37:02.056Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-201
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-201
+  text: Given declared platforms linux and windows, and a run on macOS, when
+    results are derived, then the macOS run counts towards no result and the
+    test-results report says that one run from an undeclared platform was
+    ignored.

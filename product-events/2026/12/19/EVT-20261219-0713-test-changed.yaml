@@ -1,0 +1,17 @@
+id: EVT-20261219-0713
+type: TestChanged
+occurred_at: 2026-12-19T23:37:13.757Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-225
+        expected_revision: 1
+payload:
+  test_id: TEST-225
+  description: With declared platforms linux and windows, project a failure from a
+    Linux run followed by a pass from a later Windows run; the test is Failed on
+    Linux and Passed on Windows, and nothing combines the two.

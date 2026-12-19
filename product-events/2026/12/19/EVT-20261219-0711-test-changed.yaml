@@ -1,0 +1,18 @@
+id: EVT-20261219-0711
+type: TestChanged
+occurred_at: 2026-12-19T23:37:08.970Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-223
+        expected_revision: 1
+payload:
+  test_id: TEST-223
+  description: With declared platforms linux and windows, read a result file whose
+    run_started has no platform together with a newer Windows run; the file is
+    valid, its results count on Linux and on Windows, and on Windows the newer
+    result replaces the older unrecorded one.

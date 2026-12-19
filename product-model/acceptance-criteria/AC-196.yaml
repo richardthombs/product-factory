@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-196
-last_event_id: EVT-20261219-0672
+last_event_id: EVT-20261219-0702
 requirement_id: REQ-080
-revision: 2
+revision: 3
 tests:
   - TEST-225
-text: Given a test whose latest result on Linux is failed and whose later latest result on Windows is passed, when its test status is derived, then it is Failed.
+text: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it is Failed on Linux and Passed on Windows, and no combined result is given.

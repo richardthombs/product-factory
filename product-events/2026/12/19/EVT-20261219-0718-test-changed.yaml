@@ -1,0 +1,17 @@
+id: EVT-20261219-0718
+type: TestChanged
+occurred_at: 2026-12-19T23:37:25.875Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-230
+        expected_revision: 1
+payload:
+  test_id: TEST-230
+  description: With declared platforms linux and windows, project results that
+    include a macOS run; the macOS results change no result, and test-results
+    reports one run from an undeclared platform ignored.

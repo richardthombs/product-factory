@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-202
-description: Project results from Linux only with no expected platforms configured; no test or other node is labelled as not run on a platform.
+description: With no declared platforms, project a failure from a Linux run followed by a pass from a later Windows run; the test is Passed.
 id: TEST-231
-last_event_id: EVT-20261219-0678
-revision: 1
+last_event_id: EVT-20261219-0719
+revision: 2

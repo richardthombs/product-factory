@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-201
-description: With expected platforms linux and windows, project a test that passed on Linux and was skipped on Windows; it is labelled Skipped on Windows and not Not run on Windows.
+description: With declared platforms linux and windows, project results that include a macOS run; the macOS results change no result, and test-results reports one run from an undeclared platform ignored.
 id: TEST-230
-last_event_id: EVT-20261219-0677
-revision: 1
+last_event_id: EVT-20261219-0718
+revision: 2

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-195
-description: Read result files none of which record a platform; their results count on one platform named unknown and the projection reports no platform names.
+description: With declared platforms linux and macos, read only result files that record no platform; every test has the same result on Linux and on macOS.
 id: TEST-224
-last_event_id: EVT-20261219-0671
-revision: 1
+last_event_id: EVT-20261219-0712
+revision: 2

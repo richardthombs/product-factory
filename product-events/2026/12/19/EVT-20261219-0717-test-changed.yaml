@@ -1,0 +1,17 @@
+id: EVT-20261219-0717
+type: TestChanged
+occurred_at: 2026-12-19T23:37:23.637Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-229
+        expected_revision: 1
+payload:
+  test_id: TEST-229
+  description: With declared platforms linux, windows and macos and results only
+    from Linux and Windows, project test results; the test is Never run on macOS
+    and its Linux and Windows results are unchanged.

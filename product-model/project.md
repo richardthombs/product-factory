@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 85
 - Acceptance Criteria: 216
 - Tests: 245
-- Projected from events: 821
-- Last event: EVT-20261219-0695 @ 2026-12-19T23:24:16.840Z
+- Projected from events: 846
+- Last event: EVT-20261219-0720 @ 2026-12-19T23:37:30.928Z
 
 # Capabilities
 
@@ -591,10 +591,10 @@ Requirements:
     - **AC-127**: Given an NUnit test with a [Retry] attribute that passes only after failing, when it runs, then its test_finished event has status passed and is flagged flaky.
     - **AC-128**: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.
 
-### FEAT-035 — Record the platform of test runs (implemented)
+### FEAT-035 — Record the platform of test runs (in_delivery)
 
-Records which operating system, processor architecture and runtime each test run used, and works out each test's status from its latest result on every platform.
-Status reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
+Records which operating system, processor architecture and runtime each test run used, and gives every node a separate test result for each platform declared in the configuration, never combining platforms into one result.
+Status reason: Reworking: each declared platform gets its own result, with no combined result across platforms.
 
 
 Requirements:
@@ -602,29 +602,29 @@ Requirements:
 - **REQ-079**: Each test run shall record the operating system, processor architecture and runtime version it ran on, naming the operating systems linux, windows and macos.
   - Acceptance criteria:
     - **AC-194**: Given a test run on Linux, Windows or macOS, when its run_started event is written, then it records the operating system as linux, windows or macos, the processor architecture, and the runtime name and version. `TEST-222`.
-    - **AC-195**: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count as results on every recorded platform, or on a platform named unknown when no run recorded one. `TEST-223`, `TEST-224`.
+    - **AC-195**: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every platform declared in the configuration. `TEST-223`, `TEST-224`.
 
-- **REQ-080**: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
+- **REQ-080**: When the configuration declares platforms, every node shall have a separate test result for each declared platform, worked out from that platform's results alone, and no result combining platforms; when it declares none, platforms shall be ignored and every node shall have one test result, from the latest results on any platform.
   - Acceptance criteria:
-    - **AC-196**: Given a test whose latest result on Linux is failed and whose later latest result on Windows is passed, when its test status is derived, then it is Failed. `TEST-225`.
-    - **AC-197**: Given a test that passed on Linux and was skipped on Windows, when its test status is derived, then it is Passed and labelled Skipped on Windows. `TEST-226`.
-    - **AC-198**: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name. `TEST-227`.
-    - **AC-199**: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown. `TEST-228`.
+    - **AC-196**: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it is Failed on Linux and Passed on Windows, and no combined result is given. `TEST-225`.
+    - **AC-197**: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it is Passed on Linux and shown as skipped on Windows. `TEST-226`.
+    - **AC-198**: Given declared platforms, when a node is shown in the review UI, then it shows one result for each declared platform, in the order the configuration lists them, each as the platform's icon followed by its test result, and the counts of acceptance criteria by result are shown for each platform. `TEST-227`.
+    - **AC-199**: Given no declared platforms, when the review UI is shown, then every node shows one test result and no platform icon or name appears. `TEST-228`.
 
-### FEAT-036 — Expect test results from configured platforms (implemented)
+### FEAT-036 — Expect test results from configured platforms (in_delivery)
 
-Lets a repository list the platforms it expects test results from, and labels tests that have no result from one of them.
-Status reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
+Lets a repository declare in its configuration the platforms it tests on. Each declared platform gets its own result, a declared platform without results shows as never run, and results from other platforms are ignored.
+Status reason: Reworking: each declared platform gets its own result, with no combined result across platforms.
 
 
 Requirements:
 
-- **REQ-081**: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
+- **REQ-081**: The system shall read an optional list of platforms from the configuration file. A test with no result on a declared platform shall be never run on that platform, results from runs on platforms that are not declared shall count towards no result, and the test-results report shall say how many runs it ignored.
   - Acceptance criteria:
-    - **AC-200**: Given expected platforms linux, windows and macos, and a test with results only from Linux and Windows, when its test status is derived, then it is labelled Not run on macOS and its status is unchanged. `TEST-229`.
-    - **AC-201**: Given a test skipped on an expected platform, when its test status is derived, then it is labelled Skipped on that platform rather than Not run on it. `TEST-230`.
-    - **AC-202**: Given no expected platforms in the configuration, when test status is derived, then no test is labelled as not run on a platform. `TEST-231`.
-    - **AC-203**: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label. `TEST-232`.
+    - **AC-200**: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it is never run on macOS and its Linux and Windows results are unaffected. `TEST-229`.
+    - **AC-201**: Given declared platforms linux and windows, and a run on macOS, when results are derived, then the macOS run counts towards no result and the test-results report says that one run from an undeclared platform was ignored. `TEST-230`.
+    - **AC-202**: Given no declared platforms, and runs of a test on Linux and then on Windows, when its result is derived, then it is the latest result from either platform. `TEST-231`.
+    - **AC-203**: Given declared platforms and a test that failed on one of them, when the model tree is shown, then every node above the test shows Failed for that platform, and its results on the other platforms are unaffected. `TEST-232`.
 
 ### FEAT-037 — Import test results from other sources (implemented)
 

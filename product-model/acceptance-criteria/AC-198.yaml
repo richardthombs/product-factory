@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-198
-last_event_id: EVT-20261219-0674
+last_event_id: EVT-20261219-0704
 requirement_id: REQ-080
-revision: 2
+revision: 3
 tests:
   - TEST-227
-text: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name.
+text: Given declared platforms, when a node is shown in the review UI, then it shows one result for each declared platform, in the order the configuration lists them, each as the platform's icon followed by its test result, and the counts of acceptance criteria by result are shown for each platform.

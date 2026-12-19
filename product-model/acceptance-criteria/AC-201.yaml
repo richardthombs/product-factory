@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-201
-last_event_id: EVT-20261219-0677
+last_event_id: EVT-20261219-0708
 requirement_id: REQ-081
-revision: 2
+revision: 3
 tests:
   - TEST-230
-text: Given a test skipped on an expected platform, when its test status is derived, then it is labelled Skipped on that platform rather than Not run on it.
+text: Given declared platforms linux and windows, and a run on macOS, when results are derived, then the macOS run counts towards no result and the test-results report says that one run from an undeclared platform was ignored.

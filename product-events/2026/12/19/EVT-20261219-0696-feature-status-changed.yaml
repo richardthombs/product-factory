@@ -1,0 +1,17 @@
+id: EVT-20261219-0696
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T23:36:36.746Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-035
+        expected_revision: 5
+payload:
+  feature_id: FEAT-035
+  status: in_delivery
+  reason: "Reworking: each declared platform gets its own result, with no combined
+    result across platforms."

@@ -1,0 +1,19 @@
+id: EVT-20261219-0706
+type: RequirementChanged
+occurred_at: 2026-12-19T23:36:57.655Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-081
+        expected_revision: 5
+payload:
+  requirement_id: REQ-081
+  description: The system shall read an optional list of platforms from the
+    configuration file. A test with no result on a declared platform shall be
+    never run on that platform, results from runs on platforms that are not
+    declared shall count towards no result, and the test-results report shall
+    say how many runs it ignored.

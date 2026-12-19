@@ -1,0 +1,17 @@
+id: EVT-20261219-0712
+type: TestChanged
+occurred_at: 2026-12-19T23:37:11.477Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-224
+        expected_revision: 1
+payload:
+  test_id: TEST-224
+  description: With declared platforms linux and macos, read only result files
+    that record no platform; every test has the same result on Linux and on
+    macOS.

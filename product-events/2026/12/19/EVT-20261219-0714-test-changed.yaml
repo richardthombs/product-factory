@@ -1,0 +1,17 @@
+id: EVT-20261219-0714
+type: TestChanged
+occurred_at: 2026-12-19T23:37:16.372Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-226
+        expected_revision: 1
+payload:
+  test_id: TEST-226
+  description: With declared platforms linux and windows, project a pass from
+    Linux and a later skip from Windows; the test is Passed on Linux, and on
+    Windows it has no result and is labelled skipped.

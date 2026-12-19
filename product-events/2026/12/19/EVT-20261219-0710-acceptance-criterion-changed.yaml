@@ -1,0 +1,17 @@
+id: EVT-20261219-0710
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:37:06.624Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-203
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-203
+  text: Given declared platforms and a test that failed on one of them, when the
+    model tree is shown, then every node above the test shows Failed for that
+    platform, and its results on the other platforms are unaffected.

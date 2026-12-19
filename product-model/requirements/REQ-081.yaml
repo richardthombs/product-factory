@@ -6,8 +6,8 @@ acceptance_criterion_ids:
   - AC-201
   - AC-202
   - AC-203
-description: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
+description: The system shall read an optional list of platforms from the configuration file. A test with no result on a declared platform shall be never run on that platform, results from runs on platforms that are not declared shall count towards no result, and the test-results report shall say how many runs it ignored.
 feature_id: FEAT-036
 id: REQ-081
-last_event_id: EVT-20261219-0643
-revision: 5
+last_event_id: EVT-20261219-0706
+revision: 6

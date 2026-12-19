@@ -811,34 +811,34 @@ tests:
     description: Start test runs with the writer as on linux, win32 and darwin; each run_started event records the operating system as linux, windows or macos, with the processor architecture, the runtime node and its version, and is valid against the schema.
     id: TEST-222
   - acceptance_criterion_id: AC-195
-    description: Read a result file whose run_started has no platform alongside newer Windows runs; the file is valid, its results count on Windows, and a later Windows result replaces an older unrecorded failure.
+    description: With declared platforms linux and windows, read a result file whose run_started has no platform together with a newer Windows run; the file is valid, its results count on Linux and on Windows, and on Windows the newer result replaces the older unrecorded one.
     id: TEST-223
   - acceptance_criterion_id: AC-195
-    description: Read result files none of which record a platform; their results count on one platform named unknown and the projection reports no platform names.
+    description: With declared platforms linux and macos, read only result files that record no platform; every test has the same result on Linux and on macOS.
     id: TEST-224
   - acceptance_criterion_id: AC-196
-    description: Project a failed result from a Linux run followed by a passed result from a later Windows run; the test is Failed and its last result is the Linux failure.
+    description: With declared platforms linux and windows, project a failure from a Linux run followed by a pass from a later Windows run; the test is Failed on Linux and Passed on Windows, and nothing combines the two.
     id: TEST-225
   - acceptance_criterion_id: AC-197
-    description: Project a passed result from Linux and a later skipped result from Windows; the test is Passed and labelled Skipped on Windows, and the label is carried up to its acceptance criterion.
+    description: With declared platforms linux and windows, project a pass from Linux and a later skip from Windows; the test is Passed on Linux, and on Windows it has no result and is labelled skipped.
     id: TEST-226
   - acceptance_criterion_id: AC-198
-    description: Render a test whose results came from Linux and Windows; its details list each platform by name with that platform's latest result.
+    description: "With declared platforms windows and linux, in that order, render a projection; every node shows a Windows then a Linux result, each with its platform's icon and an accessible name such as Windows: Passed, and the summary counts acceptance criteria separately for each platform."
     id: TEST-227
   - acceptance_criterion_id: AC-199
-    description: Build and render a projection whose results all came from one platform; no platform names appear on the page and Skipped labels have no platform.
+    description: With no declared platforms and results from Linux and Windows runs, build and render a projection; every node shows one test result and no platform icon or name appears.
     id: TEST-228
   - acceptance_criterion_id: AC-200
-    description: With expected platforms linux, windows and macos and results only from Linux and Windows, project test results; the test keeps its status and is labelled Not run on macOS.
+    description: With declared platforms linux, windows and macos and results only from Linux and Windows, project test results; the test is Never run on macOS and its Linux and Windows results are unchanged.
     id: TEST-229
   - acceptance_criterion_id: AC-201
-    description: With expected platforms linux and windows, project a test that passed on Linux and was skipped on Windows; it is labelled Skipped on Windows and not Not run on Windows.
+    description: With declared platforms linux and windows, project results that include a macOS run; the macOS results change no result, and test-results reports one run from an undeclared platform ignored.
     id: TEST-230
   - acceptance_criterion_id: AC-202
-    description: Project results from Linux only with no expected platforms configured; no test or other node is labelled as not run on a platform.
+    description: With no declared platforms, project a failure from a Linux run followed by a pass from a later Windows run; the test is Passed.
     id: TEST-231
   - acceptance_criterion_id: AC-203
-    description: With an expected platform that one test has no result from, project test results and render the tree; its acceptance criterion, requirement, feature, capability and product all carry the Not run on label.
+    description: With declared platforms linux and windows and a test that failed on Linux and passed on Windows, project and render the tree; its acceptance criterion, requirement, feature, capability and product show Failed for Linux and Passed for Windows.
     id: TEST-232
   - acceptance_criterion_id: AC-204
     description: Run init in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.

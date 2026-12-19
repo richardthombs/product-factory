@@ -1,0 +1,19 @@
+id: EVT-20261219-0701
+type: RequirementChanged
+occurred_at: 2026-12-19T23:36:47.244Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-080
+        expected_revision: 5
+payload:
+  requirement_id: REQ-080
+  description: When the configuration declares platforms, every node shall have a
+    separate test result for each declared platform, worked out from that
+    platform's results alone, and no result combining platforms; when it
+    declares none, platforms shall be ignored and every node shall have one test
+    result, from the latest results on any platform.

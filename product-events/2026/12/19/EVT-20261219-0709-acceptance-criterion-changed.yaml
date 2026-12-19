@@ -1,0 +1,17 @@
+id: EVT-20261219-0709
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:37:04.340Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-202
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-202
+  text: Given no declared platforms, and runs of a test on Linux and then on
+    Windows, when its result is derived, then it is the latest result from
+    either platform.

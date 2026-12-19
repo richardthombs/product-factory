@@ -1,0 +1,16 @@
+id: EVT-20261219-0705
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:36:55.592Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-199
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-199
+  text: Given no declared platforms, when the review UI is shown, then every node
+    shows one test result and no platform icon or name appears.

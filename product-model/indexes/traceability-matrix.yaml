@@ -947,30 +947,30 @@ capabilities:
                 tests:
                   - TEST-223
                   - TEST-224
-                text: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count as results on every recorded platform, or on a platform named unknown when no run recorded one.
+                text: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every platform declared in the configuration.
             description: Each test run shall record the operating system, processor architecture and runtime version it ran on, naming the operating systems linux, windows and macos.
             requirement_id: REQ-079
           - acceptance_criteria:
               - acceptance_criterion_id: AC-196
                 tests:
                   - TEST-225
-                text: Given a test whose latest result on Linux is failed and whose later latest result on Windows is passed, when its test status is derived, then it is Failed.
+                text: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it is Failed on Linux and Passed on Windows, and no combined result is given.
               - acceptance_criterion_id: AC-197
                 tests:
                   - TEST-226
-                text: Given a test that passed on Linux and was skipped on Windows, when its test status is derived, then it is Passed and labelled Skipped on Windows.
+                text: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it is Passed on Linux and shown as skipped on Windows.
               - acceptance_criterion_id: AC-198
                 tests:
                   - TEST-227
-                text: Given a test with results from Linux and Windows, when it is shown in the review UI, then each platform's latest result is shown with the platform's name.
+                text: Given declared platforms, when a node is shown in the review UI, then it shows one result for each declared platform, in the order the configuration lists them, each as the platform's icon followed by its test result, and the counts of acceptance criteria by result are shown for each platform.
               - acceptance_criterion_id: AC-199
                 tests:
                   - TEST-228
-                text: Given results from only one platform, when tests are shown in the review UI, then no platform names are shown.
-            description: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
+                text: Given no declared platforms, when the review UI is shown, then every node shows one test result and no platform icon or name appears.
+            description: When the configuration declares platforms, every node shall have a separate test result for each declared platform, worked out from that platform's results alone, and no result combining platforms; when it declares none, platforms shall be ignored and every node shall have one test result, from the latest results on any platform.
             requirement_id: REQ-080
-        status: implemented
-        status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
+        status: in_delivery
+        status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
       - feature_id: FEAT-036
         feature_name: Expect test results from configured platforms
         requirements:
@@ -978,23 +978,23 @@ capabilities:
               - acceptance_criterion_id: AC-200
                 tests:
                   - TEST-229
-                text: Given expected platforms linux, windows and macos, and a test with results only from Linux and Windows, when its test status is derived, then it is labelled Not run on macOS and its status is unchanged.
+                text: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it is never run on macOS and its Linux and Windows results are unaffected.
               - acceptance_criterion_id: AC-201
                 tests:
                   - TEST-230
-                text: Given a test skipped on an expected platform, when its test status is derived, then it is labelled Skipped on that platform rather than Not run on it.
+                text: Given declared platforms linux and windows, and a run on macOS, when results are derived, then the macOS run counts towards no result and the test-results report says that one run from an undeclared platform was ignored.
               - acceptance_criterion_id: AC-202
                 tests:
                   - TEST-231
-                text: Given no expected platforms in the configuration, when test status is derived, then no test is labelled as not run on a platform.
+                text: Given no declared platforms, and runs of a test on Linux and then on Windows, when its result is derived, then it is the latest result from either platform.
               - acceptance_criterion_id: AC-203
                 tests:
                   - TEST-232
-                text: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label.
-            description: The system shall read an optional list of expected platforms from the configuration file and label each test that has no result from an expected platform as not run on that platform, without changing its test status.
+                text: Given declared platforms and a test that failed on one of them, when the model tree is shown, then every node above the test shows Failed for that platform, and its results on the other platforms are unaffected.
+            description: The system shall read an optional list of platforms from the configuration file. A test with no result on a declared platform shall be never run on that platform, results from runs on platforms that are not declared shall count towards no result, and the test-results report shall say how many runs it ignored.
             requirement_id: REQ-081
-        status: implemented
-        status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
+        status: in_delivery
+        status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
       - feature_id: FEAT-037
         feature_name: Import test results from other sources
         requirements:
@@ -1354,7 +1354,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 821
-  last_event_id: EVT-20261219-0695
-  last_occurred_at: 2026-12-19T23:24:16.840Z
+  event_count: 846
+  last_event_id: EVT-20261219-0720
+  last_occurred_at: 2026-12-19T23:37:30.928Z
   test_count: 245

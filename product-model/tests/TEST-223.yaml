@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-195
-description: Read a result file whose run_started has no platform alongside newer Windows runs; the file is valid, its results count on Windows, and a later Windows result replaces an older unrecorded failure.
+description: With declared platforms linux and windows, read a result file whose run_started has no platform together with a newer Windows run; the file is valid, its results count on Linux and on Windows, and on Windows the newer result replaces the older unrecorded one.
 id: TEST-223
-last_event_id: EVT-20261219-0670
-revision: 1
+last_event_id: EVT-20261219-0711
+revision: 2

@@ -1,0 +1,17 @@
+id: EVT-20261219-0716
+type: TestChanged
+occurred_at: 2026-12-19T23:37:21.175Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-228
+        expected_revision: 1
+payload:
+  test_id: TEST-228
+  description: With no declared platforms and results from Linux and Windows runs,
+    build and render a projection; every node shows one test result and no
+    platform icon or name appears.

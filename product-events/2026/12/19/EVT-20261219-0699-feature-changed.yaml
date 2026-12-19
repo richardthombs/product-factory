@@ -1,0 +1,18 @@
+id: EVT-20261219-0699
+type: FeatureChanged
+occurred_at: 2026-12-19T23:36:42.860Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-036
+        expected_revision: 5
+payload:
+  feature_id: FEAT-036
+  description: Lets a repository declare in its configuration the platforms it
+    tests on. Each declared platform gets its own result, a declared platform
+    without results shows as never run, and results from other platforms are
+    ignored.

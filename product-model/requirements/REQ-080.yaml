@@ -6,8 +6,8 @@ acceptance_criterion_ids:
   - AC-197
   - AC-198
   - AC-199
-description: A test's status shall be the worst of its latest results on each platform, and the review UI and test-results report shall show each platform's latest result when results come from more than one platform.
+description: When the configuration declares platforms, every node shall have a separate test result for each declared platform, worked out from that platform's results alone, and no result combining platforms; when it declares none, platforms shall be ignored and every node shall have one test result, from the latest results on any platform.
 feature_id: FEAT-035
 id: REQ-080
-last_event_id: EVT-20261219-0637
-revision: 5
+last_event_id: EVT-20261219-0701
+revision: 6

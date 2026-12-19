@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-203
-last_event_id: EVT-20261219-0679
+last_event_id: EVT-20261219-0710
 requirement_id: REQ-081
-revision: 2
+revision: 3
 tests:
   - TEST-232
-text: Given a test labelled Not run on a platform, when the model tree is shown, then every node above it carries the same label.
+text: Given declared platforms and a test that failed on one of them, when the model tree is shown, then every node above the test shows Failed for that platform, and its results on the other platforms are unaffected.

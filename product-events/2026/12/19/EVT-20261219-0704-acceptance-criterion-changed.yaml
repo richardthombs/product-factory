@@ -1,0 +1,18 @@
+id: EVT-20261219-0704
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:36:53.429Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-198
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-198
+  text: Given declared platforms, when a node is shown in the review UI, then it
+    shows one result for each declared platform, in the order the configuration
+    lists them, each as the platform's icon followed by its test result, and the
+    counts of acceptance criteria by result are shown for each platform.
