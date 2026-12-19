@@ -311,6 +311,7 @@ function touchEntity(
     entityId,
     revision: (current?.revision ?? 0) + 1,
     lastEventId: eventId,
+    eventIds: [...(current?.eventIds ?? []), eventId],
   });
 }
 

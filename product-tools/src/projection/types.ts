@@ -52,6 +52,8 @@ export type EntityRevisionState = {
   entityId: string;
   revision: number;
   lastEventId: string;
+  /** Every event that affected the entity, oldest first. Its length always equals revision. */
+  eventIds: string[];
 };
 
 export type EntityRevisionMap = {
