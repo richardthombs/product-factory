@@ -1,0 +1,16 @@
+id: EVT-20261219-0463
+type: TestChanged
+occurred_at: 2026-12-19T21:21:17.710Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-058
+        expected_revision: 2
+payload:
+  test_id: TEST-058
+  description: Build the view model from a temporary event store that uses every
+    event type; every entity's changelog matches its derived revision.

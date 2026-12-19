@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-005
-description: Validates the current self-described event stream.
+description: Validate a temporary event store that uses every event type; it is valid and contains every type.
 file_path: product-tools/tests/validateEvents.test.ts
 id: TEST-005
-last_event_id: EVT-20261219-0220
-revision: 2
+last_event_id: EVT-20261219-0460
+revision: 3
 test_name: validates the current self-described event stream

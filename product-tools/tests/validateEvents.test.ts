@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { summarizeEvents, validateEvents } from "../src/validation/validateEvents.js";
-import { readEventStreamFacts } from "./helpers/eventStreamFacts.js";
+import { createSampleEventStore } from "./helpers/sampleEventStore.js";
 
 const tempDirs: string[] = [];
 
@@ -12,15 +12,20 @@ afterEach(async () => {
 });
 
 describe("validateEvents", () => {
-  it("validates the current self-described event stream [TEST-005]", async () => {
-    const root = path.resolve(process.cwd(), "product-events");
-    const result = await validateEvents(root);
+  it("validates an event stream that uses every event type [TEST-005]", async () => {
+    const store = await createSampleEventStore("validate-events-sample-");
+    tempDirs.push(store.root);
+
+    const result = await validateEvents(store.eventsRoot);
 
     expect(result.errors).toEqual([]);
-    const facts = await readEventStreamFacts(root);
-    expect(result.events).toHaveLength(facts.total);
-    expect(summarizeEvents(result.events)).toEqual(facts.countsByType);
-    expect(facts.countsByType.ProductCreated).toBe(1);
+    expect(result.events).toHaveLength(25);
+    const counts = summarizeEvents(result.events);
+    for (const [type, count] of Object.entries(counts)) {
+      expect(count, type).toBeGreaterThan(0);
+    }
+    expect(counts.ProductCreated).toBe(1);
+    expect(counts.TestCreated).toBe(2);
   });
 
   it("accepts valid concurrency preconditions that reference prior events for the same entity [TEST-036]", async () => {

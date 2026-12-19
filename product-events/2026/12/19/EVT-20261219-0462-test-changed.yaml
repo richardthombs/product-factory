@@ -1,0 +1,17 @@
+id: EVT-20261219-0462
+type: TestChanged
+occurred_at: 2026-12-19T21:21:16.229Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-007
+        expected_revision: 2
+payload:
+  test_id: TEST-007
+  description: Project a temporary event store with a described scenario and an
+    older test; each acceptance criterion lists its TEST ids, the scenario shows
+    its description and the older test its file path and test name.

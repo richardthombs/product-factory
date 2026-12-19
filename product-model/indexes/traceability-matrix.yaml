@@ -910,7 +910,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 585
-  last_event_id: EVT-20261219-0459
-  last_occurred_at: 2026-12-19T21:08:26.534Z
+  event_count: 590
+  last_event_id: EVT-20261219-0464
+  last_occurred_at: 2026-12-19T21:21:19.464Z
   test_count: 140

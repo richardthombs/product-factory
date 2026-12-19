@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-006
-description: Projects the current self-described event stream into deterministic YAML files.
+description: Project a temporary event store that uses every event type; the product, capabilities, features, requirements, acceptance criteria, tests and indexes are written with the expected content and revisions.
 file_path: product-tools/tests/projectModel.test.ts
 id: TEST-006
-last_event_id: EVT-20261219-0221
-revision: 2
+last_event_id: EVT-20261219-0461
+revision: 3
 test_name: projects the current self-described event stream into deterministic YAML files

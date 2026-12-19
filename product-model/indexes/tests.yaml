@@ -25,17 +25,17 @@ tests:
     id: TEST-004
     test_name: allocates ids automatically and creates multiple acceptance criteria
   - acceptance_criterion_id: AC-005
-    description: Validates the current self-described event stream.
+    description: Validate a temporary event store that uses every event type; it is valid and contains every type.
     file_path: product-tools/tests/validateEvents.test.ts
     id: TEST-005
     test_name: validates the current self-described event stream
   - acceptance_criterion_id: AC-006
-    description: Projects the current self-described event stream into deterministic YAML files.
+    description: Project a temporary event store that uses every event type; the product, capabilities, features, requirements, acceptance criteria, tests and indexes are written with the expected content and revisions.
     file_path: product-tools/tests/projectModel.test.ts
     id: TEST-006
     test_name: projects the current self-described event stream into deterministic YAML files
   - acceptance_criterion_id: AC-009
-    description: Projects the current self-described event stream into deterministic YAML files.
+    description: Project a temporary event store with a described scenario and an older test; each acceptance criterion lists its TEST ids, the scenario shows its description and the older test its file path and test name.
     file_path: product-tools/tests/projectModel.test.ts
     id: TEST-007
     test_name: projects the current self-described event stream into deterministic YAML files
@@ -290,7 +290,7 @@ tests:
     id: TEST-057
     test_name: keeps each changelog consistent with the entity's derived revision
   - acceptance_criterion_id: AC-057
-    description: Keeps every changelog in the repository's own event stream consistent with derived revisions.
+    description: Build the view model from a temporary event store that uses every event type; every entity's changelog matches its derived revision.
     file_path: product-ui/tests/buildProjectionViewModel.test.ts
     id: TEST-058
     test_name: keeps every changelog in the repository's own event stream consistent with derived revisions
@@ -388,7 +388,7 @@ tests:
     description: Resolve the test-events folder from a bin/Debug folder under a .git checkout and from a crate folder under a product-events checkout, and with PRODUCT_TEST_EVENTS_DIR set; the first two resolve to the checkout root, the third to the override.
     id: TEST-081
   - acceptance_criterion_id: AC-079
-    description: Clone the repository, write a test run, then run git status; the working tree is clean.
+    description: In a new repository containing this project's .gitignore, write a test run, then run git status; the working tree is clean.
     id: TEST-082
   - acceptance_criterion_id: AC-080
     description: Read run files whose names sort opposite to their run ids, with equal timestamps and sequence numbers 9 and 10; events come back ordered by time, run id and numeric sequence.

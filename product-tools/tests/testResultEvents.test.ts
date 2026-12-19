@@ -132,12 +132,18 @@ describe("test result storage", () => {
   });
 
   it("is ignored by git in a fresh clone and adds nothing to product history [TEST-082]", async () => {
+    // A fresh checkout: a new repository containing this project's .gitignore and an empty product history.
+    const clone = await tempDir("test-events-clone-");
     const repoRoot = path.resolve(import.meta.dirname, "..", "..");
-    const clone = path.join(await tempDir("test-events-clone-"), "clone");
-    execFileSync("git", ["clone", "--quiet", "--no-hardlinks", repoRoot, clone], { stdio: "ignore" });
-    // A fresh clone has the committed .gitignore; use the working copy's in case it is not committed yet.
+    const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: clone, stdio: "ignore" });
+    git("init", "--quiet", "--initial-branch=main");
     writeFileSync(path.join(clone, ".gitignore"), await readFile(path.join(repoRoot, ".gitignore"), "utf8"));
-    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "--quiet", "--allow-empty", "-am", "gitignore"], { cwd: clone, stdio: "ignore" });
+    for (const folder of ["product-events", "product-model"]) {
+      mkdirSync(path.join(clone, folder));
+      writeFileSync(path.join(clone, folder, ".gitkeep"), "");
+    }
+    git("add", ".");
+    git("commit", "--quiet", "-m", "fresh checkout");
 
     const writer = TestRunWriter.start({ cwd: clone, env: {}, source: "local" });
     writer.testStarted("TEST-001");

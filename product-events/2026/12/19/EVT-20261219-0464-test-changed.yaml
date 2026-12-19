@@ -1,0 +1,16 @@
+id: EVT-20261219-0464
+type: TestChanged
+occurred_at: 2026-12-19T21:21:19.464Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-082
+        expected_revision: 1
+payload:
+  test_id: TEST-082
+  description: In a new repository containing this project's .gitignore, write a
+    test run, then run git status; the working tree is clean.

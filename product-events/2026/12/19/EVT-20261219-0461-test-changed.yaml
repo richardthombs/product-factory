@@ -1,0 +1,17 @@
+id: EVT-20261219-0461
+type: TestChanged
+occurred_at: 2026-12-19T21:21:14.668Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-006
+        expected_revision: 2
+payload:
+  test_id: TEST-006
+  description: Project a temporary event store that uses every event type; the
+    product, capabilities, features, requirements, acceptance criteria, tests
+    and indexes are written with the expected content and revisions.

@@ -1,0 +1,16 @@
+id: EVT-20261219-0460
+type: TestChanged
+occurred_at: 2026-12-19T21:21:13.144Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-005
+        expected_revision: 2
+payload:
+  test_id: TEST-005
+  description: Validate a temporary event store that uses every event type; it is
+    valid and contains every type.

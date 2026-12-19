@@ -1,0 +1,146 @@
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import YAML from "yaml";
+import { changeAcceptanceCriterion } from "../../src/commands/changeAcceptanceCriterion.js";
+import { changeFeature } from "../../src/commands/changeFeature.js";
+import { changeRequirement } from "../../src/commands/changeRequirement.js";
+import { changeTest } from "../../src/commands/changeTest.js";
+import { createCapability } from "../../src/commands/createCapability.js";
+import { createFeature } from "../../src/commands/createFeature.js";
+import { createProduct } from "../../src/commands/createProduct.js";
+import { createRequirement } from "../../src/commands/createRequirement.js";
+import { createTest } from "../../src/commands/createTest.js";
+import { deprecateFeature } from "../../src/commands/deprecateFeature.js";
+import { moveFeature } from "../../src/commands/moveFeature.js";
+import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
+import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
+import { projectModel } from "../../src/projection/projectModel.js";
+
+export type SampleEventStore = {
+  root: string;
+  eventsRoot: string;
+  modelRoot: string;
+};
+
+/** Text of the entities in the sample store, for assertions. */
+export const SAMPLE = {
+  productName: "Sample Product",
+  capability1: "Plan work",
+  capability2: "Ship work",
+  feature1: "Write plans",
+  feature1Description: "Lets users write and refine plans.",
+  feature2: "Publish releases",
+  feature3: "Retired idea",
+  requirement1: "The system shall keep plans up to date.",
+  acceptanceCriterion1: "Given a plan, when it is refined, then the refined text is kept.",
+  acceptanceCriterion2: "Given a plan, when it is saved, then it can be read back.",
+  test1: "Refine a plan and read back the refined text, a second time.",
+  legacyTestFile: "tests/plans.test.ts",
+  legacyTestName: "reads back a saved plan",
+} as const;
+
+const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}:00.000Z`;
+
+/**
+ * Builds a small event store in a temporary folder, using the real commands
+ * with fixed timestamps, so every event id and revision is predictable. It
+ * contains every event type, and both shapes of TestCreated:
+ *
+ * - EVT-0001 ProductCreated PROD-001
+ * - EVT-0002/0003 CapabilityAdded CAP-001, CAP-002
+ * - EVT-0004..0007 FEAT-001 under CAP-001 with REQ-001, AC-001, AC-002
+ * - EVT-0008..0010 FEAT-002 under CAP-001 with REQ-002, AC-003
+ * - EVT-0011/0012 REQ-003 with AC-004 under FEAT-001
+ * - EVT-0013 FeatureChanged FEAT-001; EVT-0014 RequirementChanged REQ-001; EVT-0015 AcceptanceCriterionChanged AC-001
+ * - EVT-0016 FeatureMovedToCapability FEAT-002 to CAP-002
+ * - EVT-0017..0019 FEAT-003 under CAP-002 with REQ-004, AC-005; EVT-0020 FeatureDeprecated FEAT-003
+ * - EVT-0021 FeatureStatusChanged FEAT-001 implementation_ready; EVT-0022 CapabilityStatusChanged CAP-002 shaping
+ * - EVT-0023 TestCreated TEST-001 for AC-001 (scenario); EVT-0024 TestChanged TEST-001
+ * - EVT-0025 TestCreated TEST-002 for AC-002 (written before scenarios had descriptions)
+ *
+ * The product model is projected into modelRoot.
+ */
+export async function createSampleEventStore(prefix = "sample-event-store-"): Promise<SampleEventStore> {
+  const root = await mkdtemp(path.join(os.tmpdir(), prefix));
+  const eventsRoot = path.join(root, "product-events");
+  const modelRoot = path.join(root, "product-model");
+  const common = { eventsRoot, modelRoot };
+
+  await createProduct({ name: SAMPLE.productName, description: "A product used as test data.", occurredAt: at(0), ...common });
+  await createCapability({ name: SAMPLE.capability1, description: "Planning.", occurredAt: at(1), ...common });
+  await createCapability({ name: SAMPLE.capability2, description: "Shipping.", occurredAt: at(2), ...common });
+  await createFeature({
+    capabilityId: "CAP-001",
+    name: SAMPLE.feature1,
+    description: "Lets users write plans.",
+    requirementDescription: "The system shall keep plans.",
+    acceptanceCriterionTexts: ["Given a plan, when it is refined, then it is kept.", SAMPLE.acceptanceCriterion2],
+    occurredAt: at(3),
+    ...common,
+  });
+  await createFeature({
+    capabilityId: "CAP-001",
+    name: SAMPLE.feature2,
+    description: "Publishes releases.",
+    requirementDescription: "The system shall publish releases.",
+    acceptanceCriterionTexts: ["Given a release, when it is published, then it is visible."],
+    occurredAt: at(4),
+    ...common,
+  });
+  await createRequirement({
+    featureId: "FEAT-001",
+    description: "The system shall list plans.",
+    acceptanceCriterionTexts: ["Given saved plans, when they are listed, then each appears once."],
+    occurredAt: at(5),
+    ...common,
+  });
+  await changeFeature({ featureId: "FEAT-001", description: SAMPLE.feature1Description, occurredAt: at(6), ...common });
+  await changeRequirement({ requirementId: "REQ-001", description: SAMPLE.requirement1, occurredAt: at(7), ...common });
+  await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: SAMPLE.acceptanceCriterion1, occurredAt: at(8), ...common });
+  await moveFeature({ featureId: "FEAT-002", capabilityId: "CAP-002", occurredAt: at(9), ...common });
+  await createFeature({
+    capabilityId: "CAP-002",
+    name: SAMPLE.feature3,
+    description: "An idea that was dropped.",
+    requirementDescription: "The system shall do the retired thing.",
+    acceptanceCriterionTexts: ["Given the retired thing, when it runs, then nothing happens."],
+    occurredAt: at(10),
+    ...common,
+  });
+  await deprecateFeature({ featureId: "FEAT-003", reason: "Dropped.", occurredAt: at(11), ...common });
+  await setFeatureStatus({ featureId: "FEAT-001", status: "implementation_ready", occurredAt: at(12), ...common });
+  await setCapabilityStatus({ capabilityId: "CAP-002", status: "shaping", occurredAt: at(13), ...common });
+  await createTest({ acceptanceCriterionId: "AC-001", description: "Refine a plan and read back the refined text.", occurredAt: at(14), ...common });
+  await changeTest({ testId: "TEST-001", description: SAMPLE.test1, occurredAt: at(15), ...common });
+
+  // A test recorded before scenarios had descriptions: no command writes this shape any more.
+  const directory = path.join(eventsRoot, "2026", "06", "01");
+  await mkdir(directory, { recursive: true });
+  await writeFile(
+    path.join(directory, "EVT-20260601-0025-test-created.yaml"),
+    YAML.stringify({
+      id: "EVT-20260601-0025",
+      type: "TestCreated",
+      occurred_at: at(16),
+      actor: { type: "agent", id: "test_agent" },
+      payload: { test_id: "TEST-002", acceptance_criterion_id: "AC-002", file_path: SAMPLE.legacyTestFile, test_name: SAMPLE.legacyTestName },
+    }),
+    "utf8",
+  );
+  await projectModel(eventsRoot, modelRoot);
+
+  return { root, eventsRoot, modelRoot };
+}
+
+/** The projection summary of the sample store. */
+export const SAMPLE_SUMMARY = {
+  eventCount: 25,
+  capabilityCount: 2,
+  featureCount: 3,
+  requirementCount: 4,
+  acceptanceCriterionCount: 5,
+  testCount: 2,
+  lastEventId: "EVT-20260601-0025",
+  lastOccurredAt: at(16),
+} as const;

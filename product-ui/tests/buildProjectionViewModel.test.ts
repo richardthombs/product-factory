@@ -8,6 +8,8 @@ import { validateEvents } from "../../product-tools/src/validation/validateEvent
 import type { EntityView, ProjectionViewModel } from "../src/contract/projectionViewModel.js";
 import { childrenOf } from "../src/renderer/projectionIndex.js";
 import { buildProjectionViewModel } from "../src/server/buildProjectionViewModel.js";
+import { rm } from "node:fs/promises";
+import { createSampleEventStore } from "../../product-tools/tests/helpers/sampleEventStore.js";
 import { projectTestResults } from "../../product-tools/src/testResults/projectResults.js";
 import type { GitFacts } from "../../product-tools/src/testResults/gitFacts.js";
 
@@ -163,11 +165,19 @@ describe("buildProjectionViewModel", () => {
     expectChangelogsMatchRevisions(buildProjectionViewModel(replayEvents(events), events));
   });
 
-  it("keeps every changelog in the repository's own event stream consistent with derived revisions [TEST-058]", async () => {
-    const validation = await validateEvents(path.resolve(process.cwd(), "product-events"));
-    expect(validation.errors).toEqual([]);
+  it("keeps every changelog consistent with derived revisions in an event stream that uses every event type [TEST-058]", async () => {
+    const store = await createSampleEventStore("changelog-sample-");
+    try {
+      const validation = await validateEvents(store.eventsRoot);
+      expect(validation.errors).toEqual([]);
 
-    expectChangelogsMatchRevisions(buildProjectionViewModel(replayEvents(validation.events), validation.events));
+      const model = buildProjectionViewModel(replayEvents(validation.events), validation.events);
+      expectChangelogsMatchRevisions(model);
+      // A spot check against revisions worked out by hand.
+      expect(model.capabilities[0].features[0].revision).toEqual({ revision: 5, lastEventId: "EVT-20260601-0021" });
+    } finally {
+      await rm(store.root, { recursive: true, force: true });
+    }
   });
 
   it("works out how many commits ago each result was produced, or leaves it unknown when the commit is not reachable [TEST-110]", () => {

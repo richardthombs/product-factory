@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-057
-description: Keeps every changelog in the repository's own event stream consistent with derived revisions.
+description: Build the view model from a temporary event store that uses every event type; every entity's changelog matches its derived revision.
 file_path: product-ui/tests/buildProjectionViewModel.test.ts
 id: TEST-058
-last_event_id: EVT-20261219-0273
-revision: 2
+last_event_id: EVT-20261219-0463
+revision: 3
 test_name: keeps every changelog in the repository's own event stream consistent with derived revisions
