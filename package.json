@@ -28,6 +28,7 @@
     "prepare": "node product-tools/scripts/install-git-hooks.mjs"
   },
   "dependencies": {
+    "ajv": "^8.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "yaml": "^2.8.1",

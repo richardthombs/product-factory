@@ -3,3 +3,4 @@ coverage/
 .vitest/
 branch-delta/
 product-ui/dist/
+test-events/
