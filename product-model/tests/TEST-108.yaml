@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-111
+description: Start the review server with no test-events folder, then write a run file; the next request shows the run and the test result without restarting the server.
+id: TEST-108
+last_event_id: EVT-20261219-0309
+revision: 1

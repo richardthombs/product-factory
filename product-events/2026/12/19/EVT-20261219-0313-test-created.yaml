@@ -1,0 +1,18 @@
+id: EVT-20261219-0313
+type: TestCreated
+occurred_at: 2026-12-19T18:01:53.129Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-114
+        expected_revision: 1
+payload:
+  test_id: TEST-112
+  acceptance_criterion_id: AC-114
+  description: Select a test whose result came from another branch with
+    uncommitted changes; it is labelled with the branch and Uncommitted changes,
+    with a tooltip, while a same-branch result has no branch label.

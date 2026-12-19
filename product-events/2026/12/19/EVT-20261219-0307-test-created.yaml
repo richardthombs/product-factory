@@ -1,0 +1,17 @@
+id: EVT-20261219-0307
+type: TestCreated
+occurred_at: 2026-12-19T18:01:43.988Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-110
+        expected_revision: 1
+payload:
+  test_id: TEST-106
+  acceptance_criterion_id: AC-110
+  description: Select a described test and an older test in the review UI; the
+    first shows its scenario, the second its recorded file path and test name.

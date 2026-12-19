@@ -1,0 +1,18 @@
+id: EVT-20261219-0309
+type: TestCreated
+occurred_at: 2026-12-19T18:01:47.012Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-111
+        expected_revision: 2
+payload:
+  test_id: TEST-108
+  acceptance_criterion_id: AC-111
+  description: Start the review server with no test-events folder, then write a
+    run file; the next request shows the run and the test result without
+    restarting the server.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0310
+type: TestCreated
+occurred_at: 2026-12-19T18:01:48.637Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-112
+        expected_revision: 1
+payload:
+  test_id: TEST-109
+  acceptance_criterion_id: AC-112
+  description: Select a test whose result commit is three commits behind the
+    checked-out commit; it reads Passed 3 days ago, 3 commits ago.

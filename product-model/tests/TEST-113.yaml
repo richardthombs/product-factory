@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-115
+description: Select a test that started failing a day ago and last passed four days ago; it reads Failing since 1 day ago, last passed 4 days ago, and shows the failure message.
+id: TEST-113
+last_event_id: EVT-20261219-0314
+revision: 1

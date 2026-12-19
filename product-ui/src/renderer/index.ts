@@ -17,4 +17,15 @@ export {
   type ProjectionCounts,
   type ProjectionIndex,
 } from "./projectionIndex.js";
+export {
+  formatAge,
+  ResultBadge,
+  TEST_RESULT_DESCRIPTIONS,
+  TestResultsNotice,
+  TestResultSummary,
+  VERIFICATION_DESCRIPTIONS,
+  VerificationBadge,
+  VerificationCounts,
+  type TestResultSummaryProps,
+} from "./TestResults.js";
 export { Tooltip, type TooltipProps } from "./Tooltip.js";

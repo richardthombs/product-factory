@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-117
+description: Select a test with no result; it shows a neutral Never run badge and no pass or failure, and its acceptance criterion shows Not yet verified.
+id: TEST-115
+last_event_id: EVT-20261219-0316
+revision: 1

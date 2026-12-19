@@ -249,10 +249,95 @@ code {
   text-decoration: line-through;
 }
 
-.pf-badge--untested {
+.pf-badge--untested,
+.pf-badge--verification-no_test {
   border-color: #d4a72c66;
   background: var(--pf-warning-bg);
   color: var(--pf-warning-text);
+}
+
+/* Test results and acceptance-criterion verification. A missing result is neutral grey, never green or red. */
+
+.pf-badge--result-passed,
+.pf-badge--verification-passing {
+  border-color: #4ac26b66;
+  background: #dafbe1;
+  color: #116329;
+}
+
+.pf-badge--result-failed,
+.pf-badge--result-incomplete,
+.pf-badge--verification-failing {
+  border-color: #ff818266;
+  background: #ffebe9;
+  color: #a40e26;
+}
+
+.pf-badge--result-never_run,
+.pf-badge--verification-not_verified {
+  border-color: #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+}
+
+.pf-badge--flag {
+  border-color: #d0d7de;
+  background: var(--pf-panel);
+  color: #57606a;
+  font-weight: 500;
+}
+
+.pf-badge--flag-stale,
+.pf-badge--flag-flaky {
+  border-color: #d4a72c66;
+  color: var(--pf-warning-text);
+}
+
+.pf-result__age {
+  color: var(--pf-muted);
+}
+
+.pf-result__message {
+  display: block;
+  margin-top: 0.2rem;
+  color: #a40e26;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+
+.pf-counts {
+  color: var(--pf-muted);
+}
+
+.pf-counts__item--failing.pf-counts__item--some {
+  color: #a40e26;
+}
+
+.pf-doc__counts {
+  margin: 0.2rem 0 0;
+  font-size: 0.9em;
+}
+
+.pf-notice {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  border-bottom: 1px solid var(--pf-border);
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+.pf-notice p {
+  margin: 0.2rem 0;
+}
+
+.pf-notice__title {
+  font-weight: 600;
+}
+
+.pf-orphans {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
 }
 
 /* Details panel */

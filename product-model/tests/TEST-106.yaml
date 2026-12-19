@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-110
+description: Select a described test and an older test in the review UI; the first shows its scenario, the second its recorded file path and test name.
+id: TEST-106
+last_event_id: EVT-20261219-0307
+revision: 1

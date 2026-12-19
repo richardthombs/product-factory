@@ -12,6 +12,7 @@ async function main(): Promise<void> {
 
   const server = await startReviewServer({
     eventsRoot,
+    testEventsDir: args["test-events-dir"] ? path.resolve(process.cwd(), args["test-events-dir"]) : undefined,
     port,
     host: args.host ?? DEFAULT_REVIEW_HOST,
   });

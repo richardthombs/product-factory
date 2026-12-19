@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-119
+description: Open the review UI with no test runs received; it shows No test runs received yet with instructions naming the TEST marker, ProductTestReporter and the test-events folder, and hides them once runs arrive.
+id: TEST-117
+last_event_id: EVT-20261219-0318
+revision: 1

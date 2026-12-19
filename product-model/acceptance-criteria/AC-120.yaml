@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-120
-last_event_id: EVT-20261219-0196
+last_event_id: EVT-20261219-0319
 requirement_id: REQ-049
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-118
 text: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage.

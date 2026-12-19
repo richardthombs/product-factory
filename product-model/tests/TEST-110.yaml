@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-112
+description: Build the view model with Git facts where one result commit is an ancestor of HEAD and another is not; the first gets a commit distance and the second none.
+id: TEST-110
+last_event_id: EVT-20261219-0311
+revision: 1

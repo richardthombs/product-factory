@@ -18,6 +18,8 @@ export type ProjectionCounts = {
   acceptanceCriteria: number;
   tests: number;
   untestedAcceptanceCriteria: number;
+  /** Acceptance criteria by verification state, across the whole product. */
+  verification: { passing: number; failing: number; notVerified: number; noTest: number };
 };
 
 export type ProjectionIndex = {
@@ -43,6 +45,7 @@ export function indexProjection(projection: ProjectionViewModel): ProjectionInde
     acceptanceCriteria: 0,
     tests: 0,
     untestedAcceptanceCriteria: 0,
+    verification: { passing: 0, failing: 0, notVerified: 0, noTest: 0 },
   };
 
   const visit = (entity: EntityView, ancestors: EntityView[]) => {
@@ -61,6 +64,20 @@ export function indexProjection(projection: ProjectionViewModel): ProjectionInde
         counts.acceptanceCriteria += 1;
         if (isUntested(entity)) {
           counts.untestedAcceptanceCriteria += 1;
+        }
+        switch (entity.verification.status) {
+          case "passing":
+            counts.verification.passing += 1;
+            break;
+          case "failing":
+            counts.verification.failing += 1;
+            break;
+          case "not_verified":
+            counts.verification.notVerified += 1;
+            break;
+          case "no_test":
+            counts.verification.noTest += 1;
+            break;
         }
         break;
       case "test":

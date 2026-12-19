@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-111
+description: Select a test that passed three days before the projection was generated; its last result reads Passed 3 days ago.
+id: TEST-107
+last_event_id: EVT-20261219-0308
+revision: 1

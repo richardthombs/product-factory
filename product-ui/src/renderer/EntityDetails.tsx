@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ChangeView, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
-import { StatusBadge, UntestedBadge } from "./Badges.js";
+import { StatusBadge } from "./Badges.js";
+import { ResultBadge, TestResultSummary, VerificationBadge, VerificationCounts, formatAge } from "./TestResults.js";
 import {
   childrenOf,
   ENTITY_KIND_LABELS,
@@ -14,12 +15,15 @@ export type EntityDetailsProps = {
   projection: ProjectionViewModel;
   entry: IndexedEntity;
   onSelect: (id: string) => void;
+  /** Reference time for result ages. Defaults to when the projection was generated. */
+  now?: string;
 };
 
 /** The selected entity, everything below it written as a document, and its changelog. */
-export function EntityDetails({ projection, entry, onSelect }: EntityDetailsProps) {
+export function EntityDetails({ projection, entry, onSelect, now = projection.generatedAt }: EntityDetailsProps) {
   const { entity, ancestors } = entry;
   const children = childrenOf(entity, projection);
+  const branch = projection.source.branch;
 
   return (
     <article className={`pf-details__entity pf-details__entity--${entity.kind}`} data-entity-id={entity.id}>
@@ -55,6 +59,16 @@ export function EntityDetails({ projection, entry, onSelect }: EntityDetailsProp
         {entity.kind === "feature" && entity.deprecatedReason ? (
           <Fact label="Deprecated reason">{entity.deprecatedReason}</Fact>
         ) : null}
+        {entity.kind === "feature" || entity.kind === "requirement" ? (
+          <Fact label="Acceptance criteria">
+            <VerificationCounts counts={entity.verification} />
+          </Fact>
+        ) : null}
+        {entity.kind === "acceptance_criterion" ? (
+          <Fact label="Verification">
+            <VerificationBadge verification={entity.verification} />
+          </Fact>
+        ) : null}
         {entity.kind === "test" ? (
           <>
             <Fact label="Scenario">{entity.description ?? "No description recorded"}</Fact>
@@ -64,6 +78,24 @@ export function EntityDetails({ projection, entry, onSelect }: EntityDetailsProp
               </Fact>
             ) : null}
             {entity.testName ? <Fact label="Test name">{entity.testName}</Fact> : null}
+            <Fact label="Last result">
+              <TestResultSummary results={entity.results} now={now} branch={branch} />
+            </Fact>
+            {entity.results.lastPassed && entity.results.lastResult?.status !== "passed" ? (
+              <Fact label="Last passed">{formatAge(entity.results.lastPassed.finishedAt, now)}</Fact>
+            ) : null}
+            {entity.results.lastResult ? (
+              <Fact label="Run">
+                <code>{entity.results.lastResult.runId}</code>
+                {entity.results.lastResult.commit ? (
+                  <>
+                    {" at "}
+                    <code>{entity.results.lastResult.commit.slice(0, 7)}</code>
+                  </>
+                ) : null}
+                {entity.results.lastResult.source ? ` (${entity.results.lastResult.source})` : null}
+              </Fact>
+            ) : null}
           </>
         ) : null}
         <Fact label="Revision">{entity.revision ? entity.revision.revision : "Unknown"}</Fact>
@@ -74,7 +106,7 @@ export function EntityDetails({ projection, entry, onSelect }: EntityDetailsProp
 
       {entity.kind === "acceptance_criterion" && isUntested(entity) ? (
         <p className="pf-details__notice pf-details__notice--untested">
-          <UntestedBadge /> No tests are linked to this acceptance criterion.
+          No tests are linked to this acceptance criterion.
         </p>
       ) : null}
 
@@ -82,7 +114,7 @@ export function EntityDetails({ projection, entry, onSelect }: EntityDetailsProp
         <section className="pf-details__section pf-doc" aria-label={`Contents of ${entity.id}`}>
           <h3 className="pf-details__section-title">Contents</h3>
           {children.map((child) => (
-            <DocumentEntity key={child.id} entity={child} depth={0} projection={projection} onSelect={onSelect} />
+            <DocumentEntity key={child.id} entity={child} depth={0} projection={projection} onSelect={onSelect} now={now} />
           ))}
         </section>
       ) : null}
@@ -101,6 +133,7 @@ type DocumentEntityProps = {
   depth: number;
   projection: ProjectionViewModel;
   onSelect: (id: string) => void;
+  now: string;
 };
 
 /**
@@ -108,14 +141,14 @@ type DocumentEntityProps = {
  * indented, and its level is shown by heading size and the space around it.
  * Sections still nest in the DOM so the structure remains available to assistive technology.
  */
-function DocumentEntity({ entity, depth, projection, onSelect }: DocumentEntityProps) {
+function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEntityProps) {
   const idLink = (
     <button type="button" className="pf-link pf-doc__id" onClick={() => onSelect(entity.id)}>
       {entity.id}
     </button>
   );
   const descendants = childrenOf(entity, projection).map((child) => (
-    <DocumentEntity key={child.id} entity={child} depth={depth + 1} projection={projection} onSelect={onSelect} />
+    <DocumentEntity key={child.id} entity={child} depth={depth + 1} projection={projection} onSelect={onSelect} now={now} />
   ));
 
   switch (entity.kind) {
@@ -135,6 +168,11 @@ function DocumentEntity({ entity, depth, projection, onSelect }: DocumentEntityP
             ) : null}
           </Heading>
           <p className="pf-doc__text">{entity.description}</p>
+          {entity.kind === "feature" ? (
+            <p className="pf-doc__counts">
+              <VerificationCounts counts={entity.verification} />
+            </p>
+          ) : null}
           {descendants}
         </section>
       );
@@ -146,6 +184,9 @@ function DocumentEntity({ entity, depth, projection, onSelect }: DocumentEntityP
             Requirement {idLink}
           </Heading>
           <p className="pf-doc__text pf-doc__text--requirement">{entity.description}</p>
+          <p className="pf-doc__counts">
+            <VerificationCounts counts={entity.verification} />
+          </p>
           {descendants}
         </section>
       );
@@ -153,13 +194,7 @@ function DocumentEntity({ entity, depth, projection, onSelect }: DocumentEntityP
       return (
         <section className="pf-doc__section pf-doc__section--acceptance_criterion" data-entity-id={entity.id}>
           <p className="pf-doc__text">
-            {idLink} {entity.text}
-            {isUntested(entity) ? (
-              <>
-                {" "}
-                <UntestedBadge />
-              </>
-            ) : null}
+            {idLink} {entity.text} <VerificationBadge verification={entity.verification} />
           </p>
           {descendants}
         </section>
@@ -175,7 +210,8 @@ function DocumentEntity({ entity, depth, projection, onSelect }: DocumentEntityP
               <span className="pf-doc__test-name">{entity.testName}</span>{" "}
               <code className="pf-doc__test-file">{entity.filePath}</code>
             </>
-          )}
+          )}{" "}
+          <TestResultSummary results={entity.results} now={now} branch={projection.source.branch} />
         </p>
       );
   }

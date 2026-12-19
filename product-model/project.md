@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 27
 - Requirements: 49
 - Acceptance Criteria: 121
-- Tests: 105
-- Projected from events: 432
-- Last event: EVT-20261219-0306 @ 2026-12-19T17:51:51.000Z
+- Tests: 119
+- Projected from events: 447
+- Last event: EVT-20261219-0321 @ 2026-12-19T18:02:14.106Z
 
 # Capabilities
 
@@ -336,31 +336,31 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (defining)
+### FEAT-027 — Show test results in the review UI (implemented)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: Specified from the test results design discussion; not yet reviewed.
+Status reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
 
 
 Requirements:
 
 - **REQ-048**: The review UI shall show each test scenario with its last result and how long ago it was produced.
   - Acceptance criteria:
-    - **AC-110**: Given a test scenario, when it is shown in the review UI, then its description is shown, or its recorded file path and test name if it has no description.
-    - **AC-111**: Given a test with a result, when it is shown in the review UI, then its status and age in time are shown, such as passed 3 days ago.
-    - **AC-112**: Given a result whose commit is reachable from the checked-out commit, when it is shown in the review UI, then its age in commits is also shown, such as passed 3 commits ago.
-    - **AC-113**: Given a result whose commit is not reachable from the checked-out commit, for example from another branch, a squash merge or a shallow clone, when it is shown in the review UI, then its branch or short commit is shown instead of a commit count.
-    - **AC-114**: Given a result from another branch or from a working tree with uncommitted changes, when it is shown in the review UI, then it is labelled as such.
-    - **AC-115**: Given a test that last failed and has passed before, when it is shown in the review UI, then it shows failing since its first failure and when it last passed.
-    - **AC-116**: Given a stale, flaky, skipped, incomplete or running result, when it is shown in the review UI, then it is labelled with that state and a tooltip explaining it.
+    - **AC-110**: Given a test scenario, when it is shown in the review UI, then its description is shown, or its recorded file path and test name if it has no description. `TEST-106`.
+    - **AC-111**: Given a test with a result, when it is shown in the review UI, then its status and age in time are shown, such as passed 3 days ago. `TEST-107`, `TEST-108`.
+    - **AC-112**: Given a result whose commit is reachable from the checked-out commit, when it is shown in the review UI, then its age in commits is also shown, such as passed 3 commits ago. `TEST-109`, `TEST-110`.
+    - **AC-113**: Given a result whose commit is not reachable from the checked-out commit, for example from another branch, a squash merge or a shallow clone, when it is shown in the review UI, then its branch or short commit is shown instead of a commit count. `TEST-111`.
+    - **AC-114**: Given a result from another branch or from a working tree with uncommitted changes, when it is shown in the review UI, then it is labelled as such. `TEST-112`.
+    - **AC-115**: Given a test that last failed and has passed before, when it is shown in the review UI, then it shows failing since its first failure and when it last passed. `TEST-113`.
+    - **AC-116**: Given a stale, flaky, skipped, incomplete or running result, when it is shown in the review UI, then it is labelled with that state and a tooltip explaining it. `TEST-114`.
 
 - **REQ-049**: The review UI shall never show a missing result as a pass or a failure.
   - Acceptance criteria:
-    - **AC-117**: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified.
-    - **AC-118**: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified.
-    - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting.
-    - **AC-120**: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage.
-    - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids.
+    - **AC-117**: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified. `TEST-115`.
+    - **AC-118**: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified. `TEST-116`.
+    - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting. `TEST-117`.
+    - **AC-120**: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage. `TEST-118`.
+    - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids. `TEST-119`.
 
 ## CAP-004 — Verify product behaviour with test results (shaping)
 

@@ -80,7 +80,7 @@ describe("ProductModelView", () => {
     expect(testedRow.querySelector('[data-untested="true"]')).toBeNull();
 
     const summary = screen.getByLabelText("Projection summary");
-    expect(within(summary).getByText("Untested criteria").nextElementSibling?.textContent).toBe("1");
+    expect(within(summary).getByText("No test linked").nextElementSibling?.textContent).toBe("1");
 
     selectInTree("AC-002");
     expect(detailsPanel().textContent).toContain("No tests are linked to this acceptance criterion.");
@@ -200,7 +200,7 @@ describe("ProductModelView", () => {
     const untestedRow = treeItem("AC-002").querySelector(":scope > .pf-tree__row")!;
     expect(describedBy("Shaping", capabilityRow)).toBe("Fixture meaning of shaping: boundaries still being worked out.");
     expect(describedBy("In delivery", featureRow)).toBe("Fixture meaning of in delivery: being built.");
-    expect(describedBy("Untested", untestedRow)).toBe(UNTESTED_DESCRIPTION);
+    expect(describedBy("No test linked", untestedRow)).toBe(UNTESTED_DESCRIPTION);
 
     // Tooltips are shown by CSS on hover and on keyboard focus.
     const styles = await readFile(path.resolve(import.meta.dirname, "../src/client/styles.css"), "utf8");
@@ -226,7 +226,7 @@ describe("ProductModelView", () => {
     expect(within(activeRow as HTMLElement).getByText("Active")).toBeTruthy();
 
     const labels = [...document.querySelectorAll(".pf-badge")].map((badge) => badge.textContent ?? "");
-    expect(labels).toEqual(expect.arrayContaining(["Active", "Shaping", "In delivery", "Untested"]));
+    expect(labels).toEqual(expect.arrayContaining(["Active", "Shaping", "In delivery", "No test linked"]));
     for (const label of labels) {
       expect(label, label).toMatch(/^[A-Z][a-z]*( [a-z]+)*$/);
     }
@@ -292,6 +292,7 @@ describe("ProductModelView", () => {
     expect(within(summary).getByText("Capabilities")).toBeTruthy();
   });
 });
+
 
 
 

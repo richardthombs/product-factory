@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 105
+test_count: 119
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -459,3 +459,45 @@ tests:
   - acceptance_criterion_id: AC-108
     description: Roll up a requirement and a feature; each reports counts of acceptance criteria passing, failing, not yet verified and with no test.
     id: TEST-105
+  - acceptance_criterion_id: AC-110
+    description: Select a described test and an older test in the review UI; the first shows its scenario, the second its recorded file path and test name.
+    id: TEST-106
+  - acceptance_criterion_id: AC-111
+    description: Select a test that passed three days before the projection was generated; its last result reads Passed 3 days ago.
+    id: TEST-107
+  - acceptance_criterion_id: AC-111
+    description: Start the review server with no test-events folder, then write a run file; the next request shows the run and the test result without restarting the server.
+    id: TEST-108
+  - acceptance_criterion_id: AC-112
+    description: Select a test whose result commit is three commits behind the checked-out commit; it reads Passed 3 days ago, 3 commits ago.
+    id: TEST-109
+  - acceptance_criterion_id: AC-112
+    description: Build the view model with Git facts where one result commit is an ancestor of HEAD and another is not; the first gets a commit distance and the second none.
+    id: TEST-110
+  - acceptance_criterion_id: AC-113
+    description: Select a test whose result commit is not reachable; it shows the result branch, or the short commit when there is no branch, and no commit count.
+    id: TEST-111
+  - acceptance_criterion_id: AC-114
+    description: Select a test whose result came from another branch with uncommitted changes; it is labelled with the branch and Uncommitted changes, with a tooltip, while a same-branch result has no branch label.
+    id: TEST-112
+  - acceptance_criterion_id: AC-115
+    description: Select a test that started failing a day ago and last passed four days ago; it reads Failing since 1 day ago, last passed 4 days ago, and shows the failure message.
+    id: TEST-113
+  - acceptance_criterion_id: AC-116
+    description: Show tests with stale, flaky, skipped, running and incomplete results in the document view; each carries its label and the matching tooltip explanation.
+    id: TEST-114
+  - acceptance_criterion_id: AC-117
+    description: Select a test with no result; it shows a neutral Never run badge and no pass or failure, and its acceptance criterion shows Not yet verified.
+    id: TEST-115
+  - acceptance_criterion_id: AC-118
+    description: Show an acceptance criterion without tests; it shows No test linked, with an explanation different from Not yet verified.
+    id: TEST-116
+  - acceptance_criterion_id: AC-119
+    description: Open the review UI with no test runs received; it shows No test runs received yet with instructions naming the TEST marker, ProductTestReporter and the test-events folder, and hides them once runs arrive.
+    id: TEST-117
+  - acceptance_criterion_id: AC-120
+    description: Select a requirement and a feature; each shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, and no percentage.
+    id: TEST-118
+  - acceptance_criterion_id: AC-121
+    description: Open the review UI with a result for TEST-999, which is not in the model; it is listed separately with its result.
+    id: TEST-119

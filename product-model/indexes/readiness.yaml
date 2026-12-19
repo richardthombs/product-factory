@@ -105,7 +105,7 @@ features:
     status_reason: Specified from the test results design discussion; not yet reviewed.
   - capability_id: CAP-003
     feature_id: FEAT-027
-    status: defining
-    status_reason: Specified from the test results design discussion; not yet reviewed.
+    status: implemented
+    status_reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
 implementation_ready_features: []
 product_id: PROD-001

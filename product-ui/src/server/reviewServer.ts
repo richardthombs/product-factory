@@ -5,6 +5,10 @@ import { fileURLToPath } from "node:url";
 import type { ViteDevServer } from "vite";
 import { getCurrentBranchName } from "../../../product-tools/src/delta/gitEvents.js";
 import { replayEvents } from "../../../product-tools/src/projection/replay.js";
+import { createGitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
+import { projectTestResults } from "../../../product-tools/src/testResults/projectResults.js";
+import { readTestEvents } from "../../../product-tools/src/testResults/reader.js";
+import { resolveTestEventsDir } from "../../../product-tools/src/testResults/writer.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../../../product-tools/src/validation/validateEvents.js";
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { buildProjectionViewModel } from "./buildProjectionViewModel.js";
@@ -18,6 +22,8 @@ const UI_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 export type ReviewServerOptions = {
   /** Folder of product event files to project. Defaults to ./product-events. */
   eventsRoot?: string;
+  /** Folder of test result files. Defaults to test-events at the checkout root, or PRODUCT_TEST_EVENTS_DIR. */
+  testEventsDir?: string;
   host?: string;
   /** Port to listen on. Use 0 to pick a free port. */
   port?: number;
@@ -34,9 +40,10 @@ export type ReviewServer = {
 /**
  * Projects the event store in memory, straight from the event files. The
  * generated product-model/ folder is never read, so the result reflects events
- * that have not yet been rebuilt.
+ * that have not yet been rebuilt. Test results are read from test-events/ on
+ * every call, so new runs appear on the next request.
  */
-export async function loadProjection(eventsRoot: string): Promise<ProjectionResponse> {
+export async function loadProjection(eventsRoot: string, testEventsDir?: string): Promise<ProjectionResponse> {
   try {
     const validation = await validateEvents(eventsRoot);
     if (validation.errors.length > 0) {
@@ -48,9 +55,19 @@ export async function loadProjection(eventsRoot: string): Promise<ProjectionResp
 
     const state = replayEvents(validation.events);
     const branch = await getCurrentBranchName(eventsRoot).catch(() => null);
+    const repoRoot = path.dirname(eventsRoot);
+    const folder = testEventsDir ?? resolveTestEventsDir(repoRoot);
+    const git = createGitFacts(repoRoot);
+    const testResults = projectTestResults({
+      read: await readTestEvents(folder),
+      state,
+      productEvents: validation.events,
+      repoRoot,
+      git,
+    });
     return {
       status: "ok",
-      projection: buildProjectionViewModel(state, validation.events, { branch }),
+      projection: buildProjectionViewModel(state, validation.events, { branch, testResults, testEventsFolder: folder, git }),
     };
   } catch (error) {
     return {
@@ -62,6 +79,7 @@ export async function loadProjection(eventsRoot: string): Promise<ProjectionResp
 
 export async function startReviewServer(options: ReviewServerOptions = {}): Promise<ReviewServer> {
   const eventsRoot = path.resolve(options.eventsRoot ?? DEFAULT_EVENTS_ROOT);
+  const testEventsDir = options.testEventsDir ? path.resolve(options.testEventsDir) : undefined;
   const host = options.host ?? DEFAULT_REVIEW_HOST;
   let vite: ViteDevServer | undefined;
 
@@ -84,7 +102,7 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
         return;
       }
 
-      const body = await loadProjection(eventsRoot);
+      const body = await loadProjection(eventsRoot, testEventsDir);
       sendJson(response, body.status === "ok" ? 200 : 422, body);
       return;
     }

@@ -1,0 +1,19 @@
+id: EVT-20261219-0318
+type: TestCreated
+occurred_at: 2026-12-19T18:02:00.784Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-119
+        expected_revision: 1
+payload:
+  test_id: TEST-117
+  acceptance_criterion_id: AC-119
+  description: Open the review UI with no test runs received; it shows No test
+    runs received yet with instructions naming the TEST marker,
+    ProductTestReporter and the test-events folder, and hides them once runs
+    arrive.

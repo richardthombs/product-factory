@@ -1,0 +1,19 @@
+id: EVT-20261219-0321
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T18:02:14.106Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-027
+        expected_revision: 4
+payload:
+  feature_id: FEAT-027
+  status: implemented
+  reason: The review UI shows each test's last result with its age in time and
+    commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and
+    running labels, acceptance criterion verification, requirement and feature
+    counts, orphan results and setup instructions.

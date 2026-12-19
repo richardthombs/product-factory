@@ -496,48 +496,62 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-110
-                tests: []
+                tests:
+                  - TEST-106
                 text: Given a test scenario, when it is shown in the review UI, then its description is shown, or its recorded file path and test name if it has no description.
               - acceptance_criterion_id: AC-111
-                tests: []
+                tests:
+                  - TEST-107
+                  - TEST-108
                 text: Given a test with a result, when it is shown in the review UI, then its status and age in time are shown, such as passed 3 days ago.
               - acceptance_criterion_id: AC-112
-                tests: []
+                tests:
+                  - TEST-109
+                  - TEST-110
                 text: Given a result whose commit is reachable from the checked-out commit, when it is shown in the review UI, then its age in commits is also shown, such as passed 3 commits ago.
               - acceptance_criterion_id: AC-113
-                tests: []
+                tests:
+                  - TEST-111
                 text: Given a result whose commit is not reachable from the checked-out commit, for example from another branch, a squash merge or a shallow clone, when it is shown in the review UI, then its branch or short commit is shown instead of a commit count.
               - acceptance_criterion_id: AC-114
-                tests: []
+                tests:
+                  - TEST-112
                 text: Given a result from another branch or from a working tree with uncommitted changes, when it is shown in the review UI, then it is labelled as such.
               - acceptance_criterion_id: AC-115
-                tests: []
+                tests:
+                  - TEST-113
                 text: Given a test that last failed and has passed before, when it is shown in the review UI, then it shows failing since its first failure and when it last passed.
               - acceptance_criterion_id: AC-116
-                tests: []
+                tests:
+                  - TEST-114
                 text: Given a stale, flaky, skipped, incomplete or running result, when it is shown in the review UI, then it is labelled with that state and a tooltip explaining it.
             description: The review UI shall show each test scenario with its last result and how long ago it was produced.
             requirement_id: REQ-048
           - acceptance_criteria:
               - acceptance_criterion_id: AC-117
-                tests: []
+                tests:
+                  - TEST-115
                 text: Given a test with no result, when it is shown in the review UI, then it shows never run in neutral grey, and an acceptance criterion whose tests have no results shows not yet verified.
               - acceptance_criterion_id: AC-118
-                tests: []
+                tests:
+                  - TEST-116
                 text: Given an acceptance criterion with no linked tests, when it is shown in the review UI, then it shows no test linked, distinct from not yet verified.
               - acceptance_criterion_id: AC-119
-                tests: []
+                tests:
+                  - TEST-117
                 text: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting.
               - acceptance_criterion_id: AC-120
-                tests: []
+                tests:
+                  - TEST-118
                 text: Given a requirement or feature, when it is shown in the review UI, then it shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, not a single percentage.
               - acceptance_criterion_id: AC-121
-                tests: []
+                tests:
+                  - TEST-119
                 text: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids.
             description: The review UI shall never show a missing result as a pass or a failure.
             requirement_id: REQ-049
-        status: defining
-        status_reason: Specified from the test results design discussion; not yet reviewed.
+        status: implemented
+        status_reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -752,7 +766,7 @@ capabilities:
         status_reason: Specified from the test results design discussion; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 432
-  last_event_id: EVT-20261219-0306
-  last_occurred_at: 2026-12-19T17:51:51.000Z
-  test_count: 105
+  event_count: 447
+  last_event_id: EVT-20261219-0321
+  last_occurred_at: 2026-12-19T18:02:14.106Z
+  test_count: 119

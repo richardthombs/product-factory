@@ -7,7 +7,7 @@ import { createCapability } from "../../product-tools/src/commands/createCapabil
 import { createFeature } from "../../product-tools/src/commands/createFeature.js";
 import { createProduct } from "../../product-tools/src/commands/createProduct.js";
 import { setFeatureStatus } from "../../product-tools/src/commands/setFeatureStatus.js";
-import type { ProjectionResponse } from "../src/contract/projectionViewModel.js";
+import type { ProjectionResponse, ProjectionViewModel } from "../src/contract/projectionViewModel.js";
 import { PROJECTION_API_PATH, startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
 
 const tempDirs: string[] = [];
@@ -118,5 +118,43 @@ describe("review server", () => {
     expect((await fetch(server.url)).status).toBe(404);
     expect((await fetch(new URL(PROJECTION_API_PATH, server.url), { method: "POST" })).status).toBe(405);
   });
-});
 
+  it("reads test results from the test-events folder on every request [TEST-108]", async () => {
+    const { eventsRoot } = await seedEventStore();
+    const { createTest } = await import("../../product-tools/src/commands/createTest.js");
+    await createTest({ eventsRoot, modelRoot: path.join(path.dirname(eventsRoot), "product-model"), acceptanceCriterionId: "AC-001", description: "Export and check.", occurredAt: "2026-06-01T12:30:00.000Z" });
+    const testEventsDir = path.join(path.dirname(eventsRoot), "test-events");
+
+    const server = await startReviewServer({ eventsRoot, port: 0, serveUi: false });
+    servers.push(server);
+
+    // No folder yet: nothing received, and the test has never run.
+    let { body } = await getProjection(server);
+    if (body.status !== "ok") throw new Error("expected a projection");
+    expect(body.projection.testResults).toMatchObject({ received: false, runCount: 0, folder: testEventsDir });
+    const testOf = (projection: ProjectionViewModel) => projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
+    expect(testOf(body.projection).tests[0].results.lastResult).toBeNull();
+    expect(testOf(body.projection).verification.status).toBe("not_verified");
+
+    // A run arrives while the server is running; the next request includes it.
+    await mkdir(testEventsDir, { recursive: true });
+    const line = (sequence: number, body: Record<string, unknown>) =>
+      JSON.stringify({ schema_version: 1, run_id: "run-1", sequence, occurred_at: `2026-06-02T09:00:0${sequence}.000Z`, ...body });
+    await writeFile(
+      path.join(testEventsDir, "run-1.jsonl"),
+      [
+        line(1, { type: "run_started", commit: null, branch: "main", dirty: false, source: "local" }),
+        line(2, { type: "test_started", test_id: "TEST-001" }),
+        line(3, { type: "test_finished", test_id: "TEST-001", status: "passed", duration_ms: 5 }),
+        line(4, { type: "run_finished" }),
+      ].join("\n") + "\n",
+      "utf8",
+    );
+
+    ({ body } = await getProjection(server));
+    if (body.status !== "ok") throw new Error("expected a projection");
+    expect(body.projection.testResults).toMatchObject({ received: true, runCount: 1 });
+    expect(testOf(body.projection).tests[0].results.lastResult).toMatchObject({ status: "passed", runId: "run-1", finishedAt: "2026-06-02T09:00:03.000Z" });
+    expect(testOf(body.projection).verification.status).toBe("passing");
+  });
+});

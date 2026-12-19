@@ -1,0 +1,260 @@
+import type {
+  AcceptanceCriterionVerificationView,
+  ProjectionViewModel,
+  TestResultView,
+  TestResultsView,
+  VerificationCountsView,
+  VerificationStatus,
+} from "../contract/projectionViewModel.js";
+import { UNTESTED_DESCRIPTION } from "./Badges.js";
+import { Tooltip } from "./Tooltip.js";
+
+export const TEST_RESULT_DESCRIPTIONS = {
+  passed: "The test passed the last time it ran.",
+  failed: "The test failed the last time it ran.",
+  incomplete: "The test started but never finished, for example because the run stopped or crashed.",
+  never_run: "No result has been received for this test yet. It is not counted as passing or failing.",
+  flaky: "The test passed only after the test framework retried it.",
+  stale: "The acceptance criterion has changed since the commit this result came from, so the result may no longer apply.",
+  skipped: "Recent runs skipped this test. The result shown is from before it was skipped.",
+  running: "A test run that has not finished yet is running this test.",
+  dirty: "The run had uncommitted changes in its working tree, so the result may not match any commit.",
+  otherBranch: "This result came from a different branch from the one being viewed.",
+} as const;
+
+export const VERIFICATION_DESCRIPTIONS: Record<VerificationStatus, string> = {
+  passing: "Every test of this acceptance criterion last passed, against its current wording.",
+  failing: "At least one test of this acceptance criterion last failed or did not finish.",
+  not_verified: "Tests are linked, but at least one has no current result: it has never run, has only been skipped, or its result is stale.",
+  no_test: UNTESTED_DESCRIPTION,
+};
+
+const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
+  passing: "Passing",
+  failing: "Failing",
+  not_verified: "Not yet verified",
+  no_test: "No test linked",
+};
+
+function Pill({ className, label, description, data }: { className: string; label: string; description: string; data?: Record<string, string> }) {
+  return (
+    <Tooltip content={description}>
+      <span className={`pf-badge ${className}`} {...data}>
+        {label}
+      </span>
+    </Tooltip>
+  );
+}
+
+/** Whether an acceptance criterion is shown to be met, with flaky and stale warnings. */
+export function VerificationBadge({ verification }: { verification: AcceptanceCriterionVerificationView }) {
+  return (
+    <>
+      <Pill
+        className={`pf-badge--verification pf-badge--verification-${verification.status}`}
+        label={VERIFICATION_LABELS[verification.status]}
+        description={VERIFICATION_DESCRIPTIONS[verification.status]}
+        data={{ "data-verification": verification.status, ...(verification.status === "no_test" ? { "data-untested": "true" } : {}) }}
+      />
+      {verification.flaky ? <> <FlagPill kind="flaky" /></> : null}
+      {verification.stale ? <> <FlagPill kind="stale" /></> : null}
+    </>
+  );
+}
+
+/** The status of a test's last result, or "Never run". */
+export function ResultBadge({ results }: { results: TestResultsView }) {
+  const status = results.lastResult?.status ?? "never_run";
+  const label = status === "never_run" ? "Never run" : status.charAt(0).toUpperCase() + status.slice(1);
+  return (
+    <Pill
+      className={`pf-badge--result pf-badge--result-${status}`}
+      label={label}
+      description={TEST_RESULT_DESCRIPTIONS[status]}
+      data={{ "data-result": status }}
+    />
+  );
+}
+
+type FlagKind = "flaky" | "stale" | "skipped" | "running" | "dirty" | "otherBranch";
+
+function FlagPill({ kind, label }: { kind: FlagKind; label?: string }) {
+  const labels: Record<FlagKind, string> = {
+    flaky: "Flaky",
+    stale: "Stale",
+    skipped: "Skipped",
+    running: "Running",
+    dirty: "Uncommitted changes",
+    otherBranch: "Other branch",
+  };
+  return (
+    <Pill
+      className={`pf-badge--flag pf-badge--flag-${kind}`}
+      label={label ?? labels[kind]}
+      description={TEST_RESULT_DESCRIPTIONS[kind]}
+      data={{ "data-flag": kind }}
+    />
+  );
+}
+
+export type TestResultSummaryProps = {
+  results: TestResultsView;
+  /** Reference time for ages, usually the projection's generatedAt. */
+  now: string;
+  /** Branch being viewed, to label results from other branches. */
+  branch: string | null;
+};
+
+/**
+ * One line describing a test's result, for example
+ * "Passed 3 days ago · 2 commits ago" or "Failing since 1 day ago, last passed 4 days ago".
+ * A test without a result is shown as never run, never as a pass or failure.
+ */
+export function TestResultSummary({ results, now, branch }: TestResultSummaryProps) {
+  const result = results.lastResult;
+
+  return (
+    <span className="pf-result">
+      <ResultBadge results={results} />
+      {result ? (
+        <>
+          {" "}
+          <span className="pf-result__age">{describeAge(results, result, now)}</span>
+          <ResultFlags results={results} result={result} branch={branch} now={now} />
+        </>
+      ) : (
+        <ResultFlags results={results} result={null} branch={branch} now={now} />
+      )}
+    </span>
+  );
+}
+
+function describeAge(results: TestResultsView, result: TestResultView, now: string): string {
+  if (result.status !== "passed" && results.failingSince) {
+    const since = `Failing since ${formatAge(results.failingSince, now)}`;
+    const lastPassed = results.lastPassed
+      ? `, last passed ${formatAge(results.lastPassed.finishedAt, now)}${commitAge(results.lastPassed)}`
+      : ", never passed";
+    return `${since}${lastPassed}`;
+  }
+  return `${formatAge(result.finishedAt, now)}${commitAge(result)}`;
+}
+
+/** " · 3 commits ago", " · at this commit", or " · on feature/x" / " · at abc1234" when the commit is not an ancestor. */
+function commitAge(result: TestResultView): string {
+  if (result.commitsAgo !== null) {
+    return result.commitsAgo === 0 ? " · at this commit" : ` · ${plural(result.commitsAgo, "commit")} ago`;
+  }
+  if (result.branch) {
+    return ` · on ${result.branch}`;
+  }
+  return result.commit ? ` · at ${result.commit.slice(0, 7)}` : "";
+}
+
+function ResultFlags({ results, result, branch, now }: { results: TestResultsView; result: TestResultView | null; branch: string | null; now: string }) {
+  const flags: Array<{ kind: FlagKind; label?: string }> = [];
+  if (result?.flaky) flags.push({ kind: "flaky" });
+  if (results.stale) flags.push({ kind: "stale" });
+  if (results.skippedSince) flags.push({ kind: "skipped", label: `Skipped since ${formatAge(results.skippedSince, now)}` });
+  if (results.runningSince) flags.push({ kind: "running" });
+  if (result?.dirty) flags.push({ kind: "dirty" });
+  if (result?.branch && branch && result.branch !== branch) flags.push({ kind: "otherBranch", label: `Branch ${result.branch}` });
+
+  return (
+    <>
+      {flags.map((flag) => (
+        <span key={flag.kind}>
+          {" "}
+          <FlagPill kind={flag.kind} label={flag.label} />
+        </span>
+      ))}
+      {result?.status === "failed" && result.message ? <span className="pf-result__message">{result.message}</span> : null}
+    </>
+  );
+}
+
+/** Counts of acceptance criteria by verification state, never a percentage. */
+export function VerificationCounts({ counts }: { counts: VerificationCountsView }) {
+  const parts: Array<[number, string, VerificationStatus]> = [
+    [counts.passing, "passing", "passing"],
+    [counts.failing, "failing", "failing"],
+    [counts.notVerified, "not yet verified", "not_verified"],
+    [counts.noTest, "no test linked", "no_test"],
+  ];
+  return (
+    <span className="pf-counts" aria-label="Acceptance criteria by verification state">
+      {parts.map(([count, label, status], index) => (
+        <span key={status} className={`pf-counts__item pf-counts__item--${status}${count > 0 ? " pf-counts__item--some" : ""}`} data-count={status}>
+          {index > 0 ? " · " : ""}
+          {count} {label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Explains missing results, and lists results for TEST ids the model does not contain. */
+export function TestResultsNotice({ projection, now }: { projection: ProjectionViewModel; now: string }) {
+  const { testResults } = projection;
+  if (!testResults.received) {
+    return (
+      <section className="pf-notice pf-notice--results" aria-label="Test results">
+        <p className="pf-notice__title">No test runs received yet</p>
+        <p>
+          Test results appear here once tests report them. Mark each test with the TEST id of the scenario it implements, in
+          square brackets in its name, for example <code>{'it("exports headings [TEST-012]", …)'}</code>. Add{" "}
+          <code>ProductTestReporter</code> to the vitest <code>reporters</code>, then run the tests. Results are read from{" "}
+          <code>{testResults.folder}</code>.
+        </p>
+      </section>
+    );
+  }
+
+  if (testResults.orphans.length === 0 && testResults.unreadableLines === 0) {
+    return null;
+  }
+
+  return (
+    <section className="pf-notice pf-notice--results" aria-label="Test results">
+      {testResults.orphans.length > 0 ? (
+        <>
+          <p className="pf-notice__title">Results for tests that are not in the product model</p>
+          <ul className="pf-orphans">
+            {testResults.orphans.map((orphan) => (
+              <li key={orphan.testId} data-orphan={orphan.testId}>
+                <code>{orphan.testId}</code>{" "}
+                <TestResultSummary results={orphan.results} now={now} branch={projection.source.branch} />
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      {testResults.unreadableLines > 0 ? (
+        <p>
+          {plural(testResults.unreadableLines, "unreadable line")} in <code>{testResults.folder}</code> {testResults.unreadableLines === 1 ? "was" : "were"} skipped.
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+/** "just now", "5 minutes ago", "3 days ago". Locale-independent so output is stable. */
+export function formatAge(from: string, now: string): string {
+  const seconds = Math.max(0, Math.round((Date.parse(now) - Date.parse(from)) / 1000));
+  if (Number.isNaN(seconds)) {
+    return from;
+  }
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  if (minutes < 1) return "just now";
+  if (hours < 1) return `${plural(minutes, "minute")} ago`;
+  if (days < 1) return `${plural(hours, "hour")} ago`;
+  if (days < 30) return `${plural(days, "day")} ago`;
+  if (days < 365) return `${plural(Math.floor(days / 30), "month")} ago`;
+  return `${plural(Math.floor(days / 365), "year")} ago`;
+}
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}

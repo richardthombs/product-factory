@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-113
-last_event_id: EVT-20261219-0187
+last_event_id: EVT-20261219-0312
 requirement_id: REQ-048
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-111
 text: Given a result whose commit is not reachable from the checked-out commit, for example from another branch, a squash merge or a shallow clone, when it is shown in the review UI, then its branch or short commit is shown instead of a commit count.

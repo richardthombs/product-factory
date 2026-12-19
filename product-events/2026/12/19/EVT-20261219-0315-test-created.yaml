@@ -1,0 +1,18 @@
+id: EVT-20261219-0315
+type: TestCreated
+occurred_at: 2026-12-19T18:01:56.109Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-116
+        expected_revision: 1
+payload:
+  test_id: TEST-114
+  acceptance_criterion_id: AC-116
+  description: Show tests with stale, flaky, skipped, running and incomplete
+    results in the document view; each carries its label and the matching
+    tooltip explanation.

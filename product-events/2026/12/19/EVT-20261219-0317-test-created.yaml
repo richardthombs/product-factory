@@ -1,0 +1,17 @@
+id: EVT-20261219-0317
+type: TestCreated
+occurred_at: 2026-12-19T18:01:59.398Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-118
+        expected_revision: 1
+payload:
+  test_id: TEST-116
+  acceptance_criterion_id: AC-118
+  description: Show an acceptance criterion without tests; it shows No test
+    linked, with an explanation different from Not yet verified.

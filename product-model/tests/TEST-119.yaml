@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-121
+description: Open the review UI with a result for TEST-999, which is not in the model; it is listed separately with its result.
+id: TEST-119
+last_event_id: EVT-20261219-0320
+revision: 1

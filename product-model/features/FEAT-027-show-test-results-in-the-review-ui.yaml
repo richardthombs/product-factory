@@ -4,11 +4,11 @@
 capability_id: CAP-003
 description: Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
 id: FEAT-027
-last_event_id: EVT-20261219-0192
+last_event_id: EVT-20261219-0321
 name: Show test results in the review UI
 requirement_ids:
   - REQ-048
   - REQ-049
-revision: 4
-status: defining
-status_reason: Specified from the test results design discussion; not yet reviewed.
+revision: 5
+status: implemented
+status_reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.

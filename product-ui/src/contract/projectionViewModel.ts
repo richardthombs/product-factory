@@ -54,6 +54,74 @@ export type TestView = {
   revision: RevisionView | null;
   /** Newest first. */
   changes: ChangeView[];
+  /** What the test code last reported for this scenario. */
+  results: TestResultsView;
+};
+
+/** One completed result of a test. Skipped and running outcomes are reported separately and never replace a result. */
+export type TestResultView = {
+  status: "passed" | "failed" | "incomplete";
+  finishedAt: string;
+  runId: string;
+  commit: string | null;
+  /** How many commits the checked-out commit is ahead of the result's commit, or null when it is not an ancestor or is unknown. */
+  commitsAgo: number | null;
+  branch: string | null;
+  /** The run's working tree had uncommitted changes. */
+  dirty: boolean;
+  source: "local" | "ci" | null;
+  durationMs: number;
+  message: string | null;
+  /** Passed only after a retry. */
+  flaky: boolean;
+};
+
+export type TestResultsView = {
+  /** Null when the test has never produced a pass, failure or incomplete result. */
+  lastResult: TestResultView | null;
+  lastPassed: TestResultView | null;
+  /** When the current run of failures began. */
+  failingSince: string | null;
+  /** When every run since the last result began skipping the test. */
+  skippedSince: string | null;
+  /** When a run that has not finished started the test. */
+  runningSince: string | null;
+  /** The acceptance criterion changed after the commit the last result came from. */
+  stale: boolean;
+};
+
+/** Whether an acceptance criterion is shown to be met by its tests. */
+export type VerificationStatus = "passing" | "failing" | "not_verified" | "no_test";
+
+export type AcceptanceCriterionVerificationView = {
+  status: VerificationStatus;
+  flaky: boolean;
+  stale: boolean;
+};
+
+/** How many acceptance criteria are in each verification state. Deliberately not a percentage. */
+export type VerificationCountsView = {
+  passing: number;
+  failing: number;
+  notVerified: number;
+  noTest: number;
+};
+
+export type OrphanResultView = {
+  /** A TEST id that test code reported but the product model does not contain. */
+  testId: string;
+  results: TestResultsView;
+};
+
+export type TestResultsSourceView = {
+  /** True when at least one test run has been received. */
+  received: boolean;
+  runCount: number;
+  /** Folder the results were read from, for setup instructions. */
+  folder: string;
+  /** Lines in the folder that could not be read and were skipped. */
+  unreadableLines: number;
+  orphans: OrphanResultView[];
 };
 
 export type AcceptanceCriterionView = {
@@ -63,6 +131,7 @@ export type AcceptanceCriterionView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   tests: TestView[];
+  verification: AcceptanceCriterionVerificationView;
 };
 
 export type RequirementView = {
@@ -72,6 +141,7 @@ export type RequirementView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   acceptanceCriteria: AcceptanceCriterionView[];
+  verification: VerificationCountsView;
 };
 
 export type FeatureView = {
@@ -85,6 +155,7 @@ export type FeatureView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   requirements: RequirementView[];
+  verification: VerificationCountsView;
 };
 
 export type CapabilityView = {
@@ -111,6 +182,8 @@ export type ProductView = {
 export type ProjectionSourceView = {
   /** Current Git branch of the event store, or null when it cannot be determined. */
   branch: string | null;
+  /** Checked-out commit, or null outside Git. */
+  commit?: string | null;
   eventCount: number;
   lastEventId: string;
   lastOccurredAt: string;
@@ -123,6 +196,7 @@ export type ProjectionViewModel = {
   glossary: GlossaryView;
   product: ProductView;
   capabilities: CapabilityView[];
+  testResults: TestResultsSourceView;
 };
 
 export type EntityView =

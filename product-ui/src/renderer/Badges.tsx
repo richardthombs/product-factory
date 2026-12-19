@@ -23,7 +23,7 @@ export function UntestedBadge() {
   return (
     <Tooltip content={UNTESTED_DESCRIPTION}>
       <span className="pf-badge pf-badge--untested" data-untested="true">
-        Untested
+        No test linked
       </span>
     </Tooltip>
   );

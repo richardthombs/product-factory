@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-113
+description: Select a test whose result commit is not reachable; it shows the result branch, or the short commit when there is no branch, and no commit count.
+id: TEST-111
+last_event_id: EVT-20261219-0312
+revision: 1

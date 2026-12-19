@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { EntityKind, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
-import { StatusBadge, UntestedBadge } from "./Badges.js";
-import { childrenOf, entityStatus, entitySummary, isUntested, statusDescription } from "./projectionIndex.js";
+import { StatusBadge } from "./Badges.js";
+import { childrenOf, entityStatus, entitySummary, statusDescription } from "./projectionIndex.js";
+import { ResultBadge, VerificationBadge } from "./TestResults.js";
 
 export type ModelTreeProps = {
   projection: ProjectionViewModel;
@@ -47,7 +48,6 @@ export function ModelTree({ projection, selectedId, onSelect, revealIds = [] }: 
     const children = childrenOf(entity, projection);
     const expanded = isExpanded(entity);
     const status = entityStatus(entity);
-    const untested = entity.kind === "acceptance_criterion" && isUntested(entity);
 
     return (
       <li key={entity.id} className={`pf-tree__item pf-tree__item--${entity.kind}`} data-entity-id={entity.id}>
@@ -75,7 +75,8 @@ export function ModelTree({ projection, selectedId, onSelect, revealIds = [] }: 
             <span className="pf-tree__summary">{entitySummary(entity)}</span>
           </button>
           {status ? <StatusBadge status={status} description={statusDescription(entity, projection)} /> : null}
-          {untested ? <UntestedBadge /> : null}
+          {entity.kind === "acceptance_criterion" ? <VerificationBadge verification={entity.verification} /> : null}
+          {entity.kind === "test" ? <ResultBadge results={entity.results} /> : null}
         </div>
         {children.length > 0 && expanded ? <ul className="pf-tree__children">{children.map(renderNode)}</ul> : null}
       </li>

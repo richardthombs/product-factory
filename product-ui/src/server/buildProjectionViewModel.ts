@@ -6,6 +6,14 @@ import { getEntityRevision } from "../../../product-tools/src/projection/replay.
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
 import type { EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
 import type { LoadedEvent } from "../../../product-tools/src/validation/types.js";
+import type { GitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
+import {
+  projectTestResults,
+  type ResultCounts,
+  type TestResult,
+  type TestResultState,
+  type TestResultsProjection,
+} from "../../../product-tools/src/testResults/projectResults.js";
 import {
   formatStatusLabel,
   PROJECTION_VIEW_MODEL_SCHEMA_VERSION,
@@ -16,12 +24,21 @@ import {
   type ProjectionViewModel,
   type RequirementView,
   type RevisionView,
+  type TestResultView,
+  type TestResultsView,
   type TestView,
+  type VerificationCountsView,
 } from "../contract/projectionViewModel.js";
 
 export type BuildProjectionViewModelOptions = {
   branch?: string | null;
   generatedAt?: string;
+  /** Results projected from test-events/. Without them, every test is shown as never run. */
+  testResults?: TestResultsProjection;
+  /** Folder the results came from, shown in setup instructions. */
+  testEventsFolder?: string;
+  /** Used to say how many commits ago a result was produced. */
+  git?: GitFacts;
 };
 
 /**
@@ -58,6 +75,31 @@ export function buildProjectionViewModel(
       .reverse();
   };
 
+  const testResults = options.testResults ?? projectTestResults({
+    read: { events: [], problems: [], runs: new Map(), folderExists: false },
+    state,
+    productEvents: events,
+    repoRoot: "",
+  });
+  const head = options.git?.headCommit() ?? null;
+  const resultView = (result: TestResult | null): TestResultView | null =>
+    result
+      ? {
+          ...result,
+          commitsAgo: result.commit && head && options.git ? options.git.commitsBetween(result.commit, head) : null,
+        }
+      : null;
+  const resultsView = (results: TestResultState | undefined): TestResultsView => ({
+    lastResult: resultView(results?.lastResult ?? null),
+    lastPassed: resultView(results?.lastPassed ?? null),
+    failingSince: results?.failingSince ?? null,
+    skippedSince: results?.skippedSince ?? null,
+    runningSince: results?.running?.startedAt ?? null,
+    stale: results?.stale ?? false,
+  });
+  const countsView = (counts: ResultCounts | undefined): VerificationCountsView =>
+    counts ?? { passing: 0, failing: 0, notVerified: 0, noTest: 0 };
+
   const testsByAcceptanceCriterion = new Map<string, TestView[]>();
   for (const test of [...state.tests.values()].sort(byId)) {
     const tests = testsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? [];
@@ -69,6 +111,7 @@ export function buildProjectionViewModel(
       testName: test.testName ?? null,
       revision: revisionOf("test", test.id),
       changes: changesOf("test", test.id),
+      results: resultsView(testResults.tests.get(test.id)),
     });
     testsByAcceptanceCriterion.set(test.acceptanceCriterionId, tests);
   }
@@ -82,6 +125,7 @@ export function buildProjectionViewModel(
       revision: revisionOf("acceptance_criterion", criterion.id),
       changes: changesOf("acceptance_criterion", criterion.id),
       tests: testsByAcceptanceCriterion.get(criterion.id) ?? [],
+      verification: testResults.acceptanceCriteria.get(criterion.id) ?? { status: "no_test", flaky: false, stale: false },
     };
   };
 
@@ -94,6 +138,7 @@ export function buildProjectionViewModel(
       revision: revisionOf("requirement", requirement.id),
       changes: changesOf("requirement", requirement.id),
       acceptanceCriteria: [...requirement.acceptanceCriterionIds].sort().map(acceptanceCriterionView),
+      verification: countsView(testResults.requirements.get(requirement.id)),
     };
   };
 
@@ -110,6 +155,7 @@ export function buildProjectionViewModel(
       revision: revisionOf("feature", feature.id),
       changes: changesOf("feature", feature.id),
       requirements: [...feature.requirementIds].sort().map(requirementView),
+      verification: countsView(testResults.features.get(feature.id)),
     };
   };
 
@@ -130,6 +176,7 @@ export function buildProjectionViewModel(
     generatedAt: options.generatedAt ?? new Date().toISOString(),
     source: {
       branch: options.branch ?? null,
+      commit: head,
       eventCount: events.length,
       lastEventId: lastEvent.event.id,
       lastOccurredAt: lastEvent.event.occurred_at,
@@ -147,6 +194,13 @@ export function buildProjectionViewModel(
       changes: changesOf("product", state.product.id),
     },
     capabilities,
+    testResults: {
+      received: testResults.runCount > 0,
+      runCount: testResults.runCount,
+      folder: options.testEventsFolder ?? "test-events",
+      unreadableLines: testResults.problems.length,
+      orphans: [...testResults.orphans.values()].map((orphan) => ({ testId: orphan.testId, results: resultsView(orphan) })),
+    },
   };
 }
 

@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-111
-last_event_id: EVT-20261219-0185
+last_event_id: EVT-20261219-0309
 requirement_id: REQ-048
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-107
+  - TEST-108
 text: Given a test with a result, when it is shown in the review UI, then its status and age in time are shown, such as passed 3 days ago.

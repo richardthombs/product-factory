@@ -8,6 +8,8 @@ import { validateEvents } from "../../product-tools/src/validation/validateEvent
 import type { EntityView, ProjectionViewModel } from "../src/contract/projectionViewModel.js";
 import { childrenOf } from "../src/renderer/projectionIndex.js";
 import { buildProjectionViewModel } from "../src/server/buildProjectionViewModel.js";
+import { projectTestResults } from "../../product-tools/src/testResults/projectResults.js";
+import type { GitFacts } from "../../product-tools/src/testResults/gitFacts.js";
 
 const actor = { type: "agent", id: "test" } as const;
 
@@ -50,6 +52,7 @@ describe("buildProjectionViewModel", () => {
     expect(model.schemaVersion).toBe(1);
     expect(model.source).toEqual({
       branch: "main",
+      commit: null,
       eventCount: 10,
       lastEventId: "EVT-20260601-0010",
       lastOccurredAt: "2026-06-01T10:09:00.000Z",
@@ -87,9 +90,15 @@ describe("buildProjectionViewModel", () => {
             detail: "covers the first criterion (tests/a.test.ts)",
           },
         ],
+        // Built without test results, so the test has never run.
+        results: { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false },
       },
     ]);
     expect(untested.tests).toEqual([]);
+    expect(tested.verification).toEqual({ status: "not_verified", flaky: false, stale: false });
+    expect(untested.verification).toEqual({ status: "no_test", flaky: false, stale: false });
+    expect(requirement.verification).toEqual({ passing: 0, failing: 0, notVerified: 1, noTest: 1 });
+    expect(model.testResults).toMatchObject({ received: false, runCount: 0, orphans: [] });
   });
 
   it("produces a plain JSON-serialisable document [TEST-049]", () => {
@@ -153,6 +162,41 @@ describe("buildProjectionViewModel", () => {
     expect(validation.errors).toEqual([]);
 
     expectChangelogsMatchRevisions(buildProjectionViewModel(replayEvents(validation.events), validation.events));
+  });
+
+  it("works out how many commits ago each result was produced, or leaves it unknown when the commit is not reachable [TEST-110]", () => {
+    const events = sampleEvents();
+    const state = replayEvents(events);
+    const reachable = "a".repeat(40);
+    const unreachable = "b".repeat(40);
+    const head = "c".repeat(40);
+    const git: GitFacts = {
+      headCommit: () => head,
+      filesAtCommit: () => null,
+      commitsBetween: (from, to) => (from === reachable && to === head ? 4 : null),
+    };
+    const run = (runId: string, commit: string, hour: string) => [
+      { schema_version: 1 as const, type: "run_started" as const, run_id: runId, sequence: 1, occurred_at: `2026-06-02T${hour}:00:00.000Z`, commit, branch: "main", dirty: false, source: "local" as const },
+      { schema_version: 1 as const, type: "test_finished" as const, run_id: runId, sequence: 2, occurred_at: `2026-06-02T${hour}:00:01.000Z`, test_id: "TEST-001", status: "passed" as const, duration_ms: 1 },
+    ];
+    const read = {
+      events: [...run("run-1", reachable, "09"), ...run("run-2", unreachable, "10")].map((event, line) => ({ file: "x.jsonl", line, event })),
+      problems: [],
+      runs: new Map([["run-1", { runId: "run-1", file: "x.jsonl", modifiedAt: new Date() }], ["run-2", { runId: "run-2", file: "x.jsonl", modifiedAt: new Date() }]]),
+      folderExists: true,
+    };
+    const testResults = projectTestResults({ read, state, productEvents: events, repoRoot: "", git });
+
+    const model = buildProjectionViewModel(state, events, { testResults, git });
+    const test = model.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0];
+    expect(model.source.commit).toBe(head);
+    expect(test.results.lastResult).toMatchObject({ runId: "run-2", commit: unreachable, commitsAgo: null });
+    expect(test.results.lastPassed).toMatchObject({ runId: "run-2" });
+
+    // With only the reachable run, the distance is known.
+    const onlyReachable = projectTestResults({ read: { ...read, events: read.events.slice(0, 2) }, state, productEvents: events, repoRoot: "", git });
+    const reachableModel = buildProjectionViewModel(state, events, { testResults: onlyReachable, git });
+    expect(reachableModel.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0].results.lastResult).toMatchObject({ commitsAgo: 4 });
   });
 });
 

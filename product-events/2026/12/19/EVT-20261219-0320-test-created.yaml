@@ -1,0 +1,17 @@
+id: EVT-20261219-0320
+type: TestCreated
+occurred_at: 2026-12-19T18:02:03.552Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-121
+        expected_revision: 1
+payload:
+  test_id: TEST-119
+  acceptance_criterion_id: AC-121
+  description: Open the review UI with a result for TEST-999, which is not in the
+    model; it is listed separately with its result.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-114
+description: Select a test whose result came from another branch with uncommitted changes; it is labelled with the branch and Uncommitted changes, with a tooltip, while a same-branch result has no branch label.
+id: TEST-112
+last_event_id: EVT-20261219-0313
+revision: 1

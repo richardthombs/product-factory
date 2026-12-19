@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-119
-last_event_id: EVT-20261219-0195
+last_event_id: EVT-20261219-0318
 requirement_id: REQ-049
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-117
 text: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting.

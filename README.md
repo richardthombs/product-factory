@@ -150,7 +150,7 @@ Run from the repository root. Arguments after `--` are passed to the tool.
 | `npm run reconcile-events -- --base main` | Fail if branch events conflict with newer changes on the base |
 | `npm test` | Run the test suite; marked tests report their results to `test-events/` |
 | `npm run test-results` | Summarise the latest test results for every TEST, acceptance criterion and feature |
-| `npm run review-ui` | Browse the product model in a web browser at `http://127.0.0.1:5180/` |
+| `npm run review-ui` | Browse the product model and the latest test results in a web browser at `http://127.0.0.1:5180/` |
 
 Full options and examples for each command are in [`product-tools/README.md`](product-tools/README.md). Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` are written to the git-ignored `branch-delta/` folder.
 

@@ -1,0 +1,17 @@
+id: EVT-20261219-0308
+type: TestCreated
+occurred_at: 2026-12-19T18:01:45.444Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-111
+        expected_revision: 1
+payload:
+  test_id: TEST-107
+  acceptance_criterion_id: AC-111
+  description: Select a test that passed three days before the projection was
+    generated; its last result reads Passed 3 days ago.

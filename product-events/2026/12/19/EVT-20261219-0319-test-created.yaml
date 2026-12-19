@@ -1,0 +1,18 @@
+id: EVT-20261219-0319
+type: TestCreated
+occurred_at: 2026-12-19T18:02:02.117Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-120
+        expected_revision: 1
+payload:
+  test_id: TEST-118
+  acceptance_criterion_id: AC-120
+  description: Select a requirement and a feature; each shows counts of acceptance
+    criteria passing, failing, not yet verified and with no test linked, and no
+    percentage.

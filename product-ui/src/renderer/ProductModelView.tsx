@@ -3,6 +3,7 @@ import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { EntityDetails } from "./EntityDetails.js";
 import { ModelTree } from "./ModelTree.js";
 import { indexProjection } from "./projectionIndex.js";
+import { TestResultsNotice } from "./TestResults.js";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -11,6 +12,8 @@ export type ProductModelViewProps = {
   /** Initial selection when uncontrolled. Defaults to the product. */
   defaultSelectedId?: string;
   onSelect?: (id: string) => void;
+  /** Reference time for test result ages. Defaults to when the projection was generated. */
+  now?: string;
 };
 
 /**
@@ -18,7 +21,7 @@ export type ProductModelViewProps = {
  * and a details panel for the selected entity. Its only input is the projection
  * view model; it never reads the event store, file system or server.
  */
-export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect }: ProductModelViewProps) {
+export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt }: ProductModelViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
 
@@ -51,12 +54,16 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
           <SummaryItem label="Requirements" value={counts.requirements} />
           <SummaryItem label="Acceptance criteria" value={counts.acceptanceCriteria} />
           <SummaryItem label="Tests" value={counts.tests} />
-          <SummaryItem label="Untested criteria" value={counts.untestedAcceptanceCriteria} />
+          <SummaryItem label="Passing" value={counts.verification.passing} />
+          <SummaryItem label="Failing" value={counts.verification.failing} />
+          <SummaryItem label="Not yet verified" value={counts.verification.notVerified} />
+          <SummaryItem label="No test linked" value={counts.verification.noTest} />
         </dl>
         <p className="pf-review__source">
           Last event <code>{source.lastEventId}</code> at {source.lastOccurredAt}
         </p>
       </header>
+      <TestResultsNotice projection={projection} now={now} />
       <div className="pf-review__body">
         <nav className="pf-review__tree" aria-label="Product model">
           <ModelTree
@@ -67,7 +74,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
           />
         </nav>
         <section className="pf-review__details" aria-label="Entity details">
-          <EntityDetails projection={projection} entry={entry} onSelect={select} />
+          <EntityDetails projection={projection} entry={entry} onSelect={select} now={now} />
         </section>
       </div>
     </div>

@@ -1,4 +1,9 @@
-import type { ChangeView, ProjectionViewModel } from "../../src/contract/projectionViewModel.js";
+import type { ChangeView, ProjectionViewModel, TestResultsView } from "../../src/contract/projectionViewModel.js";
+
+/** Results of a test that has never run. */
+export function neverRun(): TestResultsView {
+  return { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false };
+}
 
 function change(eventNumber: number, eventType: string, summary: string, detail: string | null = null): ChangeView {
   const id = String(eventNumber).padStart(4, "0");
@@ -107,8 +112,10 @@ export function createProjectionFixture(): ProjectionViewModel {
                         changes: [
                           change(7, "TestCreated", "Test linked", "exports requirements as markdown (tests/export.test.ts)"),
                         ],
+                        results: neverRun(),
                       },
                     ],
+                    verification: { status: "not_verified", flaky: false, stale: false },
                   },
                   {
                     kind: "acceptance_criterion",
@@ -119,13 +126,17 @@ export function createProjectionFixture(): ProjectionViewModel {
                       change(6, "AcceptanceCriterionAdded", "Acceptance criterion added", "Given exported Markdown, when viewed, then headings are preserved."),
                     ],
                     tests: [],
+                    verification: { status: "no_test", flaky: false, stale: false },
                   },
                 ],
+                verification: { passing: 0, failing: 0, notVerified: 1, noTest: 1 },
               },
             ],
+            verification: { passing: 0, failing: 0, notVerified: 1, noTest: 1 },
           },
         ],
       },
     ],
+    testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [] },
   };
 }

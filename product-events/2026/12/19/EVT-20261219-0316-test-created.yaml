@@ -1,0 +1,17 @@
+id: EVT-20261219-0316
+type: TestCreated
+occurred_at: 2026-12-19T18:01:57.746Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-117
+        expected_revision: 1
+payload:
+  test_id: TEST-115
+  acceptance_criterion_id: AC-117
+  description: Select a test with no result; it shows a neutral Never run badge
+    and no pass or failure, and its acceptance criterion shows Not yet verified.

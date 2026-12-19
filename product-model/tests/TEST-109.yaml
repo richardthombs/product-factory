@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-112
+description: Select a test whose result commit is three commits behind the checked-out commit; it reads Passed 3 days ago, 3 commits ago.
+id: TEST-109
+last_event_id: EVT-20261219-0310
+revision: 1

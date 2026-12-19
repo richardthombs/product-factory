@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-112
-last_event_id: EVT-20261219-0186
+last_event_id: EVT-20261219-0311
 requirement_id: REQ-048
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-109
+  - TEST-110
 text: Given a result whose commit is reachable from the checked-out commit, when it is shown in the review UI, then its age in commits is also shown, such as passed 3 commits ago.
