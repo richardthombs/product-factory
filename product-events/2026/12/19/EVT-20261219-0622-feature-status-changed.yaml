@@ -1,0 +1,17 @@
+id: EVT-20261219-0622
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T22:30:51.972Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-017
+        expected_revision: 6
+payload:
+  feature_id: FEAT-017
+  status: implemented
+  reason: Notification hub, channel derivation and publishing from every command
+    are implemented and tested.

@@ -33,8 +33,8 @@ capabilities:
       - FEAT-017
       - FEAT-018
       - FEAT-027
-    status: shaping
-    status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
+    status: delivered
+    status_reason: Browsing, test results, event notifications and live updates of the review UI are implemented and tested.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     feature_ids:

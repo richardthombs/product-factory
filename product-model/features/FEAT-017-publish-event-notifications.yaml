@@ -4,12 +4,12 @@
 capability_id: CAP-003
 description: Publishes a notification over a local, per-repository IPC channel (a named pipe on Windows, a Unix domain socket on macOS and Linux) whenever product events are appended, so subscribed processes can react without watching the file system.
 id: FEAT-017
-last_event_id: EVT-20261219-0032
+last_event_id: EVT-20261219-0622
 name: Publish event notifications
 requirement_ids:
   - REQ-023
   - REQ-025
   - REQ-026
-revision: 6
-status: defining
-status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+revision: 7
+status: implemented
+status_reason: Notification hub, channel derivation and publishing from every command are implemented and tested.

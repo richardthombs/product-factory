@@ -1,0 +1,17 @@
+id: EVT-20261219-0624
+type: CapabilityStatusChanged
+occurred_at: 2026-12-19T22:31:52.270Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-003
+        expected_revision: 6
+payload:
+  capability_id: CAP-003
+  status: delivered
+  reason: Browsing, test results, event notifications and live updates of the
+    review UI are implemented and tested.

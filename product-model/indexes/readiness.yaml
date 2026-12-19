@@ -7,8 +7,8 @@ capabilities:
   - capability_id: CAP-002
     status: active
   - capability_id: CAP-003
-    status: shaping
-    status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
+    status: delivered
+    status_reason: Browsing, test results, event notifications and live updates of the review UI are implemented and tested.
   - capability_id: CAP-004
     status: partially_delivered
     status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
@@ -82,12 +82,12 @@ features:
     status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
   - capability_id: CAP-003
     feature_id: FEAT-017
-    status: defining
-    status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+    status: implemented
+    status_reason: Notification hub, channel derivation and publishing from every command are implemented and tested.
   - capability_id: CAP-003
     feature_id: FEAT-018
-    status: defining
-    status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+    status: implemented
+    status_reason: The review server re-projects on every notification and pushes the result to open pages; the page keeps the last valid projection when events are invalid and can be refreshed by hand.
   - capability_id: CAP-002
     feature_id: FEAT-019
     status: implemented

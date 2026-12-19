@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 77
 - Acceptance Criteria: 191
 - Tests: 218
-- Projected from events: 747
-- Last event: EVT-20261219-0621 @ 2026-12-19T22:26:08.493Z
+- Projected from events: 750
+- Last event: EVT-20261219-0624 @ 2026-12-19T22:31:52.270Z
 
 # Capabilities
 
@@ -284,10 +284,10 @@ Requirements:
     - **AC-066**: Given an event file whose occurred_at has a time zone offset other than Z or has no time zone, when validate-events is run, then it reports a validation error for that event. `TEST-068`.
     - **AC-067**: Given an occurred-at option that is not a UTC timestamp ending in Z, when any product-tools command is run with it, then the command fails without writing any events. `TEST-069`.
 
-## CAP-003 — Review product model (shaping)
+## CAP-003 — Review product model (delivered)
 
 Enables users to browse and review the current product model in a web-based UI that stays up to date as product events are appended.
-Status reason: Proposed on feature/model-review-ui; scope and first features are under review.
+Status reason: Browsing, test results, event notifications and live updates of the review UI are implemented and tested.
 
 
 ### FEAT-016 — Browse product model in a web UI (implemented)
@@ -330,10 +330,10 @@ Requirements:
     - **AC-058**: Given the review UI has just loaded, when the navigation tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden. `TEST-060`.
     - **AC-059**: Given an entity hidden inside a collapsed part of the navigation tree, when the user selects it, for example from the details panel, then the tree expands its ancestors so the selected entity is visible. `TEST-061`.
 
-### FEAT-017 — Publish event notifications (defining)
+### FEAT-017 — Publish event notifications (implemented)
 
 Publishes a notification over a local, per-repository IPC channel (a named pipe on Windows, a Unix domain socket on macOS and Linux) whenever product events are appended, so subscribed processes can react without watching the file system.
-Status reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+Status reason: Notification hub, channel derivation and publishing from every command are implemented and tested.
 
 
 Requirements:
@@ -355,10 +355,10 @@ Requirements:
     - **AC-049**: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it. `TEST-208`.
     - **AC-050**: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected. `TEST-209`.
 
-### FEAT-018 — Live-update the review UI (defining)
+### FEAT-018 — Live-update the review UI (implemented)
 
 Updates the review UI when product events are appended, without a page reload.
-Status reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+Status reason: The review server re-projects on every notification and pushes the result to open pages; the page keeps the last valid projection when events are invalid and can be refreshed by hand.
 
 
 Requirements:

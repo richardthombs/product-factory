@@ -506,8 +506,8 @@ capabilities:
                 text: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected.
             description: The system shall provide a notification hub that accepts publisher and subscriber connections on the repository's channel and forwards each published notification to every connected subscriber.
             requirement_id: REQ-026
-        status: defining
-        status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+        status: implemented
+        status_reason: Notification hub, channel derivation and publishing from every command are implemented and tested.
       - feature_id: FEAT-018
         feature_name: Live-update the review UI
         requirements:
@@ -541,8 +541,8 @@ capabilities:
                 text: Given no notification hub is listening on the repository's channel, when a test run using the product test reporter finishes, then the run is unaffected and the reporter waits no more than 200 milliseconds for the channel.
             description: The product test reporter shall publish a notification over the repository's channel when a test run finishes, and the review UI shall then show the run's results without a page reload.
             requirement_id: REQ-077
-        status: defining
-        status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+        status: implemented
+        status_reason: The review server re-projects on every notification and pushes the result to open pages; the page keeps the last valid projection when events are invalid and can be refreshed by hand.
       - feature_id: FEAT-027
         feature_name: Show test results in the review UI
         requirements:
@@ -1213,7 +1213,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 747
-  last_event_id: EVT-20261219-0621
-  last_occurred_at: 2026-12-19T22:26:08.493Z
+  event_count: 750
+  last_event_id: EVT-20261219-0624
+  last_occurred_at: 2026-12-19T22:31:52.270Z
   test_count: 218
