@@ -69,8 +69,7 @@ features:
     status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
   - capability_id: CAP-002
     feature_id: FEAT-019
-    status: implementation_ready
-    status_reason: "Ordering behaviour agreed: consistent command timestamps, numeric sequence ordering and UTC-only timestamps."
-implementation_ready_features:
-  - FEAT-019
+    status: implemented
+    status_reason: Commands share one non-regressing UTC timestamp per command; replay orders by instant then numeric sequence; non-UTC timestamps rejected.
+implementation_ready_features: []
 product_id: PROD-001

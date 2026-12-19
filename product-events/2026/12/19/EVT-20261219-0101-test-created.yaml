@@ -1,0 +1,17 @@
+id: EVT-20261219-0101
+type: TestCreated
+occurred_at: 2026-12-19T15:37:57.889Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-064
+        expected_revision: 1
+payload:
+  test_id: TEST-066
+  acceptance_criterion_id: AC-064
+  file_path: product-tools/tests/eventOrdering.test.ts
+  test_name: orders sequence numbers numerically when timestamps are equal

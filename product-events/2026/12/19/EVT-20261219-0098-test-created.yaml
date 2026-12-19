@@ -1,0 +1,17 @@
+id: EVT-20261219-0098
+type: TestCreated
+occurred_at: 2026-12-19T15:37:52.540Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-061
+        expected_revision: 1
+payload:
+  test_id: TEST-063
+  acceptance_criterion_id: AC-061
+  file_path: product-tools/tests/eventOrdering.test.ts
+  test_name: never dates a new event before the latest event in the store

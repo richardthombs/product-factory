@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-066
-last_event_id: EVT-20261219-0091
+last_event_id: EVT-20261219-0103
 requirement_id: REQ-033
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-068
 text: Given an event file whose occurred_at has a time zone offset other than Z or has no time zone, when validate-events is run, then it reports a validation error for that event.

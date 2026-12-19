@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-065
-last_event_id: EVT-20261219-0089
+last_event_id: EVT-20261219-0102
 requirement_id: REQ-032
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-067
 text: Given events whose ids are not in the same order as their timestamps, when they are validated or projected, then they are replayed in timestamp order regardless of their file names or ids.

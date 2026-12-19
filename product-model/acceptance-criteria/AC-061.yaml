@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-061
-last_event_id: EVT-20261219-0084
+last_event_id: EVT-20261219-0098
 requirement_id: REQ-031
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-063
 text: Given the latest event in the store is dated later than the current time, when a command writes an event without an explicit occurred-at value, then the new event is dated no earlier than that latest event.

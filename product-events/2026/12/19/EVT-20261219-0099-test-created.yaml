@@ -1,0 +1,18 @@
+id: EVT-20261219-0099
+type: TestCreated
+occurred_at: 2026-12-19T15:37:54.438Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-062
+        expected_revision: 2
+payload:
+  test_id: TEST-064
+  acceptance_criterion_id: AC-062
+  file_path: product-tools/tests/eventOrdering.test.ts
+  test_name: allows an immediate change to entities that a command has just
+    created or linked

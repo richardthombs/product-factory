@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-061
+file_path: product-tools/tests/eventOrdering.test.ts
+id: TEST-063
+last_event_id: EVT-20261219-0098
+revision: 1
+test_name: never dates a new event before the latest event in the store

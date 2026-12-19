@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-060
-last_event_id: EVT-20261219-0083
+last_event_id: EVT-20261219-0097
 requirement_id: REQ-031
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-062
 text: Given a command that writes several events, when it runs without an explicit occurred-at value, then all of its events share one UTC timestamp and replay in the order of their sequence numbers.

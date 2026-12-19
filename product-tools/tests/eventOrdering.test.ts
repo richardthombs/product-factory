@@ -86,6 +86,7 @@ function loaded(id: string, occurredAt: string): LoadedEvent {
 }
 
 describe("event ordering", () => {
+// AC: AC-060
   it("gives every event from one command a single timestamp and replays them in sequence order", async () => {
     const store = await newStore("ordering-single-timestamp-");
     const { eventsRoot, modelRoot } = store;
@@ -128,6 +129,7 @@ describe("event ordering", () => {
     }
   });
 
+// AC: AC-061
   it("never dates a new event before the latest event in the store", async () => {
     const store = await newStore("ordering-future-latest-");
     const { eventsRoot, modelRoot } = store;
@@ -153,6 +155,7 @@ describe("event ordering", () => {
     expect(order.slice(-4)).toEqual([status.eventId, ...feature.eventIds]);
   });
 
+// AC: AC-062
   it("allows an immediate change to entities that a command has just created or linked", async () => {
     const store = await newStore("ordering-immediate-change-");
     const { eventsRoot, modelRoot } = store;
@@ -190,6 +193,7 @@ describe("event ordering", () => {
     expect(validation.events.at(-1)?.event.type).toBe("FeatureStatusChanged");
   });
 
+// AC: AC-063
   it("uses an explicit UTC occurred-at value unchanged for every event", async () => {
     const store = await newStore("ordering-explicit-");
     const { eventsRoot, modelRoot } = store;
@@ -211,6 +215,7 @@ describe("event ordering", () => {
     expect(feature.eventIds.map((id) => events.get(id)!.occurred_at)).toEqual(feature.eventIds.map(() => occurredAt));
   });
 
+// AC: AC-064
   it("orders sequence numbers numerically when timestamps are equal", async () => {
     const sameTime = "2026-06-01T09:00:00.000Z";
     expect(compareLoadedEvents(loaded("EVT-20260601-9999", sameTime), loaded("EVT-20260601-10000", sameTime))).toBeLessThan(0);
@@ -236,6 +241,7 @@ describe("event ordering", () => {
     expect(await replayOrder(store.eventsRoot)).toEqual(["EVT-20260601-9999", "EVT-20260601-10000"]);
   });
 
+// AC: AC-065
   it("replays events in timestamp order regardless of their ids and file names", async () => {
     const store = await newStore("ordering-timestamp-first-");
     // Ids and file names are in the opposite order to the timestamps.
@@ -259,6 +265,7 @@ describe("event ordering", () => {
     expect(summary).toMatchObject({ capabilityCount: 1, lastEventId: "EVT-20260601-0001" });
   });
 
+// AC: AC-066
   it("rejects event files whose occurred_at is not a UTC timestamp", async () => {
     for (const occurredAt of ["2026-06-01T10:00:00+01:00", "2026-06-01T10:00:00"]) {
       const store = await newStore("ordering-non-utc-file-");
@@ -275,6 +282,7 @@ describe("event ordering", () => {
     }
   });
 
+// AC: AC-067
   it("rejects a non-UTC occurred-at option in every command without writing any events", async () => {
     const store = await newStore("ordering-non-utc-option-");
     const { eventsRoot, modelRoot } = store;
@@ -318,3 +326,11 @@ describe("event ordering", () => {
     expect((await validateEvents(eventsRoot)).errors).toEqual([]);
   });
 });
+
+
+
+
+
+
+
+

@@ -387,6 +387,7 @@ describe("reconcileEvents", () => {
     expect(markdownArtifact).toContain("Manual reconciliation is required before merge.");
   });
 
+// AC: AC-068
   it("applies accepted base-branch events before branch-only events dated earlier than them", async () => {
     const repoRoot = await initRepo("reconcile-base-first-");
 
@@ -519,6 +520,7 @@ async function writeEvent(repoRoot: string, relativePath: string, event: Product
 async function execGit(args: string[], cwd: string): Promise<void> {
   await execFileAsync("git", args, { cwd });
 }
+
 
 
 

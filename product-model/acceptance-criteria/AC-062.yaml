@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-062
-last_event_id: EVT-20261219-0085
+last_event_id: EVT-20261219-0099
 requirement_id: REQ-031
-revision: 1
-tests: []
-text: Given events just written by create-feature, create-requirement or create-test, when another command immediately changes an entity they created, then the change succeeds.
+revision: 3
+tests:
+  - TEST-064
+text: Given events just written by create-feature, create-requirement or create-test, when another command immediately changes an entity those events created or linked to, then the change succeeds.

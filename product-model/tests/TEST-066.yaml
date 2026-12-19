@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-064
+file_path: product-tools/tests/eventOrdering.test.ts
+id: TEST-066
+last_event_id: EVT-20261219-0101
+revision: 1
+test_name: orders sequence numbers numerically when timestamps are equal

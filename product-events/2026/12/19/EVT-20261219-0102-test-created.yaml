@@ -1,0 +1,17 @@
+id: EVT-20261219-0102
+type: TestCreated
+occurred_at: 2026-12-19T15:37:59.711Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-065
+        expected_revision: 1
+payload:
+  test_id: TEST-067
+  acceptance_criterion_id: AC-065
+  file_path: product-tools/tests/eventOrdering.test.ts
+  test_name: replays events in timestamp order regardless of their ids and file names

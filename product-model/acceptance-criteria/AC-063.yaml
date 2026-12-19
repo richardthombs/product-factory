@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-063
-last_event_id: EVT-20261219-0086
+last_event_id: EVT-20261219-0100
 requirement_id: REQ-031
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-065
 text: Given an explicit UTC occurred-at value, when a command writes events, then every event it writes uses that timestamp unchanged.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0106
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T15:38:07.350Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-019
+        expected_revision: 5
+payload:
+  feature_id: FEAT-019
+  status: implemented
+  reason: Commands share one non-regressing UTC timestamp per command; replay
+    orders by instant then numeric sequence; non-UTC timestamps rejected.

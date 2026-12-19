@@ -1,0 +1,18 @@
+id: EVT-20261219-0097
+type: TestCreated
+occurred_at: 2026-12-19T15:37:50.664Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-060
+        expected_revision: 1
+payload:
+  test_id: TEST-062
+  acceptance_criterion_id: AC-060
+  file_path: product-tools/tests/eventOrdering.test.ts
+  test_name: gives every event from one command a single timestamp and replays
+    them in sequence order

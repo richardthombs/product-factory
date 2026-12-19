@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 61
+test_count: 70
 tests:
   - acceptance_criterion_id: AC-001
     file_path: product-tools/tests/createProduct.test.ts
@@ -248,3 +248,39 @@ tests:
     file_path: product-ui/tests/productModelView.test.tsx
     id: TEST-061
     test_name: reveals a selected entity hidden in a collapsed part of the navigation tree
+  - acceptance_criterion_id: AC-060
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-062
+    test_name: gives every event from one command a single timestamp and replays them in sequence order
+  - acceptance_criterion_id: AC-061
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-063
+    test_name: never dates a new event before the latest event in the store
+  - acceptance_criterion_id: AC-062
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-064
+    test_name: allows an immediate change to entities that a command has just created or linked
+  - acceptance_criterion_id: AC-063
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-065
+    test_name: uses an explicit UTC occurred-at value unchanged for every event
+  - acceptance_criterion_id: AC-064
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-066
+    test_name: orders sequence numbers numerically when timestamps are equal
+  - acceptance_criterion_id: AC-065
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-067
+    test_name: replays events in timestamp order regardless of their ids and file names
+  - acceptance_criterion_id: AC-066
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-068
+    test_name: rejects event files whose occurred_at is not a UTC timestamp
+  - acceptance_criterion_id: AC-067
+    file_path: product-tools/tests/eventOrdering.test.ts
+    id: TEST-069
+    test_name: rejects a non-UTC occurred-at option in every command without writing any events
+  - acceptance_criterion_id: AC-068
+    file_path: product-tools/tests/reconciliation.test.ts
+    id: TEST-070
+    test_name: applies accepted base-branch events before branch-only events dated earlier than them

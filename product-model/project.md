@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 19
 - Requirements: 34
 - Acceptance Criteria: 68
-- Tests: 61
-- Projected from events: 221
-- Last event: EVT-20261219-0095 @ 2026-12-19T15:28:58.380Z
+- Tests: 70
+- Projected from events: 232
+- Last event: EVT-20261219-0106 @ 2026-12-19T15:38:07.350Z
 
 # Capabilities
 
@@ -212,32 +212,32 @@ Requirements:
 
 - **REQ-034**: The system shall reconcile a branch by replaying every accepted base-branch event first and then applying the branch-only events, in replay order, on top of that state.
   - Acceptance criteria:
-    - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event.
+    - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
 
-### FEAT-019 — Order product events deterministically (implementation_ready)
+### FEAT-019 — Order product events deterministically (implemented)
 
 Gives every product event a timestamp and a position in replay order that do not depend on clock skew, command timing or time zones.
-Status reason: Ordering behaviour agreed: consistent command timestamps, numeric sequence ordering and UTC-only timestamps.
+Status reason: Commands share one non-regressing UTC timestamp per command; replay orders by instant then numeric sequence; non-UTC timestamps rejected.
 
 
 Requirements:
 
 - **REQ-031**: The system shall timestamp events written by product-tools commands so that they are never ordered before existing history.
   - Acceptance criteria:
-    - **AC-060**: Given a command that writes several events, when it runs without an explicit occurred-at value, then all of its events share one UTC timestamp and replay in the order of their sequence numbers.
-    - **AC-061**: Given the latest event in the store is dated later than the current time, when a command writes an event without an explicit occurred-at value, then the new event is dated no earlier than that latest event.
-    - **AC-062**: Given events just written by create-feature, create-requirement or create-test, when another command immediately changes an entity they created, then the change succeeds.
-    - **AC-063**: Given an explicit UTC occurred-at value, when a command writes events, then every event it writes uses that timestamp unchanged.
+    - **AC-060**: Given a command that writes several events, when it runs without an explicit occurred-at value, then all of its events share one UTC timestamp and replay in the order of their sequence numbers. `TEST-062`.
+    - **AC-061**: Given the latest event in the store is dated later than the current time, when a command writes an event without an explicit occurred-at value, then the new event is dated no earlier than that latest event. `TEST-063`.
+    - **AC-062**: Given events just written by create-feature, create-requirement or create-test, when another command immediately changes an entity those events created or linked to, then the change succeeds. `TEST-064`.
+    - **AC-063**: Given an explicit UTC occurred-at value, when a command writes events, then every event it writes uses that timestamp unchanged. `TEST-065`.
 
 - **REQ-032**: The system shall replay product events ordered by occurred_at as a point in time and then by event id, comparing sequence numbers numerically, wherever events are validated, projected, compared or reconciled.
   - Acceptance criteria:
-    - **AC-064**: Given two events on the same day with the same timestamp whose sequence numbers have different numbers of digits, such as EVT-20260601-9999 and EVT-20260601-10000, when they are replayed, then the event with the lower sequence number is applied first.
-    - **AC-065**: Given events whose ids are not in the same order as their timestamps, when they are validated or projected, then they are replayed in timestamp order regardless of their file names or ids.
+    - **AC-064**: Given two events on the same day with the same timestamp whose sequence numbers have different numbers of digits, such as EVT-20260601-9999 and EVT-20260601-10000, when they are replayed, then the event with the lower sequence number is applied first. `TEST-066`.
+    - **AC-065**: Given events whose ids are not in the same order as their timestamps, when they are validated or projected, then they are replayed in timestamp order regardless of their file names or ids. `TEST-067`.
 
 - **REQ-033**: The system shall accept only UTC timestamps, written with a trailing Z, as occurred_at values.
   - Acceptance criteria:
-    - **AC-066**: Given an event file whose occurred_at has a time zone offset other than Z or has no time zone, when validate-events is run, then it reports a validation error for that event.
-    - **AC-067**: Given an occurred-at option that is not a UTC timestamp ending in Z, when any product-tools command is run with it, then the command fails without writing any events.
+    - **AC-066**: Given an event file whose occurred_at has a time zone offset other than Z or has no time zone, when validate-events is run, then it reports a validation error for that event. `TEST-068`.
+    - **AC-067**: Given an occurred-at option that is not a UTC timestamp ending in Z, when any product-tools command is run with it, then the command fails without writing any events. `TEST-069`.
 
 ## CAP-003 — Review product model (shaping)
 
