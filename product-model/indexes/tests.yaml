@@ -826,7 +826,7 @@ tests:
     description: "With declared platforms windows and linux, in that order, render a projection; every node shows a Windows then a Linux result, each with its platform's icon and an accessible name such as Windows: Passed, and the summary counts acceptance criteria separately for each platform."
     id: TEST-227
   - acceptance_criterion_id: AC-199
-    description: With no declared platforms and results from Linux and Windows runs, build and render a projection; every node shows one test result and no platform icon or name appears.
+    description: With no declared platforms, render a projection in which one test has results from Linux, another from Windows and a third has none; the first shows only a Linux result, the second only a Windows result, the third Never run without a platform icon, and their requirement shows a Linux result, a Windows result and Never run.
     id: TEST-228
   - acceptance_criterion_id: AC-200
     description: With declared platforms linux, windows and macos and results only from Linux and Windows, project test results; the test is Never run on macOS and its Linux and Windows results are unchanged.
@@ -835,7 +835,7 @@ tests:
     description: With declared platforms linux and windows, project results that include a macOS run; the macOS results change no result, and test-results reports one run from an undeclared platform ignored.
     id: TEST-230
   - acceptance_criterion_id: AC-202
-    description: With no declared platforms, project a failure from a Linux run followed by a pass from a later Windows run; the test is Passed.
+    description: With no declared platforms, project a pass from Linux for one test and a failure from Windows for another test of the same requirement; the requirement is Passed on Linux and Failed on Windows, and neither test has a result for the other's platform.
     id: TEST-231
   - acceptance_criterion_id: AC-203
     description: With declared platforms linux and windows and a test that failed on Linux and passed on Windows, project and render the tree; its acceptance criterion, requirement, feature, capability and product show Failed for Linux and Passed for Windows.

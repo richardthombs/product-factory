@@ -2,10 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-195
-last_event_id: EVT-20261219-0700
+last_event_id: EVT-20261219-0722
 requirement_id: REQ-079
-revision: 5
+revision: 6
 tests:
   - TEST-223
   - TEST-224
-text: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every platform declared in the configuration.
+text: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every declared platform, or, when none are declared, on a platform shown as unrecorded.

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-199
-description: With no declared platforms and results from Linux and Windows runs, build and render a projection; every node shows one test result and no platform icon or name appears.
+description: With no declared platforms, render a projection in which one test has results from Linux, another from Windows and a third has none; the first shows only a Linux result, the second only a Windows result, the third Never run without a platform icon, and their requirement shows a Linux result, a Windows result and Never run.
 id: TEST-228
-last_event_id: EVT-20261219-0716
-revision: 2
+last_event_id: EVT-20261219-0726
+revision: 3

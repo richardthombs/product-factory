@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-199
-last_event_id: EVT-20261219-0705
+last_event_id: EVT-20261219-0723
 requirement_id: REQ-080
-revision: 3
+revision: 4
 tests:
   - TEST-228
-text: Given no declared platforms, when the review UI is shown, then every node shows one test result and no platform icon or name appears.
+text: Given no declared platforms, when the review UI is shown, then each node shows a result only for the platforms that produced results for the tests beneath it, and a test with no results on any platform shows Never run without a platform.

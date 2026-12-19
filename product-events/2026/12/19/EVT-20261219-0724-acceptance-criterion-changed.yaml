@@ -1,0 +1,18 @@
+id: EVT-20261219-0724
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:40:34.631Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-202
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-202
+  text: Given no declared platforms, and a requirement with one test that passed
+    only on Linux and another that failed only on Windows, when the
+    requirement's results are derived, then it is Passed on Linux and Failed on
+    Windows, and neither test counts as never run on the other platform.

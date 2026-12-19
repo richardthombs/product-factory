@@ -947,7 +947,7 @@ capabilities:
                 tests:
                   - TEST-223
                   - TEST-224
-                text: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every platform declared in the configuration.
+                text: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every declared platform, or, when none are declared, on a platform shown as unrecorded.
             description: Each test run shall record the operating system, processor architecture and runtime version it ran on, naming the operating systems linux, windows and macos.
             requirement_id: REQ-079
           - acceptance_criteria:
@@ -966,8 +966,8 @@ capabilities:
               - acceptance_criterion_id: AC-199
                 tests:
                   - TEST-228
-                text: Given no declared platforms, when the review UI is shown, then every node shows one test result and no platform icon or name appears.
-            description: When the configuration declares platforms, every node shall have a separate test result for each declared platform, worked out from that platform's results alone, and no result combining platforms; when it declares none, platforms shall be ignored and every node shall have one test result, from the latest results on any platform.
+                text: Given no declared platforms, when the review UI is shown, then each node shows a result only for the platforms that produced results for the tests beneath it, and a test with no results on any platform shows Never run without a platform.
+            description: Every node shall have a separate test result for each platform, worked out from that platform's results alone, and no result combining platforms. When the configuration declares platforms, a node has a result for each of them; when it declares none, a node has a result only for each platform that produced results for the tests beneath it, and tests with no results on any platform are shown as never run without a platform. Whether acceptance criteria have tests is shown once, apart from the platform results.
             requirement_id: REQ-080
         status: in_delivery
         status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
@@ -986,12 +986,12 @@ capabilities:
               - acceptance_criterion_id: AC-202
                 tests:
                   - TEST-231
-                text: Given no declared platforms, and runs of a test on Linux and then on Windows, when its result is derived, then it is the latest result from either platform.
+                text: Given no declared platforms, and a requirement with one test that passed only on Linux and another that failed only on Windows, when the requirement's results are derived, then it is Passed on Linux and Failed on Windows, and neither test counts as never run on the other platform.
               - acceptance_criterion_id: AC-203
                 tests:
                   - TEST-232
                 text: Given declared platforms and a test that failed on one of them, when the model tree is shown, then every node above the test shows Failed for that platform, and its results on the other platforms are unaffected.
-            description: The system shall read an optional list of platforms from the configuration file. A test with no result on a declared platform shall be never run on that platform, results from runs on platforms that are not declared shall count towards no result, and the test-results report shall say how many runs it ignored.
+            description: The system shall read an optional list of platforms from the configuration file. When it lists platforms, a test with no result on a listed platform shall be never run on that platform, results from runs on other platforms shall count towards no result, and the test-results report shall say how many runs it ignored.
             requirement_id: REQ-081
         status: in_delivery
         status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
@@ -1354,7 +1354,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 846
-  last_event_id: EVT-20261219-0720
-  last_occurred_at: 2026-12-19T23:37:30.928Z
+  event_count: 853
+  last_event_id: EVT-20261219-0727
+  last_occurred_at: 2026-12-19T23:40:41.267Z
   test_count: 245

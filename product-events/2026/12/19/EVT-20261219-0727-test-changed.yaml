@@ -1,0 +1,18 @@
+id: EVT-20261219-0727
+type: TestChanged
+occurred_at: 2026-12-19T23:40:41.267Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-231
+        expected_revision: 2
+payload:
+  test_id: TEST-231
+  description: With no declared platforms, project a pass from Linux for one test
+    and a failure from Windows for another test of the same requirement; the
+    requirement is Passed on Linux and Failed on Windows, and neither test has a
+    result for the other's platform.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0723
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T23:40:32.336Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-199
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-199
+  text: Given no declared platforms, when the review UI is shown, then each node
+    shows a result only for the platforms that produced results for the tests
+    beneath it, and a test with no results on any platform shows Never run
+    without a platform.
