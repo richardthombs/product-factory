@@ -6,6 +6,7 @@ import { CAPABILITY_STATUSES, FEATURE_STATUSES } from "../domain/status.js";
 import { eventSchema, type EntityType, type ProductEvent } from "../schemas/events.js";
 import { listFilesRecursive } from "../util/fs.js";
 import type { LoadedEvent, ValidationError, ValidationResult } from "./types.js";
+import { compareTimestamps } from "../util/eventTime.js";
 
 export const DEFAULT_EVENTS_ROOT = path.resolve(process.cwd(), "product-events");
 
@@ -90,13 +91,40 @@ async function parseEventFile(filePath: string): Promise<LoadedEvent | { errors:
   }
 }
 
+/**
+ * Replay order for product events: occurred_at as a point in time, then event id.
+ * Every place that validates, projects, compares or reconciles events uses this.
+ */
 export function compareLoadedEvents(a: LoadedEvent, b: LoadedEvent): number {
-  const byTimestamp = a.event.occurred_at.localeCompare(b.event.occurred_at);
+  const byTimestamp = compareTimestamps(a.event.occurred_at, b.event.occurred_at);
   if (byTimestamp !== 0) {
     return byTimestamp;
   }
 
-  return a.event.id.localeCompare(b.event.id);
+  return compareEventIds(a.event.id, b.event.id);
+}
+
+const STANDARD_EVENT_ID = /^EVT-(\d{8})-(\d+)$/;
+
+/**
+ * Orders event ids of the form EVT-<yyyymmdd>-<sequence> by date and then by
+ * sequence number compared numerically, so EVT-20260601-9999 comes before
+ * EVT-20260601-10000. Other ids fall back to a plain code-point comparison.
+ */
+export function compareEventIds(a: string, b: string): number {
+  const left = STANDARD_EVENT_ID.exec(a);
+  const right = STANDARD_EVENT_ID.exec(b);
+  if (left && right) {
+    if (left[1] !== right[1]) {
+      return left[1] < right[1] ? -1 : 1;
+    }
+    const bySequence = Math.sign(Number(left[2]) - Number(right[2]));
+    if (bySequence !== 0) {
+      return bySequence;
+    }
+  }
+
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string): Promise<ValidationError[]> {

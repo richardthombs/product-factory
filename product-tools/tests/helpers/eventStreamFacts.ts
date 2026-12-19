@@ -41,8 +41,10 @@ export async function readEventStreamFacts(eventsRoot: string): Promise<EventStr
     countsByType[event.type] += 1;
   }
 
+  // Ordered independently of the code under test: time as an instant, then numeric sequence number.
+  const sequence = (id: string) => Number(/-(\d+)$/.exec(id)?.[1] ?? Number.NaN);
   const last = [...events].sort(
-    (a, b) => a.occurred_at.localeCompare(b.occurred_at) || a.id.localeCompare(b.id),
+    (a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at) || sequence(a.id) - sequence(b.id) || a.id.localeCompare(b.id),
   ).at(-1);
   if (!last) {
     throw new Error(`No events found under ${eventsRoot}`);

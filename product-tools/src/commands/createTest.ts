@@ -5,6 +5,7 @@ import { replayEvents } from "../projection/replay.js";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
 import { nextEntityId, nextEventId } from "../util/ids.js";
 import { slugify } from "../util/slug.js";
+import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import type { LoadedEvent } from "../validation/types.js";
@@ -88,8 +89,8 @@ export async function createTest(options: CreateTestOptions): Promise<CreateTest
     reservedTestIds = [...reservedTestIds, nextTestId];
   }
 
-  const baseOccurredAt = options.occurredAt ?? new Date().toISOString();
-  const occurredAts = buildOccurredAtSequence(baseOccurredAt, uniqueAcceptanceCriterionIds.length);
+  // Every event from this command shares one timestamp; sequential ids give their order.
+  const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
   const source = buildSource(options.changeProposalId, options.conversationId);
   const reservedEventIds: string[] = [];
 
@@ -99,9 +100,9 @@ export async function createTest(options: CreateTestOptions): Promise<CreateTest
     ]);
 
     return {
-      id: reserveEventId(validation.events, occurredAts[index], reservedEventIds),
+      id: reserveEventId(validation.events, occurredAt, reservedEventIds),
       type: "TestCreated",
-      occurred_at: occurredAts[index],
+      occurred_at: occurredAt,
       actor: { type: actorType, id: actorId },
       ...(source ? { source } : {}),
       ...(metadata ? { metadata } : {}),
@@ -175,15 +176,6 @@ function annotateTestSource(content: string, acceptanceCriterionIds: string[], t
 
   lines.splice(testLineIndex, 0, annotation);
   return `${lines.join("\n")}\n`;
-}
-
-function buildOccurredAtSequence(baseOccurredAt: string, count: number): string[] {
-  const base = new Date(baseOccurredAt);
-  if (Number.isNaN(base.getTime())) {
-    throw new Error(`Invalid occurred_at value '${baseOccurredAt}'`);
-  }
-
-  return Array.from({ length: count }, (_, index) => new Date(base.getTime() + index * 1000).toISOString());
 }
 
 function reserveEventId(existingEvents: LoadedEvent[], occurredAt: string, reservedEventIds: string[]): string {

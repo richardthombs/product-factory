@@ -386,6 +386,58 @@ describe("reconcileEvents", () => {
     expect(yamlArtifact).toContain("status: conflicts");
     expect(markdownArtifact).toContain("Manual reconciliation is required before merge.");
   });
+
+  it("applies accepted base-branch events before branch-only events dated earlier than them", async () => {
+    const repoRoot = await initRepo("reconcile-base-first-");
+
+    // Accepted state on main: REQ-001 reaches revision 3 with a change dated 09:10.
+    await writeBaseRequirementState(repoRoot);
+    await writeEvent(repoRoot, "product-events/2026/06/01/EVT-20260601-0006-requirement-changed.yaml", {
+      id: "EVT-20260601-0006",
+      type: "RequirementChanged",
+      occurred_at: "2026-06-01T09:10:00.000Z",
+      actor: { type: "agent", id: "requirement_analyst" },
+      payload: {
+        requirement_id: "REQ-001",
+        description: "The system shall apply accepted changes first.",
+      },
+    });
+    await execGit(["add", "."], repoRoot);
+    await execGit(["commit", "-m", "Accepted state with a later change"], repoRoot);
+    await execGit(["checkout", "-b", "feature/earlier-dated"], repoRoot);
+
+    // A branch-only change dated 09:05, earlier than main's 09:10 change, that expects revision 3.
+    // It only reconciles cleanly if main's events are applied first.
+    await writeEvent(repoRoot, "product-events/2026/06/01/EVT-20260601-0007-requirement-changed.yaml", {
+      id: "EVT-20260601-0007",
+      type: "RequirementChanged",
+      occurred_at: "2026-06-01T09:05:00.000Z",
+      actor: { type: "agent", id: "requirement_analyst" },
+      metadata: {
+        concurrency: {
+          preconditions: [
+            {
+              entity_type: "requirement",
+              entity_id: "REQ-001",
+              expected_revision: 3,
+            },
+          ],
+        },
+      },
+      payload: {
+        requirement_id: "REQ-001",
+        description: "The system shall apply branch changes on top of accepted state.",
+      },
+    });
+    await execGit(["add", "."], repoRoot);
+    await execGit(["commit", "-m", "Branch change dated before main's change"], repoRoot);
+
+    const report = await reconcileEvents({ baseBranch: "main", cwd: repoRoot });
+
+    expect(report.status).toBe("clean");
+    expect(report.clean_event_ids).toEqual(["EVT-20260601-0007"]);
+    expect(report.conflicts).toEqual([]);
+  });
 });
 
 async function initRepo(prefix: string): Promise<string> {

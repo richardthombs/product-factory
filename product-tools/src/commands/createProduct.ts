@@ -4,6 +4,7 @@ import YAML from "yaml";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
 import { nextEntityId, nextEventId } from "../util/ids.js";
 import { slugify } from "../util/slug.js";
+import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import type { LoadedEvent } from "../validation/types.js";
@@ -37,7 +38,7 @@ export async function createProduct(options: CreateProductOptions): Promise<Crea
     throw new Error("Cannot create a product because product events already exist");
   }
 
-  const occurredAt = options.occurredAt ?? new Date().toISOString();
+  const occurredAt = allocateOccurredAt(existingEvents, options.occurredAt);
   const productId = nextEntityId("PROD", []);
   const eventId = nextEventId(existingEvents, occurredAt);
   const source = buildSource(options.changeProposalId, options.conversationId);

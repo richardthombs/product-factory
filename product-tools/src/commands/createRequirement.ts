@@ -6,6 +6,7 @@ import { buildConcurrencyMetadata, currentEntityPrecondition, revisionPreconditi
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
 import { nextEntityId, nextEventId } from "../util/ids.js";
 import { slugify } from "../util/slug.js";
+import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import type { LoadedEvent } from "../validation/types.js";
@@ -71,8 +72,8 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
     reservedAcceptanceIds = [...reservedAcceptanceIds, nextId];
   }
 
-  const baseOccurredAt = options.occurredAt ?? new Date().toISOString();
-  const occurredAts = buildOccurredAtSequence(baseOccurredAt, 1 + acceptanceCriterionIds.length);
+  // Every event from this command shares one timestamp; sequential ids give their order.
+  const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
   const source = buildSource(options.changeProposalId, options.conversationId);
   const reservedEventIds: string[] = [];
   const requirementAddedMetadata = buildConcurrencyMetadata([
@@ -81,9 +82,9 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
 
   const events: ProductEvent[] = [
     {
-      id: reserveEventId(validation.events, occurredAts[0], reservedEventIds),
+      id: reserveEventId(validation.events, occurredAt, reservedEventIds),
       type: "RequirementAdded",
-      occurred_at: occurredAts[0],
+      occurred_at: occurredAt,
       actor: { type: actorType, id: actorId },
       ...(source ? { source } : {}),
       ...(requirementAddedMetadata ? { metadata: requirementAddedMetadata } : {}),
@@ -99,9 +100,9 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
       ]);
 
       return {
-        id: reserveEventId(validation.events, occurredAts[index + 1], reservedEventIds),
+        id: reserveEventId(validation.events, occurredAt, reservedEventIds),
         type: "AcceptanceCriterionAdded" as const,
-        occurred_at: occurredAts[index + 1],
+        occurred_at: occurredAt,
         actor: { type: actorType, id: actorId },
         ...(source ? { source } : {}),
         ...(metadata ? { metadata } : {}),
@@ -138,15 +139,6 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
     await projectModel(eventsRoot, modelRoot).catch(() => undefined);
     throw error;
   }
-}
-
-function buildOccurredAtSequence(baseOccurredAt: string, count: number): string[] {
-  const base = new Date(baseOccurredAt);
-  if (Number.isNaN(base.getTime())) {
-    throw new Error(`Invalid occurred_at value '${baseOccurredAt}'`);
-  }
-
-  return Array.from({ length: count }, (_, index) => new Date(base.getTime() + index * 1000).toISOString());
 }
 
 function reserveEventId(existingEvents: LoadedEvent[], occurredAt: string, reservedEventIds: string[]): string {

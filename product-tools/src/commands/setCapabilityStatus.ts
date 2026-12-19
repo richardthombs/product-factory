@@ -6,6 +6,7 @@ import { replayEvents } from "../projection/replay.js";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
 import { nextEventId } from "../util/ids.js";
 import { slugify } from "../util/slug.js";
+import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
@@ -56,10 +57,7 @@ export async function setCapabilityStatus(options: SetCapabilityStatusOptions): 
     throw new Error(`Capability '${capability.id}' already has status '${options.status}'`);
   }
 
-  const occurredAt = options.occurredAt ?? new Date().toISOString();
-  if (Number.isNaN(new Date(occurredAt).getTime())) {
-    throw new Error(`Invalid occurred_at value '${occurredAt}'`);
-  }
+  const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
 
   const source = buildSource(options.changeProposalId, options.conversationId);
   const metadata = buildConcurrencyMetadata([

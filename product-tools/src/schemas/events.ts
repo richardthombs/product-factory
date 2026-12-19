@@ -1,10 +1,11 @@
 import { z } from "zod";
 import { CAPABILITY_STATUSES, FEATURE_STATUSES } from "../domain/status.js";
 
+// occurred_at must be a UTC instant with a trailing Z. Offsets and zone-less
+// local times are rejected because replay ordering compares points in time.
 const isoTimestamp = z
   .string()
-  .datetime({ offset: true })
-  .or(z.string().datetime({ local: true }));
+  .datetime({ message: "must be a UTC timestamp ending in Z, such as 2026-06-01T09:00:00.000Z" });
 
 const actorSchema = z.object({
   type: z.enum(["agent", "human", "system"]),
