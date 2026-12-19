@@ -48,6 +48,66 @@ code {
   border-color: #cf222e;
 }
 
+/* Shown above the review while the event stream is invalid or a refresh failed. */
+.pf-banner {
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-banner p {
+  margin: 0;
+}
+
+.pf-banner ul {
+  margin: 0.5rem 0 0;
+}
+
+.pf-banner--error {
+  background: #ffebe9;
+  color: #82071e;
+  border-bottom-color: #cf222e;
+}
+
+.pf-button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.pf-button:hover:not(:disabled) {
+  border-color: var(--pf-accent);
+}
+
+.pf-button:disabled {
+  color: var(--pf-muted);
+  cursor: default;
+}
+
+.pf-live {
+  font-size: 0.8125rem;
+  color: var(--pf-muted);
+}
+
+.pf-live::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--pf-muted);
+}
+
+.pf-live--on::before {
+  background: #1a7f37;
+}
+
 /* Layout */
 
 .pf-review {
@@ -57,9 +117,18 @@ code {
 }
 
 .pf-review__header {
+  position: relative;
   padding: 1rem 1.5rem;
   background: var(--pf-panel);
   border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-review__actions {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: 1rem;
 }
 
 .pf-review__title {

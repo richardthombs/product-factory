@@ -4,6 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ViteDevServer } from "vite";
 import { getCurrentBranchName } from "../../../product-tools/src/delta/gitEvents.js";
+import { repositoryRootForEvents } from "../../../product-tools/src/notifications/channel.js";
+import { receiveNotifications, type NotificationReceiver } from "../../../product-tools/src/notifications/hub.js";
 import { replayEvents } from "../../../product-tools/src/projection/replay.js";
 import { createGitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
 import { projectTestResults } from "../../../product-tools/src/testResults/projectResults.js";
@@ -16,6 +18,10 @@ import { buildProjectionViewModel } from "./buildProjectionViewModel.js";
 export const DEFAULT_REVIEW_PORT = 5180;
 export const DEFAULT_REVIEW_HOST = "127.0.0.1";
 export const PROJECTION_API_PATH = "/api/projection";
+/** Server-sent events: the current projection on connection, then a new one after every notification. */
+export const PROJECTION_STREAM_PATH = "/api/projection/stream";
+export const PROJECTION_STREAM_EVENT = "projection";
+const KEEP_ALIVE_MS = 20_000;
 
 const UI_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -29,11 +35,15 @@ export type ReviewServerOptions = {
   port?: number;
   /** Serve the React UI through Vite. Disable for API-only use, for example in tests. */
   serveUi?: boolean;
+  /** Receive event notifications and push new projections to open pages. Defaults to true. */
+  liveUpdates?: boolean;
 };
 
 export type ReviewServer = {
   url: string;
   port: number;
+  /** How this server receives notifications: by running the repository's hub, by subscribing to another server's, or not at all. */
+  notificationRole(): "hub" | "subscriber" | "none";
   close(): Promise<void>;
 };
 
@@ -82,6 +92,30 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   const testEventsDir = options.testEventsDir ? path.resolve(options.testEventsDir) : undefined;
   const host = options.host ?? DEFAULT_REVIEW_HOST;
   let vite: ViteDevServer | undefined;
+  let receiver: NotificationReceiver | undefined;
+  const streams = new Set<http.ServerResponse>();
+
+  // Re-projects once per burst of notifications: a notification that arrives
+  // while a projection is being built causes exactly one more.
+  let projecting: Promise<void> | undefined;
+  let projectAgain = false;
+  function pushProjection(): void {
+    if (projecting) {
+      projectAgain = true;
+      return;
+    }
+    projecting = (async () => {
+      do {
+        projectAgain = false;
+        const body = await loadProjection(eventsRoot, testEventsDir);
+        for (const stream of streams) {
+          sendStreamEvent(stream, body);
+        }
+      } while (projectAgain);
+    })().finally(() => {
+      projecting = undefined;
+    });
+  }
 
   const server = http.createServer((request, response) => {
     handleRequest(request, response).catch((error: unknown) => {
@@ -104,6 +138,30 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
 
       const body = await loadProjection(eventsRoot, testEventsDir);
       sendJson(response, body.status === "ok" ? 200 : 422, body);
+      return;
+    }
+
+    if (pathname === PROJECTION_STREAM_PATH) {
+      if (request.method !== "GET") {
+        sendJson(response, 405, { error: "Method not allowed" });
+        return;
+      }
+
+      response.writeHead(200, {
+        "content-type": "text/event-stream; charset=utf-8",
+        "cache-control": "no-store",
+        connection: "keep-alive",
+      });
+      // The page receives the current projection straight away, so nothing
+      // appended between its first request and connecting here is missed. It
+      // goes through pushProjection so it can never overtake a newer one.
+      streams.add(response);
+      const keepAlive = setInterval(() => response.write(": keep-alive\n\n"), KEEP_ALIVE_MS);
+      request.on("close", () => {
+        clearInterval(keepAlive);
+        streams.delete(response);
+      });
+      pushProjection();
       return;
     }
 
@@ -138,12 +196,28 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
     throw error;
   }
 
+  if (options.liveUpdates ?? true) {
+    try {
+      receiver = await receiveNotifications(repositoryRootForEvents(eventsRoot), () => pushProjection());
+    } catch (error) {
+      // Live updates are a convenience; the page can still be refreshed by hand.
+      console.warn(`Live updates are off: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
   const { port } = server.address() as AddressInfo;
 
   return {
     url: `http://${host}:${port}/`,
     port,
+    notificationRole: () => receiver?.role() ?? "none",
     async close() {
+      await receiver?.close();
+      for (const stream of streams) {
+        stream.end();
+      }
+      streams.clear();
+      await projecting?.catch(() => undefined);
       await vite?.close();
       await new Promise<void>((resolve, reject) => {
         server.close((error) => (error ? reject(error) : resolve()));
@@ -152,6 +226,12 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
       });
     },
   };
+}
+
+function sendStreamEvent(response: http.ServerResponse, body: ProjectionResponse): void {
+  if (!response.writableEnded) {
+    response.write(`event: ${PROJECTION_STREAM_EVENT}\ndata: ${JSON.stringify(body)}\n\n`);
+  }
 }
 
 function sendJson(response: http.ServerResponse, statusCode: number, body: unknown): void {

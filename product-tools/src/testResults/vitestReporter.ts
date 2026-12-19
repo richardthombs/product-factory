@@ -1,6 +1,8 @@
 import path from "node:path";
 import type { Reporter, TestCase, TestModule, TestSpecification, Vitest } from "vitest/node";
-import { TestRunWriter, type StartTestRunOptions } from "./writer.js";
+import { NOTIFICATION_SCHEMA_VERSION } from "../notifications/messages.js";
+import { publishNotification } from "../notifications/publish.js";
+import { findCheckoutRoot, TestRunWriter, type StartTestRunOptions } from "./writer.js";
 
 /**
  * A test implements a product test scenario when its own name contains the
@@ -102,9 +104,22 @@ export class ProductTestReporter implements Reporter {
     }
   }
 
-  onTestRunEnd(_testModules: ReadonlyArray<TestModule>): void {
-    this.writer?.finish(Date.now() - this.startedAt);
+  async onTestRunEnd(_testModules: ReadonlyArray<TestModule>): Promise<void> {
+    const writer = this.writer;
     this.writer = undefined;
+    if (!writer) {
+      return;
+    }
+    writer.finish(Date.now() - this.startedAt);
+
+    // Tell a running review UI that new results are available. This gives up
+    // quietly, within 200 milliseconds, if nothing is listening.
+    await publishNotification({
+      schema_version: NOTIFICATION_SCHEMA_VERSION,
+      type: "test_run_finished",
+      repository_root: findCheckoutRoot(this.root) ?? this.root,
+      run_id: writer.runId,
+    });
   }
 }
 

@@ -751,7 +751,7 @@ tests:
     description: Run a command against a temporary repository with no hub listening; it succeeds, reports no error, and its attempt to notify takes no more than 200 milliseconds.
     id: TEST-202
   - acceptance_criterion_id: AC-041
-    description: Publish a notification on a channel whose listener accepts the connection but never reads; publishing gives up within 200 milliseconds without throwing.
+    description: Publish a notification on a channel whose listener accepts the connection but never reads or replies; publishing returns within 200 milliseconds without throwing.
     id: TEST-203
   - acceptance_criterion_id: AC-042
     description: With a subscriber connected, run a command whose model rebuild fails after its events are written; the command fails, its events are removed, and the subscriber receives no notification.

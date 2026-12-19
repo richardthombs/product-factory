@@ -1,0 +1,17 @@
+id: EVT-20261219-0621
+type: TestChanged
+occurred_at: 2026-12-19T22:26:08.493Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-203
+        expected_revision: 1
+payload:
+  test_id: TEST-203
+  description: Publish a notification on a channel whose listener accepts the
+    connection but never reads or replies; publishing returns within 200
+    milliseconds without throwing.

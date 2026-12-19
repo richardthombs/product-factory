@@ -14,6 +14,8 @@ export type ProductModelViewProps = {
   onSelect?: (id: string) => void;
   /** Reference time for test result ages. Defaults to when the projection was generated. */
   now?: string;
+  /** Controls shown at the top of the header, such as a refresh button. */
+  headerActions?: ReactNode;
 };
 
 /**
@@ -21,7 +23,7 @@ export type ProductModelViewProps = {
  * and a details panel for the selected entity. Its only input is the projection
  * view model; it never reads the event store, file system or server.
  */
-export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt }: ProductModelViewProps) {
+export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt, headerActions }: ProductModelViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
 
@@ -39,6 +41,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
   return (
     <div className="pf-review">
       <header className="pf-review__header">
+        {headerActions ? <div className="pf-review__actions">{headerActions}</div> : null}
         <div>
           <h1 className="pf-review__title">
             <button type="button" className="pf-link" onClick={() => select(projection.product.id)}>

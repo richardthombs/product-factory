@@ -1213,7 +1213,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 746
-  last_event_id: EVT-20261219-0620
-  last_occurred_at: 2026-12-19T22:20:41.505Z
+  event_count: 747
+  last_event_id: EVT-20261219-0621
+  last_occurred_at: 2026-12-19T22:26:08.493Z
   test_count: 218

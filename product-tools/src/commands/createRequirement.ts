@@ -4,6 +4,7 @@ import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition, revisionPrecondition } from "./concurrency.js";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
+import { notifyEventsAppended } from "../notifications/publish.js";
 import { nextEntityId, nextEventId } from "../util/ids.js";
 import { slugify } from "../util/slug.js";
 import { allocateOccurredAt } from "../util/eventTime.js";
@@ -127,6 +128,7 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
     }
 
     await projectModel(eventsRoot, modelRoot);
+    await notifyEventsAppended(eventsRoot, events.map((event) => event.id));
 
     return {
       requirementId,

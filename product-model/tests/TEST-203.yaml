@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-041
-description: Publish a notification on a channel whose listener accepts the connection but never reads; publishing gives up within 200 milliseconds without throwing.
+description: Publish a notification on a channel whose listener accepts the connection but never reads or replies; publishing returns within 200 milliseconds without throwing.
 id: TEST-203
-last_event_id: EVT-20261219-0605
-revision: 1
+last_event_id: EVT-20261219-0621
+revision: 2

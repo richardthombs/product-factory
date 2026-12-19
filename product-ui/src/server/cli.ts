@@ -18,6 +18,14 @@ async function main(): Promise<void> {
   });
 
   console.log(`Product model review UI running at ${server.url}`);
+  const role = server.notificationRole();
+  console.log(
+    role === "hub"
+      ? "Live updates on: listening for product event and test run notifications."
+      : role === "subscriber"
+        ? "Live updates on: another review server already runs this repository's notification hub, so this one subscribes to it."
+        : "Live updates off: use the Refresh button to see changes.",
+  );
   console.log("Press Ctrl+C to stop.");
 
   const shutdown = () => {

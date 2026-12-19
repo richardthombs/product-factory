@@ -1,0 +1,211 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import YAML from "yaml";
+import { afterEach, describe, expect, it } from "vitest";
+import { createCapability } from "../../product-tools/src/commands/createCapability.js";
+import { createFeature } from "../../product-tools/src/commands/createFeature.js";
+import { createProduct } from "../../product-tools/src/commands/createProduct.js";
+import { createTest } from "../../product-tools/src/commands/createTest.js";
+import { notifyEventsAppended } from "../../product-tools/src/notifications/publish.js";
+import { runReporterProject, writeReporterProject } from "../../product-tools/tests/helpers/reporterProject.js";
+import type { ProjectionResponse } from "../src/contract/projectionViewModel.js";
+import { PROJECTION_API_PATH, PROJECTION_STREAM_EVENT, PROJECTION_STREAM_PATH, startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
+
+const cleanups: Array<() => Promise<void> | void> = [];
+
+afterEach(async () => {
+  for (const cleanup of cleanups.splice(0).reverse()) {
+    await cleanup();
+  }
+});
+
+async function seedRepository() {
+  const root = await mkdtemp(path.join(os.tmpdir(), "live-updates-"));
+  cleanups.push(() => rm(root, { recursive: true, force: true }));
+  const eventsRoot = path.join(root, "product-events");
+  const modelRoot = path.join(root, "product-model");
+  const common = { eventsRoot, modelRoot, actorId: "test", actorType: "agent" as const };
+  await createProduct({ ...common, name: "Example", description: "Example product.", occurredAt: "2026-06-01T09:00:00.000Z" });
+  await createCapability({ ...common, name: "Export", description: "Export documents.", occurredAt: "2026-06-01T10:00:00.000Z" });
+  return { root, eventsRoot, modelRoot, common };
+}
+
+async function startServer(eventsRoot: string): Promise<ReviewServer> {
+  const server = await startReviewServer({ eventsRoot, port: 0, serveUi: false });
+  cleanups.push(() => server.close());
+  return server;
+}
+
+type Stream = {
+  received: ProjectionResponse[];
+  /** Waits for a pushed projection that satisfies the predicate, and returns it. */
+  next(predicate: (response: ProjectionResponse) => boolean, timeoutMs?: number): Promise<ProjectionResponse>;
+};
+
+/** Reads the server-sent events stream the review page listens to. */
+async function openStream(server: ReviewServer): Promise<Stream> {
+  const controller = new AbortController();
+  const response = await fetch(new URL(PROJECTION_STREAM_PATH, server.url), { signal: controller.signal });
+  expect(response.headers.get("content-type")).toMatch(/^text\/event-stream/);
+  const received: ProjectionResponse[] = [];
+  const waiters = new Set<() => void>();
+  cleanups.push(() => controller.abort());
+
+  void (async () => {
+    const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
+    let buffered = "";
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) return;
+        buffered += value;
+        let end = buffered.indexOf("\n\n");
+        while (end >= 0) {
+          const block = buffered.slice(0, end);
+          buffered = buffered.slice(end + 2);
+          const lines = block.split("\n");
+          if (lines.includes(`event: ${PROJECTION_STREAM_EVENT}`)) {
+            const data = lines.filter((line) => line.startsWith("data: ")).map((line) => line.slice(6)).join("\n");
+            received.push(JSON.parse(data) as ProjectionResponse);
+            waiters.forEach((wake) => wake());
+          }
+          end = buffered.indexOf("\n\n");
+        }
+      }
+    } catch {
+      // Aborted when the test finishes.
+    }
+  })();
+
+  return {
+    received,
+    next(predicate, timeoutMs = 2000) {
+      return new Promise((resolve, reject) => {
+        const check = () => {
+          const match = received.find(predicate);
+          if (match) {
+            waiters.delete(check);
+            clearTimeout(timer);
+            resolve(match);
+          }
+        };
+        const timer = setTimeout(() => {
+          waiters.delete(check);
+          reject(new Error(`No matching projection within ${timeoutMs}ms; received ${received.length}`));
+        }, timeoutMs);
+        waiters.add(check);
+        check();
+      });
+    },
+  };
+}
+
+const capabilityNames = (response: ProjectionResponse) =>
+  response.status === "ok" ? response.projection.capabilities.map((capability) => capability.name) : [];
+
+describe("live review updates", () => {
+  it("pushes a projection with the new capability within two seconds of a command appending it [TEST-210]", async () => {
+    const { eventsRoot, common } = await seedRepository();
+    const server = await startServer(eventsRoot);
+    expect(server.notificationRole()).toBe("hub");
+    const stream = await openStream(server);
+    await stream.next((response) => capabilityNames(response).includes("Export"));
+
+    const appendedAt = Date.now();
+    await createCapability({ ...common, name: "Import", description: "Import documents.", occurredAt: "2026-06-01T11:00:00.000Z" });
+    const pushed = await stream.next((response) => capabilityNames(response).includes("Import"));
+    expect(Date.now() - appendedAt).toBeLessThan(2000);
+    expect(capabilityNames(pushed)).toEqual(["Export", "Import"]);
+  });
+
+  it("lets a second review server for the same repository subscribe to the first one's hub, and both push updates [TEST-212]", async () => {
+    const { eventsRoot, common } = await seedRepository();
+    const first = await startServer(eventsRoot);
+    const second = await startServer(eventsRoot);
+    expect(first.notificationRole()).toBe("hub");
+    expect(second.notificationRole()).toBe("subscriber");
+    const firstStream = await openStream(first);
+    const secondStream = await openStream(second);
+    await Promise.all([firstStream.next(() => true), secondStream.next(() => true)]);
+
+    await createCapability({ ...common, name: "Import", description: "Import documents.", occurredAt: "2026-06-01T11:00:00.000Z" });
+    const hasImport = (response: ProjectionResponse) => capabilityNames(response).includes("Import");
+    await Promise.all([firstStream.next(hasImport), secondStream.next(hasImport)]);
+  });
+
+  it("pushes the validation errors when appended events make the stream invalid [TEST-213]", async () => {
+    const { eventsRoot } = await seedRepository();
+    const server = await startServer(eventsRoot);
+    const stream = await openStream(server);
+    await stream.next((response) => response.status === "ok");
+
+    const directory = path.join(eventsRoot, "2026", "06", "01");
+    await mkdir(directory, { recursive: true });
+    await writeFile(
+      path.join(directory, "EVT-20260601-0100-feature-added.yaml"),
+      YAML.stringify({
+        id: "EVT-20260601-0100",
+        type: "FeatureAdded",
+        occurred_at: "2026-06-01T13:00:00.000Z",
+        actor: { type: "human", id: "tester" },
+        payload: { feature_id: "FEAT-009", capability_id: "CAP-999", name: "Orphan", description: "No such capability." },
+      }),
+      "utf8",
+    );
+    await notifyEventsAppended(eventsRoot, ["EVT-20260601-0100"]);
+
+    const pushed = await stream.next((response) => response.status === "invalid");
+    if (pushed.status !== "invalid") throw new Error("expected validation errors");
+    expect(pushed.errors.some((error) => error.message.includes("CAP-999"))).toBe(true);
+  });
+
+  it("re-projects from the event files on request after they change outside the commands [TEST-216]", async () => {
+    const { eventsRoot } = await seedRepository();
+    const server = await startServer(eventsRoot);
+    const get = async () => (await (await fetch(new URL(PROJECTION_API_PATH, server.url))).json()) as ProjectionResponse;
+    expect(capabilityNames(await get())).toEqual(["Export"]);
+
+    // As a git checkout or pull would: files change, and no command runs.
+    const directory = path.join(eventsRoot, "2026", "06", "01");
+    await writeFile(
+      path.join(directory, "EVT-20260601-0100-capability-added.yaml"),
+      YAML.stringify({
+        id: "EVT-20260601-0100",
+        type: "CapabilityAdded",
+        occurred_at: "2026-06-01T13:00:00.000Z",
+        actor: { type: "human", id: "tester" },
+        payload: { capability_id: "CAP-002", name: "Checked out", description: "Arrived with a checkout." },
+      }),
+      "utf8",
+    );
+
+    expect(capabilityNames(await get())).toEqual(["Export", "Checked out"]);
+  });
+
+  it("pushes a projection with a test run's results within two seconds of the run finishing [TEST-217]", async () => {
+    const { root, eventsRoot, modelRoot, common } = await seedRepository();
+    await createFeature({
+      ...common,
+      capabilityId: "CAP-001",
+      name: "Export to Markdown",
+      description: "Exports requirements as Markdown.",
+      requirementDescription: "The system shall export requirements as Markdown.",
+      acceptanceCriterionTexts: ["Given requirements, when exported, then Markdown is returned."],
+      occurredAt: "2026-06-01T11:00:00.000Z",
+    });
+    await createTest({ eventsRoot, modelRoot, acceptanceCriterionId: "AC-001", description: "Export and check.", occurredAt: "2026-06-01T12:00:00.000Z" });
+    const server = await startServer(eventsRoot);
+    const stream = await openStream(server);
+    await stream.next((response) => response.status === "ok");
+
+    await writeReporterProject(root, 'it("exports [TEST-001]", () => { expect(1).toBe(1); });\n');
+    const run = await runReporterProject(root);
+    expect(run.status, run.output).toBe(0);
+
+    const pushed = await stream.next((response) => response.status === "ok" && response.projection.testResults.runCount === 1, 2000);
+    if (pushed.status !== "ok") throw new Error("expected a projection");
+    const criterion = pushed.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
+    expect(criterion.tests[0].results.lastResult).toMatchObject({ status: "passed" });
+  });
+});

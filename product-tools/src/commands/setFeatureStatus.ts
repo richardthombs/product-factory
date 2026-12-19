@@ -4,6 +4,7 @@ import YAML from "yaml";
 import { DEFAULT_FEATURE_STATUS, FEATURE_STATUSES, type FeatureStatus } from "../domain/status.js";
 import { replayEvents } from "../projection/replay.js";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
+import { notifyEventsAppended } from "../notifications/publish.js";
 import { nextEventId } from "../util/ids.js";
 import { slugify } from "../util/slug.js";
 import { allocateOccurredAt } from "../util/eventTime.js";
@@ -89,6 +90,7 @@ export async function setFeatureStatus(options: SetFeatureStatusOptions): Promis
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, YAML.stringify(event), { encoding: "utf8", flag: "wx" });
     await projectModel(eventsRoot, modelRoot);
+    await notifyEventsAppended(eventsRoot, [event.id]);
 
     return {
       featureId: feature.id,
