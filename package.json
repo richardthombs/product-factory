@@ -24,6 +24,7 @@
     "create-test": "tsx product-tools/src/cli/create-test.ts",
     "change-test": "tsx product-tools/src/cli/change-test.ts",
     "test-results": "tsx product-tools/src/cli/test-results.ts",
+    "fetch-test-results": "tsx product-tools/src/cli/fetch-test-results.ts",
     "review-ui": "tsx product-ui/src/server/cli.ts",
     "test": "vitest run",
     "prepare": "node product-tools/scripts/install-git-hooks.mjs"

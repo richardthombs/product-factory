@@ -25,7 +25,17 @@ export type TestResult = {
   durationMs: number;
   message: string | null;
   flaky: boolean;
+  /** Operating system the run recorded, or null for runs recorded before platforms were. */
+  platform: string | null;
+  /** The configured source the run was imported from, or null for a local run. */
+  importedFrom: string | null;
 };
+
+/** Platform name used when no run recorded a platform. */
+export const UNKNOWN_PLATFORM = "unknown";
+
+/** A test's results on one platform. */
+export type PlatformResultState = Omit<TestResultState, "testId" | "platforms"> & { platform: string };
 
 export type TestResultState = {
   testId: string;
@@ -37,8 +47,13 @@ export type TestResultState = {
   skippedSince: string | null;
   /** Set while a run that has not finished is still running the test. */
   running: { runId: string; startedAt: string } | null;
-  /** True when the acceptance criterion changed after the commit the last result came from. */
+  /** True when the acceptance criterion changed after the commit a platform's last result came from. */
   stale: boolean;
+  /**
+   * The test's results on each platform it has any outcome on. The fields
+   * above combine them: the last result is the worst platform's.
+   */
+  platforms: PlatformResultState[];
 };
 
 /**
@@ -68,6 +83,10 @@ export type TestStatusLabels = {
   skipped: boolean;
   /** A run that has not finished is running a test. */
   running: boolean;
+  /** Platforms on which recent runs skipped a test. */
+  skippedOn: string[];
+  /** Expected platforms that a test with results elsewhere has no result from. */
+  notRunOn: string[];
 };
 
 export type NodeTestStatus = { status: TestStatus } & TestStatusLabels;
@@ -88,6 +107,10 @@ export type TestResultsProjection = {
   testStatuses: Map<string, NodeTestStatus>;
   /** For the product, capabilities, features and requirements: their acceptance criteria counted by test status. */
   testStatusCounts: Map<string, TestStatusCounts>;
+  /** Operating systems that runs recorded, in display order. Empty when no run recorded one. */
+  platforms: string[];
+  /** Platforms results are expected from, from the configuration. */
+  expectedPlatforms: string[];
 };
 
 export type ProjectTestResultsOptions = {
@@ -101,6 +124,8 @@ export type ProjectTestResultsOptions = {
   git?: GitFacts;
   now?: Date;
   incompleteAfterMs?: number;
+  /** Platforms results are expected from; tests with results elsewhere but none from one of these are labelled Not run on it. */
+  expectedPlatforms?: string[];
 };
 
 type TestInRun = {
@@ -118,6 +143,13 @@ type RunInfo = {
 };
 
 type RunOutcome = Omit<TestResult, "status"> & { status: RunOutcomeStatus; order: number };
+
+/** linux, windows and macos first, then others by name, then unknown. */
+export function sortPlatforms(platforms: Iterable<string>): string[] {
+  const known = ["linux", "windows", "macos"];
+  const rank = (platform: string) => (platform === UNKNOWN_PLATFORM ? 1000 : known.includes(platform) ? known.indexOf(platform) : 100);
+  return [...new Set(platforms)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
 
 /**
  * Builds the current result of every test from test result events, in memory.
@@ -193,6 +225,8 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
         message: test.finished.find((result) => result.status === "failed")?.message
           ?? (status === "incomplete" ? "The test started but did not finish." : null),
         flaky: status === "passed" && test.finished.some((result) => result.flaky),
+        platform: run.started?.platform?.os ?? null,
+        importedFrom: runFile?.importedFrom ?? null,
         order: test.order,
       };
       if (status === "running") {
@@ -202,10 +236,18 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     }
   }
 
-  // 3. Fold each test's outcomes, oldest first, into its current state.
+  // 3. Fold each test's outcomes, oldest first, into its state on each platform, then combine them.
+  //    Outcomes from runs that recorded no platform count on every platform that runs recorded.
+  const platforms = sortPlatforms([...runs.values()].flatMap((run) => (run.started?.platform ? [run.started.platform.os] : [])));
+  const foldPlatforms = platforms.length > 0 ? platforms : [UNKNOWN_PLATFORM];
   const allStates = new Map<string, TestResultState>();
   for (const [testId, outcomes] of outcomesByTest) {
-    allStates.set(testId, foldOutcomes(testId, outcomes.sort((a, b) => a.order - b.order)));
+    outcomes.sort((a, b) => a.order - b.order);
+    const perPlatform = foldPlatforms.flatMap((platform) => {
+      const own = outcomes.filter((outcome) => outcome.platform === null || outcome.platform === platform);
+      return own.length > 0 ? [{ ...withoutIdentity(foldOutcomes(testId, own)), platform }] : [];
+    });
+    allStates.set(testId, combinePlatforms(testId, perPlatform));
   }
 
   // 4. Split model tests from orphans, and flag stale results.
@@ -213,7 +255,10 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   const tests = new Map<string, TestResultState>();
   for (const test of [...state.tests.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const result = allStates.get(test.id) ?? emptyState(test.id);
-    result.stale = isStale(result.lastResult, acceptanceCriterionChange.get(test.acceptanceCriterionId), options.git);
+    for (const platform of result.platforms) {
+      platform.stale = isStale(platform.lastResult, acceptanceCriterionChange.get(test.acceptanceCriterionId), options.git);
+    }
+    result.stale = result.platforms.some((platform) => platform.stale);
     tests.set(test.id, result);
   }
   const orphans = new Map([...allStates].filter(([testId]) => !state.tests.has(testId)).sort(([a], [b]) => a.localeCompare(b)));
@@ -223,8 +268,9 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   const testStatusCounts = new Map<string, TestStatusCounts>();
 
   const testIdsByAcceptanceCriterion = new Map<string, string[]>();
+  const expectedPlatforms = sortPlatforms(options.expectedPlatforms ?? []);
   for (const test of state.tests.values()) {
-    testStatuses.set(test.id, testNodeStatus(tests.get(test.id) ?? emptyState(test.id)));
+    testStatuses.set(test.id, testNodeStatus(tests.get(test.id) ?? emptyState(test.id), expectedPlatforms));
     testIdsByAcceptanceCriterion.set(test.acceptanceCriterionId, [...(testIdsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? []), test.id]);
   }
 
@@ -271,11 +317,54 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     orphans,
     testStatuses,
     testStatusCounts,
+    platforms,
+    expectedPlatforms,
   };
 }
 
 function emptyState(testId: string): TestResultState {
-  return { testId, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, running: null, stale: false };
+  return { testId, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, running: null, stale: false, platforms: [] };
+}
+
+function withoutIdentity({ testId: _testId, platforms: _platforms, ...rest }: TestResultState): Omit<TestResultState, "testId" | "platforms"> {
+  return rest;
+}
+
+const SEVERITY: Record<TestResult["status"], number> = { failed: 0, incomplete: 1, passed: 2 };
+
+/**
+ * Combines a test's results on each platform. The last result is the worst of
+ * the platforms' last results, the most recent among equally bad ones, so a
+ * failure on one platform is never hidden by a later pass on another.
+ */
+function combinePlatforms(testId: string, platforms: PlatformResultState[]): TestResultState {
+  const combined = emptyState(testId);
+  combined.platforms = platforms;
+
+  let worst: PlatformResultState | undefined;
+  for (const platform of platforms) {
+    if (!platform.lastResult) {
+      continue;
+    }
+    if (
+      !worst
+      || SEVERITY[platform.lastResult.status] < SEVERITY[worst.lastResult!.status]
+      || (SEVERITY[platform.lastResult.status] === SEVERITY[worst.lastResult!.status] && platform.lastResult.finishedAt > worst.lastResult!.finishedAt)
+    ) {
+      worst = platform;
+    }
+  }
+
+  combined.lastResult = worst?.lastResult ?? null;
+  combined.failingSince = worst?.failingSince ?? null;
+  combined.lastPassed = platforms
+    .map((platform) => platform.lastPassed)
+    .filter((result): result is TestResult => result !== null)
+    .reduce<TestResult | null>((latest, result) => (!latest || result.finishedAt > latest.finishedAt ? result : latest), null);
+  const skippedSince = platforms.map((platform) => platform.skippedSince).filter((since): since is string => since !== null).sort();
+  combined.skippedSince = skippedSince[0] ?? null;
+  combined.running = platforms.find((platform) => platform.running)?.running ?? null;
+  return combined;
 }
 
 function foldOutcomes(testId: string, outcomes: RunOutcome[]): TestResultState {
@@ -331,13 +420,17 @@ function isStale(result: TestResult | null, acceptanceCriterionEventPath: string
 }
 
 /** A test's own status comes from its last result; a test with no result has never run. */
-function testNodeStatus(test: TestResultState): NodeTestStatus {
+function testNodeStatus(test: TestResultState, expectedPlatforms: string[]): NodeTestStatus {
+  const hasOutcome = new Set(test.platforms.map((platform) => platform.platform));
   return {
     status: test.lastResult?.status ?? "never_run",
     stale: test.stale,
     flaky: test.lastResult?.flaky ?? false,
     skipped: test.skippedSince !== null,
     running: test.running !== null,
+    skippedOn: test.platforms.filter((platform) => platform.skippedSince !== null).map((platform) => platform.platform),
+    // A test with no outcome anywhere is already Never run; naming every platform would add nothing.
+    notRunOn: hasOutcome.size > 0 ? expectedPlatforms.filter((platform) => !hasOutcome.has(platform)) : [],
   };
 }
 
@@ -349,7 +442,7 @@ function testNodeStatus(test: TestResultState): NodeTestStatus {
 function rollUp(children: Array<NodeTestStatus | undefined>): NodeTestStatus {
   const known = children.filter((child): child is NodeTestStatus => child !== undefined);
   if (known.every((child) => child.status === "no_tests")) {
-    return { status: "no_tests", stale: false, flaky: false, skipped: false, running: false };
+    return { status: "no_tests", stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] };
   }
   const rank = (status: TestStatus) => ROLL_UP_ORDER.indexOf(status === "no_tests" ? "partial_coverage" : status);
   const worst = known.reduce((current, child) => (rank(child.status) < rank(current) ? child.status : current), known[0].status);
@@ -359,6 +452,8 @@ function rollUp(children: Array<NodeTestStatus | undefined>): NodeTestStatus {
     flaky: known.some((child) => child.flaky),
     skipped: known.some((child) => child.skipped),
     running: known.some((child) => child.running),
+    skippedOn: sortPlatforms(known.flatMap((child) => child.skippedOn)),
+    notRunOn: sortPlatforms(known.flatMap((child) => child.notRunOn)),
   };
 }
 

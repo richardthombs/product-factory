@@ -154,9 +154,16 @@ Run from the repository root. Arguments after `--` are passed to the tool.
 | `npm run reconcile-events -- --base main` | Fail if branch events conflict with newer changes on the base |
 | `npm test` | Run the test suite; marked tests report their results to `test-events/` |
 | `npm run test-results` | Summarise the latest test results for every TEST, acceptance criterion and feature |
+| `npm run fetch-test-results` | Copy test runs from the sources in `product-factory.config.json`, such as CI artifacts, into `test-events/` |
 | `npm run review-ui` | Browse the product model and the latest test results in a web browser at `http://127.0.0.1:5180/` |
 
 Full options and examples for each command are in [`product-tools/README.md`](product-tools/README.md). Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` are written to the git-ignored `branch-delta/` folder.
+
+### Test results from other platforms
+
+Each test run records the operating system it ran on, and a test's status is the worst of its latest results on each platform. This repository's `product-factory.config.json` expects results from Linux, Windows and macOS, and CI runs the tests on all three. A test without a result from one of them is labelled, for example, **Not run on macOS**.
+
+To bring CI results to your machine, set `GITHUB_TOKEN` to a GitHub token that can read this repository's Actions artifacts, then run `npm run fetch-test-results`. It fetches the results for the commit you have checked out. Every setting, and how to use a shared folder instead of GitHub, is described in [`docs/configuration.md`](docs/configuration.md).
 
 ## Repository layout
 
@@ -166,6 +173,7 @@ product-model/    Generated current-state model — read it, never edit it
 product-tools/    TypeScript command-line tools and their tests
 product-ui/       Web UI for reviewing the product model (React renderer and local server)
 docs/             Design notes, specifications and workflow guides
+product-factory.config.json  Optional settings: expected platforms and test result sources
 .githooks/        Git hooks that gate pushes and merges to main (enabled by npm install)
 .github/          CI workflow
 ```

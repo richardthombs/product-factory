@@ -275,6 +275,16 @@ npm run test-results
 
 This reads `test-events/` and works out each test's last result and last pass. Every node in the product tree then gets a **test status**, never recorded: a test's comes from its last result, and every other node takes the worst status beneath it, in the order Failed, Incomplete, Partial coverage, Never run, Passed. A node with exactly zero tests beneath it is No tests; one with some tests but at least one acceptance criterion without any is Partial coverage. Stale, Flaky, Skipped and Running are carried up as labels, and deprecated features and capabilities are left out. A result is stale when its acceptance criterion changed in a commit after the one the result came from. It also counts the features recorded as `implemented` by test status and lists any that are not Passed. `verified` is never a recorded status. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
 
+Each run records the operating system it ran on (`linux`, `windows` or `macos`), its processor architecture and its runtime. A test's last result is the worst of its latest results on each platform, so a failure on Linux is never hidden by a later pass on Windows. Results from runs recorded before platforms were count on every platform that other runs recorded. When results come from more than one platform, the review UI lists each platform's latest result and labels skips as, for example, Skipped on Windows. If `product-factory.config.json` lists expected platforms, a test with results from some platforms but none from an expected one is labelled Not run on that platform. The label does not change its status. See [`docs/configuration.md`](../docs/configuration.md).
+
+To copy test runs from the sources listed in `product-factory.config.json`, such as a shared folder or GitHub Actions artifacts:
+
+```bash
+npm run fetch-test-results
+```
+
+Runs are copied unchanged into `test-events/imported/<source name>/`, once each. Files that are not valid run files are skipped and reported. A GitHub Actions source fetches the artifacts kept by runs of the configured workflow for the checked-out commit, using the token in the environment variable the configuration names. If any source fails, the others are still fetched and the command exits with code 1.
+
 ## Current scope
 
 Implemented event types:

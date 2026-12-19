@@ -57,6 +57,33 @@
             "description": "Name of the reporting integration, such as vitest.",
             "type": "string",
             "minLength": 1
+          },
+          "platform": {
+            "description": "What the run ran on. Optional: results from runs without it count on every platform that other runs recorded.",
+            "type": "object",
+            "required": ["os", "arch", "runtime", "runtime_version"],
+            "properties": {
+              "os": {
+                "description": "Operating system: linux, windows or macos, or another name for other systems.",
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              },
+              "arch": {
+                "description": "Processor architecture, such as x64 or arm64.",
+                "type": "string",
+                "minLength": 1
+              },
+              "runtime": {
+                "description": "Runtime the tests ran in, such as node or dotnet.",
+                "type": "string",
+                "minLength": 1
+              },
+              "runtime_version": {
+                "description": "Version of the runtime, such as 24.1.0.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         }
       }

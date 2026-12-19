@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import path from "node:path";
+import { loadConfig } from "../config/config.js";
 import { replayEvents } from "../projection/replay.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
 import { projectTestResults } from "../testResults/projectResults.js";
@@ -20,8 +21,17 @@ async function main(): Promise<void> {
     throw new Error(`The product event stream is invalid; run npm run validate-events for details.`);
   }
   const state = replayEvents(validation.events);
+  const config = await loadConfig(repoRoot);
   const read = await readTestEvents(testEventsDir);
-  const results = projectTestResults({ read, state, productEvents: validation.events, repoRoot, git: createGitFacts(repoRoot) });
+  const results = projectTestResults({
+    read,
+    state,
+    productEvents: validation.events,
+    repoRoot,
+    git: createGitFacts(repoRoot),
+    expectedPlatforms: config.testResults.platforms,
+  });
+  const multiplePlatforms = results.platforms.length > 1;
 
   if (!results.folderExists || results.runCount === 0) {
     console.log(`No test runs received yet in ${testEventsDir}.`);
@@ -35,7 +45,20 @@ async function main(): Promise<void> {
   const counts = results.testStatusCounts.get(state.product.id);
   const labels = product ? ["stale", "flaky", "skipped", "running"].filter((label) => product[label as "stale"]) : [];
 
-  console.log(`Test results from ${results.runCount} run(s) in ${testEventsDir}`);
+  const imported = [...read.runs.values()].filter((run) => run.importedFrom !== null).length;
+  console.log(`Test results from ${results.runCount} run(s) in ${testEventsDir}${imported > 0 ? `, ${imported} of them imported` : ""}`);
+  if (results.platforms.length > 0) {
+    console.log(`- platforms with results: ${results.platforms.join(", ")}`);
+  }
+  if (results.expectedPlatforms.length > 0) {
+    console.log(`- expected platforms: ${results.expectedPlatforms.join(", ")}`);
+    for (const platform of results.expectedPlatforms) {
+      const missing = tests.filter((test) => results.testStatuses.get(test.testId)?.notRunOn.includes(platform)).length;
+      if (missing > 0) {
+        console.log(`- not run on ${platform}: ${missing} test(s) with results from other platforms`);
+      }
+    }
+  }
   console.log(`- product test status: ${formatStatus(product?.status ?? "no_tests")}${labels.length > 0 ? ` (${labels.join(", ")})` : ""}`);
   console.log(
     `- tests: ${count((test) => test.lastResult?.status === "passed")} passed, ${count((test) => test.lastResult?.status === "failed")} failed, ` +
@@ -64,7 +87,13 @@ async function main(): Promise<void> {
 
   const failing = tests.filter((test) => test.lastResult?.status === "failed" || test.lastResult?.status === "incomplete");
   for (const test of failing) {
-    console.log(`- ${test.lastResult?.status}: ${test.testId} since ${test.failingSince}: ${test.lastResult?.message ?? ""}`);
+    const where = multiplePlatforms && test.lastResult?.platform ? ` on ${test.lastResult.platform}` : "";
+    console.log(`- ${test.lastResult?.status}${where}: ${test.testId} since ${test.failingSince}: ${test.lastResult?.message ?? ""}`);
+    if (multiplePlatforms) {
+      for (const platform of test.platforms) {
+        console.log(`    ${platform.platform}: ${platform.lastResult?.status ?? (platform.skippedSince ? "skipped" : "never run")}`);
+      }
+    }
   }
   for (const orphan of results.orphans.values()) {
     console.log(`- orphan result: ${orphan.testId} is not in the product model`);

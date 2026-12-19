@@ -3,8 +3,10 @@ import { randomBytes } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import {
+  currentPlatform,
   TEST_RESULT_SCHEMA_VERSION,
   shortenMessage,
+  type TestRunPlatform,
   type RunStartedEvent,
   type TestResultEvent,
   type TestRunSource,
@@ -94,6 +96,8 @@ export type StartTestRunOptions = {
   framework?: string;
   git?: GitContext;
   source?: TestRunSource;
+  /** What the run is running on. Defaults to this process's platform. */
+  platform?: TestRunPlatform;
   env?: NodeJS.ProcessEnv;
   now?: () => Date;
 };
@@ -143,6 +147,7 @@ export class TestRunWriter {
       dirty: git.dirty,
       source: options.source ?? detectRunSource(env),
       ...(options.framework ? { framework: options.framework } : {}),
+      platform: options.platform ?? currentPlatform(),
     });
     return writer;
   }

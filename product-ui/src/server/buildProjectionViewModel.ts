@@ -82,11 +82,24 @@ export function buildProjectionViewModel(
     repoRoot: "",
   });
   const head = options.git?.headCommit() ?? null;
+  // Platform names mean something only when results come from more than one platform.
+  const multiplePlatforms = testResults.platforms.length > 1;
   const resultView = (result: TestResult | null): TestResultView | null =>
     result
       ? {
-          ...result,
+          status: result.status,
+          finishedAt: result.finishedAt,
+          runId: result.runId,
+          commit: result.commit,
           commitsAgo: result.commit && head && options.git ? options.git.commitsBetween(result.commit, head) : null,
+          branch: result.branch,
+          dirty: result.dirty,
+          source: result.source,
+          durationMs: result.durationMs,
+          message: result.message,
+          flaky: result.flaky,
+          platform: result.platform,
+          importedFrom: result.importedFrom,
         }
       : null;
   const resultsView = (results: TestResultState | undefined): TestResultsView => ({
@@ -96,9 +109,23 @@ export function buildProjectionViewModel(
     skippedSince: results?.skippedSince ?? null,
     runningSince: results?.running?.startedAt ?? null,
     stale: results?.stale ?? false,
+    platforms: multiplePlatforms
+      ? (results?.platforms ?? []).map((platform) => ({
+          platform: platform.platform,
+          lastResult: resultView(platform.lastResult),
+          skippedSince: platform.skippedSince,
+          runningSince: platform.running?.startedAt ?? null,
+          stale: platform.stale,
+        }))
+      : [],
   });
-  const testStatusOf = (id: string): NodeTestStatusView =>
-    testResults.testStatuses.get(id) ?? { status: "no_tests", stale: false, flaky: false, skipped: false, running: false };
+  const testStatusOf = (id: string): NodeTestStatusView => {
+    const status = testResults.testStatuses.get(id);
+    if (!status) {
+      return { status: "no_tests", stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] };
+    }
+    return { ...status, skippedOn: multiplePlatforms ? status.skippedOn : [] };
+  };
   const countsOf = (id: string): TestStatusCountsView =>
     testResults.testStatusCounts.get(id) ?? { failed: 0, incomplete: 0, no_tests: 0, never_run: 0, passed: 0 };
 
@@ -209,6 +236,8 @@ export function buildProjectionViewModel(
       folder: options.testEventsFolder ?? "test-events",
       unreadableLines: testResults.problems.length,
       orphans: [...testResults.orphans.values()].map((orphan) => ({ testId: orphan.testId, results: resultsView(orphan) })),
+      platforms: testResults.platforms,
+      expectedPlatforms: testResults.expectedPlatforms,
     },
   };
 }

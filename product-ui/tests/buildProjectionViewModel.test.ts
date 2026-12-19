@@ -51,7 +51,7 @@ describe("buildProjectionViewModel", () => {
       generatedAt: "2026-06-01T11:00:00.000Z",
     });
 
-    expect(model.schemaVersion).toBe(1);
+    expect(model.schemaVersion).toBe(2);
     expect(model.source).toEqual({
       branch: "main",
       commit: null,
@@ -93,12 +93,12 @@ describe("buildProjectionViewModel", () => {
           },
         ],
         // Built without test results, so the test has never run.
-        results: { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false },
-        testStatus: { status: "never_run", stale: false, flaky: false, skipped: false, running: false },
+        results: { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false, platforms: [] },
+        testStatus: { status: "never_run", stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] },
       },
     ]);
     expect(untested.tests).toEqual([]);
-    const noLabels = { stale: false, flaky: false, skipped: false, running: false };
+    const noLabels = { stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [] };
     expect(tested.tests[0].testStatus).toEqual({ status: "never_run", ...noLabels });
     expect(tested.testStatus).toEqual({ status: "never_run", ...noLabels });
     expect(untested.testStatus).toEqual({ status: "no_tests", ...noLabels });
@@ -198,7 +198,7 @@ describe("buildProjectionViewModel", () => {
     const read = {
       events: [...run("run-1", reachable, "09"), ...run("run-2", unreachable, "10")].map((event, line) => ({ file: "x.jsonl", line, event })),
       problems: [],
-      runs: new Map([["run-1", { runId: "run-1", file: "x.jsonl", modifiedAt: new Date() }], ["run-2", { runId: "run-2", file: "x.jsonl", modifiedAt: new Date() }]]),
+      runs: new Map([["run-1", { runId: "run-1", file: "x.jsonl", modifiedAt: new Date(), importedFrom: null }], ["run-2", { runId: "run-2", file: "x.jsonl", modifiedAt: new Date(), importedFrom: null }]]),
       folderExists: true,
     };
     const testResults = projectTestResults({ read, state, productEvents: events, repoRoot: "", git });

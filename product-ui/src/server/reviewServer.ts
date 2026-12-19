@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ViteDevServer } from "vite";
+import { ConfigError, loadConfig } from "../../../product-tools/src/config/config.js";
 import { getCurrentBranchName } from "../../../product-tools/src/delta/gitEvents.js";
 import { repositoryRootForEvents } from "../../../product-tools/src/notifications/channel.js";
 import { receiveNotifications, type NotificationReceiver } from "../../../product-tools/src/notifications/hub.js";
@@ -23,7 +24,8 @@ export const PROJECTION_STREAM_PATH = "/api/projection/stream";
 export const PROJECTION_STREAM_EVENT = "projection";
 const KEEP_ALIVE_MS = 20_000;
 
-const UI_ROOT = fileURLToPath(new URL("../..", import.meta.url));
+/** The product-ui folder. Worked out when needed, so importing this module never depends on how it was loaded. */
+const uiRoot = () => path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 export type ReviewServerOptions = {
   /** Folder of product event files to project. Defaults to ./product-events. */
@@ -66,6 +68,8 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string)
     const state = replayEvents(validation.events);
     const branch = await getCurrentBranchName(eventsRoot).catch(() => null);
     const repoRoot = path.dirname(eventsRoot);
+    // Read on every projection, so edits to the configuration apply without a restart.
+    const config = await loadConfig(repoRoot);
     const folder = testEventsDir ?? resolveTestEventsDir(repoRoot);
     const git = createGitFacts(repoRoot);
     const testResults = projectTestResults({
@@ -74,12 +78,16 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string)
       productEvents: validation.events,
       repoRoot,
       git,
+      expectedPlatforms: config.testResults.platforms,
     });
     return {
       status: "ok",
       projection: buildProjectionViewModel(state, validation.events, { branch, testResults, testEventsFolder: folder, git }),
     };
   } catch (error) {
+    if (error instanceof ConfigError) {
+      return { status: "invalid", errors: error.problems.map((message) => ({ path: error.file, message })) };
+    }
     return {
       status: "invalid",
       errors: [{ path: eventsRoot, message: error instanceof Error ? error.message : String(error) }],
@@ -176,8 +184,8 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   if (options.serveUi ?? true) {
     const { createServer } = await import("vite");
     vite = await createServer({
-      configFile: path.join(UI_ROOT, "vite.config.ts"),
-      root: UI_ROOT,
+      configFile: path.join(uiRoot(), "vite.config.ts"),
+      root: uiRoot(),
       appType: "spa",
       server: { middlewareMode: true, hmr: { server } },
     });

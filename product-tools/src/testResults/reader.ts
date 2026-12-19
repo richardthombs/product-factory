@@ -18,7 +18,12 @@ export type TestRunFile = {
   runId: string;
   file: string;
   modifiedAt: Date;
+  /** The configured source the run was imported from, or null for a run recorded in this folder. */
+  importedFrom: string | null;
 };
+
+/** Runs copied in by fetch-test-results are kept in imported/<source name>/, unchanged. */
+export const IMPORTED_FOLDER = "imported";
 
 export type TestEventsRead = {
   /** Valid events in order, each event counted once. */
@@ -31,11 +36,15 @@ export type TestEventsRead = {
   folderExists: boolean;
 };
 
-/** Reads every .jsonl file in a test-events folder. Never throws for bad content: bad lines are reported as problems. */
+/**
+ * Reads every .jsonl file in a test-events folder, and in each of its
+ * imported/<source name>/ folders. Never throws for bad content: bad lines are
+ * reported as problems.
+ */
 export async function readTestEvents(eventsDir: string): Promise<TestEventsRead> {
-  let names: string[];
+  let files: Array<{ file: string; importedFrom: string | null }>;
   try {
-    names = (await readdir(eventsDir)).filter((name) => name.endsWith(".jsonl")).sort();
+    files = await listRunFiles(eventsDir);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return { events: [], problems: [], runs: new Map(), folderExists: false };
@@ -48,8 +57,7 @@ export async function readTestEvents(eventsDir: string): Promise<TestEventsRead>
   const runs = new Map<string, TestRunFile>();
   const seen = new Set<string>();
 
-  for (const name of names) {
-    const file = path.join(eventsDir, name);
+  for (const { file, importedFrom } of files) {
     const [content, info] = await Promise.all([readFile(file, "utf8"), stat(file)]);
     const lines = content.split("\n");
 
@@ -86,11 +94,35 @@ export async function readTestEvents(eventsDir: string): Promise<TestEventsRead>
 
       const known = runs.get(event.run_id);
       if (!known || info.mtime > known.modifiedAt) {
-        runs.set(event.run_id, { runId: event.run_id, file, modifiedAt: info.mtime });
+        runs.set(event.run_id, { runId: event.run_id, file, modifiedAt: info.mtime, importedFrom });
       }
     });
   }
 
   events.sort((a, b) => compareTestResultEvents(a.event, b.event));
   return { events, problems, runs, folderExists: true };
+}
+
+async function listRunFiles(eventsDir: string): Promise<Array<{ file: string; importedFrom: string | null }>> {
+  const local = (await readdir(eventsDir))
+    .filter((name) => name.endsWith(".jsonl"))
+    .sort()
+    .map((name) => ({ file: path.join(eventsDir, name), importedFrom: null }));
+
+  const importedRoot = path.join(eventsDir, IMPORTED_FOLDER);
+  let sources: string[] = [];
+  try {
+    sources = (await readdir(importedRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+      throw error;
+    }
+  }
+
+  const imported = [];
+  for (const source of sources) {
+    const names = (await readdir(path.join(importedRoot, source))).filter((name) => name.endsWith(".jsonl")).sort();
+    imported.push(...names.map((name) => ({ file: path.join(importedRoot, source, name), importedFrom: source })));
+  }
+  return [...local, ...imported];
 }

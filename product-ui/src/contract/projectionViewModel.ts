@@ -9,7 +9,7 @@
 //
 // Bump PROJECTION_VIEW_MODEL_SCHEMA_VERSION when making a breaking change.
 
-export const PROJECTION_VIEW_MODEL_SCHEMA_VERSION = 1 as const;
+export const PROJECTION_VIEW_MODEL_SCHEMA_VERSION = 2 as const;
 
 export type EntityKind =
   | "product"
@@ -75,6 +75,19 @@ export type TestResultView = {
   message: string | null;
   /** Passed only after a retry. */
   flaky: boolean;
+  /** Operating system the run recorded, such as linux, or null if it recorded none. */
+  platform: string | null;
+  /** Name of the configured source the run was imported from, or null for a local run. */
+  importedFrom: string | null;
+};
+
+/** A test's latest result on one platform. */
+export type PlatformResultsView = {
+  platform: string;
+  lastResult: TestResultView | null;
+  skippedSince: string | null;
+  runningSince: string | null;
+  stale: boolean;
 };
 
 export type TestResultsView = {
@@ -89,6 +102,11 @@ export type TestResultsView = {
   runningSince: string | null;
   /** The acceptance criterion changed after the commit the last result came from. */
   stale: boolean;
+  /**
+   * The latest result on each platform. Empty when every result came from one
+   * platform. lastResult above is the worst of these.
+   */
+  platforms: PlatformResultsView[];
 };
 
 /**
@@ -108,6 +126,10 @@ export type NodeTestStatusView = {
   flaky: boolean;
   skipped: boolean;
   running: boolean;
+  /** Platforms on which recent runs skipped a test beneath the node. Empty when every result came from one platform. */
+  skippedOn: string[];
+  /** Expected platforms that a test beneath the node, with results elsewhere, has no result from. */
+  notRunOn: string[];
 };
 
 /** How many acceptance criteria beneath a node have each test status. Deliberately not a percentage. */
@@ -128,6 +150,10 @@ export type TestResultsSourceView = {
   /** Lines in the folder that could not be read and were skipped. */
   unreadableLines: number;
   orphans: OrphanResultView[];
+  /** Operating systems that runs recorded, in display order. */
+  platforms: string[];
+  /** Platforms results are expected from, from the repository's configuration. */
+  expectedPlatforms: string[];
 };
 
 export type AcceptanceCriterionView = {
@@ -228,6 +254,28 @@ export type ProjectionValidationError = {
 export type ProjectionResponse =
   | { status: "ok"; projection: ProjectionViewModel }
   | { status: "invalid"; errors: ProjectionValidationError[] };
+
+/** Display name of a platform: Linux, Windows, macOS, or the name as recorded for other systems. */
+export function formatPlatformName(platform: string): string {
+  switch (platform) {
+    case "linux":
+      return "Linux";
+    case "windows":
+      return "Windows";
+    case "macos":
+      return "macOS";
+    case "unknown":
+      return "an unrecorded platform";
+    default:
+      return platform;
+  }
+}
+
+/** "Linux", "Linux and macOS", "Linux, Windows and macOS". */
+export function formatPlatformList(platforms: string[]): string {
+  const names = platforms.map(formatPlatformName);
+  return names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
 
 /** Sentence-case label for a status value, for example "in_delivery" becomes "In delivery". */
 export function formatStatusLabel(status: string): string {

@@ -1,11 +1,14 @@
-import type {
-  EntityKind,
-  NodeTestStatusView,
-  ProjectionViewModel,
-  TestResultView,
-  TestResultsView,
-  TestStatus,
-  TestStatusCountsView,
+import {
+  formatPlatformList,
+  formatPlatformName,
+  type EntityKind,
+  type NodeTestStatusView,
+  type PlatformResultsView,
+  type ProjectionViewModel,
+  type TestResultView,
+  type TestResultsView,
+  type TestStatus,
+  type TestStatusCountsView,
 } from "../contract/projectionViewModel.js";
 import { UNTESTED_DESCRIPTION } from "./Badges.js";
 import { Tooltip } from "./Tooltip.js";
@@ -19,6 +22,7 @@ export const TEST_RESULT_DESCRIPTIONS = {
   stale: "The acceptance criterion has changed since the commit this result came from, so the result may no longer apply.",
   skipped: "Recent runs skipped this test. The result shown is from before it was skipped.",
   running: "A test run that has not finished yet is running this test.",
+  notRunOn: "This repository expects test results from these platforms, but this test has results only from others. Its status is unchanged.",
   dirty: "The run had uncommitted changes in its working tree, so the result may not match any commit.",
   otherBranch: "This result came from a different branch from the one being viewed.",
 } as const;
@@ -47,6 +51,7 @@ const GROUP_LABEL_DESCRIPTIONS = {
   flaky: "At least one test beneath this passed only after the test framework retried it.",
   skipped: "Recent runs skipped at least one test beneath this.",
   running: "A test run that has not finished yet is running at least one test beneath this.",
+  notRunOn: "This repository expects test results from these platforms, but at least one test beneath this has results only from others. The status is unchanged.",
 } as const;
 
 /** A node's test status followed by any labels carried up from the tests beneath it. */
@@ -57,7 +62,14 @@ export function TestStatusPills({ testStatus, kind }: { testStatus: NodeTestStat
     : kind === "acceptance_criterion" && testStatus.status === "no_tests"
       ? UNTESTED_DESCRIPTION
       : GROUP_TEST_STATUS_DESCRIPTIONS[testStatus.status];
-  const labels = (["stale", "flaky", "skipped", "running"] as const).filter((label) => testStatus[label]);
+  const labels: Array<{ kind: "stale" | "flaky" | "skipped" | "running" | "notRunOn"; label: string }> = [];
+  if (testStatus.stale) labels.push({ kind: "stale", label: "Stale" });
+  if (testStatus.flaky) labels.push({ kind: "flaky", label: "Flaky" });
+  if (testStatus.skipped) {
+    labels.push({ kind: "skipped", label: testStatus.skippedOn.length > 0 ? `Skipped on ${formatPlatformList(testStatus.skippedOn)}` : "Skipped" });
+  }
+  if (testStatus.running) labels.push({ kind: "running", label: "Running" });
+  if (testStatus.notRunOn.length > 0) labels.push({ kind: "notRunOn", label: `Not run on ${formatPlatformList(testStatus.notRunOn)}` });
   return (
     <span className="pf-test-status">
       <Pill
@@ -66,14 +78,14 @@ export function TestStatusPills({ testStatus, kind }: { testStatus: NodeTestStat
         description={description}
         data={{ "data-test-status": testStatus.status }}
       />
-      {labels.map((label) => (
-        <span key={label}>
+      {labels.map(({ kind, label }) => (
+        <span key={kind}>
           {" "}
           <Pill
-            className={`pf-badge--flag pf-badge--flag-${label}`}
-            label={label.charAt(0).toUpperCase() + label.slice(1)}
-            description={single ? TEST_RESULT_DESCRIPTIONS[label] : GROUP_LABEL_DESCRIPTIONS[label]}
-            data={{ "data-flag": label }}
+            className={`pf-badge--flag pf-badge--flag-${kind}`}
+            label={label}
+            description={single ? TEST_RESULT_DESCRIPTIONS[kind] : GROUP_LABEL_DESCRIPTIONS[kind]}
+            data={{ "data-flag": kind }}
           />
         </span>
       ))}
@@ -92,7 +104,7 @@ function Pill({ className, label, description, data }: { className: string; labe
 }
 
 /** The status of a test's last result, or "Never run". */
-export function ResultBadge({ results }: { results: TestResultsView }) {
+export function ResultBadge({ results }: { results: Pick<TestResultsView, "lastResult"> }) {
   const status = results.lastResult?.status ?? "never_run";
   const label = status === "never_run" ? "Never run" : status.charAt(0).toUpperCase() + status.slice(1);
   return (
@@ -154,8 +166,50 @@ export function TestResultSummary({ results, now, branch }: TestResultSummaryPro
       ) : (
         <ResultFlags results={results} result={null} branch={branch} now={now} />
       )}
+      {results.platforms.length > 0 ? <PlatformResults platforms={results.platforms} now={now} branch={branch} /> : null}
     </span>
   );
+}
+
+/** Each platform's latest result, shown when results come from more than one platform. */
+function PlatformResults({ platforms, now, branch }: { platforms: PlatformResultsView[]; now: string; branch: string | null }) {
+  return (
+    <ul className="pf-platforms" aria-label="Results by platform">
+      {platforms.map((platform) => {
+        const results: TestResultsView = {
+          lastResult: platform.lastResult,
+          lastPassed: null,
+          failingSince: null,
+          skippedSince: platform.skippedSince,
+          runningSince: platform.runningSince,
+          stale: platform.stale,
+          platforms: [],
+        };
+        return (
+          <li key={platform.platform} className="pf-platforms__item" data-platform={platform.platform}>
+            <span className="pf-platforms__name">{formatPlatformName(platform.platform)}</span>{" "}
+            <ResultBadge results={results} />
+            {platform.lastResult ? (
+              <>
+                {" "}
+                <span className="pf-result__age">
+                  {formatAge(platform.lastResult.finishedAt, now)}
+                  {commitAge(platform.lastResult)}
+                  {importedText(platform.lastResult)}
+                </span>
+              </>
+            ) : null}
+            <ResultFlags results={results} result={platform.lastResult} branch={branch} now={now} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** " · from github" for a result imported from a configured source. */
+function importedText(result: TestResultView): string {
+  return result.importedFrom ? ` · from ${result.importedFrom}` : "";
 }
 
 function describeAge(results: TestResultsView, result: TestResultView, now: string): string {
@@ -164,9 +218,9 @@ function describeAge(results: TestResultsView, result: TestResultView, now: stri
     const lastPassed = results.lastPassed
       ? `, last passed ${formatAge(results.lastPassed.finishedAt, now)}${commitAge(results.lastPassed)}`
       : ", never passed";
-    return `${since}${lastPassed}`;
+    return `${since}${lastPassed}${importedText(result)}`;
   }
-  return `${formatAge(result.finishedAt, now)}${commitAge(result)}`;
+  return `${formatAge(result.finishedAt, now)}${commitAge(result)}${importedText(result)}`;
 }
 
 /** " · 3 commits ago", " · at this commit", or " · on feature/x" / " · at abc1234" when the commit is not an ancestor. */

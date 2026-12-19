@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/richardthombs/product-factory/schemas/product-factory.config.v1.schema.json",
+  "title": "Product Factory configuration, version 1",
+  "description": "SPDX-License-Identifier: MIT-0. The optional product-factory.config.json file at the root of a repository that uses Product Factory. Every setting is optional; a repository without the file uses the defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Location of this schema, so editors can check and complete the file.",
+      "type": "string"
+    },
+    "testResults": {
+      "description": "Where test results come from and which platforms they are expected from.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platforms": {
+          "description": "Operating systems the tests are expected to run on. Tests without a result from one of them are labelled Not run on it. Leave out to expect no particular platform.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["linux", "windows", "macos"] }
+        },
+        "sources": {
+          "description": "Places that fetch-test-results copies test runs from into the local test-events folder. Leave out to use local runs only.",
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/folderSource" },
+              { "$ref": "#/$defs/githubActionsSource" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sourceName": {
+      "description": "Name shown next to results that came from this source. Unique among the sources.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "folderSource": {
+      "description": "A folder of test run files, such as a shared drive or downloaded artifacts.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "path"],
+      "properties": {
+        "name": { "$ref": "#/$defs/sourceName" },
+        "type": { "const": "folder" },
+        "path": {
+          "description": "The folder, absolute or relative to the repository root.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "githubActionsSource": {
+      "description": "Test run files kept as artifacts by GitHub Actions workflow runs for the current commit.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "repository", "workflow", "artifact", "tokenVariable"],
+      "properties": {
+        "name": { "$ref": "#/$defs/sourceName" },
+        "type": { "const": "github-actions" },
+        "repository": {
+          "description": "The GitHub repository as owner/name.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "workflow": {
+          "description": "The workflow's file name, such as ci.yml.",
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "description": "Name of the artifact holding the test-events folder. Artifacts named this followed by a hyphen and more, such as test-events-Linux, are also used, so each platform of a matrix can keep its own.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tokenVariable": {
+          "description": "Name of the environment variable holding a GitHub token that can read Actions artifacts. Never put the token itself in this file.",
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "apiUrl": {
+          "description": "GitHub API address. Defaults to https://api.github.com; set it for GitHub Enterprise Server.",
+          "type": "string",
+          "pattern": "^https?://"
+        }
+      }
+    }
+  }
+}

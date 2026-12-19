@@ -9,7 +9,7 @@ import type {
 
 /** A node's test status, with any labels set. */
 export function testStatus(status: TestStatus, labels: Partial<Omit<NodeTestStatusView, "status">> = {}): NodeTestStatusView {
-  return { status, stale: false, flaky: false, skipped: false, running: false, ...labels };
+  return { status, stale: false, flaky: false, skipped: false, running: false, skippedOn: [], notRunOn: [], ...labels };
 }
 
 /** Acceptance criteria counted by test status; unspecified statuses are zero. */
@@ -19,7 +19,7 @@ export function statusCounts(counts: Partial<TestStatusCountsView> = {}): TestSt
 
 /** Results of a test that has never run. */
 export function neverRun(): TestResultsView {
-  return { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false };
+  return { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false, platforms: [] };
 }
 
 function change(eventNumber: number, eventType: string, summary: string, detail: string | null = null): ChangeView {
@@ -41,7 +41,7 @@ function change(eventNumber: number, eventType: string, summary: string, detail:
  */
 export function createProjectionFixture(): ProjectionViewModel {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedAt: "2026-06-01T12:00:00.000Z",
     source: {
       branch: "feature/example",
@@ -161,7 +161,7 @@ export function createProjectionFixture(): ProjectionViewModel {
         testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
       },
     ],
-    testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [] },
+    testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [], platforms: [], expectedPlatforms: [] },
   };
 }
 

@@ -1,0 +1,69 @@
+import path from "node:path";
+import { CONFIG_FILE_NAME, loadConfig } from "../config/config.js";
+import { fetchTestResults } from "../testResults/fetchTestResults.js";
+import { TEST_EVENTS_DIR_VARIABLE, TEST_EVENTS_FOLDER } from "../testResults/writer.js";
+const DEFAULT_EVENTS_FOLDER = "product-events";
+
+export type FetchTestResultsCliOptions = {
+  env?: NodeJS.ProcessEnv;
+  fetch?: typeof fetch;
+  cwd?: string;
+  log?: (line: string) => void;
+};
+
+/**
+ * product-factory fetch-test-results: copies test runs from the sources in the
+ * configuration file into test-events. Returns the exit code: 0 when every
+ * source was read, or there were none, and 1 when any source failed.
+ */
+export async function runFetchTestResults(argv: string[], options: FetchTestResultsCliOptions = {}): Promise<number> {
+  const log = options.log ?? ((line: string) => console.log(line));
+  const cwd = options.cwd ?? process.cwd();
+  const env = options.env ?? process.env;
+  const args = parseArgs(argv);
+  const eventsRoot = path.resolve(cwd, args["events-root"] ?? DEFAULT_EVENTS_FOLDER);
+  const repositoryRoot = path.dirname(eventsRoot);
+
+  const config = await loadConfig(repositoryRoot);
+  if (config.testResults.sources.length === 0) {
+    log(`No test result sources are configured in ${CONFIG_FILE_NAME}, so there is nothing to fetch.`);
+    return 0;
+  }
+
+  const override = args["test-events-dir"] ?? env[TEST_EVENTS_DIR_VARIABLE];
+  const testEventsDir = override ? path.resolve(cwd, override) : path.join(repositoryRoot, TEST_EVENTS_FOLDER);
+  const reports = await fetchTestResults({ repositoryRoot, testEventsDir, config, env, fetch: options.fetch });
+  for (const report of reports) {
+    const label = `${report.name} (${report.type})`;
+    if (report.error) {
+      log(`- ${label}: failed. ${report.error}`);
+      continue;
+    }
+    log(`- ${label}: imported ${report.imported.length} run(s), ${report.alreadyPresent} already present.`);
+    if (report.note) {
+      log(`  ${report.note}`);
+    }
+    for (const skipped of report.skipped) {
+      log(`  Skipped ${skipped.file}: ${skipped.reason}.`);
+    }
+  }
+  const failed = reports.filter((report) => report.error !== null).length;
+  if (failed > 0) {
+    log(`${failed} of ${reports.length} source(s) failed.${reports.length > failed ? " Results from the others were still imported." : ""}`);
+    return 1;
+  }
+  return 0;
+}
+
+function parseArgs(argv: string[]): Record<string, string> {
+  const parsed: Record<string, string> = {};
+  for (let index = 0; index < argv.length; index += 2) {
+    const token = argv[index];
+    const value = argv[index + 1];
+    if (!token.startsWith("--") || value === undefined || !["events-root", "test-events-dir"].includes(token.slice(2))) {
+      throw new Error(`Unexpected argument '${token}'. Expected --events-root or --test-events-dir with a value`);
+    }
+    parsed[token.slice(2)] = value;
+  }
+  return parsed;
+}

@@ -362,9 +362,26 @@ code {
 }
 
 .pf-badge--flag-stale,
-.pf-badge--flag-flaky {
+.pf-badge--flag-flaky,
+.pf-badge--flag-notRunOn {
   border-color: #d4a72c66;
   color: var(--pf-warning-text);
+}
+
+.pf-platforms {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-platforms__item {
+  margin: 0.15rem 0;
+}
+
+.pf-platforms__name {
+  display: inline-block;
+  min-width: 4.5rem;
+  color: var(--pf-muted);
 }
 
 .pf-result__age {

@@ -38,6 +38,8 @@ function result(overrides: Partial<TestResultView>): TestResultView {
     durationMs: 12,
     message: null,
     flaky: false,
+    platform: null,
+    importedFrom: null,
     ...overrides,
   };
 }
@@ -119,6 +121,8 @@ function projectionWithResults(): ProjectionViewModel {
     runCount: 3,
     folder: "test-events",
     unreadableLines: 0,
+    platforms: [],
+    expectedPlatforms: [],
     orphans: [{ testId: "TEST-999", results: results({ lastResult: result({ status: "failed", message: "boom", finishedAt: ago(1) }), failingSince: ago(1) }) }],
   };
   return projection;

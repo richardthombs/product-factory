@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ErrorObject } from "ajv";
 
@@ -9,7 +11,8 @@ import type { ErrorObject } from "ajv";
 
 export const TEST_RESULT_SCHEMA_VERSION = 1 as const;
 
-export const TEST_RESULT_SCHEMA_URL = new URL("../../schemas/test-result-event.v1.schema.json", import.meta.url);
+// Built with path rather than new URL(..., import.meta.url), which bundlers rewrite into asset URLs.
+export const TEST_RESULT_SCHEMA_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "schemas", "test-result-event.v1.schema.json");
 
 export type TestRunSource = "local" | "ci";
 export type TestStatus = "passed" | "failed" | "skipped";
@@ -21,6 +24,14 @@ type Envelope = {
   occurred_at: string;
 };
 
+/** What a test run ran on. os is linux, windows or macos, or another name for other systems. */
+export type TestRunPlatform = {
+  os: string;
+  arch: string;
+  runtime: string;
+  runtime_version: string;
+};
+
 export type RunStartedEvent = Envelope & {
   type: "run_started";
   commit: string | null;
@@ -28,7 +39,30 @@ export type RunStartedEvent = Envelope & {
   dirty: boolean;
   source: TestRunSource;
   framework?: string;
+  /** Missing from runs recorded before platforms were. */
+  platform?: TestRunPlatform;
 };
+
+/** Operating system names used in test results, from Node's names for them. */
+export function operatingSystemName(nodePlatform: NodeJS.Platform | string): string {
+  switch (nodePlatform) {
+    case "win32":
+      return "windows";
+    case "darwin":
+      return "macos";
+    default:
+      return nodePlatform;
+  }
+}
+
+/** The platform this process is running on. */
+export function currentPlatform(
+  nodePlatform: NodeJS.Platform | string = process.platform,
+  arch: string = process.arch,
+  nodeVersion: string = process.versions.node,
+): TestRunPlatform {
+  return { os: operatingSystemName(nodePlatform), arch, runtime: "node", runtime_version: nodeVersion };
+}
 
 export type TestStartedEvent = Envelope & {
   type: "test_started";
@@ -60,7 +94,7 @@ let validator: ReturnType<Ajv2020["compile"]> | undefined;
 
 function schemaValidator() {
   if (!validator) {
-    const schema = JSON.parse(readFileSync(TEST_RESULT_SCHEMA_URL, "utf8"));
+    const schema = JSON.parse(readFileSync(TEST_RESULT_SCHEMA_PATH, "utf8"));
     validator = new Ajv2020({ allErrors: true, strict: false }).compile(schema);
   }
   return validator;
