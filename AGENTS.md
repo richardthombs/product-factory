@@ -67,6 +67,14 @@ Run all commands from the repository root.
 npm install
 ```
 
+Run this first in a fresh clone. No command works until dependencies are installed (`tsx` and `vitest` will be missing).
+
+Optionally enable the local merge-gating hooks (see `docs/local_git_hooks.md`):
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ### Validate current event stream
 
 ```bash
@@ -86,6 +94,29 @@ npm run branch-delta -- --base main
 ```
 
 Use this when you need an explicit view of the proposed product delta on the current branch, including branch-only events, changed entities, and inferred change categories.
+
+It writes gitignored artifacts to `branch-delta/branch-delta.yaml` and `branch-delta/branch-delta.md`. Add `--format yaml|json|text` to also print the report.
+
+### Reconcile branch-only events against the base branch
+
+```bash
+npm run reconcile-events -- --base main
+```
+
+Use this before merging to check that branch events are not stale. It replays branch-only events against the latest accepted state on the base branch and checks each event's concurrency preconditions.
+
+- Clean: exits 0 with no output and no artifacts.
+- Conflicts: exits non-zero and writes `branch-delta/reconciliation.yaml` and `branch-delta/reconciliation.md`.
+
+`expected_last_entity_event_id` means the most recent accepted event that affected that specific entity, not the most recent event in the whole stream.
+
+### Derive work packages from the branch delta
+
+```bash
+npm run derive-work-packages -- --base main
+```
+
+Use this to turn the net branch delta into feature-grouped implementation work packages. It writes gitignored artifacts under `branch-delta/`. Add `--format yaml|json|text` to also print the report.
 
 ### Validate and regenerate everything
 
@@ -203,7 +234,26 @@ Use this when an existing feature needs more requirements without creating a new
 
 ---
 
-## 5. Change an existing requirement
+## 5. Change an existing feature description
+
+```bash
+npm run change-feature -- \
+  --feature FEAT-001 \
+  --description "Exports structured requirements as Markdown with preserved headings."
+```
+
+What it does:
+
+- verifies the feature exists
+- allocates the next `EVT-*` id
+- writes a `FeatureChanged` event
+- rebuilds `product-model/`
+
+Use this when an existing feature description needs to be refined. It changes the description only, not the name.
+
+---
+
+## 6. Change an existing requirement
 
 ```bash
 npm run change-requirement -- \
@@ -222,7 +272,7 @@ Use this when an existing requirement needs to be refined without inventing a re
 
 ---
 
-## 6. Change an existing acceptance criterion
+## 7. Change an existing acceptance criterion
 
 ```bash
 npm run change-acceptance-criterion -- \
@@ -241,7 +291,7 @@ Use this when an existing acceptance criterion needs to be refined without inven
 
 ---
 
-## 7. Move an existing feature to another capability
+## 8. Move an existing feature to another capability
 
 ```bash
 npm run move-feature -- \
@@ -261,7 +311,7 @@ Use this when product-model clarification shows a feature belongs under a differ
 
 ---
 
-## 8. Deprecate an existing feature
+## 9. Deprecate an existing feature
 
 ```bash
 npm run deprecate-feature -- \
@@ -280,7 +330,7 @@ Use this when a feature should remain in history but no longer be treated as cur
 
 ---
 
-## 9. Change feature readiness status
+## 10. Change feature readiness status
 
 ```bash
 npm run set-feature-status -- \
@@ -300,7 +350,7 @@ Use this when a feature moves between definition, delivery, verification, or dep
 
 ---
 
-## 10. Change capability readiness status
+## 11. Change capability readiness status
 
 ```bash
 npm run set-capability-status -- \
@@ -320,7 +370,7 @@ Use this when a capability moves between shaping, scoping, delivery, or deprecat
 
 ---
 
-## 11. Create a test for one or more acceptance criteria
+## 12. Create a test for one or more acceptance criteria
 
 ```bash
 npm run create-test -- \
@@ -378,6 +428,7 @@ Use:
 - `create-capability`
 - `create-feature`
 - `create-requirement`
+- `change-feature`
 - `change-requirement`
 - `change-acceptance-criterion`
 - `move-feature`
@@ -488,7 +539,23 @@ it("example test", async () => {
 });
 ```
 
-Do not assume rename, deployment, release, or incident events exist unless you add them explicitly. Feature moves, feature deprecation, and capability/feature status changes are in scope.
+Do not assume rename, deployment, release, or incident events exist unless you add them explicitly. Feature description changes, feature moves, feature deprecation, and capability/feature status changes are in scope.
+
+Any event may also carry optional concurrency metadata, which `reconcile-events` uses to detect stale branch proposals:
+
+```yaml
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-027
+        expected_revision: 2
+        expected_last_entity_event_id: EVT-20260601-0030  # optional
+```
+
+Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `verified`, `evolving`, `deprecated`.
+
+Capability statuses: `active`, `proposed`, `shaping`, `scoped`, `partially_delivered`, `delivered`, `evolving`, `deprecated`.
 
 ---
 
@@ -505,6 +572,9 @@ Use `create-feature`.
 
 ### If asked to add more requirements to an existing feature
 Use `create-requirement`.
+
+### If asked to refine an existing feature description
+Use `change-feature`.
 
 ### If asked to refine an existing requirement
 Use `change-requirement`.
@@ -530,6 +600,12 @@ Use `create-test` so the test file is annotated and the test artifact event is r
 ### If asked to inspect what product changes a branch proposes
 Use `branch-delta` relative to the appropriate base branch.
 
+### If asked to plan implementation work for a branch
+Use `derive-work-packages` relative to the appropriate base branch.
+
+### If asked whether a branch is safe to merge
+Use `reconcile-events` relative to the latest base branch (for example `origin/main` after a fetch).
+
 ### If asked to update generated YAML directly
 Do not do that. Add or modify events instead.
 
@@ -546,4 +622,12 @@ A product-model change is not done until:
 2. `npm run rebuild` passes
 3. generated output reflects the intended change
 4. `npm test` passes if tooling was modified
-5. the agent can explain what changed and why
+5. `npm run reconcile-events -- --base main` is clean before merging to `main`
+6. the agent can explain what changed and why
+
+---
+
+## Windows Notes
+
+- **Line endings.** With `core.autocrlf=true`, `npm run rebuild` may make every file under `product-model/` show as modified even though only line endings differ. Check with `git diff --ignore-cr-at-eol --stat`. If that is empty, there is no real change, and `git checkout -- product-model` restores a clean tree.
+- **Test timeouts.** Tests that create temporary Git repositories (`branchDelta`, `reconciliation`, `deriveWorkPackages`) are slow on Windows. `vitest.config.ts` raises the test and hook timeouts to 60 seconds for this reason; do not lower them without checking on Windows.
