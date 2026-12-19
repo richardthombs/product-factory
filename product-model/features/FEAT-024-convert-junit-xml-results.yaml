@@ -2,12 +2,13 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-004
+deprecated_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
 description: Converts JUnit XML reports into test result events, for test frameworks without their own integration.
 id: FEAT-024
-last_event_id: EVT-20261219-0156
+last_event_id: EVT-20261219-0339
 name: Convert JUnit XML results
 requirement_ids:
   - REQ-043
-revision: 3
-status: defining
-status_reason: Specified from the test results design discussion; not yet reviewed.
+revision: 4
+status: deprecated
+status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."

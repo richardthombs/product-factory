@@ -1,0 +1,17 @@
+id: EVT-20261219-0339
+type: FeatureDeprecated
+occurred_at: 2026-12-19T19:20:44.966Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-024
+        expected_revision: 3
+payload:
+  feature_id: FEAT-024
+  reason: "Dropped: each framework gets its own integration so results include
+    running and incomplete tests, per-test timing and run context, rather than a
+    lossy conversion of JUnit XML reports."

@@ -92,9 +92,10 @@ features:
     status: defining
     status_reason: Specified from the test results design discussion; not yet reviewed.
   - capability_id: CAP-004
+    deprecated_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
     feature_id: FEAT-024
-    status: defining
-    status_reason: Specified from the test results design discussion; not yet reviewed.
+    status: deprecated
+    status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
   - capability_id: CAP-004
     feature_id: FEAT-025
     status: implemented

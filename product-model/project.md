@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 51
 - Acceptance Criteria: 128
 - Tests: 121
-- Projected from events: 464
-- Last event: EVT-20261219-0338 @ 2026-12-19T19:18:11.931Z
+- Projected from events: 465
+- Last event: EVT-20261219-0339 @ 2026-12-19T19:20:44.966Z
 
 # Capabilities
 
@@ -441,10 +441,12 @@ Requirements:
     - **AC-089**: Given a marked Rust test that panics, when it runs, then a test_finished event with status failed and the panic message is written.
     - **AC-090**: Given a Rust test marked with two TEST ids, when it runs, then each TEST id gets its own events with the same status and duration.
 
-### FEAT-024 — Convert JUnit XML results (defining)
+### FEAT-024 — Convert JUnit XML results (deprecated)
 
 Converts JUnit XML reports into test result events, for test frameworks without their own integration.
-Status reason: Specified from the test results design discussion; not yet reviewed.
+Status reason: Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports.
+
+Deprecated reason: Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports.
 
 
 Requirements:
