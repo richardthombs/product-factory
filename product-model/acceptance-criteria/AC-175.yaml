@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-175
+last_event_id: EVT-20261219-0518
+requirement_id: REQ-071
+revision: 1
+tests: []
+text: Given the published package, when its licence information is inspected, then the package declares GPL-3.0-or-later for the tool, LGPL-3.0-or-later for the vitest reporter and MIT-0 for the templates and JSON Schema, and includes each licence text.

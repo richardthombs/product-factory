@@ -1,0 +1,18 @@
+id: EVT-20261219-0507
+type: RequirementAdded
+occurred_at: 2026-12-19T21:47:05.588Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-032
+        expected_revision: 1
+payload:
+  requirement_id: REQ-068
+  feature_id: FEAT-032
+  description: The system shall provide product-factory review, which serves the
+    review UI from files built when the package was published, without Vite at
+    runtime.

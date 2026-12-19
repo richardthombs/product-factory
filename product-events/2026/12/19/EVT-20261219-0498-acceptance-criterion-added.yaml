@@ -1,0 +1,18 @@
+id: EVT-20261219-0498
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:00.564Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-065
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-165
+  requirement_id: REQ-065
+  text: Given text between the delimiters that was edited by hand, when init would
+    replace it, then it is left unchanged unless replacement is explicitly
+    requested.

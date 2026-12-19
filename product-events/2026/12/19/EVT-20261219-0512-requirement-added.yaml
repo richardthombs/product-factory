@@ -1,0 +1,18 @@
+id: EVT-20261219-0512
+type: RequirementAdded
+occurred_at: 2026-12-19T21:47:08.994Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 1
+payload:
+  requirement_id: REQ-069
+  feature_id: FEAT-033
+  description: The system shall be published to the public npm registry as
+    @richardthombs/product-factory by a GitHub Actions workflow when a semantic
+    version tag is pushed.

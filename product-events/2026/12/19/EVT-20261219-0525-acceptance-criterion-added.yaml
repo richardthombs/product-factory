@@ -1,0 +1,18 @@
+id: EVT-20261219-0525
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:16.981Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-073
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-179
+  requirement_id: REQ-073
+  text: Given a commit in this repository, when CI validates and rebuilds its
+    product model, then it uses the product-factory command built from that
+    commit.

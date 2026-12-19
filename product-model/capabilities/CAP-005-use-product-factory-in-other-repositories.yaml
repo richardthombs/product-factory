@@ -1,0 +1,17 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables teams to install Product Factory into an existing repository as an npm package and use its commands, review UI and test reporting there.
+feature_ids:
+  - FEAT-029
+  - FEAT-030
+  - FEAT-031
+  - FEAT-032
+  - FEAT-033
+  - FEAT-034
+id: CAP-005
+last_event_id: EVT-20261219-0523
+name: Use Product Factory in other repositories
+revision: 8
+status: shaping
+status_reason: "Proposed: packaging Product Factory as @richardthombs/product-factory on public npm."

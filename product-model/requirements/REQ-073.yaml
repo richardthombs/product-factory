@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-179
+  - AC-180
+description: This repository shall manage its own product model with the product-factory command built from the same commit, the same way other repositories use the package.
+feature_id: FEAT-034
+id: REQ-073
+last_event_id: EVT-20261219-0526
+revision: 3

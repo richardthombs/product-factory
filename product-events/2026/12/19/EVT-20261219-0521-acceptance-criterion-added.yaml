@@ -1,0 +1,17 @@
+id: EVT-20261219-0521
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:15.400Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-072
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-177
+  requirement_id: REQ-072
+  text: Given an event store written by an earlier release, when a later release
+    validates and projects it, then it succeeds without the store being changed.

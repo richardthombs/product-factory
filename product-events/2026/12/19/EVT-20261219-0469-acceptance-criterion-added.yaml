@@ -1,0 +1,18 @@
+id: EVT-20261219-0469
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:46:46.418Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-059
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-147
+  requirement_id: REQ-059
+  text: Given the package is installed in a repository, when product-factory
+    --help is run, then it lists every sub-command, and product-factory
+    --version prints the package version.

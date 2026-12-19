@@ -1,0 +1,18 @@
+id: EVT-20261219-0488
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:46:57.534Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-064
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-157
+  requirement_id: REQ-064
+  text: Given a Git repository without Product Factory, when init is run, then it
+    creates product-events and product-model and adds test-events and
+    branch-delta to .gitignore.

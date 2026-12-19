@@ -1,0 +1,17 @@
+id: EVT-20261219-0497
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:00.564Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-065
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-164
+  requirement_id: REQ-065
+  text: Given delimiters that are incomplete or duplicated, when init is run, then
+    AGENTS.md is not changed and the problem is explained.

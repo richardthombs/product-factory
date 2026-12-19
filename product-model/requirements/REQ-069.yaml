@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-173
+description: The system shall be published to the public npm registry as @richardthombs/product-factory by a GitHub Actions workflow when a semantic version tag is pushed.
+feature_id: FEAT-033
+id: REQ-069
+last_event_id: EVT-20261219-0513
+revision: 2

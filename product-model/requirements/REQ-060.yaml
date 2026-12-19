@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-150
+description: The package shall provide the vitest reporter at @richardthombs/product-factory/vitest.
+feature_id: FEAT-029
+id: REQ-060
+last_event_id: EVT-20261219-0474
+revision: 2

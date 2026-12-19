@@ -1,0 +1,18 @@
+id: EVT-20261219-0506
+type: FeatureAdded
+occurred_at: 2026-12-19T21:47:05.588Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-005
+        expected_revision: 5
+payload:
+  feature_id: FEAT-032
+  capability_id: CAP-005
+  name: Serve the review UI from the package
+  description: Serves the review UI from files built when the package is
+    published, with no development server at runtime.

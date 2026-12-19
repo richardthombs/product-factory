@@ -48,4 +48,15 @@ capabilities:
       - FEAT-028
     status: partially_delivered
     status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
+  - capability_id: CAP-005
+    capability_name: Use Product Factory in other repositories
+    feature_ids:
+      - FEAT-029
+      - FEAT-030
+      - FEAT-031
+      - FEAT-032
+      - FEAT-033
+      - FEAT-034
+    status: shaping
+    status_reason: "Proposed: packaging Product Factory as @richardthombs/product-factory on public npm."
 product_id: PROD-001

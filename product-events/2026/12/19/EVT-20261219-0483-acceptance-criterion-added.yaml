@@ -1,0 +1,18 @@
+id: EVT-20261219-0483
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:46:55.729Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-063
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-154
+  requirement_id: REQ-063
+  text: Given no configuration file, when a command runs, then it uses
+    product-events, product-model, test-events and branch-delta at the
+    repository root.

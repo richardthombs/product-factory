@@ -1,0 +1,18 @@
+id: EVT-20261219-0508
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:05.588Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-068
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-171
+  requirement_id: REQ-068
+  text: Given the package is installed, when product-factory review is run, then
+    the review UI is served on port 5180, or the port given, and Vite is not
+    needed.

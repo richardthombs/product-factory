@@ -1,0 +1,18 @@
+id: EVT-20261219-0468
+type: RequirementAdded
+occurred_at: 2026-12-19T21:46:46.418Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-029
+        expected_revision: 1
+payload:
+  requirement_id: REQ-059
+  feature_id: FEAT-029
+  description: The system shall be distributed as a single npm package,
+    @richardthombs/product-factory, providing one product-factory command with a
+    sub-command for each existing command.

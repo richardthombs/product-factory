@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-161
+  - AC-162
+  - AC-163
+  - AC-164
+  - AC-165
+description: The system shall add Product Factory's agent instructions to AGENTS.md between delimiter comments that name the instructions' version, so later versions can find and replace exactly that block.
+feature_id: FEAT-031
+id: REQ-065
+last_event_id: EVT-20261219-0498
+revision: 6

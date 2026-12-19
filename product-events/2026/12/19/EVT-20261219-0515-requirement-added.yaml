@@ -1,0 +1,18 @@
+id: EVT-20261219-0515
+type: RequirementAdded
+occurred_at: 2026-12-19T21:47:12.082Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 3
+payload:
+  requirement_id: REQ-070
+  feature_id: FEAT-033
+  description: Before publishing, the release workflow shall install the packed
+    package into a temporary repository and use it end to end, publishing
+    nothing if any step fails.

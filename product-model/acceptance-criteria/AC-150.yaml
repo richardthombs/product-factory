@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-150
+last_event_id: EVT-20261219-0474
+requirement_id: REQ-060
+revision: 1
+tests: []
+text: Given another repository whose vitest configuration adds ProductTestReporter from @richardthombs/product-factory/vitest, when its marked tests run, then their results are written to that repository's test-events folder.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0489
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:46:57.534Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-064
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-158
+  requirement_id: REQ-064
+  text: Given a repository where init has already been run, when it is run again,
+    then no existing file is overwritten and nothing is duplicated.

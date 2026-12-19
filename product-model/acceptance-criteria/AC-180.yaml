@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-180
+last_event_id: EVT-20261219-0526
+requirement_id: REQ-073
+revision: 1
+tests: []
+text: Given this repository's AGENTS.md, when it is compared with what init writes, then its Product Factory instructions are the ones init writes, between the same delimiters.

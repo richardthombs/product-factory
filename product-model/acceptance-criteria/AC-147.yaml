@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-147
+last_event_id: EVT-20261219-0469
+requirement_id: REQ-059
+revision: 1
+tests: []
+text: Given the package is installed in a repository, when product-factory --help is run, then it lists every sub-command, and product-factory --version prints the package version.

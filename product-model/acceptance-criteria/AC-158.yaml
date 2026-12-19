@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-158
+last_event_id: EVT-20261219-0489
+requirement_id: REQ-064
+revision: 1
+tests: []
+text: Given a repository where init has already been run, when it is run again, then no existing file is overwritten and nothing is duplicated.

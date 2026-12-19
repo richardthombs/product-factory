@@ -1,0 +1,16 @@
+id: EVT-20261219-0510
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T21:47:07.230Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-032
+        expected_revision: 2
+payload:
+  feature_id: FEAT-032
+  status: defining
+  reason: Specified for packaging Product Factory; not yet reviewed.

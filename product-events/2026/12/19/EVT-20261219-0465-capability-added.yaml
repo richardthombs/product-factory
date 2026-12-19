@@ -1,0 +1,12 @@
+id: EVT-20261219-0465
+type: CapabilityAdded
+occurred_at: 2026-12-19T21:46:43.237Z
+actor:
+  type: agent
+  id: capability_modeller
+payload:
+  capability_id: CAP-005
+  name: Use Product Factory in other repositories
+  description: Enables teams to install Product Factory into an existing
+    repository as an npm package and use its commands, review UI and test
+    reporting there.

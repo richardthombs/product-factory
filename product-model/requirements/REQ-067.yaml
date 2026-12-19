@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-169
+  - AC-170
+description: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
+feature_id: FEAT-031
+id: REQ-067
+last_event_id: EVT-20261219-0505
+revision: 3

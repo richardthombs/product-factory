@@ -1,0 +1,17 @@
+id: EVT-20261219-0519
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:13.612Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-071
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-176
+  requirement_id: REQ-071
+  text: Given a file that init writes into a repository, when it is inspected,
+    then it states that it is licensed MIT-0.

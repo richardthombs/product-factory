@@ -1,0 +1,18 @@
+id: EVT-20261219-0502
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:02.224Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-066
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-168
+  requirement_id: REQ-066
+  text: Given an existing pre-push hook or workflow file of the same name, when
+    init is run, then it is not overwritten and init explains how to add the
+    checks to it.

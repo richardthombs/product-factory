@@ -1,0 +1,18 @@
+id: EVT-20261219-0482
+type: RequirementAdded
+occurred_at: 2026-12-19T21:46:55.729Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-030
+        expected_revision: 3
+payload:
+  requirement_id: REQ-063
+  feature_id: FEAT-030
+  description: The system shall read an optional configuration file that sets the
+    locations of the product events, product model, test events and branch-delta
+    folders, defaulting to the standard layout.

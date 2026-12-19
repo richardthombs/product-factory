@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-154
+  - AC-155
+  - AC-156
+description: The system shall read an optional configuration file that sets the locations of the product events, product model, test events and branch-delta folders, defaulting to the standard layout.
+feature_id: FEAT-030
+id: REQ-063
+last_event_id: EVT-20261219-0485
+revision: 4

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-163
+last_event_id: EVT-20261219-0496
+requirement_id: REQ-065
+revision: 1
+tests: []
+text: Given an AGENTS.md containing an older version of the instructions, when init is run, then only the text between the delimiters is replaced.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-151
+last_event_id: EVT-20261219-0476
+requirement_id: REQ-061
+revision: 1
+tests: []
+text: Given the packed package, when its contents are listed, then it contains compiled code, the built review UI, schemas and templates, and no tests, unneeded sources, or this repository's product events or product model.

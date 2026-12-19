@@ -1,0 +1,17 @@
+id: EVT-20261219-0503
+type: RequirementAdded
+occurred_at: 2026-12-19T21:47:03.996Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-031
+        expected_revision: 5
+payload:
+  requirement_id: REQ-067
+  feature_id: FEAT-031
+  description: The system shall pin the Product Factory version used by each
+    repository, so every clone, hook and CI run uses the same version.

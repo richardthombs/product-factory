@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-177
+  - AC-178
+description: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
+feature_id: FEAT-033
+id: REQ-072
+last_event_id: EVT-20261219-0522
+revision: 3

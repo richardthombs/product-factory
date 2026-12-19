@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-153
+last_event_id: EVT-20261219-0480
+requirement_id: REQ-062
+revision: 1
+tests: []
+text: Given a repository using Product Factory, when any command is run from a subfolder, then it reads and writes the same folders as when run from the repository root.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-177
+last_event_id: EVT-20261219-0521
+requirement_id: REQ-072
+revision: 1
+tests: []
+text: Given an event store written by an earlier release, when a later release validates and projects it, then it succeeds without the store being changed.

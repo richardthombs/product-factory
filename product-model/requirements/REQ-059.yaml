@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-147
+  - AC-148
+  - AC-149
+description: The system shall be distributed as a single npm package, @richardthombs/product-factory, providing one product-factory command with a sub-command for each existing command.
+feature_id: FEAT-029
+id: REQ-059
+last_event_id: EVT-20261219-0471
+revision: 4

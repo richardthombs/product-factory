@@ -1,0 +1,17 @@
+id: EVT-20261219-0485
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:46:55.729Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-063
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-156
+  requirement_id: REQ-063
+  text: Given an invalid configuration file, when a command runs, then it stops
+    with an error naming the problem and writes nothing.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0509
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:05.588Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-068
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-172
+  requirement_id: REQ-068
+  text: Given the review UI is open, when its page loads and refreshes, then it
+    makes no requests to anywhere but the local server.

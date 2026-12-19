@@ -1,0 +1,18 @@
+id: EVT-20261219-0526
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:16.981Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-073
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-180
+  requirement_id: REQ-073
+  text: Given this repository's AGENTS.md, when it is compared with what init
+    writes, then its Product Factory instructions are the ones init writes,
+    between the same delimiters.

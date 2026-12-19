@@ -1,0 +1,17 @@
+id: EVT-20261219-0496
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:00.564Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-065
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-163
+  requirement_id: REQ-065
+  text: Given an AGENTS.md containing an older version of the instructions, when
+    init is run, then only the text between the delimiters is replaced.

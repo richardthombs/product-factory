@@ -1,0 +1,17 @@
+id: EVT-20261219-0473
+type: RequirementAdded
+occurred_at: 2026-12-19T21:46:49.376Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-029
+        expected_revision: 3
+payload:
+  requirement_id: REQ-060
+  feature_id: FEAT-029
+  description: The package shall provide the vitest reporter at
+    @richardthombs/product-factory/vitest.

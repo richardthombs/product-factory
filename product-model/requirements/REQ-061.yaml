@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-151
+  - AC-152
+description: The package shall declare the Node versions it supports and contain only the files needed to run it.
+feature_id: FEAT-029
+id: REQ-061
+last_event_id: EVT-20261219-0477
+revision: 3

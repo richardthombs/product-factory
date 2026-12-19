@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-153
+description: The system shall find the repository root by walking up from the current folder to the nearest folder containing a Product Factory configuration file, a product-events folder or .git, so commands can be run from any subfolder.
+feature_id: FEAT-030
+id: REQ-062
+last_event_id: EVT-20261219-0480
+revision: 2

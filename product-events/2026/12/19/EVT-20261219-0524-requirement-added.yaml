@@ -1,0 +1,18 @@
+id: EVT-20261219-0524
+type: RequirementAdded
+occurred_at: 2026-12-19T21:47:16.981Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-034
+        expected_revision: 1
+payload:
+  requirement_id: REQ-073
+  feature_id: FEAT-034
+  description: This repository shall manage its own product model with the
+    product-factory command built from the same commit, the same way other
+    repositories use the package.

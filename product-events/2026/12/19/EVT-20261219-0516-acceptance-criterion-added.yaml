@@ -1,0 +1,19 @@
+id: EVT-20261219-0516
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:12.082Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-070
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-174
+  requirement_id: REQ-070
+  text: Given a packed package, when the release workflow runs, then it installs
+    it into a new temporary Git repository and runs init, records a product and
+    a capability, rebuilds, runs test-results and starts and stops the review
+    UI, all successfully, before publishing.

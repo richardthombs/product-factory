@@ -1,0 +1,19 @@
+id: EVT-20261219-0474
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:46:49.376Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-060
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-150
+  requirement_id: REQ-060
+  text: Given another repository whose vitest configuration adds
+    ProductTestReporter from @richardthombs/product-factory/vitest, when its
+    marked tests run, then their results are written to that repository's
+    test-events folder.

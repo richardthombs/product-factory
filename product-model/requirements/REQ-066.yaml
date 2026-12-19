@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-166
+  - AC-167
+  - AC-168
+description: The system shall install a pre-push Git hook and a GitHub Actions workflow that validate the product events, rebuild the product model, check it is up to date and reconcile against the target branch.
+feature_id: FEAT-031
+id: REQ-066
+last_event_id: EVT-20261219-0502
+revision: 4

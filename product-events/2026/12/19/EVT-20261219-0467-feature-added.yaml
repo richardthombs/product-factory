@@ -1,0 +1,19 @@
+id: EVT-20261219-0467
+type: FeatureAdded
+occurred_at: 2026-12-19T21:46:46.418Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-005
+        expected_revision: 2
+payload:
+  feature_id: FEAT-029
+  capability_id: CAP-005
+  name: Package the tooling as an npm package
+  description: Publishes the command line, review UI and test reporting as one npm
+    package, @richardthombs/product-factory, providing a single product-factory
+    command.

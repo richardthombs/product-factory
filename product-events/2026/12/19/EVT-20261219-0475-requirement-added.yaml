@@ -1,0 +1,17 @@
+id: EVT-20261219-0475
+type: RequirementAdded
+occurred_at: 2026-12-19T21:46:50.890Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-029
+        expected_revision: 4
+payload:
+  requirement_id: REQ-061
+  feature_id: FEAT-029
+  description: The package shall declare the Node versions it supports and contain
+    only the files needed to run it.

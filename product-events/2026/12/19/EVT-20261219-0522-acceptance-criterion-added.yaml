@@ -1,0 +1,18 @@
+id: EVT-20261219-0522
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T21:47:15.400Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-072
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-178
+  requirement_id: REQ-072
+  text: Given an event store containing an event type or schema version that the
+    installed release does not know, when any command runs, then it stops with a
+    message naming what it does not recognise and suggesting an upgrade.

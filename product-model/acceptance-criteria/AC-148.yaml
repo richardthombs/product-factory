@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-148
+last_event_id: EVT-20261219-0470
+requirement_id: REQ-059
+revision: 1
+tests: []
+text: Given the package is installed, when any sub-command runs, then it runs compiled JavaScript and needs neither TypeScript nor tsx.

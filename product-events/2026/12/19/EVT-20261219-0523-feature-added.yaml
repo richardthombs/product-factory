@@ -1,0 +1,18 @@
+id: EVT-20261219-0523
+type: FeatureAdded
+occurred_at: 2026-12-19T21:47:16.981Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-005
+        expected_revision: 7
+payload:
+  feature_id: FEAT-034
+  capability_id: CAP-005
+  name: Use the packaged tooling in this repository
+  description: Makes this repository manage its own product model with the built
+    package, the same way other repositories do.

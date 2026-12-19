@@ -1,0 +1,17 @@
+id: EVT-20261219-0520
+type: RequirementAdded
+occurred_at: 2026-12-19T21:47:15.400Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 5
+payload:
+  requirement_id: REQ-072
+  feature_id: FEAT-033
+  description: Each release shall read every event store written by earlier
+    releases, and refuse to work with events it does not understand.

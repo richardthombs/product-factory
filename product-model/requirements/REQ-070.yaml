@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-174
+description: Before publishing, the release workflow shall install the packed package into a temporary repository and use it end to end, publishing nothing if any step fails.
+feature_id: FEAT-033
+id: REQ-070
+last_event_id: EVT-20261219-0516
+revision: 2
