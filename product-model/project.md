@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 4
-- Features: 27
-- Requirements: 50
-- Acceptance Criteria: 123
+- Features: 28
+- Requirements: 51
+- Acceptance Criteria: 128
 - Tests: 121
-- Projected from events: 456
-- Last event: EVT-20261219-0330 @ 2026-12-19T19:13:55.084Z
+- Projected from events: 464
+- Last event: EVT-20261219-0338 @ 2026-12-19T19:18:11.931Z
 
 # Capabilities
 
@@ -500,3 +500,19 @@ Requirements:
 - **REQ-047**: The system shall compact old test run files without changing the projected results.
   - Acceptance criteria:
     - **AC-109**: Given test run files older than a chosen age, when compaction is run, then they are replaced by a compacted file and the projected results are identical before and after.
+
+### FEAT-028 — Report NUnit results (defining)
+
+Lets a C# NUnit test be marked with a TEST id attribute and reports its result as test result events.
+Status reason: Specified alongside the xUnit integration; not yet reviewed.
+
+
+Requirements:
+
+- **REQ-051**: The system shall provide an NUnit integration that writes test result events for tests marked with one or more ProductTest attributes.
+  - Acceptance criteria:
+    - **AC-124**: Given an NUnit test with a [ProductTest("TEST-nnn")] attribute, when it runs, then test_started and test_finished events are written for that TEST id, including a failure message when it fails.
+    - **AC-125**: Given an NUnit test with two ProductTest attributes, when it runs, then each TEST id gets its own events with the same status and duration.
+    - **AC-126**: Given an NUnit test with several [TestCase] parameter sets and one ProductTest attribute, when it runs, then each case writes its own test_finished event for that TEST id.
+    - **AC-127**: Given an NUnit test with a [Retry] attribute that passes only after failing, when it runs, then its test_finished event has status passed and is flagged flaky.
+    - **AC-128**: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.

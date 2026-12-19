@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-124
+  - AC-125
+  - AC-126
+  - AC-127
+  - AC-128
+description: The system shall provide an NUnit integration that writes test result events for tests marked with one or more ProductTest attributes.
+feature_id: FEAT-028
+id: REQ-051
+last_event_id: EVT-20261219-0337
+revision: 6

@@ -776,9 +776,32 @@ capabilities:
             requirement_id: REQ-047
         status: deprecated
         status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
+      - feature_id: FEAT-028
+        feature_name: Report NUnit results
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-124
+                tests: []
+                text: Given an NUnit test with a [ProductTest("TEST-nnn")] attribute, when it runs, then test_started and test_finished events are written for that TEST id, including a failure message when it fails.
+              - acceptance_criterion_id: AC-125
+                tests: []
+                text: Given an NUnit test with two ProductTest attributes, when it runs, then each TEST id gets its own events with the same status and duration.
+              - acceptance_criterion_id: AC-126
+                tests: []
+                text: Given an NUnit test with several [TestCase] parameter sets and one ProductTest attribute, when it runs, then each case writes its own test_finished event for that TEST id.
+              - acceptance_criterion_id: AC-127
+                tests: []
+                text: Given an NUnit test with a [Retry] attribute that passes only after failing, when it runs, then its test_finished event has status passed and is flagged flaky.
+              - acceptance_criterion_id: AC-128
+                tests: []
+                text: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.
+            description: The system shall provide an NUnit integration that writes test result events for tests marked with one or more ProductTest attributes.
+            requirement_id: REQ-051
+        status: defining
+        status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 456
-  last_event_id: EVT-20261219-0330
-  last_occurred_at: 2026-12-19T19:13:55.084Z
+  event_count: 464
+  last_event_id: EVT-20261219-0338
+  last_occurred_at: 2026-12-19T19:18:11.931Z
   test_count: 121

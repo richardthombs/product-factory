@@ -1,0 +1,18 @@
+id: EVT-20261219-0333
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:18:10.461Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-051
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-124
+  requirement_id: REQ-051
+  text: Given an NUnit test with a [ProductTest("TEST-nnn")] attribute, when it
+    runs, then test_started and test_finished events are written for that TEST
+    id, including a failure message when it fails.

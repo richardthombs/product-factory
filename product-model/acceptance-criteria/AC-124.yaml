@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-124
+last_event_id: EVT-20261219-0333
+requirement_id: REQ-051
+revision: 1
+tests: []
+text: Given an NUnit test with a [ProductTest("TEST-nnn")] attribute, when it runs, then test_started and test_finished events are written for that TEST id, including a failure message when it fails.

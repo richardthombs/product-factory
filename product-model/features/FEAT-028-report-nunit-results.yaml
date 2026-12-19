@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Lets a C# NUnit test be marked with a TEST id attribute and reports its result as test result events.
+id: FEAT-028
+last_event_id: EVT-20261219-0338
+name: Report NUnit results
+requirement_ids:
+  - REQ-051
+revision: 3
+status: defining
+status_reason: Specified alongside the xUnit integration; not yet reviewed.

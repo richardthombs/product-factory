@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-128
+last_event_id: EVT-20261219-0337
+requirement_id: REQ-051
+revision: 1
+tests: []
+text: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.

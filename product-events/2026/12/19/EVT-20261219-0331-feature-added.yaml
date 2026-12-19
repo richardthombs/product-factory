@@ -1,0 +1,18 @@
+id: EVT-20261219-0331
+type: FeatureAdded
+occurred_at: 2026-12-19T19:18:10.461Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 10
+payload:
+  feature_id: FEAT-028
+  capability_id: CAP-004
+  name: Report NUnit results
+  description: Lets a C# NUnit test be marked with a TEST id attribute and reports
+    its result as test result events.

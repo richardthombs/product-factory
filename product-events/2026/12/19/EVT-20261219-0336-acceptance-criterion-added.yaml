@@ -1,0 +1,18 @@
+id: EVT-20261219-0336
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:18:10.461Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-051
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-127
+  requirement_id: REQ-051
+  text: Given an NUnit test with a [Retry] attribute that passes only after
+    failing, when it runs, then its test_finished event has status passed and is
+    flagged flaky.

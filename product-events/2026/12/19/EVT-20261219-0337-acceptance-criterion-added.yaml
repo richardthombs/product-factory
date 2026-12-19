@@ -1,0 +1,18 @@
+id: EVT-20261219-0337
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T19:18:10.461Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-051
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-128
+  requirement_id: REQ-051
+  text: Given an NUnit test with an [Ignore] attribute and a ProductTest
+    attribute, when the tests run, then a test_finished event with status
+    skipped is written for its TEST id.

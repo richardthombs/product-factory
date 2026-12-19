@@ -108,5 +108,9 @@ features:
     feature_id: FEAT-027
     status: implemented
     status_reason: The review UI shows each test's last result with its age in time and commits, branch, uncommitted-changes, stale, flaky, skipped, incomplete and running labels, acceptance criterion verification, requirement and feature counts, orphan results and setup instructions.
+  - capability_id: CAP-004
+    feature_id: FEAT-028
+    status: defining
+    status_reason: Specified alongside the xUnit integration; not yet reviewed.
 implementation_ready_features: []
 product_id: PROD-001

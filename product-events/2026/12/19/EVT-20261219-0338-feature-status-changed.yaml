@@ -1,0 +1,16 @@
+id: EVT-20261219-0338
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T19:18:11.931Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-028
+        expected_revision: 2
+payload:
+  feature_id: FEAT-028
+  status: defining
+  reason: Specified alongside the xUnit integration; not yet reviewed.
