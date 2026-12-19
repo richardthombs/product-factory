@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 58
 - Acceptance Criteria: 146
 - Tests: 140
-- Projected from events: 572
-- Last event: EVT-20261219-0446 @ 2026-12-19T21:03:04.769Z
+- Projected from events: 585
+- Last event: EVT-20261219-0459 @ 2026-12-19T21:08:26.534Z
 
 # Capabilities
 
@@ -22,9 +22,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 Enables users to define and extend the core structure of the product model.
 
-### FEAT-001 — Create initial product
+### FEAT-001 — Create initial product (implemented)
 
 Creates the first product record in an empty event store.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -32,9 +34,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-001**: Given an empty event store, when the create-product command is run, then a ProductCreated event is written and the product model is rebuilt. `TEST-001`.
 
-### FEAT-002 — Create capability
+### FEAT-002 — Create capability (implemented)
 
 Adds a new capability to an existing product model.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -42,9 +46,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-002**: Given an existing product model, when the create-capability command is run, then a CapabilityAdded event is written and the product model is rebuilt. `TEST-002`.
 
-### FEAT-003 — Create feature with requirements and acceptance criteria
+### FEAT-003 — Create feature with requirements and acceptance criteria (implemented)
 
 Adds a feature, requirement, and one or more acceptance criteria under an existing capability.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -53,9 +59,11 @@ Requirements:
     - **AC-003**: Given an existing capability, when the create-feature command is run with one acceptance criterion, then the system writes FeatureAdded, RequirementAdded, and AcceptanceCriterionAdded events and rebuilds the model. `TEST-003`.
     - **AC-004**: Given an existing capability, when the create-feature command is run with multiple acceptance criterion texts, then the system creates one acceptance criterion event for each text. `TEST-004`.
 
-### FEAT-008 — Create requirement
+### FEAT-008 — Create requirement (implemented)
 
 Adds a requirement and one or more acceptance criteria to an existing feature.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -64,9 +72,11 @@ Requirements:
     - **AC-010**: Given an existing feature, when the create-requirement helper is run, then the system writes a RequirementAdded event and one AcceptanceCriterionAdded event per acceptance criterion and rebuilds the model. `TEST-010`.
     - **AC-011**: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria. `TEST-011`.
 
-### FEAT-009 — Change existing requirements and acceptance criteria
+### FEAT-009 — Change existing requirements and acceptance criteria (implemented)
 
 Updates existing requirement and acceptance criterion definitions incrementally as the product evolves.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -75,9 +85,11 @@ Requirements:
     - **AC-012**: Given an existing requirement, when the change-requirement helper is run with a new description, then the system records a RequirementChanged event and projects the updated requirement description. `TEST-013`.
     - **AC-013**: Given an existing acceptance criterion, when the change-acceptance-criterion helper is run with new text, then the system records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text. `TEST-014`.
 
-### FEAT-010 — Reshape feature structure
+### FEAT-010 — Reshape feature structure (implemented)
 
 Moves and deprecates existing features while preserving append-only product history.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -104,9 +116,11 @@ Requirements:
     - **AC-129**: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written. `TEST-122`.
     - **AC-130**: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported. `TEST-123`.
 
-### FEAT-014 — Change existing feature descriptions
+### FEAT-014 — Change existing feature descriptions (implemented)
 
 Updates existing feature descriptions incrementally as the product evolves.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -118,9 +132,11 @@ Requirements:
 
 Enables users to validate product events and regenerate the current-state product model.
 
-### FEAT-004 — Validate product events
+### FEAT-004 — Validate product events (implemented)
 
 Validates the product event stream against schemas and repository rules.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -133,9 +149,11 @@ Requirements:
     - **AC-032**: Given concurrency preconditions that reference existing entities and prior events affecting those same entities, when validate-events is run, then the event stream is accepted as valid structured concurrency metadata. `TEST-036`.
     - **AC-033**: Given concurrency preconditions that reference missing entities or last-event ids that did not affect the referenced entity, when validate-events is run, then it reports validation errors. `TEST-037`.
 
-### FEAT-005 — Project current-state product model
+### FEAT-005 — Project current-state product model (implemented)
 
 Projects accepted product events into generated YAML that represents the current product state.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -147,9 +165,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-034**: Given accepted events affecting capabilities, features, requirements, acceptance criteria, or tests, when project-model is run, then the projected model includes deterministic derived revision metadata for those entities. `TEST-030`.
 
-### FEAT-006 — Rebuild product model
+### FEAT-006 — Rebuild product model (implemented)
 
 Validates events and regenerates the product model in one command.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -180,9 +200,11 @@ Requirements:
     - **AC-071**: Given a TestCreated event whose recorded file or test name has since been renamed or removed, when validate-events is run, then no error is reported for it. `TEST-074`.
     - **AC-072**: Given a TestCreated event recorded before scenario descriptions existed, with a file path and test name but no description, when validate-events is run, then it is accepted. `TEST-075`.
 
-### FEAT-012 — Report branch delta
+### FEAT-012 — Report branch delta (implemented)
 
 Reports the net product delta between a working branch and a base branch.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -201,9 +223,11 @@ Requirements:
     - **AC-022**: Given net changed entities in the branch delta, when the branch-delta helper is run, then it reports the impacted capabilities, features, requirements, acceptance criteria, and tests related to those changes. `TEST-023`, `TEST-024`.
     - **AC-023**: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels. `TEST-025`, `TEST-026`.
 
-### FEAT-013 — Derive work packages from branch delta
+### FEAT-013 — Derive work packages from branch delta (implemented)
 
 Derives deterministic implementation work packages from the net branch-delta report.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 
@@ -212,9 +236,11 @@ Requirements:
     - **AC-024**: Given a net branch delta with changed entities under one feature, when the derive-work-packages helper is run, then it emits a work-package proposal that groups that net changed scope under that feature. `TEST-027`.
     - **AC-025**: Given a net branch delta with changed entities, when the derive-work-packages helper is run, then each derived work package includes its scoped capability, feature, requirement, acceptance-criterion, and test ids together with rationale and dependency information for that net changed scope. `TEST-028`.
 
-### FEAT-015 — Reconcile branch-only events
+### FEAT-015 — Reconcile branch-only events (implemented)
 
 Replays branch-only product events against the latest accepted entity state and reports stale or conflicting proposals before merge.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
 
 Requirements:
 

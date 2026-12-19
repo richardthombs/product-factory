@@ -1,0 +1,17 @@
+id: EVT-20261219-0449
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T21:08:11.158Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-003
+        expected_revision: 2
+payload:
+  feature_id: FEAT-003
+  status: implemented
+  reason: Built and covered by passing test scenarios; recorded as implemented now
+    that test status is shown separately.

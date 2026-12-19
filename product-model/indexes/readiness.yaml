@@ -15,51 +15,64 @@ capabilities:
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-002
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-003
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     feature_id: FEAT-004
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     feature_id: FEAT-005
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     feature_id: FEAT-006
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     feature_id: FEAT-007
     status: implemented
     status_reason: Tests are scenarios with descriptions; create-test and change-test never touch source code, and validation no longer checks test source.
   - capability_id: CAP-001
     feature_id: FEAT-008
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-009
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-010
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-011
     status: implemented
     status_reason: Verified is derived from test results instead of being recorded.
   - capability_id: CAP-002
     feature_id: FEAT-012
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     feature_id: FEAT-013
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-014
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     feature_id: FEAT-015
-    status: active
+    status: implemented
+    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-003
     feature_id: FEAT-016
     status: implemented

@@ -15,7 +15,8 @@ capabilities:
                 text: Given an empty event store, when the create-product command is run, then a ProductCreated event is written and the product model is rebuilt.
             description: The system shall create an initial product record when the event store is empty.
             requirement_id: REQ-001
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-002
         feature_name: Create capability
         requirements:
@@ -26,7 +27,8 @@ capabilities:
                 text: Given an existing product model, when the create-capability command is run, then a CapabilityAdded event is written and the product model is rebuilt.
             description: The system shall create a capability under an existing product model.
             requirement_id: REQ-002
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-003
         feature_name: Create feature with requirements and acceptance criteria
         requirements:
@@ -41,7 +43,8 @@ capabilities:
                 text: Given an existing capability, when the create-feature command is run with multiple acceptance criterion texts, then the system creates one acceptance criterion event for each text.
             description: The system shall create a feature, a linked requirement, and one or more linked acceptance criteria for an existing capability.
             requirement_id: REQ-003
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-008
         feature_name: Create requirement
         requirements:
@@ -56,7 +59,8 @@ capabilities:
                 text: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria.
             description: The system shall create a requirement under an existing feature and attach one or more acceptance criteria to it.
             requirement_id: REQ-008
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-009
         feature_name: Change existing requirements and acceptance criteria
         requirements:
@@ -71,7 +75,8 @@ capabilities:
                 text: Given an existing acceptance criterion, when the change-acceptance-criterion helper is run with new text, then the system records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text.
             description: The system shall provide helpers to change existing requirements and acceptance criteria without rewriting accepted history.
             requirement_id: REQ-009
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-010
         feature_name: Reshape feature structure
         requirements:
@@ -86,7 +91,8 @@ capabilities:
                 text: Given an existing feature, when the deprecate-feature helper is run with a reason, then the system records a FeatureDeprecated event and projects the feature as deprecated with its deprecation reason.
             description: The system shall support moving an existing feature to another capability and deprecating an existing feature without deleting its history.
             requirement_id: REQ-010
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-011
         feature_name: Track capability and feature readiness
         requirements:
@@ -124,7 +130,8 @@ capabilities:
                 text: Given an existing feature, when the change-feature helper is run with a new description, then the system records a FeatureChanged event and projects the updated feature description.
             description: The system shall provide a helper to change an existing feature description without rewriting accepted history.
             requirement_id: REQ-016
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-002
     capability_name: Validate and project product model
     features:
@@ -149,7 +156,8 @@ capabilities:
                 text: Given concurrency preconditions that reference missing entities or last-event ids that did not affect the referenced entity, when validate-events is run, then it reports validation errors.
             description: The system shall validate optional concurrency metadata for product events, including entity-specific revision and last-entity-event preconditions.
             requirement_id: REQ-019
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-005
         feature_name: Project current-state product model
         requirements:
@@ -168,7 +176,8 @@ capabilities:
                 text: Given accepted events affecting capabilities, features, requirements, acceptance criteria, or tests, when project-model is run, then the projected model includes deterministic derived revision metadata for those entities.
             description: The system shall derive deterministic entity revisions and last affecting event ids during replay and projection for accepted entities.
             requirement_id: REQ-020
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-006
         feature_name: Rebuild product model
         requirements:
@@ -179,7 +188,8 @@ capabilities:
                 text: Given a valid event stream, when rebuild is run, then the system validates events and regenerates the product model successfully.
             description: The system shall provide a rebuild command that validates events and regenerates the product model.
             requirement_id: REQ-006
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-007
         feature_name: Create tests for acceptance criteria
         requirements:
@@ -257,7 +267,8 @@ capabilities:
                 text: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels.
             description: The system shall report impacted product entities and write standard branch-delta artifacts for the current branch based on the net branch delta.
             requirement_id: REQ-014
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-013
         feature_name: Derive work packages from branch delta
         requirements:
@@ -272,7 +283,8 @@ capabilities:
                 text: Given a net branch delta with changed entities, when the derive-work-packages helper is run, then each derived work package includes its scoped capability, feature, requirement, acceptance-criterion, and test ids together with rationale and dependency information for that net changed scope.
             description: The system shall derive deterministic work-package proposals from the net branch delta by grouping net changed scope into coherent implementation slices.
             requirement_id: REQ-015
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-015
         feature_name: Reconcile branch-only events
         requirements:
@@ -311,7 +323,8 @@ capabilities:
                 text: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event.
             description: The system shall reconcile a branch by replaying every accepted base-branch event first and then applying the branch-only events, in replay order, on top of that state.
             requirement_id: REQ-034
-        status: active
+        status: implemented
+        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-019
         feature_name: Order product events deterministically
         requirements:
@@ -897,7 +910,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 572
-  last_event_id: EVT-20261219-0446
-  last_occurred_at: 2026-12-19T21:03:04.769Z
+  event_count: 585
+  last_event_id: EVT-20261219-0459
+  last_occurred_at: 2026-12-19T21:08:26.534Z
   test_count: 140

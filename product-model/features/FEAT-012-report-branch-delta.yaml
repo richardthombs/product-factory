@@ -4,11 +4,12 @@
 capability_id: CAP-002
 description: Reports the net product delta between a working branch and a base branch.
 id: FEAT-012
-last_event_id: EVT-20260601-0010
+last_event_id: EVT-20261219-0456
 name: Report branch delta
 requirement_ids:
   - REQ-012
   - REQ-013
   - REQ-014
-revision: 5
-status: active
+revision: 6
+status: implemented
+status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.

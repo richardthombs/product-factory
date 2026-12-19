@@ -4,11 +4,12 @@
 capability_id: CAP-002
 description: Replays branch-only product events against the latest accepted entity state and reports stale or conflicting proposals before merge.
 id: FEAT-015
-last_event_id: EVT-20261219-0093
+last_event_id: EVT-20261219-0459
 name: Reconcile branch-only events
 requirement_ids:
   - REQ-017
   - REQ-018
   - REQ-034
-revision: 4
-status: active
+revision: 5
+status: implemented
+status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.

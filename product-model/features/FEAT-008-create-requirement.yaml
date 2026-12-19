@@ -4,9 +4,10 @@
 capability_id: CAP-001
 description: Adds a requirement and one or more acceptance criteria to an existing feature.
 id: FEAT-008
-last_event_id: EVT-20260531-0037
+last_event_id: EVT-20261219-0453
 name: Create requirement
 requirement_ids:
   - REQ-008
-revision: 2
-status: active
+revision: 3
+status: implemented
+status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.

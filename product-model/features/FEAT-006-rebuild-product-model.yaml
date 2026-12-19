@@ -4,9 +4,10 @@
 capability_id: CAP-002
 description: Validates events and regenerates the product model in one command.
 id: FEAT-006
-last_event_id: EVT-20260531-0021
+last_event_id: EVT-20261219-0452
 name: Rebuild product model
 requirement_ids:
   - REQ-006
-revision: 2
-status: active
+revision: 3
+status: implemented
+status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.

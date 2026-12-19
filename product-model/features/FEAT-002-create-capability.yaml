@@ -4,9 +4,10 @@
 capability_id: CAP-001
 description: Adds a new capability to an existing product model.
 id: FEAT-002
-last_event_id: EVT-20260531-0007
+last_event_id: EVT-20261219-0448
 name: Create capability
 requirement_ids:
   - REQ-002
-revision: 2
-status: active
+revision: 3
+status: implemented
+status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
