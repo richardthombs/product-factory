@@ -1,0 +1,17 @@
+id: EVT-20261219-0567
+type: TestCreated
+occurred_at: 2026-12-19T21:58:58.928Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-172
+        expected_revision: 2
+payload:
+  test_id: TEST-180
+  acceptance_criterion_id: AC-172
+  description: Open the review UI from the packaged server in a headless browser,
+    then reload it; every request goes to the local server's origin.

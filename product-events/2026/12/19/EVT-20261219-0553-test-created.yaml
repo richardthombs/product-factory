@@ -1,0 +1,19 @@
+id: EVT-20261219-0553
+type: TestCreated
+occurred_at: 2026-12-19T21:58:35.197Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-163
+        expected_revision: 1
+payload:
+  test_id: TEST-166
+  acceptance_criterion_id: AC-163
+  description: Run init in a repository whose AGENTS.md has text above and below
+    an older version of the instructions block; only the text between the
+    delimiters is replaced with the current version, and the text around it is
+    byte-for-byte unchanged.

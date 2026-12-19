@@ -1,0 +1,20 @@
+id: EVT-20261219-0535
+type: TestCreated
+occurred_at: 2026-12-19T21:58:06.021Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-150
+        expected_revision: 1
+payload:
+  test_id: TEST-148
+  acceptance_criterion_id: AC-150
+  description: In a temporary repository with the package installed, add
+    ProductTestReporter from @richardthombs/product-factory/vitest to the vitest
+    reporters and run a test named with [TEST-001]; a run file with a passed
+    result for TEST-001 appears in that repository's test-events folder, and
+    nothing is written inside node_modules.

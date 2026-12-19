@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-151
+description: List the contents of the packed package; it includes the compiled code, the built review UI, the JSON Schemas, the init templates and the licence texts.
+id: TEST-149
+last_event_id: EVT-20261219-0536
+revision: 1

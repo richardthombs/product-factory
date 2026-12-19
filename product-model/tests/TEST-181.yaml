@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-173
+description: Run the release workflow's version check with tag v1.2.3 and package version 1.2.3; it passes and the publish step is reached in dry-run mode.
+id: TEST-181
+last_event_id: EVT-20261219-0568
+revision: 1

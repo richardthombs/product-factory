@@ -1,0 +1,18 @@
+id: EVT-20261219-0571
+type: TestCreated
+occurred_at: 2026-12-19T21:59:05.439Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-174
+        expected_revision: 2
+payload:
+  test_id: TEST-184
+  acceptance_criterion_id: AC-174
+  description: Run the release smoke test against a package with its built review
+    UI removed; it exits non-zero, and the release workflow's publish step
+    depends on the smoke test step.

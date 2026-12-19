@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-168
-last_event_id: EVT-20261219-0502
+last_event_id: EVT-20261219-0561
 requirement_id: REQ-066
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-173
+  - TEST-174
 text: Given an existing pre-push hook or workflow file of the same name, when init is run, then it is not overwritten and init explains how to add the checks to it.

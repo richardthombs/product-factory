@@ -1,0 +1,19 @@
+id: EVT-20261219-0572
+type: TestCreated
+occurred_at: 2026-12-19T21:59:07.158Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-175
+        expected_revision: 1
+payload:
+  test_id: TEST-185
+  acceptance_criterion_id: AC-175
+  description: Inspect the packed package; its license field declares
+    GPL-3.0-or-later, LGPL-3.0-or-later and MIT-0, it includes the full text of
+    each licence, the vitest reporter files state LGPL-3.0-or-later, and the
+    JSON Schemas and templates state MIT-0.

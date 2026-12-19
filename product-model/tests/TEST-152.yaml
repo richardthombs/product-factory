@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-153
+description: In two identical temporary repositories, run create-capability from the root of one and from a nested subfolder of the other; both produce identical product-events and product-model folders, and nothing is created inside the subfolder.
+id: TEST-152
+last_event_id: EVT-20261219-0539
+revision: 1

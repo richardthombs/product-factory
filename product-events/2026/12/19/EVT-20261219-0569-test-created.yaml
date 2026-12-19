@@ -1,0 +1,18 @@
+id: EVT-20261219-0569
+type: TestCreated
+occurred_at: 2026-12-19T21:59:02.035Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-173
+        expected_revision: 2
+payload:
+  test_id: TEST-182
+  acceptance_criterion_id: AC-173
+  description: Run the release workflow's version check with tag v1.2.4 and
+    package version 1.2.3, and with a matching tag on a commit not on main; each
+    fails and the publish step is never reached.

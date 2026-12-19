@@ -1,0 +1,18 @@
+id: EVT-20261219-0576
+type: TestCreated
+occurred_at: 2026-12-19T21:59:13.689Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-178
+        expected_revision: 2
+payload:
+  test_id: TEST-189
+  acceptance_criterion_id: AC-178
+  description: Add an event declaring a schema version newer than the installed
+    release supports and run validate-events; it stops naming the event, its
+    schema version and the newest version supported, and suggests upgrading.

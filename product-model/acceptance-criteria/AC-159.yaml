@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-159
-last_event_id: EVT-20261219-0490
+last_event_id: EVT-20261219-0549
 requirement_id: REQ-064
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-161
+  - TEST-162
 text: Given a product name and description, when init is run with them, then it records the product; given a repository that already has product events, when init is asked to record a product, then it refuses and explains.

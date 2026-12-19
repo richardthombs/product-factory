@@ -1,0 +1,19 @@
+id: EVT-20261219-0552
+type: TestCreated
+occurred_at: 2026-12-19T21:58:33.463Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-162
+        expected_revision: 1
+payload:
+  test_id: TEST-165
+  acceptance_criterion_id: AC-162
+  description: Run init in a repository whose AGENTS.md has its own content and
+    Windows line endings; the instructions are added once between the
+    delimiters, and every byte of the original content and its line endings is
+    unchanged.

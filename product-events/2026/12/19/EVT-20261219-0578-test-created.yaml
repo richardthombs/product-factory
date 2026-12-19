@@ -1,0 +1,18 @@
+id: EVT-20261219-0578
+type: TestCreated
+occurred_at: 2026-12-19T21:59:17.129Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-180
+        expected_revision: 1
+payload:
+  test_id: TEST-191
+  acceptance_criterion_id: AC-180
+  description: Generate the AGENTS.md block that init would write and compare it
+    with the block in this repository's AGENTS.md; the delimiters and the text
+    between them are identical.

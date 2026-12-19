@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-164
+description: Run init with an AGENTS.md that has a BEGIN delimiter but no END delimiter; AGENTS.md is unchanged and init exits non-zero explaining that the END delimiter is missing.
+id: TEST-167
+last_event_id: EVT-20261219-0554
+revision: 1

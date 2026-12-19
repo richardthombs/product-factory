@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-153
+description: From a nested subfolder, run validate-events, rebuild, test-results and the review server; each reads the folders at the repository root.
+id: TEST-153
+last_event_id: EVT-20261219-0540
+revision: 1

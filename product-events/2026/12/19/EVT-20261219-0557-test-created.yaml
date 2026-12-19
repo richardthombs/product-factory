@@ -1,0 +1,18 @@
+id: EVT-20261219-0557
+type: TestCreated
+occurred_at: 2026-12-19T21:58:42.125Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-166
+        expected_revision: 1
+payload:
+  test_id: TEST-170
+  acceptance_criterion_id: AC-166
+  description: In a temporary repository with a bare remote and init run, commit
+    an invalid product event and push to the default branch; the pre-push hook
+    rejects the push with the validation error and the remote is unchanged.

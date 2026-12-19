@@ -1,0 +1,18 @@
+id: EVT-20261219-0547
+type: TestCreated
+occurred_at: 2026-12-19T21:58:25.544Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-158
+        expected_revision: 1
+payload:
+  test_id: TEST-160
+  acceptance_criterion_id: AC-158
+  description: Run init, commit the result, and run init again; the second run
+    exits successfully, reports nothing to do, and leaves git status clean, with
+    each .gitignore entry and the AGENTS.md block present exactly once.

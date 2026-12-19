@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-152
+description: Run the product-factory entry point's version check with a Node version below the supported range; it exits non-zero naming the supported range from the package's engines field, and writes nothing.
+id: TEST-151
+last_event_id: EVT-20261219-0538
+revision: 1

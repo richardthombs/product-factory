@@ -916,28 +916,39 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-147
-                tests: []
+                tests:
+                  - TEST-141
+                  - TEST-142
                 text: Given the package is installed in a repository, when product-factory --help is run, then it lists every sub-command, and product-factory --version prints the package version.
               - acceptance_criterion_id: AC-148
-                tests: []
+                tests:
+                  - TEST-143
+                  - TEST-144
                 text: Given the package is installed, when any sub-command runs, then it runs compiled JavaScript and needs neither TypeScript nor tsx.
               - acceptance_criterion_id: AC-149
-                tests: []
+                tests:
+                  - TEST-145
+                  - TEST-146
+                  - TEST-147
                 text: Given the package is installed, when a sub-command is run, then it accepts the same options and returns the same exit codes as the equivalent command in this repository.
             description: The system shall be distributed as a single npm package, @richardthombs/product-factory, providing one product-factory command with a sub-command for each existing command.
             requirement_id: REQ-059
           - acceptance_criteria:
               - acceptance_criterion_id: AC-150
-                tests: []
+                tests:
+                  - TEST-148
                 text: Given another repository whose vitest configuration adds ProductTestReporter from @richardthombs/product-factory/vitest, when its marked tests run, then their results are written to that repository's test-events folder.
             description: The package shall provide the vitest reporter at @richardthombs/product-factory/vitest.
             requirement_id: REQ-060
           - acceptance_criteria:
               - acceptance_criterion_id: AC-151
-                tests: []
+                tests:
+                  - TEST-149
+                  - TEST-150
                 text: Given the packed package, when its contents are listed, then it contains compiled code, the built review UI, schemas and templates, and no tests, unneeded sources, or this repository's product events or product model.
               - acceptance_criterion_id: AC-152
-                tests: []
+                tests:
+                  - TEST-151
                 text: Given an unsupported Node version, when a product-factory command is run, then it stops and names the supported versions.
             description: The package shall declare the Node versions it supports and contain only the files needed to run it.
             requirement_id: REQ-061
@@ -948,19 +959,25 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-153
-                tests: []
+                tests:
+                  - TEST-152
+                  - TEST-153
                 text: Given a repository using Product Factory, when any command is run from a subfolder, then it reads and writes the same folders as when run from the repository root.
             description: The system shall find the repository root by walking up from the current folder to the nearest folder containing a Product Factory configuration file, a product-events folder or .git, so commands can be run from any subfolder.
             requirement_id: REQ-062
           - acceptance_criteria:
               - acceptance_criterion_id: AC-154
-                tests: []
+                tests:
+                  - TEST-154
                 text: Given no configuration file, when a command runs, then it uses product-events, product-model, test-events and branch-delta at the repository root.
               - acceptance_criterion_id: AC-155
-                tests: []
+                tests:
+                  - TEST-155
+                  - TEST-156
                 text: Given a configuration file naming other folders, when any command, the review UI or the test reporter runs, then it uses those folders.
               - acceptance_criterion_id: AC-156
-                tests: []
+                tests:
+                  - TEST-157
                 text: Given an invalid configuration file, when a command runs, then it stops with an error naming the problem and writes nothing.
             description: The system shall read an optional configuration file that sets the locations of the product events, product model, test events and branch-delta folders, defaulting to the standard layout.
             requirement_id: REQ-063
@@ -971,55 +988,74 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-157
-                tests: []
+                tests:
+                  - TEST-158
+                  - TEST-159
                 text: Given a Git repository without Product Factory, when init is run, then it creates product-events and product-model and adds test-events and branch-delta to .gitignore.
               - acceptance_criterion_id: AC-158
-                tests: []
+                tests:
+                  - TEST-160
                 text: Given a repository where init has already been run, when it is run again, then no existing file is overwritten and nothing is duplicated.
               - acceptance_criterion_id: AC-159
-                tests: []
+                tests:
+                  - TEST-161
+                  - TEST-162
                 text: Given a product name and description, when init is run with them, then it records the product; given a repository that already has product events, when init is asked to record a product, then it refuses and explains.
               - acceptance_criterion_id: AC-160
-                tests: []
+                tests:
+                  - TEST-163
                 text: Given a folder that is not a Git repository, when init is run, then it stops and explains that Product Factory needs Git.
             description: The system shall provide product-factory init, which adds Product Factory to an existing Git repository without disturbing its existing files.
             requirement_id: REQ-064
           - acceptance_criteria:
               - acceptance_criterion_id: AC-161
-                tests: []
+                tests:
+                  - TEST-164
                 text: Given a repository without AGENTS.md, when init is run, then AGENTS.md is created containing the instructions between BEGIN and END delimiter comments that include the instructions' version.
               - acceptance_criterion_id: AC-162
-                tests: []
+                tests:
+                  - TEST-165
                 text: Given an AGENTS.md with other content, when init is run, then the instructions are added between the delimiters and the existing content is unchanged.
               - acceptance_criterion_id: AC-163
-                tests: []
+                tests:
+                  - TEST-166
                 text: Given an AGENTS.md containing an older version of the instructions, when init is run, then only the text between the delimiters is replaced.
               - acceptance_criterion_id: AC-164
-                tests: []
+                tests:
+                  - TEST-167
+                  - TEST-168
                 text: Given delimiters that are incomplete or duplicated, when init is run, then AGENTS.md is not changed and the problem is explained.
               - acceptance_criterion_id: AC-165
-                tests: []
+                tests:
+                  - TEST-169
                 text: Given text between the delimiters that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested.
             description: The system shall add Product Factory's agent instructions to AGENTS.md between delimiter comments that name the instructions' version, so later versions can find and replace exactly that block.
             requirement_id: REQ-065
           - acceptance_criteria:
               - acceptance_criterion_id: AC-166
-                tests: []
+                tests:
+                  - TEST-170
+                  - TEST-171
                 text: Given init has been run, when a push to the default branch is attempted with product events that are invalid or a product model that is out of date, then the pre-push hook blocks it.
               - acceptance_criterion_id: AC-167
-                tests: []
+                tests:
+                  - TEST-172
                 text: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks.
               - acceptance_criterion_id: AC-168
-                tests: []
+                tests:
+                  - TEST-173
+                  - TEST-174
                 text: Given an existing pre-push hook or workflow file of the same name, when init is run, then it is not overwritten and init explains how to add the checks to it.
             description: The system shall install a pre-push Git hook and a GitHub Actions workflow that validate the product events, rebuild the product model, check it is up to date and reconcile against the target branch.
             requirement_id: REQ-066
           - acceptance_criteria:
               - acceptance_criterion_id: AC-169
-                tests: []
+                tests:
+                  - TEST-175
                 text: Given a repository with a package.json, when init is run, then the package is added as a development dependency at the exact running version.
               - acceptance_criterion_id: AC-170
-                tests: []
+                tests:
+                  - TEST-176
                 text: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them.
             description: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
             requirement_id: REQ-067
@@ -1030,10 +1066,14 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-171
-                tests: []
+                tests:
+                  - TEST-177
+                  - TEST-178
                 text: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed.
               - acceptance_criterion_id: AC-172
-                tests: []
+                tests:
+                  - TEST-179
+                  - TEST-180
                 text: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server.
             description: The system shall provide product-factory review, which serves the review UI from files built when the package was published, without Vite at runtime.
             requirement_id: REQ-068
@@ -1044,31 +1084,40 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-173
-                tests: []
+                tests:
+                  - TEST-181
+                  - TEST-182
                 text: Given a vX.Y.Z tag on main, when the release workflow runs, then version X.Y.Z is published; if the package version does not match the tag, the workflow fails and publishes nothing.
             description: The system shall be published to the public npm registry as @richardthombs/product-factory by a GitHub Actions workflow when a semantic version tag is pushed.
             requirement_id: REQ-069
           - acceptance_criteria:
               - acceptance_criterion_id: AC-174
-                tests: []
+                tests:
+                  - TEST-183
+                  - TEST-184
                 text: Given a packed package, when the release workflow runs, then it installs it into a new temporary Git repository and runs init, records a product and a capability, rebuilds, runs test-results and starts and stops the review UI, all successfully, before publishing.
             description: Before publishing, the release workflow shall install the packed package into a temporary repository and use it end to end, publishing nothing if any step fails.
             requirement_id: REQ-070
           - acceptance_criteria:
               - acceptance_criterion_id: AC-175
-                tests: []
+                tests:
+                  - TEST-185
                 text: Given the published package, when its licence information is inspected, then the package declares GPL-3.0-or-later for the tool, LGPL-3.0-or-later for the vitest reporter and MIT-0 for the templates and JSON Schema, and includes each licence text.
               - acceptance_criterion_id: AC-176
-                tests: []
+                tests:
+                  - TEST-186
                 text: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0.
             description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the test result event JSON Schema MIT-0, each stated in the package and in the files it covers.
             requirement_id: REQ-071
           - acceptance_criteria:
               - acceptance_criterion_id: AC-177
-                tests: []
+                tests:
+                  - TEST-187
                 text: Given an event store written by an earlier release, when a later release validates and projects it, then it succeeds without the store being changed.
               - acceptance_criterion_id: AC-178
-                tests: []
+                tests:
+                  - TEST-188
+                  - TEST-189
                 text: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade.
             description: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
             requirement_id: REQ-072
@@ -1079,10 +1128,12 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-179
-                tests: []
+                tests:
+                  - TEST-190
                 text: Given a commit in this repository, when CI validates and rebuilds its product model, then it uses the product-factory command built from that commit.
               - acceptance_criterion_id: AC-180
-                tests: []
+                tests:
+                  - TEST-191
                 text: Given this repository's AGENTS.md, when it is compared with what init writes, then its Product Factory instructions are the ones init writes, between the same delimiters.
             description: This repository shall manage its own product model with the product-factory command built from the same commit, the same way other repositories use the package.
             requirement_id: REQ-073
@@ -1090,7 +1141,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 653
-  last_event_id: EVT-20261219-0527
-  last_occurred_at: 2026-12-19T21:47:18.568Z
-  test_count: 140
+  event_count: 704
+  last_event_id: EVT-20261219-0578
+  last_occurred_at: 2026-12-19T21:59:17.129Z
+  test_count: 191

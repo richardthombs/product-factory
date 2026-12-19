@@ -1,0 +1,18 @@
+id: EVT-20261219-0559
+type: TestCreated
+occurred_at: 2026-12-19T21:58:45.378Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-167
+        expected_revision: 1
+payload:
+  test_id: TEST-172
+  acceptance_criterion_id: AC-167
+  description: Read the workflow file init writes; it runs on pull requests and
+    runs the same Product Factory check command, with the same arguments, as the
+    pre-push hook, against the pull request's base branch.

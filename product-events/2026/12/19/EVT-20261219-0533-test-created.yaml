@@ -1,0 +1,19 @@
+id: EVT-20261219-0533
+type: TestCreated
+occurred_at: 2026-12-19T21:58:02.820Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-149
+        expected_revision: 2
+payload:
+  test_id: TEST-146
+  acceptance_criterion_id: AC-149
+  description: Run the same command with the same arguments and a fixed
+    --occurred-at through the packaged command and through this repository's
+    command, each on its own temporary event store; both write identical events
+    and identical product models.

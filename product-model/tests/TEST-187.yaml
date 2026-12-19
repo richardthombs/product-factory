@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-177
+description: For each event store fixture captured from an earlier release, including events in the older TestCreated shape, run the current validate-events and rebuild; both succeed and the fixture files are byte-for-byte unchanged.
+id: TEST-187
+last_event_id: EVT-20261219-0574
+revision: 1

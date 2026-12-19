@@ -1,0 +1,19 @@
+id: EVT-20261219-0574
+type: TestCreated
+occurred_at: 2026-12-19T21:59:10.553Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-177
+        expected_revision: 1
+payload:
+  test_id: TEST-187
+  acceptance_criterion_id: AC-177
+  description: For each event store fixture captured from an earlier release,
+    including events in the older TestCreated shape, run the current
+    validate-events and rebuild; both succeed and the fixture files are
+    byte-for-byte unchanged.

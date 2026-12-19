@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-176
+description: "After init, inspect each file or block it wrote (the AGENTS.md block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
+id: TEST-186
+last_event_id: EVT-20261219-0573
+revision: 1

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-170
-last_event_id: EVT-20261219-0505
+last_event_id: EVT-20261219-0563
 requirement_id: REQ-067
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-176
 text: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them.

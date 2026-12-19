@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-162
+description: Run init in a repository whose AGENTS.md has its own content and Windows line endings; the instructions are added once between the delimiters, and every byte of the original content and its line endings is unchanged.
+id: TEST-165
+last_event_id: EVT-20261219-0552
+revision: 1

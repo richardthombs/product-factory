@@ -1,0 +1,18 @@
+id: EVT-20261219-0566
+type: TestCreated
+occurred_at: 2026-12-19T21:58:57.108Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-172
+        expected_revision: 1
+payload:
+  test_id: TEST-179
+  acceptance_criterion_id: AC-172
+  description: Scan the built review UI files in the package; they contain no
+    references to scripts, styles, fonts or other resources on any host but the
+    page's own.

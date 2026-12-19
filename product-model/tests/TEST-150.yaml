@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-151
+description: List the contents of the packed package; it contains no test files, test fixtures, TypeScript sources other than type declarations, product-events, product-model, test-events or branch-delta folders.
+id: TEST-150
+last_event_id: EVT-20261219-0537
+revision: 1

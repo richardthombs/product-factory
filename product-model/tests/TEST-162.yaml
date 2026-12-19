@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-159
+description: Run init with a product name in a repository that already has product events; it exits non-zero, explains that a product already exists, and writes no event, while init without a product name still completes the rest of the setup.
+id: TEST-162
+last_event_id: EVT-20261219-0549
+revision: 1

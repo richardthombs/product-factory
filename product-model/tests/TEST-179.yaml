@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-172
+description: Scan the built review UI files in the package; they contain no references to scripts, styles, fonts or other resources on any host but the page's own.
+id: TEST-179
+last_event_id: EVT-20261219-0566
+revision: 1

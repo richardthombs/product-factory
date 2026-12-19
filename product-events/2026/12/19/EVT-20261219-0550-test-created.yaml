@@ -1,0 +1,18 @@
+id: EVT-20261219-0550
+type: TestCreated
+occurred_at: 2026-12-19T21:58:30.299Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-160
+        expected_revision: 1
+payload:
+  test_id: TEST-163
+  acceptance_criterion_id: AC-160
+  description: Run init in a temporary folder that is not a Git repository; it
+    exits non-zero, explains that Product Factory needs Git, and creates
+    nothing.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-179
+description: Read this repository's CI workflow; it builds the package from the checked-out commit and runs that built product-factory command, not the TypeScript sources, to validate events and rebuild the product model.
+id: TEST-190
+last_event_id: EVT-20261219-0577
+revision: 1

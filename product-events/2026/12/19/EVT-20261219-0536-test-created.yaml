@@ -1,0 +1,18 @@
+id: EVT-20261219-0536
+type: TestCreated
+occurred_at: 2026-12-19T21:58:07.732Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-151
+        expected_revision: 1
+payload:
+  test_id: TEST-149
+  acceptance_criterion_id: AC-151
+  description: List the contents of the packed package; it includes the compiled
+    code, the built review UI, the JSON Schemas, the init templates and the
+    licence texts.

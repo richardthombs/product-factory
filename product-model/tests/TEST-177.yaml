@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-171
+description: In a temporary repository with only the packed package installed and no vite in node_modules, run product-factory review; the page and the projection API are served on port 5180.
+id: TEST-177
+last_event_id: EVT-20261219-0564
+revision: 1

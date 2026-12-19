@@ -1,0 +1,18 @@
+id: EVT-20261219-0577
+type: TestCreated
+occurred_at: 2026-12-19T21:59:15.437Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-179
+        expected_revision: 1
+payload:
+  test_id: TEST-190
+  acceptance_criterion_id: AC-179
+  description: Read this repository's CI workflow; it builds the package from the
+    checked-out commit and runs that built product-factory command, not the
+    TypeScript sources, to validate events and rebuild the product model.

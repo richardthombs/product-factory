@@ -1,0 +1,19 @@
+id: EVT-20261219-0542
+type: TestCreated
+occurred_at: 2026-12-19T21:58:17.418Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-155
+        expected_revision: 1
+payload:
+  test_id: TEST-155
+  acceptance_criterion_id: AC-155
+  description: In a temporary repository whose configuration file names other
+    folders for events, model, test events and branch-delta, run the commands,
+    the review server and the vitest reporter; each uses the configured folders
+    and none of the default folders is created.

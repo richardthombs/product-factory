@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-170
+description: Run init in a repository without a package.json; no package.json is created, and the hook and workflow it writes run the package as @richardthombs/product-factory at the exact version that ran init.
+id: TEST-176
+last_event_id: EVT-20261219-0563
+revision: 1

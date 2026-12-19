@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-168
+description: Run init in a repository that already has a pre-push hook; the hook is unchanged and init's output explains the line to add to run the Product Factory checks.
+id: TEST-173
+last_event_id: EVT-20261219-0560
+revision: 1

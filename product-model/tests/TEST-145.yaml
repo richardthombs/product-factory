@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-149
+description: For every sub-command, compare the options the packaged command accepts with those of the equivalent command in this repository; they match.
+id: TEST-145
+last_event_id: EVT-20261219-0532
+revision: 1

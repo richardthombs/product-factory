@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-155
+description: In a temporary repository whose configuration file names other folders for events, model, test events and branch-delta, run the commands, the review server and the vitest reporter; each uses the configured folders and none of the default folders is created.
+id: TEST-155
+last_event_id: EVT-20261219-0542
+revision: 1

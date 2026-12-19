@@ -1,0 +1,18 @@
+id: EVT-20261219-0543
+type: TestCreated
+occurred_at: 2026-12-19T21:58:19.146Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-155
+        expected_revision: 2
+payload:
+  test_id: TEST-156
+  acceptance_criterion_id: AC-155
+  description: With a configuration file naming a test-events folder and
+    PRODUCT_TEST_EVENTS_DIR also set, run a marked test; results go to the
+    folder named by the environment variable.

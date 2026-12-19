@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-165
-last_event_id: EVT-20261219-0498
+last_event_id: EVT-20261219-0556
 requirement_id: REQ-065
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-169
 text: Given text between the delimiters that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested.

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-161
-last_event_id: EVT-20261219-0494
+last_event_id: EVT-20261219-0551
 requirement_id: REQ-065
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-164
 text: Given a repository without AGENTS.md, when init is run, then AGENTS.md is created containing the instructions between BEGIN and END delimiter comments that include the instructions' version.

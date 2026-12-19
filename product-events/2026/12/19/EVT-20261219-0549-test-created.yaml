@@ -1,0 +1,19 @@
+id: EVT-20261219-0549
+type: TestCreated
+occurred_at: 2026-12-19T21:58:28.563Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-159
+        expected_revision: 2
+payload:
+  test_id: TEST-162
+  acceptance_criterion_id: AC-159
+  description: Run init with a product name in a repository that already has
+    product events; it exits non-zero, explains that a product already exists,
+    and writes no event, while init without a product name still completes the
+    rest of the setup.

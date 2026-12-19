@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 140
+test_count: 191
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -564,3 +564,156 @@ tests:
   - acceptance_criterion_id: AC-146
     description: Show a requirement with one tested and one untested acceptance criterion; it reads Partial coverage in the warning colour, with a tooltip saying at least one has no tests.
     id: TEST-140
+  - acceptance_criterion_id: AC-147
+    description: Install the packed package into a temporary repository and run product-factory --help; it lists init, review and a sub-command for every existing command, and each sub-command's own --help also works.
+    id: TEST-141
+  - acceptance_criterion_id: AC-147
+    description: Run product-factory --version from the installed package; it prints exactly the version in the package's package.json.
+    id: TEST-142
+  - acceptance_criterion_id: AC-148
+    description: Install only the packed package and its runtime dependencies into a temporary repository, confirm typescript, tsx and vite are absent from node_modules, then run every sub-command's --help and a create, rebuild and validate sequence; all succeed.
+    id: TEST-143
+  - acceptance_criterion_id: AC-148
+    description: "Inspect the packed package: the product-factory bin and every exported entry point are .js files, and its runtime dependencies include neither typescript nor tsx."
+    id: TEST-144
+  - acceptance_criterion_id: AC-149
+    description: For every sub-command, compare the options the packaged command accepts with those of the equivalent command in this repository; they match.
+    id: TEST-145
+  - acceptance_criterion_id: AC-149
+    description: Run the same command with the same arguments and a fixed --occurred-at through the packaged command and through this repository's command, each on its own temporary event store; both write identical events and identical product models.
+    id: TEST-146
+  - acceptance_criterion_id: AC-149
+    description: Run validate-events on an invalid event store, reconcile-events with a conflict, and a command with an unknown option, through both the packaged command and this repository's command; each pair returns the same non-zero exit code.
+    id: TEST-147
+  - acceptance_criterion_id: AC-150
+    description: In a temporary repository with the package installed, add ProductTestReporter from @richardthombs/product-factory/vitest to the vitest reporters and run a test named with [TEST-001]; a run file with a passed result for TEST-001 appears in that repository's test-events folder, and nothing is written inside node_modules.
+    id: TEST-148
+  - acceptance_criterion_id: AC-151
+    description: List the contents of the packed package; it includes the compiled code, the built review UI, the JSON Schemas, the init templates and the licence texts.
+    id: TEST-149
+  - acceptance_criterion_id: AC-151
+    description: List the contents of the packed package; it contains no test files, test fixtures, TypeScript sources other than type declarations, product-events, product-model, test-events or branch-delta folders.
+    id: TEST-150
+  - acceptance_criterion_id: AC-152
+    description: Run the product-factory entry point's version check with a Node version below the supported range; it exits non-zero naming the supported range from the package's engines field, and writes nothing.
+    id: TEST-151
+  - acceptance_criterion_id: AC-153
+    description: In two identical temporary repositories, run create-capability from the root of one and from a nested subfolder of the other; both produce identical product-events and product-model folders, and nothing is created inside the subfolder.
+    id: TEST-152
+  - acceptance_criterion_id: AC-153
+    description: From a nested subfolder, run validate-events, rebuild, test-results and the review server; each reads the folders at the repository root.
+    id: TEST-153
+  - acceptance_criterion_id: AC-154
+    description: In a temporary repository with no configuration file, record a feature, run branch-delta, run a marked test with the vitest reporter and run test-results; the files appear in product-events, product-model, test-events and branch-delta at the repository root.
+    id: TEST-154
+  - acceptance_criterion_id: AC-155
+    description: In a temporary repository whose configuration file names other folders for events, model, test events and branch-delta, run the commands, the review server and the vitest reporter; each uses the configured folders and none of the default folders is created.
+    id: TEST-155
+  - acceptance_criterion_id: AC-155
+    description: With a configuration file naming a test-events folder and PRODUCT_TEST_EVENTS_DIR also set, run a marked test; results go to the folder named by the environment variable.
+    id: TEST-156
+  - acceptance_criterion_id: AC-156
+    description: Run a command with a configuration file that is not valid JSON, one with an unknown setting, and one with a folder outside the repository; each stops with a non-zero exit code and an error naming the file and the problem, and no file in the repository changes.
+    id: TEST-157
+  - acceptance_criterion_id: AC-157
+    description: Run init in a temporary Git repository that has a README and a .gitignore listing node_modules; product-events and product-model are created, .gitignore also lists test-events and branch-delta, its existing lines are unchanged, and the README is untouched.
+    id: TEST-158
+  - acceptance_criterion_id: AC-157
+    description: Run init in a temporary Git repository with no .gitignore; a .gitignore listing test-events and branch-delta is created.
+    id: TEST-159
+  - acceptance_criterion_id: AC-158
+    description: Run init, commit the result, and run init again; the second run exits successfully, reports nothing to do, and leaves git status clean, with each .gitignore entry and the AGENTS.md block present exactly once.
+    id: TEST-160
+  - acceptance_criterion_id: AC-159
+    description: Run init with a product name and description in a new repository; one ProductCreated event is recorded and the projected model shows the product.
+    id: TEST-161
+  - acceptance_criterion_id: AC-159
+    description: Run init with a product name in a repository that already has product events; it exits non-zero, explains that a product already exists, and writes no event, while init without a product name still completes the rest of the setup.
+    id: TEST-162
+  - acceptance_criterion_id: AC-160
+    description: Run init in a temporary folder that is not a Git repository; it exits non-zero, explains that Product Factory needs Git, and creates nothing.
+    id: TEST-163
+  - acceptance_criterion_id: AC-161
+    description: Run init in a repository without AGENTS.md; AGENTS.md is created containing a BEGIN delimiter comment that includes the instructions' version, the instructions, and an END delimiter comment.
+    id: TEST-164
+  - acceptance_criterion_id: AC-162
+    description: Run init in a repository whose AGENTS.md has its own content and Windows line endings; the instructions are added once between the delimiters, and every byte of the original content and its line endings is unchanged.
+    id: TEST-165
+  - acceptance_criterion_id: AC-163
+    description: Run init in a repository whose AGENTS.md has text above and below an older version of the instructions block; only the text between the delimiters is replaced with the current version, and the text around it is byte-for-byte unchanged.
+    id: TEST-166
+  - acceptance_criterion_id: AC-164
+    description: Run init with an AGENTS.md that has a BEGIN delimiter but no END delimiter; AGENTS.md is unchanged and init exits non-zero explaining that the END delimiter is missing.
+    id: TEST-167
+  - acceptance_criterion_id: AC-164
+    description: Run init with an AGENTS.md containing two instruction blocks, and with one whose END delimiter comes before its BEGIN delimiter; AGENTS.md is unchanged and init explains each problem.
+    id: TEST-168
+  - acceptance_criterion_id: AC-165
+    description: Edit the text between the delimiters by hand and run init; the block is left unchanged and init warns that it was edited, then run init with the explicit replace option; the block is replaced with the current instructions.
+    id: TEST-169
+  - acceptance_criterion_id: AC-166
+    description: In a temporary repository with a bare remote and init run, commit an invalid product event and push to the default branch; the pre-push hook rejects the push with the validation error and the remote is unchanged.
+    id: TEST-170
+  - acceptance_criterion_id: AC-166
+    description: In a temporary repository with a bare remote and init run, commit a valid product event without rebuilding the model and push to the default branch; the push is rejected with a message that the product model is out of date, and succeeds once the rebuilt model is committed.
+    id: TEST-171
+  - acceptance_criterion_id: AC-167
+    description: Read the workflow file init writes; it runs on pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's base branch.
+    id: TEST-172
+  - acceptance_criterion_id: AC-168
+    description: Run init in a repository that already has a pre-push hook; the hook is unchanged and init's output explains the line to add to run the Product Factory checks.
+    id: TEST-173
+  - acceptance_criterion_id: AC-168
+    description: Run init in a repository that already has a workflow file with the name init would use; the file is unchanged and init's output explains how to add the checks.
+    id: TEST-174
+  - acceptance_criterion_id: AC-169
+    description: Run init in a repository whose package.json has other dependencies; the package is added to devDependencies at the exact running version with no range prefix, and the rest of package.json, including its indentation, is unchanged.
+    id: TEST-175
+  - acceptance_criterion_id: AC-170
+    description: Run init in a repository without a package.json; no package.json is created, and the hook and workflow it writes run the package as @richardthombs/product-factory at the exact version that ran init.
+    id: TEST-176
+  - acceptance_criterion_id: AC-171
+    description: In a temporary repository with only the packed package installed and no vite in node_modules, run product-factory review; the page and the projection API are served on port 5180.
+    id: TEST-177
+  - acceptance_criterion_id: AC-171
+    description: Run product-factory review with a different port; the page and the projection API are served on that port.
+    id: TEST-178
+  - acceptance_criterion_id: AC-172
+    description: Scan the built review UI files in the package; they contain no references to scripts, styles, fonts or other resources on any host but the page's own.
+    id: TEST-179
+  - acceptance_criterion_id: AC-172
+    description: Open the review UI from the packaged server in a headless browser, then reload it; every request goes to the local server's origin.
+    id: TEST-180
+  - acceptance_criterion_id: AC-173
+    description: Run the release workflow's version check with tag v1.2.3 and package version 1.2.3; it passes and the publish step is reached in dry-run mode.
+    id: TEST-181
+  - acceptance_criterion_id: AC-173
+    description: Run the release workflow's version check with tag v1.2.4 and package version 1.2.3, and with a matching tag on a commit not on main; each fails and the publish step is never reached.
+    id: TEST-182
+  - acceptance_criterion_id: AC-174
+    description: Run the release smoke test against a freshly packed package; in a new temporary Git repository it runs init, records a product and a capability, rebuilds, runs test-results, starts and stops the review UI, and exits successfully.
+    id: TEST-183
+  - acceptance_criterion_id: AC-174
+    description: Run the release smoke test against a package with its built review UI removed; it exits non-zero, and the release workflow's publish step depends on the smoke test step.
+    id: TEST-184
+  - acceptance_criterion_id: AC-175
+    description: Inspect the packed package; its license field declares GPL-3.0-or-later, LGPL-3.0-or-later and MIT-0, it includes the full text of each licence, the vitest reporter files state LGPL-3.0-or-later, and the JSON Schemas and templates state MIT-0.
+    id: TEST-185
+  - acceptance_criterion_id: AC-176
+    description: "After init, inspect each file or block it wrote (the AGENTS.md block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
+    id: TEST-186
+  - acceptance_criterion_id: AC-177
+    description: For each event store fixture captured from an earlier release, including events in the older TestCreated shape, run the current validate-events and rebuild; both succeed and the fixture files are byte-for-byte unchanged.
+    id: TEST-187
+  - acceptance_criterion_id: AC-178
+    description: Add an event with an event type the installed release does not know to a temporary store and run validate-events, rebuild, test-results, the review server and a create command; each stops with a non-zero exit code, names the unknown event type, suggests upgrading, and writes nothing.
+    id: TEST-188
+  - acceptance_criterion_id: AC-178
+    description: Add an event declaring a schema version newer than the installed release supports and run validate-events; it stops naming the event, its schema version and the newest version supported, and suggests upgrading.
+    id: TEST-189
+  - acceptance_criterion_id: AC-179
+    description: Read this repository's CI workflow; it builds the package from the checked-out commit and runs that built product-factory command, not the TypeScript sources, to validate events and rebuild the product model.
+    id: TEST-190
+  - acceptance_criterion_id: AC-180
+    description: Generate the AGENTS.md block that init would write and compare it with the block in this repository's AGENTS.md; the delimiters and the text between them are identical.
+    id: TEST-191

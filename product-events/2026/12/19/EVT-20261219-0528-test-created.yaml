@@ -1,0 +1,18 @@
+id: EVT-20261219-0528
+type: TestCreated
+occurred_at: 2026-12-19T21:57:54.712Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-147
+        expected_revision: 1
+payload:
+  test_id: TEST-141
+  acceptance_criterion_id: AC-147
+  description: Install the packed package into a temporary repository and run
+    product-factory --help; it lists init, review and a sub-command for every
+    existing command, and each sub-command's own --help also works.

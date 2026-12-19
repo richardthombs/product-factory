@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-147
+description: Install the packed package into a temporary repository and run product-factory --help; it lists init, review and a sub-command for every existing command, and each sub-command's own --help also works.
+id: TEST-141
+last_event_id: EVT-20261219-0528
+revision: 1

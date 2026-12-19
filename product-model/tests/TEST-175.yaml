@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-169
+description: Run init in a repository whose package.json has other dependencies; the package is added to devDependencies at the exact running version with no range prefix, and the rest of package.json, including its indentation, is unchanged.
+id: TEST-175
+last_event_id: EVT-20261219-0562
+revision: 1

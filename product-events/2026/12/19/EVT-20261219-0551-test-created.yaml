@@ -1,0 +1,18 @@
+id: EVT-20261219-0551
+type: TestCreated
+occurred_at: 2026-12-19T21:58:31.815Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-161
+        expected_revision: 1
+payload:
+  test_id: TEST-164
+  acceptance_criterion_id: AC-161
+  description: Run init in a repository without AGENTS.md; AGENTS.md is created
+    containing a BEGIN delimiter comment that includes the instructions'
+    version, the instructions, and an END delimiter comment.

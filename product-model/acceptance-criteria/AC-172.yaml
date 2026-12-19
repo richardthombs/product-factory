@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-172
-last_event_id: EVT-20261219-0509
+last_event_id: EVT-20261219-0567
 requirement_id: REQ-068
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-179
+  - TEST-180
 text: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server.

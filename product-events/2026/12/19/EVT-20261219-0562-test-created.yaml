@@ -1,0 +1,19 @@
+id: EVT-20261219-0562
+type: TestCreated
+occurred_at: 2026-12-19T21:58:50.432Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-169
+        expected_revision: 1
+payload:
+  test_id: TEST-175
+  acceptance_criterion_id: AC-169
+  description: Run init in a repository whose package.json has other dependencies;
+    the package is added to devDependencies at the exact running version with no
+    range prefix, and the rest of package.json, including its indentation, is
+    unchanged.

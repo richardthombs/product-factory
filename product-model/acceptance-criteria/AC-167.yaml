@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-167
-last_event_id: EVT-20261219-0501
+last_event_id: EVT-20261219-0559
 requirement_id: REQ-066
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-172
 text: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks.

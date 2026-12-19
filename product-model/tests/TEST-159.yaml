@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-157
+description: Run init in a temporary Git repository with no .gitignore; a .gitignore listing test-events and branch-delta is created.
+id: TEST-159
+last_event_id: EVT-20261219-0546
+revision: 1

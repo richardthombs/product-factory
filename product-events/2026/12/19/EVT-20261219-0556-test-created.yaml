@@ -1,0 +1,19 @@
+id: EVT-20261219-0556
+type: TestCreated
+occurred_at: 2026-12-19T21:58:40.305Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-165
+        expected_revision: 1
+payload:
+  test_id: TEST-169
+  acceptance_criterion_id: AC-165
+  description: Edit the text between the delimiters by hand and run init; the
+    block is left unchanged and init warns that it was edited, then run init
+    with the explicit replace option; the block is replaced with the current
+    instructions.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-175
+description: Inspect the packed package; its license field declares GPL-3.0-or-later, LGPL-3.0-or-later and MIT-0, it includes the full text of each licence, the vitest reporter files state LGPL-3.0-or-later, and the JSON Schemas and templates state MIT-0.
+id: TEST-185
+last_event_id: EVT-20261219-0572
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-174
+description: Run the release smoke test against a package with its built review UI removed; it exits non-zero, and the release workflow's publish step depends on the smoke test step.
+id: TEST-184
+last_event_id: EVT-20261219-0571
+revision: 1

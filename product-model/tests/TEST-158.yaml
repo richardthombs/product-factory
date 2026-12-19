@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-157
+description: Run init in a temporary Git repository that has a README and a .gitignore listing node_modules; product-events and product-model are created, .gitignore also lists test-events and branch-delta, its existing lines are unchanged, and the README is untouched.
+id: TEST-158
+last_event_id: EVT-20261219-0545
+revision: 1

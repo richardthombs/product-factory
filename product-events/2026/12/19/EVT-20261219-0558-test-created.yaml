@@ -1,0 +1,19 @@
+id: EVT-20261219-0558
+type: TestCreated
+occurred_at: 2026-12-19T21:58:43.741Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-166
+        expected_revision: 2
+payload:
+  test_id: TEST-171
+  acceptance_criterion_id: AC-166
+  description: In a temporary repository with a bare remote and init run, commit a
+    valid product event without rebuilding the model and push to the default
+    branch; the push is rejected with a message that the product model is out of
+    date, and succeeds once the rebuilt model is committed.

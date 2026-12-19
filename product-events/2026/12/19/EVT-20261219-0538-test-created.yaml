@@ -1,0 +1,18 @@
+id: EVT-20261219-0538
+type: TestCreated
+occurred_at: 2026-12-19T21:58:11.008Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-152
+        expected_revision: 1
+payload:
+  test_id: TEST-151
+  acceptance_criterion_id: AC-152
+  description: Run the product-factory entry point's version check with a Node
+    version below the supported range; it exits non-zero naming the supported
+    range from the package's engines field, and writes nothing.

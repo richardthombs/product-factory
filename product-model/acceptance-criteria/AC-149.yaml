@@ -2,8 +2,11 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-149
-last_event_id: EVT-20261219-0471
+last_event_id: EVT-20261219-0534
 requirement_id: REQ-059
-revision: 1
-tests: []
+revision: 4
+tests:
+  - TEST-145
+  - TEST-146
+  - TEST-147
 text: Given the package is installed, when a sub-command is run, then it accepts the same options and returns the same exit codes as the equivalent command in this repository.

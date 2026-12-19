@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-155
+description: With a configuration file naming a test-events folder and PRODUCT_TEST_EVENTS_DIR also set, run a marked test; results go to the folder named by the environment variable.
+id: TEST-156
+last_event_id: EVT-20261219-0543
+revision: 1

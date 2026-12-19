@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-160
-last_event_id: EVT-20261219-0491
+last_event_id: EVT-20261219-0550
 requirement_id: REQ-064
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-163
 text: Given a folder that is not a Git repository, when init is run, then it stops and explains that Product Factory needs Git.

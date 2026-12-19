@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-160
+description: Run init in a temporary folder that is not a Git repository; it exits non-zero, explains that Product Factory needs Git, and creates nothing.
+id: TEST-163
+last_event_id: EVT-20261219-0550
+revision: 1

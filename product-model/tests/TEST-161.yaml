@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-159
+description: Run init with a product name and description in a new repository; one ProductCreated event is recorded and the projected model shows the product.
+id: TEST-161
+last_event_id: EVT-20261219-0548
+revision: 1

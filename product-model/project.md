@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 34
 - Requirements: 73
 - Acceptance Criteria: 180
-- Tests: 140
-- Projected from events: 653
-- Last event: EVT-20261219-0527 @ 2026-12-19T21:47:18.568Z
+- Tests: 191
+- Projected from events: 704
+- Last event: EVT-20261219-0578 @ 2026-12-19T21:59:17.129Z
 
 # Capabilities
 
@@ -602,18 +602,18 @@ Requirements:
 
 - **REQ-059**: The system shall be distributed as a single npm package, @richardthombs/product-factory, providing one product-factory command with a sub-command for each existing command.
   - Acceptance criteria:
-    - **AC-147**: Given the package is installed in a repository, when product-factory --help is run, then it lists every sub-command, and product-factory --version prints the package version.
-    - **AC-148**: Given the package is installed, when any sub-command runs, then it runs compiled JavaScript and needs neither TypeScript nor tsx.
-    - **AC-149**: Given the package is installed, when a sub-command is run, then it accepts the same options and returns the same exit codes as the equivalent command in this repository.
+    - **AC-147**: Given the package is installed in a repository, when product-factory --help is run, then it lists every sub-command, and product-factory --version prints the package version. `TEST-141`, `TEST-142`.
+    - **AC-148**: Given the package is installed, when any sub-command runs, then it runs compiled JavaScript and needs neither TypeScript nor tsx. `TEST-143`, `TEST-144`.
+    - **AC-149**: Given the package is installed, when a sub-command is run, then it accepts the same options and returns the same exit codes as the equivalent command in this repository. `TEST-145`, `TEST-146`, `TEST-147`.
 
 - **REQ-060**: The package shall provide the vitest reporter at @richardthombs/product-factory/vitest.
   - Acceptance criteria:
-    - **AC-150**: Given another repository whose vitest configuration adds ProductTestReporter from @richardthombs/product-factory/vitest, when its marked tests run, then their results are written to that repository's test-events folder.
+    - **AC-150**: Given another repository whose vitest configuration adds ProductTestReporter from @richardthombs/product-factory/vitest, when its marked tests run, then their results are written to that repository's test-events folder. `TEST-148`.
 
 - **REQ-061**: The package shall declare the Node versions it supports and contain only the files needed to run it.
   - Acceptance criteria:
-    - **AC-151**: Given the packed package, when its contents are listed, then it contains compiled code, the built review UI, schemas and templates, and no tests, unneeded sources, or this repository's product events or product model.
-    - **AC-152**: Given an unsupported Node version, when a product-factory command is run, then it stops and names the supported versions.
+    - **AC-151**: Given the packed package, when its contents are listed, then it contains compiled code, the built review UI, schemas and templates, and no tests, unneeded sources, or this repository's product events or product model. `TEST-149`, `TEST-150`.
+    - **AC-152**: Given an unsupported Node version, when a product-factory command is run, then it stops and names the supported versions. `TEST-151`.
 
 ### FEAT-030 — Configure Product Factory per repository (defining)
 
@@ -625,13 +625,13 @@ Requirements:
 
 - **REQ-062**: The system shall find the repository root by walking up from the current folder to the nearest folder containing a Product Factory configuration file, a product-events folder or .git, so commands can be run from any subfolder.
   - Acceptance criteria:
-    - **AC-153**: Given a repository using Product Factory, when any command is run from a subfolder, then it reads and writes the same folders as when run from the repository root.
+    - **AC-153**: Given a repository using Product Factory, when any command is run from a subfolder, then it reads and writes the same folders as when run from the repository root. `TEST-152`, `TEST-153`.
 
 - **REQ-063**: The system shall read an optional configuration file that sets the locations of the product events, product model, test events and branch-delta folders, defaulting to the standard layout.
   - Acceptance criteria:
-    - **AC-154**: Given no configuration file, when a command runs, then it uses product-events, product-model, test-events and branch-delta at the repository root.
-    - **AC-155**: Given a configuration file naming other folders, when any command, the review UI or the test reporter runs, then it uses those folders.
-    - **AC-156**: Given an invalid configuration file, when a command runs, then it stops with an error naming the problem and writes nothing.
+    - **AC-154**: Given no configuration file, when a command runs, then it uses product-events, product-model, test-events and branch-delta at the repository root. `TEST-154`.
+    - **AC-155**: Given a configuration file naming other folders, when any command, the review UI or the test reporter runs, then it uses those folders. `TEST-155`, `TEST-156`.
+    - **AC-156**: Given an invalid configuration file, when a command runs, then it stops with an error naming the problem and writes nothing. `TEST-157`.
 
 ### FEAT-031 — Set up an existing repository (defining)
 
@@ -643,29 +643,29 @@ Requirements:
 
 - **REQ-064**: The system shall provide product-factory init, which adds Product Factory to an existing Git repository without disturbing its existing files.
   - Acceptance criteria:
-    - **AC-157**: Given a Git repository without Product Factory, when init is run, then it creates product-events and product-model and adds test-events and branch-delta to .gitignore.
-    - **AC-158**: Given a repository where init has already been run, when it is run again, then no existing file is overwritten and nothing is duplicated.
-    - **AC-159**: Given a product name and description, when init is run with them, then it records the product; given a repository that already has product events, when init is asked to record a product, then it refuses and explains.
-    - **AC-160**: Given a folder that is not a Git repository, when init is run, then it stops and explains that Product Factory needs Git.
+    - **AC-157**: Given a Git repository without Product Factory, when init is run, then it creates product-events and product-model and adds test-events and branch-delta to .gitignore. `TEST-158`, `TEST-159`.
+    - **AC-158**: Given a repository where init has already been run, when it is run again, then no existing file is overwritten and nothing is duplicated. `TEST-160`.
+    - **AC-159**: Given a product name and description, when init is run with them, then it records the product; given a repository that already has product events, when init is asked to record a product, then it refuses and explains. `TEST-161`, `TEST-162`.
+    - **AC-160**: Given a folder that is not a Git repository, when init is run, then it stops and explains that Product Factory needs Git. `TEST-163`.
 
 - **REQ-065**: The system shall add Product Factory's agent instructions to AGENTS.md between delimiter comments that name the instructions' version, so later versions can find and replace exactly that block.
   - Acceptance criteria:
-    - **AC-161**: Given a repository without AGENTS.md, when init is run, then AGENTS.md is created containing the instructions between BEGIN and END delimiter comments that include the instructions' version.
-    - **AC-162**: Given an AGENTS.md with other content, when init is run, then the instructions are added between the delimiters and the existing content is unchanged.
-    - **AC-163**: Given an AGENTS.md containing an older version of the instructions, when init is run, then only the text between the delimiters is replaced.
-    - **AC-164**: Given delimiters that are incomplete or duplicated, when init is run, then AGENTS.md is not changed and the problem is explained.
-    - **AC-165**: Given text between the delimiters that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested.
+    - **AC-161**: Given a repository without AGENTS.md, when init is run, then AGENTS.md is created containing the instructions between BEGIN and END delimiter comments that include the instructions' version. `TEST-164`.
+    - **AC-162**: Given an AGENTS.md with other content, when init is run, then the instructions are added between the delimiters and the existing content is unchanged. `TEST-165`.
+    - **AC-163**: Given an AGENTS.md containing an older version of the instructions, when init is run, then only the text between the delimiters is replaced. `TEST-166`.
+    - **AC-164**: Given delimiters that are incomplete or duplicated, when init is run, then AGENTS.md is not changed and the problem is explained. `TEST-167`, `TEST-168`.
+    - **AC-165**: Given text between the delimiters that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-169`.
 
 - **REQ-066**: The system shall install a pre-push Git hook and a GitHub Actions workflow that validate the product events, rebuild the product model, check it is up to date and reconcile against the target branch.
   - Acceptance criteria:
-    - **AC-166**: Given init has been run, when a push to the default branch is attempted with product events that are invalid or a product model that is out of date, then the pre-push hook blocks it.
-    - **AC-167**: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks.
-    - **AC-168**: Given an existing pre-push hook or workflow file of the same name, when init is run, then it is not overwritten and init explains how to add the checks to it.
+    - **AC-166**: Given init has been run, when a push to the default branch is attempted with product events that are invalid or a product model that is out of date, then the pre-push hook blocks it. `TEST-170`, `TEST-171`.
+    - **AC-167**: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks. `TEST-172`.
+    - **AC-168**: Given an existing pre-push hook or workflow file of the same name, when init is run, then it is not overwritten and init explains how to add the checks to it. `TEST-173`, `TEST-174`.
 
 - **REQ-067**: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
   - Acceptance criteria:
-    - **AC-169**: Given a repository with a package.json, when init is run, then the package is added as a development dependency at the exact running version.
-    - **AC-170**: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them.
+    - **AC-169**: Given a repository with a package.json, when init is run, then the package is added as a development dependency at the exact running version. `TEST-175`.
+    - **AC-170**: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them. `TEST-176`.
 
 ### FEAT-032 — Serve the review UI from the package (defining)
 
@@ -677,8 +677,8 @@ Requirements:
 
 - **REQ-068**: The system shall provide product-factory review, which serves the review UI from files built when the package was published, without Vite at runtime.
   - Acceptance criteria:
-    - **AC-171**: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed.
-    - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server.
+    - **AC-171**: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed. `TEST-177`, `TEST-178`.
+    - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server. `TEST-179`, `TEST-180`.
 
 ### FEAT-033 — Release the package (defining)
 
@@ -690,21 +690,21 @@ Requirements:
 
 - **REQ-069**: The system shall be published to the public npm registry as @richardthombs/product-factory by a GitHub Actions workflow when a semantic version tag is pushed.
   - Acceptance criteria:
-    - **AC-173**: Given a vX.Y.Z tag on main, when the release workflow runs, then version X.Y.Z is published; if the package version does not match the tag, the workflow fails and publishes nothing.
+    - **AC-173**: Given a vX.Y.Z tag on main, when the release workflow runs, then version X.Y.Z is published; if the package version does not match the tag, the workflow fails and publishes nothing. `TEST-181`, `TEST-182`.
 
 - **REQ-070**: Before publishing, the release workflow shall install the packed package into a temporary repository and use it end to end, publishing nothing if any step fails.
   - Acceptance criteria:
-    - **AC-174**: Given a packed package, when the release workflow runs, then it installs it into a new temporary Git repository and runs init, records a product and a capability, rebuilds, runs test-results and starts and stops the review UI, all successfully, before publishing.
+    - **AC-174**: Given a packed package, when the release workflow runs, then it installs it into a new temporary Git repository and runs init, records a product and a capability, rebuilds, runs test-results and starts and stops the review UI, all successfully, before publishing. `TEST-183`, `TEST-184`.
 
 - **REQ-071**: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the test result event JSON Schema MIT-0, each stated in the package and in the files it covers.
   - Acceptance criteria:
-    - **AC-175**: Given the published package, when its licence information is inspected, then the package declares GPL-3.0-or-later for the tool, LGPL-3.0-or-later for the vitest reporter and MIT-0 for the templates and JSON Schema, and includes each licence text.
-    - **AC-176**: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0.
+    - **AC-175**: Given the published package, when its licence information is inspected, then the package declares GPL-3.0-or-later for the tool, LGPL-3.0-or-later for the vitest reporter and MIT-0 for the templates and JSON Schema, and includes each licence text. `TEST-185`.
+    - **AC-176**: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0. `TEST-186`.
 
 - **REQ-072**: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
   - Acceptance criteria:
-    - **AC-177**: Given an event store written by an earlier release, when a later release validates and projects it, then it succeeds without the store being changed.
-    - **AC-178**: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade.
+    - **AC-177**: Given an event store written by an earlier release, when a later release validates and projects it, then it succeeds without the store being changed. `TEST-187`.
+    - **AC-178**: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade. `TEST-188`, `TEST-189`.
 
 ### FEAT-034 — Use the packaged tooling in this repository (defining)
 
@@ -716,5 +716,5 @@ Requirements:
 
 - **REQ-073**: This repository shall manage its own product model with the product-factory command built from the same commit, the same way other repositories use the package.
   - Acceptance criteria:
-    - **AC-179**: Given a commit in this repository, when CI validates and rebuilds its product model, then it uses the product-factory command built from that commit.
-    - **AC-180**: Given this repository's AGENTS.md, when it is compared with what init writes, then its Product Factory instructions are the ones init writes, between the same delimiters.
+    - **AC-179**: Given a commit in this repository, when CI validates and rebuilds its product model, then it uses the product-factory command built from that commit. `TEST-190`.
+    - **AC-180**: Given this repository's AGENTS.md, when it is compared with what init writes, then its Product Factory instructions are the ones init writes, between the same delimiters. `TEST-191`.

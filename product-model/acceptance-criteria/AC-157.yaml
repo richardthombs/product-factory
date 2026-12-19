@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-157
-last_event_id: EVT-20261219-0488
+last_event_id: EVT-20261219-0546
 requirement_id: REQ-064
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-158
+  - TEST-159
 text: Given a Git repository without Product Factory, when init is run, then it creates product-events and product-model and adds test-events and branch-delta to .gitignore.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0564
+type: TestCreated
+occurred_at: 2026-12-19T21:58:53.811Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-171
+        expected_revision: 1
+payload:
+  test_id: TEST-177
+  acceptance_criterion_id: AC-171
+  description: In a temporary repository with only the packed package installed
+    and no vite in node_modules, run product-factory review; the page and the
+    projection API are served on port 5180.

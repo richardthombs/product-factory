@@ -1,0 +1,19 @@
+id: EVT-20261219-0545
+type: TestCreated
+occurred_at: 2026-12-19T21:58:22.203Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-157
+        expected_revision: 1
+payload:
+  test_id: TEST-158
+  acceptance_criterion_id: AC-157
+  description: Run init in a temporary Git repository that has a README and a
+    .gitignore listing node_modules; product-events and product-model are
+    created, .gitignore also lists test-events and branch-delta, its existing
+    lines are unchanged, and the README is untouched.

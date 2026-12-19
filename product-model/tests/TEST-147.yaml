@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-149
+description: Run validate-events on an invalid event store, reconcile-events with a conflict, and a command with an unknown option, through both the packaged command and this repository's command; each pair returns the same non-zero exit code.
+id: TEST-147
+last_event_id: EVT-20261219-0534
+revision: 1

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-156
-last_event_id: EVT-20261219-0485
+last_event_id: EVT-20261219-0544
 requirement_id: REQ-063
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-157
 text: Given an invalid configuration file, when a command runs, then it stops with an error naming the problem and writes nothing.

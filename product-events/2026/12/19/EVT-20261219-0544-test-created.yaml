@@ -1,0 +1,19 @@
+id: EVT-20261219-0544
+type: TestCreated
+occurred_at: 2026-12-19T21:58:20.657Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-156
+        expected_revision: 1
+payload:
+  test_id: TEST-157
+  acceptance_criterion_id: AC-156
+  description: Run a command with a configuration file that is not valid JSON, one
+    with an unknown setting, and one with a folder outside the repository; each
+    stops with a non-zero exit code and an error naming the file and the
+    problem, and no file in the repository changes.

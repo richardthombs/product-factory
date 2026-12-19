@@ -1,0 +1,17 @@
+id: EVT-20261219-0529
+type: TestCreated
+occurred_at: 2026-12-19T21:57:56.465Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-147
+        expected_revision: 2
+payload:
+  test_id: TEST-142
+  acceptance_criterion_id: AC-147
+  description: Run product-factory --version from the installed package; it prints
+    exactly the version in the package's package.json.

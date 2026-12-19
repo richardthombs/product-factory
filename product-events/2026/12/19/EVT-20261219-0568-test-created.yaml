@@ -1,0 +1,18 @@
+id: EVT-20261219-0568
+type: TestCreated
+occurred_at: 2026-12-19T21:59:00.487Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-173
+        expected_revision: 1
+payload:
+  test_id: TEST-181
+  acceptance_criterion_id: AC-173
+  description: Run the release workflow's version check with tag v1.2.3 and
+    package version 1.2.3; it passes and the publish step is reached in dry-run
+    mode.

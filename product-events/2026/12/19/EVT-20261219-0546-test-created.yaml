@@ -1,0 +1,17 @@
+id: EVT-20261219-0546
+type: TestCreated
+occurred_at: 2026-12-19T21:58:23.801Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-157
+        expected_revision: 2
+payload:
+  test_id: TEST-159
+  acceptance_criterion_id: AC-157
+  description: Run init in a temporary Git repository with no .gitignore; a
+    .gitignore listing test-events and branch-delta is created.

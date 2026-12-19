@@ -1,0 +1,18 @@
+id: EVT-20261219-0573
+type: TestCreated
+occurred_at: 2026-12-19T21:59:08.786Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-176
+        expected_revision: 1
+payload:
+  test_id: TEST-186
+  acceptance_criterion_id: AC-176
+  description: "After init, inspect each file or block it wrote (the AGENTS.md
+    block, the workflow, the hook and the .gitignore section); each states
+    SPDX-License-Identifier: MIT-0."

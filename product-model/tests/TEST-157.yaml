@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-156
+description: Run a command with a configuration file that is not valid JSON, one with an unknown setting, and one with a folder outside the repository; each stops with a non-zero exit code and an error naming the file and the problem, and no file in the repository changes.
+id: TEST-157
+last_event_id: EVT-20261219-0544
+revision: 1

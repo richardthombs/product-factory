@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-164
-last_event_id: EVT-20261219-0497
+last_event_id: EVT-20261219-0555
 requirement_id: REQ-065
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-167
+  - TEST-168
 text: Given delimiters that are incomplete or duplicated, when init is run, then AGENTS.md is not changed and the problem is explained.

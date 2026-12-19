@@ -1,0 +1,18 @@
+id: EVT-20261219-0563
+type: TestCreated
+occurred_at: 2026-12-19T21:58:51.985Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-170
+        expected_revision: 1
+payload:
+  test_id: TEST-176
+  acceptance_criterion_id: AC-170
+  description: Run init in a repository without a package.json; no package.json is
+    created, and the hook and workflow it writes run the package as
+    @richardthombs/product-factory at the exact version that ran init.

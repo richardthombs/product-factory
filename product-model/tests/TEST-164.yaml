@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-161
+description: Run init in a repository without AGENTS.md; AGENTS.md is created containing a BEGIN delimiter comment that includes the instructions' version, the instructions, and an END delimiter comment.
+id: TEST-164
+last_event_id: EVT-20261219-0551
+revision: 1

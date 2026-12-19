@@ -1,0 +1,18 @@
+id: EVT-20261219-0555
+type: TestCreated
+occurred_at: 2026-12-19T21:58:38.638Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-164
+        expected_revision: 2
+payload:
+  test_id: TEST-168
+  acceptance_criterion_id: AC-164
+  description: Run init with an AGENTS.md containing two instruction blocks, and
+    with one whose END delimiter comes before its BEGIN delimiter; AGENTS.md is
+    unchanged and init explains each problem.

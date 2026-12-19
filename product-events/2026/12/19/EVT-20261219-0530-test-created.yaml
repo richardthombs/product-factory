@@ -1,0 +1,19 @@
+id: EVT-20261219-0530
+type: TestCreated
+occurred_at: 2026-12-19T21:57:57.978Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-148
+        expected_revision: 1
+payload:
+  test_id: TEST-143
+  acceptance_criterion_id: AC-148
+  description: Install only the packed package and its runtime dependencies into a
+    temporary repository, confirm typescript, tsx and vite are absent from
+    node_modules, then run every sub-command's --help and a create, rebuild and
+    validate sequence; all succeed.

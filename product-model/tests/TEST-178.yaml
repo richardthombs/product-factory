@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-171
+description: Run product-factory review with a different port; the page and the projection API are served on that port.
+id: TEST-178
+last_event_id: EVT-20261219-0565
+revision: 1

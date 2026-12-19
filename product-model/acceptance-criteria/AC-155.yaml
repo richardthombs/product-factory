@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-155
-last_event_id: EVT-20261219-0484
+last_event_id: EVT-20261219-0543
 requirement_id: REQ-063
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-155
+  - TEST-156
 text: Given a configuration file naming other folders, when any command, the review UI or the test reporter runs, then it uses those folders.

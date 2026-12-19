@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-147
+description: Run product-factory --version from the installed package; it prints exactly the version in the package's package.json.
+id: TEST-142
+last_event_id: EVT-20261219-0529
+revision: 1

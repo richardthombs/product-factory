@@ -2,8 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-174
-last_event_id: EVT-20261219-0516
+last_event_id: EVT-20261219-0571
 requirement_id: REQ-070
-revision: 1
-tests: []
+revision: 3
+tests:
+  - TEST-183
+  - TEST-184
 text: Given a packed package, when the release workflow runs, then it installs it into a new temporary Git repository and runs init, records a product and a capability, rebuilds, runs test-results and starts and stops the review UI, all successfully, before publishing.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-174
+description: Run the release smoke test against a freshly packed package; in a new temporary Git repository it runs init, records a product and a capability, rebuilds, runs test-results, starts and stops the review UI, and exits successfully.
+id: TEST-183
+last_event_id: EVT-20261219-0570
+revision: 1

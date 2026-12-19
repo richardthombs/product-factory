@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-166
+description: In a temporary repository with a bare remote and init run, commit a valid product event without rebuilding the model and push to the default branch; the push is rejected with a message that the product model is out of date, and succeeds once the rebuilt model is committed.
+id: TEST-171
+last_event_id: EVT-20261219-0558
+revision: 1

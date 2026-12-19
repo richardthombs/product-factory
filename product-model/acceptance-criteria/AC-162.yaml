@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-162
-last_event_id: EVT-20261219-0495
+last_event_id: EVT-20261219-0552
 requirement_id: REQ-065
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-165
 text: Given an AGENTS.md with other content, when init is run, then the instructions are added between the delimiters and the existing content is unchanged.

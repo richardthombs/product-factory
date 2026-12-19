@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-180
+description: Generate the AGENTS.md block that init would write and compare it with the block in this repository's AGENTS.md; the delimiters and the text between them are identical.
+id: TEST-191
+last_event_id: EVT-20261219-0578
+revision: 1

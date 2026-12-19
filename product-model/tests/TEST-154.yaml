@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-154
+description: In a temporary repository with no configuration file, record a feature, run branch-delta, run a marked test with the vitest reporter and run test-results; the files appear in product-events, product-model, test-events and branch-delta at the repository root.
+id: TEST-154
+last_event_id: EVT-20261219-0541
+revision: 1
