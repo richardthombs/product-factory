@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-138
-last_event_id: EVT-20261219-0372
+last_event_id: EVT-20261219-0390
 requirement_id: REQ-055
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-131
 text: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.

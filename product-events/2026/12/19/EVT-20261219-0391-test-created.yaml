@@ -1,0 +1,17 @@
+id: EVT-20261219-0391
+type: TestCreated
+occurred_at: 2026-12-19T20:32:49.679Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-139
+        expected_revision: 1
+payload:
+  test_id: TEST-132
+  acceptance_criterion_id: AC-139
+  description: Show a feature and a capability in the tree; each shows its
+    recorded status pill followed by its test status pill, both with tooltips.

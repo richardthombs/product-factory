@@ -1,0 +1,16 @@
+id: EVT-20261219-0396
+type: TestChanged
+occurred_at: 2026-12-19T20:32:56.868Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-101
+        expected_revision: 1
+payload:
+  test_id: TEST-101
+  description: Roll up an acceptance criterion with no tests; its test status is
+    No tests with no labels.

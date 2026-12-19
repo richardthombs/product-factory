@@ -92,12 +92,17 @@ describe("buildProjectionViewModel", () => {
         ],
         // Built without test results, so the test has never run.
         results: { lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false },
+        testStatus: { status: "never_run", stale: false, flaky: false, skipped: false, running: false },
       },
     ]);
     expect(untested.tests).toEqual([]);
-    expect(tested.verification).toEqual({ status: "not_verified", flaky: false, stale: false });
-    expect(untested.verification).toEqual({ status: "no_test", flaky: false, stale: false });
-    expect(requirement.verification).toEqual({ passing: 0, failing: 0, notVerified: 1, noTest: 1 });
+    const noLabels = { stale: false, flaky: false, skipped: false, running: false };
+    expect(tested.tests[0].testStatus).toEqual({ status: "never_run", ...noLabels });
+    expect(tested.testStatus).toEqual({ status: "never_run", ...noLabels });
+    expect(untested.testStatus).toEqual({ status: "no_tests", ...noLabels });
+    expect(requirement.testStatus).toEqual({ status: "no_tests", ...noLabels });
+    expect(requirement.testStatusCounts).toEqual({ passed: 0, failed: 0, incomplete: 0, never_run: 1, no_tests: 1 });
+    expect(model.product.testStatus.status).toBe("no_tests");
     expect(model.testResults).toMatchObject({ received: false, runCount: 0, orphans: [] });
   });
 
@@ -215,6 +220,8 @@ function expectChangelogsMatchRevisions(model: ProjectionViewModel): void {
   visit(model.product);
   expect(checked).toBeGreaterThan(1);
 }
+
+
 
 
 

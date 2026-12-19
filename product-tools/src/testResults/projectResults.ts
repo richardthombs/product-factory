@@ -41,28 +41,35 @@ export type TestResultState = {
   stale: boolean;
 };
 
-export type AcceptanceCriterionResultStatus = "passing" | "failing" | "not_verified" | "no_test";
+/**
+ * The test status of a node in the product tree. Never recorded: it is worked
+ * out from the tests beneath the node. Listed worst first, which is the order
+ * used to roll statuses up: a node takes the worst status among its children.
+ */
+export const TEST_STATUSES = ["failed", "incomplete", "no_tests", "never_run", "passed"] as const;
+export type TestStatus = (typeof TEST_STATUSES)[number];
 
-export type AcceptanceCriterionRollup = {
-  status: AcceptanceCriterionResultStatus;
-  /** A passing acceptance criterion with at least one flaky test result. */
-  flaky: boolean;
-  /** At least one of its tests' results is stale. */
+/** Labels carried up from any test beneath a node. */
+export type TestStatusLabels = {
+  /** A result came from a commit before its acceptance criterion last changed. */
   stale: boolean;
+  /** A test passed only after a retry. */
+  flaky: boolean;
+  /** Recent runs skipped a test. */
+  skipped: boolean;
+  /** A run that has not finished is running a test. */
+  running: boolean;
 };
 
-/** How many acceptance criteria are in each state, for a requirement or feature. Never a percentage. */
-export type ResultCounts = {
-  passing: number;
-  failing: number;
-  notVerified: number;
-  noTest: number;
-};
+export type NodeTestStatus = { status: TestStatus } & TestStatusLabels;
 
-/** Whether a feature is verified: recorded as implemented, with every acceptance criterion passing. */
+/** How many acceptance criteria beneath a node have each test status. Never a percentage. */
+export type TestStatusCounts = Record<TestStatus, number>;
+
+/** Whether a feature is verified: recorded as implemented, Passed, and not Stale. */
 export type FeatureVerification = {
   verified: boolean;
-  /** A verified feature with at least one flaky passing result. */
+  /** A verified feature with a flaky pass beneath it. */
   flaky: boolean;
 };
 
@@ -71,13 +78,14 @@ export type TestResultsProjection = {
   folderExists: boolean;
   runCount: number;
   problems: TestEventProblem[];
-  /** One entry for every test in the product model. */
+  /** Result details for every test in the product model. */
   tests: Map<string, TestResultState>;
   /** Results for TEST ids that are not in the product model. */
   orphans: Map<string, TestResultState>;
-  acceptanceCriteria: Map<string, AcceptanceCriterionRollup>;
-  requirements: Map<string, ResultCounts>;
-  features: Map<string, ResultCounts>;
+  /** The test status of every node in the product tree, by id: product, capabilities, features, requirements, acceptance criteria and tests. */
+  testStatuses: Map<string, NodeTestStatus>;
+  /** For the product, capabilities, features and requirements: their acceptance criteria counted by test status. */
+  testStatusCounts: Map<string, TestStatusCounts>;
   featureVerification: Map<string, FeatureVerification>;
 };
 
@@ -209,37 +217,56 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   }
   const orphans = new Map([...allStates].filter(([testId]) => !state.tests.has(testId)).sort(([a], [b]) => a.localeCompare(b)));
 
-  // 5. Roll up to acceptance criteria, requirements and features.
-  const testsByAcceptanceCriterion = new Map<string, TestResultState[]>();
+  // 5. Give every node a test status: a test's comes from its last result; every other node takes the worst of its children's.
+  const testStatuses = new Map<string, NodeTestStatus>();
+  const testStatusCounts = new Map<string, TestStatusCounts>();
+
+  const testIdsByAcceptanceCriterion = new Map<string, string[]>();
   for (const test of state.tests.values()) {
-    const list = testsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? [];
-    list.push(tests.get(test.id) ?? emptyState(test.id));
-    testsByAcceptanceCriterion.set(test.acceptanceCriterionId, list);
+    testStatuses.set(test.id, testNodeStatus(tests.get(test.id) ?? emptyState(test.id)));
+    testIdsByAcceptanceCriterion.set(test.acceptanceCriterionId, [...(testIdsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? []), test.id]);
   }
 
-  const acceptanceCriteria = new Map<string, AcceptanceCriterionRollup>();
   for (const acceptanceCriterion of state.acceptanceCriteria.values()) {
-    acceptanceCriteria.set(acceptanceCriterion.id, rollUpAcceptanceCriterion(testsByAcceptanceCriterion.get(acceptanceCriterion.id) ?? []));
+    const testIds = testIdsByAcceptanceCriterion.get(acceptanceCriterion.id) ?? [];
+    testStatuses.set(acceptanceCriterion.id, rollUp(testIds.map((id) => testStatuses.get(id))));
   }
 
-  const requirements = new Map<string, ResultCounts>();
+  const countFor = (acceptanceCriterionIds: string[]) => countByStatus(acceptanceCriterionIds.map((id) => testStatuses.get(id)));
+  const acceptanceCriteriaOfRequirement = (id: string) => state.requirements.get(id)?.acceptanceCriterionIds ?? [];
+
   for (const requirement of state.requirements.values()) {
-    requirements.set(requirement.id, countAcceptanceCriteria(requirement.acceptanceCriterionIds.map((id) => acceptanceCriteria.get(id))));
+    testStatuses.set(requirement.id, rollUp(requirement.acceptanceCriterionIds.map((id) => testStatuses.get(id))));
+    testStatusCounts.set(requirement.id, countFor(requirement.acceptanceCriterionIds));
   }
 
-  const features = new Map<string, ResultCounts>();
+  const acceptanceCriteriaOfFeature = (id: string) => (state.features.get(id)?.requirementIds ?? []).flatMap(acceptanceCriteriaOfRequirement);
   const featureVerification = new Map<string, FeatureVerification>();
   for (const feature of state.features.values()) {
-    const acceptanceCriterionIds = feature.requirementIds.flatMap((id) => state.requirements.get(id)?.acceptanceCriterionIds ?? []);
-    const rollups = acceptanceCriterionIds.map((id) => acceptanceCriteria.get(id));
-    features.set(feature.id, countAcceptanceCriteria(rollups));
+    const status = rollUp(feature.requirementIds.map((id) => testStatuses.get(id)));
+    testStatuses.set(feature.id, status);
+    testStatusCounts.set(feature.id, countFor(acceptanceCriteriaOfFeature(feature.id)));
 
     // Only a feature recorded as implemented can be verified; evolving features have work under way.
-    const verified = feature.status === "implemented"
-      && rollups.length > 0
-      && rollups.every((rollup) => rollup?.status === "passing");
-    featureVerification.set(feature.id, { verified, flaky: verified && rollups.some((rollup) => rollup?.flaky) });
+    const verified = feature.status === "implemented" && status.status === "passed" && !status.stale;
+    featureVerification.set(feature.id, { verified, flaky: verified && status.flaky });
   }
+
+  // Deprecated features and capabilities no longer count towards the nodes above them.
+  const liveFeatures = (capabilityId: string) =>
+    (state.capabilities.get(capabilityId)?.featureIds ?? []).filter((id) => state.features.get(id)?.status !== "deprecated");
+  const liveCapabilities = [...state.capabilities.values()].filter((capability) => capability.status !== "deprecated");
+
+  for (const capability of state.capabilities.values()) {
+    testStatuses.set(capability.id, rollUp(liveFeatures(capability.id).map((id) => testStatuses.get(id))));
+    testStatusCounts.set(capability.id, countFor(liveFeatures(capability.id).flatMap(acceptanceCriteriaOfFeature)));
+  }
+
+  testStatuses.set(state.product.id, rollUp(liveCapabilities.map((capability) => testStatuses.get(capability.id))));
+  testStatusCounts.set(
+    state.product.id,
+    countFor(liveCapabilities.flatMap((capability) => liveFeatures(capability.id)).flatMap(acceptanceCriteriaOfFeature)),
+  );
 
   return {
     folderExists: read.folderExists,
@@ -247,9 +274,8 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     problems: read.problems,
     tests,
     orphans,
-    acceptanceCriteria,
-    requirements,
-    features,
+    testStatuses,
+    testStatusCounts,
     featureVerification,
   };
 }
@@ -310,37 +336,38 @@ function isStale(result: TestResult | null, acceptanceCriterionEventPath: string
   return files !== null && !files.has(acceptanceCriterionEventPath);
 }
 
-function rollUpAcceptanceCriterion(tests: TestResultState[]): AcceptanceCriterionRollup {
-  const stale = tests.some((test) => test.stale);
-  if (tests.length === 0) {
-    return { status: "no_test", flaky: false, stale: false };
-  }
-  if (tests.some((test) => test.lastResult?.status === "failed" || test.lastResult?.status === "incomplete")) {
-    return { status: "failing", flaky: false, stale };
-  }
-  if (tests.some((test) => test.lastResult === null || test.stale)) {
-    return { status: "not_verified", flaky: false, stale };
-  }
-  return { status: "passing", flaky: tests.some((test) => test.lastResult?.flaky), stale };
+/** A test's own status comes from its last result; a test with no result has never run. */
+function testNodeStatus(test: TestResultState): NodeTestStatus {
+  return {
+    status: test.lastResult?.status ?? "never_run",
+    stale: test.stale,
+    flaky: test.lastResult?.flaky ?? false,
+    skipped: test.skippedSince !== null,
+    running: test.running !== null,
+  };
 }
 
-function countAcceptanceCriteria(rollups: Array<AcceptanceCriterionRollup | undefined>): ResultCounts {
-  const counts: ResultCounts = { passing: 0, failing: 0, notVerified: 0, noTest: 0 };
-  for (const rollup of rollups) {
-    switch (rollup?.status ?? "no_test") {
-      case "passing":
-        counts.passing += 1;
-        break;
-      case "failing":
-        counts.failing += 1;
-        break;
-      case "not_verified":
-        counts.notVerified += 1;
-        break;
-      case "no_test":
-        counts.noTest += 1;
-        break;
-    }
+/** The worst status among the children, with every label any of them carries. A node with no children has no tests. */
+function rollUp(children: Array<NodeTestStatus | undefined>): NodeTestStatus {
+  const known = children.filter((child): child is NodeTestStatus => child !== undefined);
+  if (known.length === 0) {
+    return { status: "no_tests", stale: false, flaky: false, skipped: false, running: false };
+  }
+  const worst = known.reduce((current, child) =>
+    TEST_STATUSES.indexOf(child.status) < TEST_STATUSES.indexOf(current) ? child.status : current, known[0].status);
+  return {
+    status: worst,
+    stale: known.some((child) => child.stale),
+    flaky: known.some((child) => child.flaky),
+    skipped: known.some((child) => child.skipped),
+    running: known.some((child) => child.running),
+  };
+}
+
+function countByStatus(statuses: Array<NodeTestStatus | undefined>): TestStatusCounts {
+  const counts = Object.fromEntries(TEST_STATUSES.map((status) => [status, 0])) as TestStatusCounts;
+  for (const node of statuses) {
+    counts[node?.status ?? "no_tests"] += 1;
   }
   return counts;
 }

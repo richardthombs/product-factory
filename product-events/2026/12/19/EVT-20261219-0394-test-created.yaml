@@ -1,0 +1,17 @@
+id: EVT-20261219-0394
+type: TestCreated
+occurred_at: 2026-12-19T20:32:54.045Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-142
+        expected_revision: 1
+payload:
+  test_id: TEST-135
+  acceptance_criterion_id: AC-142
+  description: Show a requirement whose tests carry every label; Stale, Flaky,
+    Skipped and Running follow its test status, each with an explanation.

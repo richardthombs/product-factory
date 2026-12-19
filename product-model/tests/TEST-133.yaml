@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-140
+description: Show a test, an acceptance criterion and a requirement in the tree; each shows one test status pill and no recorded status pill.
+id: TEST-133
+last_event_id: EVT-20261219-0392
+revision: 1

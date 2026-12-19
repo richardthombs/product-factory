@@ -1,0 +1,17 @@
+id: EVT-20261219-0407
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T20:33:37.403Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-027
+        expected_revision: 10
+payload:
+  feature_id: FEAT-027
+  status: implemented
+  reason: Every node in the product tree has a test status rolled up from the
+    tests beneath it.

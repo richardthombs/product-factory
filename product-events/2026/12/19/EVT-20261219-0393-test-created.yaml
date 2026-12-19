@@ -1,0 +1,16 @@
+id: EVT-20261219-0393
+type: TestCreated
+occurred_at: 2026-12-19T20:32:52.573Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-141
+        expected_revision: 1
+payload:
+  test_id: TEST-134
+  acceptance_criterion_id: AC-141
+  description: Open the review UI; the header summary shows the product's test status.

@@ -11,7 +11,6 @@ import type { LoadedEvent } from "../../../product-tools/src/validation/types.js
 import type { GitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
 import {
   projectTestResults,
-  type ResultCounts,
   type TestResult,
   type TestResultState,
   type TestResultsProjection,
@@ -28,8 +27,9 @@ import {
   type RevisionView,
   type TestResultView,
   type TestResultsView,
+  type NodeTestStatusView,
+  type TestStatusCountsView,
   type TestView,
-  type VerificationCountsView,
 } from "../contract/projectionViewModel.js";
 
 export type BuildProjectionViewModelOptions = {
@@ -99,8 +99,10 @@ export function buildProjectionViewModel(
     runningSince: results?.running?.startedAt ?? null,
     stale: results?.stale ?? false,
   });
-  const countsView = (counts: ResultCounts | undefined): VerificationCountsView =>
-    counts ?? { passing: 0, failing: 0, notVerified: 0, noTest: 0 };
+  const testStatusOf = (id: string): NodeTestStatusView =>
+    testResults.testStatuses.get(id) ?? { status: "no_tests", stale: false, flaky: false, skipped: false, running: false };
+  const countsOf = (id: string): TestStatusCountsView =>
+    testResults.testStatusCounts.get(id) ?? { failed: 0, incomplete: 0, no_tests: 0, never_run: 0, passed: 0 };
 
   const testsByAcceptanceCriterion = new Map<string, TestView[]>();
   for (const test of [...state.tests.values()].sort(byId)) {
@@ -114,6 +116,7 @@ export function buildProjectionViewModel(
       revision: revisionOf("test", test.id),
       changes: changesOf("test", test.id),
       results: resultsView(testResults.tests.get(test.id)),
+      testStatus: testStatusOf(test.id),
     });
     testsByAcceptanceCriterion.set(test.acceptanceCriterionId, tests);
   }
@@ -127,7 +130,7 @@ export function buildProjectionViewModel(
       revision: revisionOf("acceptance_criterion", criterion.id),
       changes: changesOf("acceptance_criterion", criterion.id),
       tests: testsByAcceptanceCriterion.get(criterion.id) ?? [],
-      verification: testResults.acceptanceCriteria.get(criterion.id) ?? { status: "no_test", flaky: false, stale: false },
+      testStatus: testStatusOf(criterion.id),
     };
   };
 
@@ -140,7 +143,8 @@ export function buildProjectionViewModel(
       revision: revisionOf("requirement", requirement.id),
       changes: changesOf("requirement", requirement.id),
       acceptanceCriteria: [...requirement.acceptanceCriterionIds].sort().map(acceptanceCriterionView),
-      verification: countsView(testResults.requirements.get(requirement.id)),
+      testStatus: testStatusOf(requirement.id),
+      testStatusCounts: countsOf(requirement.id),
     };
   };
 
@@ -157,7 +161,8 @@ export function buildProjectionViewModel(
       revision: revisionOf("feature", feature.id),
       changes: changesOf("feature", feature.id),
       requirements: [...feature.requirementIds].sort().map(requirementView),
-      verification: countsView(testResults.features.get(feature.id)),
+      testStatus: testStatusOf(feature.id),
+      testStatusCounts: countsOf(feature.id),
       verified: testResults.featureVerification.get(feature.id)?.verified ?? false,
       verifiedFlaky: testResults.featureVerification.get(feature.id)?.flaky ?? false,
     };
@@ -173,6 +178,8 @@ export function buildProjectionViewModel(
     revision: revisionOf("capability", capability.id),
     changes: changesOf("capability", capability.id),
     features: [...capability.featureIds].sort().map(featureView),
+    testStatus: testStatusOf(capability.id),
+    testStatusCounts: countsOf(capability.id),
   }));
 
   return {
@@ -197,6 +204,8 @@ export function buildProjectionViewModel(
       description: state.product.description,
       revision: revisionOf("product", state.product.id),
       changes: changesOf("product", state.product.id),
+      testStatus: testStatusOf(state.product.id),
+      testStatusCounts: countsOf(state.product.id),
     },
     capabilities,
     testResults: {
@@ -278,3 +287,4 @@ function required<T>(value: T | undefined, label: string, id: string): T {
 function byId(a: { id: string }, b: { id: string }): number {
   return a.id.localeCompare(b.id);
 }
+

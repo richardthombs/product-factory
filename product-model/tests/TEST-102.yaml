@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-106
-description: Project results from a commit that does not contain the latest version of AC-001; its test results are stale and AC-001 is not yet verified, while AC-002 stays passing.
+description: Project results from a commit that predates AC-001's latest wording; its tests keep Passed with a Stale label, which every node above carries.
 id: TEST-102
-last_event_id: EVT-20261219-0302
-revision: 1
+last_event_id: EVT-20261219-0397
+revision: 2

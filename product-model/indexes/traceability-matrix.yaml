@@ -579,21 +579,25 @@ capabilities:
             requirement_id: REQ-054
           - acceptance_criteria:
               - acceptance_criterion_id: AC-139
-                tests: []
+                tests:
+                  - TEST-132
                 text: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it.
               - acceptance_criterion_id: AC-140
-                tests: []
+                tests:
+                  - TEST-133
                 text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.
               - acceptance_criterion_id: AC-141
-                tests: []
+                tests:
+                  - TEST-134
                 text: Given the product, when the review UI is opened, then the header shows the product's test status.
               - acceptance_criterion_id: AC-142
-                tests: []
+                tests:
+                  - TEST-135
                 text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
             description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
             requirement_id: REQ-056
-        status: evolving
-        status_reason: Every node gets a test status rolled up from the tests beneath it.
+        status: implemented
+        status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.
   - capability_id: CAP-004
     capability_name: Verify product behaviour with test results
     features:
@@ -826,12 +830,13 @@ capabilities:
             requirement_id: REQ-053
           - acceptance_criteria:
               - acceptance_criterion_id: AC-138
-                tests: []
+                tests:
+                  - TEST-131
                 text: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
             description: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
             requirement_id: REQ-055
-        status: evolving
-        status_reason: Every node gets a test status rolled up from the tests beneath it.
+        status: implemented
+        status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -869,7 +874,7 @@ capabilities:
         status_reason: Specified alongside the xUnit integration; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 515
-  last_event_id: EVT-20261219-0389
-  last_occurred_at: 2026-12-19T20:23:59.537Z
-  test_count: 130
+  event_count: 533
+  last_event_id: EVT-20261219-0407
+  last_occurred_at: 2026-12-19T20:33:37.403Z
+  test_count: 135

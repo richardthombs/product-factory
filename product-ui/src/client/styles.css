@@ -204,6 +204,9 @@ code {
   line-height: 1.3rem;
   white-space: nowrap;
   vertical-align: middle;
+  /* Pills keep sentence case even inside headings styled in capitals. */
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .pf-badge--status {
@@ -250,7 +253,7 @@ code {
 }
 
 .pf-badge--untested,
-.pf-badge--verification-no_test {
+.pf-badge--test-status-no_tests {
   border-color: #d4a72c66;
   background: var(--pf-warning-bg);
   color: var(--pf-warning-text);
@@ -259,7 +262,7 @@ code {
 /* Test results and acceptance-criterion verification. A missing result is neutral grey, never green or red. */
 
 .pf-badge--result-passed,
-.pf-badge--verification-passing {
+.pf-badge--test-status-passed {
   border-color: #4ac26b66;
   background: #dafbe1;
   color: #116329;
@@ -267,14 +270,15 @@ code {
 
 .pf-badge--result-failed,
 .pf-badge--result-incomplete,
-.pf-badge--verification-failing {
+.pf-badge--test-status-failed,
+.pf-badge--test-status-incomplete {
   border-color: #ff818266;
   background: #ffebe9;
   color: #a40e26;
 }
 
 .pf-badge--result-never_run,
-.pf-badge--verification-not_verified {
+.pf-badge--test-status-never_run {
   border-color: #d0d7de;
   background: #f6f8fa;
   color: #57606a;
@@ -310,7 +314,8 @@ code {
   color: var(--pf-muted);
 }
 
-.pf-counts__item--failing.pf-counts__item--some {
+.pf-counts__item--failed.pf-counts__item--some,
+.pf-counts__item--incomplete.pf-counts__item--some {
   color: #a40e26;
 }
 

@@ -1,0 +1,16 @@
+id: EVT-20261219-0405
+type: TestChanged
+occurred_at: 2026-12-19T20:33:09.916Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-129
+        expected_revision: 1
+payload:
+  test_id: TEST-129
+  description: Show an implemented feature that is not verified; its pill reads
+    Implemented and is followed by its test status pill.

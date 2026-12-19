@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-132
-description: Project implemented features with an untested acceptance criterion, a test that has never run, a failing test, and no acceptance criteria at all; none is verified, while the same feature with everything passing is.
+description: Project implemented features that have an untested acceptance criterion, a never-run test, a failed test, an incomplete test, a stale result, or no acceptance criteria; none is verified, while the same feature with everything passing and current is.
 id: TEST-125
-last_event_id: EVT-20261219-0358
-revision: 1
+last_event_id: EVT-20261219-0404
+revision: 2

@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 28
 - Requirements: 56
 - Acceptance Criteria: 142
-- Tests: 130
-- Projected from events: 515
-- Last event: EVT-20261219-0389 @ 2026-12-19T20:23:59.537Z
+- Tests: 135
+- Projected from events: 533
+- Last event: EVT-20261219-0407 @ 2026-12-19T20:33:37.403Z
 
 # Capabilities
 
@@ -343,10 +343,10 @@ Requirements:
     - **AC-044**: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
     - **AC-045**: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
 
-### FEAT-027 — Show test results in the review UI (evolving)
+### FEAT-027 — Show test results in the review UI (implemented)
 
 Shows each test scenario with its last result, and acceptance criterion, requirement and feature roll-ups, in the review UI.
-Status reason: Every node gets a test status rolled up from the tests beneath it.
+Status reason: Every node in the product tree has a test status rolled up from the tests beneath it.
 
 
 Requirements:
@@ -377,10 +377,10 @@ Requirements:
 
 - **REQ-056**: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
   - Acceptance criteria:
-    - **AC-139**: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it.
-    - **AC-140**: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.
-    - **AC-141**: Given the product, when the review UI is opened, then the header shows the product's test status.
-    - **AC-142**: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
+    - **AC-139**: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it. `TEST-132`.
+    - **AC-140**: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own. `TEST-133`.
+    - **AC-141**: Given the product, when the review UI is opened, then the header shows the product's test status. `TEST-134`.
+    - **AC-142**: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip. `TEST-135`.
 
 ## CAP-004 — Verify product behaviour with test results (partially_delivered)
 
@@ -476,10 +476,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (evolving)
+### FEAT-025 — Project test results (implemented)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Every node gets a test status rolled up from the tests beneath it.
+Status reason: Every node in the product tree has a test status rolled up from the tests beneath it.
 
 
 Requirements:
@@ -518,7 +518,7 @@ Requirements:
 
 - **REQ-055**: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
   - Acceptance criteria:
-    - **AC-138**: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature.
+    - **AC-138**: Given a capability with a deprecated feature whose tests are failing, when results are rolled up, then neither the capability's nor the product's test status is affected by that feature. `TEST-131`.
 
 ### FEAT-026 — Compact old test runs (deprecated)
 

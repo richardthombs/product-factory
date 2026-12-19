@@ -1,0 +1,16 @@
+id: EVT-20261219-0403
+type: TestChanged
+occurred_at: 2026-12-19T20:33:07.101Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-118
+        expected_revision: 1
+payload:
+  test_id: TEST-118
+  description: Show a requirement, feature, capability and the product; each shows
+    counts of acceptance criteria by test status and no percentage.

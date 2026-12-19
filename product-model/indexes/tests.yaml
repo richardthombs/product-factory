@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 130
+test_count: 135
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -442,22 +442,22 @@ tests:
     description: Project an unfinished run one minute and thirty minutes after its file last changed; first the test is running with its earlier result kept, then it is incomplete.
     id: TEST-099
   - acceptance_criterion_id: AC-104
-    description: Roll up acceptance criteria through a sequence of runs; any failure or incomplete test makes one failing, a missing or skipped-only result makes it not yet verified, otherwise it is passing.
+    description: Roll up a model through several runs; each node takes the worst status beneath it, with No tests above Never run and Incomplete above No tests.
     id: TEST-100
   - acceptance_criterion_id: AC-105
-    description: Roll up an acceptance criterion without tests; it is reported as no test, distinct from one whose tests have not run.
+    description: Roll up an acceptance criterion with no tests; its test status is No tests with no labels.
     id: TEST-101
   - acceptance_criterion_id: AC-106
-    description: Project results from a commit that does not contain the latest version of AC-001; its test results are stale and AC-001 is not yet verified, while AC-002 stays passing.
+    description: Project results from a commit that predates AC-001's latest wording; its tests keep Passed with a Stale label, which every node above carries.
     id: TEST-102
   - acceptance_criterion_id: AC-106
-    description: In a real Git repository, change AC-001 in a commit after the one the results came from; its test results are stale, other results are not, and the commit distance is one.
+    description: In a real Git repository, change AC-001 after the commit the results came from; its tests are stale, AC-001 stays Passed with a Stale label, and the commit distance is one.
     id: TEST-103
   - acceptance_criterion_id: AC-107
-    description: Roll up an acceptance criterion whose tests all pass, one flakily; it is passing and flagged flaky.
+    description: Roll up flaky, skipped and running tests; each acceptance criterion carries its test's label, and the feature, capability and product carry all three.
     id: TEST-104
   - acceptance_criterion_id: AC-108
-    description: Roll up a requirement and a feature; each reports counts of acceptance criteria passing, failing, not yet verified and with no test.
+    description: Count acceptance criteria by test status for two requirements, the feature, the capability and the product.
     id: TEST-105
   - acceptance_criterion_id: AC-110
     description: Select a described test and an older test in the review UI; the first shows its scenario, the second its recorded file path and test name.
@@ -487,16 +487,16 @@ tests:
     description: Show tests with stale, flaky, skipped, running and incomplete results in the document view; each carries its label and the matching tooltip explanation.
     id: TEST-114
   - acceptance_criterion_id: AC-117
-    description: Select a test with no result; it shows a neutral Never run badge and no pass or failure, and its acceptance criterion shows Not yet verified.
+    description: Show a test with no result and its acceptance criterion; both show Never run in neutral grey, with no pass or failure.
     id: TEST-115
   - acceptance_criterion_id: AC-118
-    description: Show an acceptance criterion without tests; it shows No test linked, with an explanation different from Not yet verified.
+    description: Show an acceptance criterion with no tests; it shows No tests, with an explanation different from Never run.
     id: TEST-116
   - acceptance_criterion_id: AC-119
     description: Open the review UI with no test runs received; it shows No test runs received yet with instructions naming the TEST marker, ProductTestReporter and the test-events folder, and hides them once runs arrive.
     id: TEST-117
   - acceptance_criterion_id: AC-120
-    description: Select a requirement and a feature; each shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, and no percentage.
+    description: Show a requirement, feature, capability and the product; each shows counts of acceptance criteria by test status and no percentage.
     id: TEST-118
   - acceptance_criterion_id: AC-121
     description: Open the review UI with a result for TEST-999, which is not in the model; it is listed separately with its result.
@@ -517,7 +517,7 @@ tests:
     description: Project an implemented feature whose tests all pass; it is verified, and becomes verified and flaky after one test passes only on retry.
     id: TEST-124
   - acceptance_criterion_id: AC-132
-    description: Project implemented features with an untested acceptance criterion, a test that has never run, a failing test, and no acceptance criteria at all; none is verified, while the same feature with everything passing is.
+    description: Project implemented features that have an untested acceptance criterion, a never-run test, a failed test, an incomplete test, a stale result, or no acceptance criteria; none is verified, while the same feature with everything passing and current is.
     id: TEST-125
   - acceptance_criterion_id: AC-133
     description: Project an evolving feature whose acceptance criteria all pass; it is not verified.
@@ -529,8 +529,23 @@ tests:
     description: Show a verified feature in the review UI; its pill reads Verified with the verified explanation as its tooltip, and its details also show the recorded status Implemented.
     id: TEST-128
   - acceptance_criterion_id: AC-136
-    description: Show an implemented feature that is not verified; its pill and status read Implemented and no separate recorded status is shown.
+    description: Show an implemented feature that is not verified; its pill reads Implemented and is followed by its test status pill.
     id: TEST-129
   - acceptance_criterion_id: AC-137
     description: Show a verified feature with a flaky pass; Verified appears with a Flaky label and its tooltip, and the label disappears when no pass was flaky.
     id: TEST-130
+  - acceptance_criterion_id: AC-138
+    description: Give a capability a second feature whose test fails, then deprecate that feature; the capability and product go from Failed to Passed, and their counts ignore it.
+    id: TEST-131
+  - acceptance_criterion_id: AC-139
+    description: Show a feature and a capability in the tree; each shows its recorded status pill followed by its test status pill, both with tooltips.
+    id: TEST-132
+  - acceptance_criterion_id: AC-140
+    description: Show a test, an acceptance criterion and a requirement in the tree; each shows one test status pill and no recorded status pill.
+    id: TEST-133
+  - acceptance_criterion_id: AC-141
+    description: Open the review UI; the header summary shows the product's test status.
+    id: TEST-134
+  - acceptance_criterion_id: AC-142
+    description: Show a requirement whose tests carry every label; Stale, Flaky, Skipped and Running follow its test status, each with an explanation.
+    id: TEST-135

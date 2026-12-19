@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-138
+description: Give a capability a second feature whose test fails, then deprecate that feature; the capability and product go from Failed to Passed, and their counts ignore it.
+id: TEST-131
+last_event_id: EVT-20261219-0390
+revision: 1

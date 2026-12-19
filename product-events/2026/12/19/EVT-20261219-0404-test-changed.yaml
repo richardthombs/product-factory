@@ -1,0 +1,18 @@
+id: EVT-20261219-0404
+type: TestChanged
+occurred_at: 2026-12-19T20:33:08.484Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-125
+        expected_revision: 1
+payload:
+  test_id: TEST-125
+  description: Project implemented features that have an untested acceptance
+    criterion, a never-run test, a failed test, an incomplete test, a stale
+    result, or no acceptance criteria; none is verified, while the same feature
+    with everything passing and current is.

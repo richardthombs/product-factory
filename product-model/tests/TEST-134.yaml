@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-141
+description: Open the review UI; the header summary shows the product's test status.
+id: TEST-134
+last_event_id: EVT-20261219-0393
+revision: 1

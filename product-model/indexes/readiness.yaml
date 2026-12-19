@@ -99,8 +99,8 @@ features:
     status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
   - capability_id: CAP-004
     feature_id: FEAT-025
-    status: evolving
-    status_reason: Every node gets a test status rolled up from the tests beneath it.
+    status: implemented
+    status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.
   - capability_id: CAP-004
     deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
     feature_id: FEAT-026
@@ -108,8 +108,8 @@ features:
     status_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
   - capability_id: CAP-003
     feature_id: FEAT-027
-    status: evolving
-    status_reason: Every node gets a test status rolled up from the tests beneath it.
+    status: implemented
+    status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.
   - capability_id: CAP-004
     feature_id: FEAT-028
     status: defining

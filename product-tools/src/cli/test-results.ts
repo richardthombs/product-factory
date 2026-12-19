@@ -31,18 +31,22 @@ async function main(): Promise<void> {
 
   const tests = [...results.tests.values()];
   const count = (predicate: (test: (typeof tests)[number]) => boolean) => tests.filter(predicate).length;
-  const acceptanceCriteria = [...results.acceptanceCriteria.values()];
-  const countAcceptanceCriteria = (status: string) => acceptanceCriteria.filter((rollup) => rollup.status === status).length;
+  const product = results.testStatuses.get(state.product.id);
+  const counts = results.testStatusCounts.get(state.product.id);
+  const labels = product ? ["stale", "flaky", "skipped", "running"].filter((label) => product[label as "stale"]) : [];
 
   console.log(`Test results from ${results.runCount} run(s) in ${testEventsDir}`);
+  console.log(`- product test status: ${formatStatus(product?.status ?? "no_tests")}${labels.length > 0 ? ` (${labels.join(", ")})` : ""}`);
   console.log(
     `- tests: ${count((test) => test.lastResult?.status === "passed")} passed, ${count((test) => test.lastResult?.status === "failed")} failed, ` +
       `${count((test) => test.lastResult?.status === "incomplete")} incomplete, ${count((test) => test.lastResult === null)} never run, ${count((test) => test.stale)} stale`,
   );
-  console.log(
-    `- acceptance criteria: ${countAcceptanceCriteria("passing")} passing, ${countAcceptanceCriteria("failing")} failing, ` +
-      `${countAcceptanceCriteria("not_verified")} not yet verified, ${countAcceptanceCriteria("no_test")} with no test linked`,
-  );
+  if (counts) {
+    console.log(
+      `- acceptance criteria: ${counts.passed} passed, ${counts.failed} failed, ${counts.incomplete} incomplete, ` +
+        `${counts.never_run} never run, ${counts.no_tests} with no tests`,
+    );
+  }
 
   const implemented = [...state.features.values()].filter((feature) => feature.status === "implemented");
   const verified = implemented.filter((feature) => results.featureVerification.get(feature.id)?.verified);
@@ -58,6 +62,12 @@ async function main(): Promise<void> {
   if (results.problems.length > 0) {
     console.log(`- ${results.problems.length} unreadable line(s) were skipped`);
   }
+}
+
+/** "never_run" becomes "Never run". */
+function formatStatus(status: string): string {
+  const words = status.replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 function parseArgs(argv: string[]): Record<string, string> {

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-104
-description: Roll up acceptance criteria through a sequence of runs; any failure or incomplete test makes one failing, a missing or skipped-only result makes it not yet verified, otherwise it is passing.
+description: Roll up a model through several runs; each node takes the worst status beneath it, with No tests above Never run and Incomplete above No tests.
 id: TEST-100
-last_event_id: EVT-20261219-0300
-revision: 1
+last_event_id: EVT-20261219-0395
+revision: 2

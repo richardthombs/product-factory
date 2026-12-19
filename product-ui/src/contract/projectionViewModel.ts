@@ -56,6 +56,7 @@ export type TestView = {
   changes: ChangeView[];
   /** What the test code last reported for this scenario. */
   results: TestResultsView;
+  testStatus: NodeTestStatusView;
 };
 
 /** One completed result of a test. Skipped and running outcomes are reported separately and never replace a result. */
@@ -90,22 +91,25 @@ export type TestResultsView = {
   stale: boolean;
 };
 
-/** Whether an acceptance criterion is shown to be met by its tests. */
-export type VerificationStatus = "passing" | "failing" | "not_verified" | "no_test";
+/**
+ * Every node in the product tree has a test status, worked out from the tests
+ * beneath it and never recorded. A test's comes from its last result; every
+ * other node takes the worst of its children's, in the order listed here.
+ */
+export const TEST_STATUSES = ["failed", "incomplete", "no_tests", "never_run", "passed"] as const;
+export type TestStatus = (typeof TEST_STATUSES)[number];
 
-export type AcceptanceCriterionVerificationView = {
-  status: VerificationStatus;
-  flaky: boolean;
+export type NodeTestStatusView = {
+  status: TestStatus;
+  /** Labels carried up from any test beneath the node. */
   stale: boolean;
+  flaky: boolean;
+  skipped: boolean;
+  running: boolean;
 };
 
-/** How many acceptance criteria are in each verification state. Deliberately not a percentage. */
-export type VerificationCountsView = {
-  passing: number;
-  failing: number;
-  notVerified: number;
-  noTest: number;
-};
+/** How many acceptance criteria beneath a node have each test status. Deliberately not a percentage. */
+export type TestStatusCountsView = Record<TestStatus, number>;
 
 export type OrphanResultView = {
   /** A TEST id that test code reported but the product model does not contain. */
@@ -131,7 +135,7 @@ export type AcceptanceCriterionView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   tests: TestView[];
-  verification: AcceptanceCriterionVerificationView;
+  testStatus: NodeTestStatusView;
 };
 
 export type RequirementView = {
@@ -141,7 +145,8 @@ export type RequirementView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   acceptanceCriteria: AcceptanceCriterionView[];
-  verification: VerificationCountsView;
+  testStatus: NodeTestStatusView;
+  testStatusCounts: TestStatusCountsView;
 };
 
 export type FeatureView = {
@@ -155,7 +160,8 @@ export type FeatureView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   requirements: RequirementView[];
-  verification: VerificationCountsView;
+  testStatus: NodeTestStatusView;
+  testStatusCounts: TestStatusCountsView;
   /**
    * Worked out from test results, never recorded: the recorded status is implemented
    * and every acceptance criterion is passing. The UI then shows the status as Verified.
@@ -175,6 +181,8 @@ export type CapabilityView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   features: FeatureView[];
+  testStatus: NodeTestStatusView;
+  testStatusCounts: TestStatusCountsView;
 };
 
 export type ProductView = {
@@ -184,6 +192,8 @@ export type ProductView = {
   description: string;
   revision: RevisionView | null;
   changes: ChangeView[];
+  testStatus: NodeTestStatusView;
+  testStatusCounts: TestStatusCountsView;
 };
 
 export type ProjectionSourceView = {
@@ -229,3 +239,4 @@ export function formatStatusLabel(status: string): string {
   const words = status.replaceAll("_", " ").trim().toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
+

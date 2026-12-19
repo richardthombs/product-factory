@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { ChangeView, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
-import { FlakyBadge, TestResultSummary, VerificationBadge, VerificationCounts, formatAge } from "./TestResults.js";
+import { NodeStatus } from "./NodeStatus.js";
+import { TestResultSummary, TestStatusCounts, TestStatusPills, formatAge } from "./TestResults.js";
 import {
   childrenOf,
   ENTITY_KIND_LABELS,
@@ -52,7 +53,6 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
           <>
             <Fact label="Status">
               <StatusBadge status={entityStatus(entity) ?? entity.status} description={statusDescription(entity, projection)} />
-              {entity.kind === "feature" && entity.verifiedFlaky ? <> <FlakyBadge /></> : null}
             </Fact>
             {entity.kind === "feature" && entity.verified ? (
               <Fact label="Recorded status">
@@ -65,14 +65,14 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         {entity.kind === "feature" && entity.deprecatedReason ? (
           <Fact label="Deprecated reason">{entity.deprecatedReason}</Fact>
         ) : null}
-        {entity.kind === "feature" || entity.kind === "requirement" ? (
-          <Fact label="Acceptance criteria">
-            <VerificationCounts counts={entity.verification} />
+        {entity.kind !== "test" ? (
+          <Fact label="Test status">
+            <TestStatusPills testStatus={entity.testStatus} kind={entity.kind} />
           </Fact>
         ) : null}
-        {entity.kind === "acceptance_criterion" ? (
-          <Fact label="Verification">
-            <VerificationBadge verification={entity.verification} />
+        {entity.kind === "product" || entity.kind === "capability" || entity.kind === "feature" || entity.kind === "requirement" ? (
+          <Fact label="Acceptance criteria">
+            <TestStatusCounts counts={entity.testStatusCounts} />
           </Fact>
         ) : null}
         {entity.kind === "test" ? (
@@ -161,23 +161,15 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
     case "product":
     case "capability":
     case "feature": {
-      const status = entityStatus(entity);
       return (
         <section className={`pf-doc__section pf-doc__section--${entity.kind}`} data-entity-id={entity.id}>
           <Heading depth={depth} className={`pf-doc__heading pf-doc__heading--${entity.kind}`}>
-            {idLink} <span className="pf-doc__name">{entity.name}</span>
-            {status ? (
-              <>
-                {" "}
-                <StatusBadge status={status} description={statusDescription(entity, projection)} />
-                {entity.kind === "feature" && entity.verifiedFlaky ? <> <FlakyBadge /></> : null}
-              </>
-            ) : null}
+            {idLink} <span className="pf-doc__name">{entity.name}</span> <NodeStatus entity={entity} projection={projection} />
           </Heading>
           <p className="pf-doc__text">{entity.description}</p>
-          {entity.kind === "feature" ? (
+          {entity.kind !== "product" ? (
             <p className="pf-doc__counts">
-              <VerificationCounts counts={entity.verification} />
+              <TestStatusCounts counts={entity.testStatusCounts} />
             </p>
           ) : null}
           {descendants}
@@ -188,11 +180,11 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
       return (
         <section className="pf-doc__section pf-doc__section--requirement" data-entity-id={entity.id}>
           <Heading depth={depth} className="pf-doc__heading pf-doc__heading--requirement">
-            Requirement {idLink}
+            Requirement {idLink} <NodeStatus entity={entity} projection={projection} />
           </Heading>
           <p className="pf-doc__text pf-doc__text--requirement">{entity.description}</p>
           <p className="pf-doc__counts">
-            <VerificationCounts counts={entity.verification} />
+            <TestStatusCounts counts={entity.testStatusCounts} />
           </p>
           {descendants}
         </section>
@@ -201,7 +193,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
       return (
         <section className="pf-doc__section pf-doc__section--acceptance_criterion" data-entity-id={entity.id}>
           <p className="pf-doc__text">
-            {idLink} {entity.text} <VerificationBadge verification={entity.verification} />
+            {idLink} {entity.text} <NodeStatus entity={entity} projection={projection} />
           </p>
           {descendants}
         </section>

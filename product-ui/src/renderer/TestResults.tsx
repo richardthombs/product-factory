@@ -1,10 +1,11 @@
 import type {
-  AcceptanceCriterionVerificationView,
+  EntityKind,
+  NodeTestStatusView,
   ProjectionViewModel,
   TestResultView,
   TestResultsView,
-  VerificationCountsView,
-  VerificationStatus,
+  TestStatus,
+  TestStatusCountsView,
 } from "../contract/projectionViewModel.js";
 import { UNTESTED_DESCRIPTION } from "./Badges.js";
 import { Tooltip } from "./Tooltip.js";
@@ -22,19 +23,64 @@ export const TEST_RESULT_DESCRIPTIONS = {
   otherBranch: "This result came from a different branch from the one being viewed.",
 } as const;
 
-export const VERIFICATION_DESCRIPTIONS: Record<VerificationStatus, string> = {
-  passing: "Every test of this acceptance criterion last passed, against its current wording.",
-  failing: "At least one test of this acceptance criterion last failed or did not finish.",
-  not_verified: "Tests are linked, but at least one has no current result: it has never run, has only been skipped, or its result is stale.",
-  no_test: UNTESTED_DESCRIPTION,
+export const TEST_STATUS_LABELS: Record<TestStatus, string> = {
+  passed: "Passed",
+  failed: "Failed",
+  incomplete: "Incomplete",
+  never_run: "Never run",
+  no_tests: "No tests",
 };
 
-const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
-  passing: "Passing",
-  failing: "Failing",
-  not_verified: "Not yet verified",
-  no_test: "No test linked",
+/** What a test status means for anything above a single test, which takes the worst status beneath it. */
+export const GROUP_TEST_STATUS_DESCRIPTIONS: Record<TestStatus, string> = {
+  passed: "Every test beneath this passed the last time it ran.",
+  failed: "At least one test beneath this failed the last time it ran.",
+  incomplete: "No test beneath this failed, but at least one started and never finished.",
+  no_tests: UNTESTED_DESCRIPTION,
+  never_run: "Tests exist beneath this, but at least one has never run or has only been skipped. None has failed.",
 };
+
+const GROUP_LABEL_DESCRIPTIONS = {
+  stale: "At least one test result beneath this came from before its acceptance criterion last changed.",
+  flaky: "At least one test beneath this passed only after the test framework retried it.",
+  skipped: "Recent runs skipped at least one test beneath this.",
+  running: "A test run that has not finished yet is running at least one test beneath this.",
+} as const;
+
+/**
+ * A node's test status followed by any labels carried up from the tests beneath it.
+ * Pass `hideStatus` to show only the labels, for example next to a Verified feature.
+ */
+export function TestStatusPills({ testStatus, kind, hideStatus = false }: { testStatus: NodeTestStatusView; kind: EntityKind; hideStatus?: boolean }) {
+  const single = kind === "test";
+  const description = single
+    ? TEST_RESULT_DESCRIPTIONS[testStatus.status === "no_tests" ? "never_run" : testStatus.status]
+    : GROUP_TEST_STATUS_DESCRIPTIONS[testStatus.status];
+  const labels = (["stale", "flaky", "skipped", "running"] as const).filter((label) => testStatus[label]);
+  return (
+    <span className="pf-test-status">
+      {hideStatus ? null : (
+        <Pill
+          className={`pf-badge--test-status pf-badge--test-status-${testStatus.status}`}
+          label={TEST_STATUS_LABELS[testStatus.status]}
+          description={description}
+          data={{ "data-test-status": testStatus.status }}
+        />
+      )}
+      {labels.map((label) => (
+        <span key={label}>
+          {" "}
+          <Pill
+            className={`pf-badge--flag pf-badge--flag-${label}`}
+            label={label.charAt(0).toUpperCase() + label.slice(1)}
+            description={single ? TEST_RESULT_DESCRIPTIONS[label] : GROUP_LABEL_DESCRIPTIONS[label]}
+            data={{ "data-flag": label }}
+          />
+        </span>
+      ))}
+    </span>
+  );
+}
 
 function Pill({ className, label, description, data }: { className: string; label: string; description: string; data?: Record<string, string> }) {
   return (
@@ -43,22 +89,6 @@ function Pill({ className, label, description, data }: { className: string; labe
         {label}
       </span>
     </Tooltip>
-  );
-}
-
-/** Whether an acceptance criterion is shown to be met, with flaky and stale warnings. */
-export function VerificationBadge({ verification }: { verification: AcceptanceCriterionVerificationView }) {
-  return (
-    <>
-      <Pill
-        className={`pf-badge--verification pf-badge--verification-${verification.status}`}
-        label={VERIFICATION_LABELS[verification.status]}
-        description={VERIFICATION_DESCRIPTIONS[verification.status]}
-        data={{ "data-verification": verification.status, ...(verification.status === "no_test" ? { "data-untested": "true" } : {}) }}
-      />
-      {verification.flaky ? <> <FlagPill kind="flaky" /></> : null}
-      {verification.stale ? <> <FlagPill kind="stale" /></> : null}
-    </>
   );
 }
 
@@ -178,20 +208,19 @@ function ResultFlags({ results, result, branch, now }: { results: TestResultsVie
   );
 }
 
-/** Counts of acceptance criteria by verification state, never a percentage. */
-export function VerificationCounts({ counts }: { counts: VerificationCountsView }) {
-  const parts: Array<[number, string, VerificationStatus]> = [
-    [counts.passing, "passing", "passing"],
-    [counts.failing, "failing", "failing"],
-    [counts.notVerified, "not yet verified", "not_verified"],
-    [counts.noTest, "no test linked", "no_test"],
-  ];
+/** Counts of acceptance criteria by test status, worst first. Never a percentage. */
+export function TestStatusCounts({ counts }: { counts: TestStatusCountsView }) {
+  const order: TestStatus[] = ["passed", "failed", "incomplete", "never_run", "no_tests"];
   return (
-    <span className="pf-counts" aria-label="Acceptance criteria by verification state">
-      {parts.map(([count, label, status], index) => (
-        <span key={status} className={`pf-counts__item pf-counts__item--${status}${count > 0 ? " pf-counts__item--some" : ""}`} data-count={status}>
+    <span className="pf-counts" aria-label="Acceptance criteria by test status">
+      {order.map((status, index) => (
+        <span
+          key={status}
+          className={`pf-counts__item pf-counts__item--${status}${counts[status] > 0 ? " pf-counts__item--some" : ""}`}
+          data-count={status}
+        >
           {index > 0 ? " · " : ""}
-          {count} {label}
+          {counts[status]} {TEST_STATUS_LABELS[status].toLowerCase()}
         </span>
       ))}
     </span>
@@ -263,3 +292,4 @@ export function formatAge(from: string, now: string): string {
 function plural(count: number, noun: string): string {
   return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }
+

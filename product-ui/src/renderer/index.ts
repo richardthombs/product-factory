@@ -17,16 +17,18 @@ export {
   type ProjectionCounts,
   type ProjectionIndex,
 } from "./projectionIndex.js";
+export { NodeStatus, type NodeStatusProps } from "./NodeStatus.js";
 export {
   FlakyBadge,
   formatAge,
+  GROUP_TEST_STATUS_DESCRIPTIONS,
   ResultBadge,
   TEST_RESULT_DESCRIPTIONS,
+  TEST_STATUS_LABELS,
   TestResultsNotice,
   TestResultSummary,
-  VERIFICATION_DESCRIPTIONS,
-  VerificationBadge,
-  VerificationCounts,
+  TestStatusCounts,
+  TestStatusPills,
   type TestResultSummaryProps,
 } from "./TestResults.js";
 export { Tooltip, type TooltipProps } from "./Tooltip.js";

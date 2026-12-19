@@ -273,7 +273,7 @@ To see the latest results:
 npm run test-results
 ```
 
-This reads `test-events/`, works out each test's last result and last pass, and rolls them up to acceptance criteria (passing, failing, not yet verified, or no test linked), requirements and features. A result is stale when its acceptance criterion changed in a commit after the one the result came from. A feature recorded as `implemented` is reported as verified while every one of its acceptance criteria is passing; `verified` itself is never recorded. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
+This reads `test-events/` and works out each test's last result and last pass. Every node in the product tree then gets a **test status**, never recorded: a test's comes from its last result, and every other node takes the worst status beneath it, in the order Failed, Incomplete, No tests, Never run, Passed. Stale, Flaky, Skipped and Running are carried up as labels, and deprecated features and capabilities are left out. A result is stale when its acceptance criterion changed in a commit after the one the result came from. A feature recorded as `implemented` is reported as verified while its test status is Passed with no Stale label; `verified` itself is never recorded. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
 
 ## Current scope
 

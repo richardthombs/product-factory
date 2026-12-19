@@ -1,0 +1,18 @@
+id: EVT-20261219-0390
+type: TestCreated
+occurred_at: 2026-12-19T20:32:48.176Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-138
+        expected_revision: 1
+payload:
+  test_id: TEST-131
+  acceptance_criterion_id: AC-138
+  description: Give a capability a second feature whose test fails, then deprecate
+    that feature; the capability and product go from Failed to Passed, and their
+    counts ignore it.

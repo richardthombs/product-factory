@@ -7,8 +7,8 @@ import type {
   TestResultsView,
   TestView,
 } from "../src/contract/projectionViewModel.js";
-import { ProductModelView, TEST_RESULT_DESCRIPTIONS, VERIFICATION_DESCRIPTIONS } from "../src/renderer/index.js";
-import { createProjectionFixture, neverRun } from "./fixtures/projectionFixture.js";
+import { GROUP_TEST_STATUS_DESCRIPTIONS, ProductModelView, TEST_RESULT_DESCRIPTIONS } from "../src/renderer/index.js";
+import { createProjectionFixture, neverRun, statusCounts, testStatus } from "./fixtures/projectionFixture.js";
 
 afterEach(cleanup);
 
@@ -37,16 +37,26 @@ function results(overrides: Partial<TestResultsView>): TestResultsView {
   return { ...neverRun(), ...overrides };
 }
 
+/** A test's status follows from its results, as the server would work it out. */
+function statusFromResults(testResults: TestResultsView) {
+  return testStatus(testResults.lastResult?.status ?? "never_run", {
+    stale: testResults.stale,
+    flaky: testResults.lastResult?.flaky ?? false,
+    skipped: testResults.skippedSince !== null,
+    running: testResults.runningSince !== null,
+  });
+}
+
 function test(id: string, description: string | null, testResults: TestResultsView): TestView {
-  return { kind: "test", id, description, filePath: null, testName: null, revision: null, changes: [], results: testResults };
+  return { kind: "test", id, description, filePath: null, testName: null, revision: null, changes: [], results: testResults, testStatus: statusFromResults(testResults) };
 }
 
 /**
  * The base fixture with results received:
- * - AC-001 (failing): TEST-001 passed 3 days ago, TEST-002 failing, TEST-003 passed on another branch,
- *   TEST-005 skipped and running, TEST-006 incomplete
- * - AC-002: no test linked
- * - AC-003 (not yet verified): TEST-004 never run
+ * - AC-001 (Failed, with every label): TEST-001 passed 3 days ago, TEST-002 failing, TEST-003 passed on
+ *   another branch (stale, flaky), TEST-005 skipped and running, TEST-006 incomplete
+ * - AC-002: No tests
+ * - AC-003 (Never run): TEST-004 never run
  * - an orphan result for TEST-999
  */
 function projectionWithResults(): ProjectionViewModel {
@@ -55,6 +65,7 @@ function projectionWithResults(): ProjectionViewModel {
   const [ac001, ac002] = requirement.acceptanceCriteria;
 
   ac001.tests[0].results = results({ lastResult: result({}), lastPassed: result({}) });
+  ac001.tests[0].testStatus = statusFromResults(ac001.tests[0].results);
   ac001.tests.push(
     test("TEST-002", "Export a requirement set and check the Markdown headings.", results({
       lastResult: result({ status: "failed", finishedAt: ago(24), message: "expected '## Heading' to be present", runId: "run-9" }),
@@ -77,8 +88,9 @@ function projectionWithResults(): ProjectionViewModel {
       failingSince: ago(5),
     })),
   );
-  ac001.verification = { status: "failing", flaky: false, stale: true };
-  ac002.verification = { status: "no_test", flaky: false, stale: false };
+  const everyLabel = { stale: true, flaky: true, skipped: true, running: true };
+  ac001.testStatus = testStatus("failed", everyLabel);
+  ac002.testStatus = testStatus("no_tests");
   requirement.acceptanceCriteria.push({
     kind: "acceptance_criterion",
     id: "AC-003",
@@ -86,10 +98,13 @@ function projectionWithResults(): ProjectionViewModel {
     revision: null,
     changes: [],
     tests: [test("TEST-004", "Export a large requirement set.", neverRun())],
-    verification: { status: "not_verified", flaky: false, stale: false },
+    testStatus: testStatus("never_run"),
   });
-  requirement.verification = { passing: 0, failing: 1, notVerified: 1, noTest: 1 };
-  projection.capabilities[0].features[0].verification = { passing: 0, failing: 1, notVerified: 1, noTest: 1 };
+  const counts = statusCounts({ failed: 1, never_run: 1, no_tests: 1 });
+  for (const node of [requirement, projection.capabilities[0].features[0], projection.capabilities[0], projection.product]) {
+    node.testStatus = testStatus("failed", everyLabel);
+    node.testStatusCounts = counts;
+  }
   projection.testResults = {
     received: true,
     runCount: 3,
@@ -202,27 +217,31 @@ describe("test results in the review UI", () => {
     expect(tooltipOf(incomplete)).toBe(TEST_RESULT_DESCRIPTIONS.incomplete);
   });
 
-  it("shows a test with no result as never run and its acceptance criterion as not yet verified [TEST-115]", () => {
+  it("shows Never run in neutral grey for a test with no result and for every node above it whose worst status is Never run [TEST-115]", () => {
     const details = renderAndSelect(projectionWithResults(), "TEST-004");
     const badge = fact(details, "Last result").querySelector('[data-result="never_run"]')!;
     expect(visibleText(badge)).toBe("Never run");
     expect(badge.className).toContain("pf-badge--result-never_run");
     expect(fact(details, "Last result").querySelector('[data-result="passed"], [data-result="failed"]')).toBeNull();
 
-    const treeRow = document.querySelector('.pf-review__tree [data-entity-id="AC-003"] > .pf-tree__row')!;
-    const verification = treeRow.querySelector('[data-verification="not_verified"]')!;
-    expect(verification.textContent).toBe("Not yet verified");
-    expect(tooltipOf(verification)).toBe(VERIFICATION_DESCRIPTIONS.not_verified);
+    const testRow = document.querySelector('.pf-review__tree [data-entity-id="TEST-004"] > .pf-tree__row')!;
+    expect(testRow.querySelector('[data-test-status="never_run"]')!.className).toContain("pf-badge--test-status-never_run");
+    const acRow = document.querySelector('.pf-review__tree [data-entity-id="AC-003"] > .pf-tree__row')!;
+    const status = acRow.querySelector('[data-test-status]')!;
+    expect(status.getAttribute("data-test-status")).toBe("never_run");
+    expect(visibleText(status)).toBe("Never run");
+    expect(status.className).toContain("pf-badge--test-status-never_run");
+    expect(tooltipOf(status)).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.never_run);
   });
 
-  it("shows an acceptance criterion with no linked tests as having no test, distinct from not yet verified [TEST-116]", () => {
+  it("shows No tests for a node with no tests beneath it, distinct from Never run [TEST-116]", () => {
     renderAndSelect(projectionWithResults(), "AC-002");
     const row = document.querySelector('.pf-review__tree [data-entity-id="AC-002"] > .pf-tree__row')!;
-    const badge = row.querySelector("[data-verification]")!;
-    expect(badge.getAttribute("data-verification")).toBe("no_test");
-    expect(badge.textContent).toBe("No test linked");
-    expect(tooltipOf(badge)).toBe(VERIFICATION_DESCRIPTIONS.no_test);
-    expect(VERIFICATION_DESCRIPTIONS.no_test).not.toBe(VERIFICATION_DESCRIPTIONS.not_verified);
+    const badge = row.querySelector("[data-test-status]")!;
+    expect(badge.getAttribute("data-test-status")).toBe("no_tests");
+    expect(visibleText(badge)).toBe("No tests");
+    expect(tooltipOf(badge)).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.no_tests);
+    expect(GROUP_TEST_STATUS_DESCRIPTIONS.no_tests).not.toBe(GROUP_TEST_STATUS_DESCRIPTIONS.never_run);
   });
 
   it("explains how to set up test reporting when no test runs have been received [TEST-117]", () => {
@@ -238,14 +257,59 @@ describe("test results in the review UI", () => {
     expect(screen.getByRole("region", { name: "Test results" }).textContent).not.toContain("No test runs received yet");
   });
 
-  it("shows counts of acceptance criteria by state for requirements and features, not a percentage [TEST-118]", () => {
-    for (const id of ["REQ-001", "FEAT-001"]) {
-      const details = renderAndSelect(projectionWithResults(), id);
+  it("shows how many acceptance criteria have each test status for requirements, features, capabilities and the product, not a percentage [TEST-118]", () => {
+    for (const id of ["REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
+      const details = id === "PROD-001"
+        ? (render(<ProductModelView projection={projectionWithResults()} />), screen.getByRole("region", { name: "Entity details" }))
+        : renderAndSelect(projectionWithResults(), id);
       const counts = fact(details, "Acceptance criteria");
-      expect(counts.textContent).toBe("0 passing · 1 failing · 1 not yet verified · 1 no test linked");
+      expect(counts.textContent, id).toBe("0 passed · 1 failed · 0 incomplete · 1 never run · 1 no tests");
       expect(details.textContent).not.toContain("%");
       cleanup();
     }
+  });
+
+  it("shows a feature's or capability's recorded status followed by its test status, each explained [TEST-132]", () => {
+    renderAndSelect(projectionWithResults(), "FEAT-001");
+    for (const id of ["FEAT-001", "CAP-001"]) {
+      const row = document.querySelector(`.pf-review__tree [data-entity-id="${id}"] > .pf-tree__row`)!;
+      const pills = [...row.querySelectorAll(".pf-badge")];
+      expect(pills[0].className, id).toContain("pf-badge--status");
+      expect(pills[1].getAttribute("data-test-status"), id).toBe("failed");
+      expect(tooltipOf(pills[0]), id).toBeTruthy();
+      expect(tooltipOf(pills[1]), id).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.failed);
+    }
+  });
+
+  it("shows only a test status for tests, acceptance criteria and requirements [TEST-133]", () => {
+    renderAndSelect(projectionWithResults(), "FEAT-001");
+    for (const id of ["TEST-001", "AC-001", "REQ-001"]) {
+      const row = document.querySelector(`.pf-review__tree [data-entity-id="${id}"] > .pf-tree__row`)!;
+      expect(row.querySelector(".pf-badge--status"), id).toBeNull();
+      expect(row.querySelectorAll("[data-test-status]"), id).toHaveLength(1);
+    }
+    const testPill = document.querySelector('.pf-review__tree [data-entity-id="TEST-001"] > .pf-tree__row [data-test-status]')!;
+    expect(visibleText(testPill)).toBe("Passed");
+    expect(tooltipOf(testPill)).toBe(TEST_RESULT_DESCRIPTIONS.passed);
+  });
+
+  it("shows the product's test status in the header [TEST-134]", () => {
+    render(<ProductModelView projection={projectionWithResults()} />);
+    const summary = screen.getByLabelText("Projection summary");
+    const status = within(summary).getByText("Test status", { selector: "dt" }).nextElementSibling!;
+    expect(status.querySelector("[data-test-status]")!.getAttribute("data-test-status")).toBe("failed");
+  });
+
+  it("shows Stale, Flaky, Skipped and Running labels after a node's test status, each explained [TEST-135]", () => {
+    renderAndSelect(projectionWithResults(), "FEAT-001");
+    const row = document.querySelector('.pf-review__tree [data-entity-id="REQ-001"] > .pf-tree__row')!;
+    const labels = [...row.querySelectorAll("[data-flag]")];
+    expect(labels.map((label) => visibleText(label))).toEqual(["Stale", "Flaky", "Skipped", "Running"]);
+    expect(tooltipOf(labels[0])).toContain("before its acceptance criterion last changed");
+    expect(tooltipOf(labels[1])).toContain("only after the test framework retried it");
+    // Labels come after the test status.
+    const status = row.querySelector("[data-test-status]")!;
+    expect(status.compareDocumentPosition(labels[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("lists results for TEST ids that are not in the product model [TEST-119]", () => {
@@ -269,6 +333,7 @@ describe("test results in the review UI", () => {
       feature.status = "implemented";
       feature.verified = options.verified;
       feature.verifiedFlaky = options.flaky ?? false;
+      feature.testStatus = testStatus(options.verified ? "passed" : "failed", { flaky: options.flaky ?? false });
       return projection;
     }
 
@@ -290,6 +355,10 @@ describe("test results in the review UI", () => {
       const details = renderAndSelect(projectionWithFeature({ verified: false }), "FEAT-001");
 
       expect(visibleText(featureStatusPill())).toBe("Implemented");
+      const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
+      const pills = [...row.querySelectorAll(".pf-badge")];
+      expect(pills.indexOf(featureStatusPill())).toBe(0);
+      expect(pills[1].getAttribute("data-test-status")).toBe("failed");
       expect(visibleText(fact(details, "Status"))).toBe("Implemented");
       expect(within(details).queryByText("Recorded status")).toBeNull();
     });
@@ -299,8 +368,10 @@ describe("test results in the review UI", () => {
 
       const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
       expect(row.querySelector('[data-flag="flaky"]')).not.toBeNull();
-      expect(visibleText(fact(details, "Status"))).toBe("Verified Flaky");
-      expect(tooltipOf(fact(details, "Status").querySelector('[data-flag="flaky"]')!)).toBe(TEST_RESULT_DESCRIPTIONS.flaky);
+      expect(visibleText(row)).toContain("Verified Flaky");
+      expect(visibleText(fact(details, "Status"))).toBe("Verified");
+      expect(visibleText(fact(details, "Test status"))).toBe("Passed Flaky");
+      expect(tooltipOf(fact(details, "Test status").querySelector('[data-flag="flaky"]')!)).toContain("retried");
 
       cleanup();
       renderAndSelect(projectionWithFeature({ verified: true }), "FEAT-001");
@@ -308,3 +379,4 @@ describe("test results in the review UI", () => {
     });
   });
 });
+

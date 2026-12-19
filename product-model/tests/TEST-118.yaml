@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-120
-description: Select a requirement and a feature; each shows counts of acceptance criteria passing, failing, not yet verified and with no test linked, and no percentage.
+description: Show a requirement, feature, capability and the product; each shows counts of acceptance criteria by test status and no percentage.
 id: TEST-118
-last_event_id: EVT-20261219-0319
-revision: 1
+last_event_id: EVT-20261219-0403
+revision: 2

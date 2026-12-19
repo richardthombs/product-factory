@@ -134,7 +134,7 @@ describe("review server", () => {
     expect(body.projection.testResults).toMatchObject({ received: false, runCount: 0, folder: testEventsDir });
     const testOf = (projection: ProjectionViewModel) => projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
     expect(testOf(body.projection).tests[0].results.lastResult).toBeNull();
-    expect(testOf(body.projection).verification.status).toBe("not_verified");
+    expect(testOf(body.projection).testStatus.status).toBe("never_run");
 
     // A run arrives while the server is running; the next request includes it.
     await mkdir(testEventsDir, { recursive: true });
@@ -155,7 +155,7 @@ describe("review server", () => {
     if (body.status !== "ok") throw new Error("expected a projection");
     expect(body.projection.testResults).toMatchObject({ received: true, runCount: 1 });
     expect(testOf(body.projection).tests[0].results.lastResult).toMatchObject({ status: "passed", runId: "run-1", finishedAt: "2026-06-02T09:00:03.000Z" });
-    expect(testOf(body.projection).verification.status).toBe("passing");
+    expect(testOf(body.projection).testStatus.status).toBe("passed");
   });
 
   it("shows every test as never run after the test-events folder is deleted, and the next run recreates it [TEST-120]", async () => {
@@ -177,17 +177,18 @@ describe("review server", () => {
       const { status, body } = await getProjection(server);
       if (body.status !== "ok") throw new Error(`expected a projection, got ${status}`);
       const criterion = body.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
-      return { received: body.projection.testResults.received, lastResult: criterion.tests[0].results.lastResult, verification: criterion.verification.status };
+      return { received: body.projection.testResults.received, lastResult: criterion.tests[0].results.lastResult, verification: criterion.testStatus.status };
     };
 
     runOnce();
-    expect(await lastResultAndReceived()).toMatchObject({ received: true, lastResult: { status: "passed" }, verification: "passing" });
+    expect(await lastResultAndReceived()).toMatchObject({ received: true, lastResult: { status: "passed" }, verification: "passed" });
 
     await rm(testEventsDir, { recursive: true, force: true });
-    expect(await lastResultAndReceived()).toEqual({ received: false, lastResult: null, verification: "not_verified" });
+    expect(await lastResultAndReceived()).toEqual({ received: false, lastResult: null, verification: "never_run" });
 
     runOnce();
     await access(testEventsDir);
     expect(await lastResultAndReceived()).toMatchObject({ received: true, lastResult: { status: "passed" } });
   });
 });
+

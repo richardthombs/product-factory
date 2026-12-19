@@ -4,7 +4,7 @@
 capability_id: CAP-004
 description: Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
 id: FEAT-025
-last_event_id: EVT-20261219-0371
+last_event_id: EVT-20261219-0406
 name: Project test results
 requirement_ids:
   - REQ-044
@@ -12,6 +12,6 @@ requirement_ids:
   - REQ-046
   - REQ-053
   - REQ-055
-revision: 11
-status: evolving
-status_reason: Every node gets a test status rolled up from the tests beneath it.
+revision: 12
+status: implemented
+status_reason: Every node in the product tree has a test status rolled up from the tests beneath it.

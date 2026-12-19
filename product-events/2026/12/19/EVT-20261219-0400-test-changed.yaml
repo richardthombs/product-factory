@@ -1,0 +1,16 @@
+id: EVT-20261219-0400
+type: TestChanged
+occurred_at: 2026-12-19T20:33:02.632Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-105
+        expected_revision: 1
+payload:
+  test_id: TEST-105
+  description: Count acceptance criteria by test status for two requirements, the
+    feature, the capability and the product.

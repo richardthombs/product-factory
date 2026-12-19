@@ -1,0 +1,17 @@
+id: EVT-20261219-0399
+type: TestChanged
+occurred_at: 2026-12-19T20:33:01.070Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-104
+        expected_revision: 1
+payload:
+  test_id: TEST-104
+  description: Roll up flaky, skipped and running tests; each acceptance criterion
+    carries its test's label, and the feature, capability and product carry all
+    three.
