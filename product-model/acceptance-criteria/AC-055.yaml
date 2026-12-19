@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-055
+last_event_id: EVT-20261219-0063
+requirement_id: REQ-028
+revision: 2
+tests:
+  - TEST-054
+text: Given a projection view model, when it is built from the event store, then it includes a description of every capability and feature status so that the renderer does not hard-code their meanings.

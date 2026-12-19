@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-035
+last_event_id: EVT-20261219-0040
+requirement_id: REQ-021
+revision: 4
+tests:
+  - TEST-040
+  - TEST-041
+  - TEST-043
+text: Given a valid event stream on the current branch, when the user opens the review UI, then it shows the product with its capabilities, features, requirements, acceptance criteria and linked tests in their hierarchy.

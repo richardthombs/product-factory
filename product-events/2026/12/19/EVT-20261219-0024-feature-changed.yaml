@@ -1,0 +1,18 @@
+id: EVT-20261219-0024
+type: FeatureChanged
+occurred_at: 2026-12-19T12:28:40.729Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-017
+        expected_revision: 3
+payload:
+  feature_id: FEAT-017
+  description: Publishes a notification over a local, per-repository IPC channel
+    (a named pipe on Windows, a Unix domain socket on macOS and Linux) whenever
+    product events are appended, so subscribed processes can react without
+    watching the file system.

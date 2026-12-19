@@ -1,0 +1,18 @@
+id: EVT-20261219-0053
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:14:03.001Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-028
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-054
+  requirement_id: REQ-028
+  text: Given labels for capability statuses, feature statuses or untested
+    acceptance criteria, when they are displayed in the review UI, then their
+    text is in sentence case, such as "In delivery", "Shaping" and "Untested".

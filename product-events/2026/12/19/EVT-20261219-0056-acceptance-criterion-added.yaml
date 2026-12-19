@@ -1,0 +1,18 @@
+id: EVT-20261219-0056
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:14:03.967Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-029
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-056
+  requirement_id: REQ-029
+  text: Given a selected entity, when the details panel is shown, then it lists
+    each event that affected the entity, newest first, with its event id, time,
+    actor and a description of the change.

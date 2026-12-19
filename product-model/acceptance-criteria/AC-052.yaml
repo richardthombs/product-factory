@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-052
+last_event_id: EVT-20261219-0060
+requirement_id: REQ-027
+revision: 2
+tests:
+  - TEST-051
+text: Given the details panel shows the tree below the selected entity, when the user selects a descendant in it, then that descendant becomes the selected entity.

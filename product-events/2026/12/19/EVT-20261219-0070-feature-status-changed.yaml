@@ -1,0 +1,17 @@
+id: EVT-20261219-0070
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T14:31:30.039Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 12
+payload:
+  feature_id: FEAT-016
+  status: evolving
+  reason: Presenting the details panel as a document, giving statuses distinct
+    colours, and aligning tree labels.

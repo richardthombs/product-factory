@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-049
+last_event_id: EVT-20261219-0033
+requirement_id: REQ-026
+revision: 1
+tests: []
+text: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it.

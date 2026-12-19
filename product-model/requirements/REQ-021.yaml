@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-035
+  - AC-036
+  - AC-037
+  - AC-038
+description: The system shall serve a local web UI that presents the product model projected in memory from the current working tree's product events, from the product down to tests.
+feature_id: FEAT-016
+id: REQ-021
+last_event_id: EVT-20261219-0007
+revision: 5

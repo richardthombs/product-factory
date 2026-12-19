@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-058
+file_path: product-ui/tests/productModelView.test.tsx
+id: TEST-060
+last_event_id: EVT-20261219-0078
+revision: 1
+test_name: opens the navigation tree with capabilities expanded and features collapsed

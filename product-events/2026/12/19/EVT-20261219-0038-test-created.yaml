@@ -1,0 +1,17 @@
+id: EVT-20261219-0038
+type: TestCreated
+occurred_at: 2026-12-19T12:46:45.855Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-035
+        expected_revision: 2
+payload:
+  test_id: TEST-041
+  acceptance_criterion_id: AC-035
+  file_path: product-ui/tests/reviewServer.test.ts
+  test_name: serves the projection of the current event files without requiring a rebuild

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-038
+file_path: product-ui/tests/reviewServer.test.ts
+id: TEST-042
+last_event_id: EVT-20261219-0039
+revision: 1
+test_name: serves the projection of the current event files without requiring a rebuild

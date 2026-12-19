@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-054
+last_event_id: EVT-20261219-0073
+requirement_id: REQ-028
+revision: 3
+tests:
+  - TEST-053
+text: Given capabilities, features and untested acceptance criteria, when they are displayed in the review UI, then every capability and feature shows its status label, including the default Active status, and all labels are in sentence case, such as "Active", "In delivery", "Shaping" and "Untested".

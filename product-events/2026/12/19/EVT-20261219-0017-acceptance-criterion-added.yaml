@@ -1,0 +1,17 @@
+id: EVT-20261219-0017
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T11:54:15.002Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-024
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-043
+  requirement_id: REQ-024
+  text: Given the review UI is open, when a command appends an event, then the UI
+    shows the updated projection within two seconds without a page reload.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0003
+type: RequirementAdded
+occurred_at: 2026-12-19T11:54:00.395Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 1
+payload:
+  requirement_id: REQ-021
+  feature_id: FEAT-016
+  description: The system shall serve a local web UI that presents the product
+    model projected in memory from the current working tree's product events,
+    from the product down to tests.

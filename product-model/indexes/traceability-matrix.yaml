@@ -269,9 +269,154 @@ capabilities:
             description: The system shall write standard reconciliation artifacts and support merge-gate enforcement for stale branch proposals.
             requirement_id: REQ-018
         status: active
+  - capability_id: CAP-003
+    capability_name: Review product model
+    features:
+      - feature_id: FEAT-016
+        feature_name: Browse product model in a web UI
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-035
+                tests:
+                  - TEST-040
+                  - TEST-041
+                  - TEST-043
+                text: Given a valid event stream on the current branch, when the user opens the review UI, then it shows the product with its capabilities, features, requirements, acceptance criteria and linked tests in their hierarchy.
+              - acceptance_criterion_id: AC-036
+                tests:
+                  - TEST-044
+                  - TEST-045
+                text: Given an entity shown in the review UI, when the user selects it, then the UI shows its details, including its status, derived revision and last affecting event id.
+              - acceptance_criterion_id: AC-037
+                tests:
+                  - TEST-046
+                text: Given acceptance criteria that have no linked tests, when the user views them in the review UI, then they are visibly marked as untested.
+              - acceptance_criterion_id: AC-038
+                tests:
+                  - TEST-042
+                text: Given product events that have not yet been projected into product-model/, when the review UI loads, then it presents the state projected from the events rather than from the generated files.
+            description: The system shall serve a local web UI that presents the product model projected in memory from the current working tree's product events, from the product down to tests.
+            requirement_id: REQ-021
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-039
+                tests:
+                  - TEST-047
+                  - TEST-048
+                  - TEST-049
+                text: Given a serialised projection document, when the review UI components are rendered in isolation, then they display the product model without access to the event store, file system or server.
+            description: The system shall implement the review UI as React components that render from a serialised projection document and do not depend on the event store, file system or server.
+            requirement_id: REQ-022
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-051
+                tests:
+                  - TEST-050
+                  - TEST-059
+                text: Given a selected entity that has descendants, when the details panel is shown, then it presents the entity followed by all of its descendants as a document with their complete text, without indentation, using headings and spacing to show each level.
+              - acceptance_criterion_id: AC-052
+                tests:
+                  - TEST-051
+                text: Given the details panel shows the tree below the selected entity, when the user selects a descendant in it, then that descendant becomes the selected entity.
+            description: The system shall show the selected entity in the review UI details panel together with all of its descendants, down to tests.
+            requirement_id: REQ-027
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-053
+                tests:
+                  - TEST-052
+                text: Given a status or Untested label in the review UI, when the user hovers over or focuses on it, then a tooltip explains what the label means.
+              - acceptance_criterion_id: AC-054
+                tests:
+                  - TEST-053
+                text: Given capabilities, features and untested acceptance criteria, when they are displayed in the review UI, then every capability and feature shows its status label, including the default Active status, and all labels are in sentence case, such as "Active", "In delivery", "Shaping" and "Untested".
+              - acceptance_criterion_id: AC-055
+                tests:
+                  - TEST-054
+                text: Given a projection view model, when it is built from the event store, then it includes a description of every capability and feature status so that the renderer does not hard-code their meanings.
+            description: The system shall explain status and test-coverage labels in the review UI with tooltips, and display all labels in sentence case.
+            requirement_id: REQ-028
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-056
+                tests:
+                  - TEST-055
+                  - TEST-056
+                text: Given a selected entity, when the details panel is shown, then it lists each event that affected the entity, newest first, with its event id, time, actor and a description of the change.
+              - acceptance_criterion_id: AC-057
+                tests:
+                  - TEST-057
+                  - TEST-058
+                text: Given an entity with derived revision N, when its changelog is shown, then it contains exactly N entries and the newest entry is the entity's last affecting event.
+            description: The system shall show a changelog for the selected entity in the review UI, listing every event that affected it.
+            requirement_id: REQ-029
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-058
+                tests:
+                  - TEST-060
+                text: Given the review UI has just loaded, when the navigation tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden.
+              - acceptance_criterion_id: AC-059
+                tests:
+                  - TEST-061
+                text: Given an entity hidden inside a collapsed part of the navigation tree, when the user selects it, for example from the details panel, then the tree expands its ancestors so the selected entity is visible.
+            description: The system shall open the review UI navigation tree with capabilities expanded and features collapsed, and reveal the selected entity in the tree.
+            requirement_id: REQ-030
+        status: implemented
+        status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+      - feature_id: FEAT-017
+        feature_name: Publish event notifications
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-040
+                tests: []
+                text: Given a subscriber connected to the notification hub, when a command appends one or more events, then after the events have been written the subscriber receives one notification as a single line of JSON containing a schema version, the repository root and the appended event ids.
+              - acceptance_criterion_id: AC-041
+                tests: []
+                text: Given no notification hub is listening on the repository's channel, when a command appends events, then the command succeeds without reporting an error and waits no more than 200 milliseconds for the channel.
+              - acceptance_criterion_id: AC-042
+                tests: []
+                text: Given a command that fails and removes the events it wrote, when it finishes, then no event notification is published.
+            description: The system shall publish a notification identifying the appended event ids over the repository's local IPC channel whenever a product-tools command appends events to the event store.
+            requirement_id: REQ-023
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-046
+                tests: []
+                text: Given the tools run on Windows, macOS or Linux, when the channel address is derived for a repository root, then it is a named pipe on Windows and a Unix domain socket path of at most 100 characters on macOS and Linux, and the same root always yields the same address.
+              - acceptance_criterion_id: AC-047
+                tests: []
+                text: Given two clones or worktrees of the repository, when events are appended in one of them, then subscribers on the other's channel receive no notification.
+              - acceptance_criterion_id: AC-048
+                tests: []
+                text: Given a Unix domain socket file left behind by a hub that has exited, when a new hub starts for the same repository, then it removes the stale file and listens successfully.
+            description: The system shall derive the IPC channel address from the repository root, using a named pipe on Windows and a Unix domain socket on macOS and Linux, so that each clone and worktree has its own channel.
+            requirement_id: REQ-025
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-049
+                tests: []
+                text: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it.
+              - acceptance_criterion_id: AC-050
+                tests: []
+                text: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected.
+            description: The system shall provide a notification hub that accepts publisher and subscriber connections on the repository's channel and forwards each published notification to every connected subscriber.
+            requirement_id: REQ-026
+        status: defining
+        status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+      - feature_id: FEAT-018
+        feature_name: Live-update the review UI
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-043
+                tests: []
+                text: Given the review UI is open, when a command appends an event, then the UI shows the updated projection within two seconds without a page reload.
+              - acceptance_criterion_id: AC-044
+                tests: []
+                text: Given the review UI is open, when appended events make the event stream invalid, then the UI keeps showing the last valid projection and displays the validation errors.
+              - acceptance_criterion_id: AC-045
+                tests: []
+                text: Given product events changed outside the product-tools commands, such as by a git checkout or pull, when the user requests a refresh in the review UI, then the server re-projects from the event store and the UI shows the result.
+            description: The system shall re-project the product model and push the updated projection to connected review UI clients when an event notification is received.
+            requirement_id: REQ-024
+        status: defining
+        status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
 product_id: PROD-001
 projected_from:
-  event_count: 126
-  last_event_id: EVT-20260601-0040
-  last_occurred_at: 2026-06-01T09:26:30.000Z
-  test_count: 39
+  event_count: 206
+  last_event_id: EVT-20261219-0080
+  last_occurred_at: 2026-12-19T14:51:31.178Z
+  test_count: 61

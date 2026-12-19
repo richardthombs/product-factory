@@ -1,0 +1,18 @@
+id: EVT-20261219-0057
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:14:04.967Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-029
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-057
+  requirement_id: REQ-029
+  text: Given an entity with derived revision N, when its changelog is shown, then
+    it contains exactly N entries and the newest entry is the entity's last
+    affecting event.

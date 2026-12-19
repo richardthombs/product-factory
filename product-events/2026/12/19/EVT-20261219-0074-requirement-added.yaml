@@ -1,0 +1,18 @@
+id: EVT-20261219-0074
+type: RequirementAdded
+occurred_at: 2026-12-19T14:48:53.456Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 14
+payload:
+  requirement_id: REQ-030
+  feature_id: FEAT-016
+  description: The system shall open the review UI navigation tree with
+    capabilities expanded and features collapsed, and reveal the selected entity
+    in the tree.

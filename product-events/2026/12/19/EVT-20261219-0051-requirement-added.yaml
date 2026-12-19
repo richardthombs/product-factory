@@ -1,0 +1,17 @@
+id: EVT-20261219-0051
+type: RequirementAdded
+occurred_at: 2026-12-19T14:14:01.001Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 8
+payload:
+  requirement_id: REQ-028
+  feature_id: FEAT-016
+  description: The system shall explain status and test-coverage labels in the
+    review UI with tooltips, and display all labels in sentence case.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0014
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T11:54:15.641Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-023
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-042
+  requirement_id: REQ-023
+  text: Given a command that fails and removes the events it wrote, when it
+    finishes, then no event notification is published.

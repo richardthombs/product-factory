@@ -1,0 +1,19 @@
+id: EVT-20261219-0012
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T11:54:13.641Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-023
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-040
+  requirement_id: REQ-023
+  text: Given a subscriber connected to the event notification channel, when a
+    command appends one or more events, then the subscriber receives one
+    notification listing the appended event ids after the events have been
+    written.

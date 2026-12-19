@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-058
+last_event_id: EVT-20261219-0078
+requirement_id: REQ-030
+revision: 2
+tests:
+  - TEST-060
+text: Given the review UI has just loaded, when the navigation tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden.

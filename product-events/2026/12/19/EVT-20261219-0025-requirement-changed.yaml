@@ -1,0 +1,17 @@
+id: EVT-20261219-0025
+type: RequirementChanged
+occurred_at: 2026-12-19T12:28:42.624Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-023
+        expected_revision: 4
+payload:
+  requirement_id: REQ-023
+  description: The system shall publish a notification identifying the appended
+    event ids over the repository's local IPC channel whenever a product-tools
+    command appends events to the event store.

@@ -1,0 +1,17 @@
+id: EVT-20261219-0063
+type: TestCreated
+occurred_at: 2026-12-19T14:24:06.007Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-055
+        expected_revision: 1
+payload:
+  test_id: TEST-054
+  acceptance_criterion_id: AC-055
+  file_path: product-ui/tests/buildProjectionViewModel.test.ts
+  test_name: includes a description of every capability and feature status

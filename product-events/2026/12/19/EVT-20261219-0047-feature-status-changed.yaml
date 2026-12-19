@@ -1,0 +1,17 @@
+id: EVT-20261219-0047
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T12:47:09.947Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 6
+payload:
+  feature_id: FEAT-016
+  status: implemented
+  reason: Review UI implemented on feature/model-review-ui; all acceptance
+    criteria have linked tests.

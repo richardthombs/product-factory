@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-055
+file_path: product-ui/tests/buildProjectionViewModel.test.ts
+id: TEST-054
+last_event_id: EVT-20261219-0063
+revision: 1
+test_name: includes a description of every capability and feature status

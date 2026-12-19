@@ -1,0 +1,18 @@
+id: EVT-20261219-0026
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T12:28:44.555Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-040
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-040
+  text: Given a subscriber connected to the notification hub, when a command
+    appends one or more events, then after the events have been written the
+    subscriber receives one notification as a single line of JSON containing a
+    schema version, the repository root and the appended event ids.

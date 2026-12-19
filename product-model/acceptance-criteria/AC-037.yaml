@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-037
+last_event_id: EVT-20261219-0043
+requirement_id: REQ-021
+revision: 2
+tests:
+  - TEST-046
+text: Given acceptance criteria that have no linked tests, when the user views them in the review UI, then they are visibly marked as untested.

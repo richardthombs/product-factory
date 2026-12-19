@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-053
+last_event_id: EVT-20261219-0061
+requirement_id: REQ-028
+revision: 2
+tests:
+  - TEST-052
+text: Given a status or Untested label in the review UI, when the user hovers over or focuses on it, then a tooltip explains what the label means.

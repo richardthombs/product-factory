@@ -1,0 +1,17 @@
+id: EVT-20261219-0065
+type: TestCreated
+occurred_at: 2026-12-19T14:24:09.994Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-056
+        expected_revision: 2
+payload:
+  test_id: TEST-056
+  acceptance_criterion_id: AC-056
+  file_path: product-ui/tests/buildProjectionViewModel.test.ts
+  test_name: describes each change from the affected entity's point of view

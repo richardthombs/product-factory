@@ -1,0 +1,17 @@
+id: EVT-20261219-0048
+type: RequirementAdded
+occurred_at: 2026-12-19T14:13:58.804Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 7
+payload:
+  requirement_id: REQ-027
+  feature_id: FEAT-016
+  description: The system shall show the selected entity in the review UI details
+    panel together with all of its descendants, down to tests.

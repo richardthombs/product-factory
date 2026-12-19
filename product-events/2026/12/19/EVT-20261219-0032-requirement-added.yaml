@@ -1,0 +1,18 @@
+id: EVT-20261219-0032
+type: RequirementAdded
+occurred_at: 2026-12-19T12:28:49.727Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-017
+        expected_revision: 5
+payload:
+  requirement_id: REQ-026
+  feature_id: FEAT-017
+  description: The system shall provide a notification hub that accepts publisher
+    and subscriber connections on the repository's channel and forwards each
+    published notification to every connected subscriber.

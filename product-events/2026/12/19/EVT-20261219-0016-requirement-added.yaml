@@ -1,0 +1,18 @@
+id: EVT-20261219-0016
+type: RequirementAdded
+occurred_at: 2026-12-19T11:54:14.002Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-018
+        expected_revision: 1
+payload:
+  requirement_id: REQ-024
+  feature_id: FEAT-018
+  description: The system shall re-project the product model and push the updated
+    projection to connected review UI clients when an event notification is
+    received.

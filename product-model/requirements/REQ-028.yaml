@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-053
+  - AC-054
+  - AC-055
+description: The system shall explain status and test-coverage labels in the review UI with tooltips, and display all labels in sentence case.
+feature_id: FEAT-016
+id: REQ-028
+last_event_id: EVT-20261219-0054
+revision: 4

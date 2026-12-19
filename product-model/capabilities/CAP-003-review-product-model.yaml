@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables users to browse and review the current product model in a web-based UI that stays up to date as product events are appended.
+feature_ids:
+  - FEAT-016
+  - FEAT-017
+  - FEAT-018
+id: CAP-003
+last_event_id: EVT-20261219-0020
+name: Review product model
+revision: 5
+status: shaping
+status_reason: Proposed on feature/model-review-ui; scope and first features are under review.

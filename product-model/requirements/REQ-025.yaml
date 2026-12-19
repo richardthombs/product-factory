@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-046
+  - AC-047
+  - AC-048
+description: The system shall derive the IPC channel address from the repository root, using a named pipe on Windows and a Unix domain socket on macOS and Linux, so that each clone and worktree has its own channel.
+feature_id: FEAT-017
+id: REQ-025
+last_event_id: EVT-20261219-0031
+revision: 4

@@ -1,0 +1,17 @@
+id: EVT-20261219-0058
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T14:14:04.783Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 10
+payload:
+  feature_id: FEAT-016
+  status: evolving
+  reason: Extending the review UI with a subtree details panel, label tooltips and
+    per-entity changelogs.

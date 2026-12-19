@@ -1,0 +1,17 @@
+id: EVT-20261219-0068
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T14:24:35.918Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 11
+payload:
+  feature_id: FEAT-016
+  status: implemented
+  reason: Subtree details panel, label tooltips and changelogs implemented; all
+    acceptance criteria have linked tests.

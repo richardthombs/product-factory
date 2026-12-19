@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-036
+file_path: product-ui/tests/productModelView.test.tsx
+id: TEST-045
+last_event_id: EVT-20261219-0042
+revision: 1
+test_name: shows status, derived revision and last affecting event for the selected entity

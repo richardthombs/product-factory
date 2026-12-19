@@ -1,0 +1,19 @@
+id: EVT-20261219-0029
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T12:28:48.987Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-025
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-046
+  requirement_id: REQ-025
+  text: Given the tools run on Windows, macOS or Linux, when the channel address
+    is derived for a repository root, then it is a named pipe on Windows and a
+    Unix domain socket path of at most 100 characters on macOS and Linux, and
+    the same root always yields the same address.

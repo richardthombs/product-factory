@@ -1,0 +1,17 @@
+id: EVT-20261219-0052
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:14:02.001Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-028
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-053
+  requirement_id: REQ-028
+  text: Given a status or Untested label in the review UI, when the user hovers
+    over or focuses on it, then a tooltip explains what the label means.

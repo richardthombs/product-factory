@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-038
+last_event_id: EVT-20261219-0039
+requirement_id: REQ-021
+revision: 2
+tests:
+  - TEST-042
+text: Given product events that have not yet been projected into product-model/, when the review UI loads, then it presents the state projected from the events rather than from the generated files.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0050
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:14:00.804Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-027
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-052
+  requirement_id: REQ-027
+  text: Given the details panel shows the tree below the selected entity, when the
+    user selects a descendant in it, then that descendant becomes the selected
+    entity.

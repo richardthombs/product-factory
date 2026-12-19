@@ -6,6 +6,9 @@ capabilities:
     status: active
   - capability_id: CAP-002
     status: active
+  - capability_id: CAP-003
+    status: shaping
+    status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -52,5 +55,17 @@ features:
   - capability_id: CAP-002
     feature_id: FEAT-015
     status: active
+  - capability_id: CAP-003
+    feature_id: FEAT-016
+    status: implemented
+    status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+  - capability_id: CAP-003
+    feature_id: FEAT-017
+    status: defining
+    status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
+  - capability_id: CAP-003
+    feature_id: FEAT-018
+    status: defining
+    status_reason: Proposed on feature/model-review-ui; requirements and acceptance criteria are under review.
 implementation_ready_features: []
 product_id: PROD-001

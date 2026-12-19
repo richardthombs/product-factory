@@ -1,0 +1,18 @@
+id: EVT-20261219-0064
+type: TestCreated
+occurred_at: 2026-12-19T14:24:08.092Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-056
+        expected_revision: 1
+payload:
+  test_id: TEST-055
+  acceptance_criterion_id: AC-056
+  file_path: product-ui/tests/productModelView.test.tsx
+  test_name: lists the selected entity's changelog newest first with event id,
+    time, actor and change

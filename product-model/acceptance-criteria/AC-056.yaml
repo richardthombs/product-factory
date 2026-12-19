@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-056
+last_event_id: EVT-20261219-0065
+requirement_id: REQ-029
+revision: 3
+tests:
+  - TEST-055
+  - TEST-056
+text: Given a selected entity, when the details panel is shown, then it lists each event that affected the entity, newest first, with its event id, time, actor and a description of the change.

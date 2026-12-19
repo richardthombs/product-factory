@@ -1,0 +1,17 @@
+id: EVT-20261219-0046
+type: TestCreated
+occurred_at: 2026-12-19T12:46:59.716Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-039
+        expected_revision: 3
+payload:
+  test_id: TEST-049
+  acceptance_criterion_id: AC-039
+  file_path: product-ui/tests/buildProjectionViewModel.test.ts
+  test_name: produces a plain JSON-serialisable document

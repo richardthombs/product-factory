@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-039
+last_event_id: EVT-20261219-0046
+requirement_id: REQ-022
+revision: 4
+tests:
+  - TEST-047
+  - TEST-048
+  - TEST-049
+text: Given a serialised projection document, when the review UI components are rendered in isolation, then they display the product model without access to the event store, file system or server.

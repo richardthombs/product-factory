@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-039
+file_path: product-ui/tests/productModelView.test.tsx
+id: TEST-048
+last_event_id: EVT-20261219-0045
+revision: 1
+test_name: keeps renderer imports limited to React and the projection contract

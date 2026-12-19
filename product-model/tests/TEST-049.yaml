@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-039
+file_path: product-ui/tests/buildProjectionViewModel.test.ts
+id: TEST-049
+last_event_id: EVT-20261219-0046
+revision: 1
+test_name: produces a plain JSON-serialisable document

@@ -1,0 +1,17 @@
+id: EVT-20261219-0055
+type: RequirementAdded
+occurred_at: 2026-12-19T14:14:02.967Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 9
+payload:
+  requirement_id: REQ-029
+  feature_id: FEAT-016
+  description: The system shall show a changelog for the selected entity in the
+    review UI, listing every event that affected it.

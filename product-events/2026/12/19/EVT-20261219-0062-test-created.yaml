@@ -1,0 +1,17 @@
+id: EVT-20261219-0062
+type: TestCreated
+occurred_at: 2026-12-19T14:24:03.936Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-054
+        expected_revision: 1
+payload:
+  test_id: TEST-053
+  acceptance_criterion_id: AC-054
+  file_path: product-ui/tests/productModelView.test.tsx
+  test_name: displays every label in sentence case

@@ -1,0 +1,18 @@
+id: EVT-20261219-0076
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:48:55.456Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-030
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-059
+  requirement_id: REQ-030
+  text: Given an entity hidden inside a collapsed part of the navigation tree,
+    when the user selects it, for example from the details panel, then the tree
+    expands its ancestors so the selected entity is visible.

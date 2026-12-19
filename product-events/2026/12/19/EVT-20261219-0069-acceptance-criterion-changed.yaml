@@ -1,0 +1,18 @@
+id: EVT-20261219-0069
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-19T14:31:26.217Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-051
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-051
+  text: Given a selected entity that has descendants, when the details panel is
+    shown, then it presents the entity followed by all of its descendants as a
+    document with their complete text, without indentation, using headings and
+    spacing to show each level.

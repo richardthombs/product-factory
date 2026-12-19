@@ -1,0 +1,18 @@
+id: EVT-20261219-0013
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T11:54:14.641Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-023
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-041
+  requirement_id: REQ-023
+  text: Given no subscriber is listening on the event notification channel, when a
+    command appends events, then the command succeeds without reporting an
+    error.

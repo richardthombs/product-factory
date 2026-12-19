@@ -25,4 +25,12 @@ capabilities:
       - FEAT-013
       - FEAT-015
     status: active
+  - capability_id: CAP-003
+    capability_name: Review product model
+    feature_ids:
+      - FEAT-016
+      - FEAT-017
+      - FEAT-018
+    status: shaping
+    status_reason: Proposed on feature/model-review-ui; scope and first features are under review.
 product_id: PROD-001

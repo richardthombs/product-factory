@@ -1,0 +1,18 @@
+id: EVT-20261219-0009
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T11:54:11.354Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-022
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-039
+  requirement_id: REQ-022
+  text: Given a serialised projection document, when the review UI components are
+    rendered in isolation, then they display the product model without access to
+    the event store, file system or server.

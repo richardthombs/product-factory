@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-040
+  - AC-041
+  - AC-042
+description: The system shall publish a notification identifying the appended event ids over the repository's local IPC channel whenever a product-tools command appends events to the event store.
+feature_id: FEAT-017
+id: REQ-023
+last_event_id: EVT-20261219-0025
+revision: 5

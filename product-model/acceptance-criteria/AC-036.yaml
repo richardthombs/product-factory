@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-036
+last_event_id: EVT-20261219-0042
+requirement_id: REQ-021
+revision: 3
+tests:
+  - TEST-044
+  - TEST-045
+text: Given an entity shown in the review UI, when the user selects it, then the UI shows its details, including its status, derived revision and last affecting event id.

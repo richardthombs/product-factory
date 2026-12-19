@@ -1,0 +1,18 @@
+id: EVT-20261219-0030
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T12:28:49.987Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-025
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-047
+  requirement_id: REQ-025
+  text: Given two clones or worktrees of the repository, when events are appended
+    in one of them, then subscribers on the other's channel receive no
+    notification.

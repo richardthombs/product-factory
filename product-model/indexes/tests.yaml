@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 39
+test_count: 61
 tests:
   - acceptance_criterion_id: AC-001
     file_path: product-tools/tests/createProduct.test.ts
@@ -160,3 +160,91 @@ tests:
     file_path: product-tools/tests/reconciliation.test.ts
     id: TEST-039
     test_name: it("returns a non-zero exit code when reconciliation conflicts are found"
+  - acceptance_criterion_id: AC-035
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-040
+    test_name: renders the product hierarchy from capabilities down to linked tests
+  - acceptance_criterion_id: AC-035
+    file_path: product-ui/tests/reviewServer.test.ts
+    id: TEST-041
+    test_name: serves the projection of the current event files without requiring a rebuild
+  - acceptance_criterion_id: AC-038
+    file_path: product-ui/tests/reviewServer.test.ts
+    id: TEST-042
+    test_name: serves the projection of the current event files without requiring a rebuild
+  - acceptance_criterion_id: AC-035
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-043
+    test_name: builds a nested projection view model with derived revisions and linked tests
+  - acceptance_criterion_id: AC-036
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-044
+    test_name: builds a nested projection view model with derived revisions and linked tests
+  - acceptance_criterion_id: AC-036
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-045
+    test_name: shows status, derived revision and last affecting event for the selected entity
+  - acceptance_criterion_id: AC-037
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-046
+    test_name: marks acceptance criteria that have no linked tests as untested
+  - acceptance_criterion_id: AC-039
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-047
+    test_name: renders from a serialised projection document without network access
+  - acceptance_criterion_id: AC-039
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-048
+    test_name: keeps renderer imports limited to React and the projection contract
+  - acceptance_criterion_id: AC-039
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-049
+    test_name: produces a plain JSON-serialisable document
+  - acceptance_criterion_id: AC-051
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-050
+    test_name: shows the selected entity followed by its full tree of descendants with complete text
+  - acceptance_criterion_id: AC-052
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-051
+    test_name: selects a descendant when it is chosen in the tree below the selected entity
+  - acceptance_criterion_id: AC-053
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-052
+    test_name: explains status and untested labels with tooltips on hover and focus
+  - acceptance_criterion_id: AC-054
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-053
+    test_name: displays every label in sentence case
+  - acceptance_criterion_id: AC-055
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-054
+    test_name: includes a description of every capability and feature status
+  - acceptance_criterion_id: AC-056
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-055
+    test_name: lists the selected entity's changelog newest first with event id, time, actor and change
+  - acceptance_criterion_id: AC-056
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-056
+    test_name: describes each change from the affected entity's point of view
+  - acceptance_criterion_id: AC-057
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-057
+    test_name: keeps each changelog consistent with the entity's derived revision
+  - acceptance_criterion_id: AC-057
+    file_path: product-ui/tests/buildProjectionViewModel.test.ts
+    id: TEST-058
+    test_name: keeps every changelog in the repository's own event stream consistent with derived revisions
+  - acceptance_criterion_id: AC-051
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-059
+    test_name: does not indent the document in the details panel
+  - acceptance_criterion_id: AC-058
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-060
+    test_name: opens the navigation tree with capabilities expanded and features collapsed
+  - acceptance_criterion_id: AC-059
+    file_path: product-ui/tests/productModelView.test.tsx
+    id: TEST-061
+    test_name: reveals a selected entity hidden in a collapsed part of the navigation tree

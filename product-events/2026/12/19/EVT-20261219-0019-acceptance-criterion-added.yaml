@@ -1,0 +1,19 @@
+id: EVT-20261219-0019
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T11:54:17.002Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-024
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-045
+  requirement_id: REQ-024
+  text: Given product events changed outside the product-tools commands, such as
+    by a git checkout or pull, when the user requests a refresh in the review
+    UI, then the server re-projects from the event store and the UI shows the
+    result.

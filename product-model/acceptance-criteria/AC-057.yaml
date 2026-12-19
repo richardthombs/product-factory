@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-057
+last_event_id: EVT-20261219-0067
+requirement_id: REQ-029
+revision: 3
+tests:
+  - TEST-057
+  - TEST-058
+text: Given an entity with derived revision N, when its changelog is shown, then it contains exactly N entries and the newest entry is the entity's last affecting event.

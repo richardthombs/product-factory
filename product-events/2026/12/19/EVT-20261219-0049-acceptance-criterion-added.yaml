@@ -1,0 +1,18 @@
+id: EVT-20261219-0049
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:13:59.804Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-027
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-051
+  requirement_id: REQ-027
+  text: Given a selected entity that has descendants, when the details panel is
+    shown, then it displays the entity followed by its full tree of descendants
+    with their complete text.

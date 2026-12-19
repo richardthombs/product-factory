@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-039
+description: The system shall implement the review UI as React components that render from a serialised projection document and do not depend on the event store, file system or server.
+feature_id: FEAT-016
+id: REQ-022
+last_event_id: EVT-20261219-0009
+revision: 2

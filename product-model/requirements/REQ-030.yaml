@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-058
+  - AC-059
+description: The system shall open the review UI navigation tree with capabilities expanded and features collapsed, and reveal the selected entity in the tree.
+feature_id: FEAT-016
+id: REQ-030
+last_event_id: EVT-20261219-0076
+revision: 3

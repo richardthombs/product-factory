@@ -1,0 +1,18 @@
+id: EVT-20261219-0042
+type: TestCreated
+occurred_at: 2026-12-19T12:46:50.771Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-036
+        expected_revision: 2
+payload:
+  test_id: TEST-045
+  acceptance_criterion_id: AC-036
+  file_path: product-ui/tests/productModelView.test.tsx
+  test_name: shows status, derived revision and last affecting event for the
+    selected entity

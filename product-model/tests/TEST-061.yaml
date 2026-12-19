@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-059
+file_path: product-ui/tests/productModelView.test.tsx
+id: TEST-061
+last_event_id: EVT-20261219-0079
+revision: 1
+test_name: reveals a selected entity hidden in a collapsed part of the navigation tree

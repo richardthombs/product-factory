@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-056
+  - AC-057
+description: The system shall show a changelog for the selected entity in the review UI, listing every event that affected it.
+feature_id: FEAT-016
+id: REQ-029
+last_event_id: EVT-20261219-0057
+revision: 3

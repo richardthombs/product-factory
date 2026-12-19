@@ -1,0 +1,18 @@
+id: EVT-20261219-0075
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:48:54.456Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-030
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-058
+  requirement_id: REQ-030
+  text: Given the review UI has just loaded, when the navigation tree is shown,
+    then each capability is expanded to show its features and each feature is
+    collapsed so its requirements are hidden.

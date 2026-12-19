@@ -1,0 +1,18 @@
+id: EVT-20261219-0031
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T12:28:50.987Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-025
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-048
+  requirement_id: REQ-025
+  text: Given a Unix domain socket file left behind by a hub that has exited, when
+    a new hub starts for the same repository, then it removes the stale file and
+    listens successfully.

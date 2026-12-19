@@ -1,0 +1,17 @@
+id: EVT-20261219-0020
+type: CapabilityStatusChanged
+occurred_at: 2026-12-19T11:54:21.177Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-003
+        expected_revision: 4
+payload:
+  capability_id: CAP-003
+  status: shaping
+  reason: Proposed on feature/model-review-ui; scope and first features are under
+    review.

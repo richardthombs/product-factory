@@ -1,0 +1,17 @@
+id: EVT-20261219-0033
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T12:28:50.727Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-026
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-049
+  requirement_id: REQ-026
+  text: Given two subscribers connected to the notification hub, when a publisher
+    sends a notification, then both subscribers receive it.

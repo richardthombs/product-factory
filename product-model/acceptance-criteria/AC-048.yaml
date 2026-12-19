@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-048
+last_event_id: EVT-20261219-0031
+requirement_id: REQ-025
+revision: 1
+tests: []
+text: Given a Unix domain socket file left behind by a hub that has exited, when a new hub starts for the same repository, then it removes the stale file and listens successfully.

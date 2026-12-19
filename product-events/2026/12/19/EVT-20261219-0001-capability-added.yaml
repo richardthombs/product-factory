@@ -1,0 +1,11 @@
+id: EVT-20261219-0001
+type: CapabilityAdded
+occurred_at: 2026-12-19T11:53:52.111Z
+actor:
+  type: agent
+  id: capability_modeller
+payload:
+  capability_id: CAP-003
+  name: Review product model
+  description: Enables users to browse and review the current product model in a
+    web-based UI that stays up to date as product events are appended.

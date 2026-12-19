@@ -1,0 +1,18 @@
+id: EVT-20261219-0015
+type: FeatureAdded
+occurred_at: 2026-12-19T11:54:13.002Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-003
+        expected_revision: 3
+payload:
+  feature_id: FEAT-018
+  capability_id: CAP-003
+  name: Live-update the review UI
+  description: Updates the review UI when product events are appended, without a
+    page reload.

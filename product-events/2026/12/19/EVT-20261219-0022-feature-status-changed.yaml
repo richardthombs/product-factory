@@ -1,0 +1,17 @@
+id: EVT-20261219-0022
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T11:54:23.846Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-017
+        expected_revision: 2
+payload:
+  feature_id: FEAT-017
+  status: defining
+  reason: Proposed on feature/model-review-ui; requirements and acceptance
+    criteria are under review.

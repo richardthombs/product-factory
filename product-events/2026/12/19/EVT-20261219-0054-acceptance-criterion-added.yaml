@@ -1,0 +1,18 @@
+id: EVT-20261219-0054
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T14:14:04.001Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-028
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-055
+  requirement_id: REQ-028
+  text: Given a projection view model, when it is built from the event store, then
+    it includes a description of every capability and feature status so that the
+    renderer does not hard-code their meanings.

@@ -1,0 +1,18 @@
+id: EVT-20261219-0034
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-19T12:28:51.727Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-026
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-050
+  requirement_id: REQ-026
+  text: Given a notification hub already listening on a repository's channel, when
+    a second hub attempts to start for the same repository, then it reports that
+    the channel is in use and the running hub is unaffected.

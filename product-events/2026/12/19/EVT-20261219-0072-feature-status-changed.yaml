@@ -1,0 +1,17 @@
+id: EVT-20261219-0072
+type: FeatureStatusChanged
+occurred_at: 2026-12-19T14:35:54.987Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 13
+payload:
+  feature_id: FEAT-016
+  status: implemented
+  reason: Details panel presented as a document; status pills coloured by stage;
+    all acceptance criteria have linked tests.

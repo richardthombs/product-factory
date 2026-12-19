@@ -1,0 +1,18 @@
+id: EVT-20261219-0067
+type: TestCreated
+occurred_at: 2026-12-19T14:24:13.643Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-057
+        expected_revision: 2
+payload:
+  test_id: TEST-058
+  acceptance_criterion_id: AC-057
+  file_path: product-ui/tests/buildProjectionViewModel.test.ts
+  test_name: keeps every changelog in the repository's own event stream consistent
+    with derived revisions

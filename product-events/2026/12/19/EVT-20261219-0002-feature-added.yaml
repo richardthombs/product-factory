@@ -1,0 +1,18 @@
+id: EVT-20261219-0002
+type: FeatureAdded
+occurred_at: 2026-12-19T11:53:59.395Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-003
+        expected_revision: 1
+payload:
+  feature_id: FEAT-016
+  capability_id: CAP-003
+  name: Browse product model in a web UI
+  description: Serves a React web UI that presents the product model projected
+    from the current branch's product events.
