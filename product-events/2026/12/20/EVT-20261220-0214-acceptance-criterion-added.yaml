@@ -1,0 +1,17 @@
+id: EVT-20261220-0214
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:51:36.965Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-099
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-268
+  requirement_id: REQ-099
+  text: Given delimiters in .gitignore that are incomplete or duplicated, when
+    init is run, then .gitignore is not changed and the problem is explained.

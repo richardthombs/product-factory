@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-268
+last_event_id: EVT-20261220-0220
+requirement_id: REQ-099
+revision: 2
+tests:
+  - TEST-304
+text: Given delimiters in .gitignore that are incomplete or duplicated, when init is run, then .gitignore is not changed and the problem is explained.

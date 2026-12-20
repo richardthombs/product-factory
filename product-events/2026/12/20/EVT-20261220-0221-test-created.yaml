@@ -1,0 +1,18 @@
+id: EVT-20261220-0221
+type: TestCreated
+occurred_at: 2026-12-20T11:51:50.101Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-269
+        expected_revision: 1
+payload:
+  test_id: TEST-305
+  acceptance_criterion_id: AC-269
+  description: Edit the rules between the delimiters by hand and run init; the
+    block is unchanged and init warns that it was edited; run init with the
+    explicit replace option and the block is replaced.

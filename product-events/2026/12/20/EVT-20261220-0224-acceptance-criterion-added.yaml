@@ -1,0 +1,18 @@
+id: EVT-20261220-0224
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:51:55.354Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-100
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-271
+  requirement_id: REQ-100
+  text: Given this repository's .gitignore, when it is compared with what init
+    writes, then its Product Factory entries are the ones init writes, between
+    the same delimiters, and the repository's own entries are outside them.

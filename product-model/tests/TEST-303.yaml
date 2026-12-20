@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-267
+description: Run init with a .gitignore that has rules above and below an older Product Factory block; only the text between the delimiters is replaced, and the rules around it are byte-for-byte unchanged.
+id: TEST-303
+last_event_id: EVT-20261220-0219
+revision: 1

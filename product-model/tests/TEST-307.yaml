@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-271
+description: Generate the .gitignore block that init would write and compare it with the block in this repository's .gitignore; the delimiters and the text between them are identical, and entries such as node_modules are outside the block.
+id: TEST-307
+last_event_id: EVT-20261220-0225
+revision: 1

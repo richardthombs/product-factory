@@ -1,0 +1,19 @@
+id: EVT-20261220-0225
+type: TestCreated
+occurred_at: 2026-12-20T11:51:57.904Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-271
+        expected_revision: 1
+payload:
+  test_id: TEST-307
+  acceptance_criterion_id: AC-271
+  description: Generate the .gitignore block that init would write and compare it
+    with the block in this repository's .gitignore; the delimiters and the text
+    between them are identical, and entries such as node_modules are outside the
+    block.

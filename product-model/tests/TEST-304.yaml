@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-268
+description: Run init with a .gitignore that has a BEGIN delimiter but no END, one with two Product Factory blocks, and one whose END comes before its BEGIN; .gitignore is unchanged each time and init exits non-zero explaining the problem.
+id: TEST-304
+last_event_id: EVT-20261220-0220
+revision: 1

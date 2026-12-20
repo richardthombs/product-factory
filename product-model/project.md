@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 39
-- Requirements: 98
-- Acceptance Criteria: 264
-- Tests: 300
-- Projected from events: 1062
-- Last event: EVT-20261220-0209 @ 2026-12-20T11:44:31.085Z
+- Requirements: 100
+- Acceptance Criteria: 271
+- Tests: 307
+- Projected from events: 1078
+- Last event: EVT-20261220-0225 @ 2026-12-20T11:51:57.904Z
 
 # Capabilities
 
@@ -850,6 +850,15 @@ Requirements:
     - **AC-262**: Given a configuration naming other folders for the product events and product model, when init writes the rules, then they name those folders. `TEST-298`.
     - **AC-263**: Given a clone with core.autocrlf=true and the rules in place, when commands write product events and rebuild the product model and the result is committed and checked out again, then Git gives no line-ending warnings and the files are byte-for-byte as the commands wrote them. `TEST-299`.
 
+- **REQ-099**: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
+  - Acceptance criteria:
+    - **AC-265**: Given a repository without .gitignore, when init is run, then .gitignore is created containing the ignore rules between BEGIN and END delimiter comments that include the rules' version. `TEST-301`.
+    - **AC-266**: Given a .gitignore with rules of its own, when init is run, then Product Factory's rules are added between the delimiters and the existing content is unchanged. `TEST-302`.
+    - **AC-267**: Given a .gitignore containing an older version of Product Factory's rules, when init is run, then only the text between the delimiters is replaced. `TEST-303`.
+    - **AC-268**: Given delimiters in .gitignore that are incomplete or duplicated, when init is run, then .gitignore is not changed and the problem is explained. `TEST-304`.
+    - **AC-269**: Given text between the delimiters in .gitignore that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-305`.
+    - **AC-270**: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders. `TEST-306`.
+
 ### FEAT-032 — Serve the review UI from the package (defining)
 
 Serves the review UI from files built when the package is published, with no development server at runtime.
@@ -917,3 +926,7 @@ Requirements:
 - **REQ-098**: This repository's .gitattributes shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own rules outside it.
   - Acceptance criteria:
     - **AC-264**: Given this repository's .gitattributes, when it is compared with what init writes, then its Product Factory rules are the ones init writes, between the same delimiters, and the repository's own rules are outside them. `TEST-300`.
+
+- **REQ-100**: This repository's .gitignore shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own entries outside it.
+  - Acceptance criteria:
+    - **AC-271**: Given this repository's .gitignore, when it is compared with what init writes, then its Product Factory entries are the ones init writes, between the same delimiters, and the repository's own entries are outside them. `TEST-307`.

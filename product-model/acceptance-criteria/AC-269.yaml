@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-269
+last_event_id: EVT-20261220-0221
+requirement_id: REQ-099
+revision: 2
+tests:
+  - TEST-305
+text: Given text between the delimiters in .gitignore that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested.

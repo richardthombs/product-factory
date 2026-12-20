@@ -1,0 +1,19 @@
+id: EVT-20261220-0210
+type: RequirementAdded
+occurred_at: 2026-12-20T11:51:36.965Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-031
+        expected_revision: 13
+payload:
+  requirement_id: REQ-099
+  feature_id: FEAT-031
+  description: The system shall add Product Factory's ignore rules to .gitignore
+    between delimiter comments that name the rules' version, so later versions
+    can find and replace exactly that block. The rules ignore the test events
+    and branch-delta folders, wherever the configuration puts them.

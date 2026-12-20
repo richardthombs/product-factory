@@ -1483,6 +1483,33 @@ capabilities:
                 text: Given a clone with core.autocrlf=true and the rules in place, when commands write product events and rebuild the product model and the result is committed and checked out again, then Git gives no line-ending warnings and the files are byte-for-byte as the commands wrote them.
             description: The system shall add Product Factory's line-ending rules to .gitattributes between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules keep the product events and product model folders, wherever the configuration puts them, with LF line endings on every platform, as the commands write them.
             requirement_id: REQ-097
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-265
+                tests:
+                  - TEST-301
+                text: Given a repository without .gitignore, when init is run, then .gitignore is created containing the ignore rules between BEGIN and END delimiter comments that include the rules' version.
+              - acceptance_criterion_id: AC-266
+                tests:
+                  - TEST-302
+                text: Given a .gitignore with rules of its own, when init is run, then Product Factory's rules are added between the delimiters and the existing content is unchanged.
+              - acceptance_criterion_id: AC-267
+                tests:
+                  - TEST-303
+                text: Given a .gitignore containing an older version of Product Factory's rules, when init is run, then only the text between the delimiters is replaced.
+              - acceptance_criterion_id: AC-268
+                tests:
+                  - TEST-304
+                text: Given delimiters in .gitignore that are incomplete or duplicated, when init is run, then .gitignore is not changed and the problem is explained.
+              - acceptance_criterion_id: AC-269
+                tests:
+                  - TEST-305
+                text: Given text between the delimiters in .gitignore that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested.
+              - acceptance_criterion_id: AC-270
+                tests:
+                  - TEST-306
+                text: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders.
+            description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
+            requirement_id: REQ-099
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-032
@@ -1598,11 +1625,18 @@ capabilities:
                 text: Given this repository's .gitattributes, when it is compared with what init writes, then its Product Factory rules are the ones init writes, between the same delimiters, and the repository's own rules are outside them.
             description: This repository's .gitattributes shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own rules outside it.
             requirement_id: REQ-098
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-271
+                tests:
+                  - TEST-307
+                text: Given this repository's .gitignore, when it is compared with what init writes, then its Product Factory entries are the ones init writes, between the same delimiters, and the repository's own entries are outside them.
+            description: This repository's .gitignore shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own entries outside it.
+            requirement_id: REQ-100
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1062
-  last_event_id: EVT-20261220-0209
-  last_occurred_at: 2026-12-20T11:44:31.085Z
-  test_count: 300
+  event_count: 1078
+  last_event_id: EVT-20261220-0225
+  last_occurred_at: 2026-12-20T11:51:57.904Z
+  test_count: 307

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-270
+description: Run init in a repository whose configuration names other test events and branch-delta folders; the .gitignore block names those folders and not the default ones.
+id: TEST-306
+last_event_id: EVT-20261220-0222
+revision: 1

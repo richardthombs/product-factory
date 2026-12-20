@@ -1,0 +1,18 @@
+id: EVT-20261220-0211
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:51:36.965Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-099
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-265
+  requirement_id: REQ-099
+  text: Given a repository without .gitignore, when init is run, then .gitignore
+    is created containing the ignore rules between BEGIN and END delimiter
+    comments that include the rules' version.

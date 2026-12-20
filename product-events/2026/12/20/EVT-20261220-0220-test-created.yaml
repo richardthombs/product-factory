@@ -1,0 +1,19 @@
+id: EVT-20261220-0220
+type: TestCreated
+occurred_at: 2026-12-20T11:51:47.472Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-268
+        expected_revision: 1
+payload:
+  test_id: TEST-304
+  acceptance_criterion_id: AC-268
+  description: Run init with a .gitignore that has a BEGIN delimiter but no END,
+    one with two Product Factory blocks, and one whose END comes before its
+    BEGIN; .gitignore is unchanged each time and init exits non-zero explaining
+    the problem.

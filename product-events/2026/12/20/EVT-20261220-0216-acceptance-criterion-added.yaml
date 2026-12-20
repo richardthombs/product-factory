@@ -1,0 +1,18 @@
+id: EVT-20261220-0216
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:51:36.965Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-099
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-270
+  requirement_id: REQ-099
+  text: Given a configuration naming other folders for the test events and
+    branch-delta output, when init writes the rules, then they name those
+    folders.

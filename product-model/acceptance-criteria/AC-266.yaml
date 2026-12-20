@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-266
+last_event_id: EVT-20261220-0218
+requirement_id: REQ-099
+revision: 2
+tests:
+  - TEST-302
+text: Given a .gitignore with rules of its own, when init is run, then Product Factory's rules are added between the delimiters and the existing content is unchanged.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-265
+description: Run init in a repository without .gitignore; .gitignore is created containing a BEGIN delimiter comment that includes the rules' version, rules ignoring test-events and branch-delta, and an END delimiter comment.
+id: TEST-301
+last_event_id: EVT-20261220-0217
+revision: 1

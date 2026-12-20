@@ -1,0 +1,18 @@
+id: EVT-20261220-0218
+type: TestCreated
+occurred_at: 2026-12-20T11:51:42.185Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-266
+        expected_revision: 1
+payload:
+  test_id: TEST-302
+  acceptance_criterion_id: AC-266
+  description: Run init in a repository whose .gitignore lists node_modules and
+    has Windows line endings; the rules are added once between the delimiters,
+    and every byte of the original content is unchanged.

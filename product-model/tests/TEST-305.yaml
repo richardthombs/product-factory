@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-269
+description: Edit the rules between the delimiters by hand and run init; the block is unchanged and init warns that it was edited; run init with the explicit replace option and the block is replaced.
+id: TEST-305
+last_event_id: EVT-20261220-0221
+revision: 1

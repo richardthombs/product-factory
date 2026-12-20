@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-270
+last_event_id: EVT-20261220-0222
+requirement_id: REQ-099
+revision: 2
+tests:
+  - TEST-306
+text: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders.

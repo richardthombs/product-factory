@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 300
+test_count: 307
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1046,3 +1046,24 @@ tests:
   - acceptance_criterion_id: AC-264
     description: Generate the .gitattributes block that init would write and compare it with the block in this repository's .gitattributes; the delimiters and the text between them are identical, and the rule for .githooks is outside the block.
     id: TEST-300
+  - acceptance_criterion_id: AC-265
+    description: Run init in a repository without .gitignore; .gitignore is created containing a BEGIN delimiter comment that includes the rules' version, rules ignoring test-events and branch-delta, and an END delimiter comment.
+    id: TEST-301
+  - acceptance_criterion_id: AC-266
+    description: Run init in a repository whose .gitignore lists node_modules and has Windows line endings; the rules are added once between the delimiters, and every byte of the original content is unchanged.
+    id: TEST-302
+  - acceptance_criterion_id: AC-267
+    description: Run init with a .gitignore that has rules above and below an older Product Factory block; only the text between the delimiters is replaced, and the rules around it are byte-for-byte unchanged.
+    id: TEST-303
+  - acceptance_criterion_id: AC-268
+    description: Run init with a .gitignore that has a BEGIN delimiter but no END, one with two Product Factory blocks, and one whose END comes before its BEGIN; .gitignore is unchanged each time and init exits non-zero explaining the problem.
+    id: TEST-304
+  - acceptance_criterion_id: AC-269
+    description: Edit the rules between the delimiters by hand and run init; the block is unchanged and init warns that it was edited; run init with the explicit replace option and the block is replaced.
+    id: TEST-305
+  - acceptance_criterion_id: AC-270
+    description: Run init in a repository whose configuration names other test events and branch-delta folders; the .gitignore block names those folders and not the default ones.
+    id: TEST-306
+  - acceptance_criterion_id: AC-271
+    description: Generate the .gitignore block that init would write and compare it with the block in this repository's .gitignore; the delimiters and the text between them are identical, and entries such as node_modules are outside the block.
+    id: TEST-307

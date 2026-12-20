@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-265
+  - AC-266
+  - AC-267
+  - AC-268
+  - AC-269
+  - AC-270
+description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
+feature_id: FEAT-031
+id: REQ-099
+last_event_id: EVT-20261220-0216
+revision: 7

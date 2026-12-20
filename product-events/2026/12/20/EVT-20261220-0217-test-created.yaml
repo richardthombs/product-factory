@@ -1,0 +1,18 @@
+id: EVT-20261220-0217
+type: TestCreated
+occurred_at: 2026-12-20T11:51:39.638Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-265
+        expected_revision: 1
+payload:
+  test_id: TEST-301
+  acceptance_criterion_id: AC-265
+  description: Run init in a repository without .gitignore; .gitignore is created
+    containing a BEGIN delimiter comment that includes the rules' version, rules
+    ignoring test-events and branch-delta, and an END delimiter comment.

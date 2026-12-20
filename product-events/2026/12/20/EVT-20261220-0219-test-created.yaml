@@ -1,0 +1,18 @@
+id: EVT-20261220-0219
+type: TestCreated
+occurred_at: 2026-12-20T11:51:44.915Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-267
+        expected_revision: 1
+payload:
+  test_id: TEST-303
+  acceptance_criterion_id: AC-267
+  description: Run init with a .gitignore that has rules above and below an older
+    Product Factory block; only the text between the delimiters is replaced, and
+    the rules around it are byte-for-byte unchanged.

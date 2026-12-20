@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-266
+description: Run init in a repository whose .gitignore lists node_modules and has Windows line endings; the rules are added once between the delimiters, and every byte of the original content is unchanged.
+id: TEST-302
+last_event_id: EVT-20261220-0218
+revision: 1

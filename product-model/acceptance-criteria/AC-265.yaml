@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-265
+last_event_id: EVT-20261220-0217
+requirement_id: REQ-099
+revision: 2
+tests:
+  - TEST-301
+text: Given a repository without .gitignore, when init is run, then .gitignore is created containing the ignore rules between BEGIN and END delimiter comments that include the rules' version.
