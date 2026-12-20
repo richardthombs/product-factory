@@ -39,6 +39,8 @@ npm run validate-events -- ./product-events
 npm run project-model -- ./product-events ./product-model
 ```
 
+Every event records the event format version it was written in, as `format_version`. Events without it are version 1. If an event has a newer format version, or a type this release does not know, every command stops, names the event and what it does not recognise, and asks you to upgrade Product Factory. The review UI shows the same message instead of the model.
+
 To run the full local workflow:
 
 ```bash

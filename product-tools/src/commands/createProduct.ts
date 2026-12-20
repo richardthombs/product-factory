@@ -9,6 +9,7 @@ import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import type { LoadedEvent } from "../validation/types.js";
+import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
 
 export type CreateProductOptions = {
   name: string;
@@ -45,6 +46,7 @@ export async function createProduct(options: CreateProductOptions): Promise<Crea
   const source = buildSource(options.changeProposalId, options.conversationId);
 
   const event: ProductEvent = {
+    format_version: EVENT_FORMAT_VERSION,
     id: eventId,
     type: "ProductCreated",
     occurred_at: occurredAt,

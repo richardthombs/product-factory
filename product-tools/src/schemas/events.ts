@@ -220,26 +220,36 @@ export const testChangedPayloadSchema = z
     message: "a TestChanged event must change the description, the excluded platforms or both",
   });
 
+/**
+ * The newest event format version this release reads, and the one every event it
+ * writes records in format_version. An event without format_version is version 1.
+ */
+export const EVENT_FORMAT_VERSION = 1;
+
+/** Every event type this release knows. */
+export const EVENT_TYPES = [
+  "ProductCreated",
+  "CapabilityAdded",
+  "FeatureAdded",
+  "RequirementAdded",
+  "AcceptanceCriterionAdded",
+  "FeatureChanged",
+  "RequirementChanged",
+  "AcceptanceCriterionChanged",
+  "FeatureMovedToCapability",
+  "RequirementMovedToFeature",
+  "FeatureDeprecated",
+  "FeatureStatusChanged",
+  "CapabilityStatusChanged",
+  "TestCreated",
+  "TestChanged",
+] as const;
+
 const baseEventSchema = z
   .object({
+    format_version: z.number().int().min(1).max(EVENT_FORMAT_VERSION).optional(),
     id: eventIdSchema,
-    type: z.enum([
-      "ProductCreated",
-      "CapabilityAdded",
-      "FeatureAdded",
-      "RequirementAdded",
-      "AcceptanceCriterionAdded",
-      "FeatureChanged",
-      "RequirementChanged",
-      "AcceptanceCriterionChanged",
-      "FeatureMovedToCapability",
-      "RequirementMovedToFeature",
-      "FeatureDeprecated",
-      "FeatureStatusChanged",
-      "CapabilityStatusChanged",
-      "TestCreated",
-      "TestChanged",
-    ]),
+    type: z.enum(EVENT_TYPES),
     occurred_at: isoTimestamp,
     actor: actorSchema,
     source: sourceSchema.optional(),
@@ -342,3 +352,43 @@ export type ProductCreatedEvent = z.infer<typeof eventSchema> & {
 };
 export type ProductEvent = z.infer<typeof eventSchema>;
 export type EventType = ProductEvent["type"];
+
+/** The event format version an event was written in: format_version, or 1 for events written before it was recorded. */
+export function eventFormatVersion(event: Pick<ProductEvent, "format_version">): number {
+  return event.format_version ?? 1;
+}
+
+/**
+ * An event this release cannot read because a newer release wrote it: its event
+ * format version is newer than this release supports, or its type is unknown.
+ */
+export class UnsupportedEventError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "UnsupportedEventError";
+  }
+}
+
+const UPGRADE_ADVICE = "Upgrade Product Factory to work with this event store.";
+
+/**
+ * Parses an event read from a file. Before checking its shape, refuses an event
+ * from a newer release with UnsupportedEventError, so the message says what is
+ * not recognised and suggests upgrading rather than listing shape problems.
+ * Throws ZodError for any other problem.
+ */
+export function parseProductEvent(raw: unknown): ProductEvent {
+  if (raw !== null && typeof raw === "object" && !Array.isArray(raw)) {
+    const { id, type, format_version: version } = raw as Record<string, unknown>;
+    const name = typeof id === "string" ? `Event ${id}` : "This event";
+    if (typeof version === "number" && Number.isInteger(version) && version > EVENT_FORMAT_VERSION) {
+      throw new UnsupportedEventError(
+        `${name} uses event format version ${version}, but this release of Product Factory supports event format versions up to ${EVENT_FORMAT_VERSION}. ${UPGRADE_ADVICE}`,
+      );
+    }
+    if (typeof type === "string" && !(EVENT_TYPES as readonly string[]).includes(type)) {
+      throw new UnsupportedEventError(`${name} has event type '${type}', which this release of Product Factory does not recognise. ${UPGRADE_ADVICE}`);
+    }
+  }
+  return eventSchema.parse(raw);
+}

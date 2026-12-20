@@ -3,7 +3,7 @@ import path from "node:path";
 import YAML from "yaml";
 import { ZodError } from "zod";
 import { CAPABILITY_STATUSES, FEATURE_STATUSES } from "../domain/status.js";
-import { eventSchema, type EntityType, type ProductEvent } from "../schemas/events.js";
+import { parseProductEvent, type EntityType, type ProductEvent } from "../schemas/events.js";
 import { listFilesRecursive } from "../util/fs.js";
 import type { LoadedEvent, ValidationError, ValidationResult } from "./types.js";
 import { compareTimestamps } from "../util/eventTime.js";
@@ -109,7 +109,7 @@ async function parseEventFile(filePath: string): Promise<LoadedEvent | { errors:
   try {
     const content = await readFile(filePath, "utf8");
     const raw = YAML.parse(content);
-    const event = eventSchema.parse(raw);
+    const event = parseProductEvent(raw);
     return { path: filePath, event };
   } catch (error) {
     if (error instanceof ZodError) {

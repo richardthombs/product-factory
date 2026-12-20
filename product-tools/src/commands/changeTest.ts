@@ -11,6 +11,7 @@ import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvent
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { normaliseExcludedPlatforms } from "./excludedPlatforms.js";
+import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
 
 export type ChangeTestOptions = {
   testId: string;
@@ -73,6 +74,7 @@ export async function changeTest(options: ChangeTestOptions): Promise<ChangeTest
   const source = buildSource(options.changeProposalId, options.conversationId);
   const metadata = buildConcurrencyMetadata([currentEntityPrecondition(state, "test", test.id)]);
   const event: ProductEvent = {
+    format_version: EVENT_FORMAT_VERSION,
     id: nextEventId(validation.events, occurredAt),
     type: "TestChanged",
     occurred_at: occurredAt,

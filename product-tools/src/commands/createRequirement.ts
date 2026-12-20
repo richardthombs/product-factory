@@ -11,6 +11,7 @@ import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import type { LoadedEvent } from "../validation/types.js";
+import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
 
 export type CreateRequirementOptions = {
   featureId: string;
@@ -83,6 +84,7 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
 
   const events: ProductEvent[] = [
     {
+      format_version: EVENT_FORMAT_VERSION,
       id: reserveEventId(validation.events, occurredAt, reservedEventIds),
       type: "RequirementAdded",
       occurred_at: occurredAt,
@@ -101,6 +103,7 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
       ]);
 
       return {
+        format_version: EVENT_FORMAT_VERSION,
         id: reserveEventId(validation.events, occurredAt, reservedEventIds),
         type: "AcceptanceCriterionAdded" as const,
         occurred_at: occurredAt,

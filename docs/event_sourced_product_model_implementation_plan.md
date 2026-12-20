@@ -96,6 +96,7 @@ Define a common event structure for all event files.
 Example shape:
 
 ```yaml
+format_version: 1
 id: EVT-01...
 type: CapabilityAdded
 occurred_at: 2026-05-31T12:00:00Z
@@ -116,6 +117,8 @@ Required fields:
 - `occurred_at`
 - `actor`
 - `payload`
+
+`format_version` records the version of the event format the event was written in. Every command writes the newest version the release supports. An event without it is version 1, so events written before it existed are never rewritten. A release refuses an event with a newer format version, or a type it does not know, and asks for Product Factory to be upgraded.
 
 Optional but recommended:
 

@@ -11,6 +11,7 @@ import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvent
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { normaliseExcludedPlatforms } from "./excludedPlatforms.js";
+import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
 
 export type CreateTestOptions = {
   acceptanceCriterionId: string;
@@ -77,6 +78,7 @@ export async function createTest(options: CreateTestOptions): Promise<CreateTest
     currentEntityPrecondition(state, "acceptance_criterion", acceptanceCriterion.id),
   ]);
   const event: ProductEvent = {
+    format_version: EVENT_FORMAT_VERSION,
     id: nextEventId(validation.events, occurredAt),
     type: "TestCreated",
     occurred_at: occurredAt,

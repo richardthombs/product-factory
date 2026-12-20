@@ -501,7 +501,7 @@ Manual event file creation is acceptable only when:
 
 If you manually author event files:
 
-1. follow the existing event envelope shape
+1. follow the existing event envelope shape, starting with `format_version: 1`, the event format version every command writes
 2. keep one event per file
 3. place files under `/product-events/YYYY/MM/DD/`
 4. use deterministic, reviewable names

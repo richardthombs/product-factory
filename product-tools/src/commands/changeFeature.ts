@@ -10,6 +10,7 @@ import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
+import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
 
 export type ChangeFeatureOptions = {
   featureId: string;
@@ -54,6 +55,7 @@ export async function changeFeature(options: ChangeFeatureOptions): Promise<Chan
     currentEntityPrecondition(state, "feature", feature.id),
   ]);
   const event: ProductEvent = {
+    format_version: EVENT_FORMAT_VERSION,
     id: nextEventId(validation.events, occurredAt),
     type: "FeatureChanged",
     occurred_at: occurredAt,

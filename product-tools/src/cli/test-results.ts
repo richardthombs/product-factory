@@ -20,7 +20,8 @@ async function main(): Promise<void> {
 
   const validation = await validateEvents(eventsRoot);
   if (validation.errors.length > 0) {
-    throw new Error(`The product event stream is invalid; run npm run validate-events for details.`);
+    const details = validation.errors.map((error) => `- ${error.path}: ${error.message}`).join("\n");
+    throw new Error(`The product event stream is invalid:\n${details}`);
   }
   const state = replayEvents(validation.events);
   const config = workspace.config;

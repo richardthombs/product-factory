@@ -5,7 +5,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import YAML from "yaml";
 import { ZodError } from "zod";
-import { eventSchema } from "../schemas/events.js";
+import { parseProductEvent } from "../schemas/events.js";
 import type { LoadedEvent, ValidationError } from "../validation/types.js";
 
 const execFileAsync = promisify(execFile);
@@ -51,7 +51,7 @@ export async function loadGitBranchEvents(
   for (const filePath of [...contents.keys()].sort()) {
     const absolutePath = path.resolve(repoRoot, filePath);
     try {
-      loaded.push({ path: absolutePath, event: eventSchema.parse(YAML.parse(contents.get(filePath)!)) });
+      loaded.push({ path: absolutePath, event: parseProductEvent(YAML.parse(contents.get(filePath)!)) });
     } catch (error) {
       if (error instanceof ZodError) {
         errors.push(...error.issues.map((issue) => ({ path: absolutePath, message: `${issue.path.join(".") || "root"}: ${issue.message}` })));
