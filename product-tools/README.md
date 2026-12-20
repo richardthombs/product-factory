@@ -140,6 +140,16 @@ What the helper does:
 - writes one `RequirementAdded` event and one `AcceptanceCriterionAdded` event per acceptance criterion
 - rebuilds `product-model/`
 
+To add one acceptance criterion to an existing requirement:
+
+```bash
+npm run create-acceptance-criterion -- \
+  --requirement REQ-001 \
+  --text "Given requirement content with tables, when it is exported to Markdown, then the table structure is preserved."
+```
+
+It verifies the requirement exists and has no criterion with the same text, allocates the next `AC-*` id, writes one `AcceptanceCriterionAdded` event recording the requirement's current revision (so `reconcile-events` reports it as stale if the requirement changes on the base branch first), and rebuilds `product-model/`.
+
 To change an existing feature description:
 
 ```bash

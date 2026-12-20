@@ -90,8 +90,8 @@ capabilities:
                 text: Given a requirement that has changed on the base branch since an acceptance criterion was added to it on another branch, when reconcile-events is run, then it reports the addition as a conflict.
             description: The system shall provide create-acceptance-criterion, which adds one acceptance criterion to an existing requirement.
             requirement_id: REQ-102
-        status: in_delivery
-        status_reason: "Adding create-acceptance-criterion: no command could add an acceptance criterion to an existing requirement."
+        status: implemented
+        status_reason: create-acceptance-criterion adds one acceptance criterion to an existing requirement, recording the requirement's revision for reconciliation.
       - feature_id: FEAT-010
         feature_name: Reshape feature structure
         requirements:
@@ -1662,7 +1662,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1104
-  last_event_id: EVT-20261220-0251
-  last_occurred_at: 2026-12-20T17:55:49.120Z
+  event_count: 1105
+  last_event_id: EVT-20261220-0252
+  last_occurred_at: 2026-12-20T17:59:10.971Z
   test_count: 312

@@ -127,6 +127,7 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | `npm run create-capability` | Add a capability |
 | `npm run create-feature` | Add a feature with a first requirement and acceptance criteria |
 | `npm run create-requirement` | Add a requirement and acceptance criteria to an existing feature |
+| `npm run create-acceptance-criterion` | Add an acceptance criterion to an existing requirement |
 | `npm run create-test` | Record a test scenario for an acceptance criterion |
 
 **Change**

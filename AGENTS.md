@@ -238,7 +238,26 @@ Use this when an existing feature needs more requirements without creating a new
 
 ---
 
-## 5. Change an existing feature description
+## 5. Add an acceptance criterion to an existing requirement
+
+```bash
+npm run create-acceptance-criterion -- \
+  --requirement REQ-001 \
+  --text "Given a requirement with lists, when it is exported to Markdown, then the list structure is preserved."
+```
+
+What it does:
+
+- verifies the requirement exists, and that it does not already have a criterion with the same text
+- allocates the next `AC-*` id and `EVT-*` id
+- writes one `AcceptanceCriterionAdded` event, recording the requirement's current revision so `reconcile-events` reports it as stale if the requirement changes on the base branch first
+- rebuilds `product-model/`
+
+Use this when an existing requirement needs another acceptance criterion, for example when a behaviour is added. Prefer a new criterion to rewording an existing one when the meaning changes.
+
+---
+
+## 6. Change an existing feature description
 
 ```bash
 npm run change-feature -- \
@@ -257,7 +276,7 @@ Use this when an existing feature description needs to be refined. It changes th
 
 ---
 
-## 6. Change an existing requirement
+## 7. Change an existing requirement
 
 ```bash
 npm run change-requirement -- \
@@ -276,7 +295,7 @@ Use this when an existing requirement needs to be refined without inventing a re
 
 ---
 
-## 7. Change an existing acceptance criterion
+## 8. Change an existing acceptance criterion
 
 ```bash
 npm run change-acceptance-criterion -- \
@@ -295,7 +314,7 @@ Use this when an existing acceptance criterion needs to be refined without inven
 
 ---
 
-## 8. Move an existing feature to another capability
+## 9. Move an existing feature to another capability
 
 ```bash
 npm run move-feature -- \
@@ -315,7 +334,7 @@ Use this when product-model clarification shows a feature belongs under a differ
 
 ---
 
-## 9. Move an existing requirement to another feature
+## 10. Move an existing requirement to another feature
 
 ```bash
 npm run move-requirement -- \
@@ -334,7 +353,7 @@ Use this when a requirement belongs to a different feature, for example when spl
 
 ---
 
-## 10. Deprecate an existing feature
+## 11. Deprecate an existing feature
 
 ```bash
 npm run deprecate-feature -- \
@@ -353,7 +372,7 @@ Use this when a feature should remain in history but no longer be treated as cur
 
 ---
 
-## 11. Change feature readiness status
+## 12. Change feature readiness status
 
 ```bash
 npm run set-feature-status -- \
@@ -373,7 +392,7 @@ Use this when a feature moves between definition, delivery, verification, or dep
 
 ---
 
-## 12. Change capability readiness status
+## 13. Change capability readiness status
 
 ```bash
 npm run set-capability-status -- \
@@ -393,7 +412,7 @@ Use this when a capability moves between shaping, scoping, delivery, or deprecat
 
 ---
 
-## 13. Create a test scenario for an acceptance criterion
+## 14. Create a test scenario for an acceptance criterion
 
 ```bash
 npm run create-test -- \
@@ -452,6 +471,7 @@ Use:
 - `create-capability`
 - `create-feature`
 - `create-requirement`
+- `create-acceptance-criterion`
 - `change-feature`
 - `change-requirement`
 - `change-acceptance-criterion`
@@ -600,6 +620,9 @@ Use `create-feature`.
 
 ### If asked to add more requirements to an existing feature
 Use `create-requirement`.
+
+### If asked to add an acceptance criterion to an existing requirement
+Use `create-acceptance-criterion`.
 
 ### If asked to refine an existing feature description
 Use `change-feature`.

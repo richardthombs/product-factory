@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 102
 - Acceptance Criteria: 276
 - Tests: 312
-- Projected from events: 1104
-- Last event: EVT-20261220-0251 @ 2026-12-20T17:55:49.120Z
+- Projected from events: 1105
+- Last event: EVT-20261220-0252 @ 2026-12-20T17:59:10.971Z
 
 # Capabilities
 
@@ -72,10 +72,10 @@ Requirements:
     - **AC-010**: Given an existing feature, when the create-requirement helper is run, then the system writes a RequirementAdded event and one AcceptanceCriterionAdded event per acceptance criterion and rebuilds the model. `TEST-010`.
     - **AC-011**: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria. `TEST-011`.
 
-### FEAT-009 — Change existing requirements and acceptance criteria (in_delivery)
+### FEAT-009 — Change existing requirements and acceptance criteria (implemented)
 
 Updates existing requirement and acceptance criterion definitions incrementally as the product evolves.
-Status reason: Adding create-acceptance-criterion: no command could add an acceptance criterion to an existing requirement.
+Status reason: create-acceptance-criterion adds one acceptance criterion to an existing requirement, recording the requirement's revision for reconciliation.
 
 
 Requirements:
