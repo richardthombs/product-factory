@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-292
+last_event_id: EVT-20261220-0300
+requirement_id: REQ-107
+revision: 2
+tests:
+  - TEST-328
+text: Given a deprecated test scenario that failed or never ran, when test status is worked out, then no node above it counts it.

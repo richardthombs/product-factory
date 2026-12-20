@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0316
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T19:03:13.357Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-041
+        expected_revision: 6
+payload:
+  feature_id: FEAT-041
+  status: in_delivery
+  reason: "Being built: deprecating requirements, acceptance criteria and test
+    scenarios, and leaving deprecated entities out of coverage and test status."

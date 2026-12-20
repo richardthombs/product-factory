@@ -1,0 +1,17 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-001
+description: Retires requirements, acceptance criteria and test scenarios that no longer apply, keeping them and their history but no longer counting them towards coverage or test status.
+id: FEAT-041
+last_event_id: EVT-20261220-0316
+name: Deprecate requirements, acceptance criteria and test scenarios
+requirement_ids:
+  - REQ-106
+  - REQ-107
+  - REQ-108
+  - REQ-109
+  - REQ-110
+revision: 7
+status: in_delivery
+status_reason: "Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status."

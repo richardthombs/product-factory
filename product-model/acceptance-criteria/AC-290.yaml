@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-290
+last_event_id: EVT-20261220-0293
+requirement_id: REQ-106
+revision: 2
+tests:
+  - TEST-326
+text: Given an entity that does not exist or is already deprecated, when it is deprecated, then the command stops with an error and writes nothing.

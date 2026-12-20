@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0290
+type: TestCreated
+occurred_at: 2026-12-20T19:02:21.329Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-287
+        expected_revision: 1
+payload:
+  test_id: TEST-323
+  acceptance_criterion_id: AC-287
+  description: In a temporary store, deprecate a requirement with a reason; one
+    RequirementDeprecated event is written, and the requirement's model file
+    shows it as deprecated with the reason.

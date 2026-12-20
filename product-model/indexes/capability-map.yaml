@@ -14,6 +14,7 @@ capabilities:
       - FEAT-011
       - FEAT-014
       - FEAT-040
+      - FEAT-041
     status: active
   - capability_id: CAP-002
     capability_name: Validate and project product model

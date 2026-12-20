@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-288
+description: In a temporary store, deprecate an acceptance criterion with a reason; one AcceptanceCriterionDeprecated event is written, and the acceptance criterion's model file shows it as deprecated with the reason.
+id: TEST-324
+last_event_id: EVT-20261220-0291
+revision: 1

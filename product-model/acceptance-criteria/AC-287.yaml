@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-287
+last_event_id: EVT-20261220-0290
+requirement_id: REQ-106
+revision: 2
+tests:
+  - TEST-323
+text: Given a requirement, when deprecate-requirement is run with its ID and a reason, then one RequirementDeprecated event is written, and the product model shows the requirement as deprecated with the reason.

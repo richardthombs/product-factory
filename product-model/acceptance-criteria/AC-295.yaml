@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-295
+last_event_id: EVT-20261220-0305
+requirement_id: REQ-108
+revision: 2
+tests:
+  - TEST-331
+text: Given a deprecated requirement, acceptance criterion or test scenario, when a command would add beneath it, change it or move it, then the command stops, saying it is deprecated, and writes nothing.

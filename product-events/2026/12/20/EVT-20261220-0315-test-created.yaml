@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0315
+type: TestCreated
+occurred_at: 2026-12-20T19:03:10.507Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-299
+        expected_revision: 1
+payload:
+  test_id: TEST-335
+  acceptance_criterion_id: AC-299
+  description: With results from a temporary run, set a capability's status to
+    deprecated; the product's coverage and test status no longer count its
+    features.

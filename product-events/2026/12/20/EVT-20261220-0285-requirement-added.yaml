@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0285
+type: RequirementAdded
+occurred_at: 2026-12-20T19:02:18.114Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-041
+        expected_revision: 1
+payload:
+  requirement_id: REQ-106
+  feature_id: FEAT-041
+  description: The system shall provide deprecate-requirement,
+    deprecate-acceptance-criterion and deprecate-test, each of which marks an
+    existing entity as deprecated with a reason, keeping it and its history.

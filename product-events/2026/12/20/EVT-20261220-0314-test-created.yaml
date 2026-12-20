@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0314
+type: TestCreated
+occurred_at: 2026-12-20T19:03:07.266Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-298
+        expected_revision: 1
+payload:
+  test_id: TEST-334
+  acceptance_criterion_id: AC-298
+  description: With results from a temporary run in which a deprecated feature's
+    test failed, the capability and product above it count only the other
+    features' tests.

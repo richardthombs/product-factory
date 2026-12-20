@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0311
+type: RequirementAdded
+occurred_at: 2026-12-20T19:03:04.338Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-041
+        expected_revision: 5
+payload:
+  requirement_id: REQ-110
+  feature_id: FEAT-041
+  description: Deprecated features and capabilities, and everything beneath them,
+    shall not count towards coverage or test status either.

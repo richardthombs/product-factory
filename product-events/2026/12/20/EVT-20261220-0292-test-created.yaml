@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0292
+type: TestCreated
+occurred_at: 2026-12-20T19:02:28.068Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-289
+        expected_revision: 1
+payload:
+  test_id: TEST-325
+  acceptance_criterion_id: AC-289
+  description: In a temporary store, deprecate a test scenario with a reason; one
+    TestDeprecated event is written, and the test scenario's model file shows it
+    as deprecated with the reason.

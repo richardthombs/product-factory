@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-298
+description: With results from a temporary run in which a deprecated feature's test failed, the capability and product above it count only the other features' tests.
+id: TEST-334
+last_event_id: EVT-20261220-0314
+revision: 1

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-298
+  - AC-299
+description: Deprecated features and capabilities, and everything beneath them, shall not count towards coverage or test status either.
+feature_id: FEAT-041
+id: REQ-110
+last_event_id: EVT-20261220-0313
+revision: 3

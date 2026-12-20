@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0309
+type: TestCreated
+occurred_at: 2026-12-20T19:02:58.293Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-296
+        expected_revision: 1
+payload:
+  test_id: TEST-332
+  acceptance_criterion_id: AC-296
+  description: Deprecate a requirement, an acceptance criterion and a test
+    scenario, then render the review UI; each is still shown, marked Deprecated
+    with its reason.

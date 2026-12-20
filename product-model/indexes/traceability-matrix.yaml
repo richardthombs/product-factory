@@ -163,7 +163,7 @@ capabilities:
         status: implemented
         status_reason: Verified is derived from test results instead of being recorded.
       - feature_id: FEAT-014
-        feature_name: Change existing feature descriptions
+        feature_name: Change feature names and descriptions
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-026
@@ -224,6 +224,78 @@ capabilities:
             requirement_id: REQ-104
         status: implemented
         status_reason: change-product and change-capability change names and descriptions, refuse when nothing would change, and branch-delta lists the new values.
+      - feature_id: FEAT-041
+        feature_name: Deprecate requirements, acceptance criteria and test scenarios
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-287
+                tests:
+                  - TEST-323
+                text: Given a requirement, when deprecate-requirement is run with its ID and a reason, then one RequirementDeprecated event is written, and the product model shows the requirement as deprecated with the reason.
+              - acceptance_criterion_id: AC-288
+                tests:
+                  - TEST-324
+                text: Given an acceptance criterion, when deprecate-acceptance-criterion is run with its ID and a reason, then one AcceptanceCriterionDeprecated event is written, and the product model shows the acceptance criterion as deprecated with the reason.
+              - acceptance_criterion_id: AC-289
+                tests:
+                  - TEST-325
+                text: Given a test scenario, when deprecate-test is run with its ID and a reason, then one TestDeprecated event is written, and the product model shows the test scenario as deprecated with the reason.
+              - acceptance_criterion_id: AC-290
+                tests:
+                  - TEST-326
+                text: Given an entity that does not exist or is already deprecated, when it is deprecated, then the command stops with an error and writes nothing.
+            description: The system shall provide deprecate-requirement, deprecate-acceptance-criterion and deprecate-test, each of which marks an existing entity as deprecated with a reason, keeping it and its history.
+            requirement_id: REQ-106
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-291
+                tests:
+                  - TEST-327
+                text: Given a deprecated acceptance criterion without tests, when coverage is worked out, then no node above it is Partial coverage because of it.
+              - acceptance_criterion_id: AC-292
+                tests:
+                  - TEST-328
+                text: Given a deprecated test scenario that failed or never ran, when test status is worked out, then no node above it counts it.
+              - acceptance_criterion_id: AC-293
+                tests:
+                  - TEST-329
+                text: Given a deprecated requirement, when coverage and test status are worked out, then none of its acceptance criteria or test scenarios count.
+              - acceptance_criterion_id: AC-294
+                tests:
+                  - TEST-330
+                text: Given results for a deprecated test scenario, when test-results runs, then it lists them as results for a deprecated scenario, so the test's code can be removed.
+            description: Deprecated requirements, acceptance criteria and test scenarios, and everything beneath them, shall not count towards coverage or test status.
+            requirement_id: REQ-107
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-295
+                tests:
+                  - TEST-331
+                text: Given a deprecated requirement, acceptance criterion or test scenario, when a command would add beneath it, change it or move it, then the command stops, saying it is deprecated, and writes nothing.
+            description: The system shall refuse to add beneath, change or move a deprecated requirement, acceptance criterion or test scenario.
+            requirement_id: REQ-108
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-296
+                tests:
+                  - TEST-332
+                text: Given a deprecated requirement, acceptance criterion or test scenario, when the review UI shows it, then it is still shown, marked Deprecated with its reason.
+              - acceptance_criterion_id: AC-297
+                tests:
+                  - TEST-333
+                text: Given a branch that deprecates any of them, when branch-delta is run, then the report lists each deprecation with its reason.
+            description: The review UI and branch-delta shall show these deprecations.
+            requirement_id: REQ-109
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-298
+                tests:
+                  - TEST-334
+                text: Given a deprecated feature whose tests failed or never ran, when test status is worked out, then the capability and product above it do not count them.
+              - acceptance_criterion_id: AC-299
+                tests:
+                  - TEST-335
+                text: Given a deprecated capability, when coverage and test status are worked out, then the product does not count anything beneath it.
+            description: Deprecated features and capabilities, and everything beneath them, shall not count towards coverage or test status either.
+            requirement_id: REQ-110
+        status: in_delivery
+        status_reason: "Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status."
   - capability_id: CAP-002
     capability_name: Validate and project product model
     features:
@@ -1716,7 +1788,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1135
-  last_event_id: EVT-20261220-0282
-  last_occurred_at: 2026-12-20T18:50:45.692Z
-  test_count: 322
+  event_count: 1169
+  last_event_id: EVT-20261220-0316
+  last_occurred_at: 2026-12-20T19:03:13.357Z
+  test_count: 335

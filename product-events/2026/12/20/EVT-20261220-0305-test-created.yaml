@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0305
+type: TestCreated
+occurred_at: 2026-12-20T19:02:52.375Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-295
+        expected_revision: 1
+payload:
+  test_id: TEST-331
+  acceptance_criterion_id: AC-295
+  description: For a deprecated requirement, acceptance criterion and test
+    scenario, try adding beneath it, changing it and moving it; each command
+    exits non-zero saying it is deprecated, and no event file is written.

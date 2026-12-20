@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-291
+last_event_id: EVT-20261220-0299
+requirement_id: REQ-107
+revision: 2
+tests:
+  - TEST-327
+text: Given a deprecated acceptance criterion without tests, when coverage is worked out, then no node above it is Partial coverage because of it.

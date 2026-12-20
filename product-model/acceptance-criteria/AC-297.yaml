@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-297
+last_event_id: EVT-20261220-0310
+requirement_id: REQ-109
+revision: 2
+tests:
+  - TEST-333
+text: Given a branch that deprecates any of them, when branch-delta is run, then the report lists each deprecation with its reason.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-289
+description: In a temporary store, deprecate a test scenario with a reason; one TestDeprecated event is written, and the test scenario's model file shows it as deprecated with the reason.
+id: TEST-325
+last_event_id: EVT-20261220-0292
+revision: 1

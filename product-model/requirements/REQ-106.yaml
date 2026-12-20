@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-287
+  - AC-288
+  - AC-289
+  - AC-290
+description: The system shall provide deprecate-requirement, deprecate-acceptance-criterion and deprecate-test, each of which marks an existing entity as deprecated with a reason, keeping it and its history.
+feature_id: FEAT-041
+id: REQ-106
+last_event_id: EVT-20261220-0289
+revision: 5

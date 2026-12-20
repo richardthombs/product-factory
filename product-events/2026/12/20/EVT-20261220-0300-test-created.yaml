@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0300
+type: TestCreated
+occurred_at: 2026-12-20T19:02:40.491Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-292
+        expected_revision: 1
+payload:
+  test_id: TEST-328
+  acceptance_criterion_id: AC-292
+  description: With results from a temporary run in which a test failed, deprecate
+    that test scenario; no node above it counts it.

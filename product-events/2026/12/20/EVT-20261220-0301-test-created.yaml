@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0301
+type: TestCreated
+occurred_at: 2026-12-20T19:02:43.342Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-293
+        expected_revision: 1
+payload:
+  test_id: TEST-329
+  acceptance_criterion_id: AC-293
+  description: With results from a temporary run, deprecate a requirement; none of
+    its acceptance criteria or test scenarios count towards the feature above
+    it.

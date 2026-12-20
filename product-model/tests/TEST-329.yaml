@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-293
+description: With results from a temporary run, deprecate a requirement; none of its acceptance criteria or test scenarios count towards the feature above it.
+id: TEST-329
+last_event_id: EVT-20261220-0301
+revision: 1

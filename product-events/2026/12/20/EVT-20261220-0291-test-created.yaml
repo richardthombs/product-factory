@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0291
+type: TestCreated
+occurred_at: 2026-12-20T19:02:24.581Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-288
+        expected_revision: 1
+payload:
+  test_id: TEST-324
+  acceptance_criterion_id: AC-288
+  description: In a temporary store, deprecate an acceptance criterion with a
+    reason; one AcceptanceCriterionDeprecated event is written, and the
+    acceptance criterion's model file shows it as deprecated with the reason.

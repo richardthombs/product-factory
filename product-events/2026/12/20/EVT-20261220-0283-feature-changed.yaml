@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261220-0283
+type: FeatureChanged
+occurred_at: 2026-12-20T19:02:14.691Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-014
+        expected_revision: 6
+payload:
+  feature_id: FEAT-014
+  name: Change feature names and descriptions

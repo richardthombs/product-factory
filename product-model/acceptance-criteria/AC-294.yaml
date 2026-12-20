@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-294
+last_event_id: EVT-20261220-0302
+requirement_id: REQ-107
+revision: 2
+tests:
+  - TEST-330
+text: Given results for a deprecated test scenario, when test-results runs, then it lists them as results for a deprecated scenario, so the test's code can be removed.

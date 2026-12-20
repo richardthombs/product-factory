@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-288
+last_event_id: EVT-20261220-0291
+requirement_id: REQ-106
+revision: 2
+tests:
+  - TEST-324
+text: Given an acceptance criterion, when deprecate-acceptance-criterion is run with its ID and a reason, then one AcceptanceCriterionDeprecated event is written, and the product model shows the acceptance criterion as deprecated with the reason.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-296
+last_event_id: EVT-20261220-0309
+requirement_id: REQ-109
+revision: 2
+tests:
+  - TEST-332
+text: Given a deprecated requirement, acceptance criterion or test scenario, when the review UI shows it, then it is still shown, marked Deprecated with its reason.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-299
+last_event_id: EVT-20261220-0315
+requirement_id: REQ-110
+revision: 2
+tests:
+  - TEST-335
+text: Given a deprecated capability, when coverage and test status are worked out, then the product does not count anything beneath it.

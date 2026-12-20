@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-291
+description: With results from a temporary run, deprecate an acceptance criterion that has no tests; the requirement above it is no longer Partial coverage.
+id: TEST-327
+last_event_id: EVT-20261220-0299
+revision: 1

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0308
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T19:02:55.097Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-109
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-297
+  requirement_id: REQ-109
+  text: Given a branch that deprecates any of them, when branch-delta is run, then
+    the report lists each deprecation with its reason.

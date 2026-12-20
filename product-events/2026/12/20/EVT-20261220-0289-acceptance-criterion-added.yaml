@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0289
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T19:02:18.114Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-106
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-290
+  requirement_id: REQ-106
+  text: Given an entity that does not exist or is already deprecated, when it is
+    deprecated, then the command stops with an error and writes nothing.

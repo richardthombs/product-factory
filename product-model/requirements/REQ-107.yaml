@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-291
+  - AC-292
+  - AC-293
+  - AC-294
+description: Deprecated requirements, acceptance criteria and test scenarios, and everything beneath them, shall not count towards coverage or test status.
+feature_id: FEAT-041
+id: REQ-107
+last_event_id: EVT-20261220-0298
+revision: 5

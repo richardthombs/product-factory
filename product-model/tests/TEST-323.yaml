@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-287
+description: In a temporary store, deprecate a requirement with a reason; one RequirementDeprecated event is written, and the requirement's model file shows it as deprecated with the reason.
+id: TEST-323
+last_event_id: EVT-20261220-0290
+revision: 1

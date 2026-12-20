@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-290
+description: Run each deprecate command with an unknown ID, and with an entity that is already deprecated; each exits non-zero, and no event file is written.
+id: TEST-326
+last_event_id: EVT-20261220-0293
+revision: 1

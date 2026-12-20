@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-298
+last_event_id: EVT-20261220-0314
+requirement_id: REQ-110
+revision: 2
+tests:
+  - TEST-334
+text: Given a deprecated feature whose tests failed or never ran, when test status is worked out, then the capability and product above it do not count them.

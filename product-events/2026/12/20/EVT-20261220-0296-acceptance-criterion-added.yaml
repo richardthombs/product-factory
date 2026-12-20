@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0296
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T19:02:34.562Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-107
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-292
+  requirement_id: REQ-107
+  text: Given a deprecated test scenario that failed or never ran, when test
+    status is worked out, then no node above it counts it.

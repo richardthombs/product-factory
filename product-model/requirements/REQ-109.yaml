@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-296
+  - AC-297
+description: The review UI and branch-delta shall show these deprecations.
+feature_id: FEAT-041
+id: REQ-109
+last_event_id: EVT-20261220-0308
+revision: 3

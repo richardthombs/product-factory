@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-296
+description: Deprecate a requirement, an acceptance criterion and a test scenario, then render the review UI; each is still shown, marked Deprecated with its reason.
+id: TEST-332
+last_event_id: EVT-20261220-0309
+revision: 1

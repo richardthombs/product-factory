@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-294
+description: With results for a test scenario that is then deprecated, run test-results; it lists those results as results for a deprecated scenario.
+id: TEST-330
+last_event_id: EVT-20261220-0302
+revision: 1

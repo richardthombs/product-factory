@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0286
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T19:02:18.114Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-106
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-287
+  requirement_id: REQ-106
+  text: Given a requirement, when deprecate-requirement is run with its ID and a
+    reason, then one RequirementDeprecated event is written, and the product
+    model shows the requirement as deprecated with the reason.

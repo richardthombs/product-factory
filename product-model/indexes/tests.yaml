@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 322
+test_count: 335
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1112,3 +1112,42 @@ tests:
   - acceptance_criterion_id: AC-286
     description: Run change-feature with neither option, and with the current name; each exits non-zero saying nothing would change, and no event file is written.
     id: TEST-322
+  - acceptance_criterion_id: AC-287
+    description: In a temporary store, deprecate a requirement with a reason; one RequirementDeprecated event is written, and the requirement's model file shows it as deprecated with the reason.
+    id: TEST-323
+  - acceptance_criterion_id: AC-288
+    description: In a temporary store, deprecate an acceptance criterion with a reason; one AcceptanceCriterionDeprecated event is written, and the acceptance criterion's model file shows it as deprecated with the reason.
+    id: TEST-324
+  - acceptance_criterion_id: AC-289
+    description: In a temporary store, deprecate a test scenario with a reason; one TestDeprecated event is written, and the test scenario's model file shows it as deprecated with the reason.
+    id: TEST-325
+  - acceptance_criterion_id: AC-290
+    description: Run each deprecate command with an unknown ID, and with an entity that is already deprecated; each exits non-zero, and no event file is written.
+    id: TEST-326
+  - acceptance_criterion_id: AC-291
+    description: With results from a temporary run, deprecate an acceptance criterion that has no tests; the requirement above it is no longer Partial coverage.
+    id: TEST-327
+  - acceptance_criterion_id: AC-292
+    description: With results from a temporary run in which a test failed, deprecate that test scenario; no node above it counts it.
+    id: TEST-328
+  - acceptance_criterion_id: AC-293
+    description: With results from a temporary run, deprecate a requirement; none of its acceptance criteria or test scenarios count towards the feature above it.
+    id: TEST-329
+  - acceptance_criterion_id: AC-294
+    description: With results for a test scenario that is then deprecated, run test-results; it lists those results as results for a deprecated scenario.
+    id: TEST-330
+  - acceptance_criterion_id: AC-295
+    description: For a deprecated requirement, acceptance criterion and test scenario, try adding beneath it, changing it and moving it; each command exits non-zero saying it is deprecated, and no event file is written.
+    id: TEST-331
+  - acceptance_criterion_id: AC-296
+    description: Deprecate a requirement, an acceptance criterion and a test scenario, then render the review UI; each is still shown, marked Deprecated with its reason.
+    id: TEST-332
+  - acceptance_criterion_id: AC-297
+    description: On a branch, deprecate a requirement, an acceptance criterion and a test scenario; branch-delta lists each deprecation with its reason.
+    id: TEST-333
+  - acceptance_criterion_id: AC-298
+    description: With results from a temporary run in which a deprecated feature's test failed, the capability and product above it count only the other features' tests.
+    id: TEST-334
+  - acceptance_criterion_id: AC-299
+    description: With results from a temporary run, set a capability's status to deprecated; the product's coverage and test status no longer count its features.
+    id: TEST-335

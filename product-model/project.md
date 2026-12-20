@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 5
-- Features: 40
-- Requirements: 105
-- Acceptance Criteria: 286
-- Tests: 322
-- Projected from events: 1135
-- Last event: EVT-20261220-0282 @ 2026-12-20T18:50:45.692Z
+- Features: 41
+- Requirements: 110
+- Acceptance Criteria: 299
+- Tests: 335
+- Projected from events: 1169
+- Last event: EVT-20261220-0316 @ 2026-12-20T19:03:13.357Z
 
 # Capabilities
 
@@ -131,7 +131,7 @@ Requirements:
     - **AC-129**: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written. `TEST-122`.
     - **AC-130**: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported. `TEST-123`.
 
-### FEAT-014 — Change existing feature descriptions (implemented)
+### FEAT-014 — Change feature names and descriptions (implemented)
 
 Updates existing feature descriptions incrementally as the product evolves.
 Status reason: change-feature now also changes a feature's name, and refuses when nothing would change.
@@ -168,6 +168,42 @@ Requirements:
     - **AC-282**: Given change-capability is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing. `TEST-318`.
     - **AC-283**: Given a branch that changes a capability's name or description, when branch-delta is run, then the report lists the change with its new values. `TEST-319`.
     - **AC-284**: Given a capability ID that does not exist, when change-capability is run with it, then it stops with an error naming the capability and writes nothing. `TEST-320`.
+
+### FEAT-041 — Deprecate requirements, acceptance criteria and test scenarios (in_delivery)
+
+Retires requirements, acceptance criteria and test scenarios that no longer apply, keeping them and their history but no longer counting them towards coverage or test status.
+Status reason: Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status.
+
+
+Requirements:
+
+- **REQ-106**: The system shall provide deprecate-requirement, deprecate-acceptance-criterion and deprecate-test, each of which marks an existing entity as deprecated with a reason, keeping it and its history.
+  - Acceptance criteria:
+    - **AC-287**: Given a requirement, when deprecate-requirement is run with its ID and a reason, then one RequirementDeprecated event is written, and the product model shows the requirement as deprecated with the reason. `TEST-323`.
+    - **AC-288**: Given an acceptance criterion, when deprecate-acceptance-criterion is run with its ID and a reason, then one AcceptanceCriterionDeprecated event is written, and the product model shows the acceptance criterion as deprecated with the reason. `TEST-324`.
+    - **AC-289**: Given a test scenario, when deprecate-test is run with its ID and a reason, then one TestDeprecated event is written, and the product model shows the test scenario as deprecated with the reason. `TEST-325`.
+    - **AC-290**: Given an entity that does not exist or is already deprecated, when it is deprecated, then the command stops with an error and writes nothing. `TEST-326`.
+
+- **REQ-107**: Deprecated requirements, acceptance criteria and test scenarios, and everything beneath them, shall not count towards coverage or test status.
+  - Acceptance criteria:
+    - **AC-291**: Given a deprecated acceptance criterion without tests, when coverage is worked out, then no node above it is Partial coverage because of it. `TEST-327`.
+    - **AC-292**: Given a deprecated test scenario that failed or never ran, when test status is worked out, then no node above it counts it. `TEST-328`.
+    - **AC-293**: Given a deprecated requirement, when coverage and test status are worked out, then none of its acceptance criteria or test scenarios count. `TEST-329`.
+    - **AC-294**: Given results for a deprecated test scenario, when test-results runs, then it lists them as results for a deprecated scenario, so the test's code can be removed. `TEST-330`.
+
+- **REQ-108**: The system shall refuse to add beneath, change or move a deprecated requirement, acceptance criterion or test scenario.
+  - Acceptance criteria:
+    - **AC-295**: Given a deprecated requirement, acceptance criterion or test scenario, when a command would add beneath it, change it or move it, then the command stops, saying it is deprecated, and writes nothing. `TEST-331`.
+
+- **REQ-109**: The review UI and branch-delta shall show these deprecations.
+  - Acceptance criteria:
+    - **AC-296**: Given a deprecated requirement, acceptance criterion or test scenario, when the review UI shows it, then it is still shown, marked Deprecated with its reason. `TEST-332`.
+    - **AC-297**: Given a branch that deprecates any of them, when branch-delta is run, then the report lists each deprecation with its reason. `TEST-333`.
+
+- **REQ-110**: Deprecated features and capabilities, and everything beneath them, shall not count towards coverage or test status either.
+  - Acceptance criteria:
+    - **AC-298**: Given a deprecated feature whose tests failed or never ran, when test status is worked out, then the capability and product above it do not count them. `TEST-334`.
+    - **AC-299**: Given a deprecated capability, when coverage and test status are worked out, then the product does not count anything beneath it. `TEST-335`.
 
 ## CAP-002 — Validate and project product model
 

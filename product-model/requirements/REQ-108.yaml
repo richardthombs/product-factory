@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-295
+description: The system shall refuse to add beneath, change or move a deprecated requirement, acceptance criterion or test scenario.
+feature_id: FEAT-041
+id: REQ-108
+last_event_id: EVT-20261220-0304
+revision: 2

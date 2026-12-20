@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-299
+description: With results from a temporary run, set a capability's status to deprecated; the product's coverage and test status no longer count its features.
+id: TEST-335
+last_event_id: EVT-20261220-0315
+revision: 1
