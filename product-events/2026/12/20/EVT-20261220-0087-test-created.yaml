@@ -1,0 +1,19 @@
+id: EVT-20261220-0087
+type: TestCreated
+occurred_at: 2026-12-20T10:10:29.917Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-229
+        expected_revision: 1
+payload:
+  test_id: TEST-258
+  acceptance_criterion_id: AC-229
+  description: On a feature branch, commit a change to one accepted event file and
+    delete another without committing; branch-delta and reconcile-events each
+    exit with an error naming both files and saying accepted events must not be
+    changed.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-228
+last_event_id: EVT-20261220-0086
+requirement_id: REQ-090
+revision: 2
+tests:
+  - TEST-257
+text: Given a base branch that gained or changed events after the current branch left it, when its events are loaded, then those events are read from the base branch, even where the working tree has a file of the same name.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-227
+last_event_id: EVT-20261220-0085
+requirement_id: REQ-090
+revision: 2
+tests:
+  - TEST-256
+text: Given a base branch with many events and a current branch that adds a few, when the base branch's events are loaded, then the same number of Git commands is run whether the base branch has 20 events or 200, and the events loaded are exactly those on the base branch.

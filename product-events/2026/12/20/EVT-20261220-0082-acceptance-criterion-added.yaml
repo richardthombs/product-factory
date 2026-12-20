@@ -1,0 +1,19 @@
+id: EVT-20261220-0082
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:10:22.919Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-090
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-227
+  requirement_id: REQ-090
+  text: Given a base branch with many events and a current branch that adds a few,
+    when the base branch's events are loaded, then the same number of Git
+    commands is run whether the base branch has 20 events or 200, and the events
+    loaded are exactly those on the base branch.

@@ -1,0 +1,19 @@
+id: EVT-20261220-0085
+type: TestCreated
+occurred_at: 2026-12-20T10:10:25.211Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-227
+        expected_revision: 1
+payload:
+  test_id: TEST-256
+  acceptance_criterion_id: AC-227
+  description: In temporary repositories whose main branch has 20 and 200 events,
+    each with a feature branch adding two, load main's events while counting Git
+    commands; both counts are equal, and the loaded events match main's event
+    files read one at a time with git show.

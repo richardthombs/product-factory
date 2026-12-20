@@ -1,0 +1,19 @@
+id: EVT-20261220-0084
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:10:22.919Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-090
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-229
+  requirement_id: REQ-090
+  text: Given an event file that existed when the current branch left the base
+    branch, when it has been changed or deleted on the current branch or in the
+    working tree, then branch-delta and reconcile-events stop with an error
+    naming the file and saying that accepted events must not be changed.

@@ -1,0 +1,22 @@
+id: EVT-20261220-0081
+type: RequirementAdded
+occurred_at: 2026-12-20T10:10:22.919Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-012
+        expected_revision: 7
+payload:
+  requirement_id: REQ-090
+  feature_id: FEAT-012
+  description: branch-delta and reconcile-events shall take the base branch's
+    events from the working tree wherever they are unchanged since the current
+    branch left the base branch, reading from Git only the events the base
+    branch gained or changed since then, so that the number of Git commands they
+    run does not grow with the number of events. They shall stop with an error
+    naming any event file that existed when the current branch left the base
+    branch and has since been changed or removed on it.

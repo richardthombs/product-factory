@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-229
+description: On a feature branch, commit a change to one accepted event file and delete another without committing; branch-delta and reconcile-events each exit with an error naming both files and saying accepted events must not be changed.
+id: TEST-258
+last_event_id: EVT-20261220-0087
+revision: 1

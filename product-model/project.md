@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 37
-- Requirements: 89
-- Acceptance Criteria: 226
-- Tests: 255
-- Projected from events: 932
-- Last event: EVT-20261220-0079 @ 2026-12-20T07:35:03.815Z
+- Requirements: 90
+- Acceptance Criteria: 229
+- Tests: 258
+- Projected from events: 940
+- Last event: EVT-20261220-0087 @ 2026-12-20T10:10:29.917Z
 
 # Capabilities
 
@@ -206,10 +206,10 @@ Requirements:
     - **AC-220**: Given an existing scenario, when change-test is run with --exclude-platform, then its excluded platforms are replaced; when run with --no-excluded-platforms, then it applies to every platform again; and its description is unchanged unless one is also given. `TEST-249`.
     - **AC-221**: Given an excluded platform that is not a valid platform name, when create-test or change-test runs, then it fails, names the problem and writes no event. `TEST-250`.
 
-### FEAT-012 — Report branch delta (implemented)
+### FEAT-012 — Report branch delta (in_delivery)
 
 Reports the net product delta between a working branch and a base branch.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+Status reason: Base branch events are to be read from the working tree, with Git used only for the differences.
 
 
 Requirements:
@@ -228,6 +228,12 @@ Requirements:
   - Acceptance criteria:
     - **AC-022**: Given net changed entities in the branch delta, when the branch-delta helper is run, then it reports the impacted capabilities, features, requirements, acceptance criteria, and tests related to those changes. `TEST-023`, `TEST-024`.
     - **AC-023**: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels. `TEST-025`, `TEST-026`.
+
+- **REQ-090**: branch-delta and reconcile-events shall take the base branch's events from the working tree wherever they are unchanged since the current branch left the base branch, reading from Git only the events the base branch gained or changed since then, so that the number of Git commands they run does not grow with the number of events. They shall stop with an error naming any event file that existed when the current branch left the base branch and has since been changed or removed on it.
+  - Acceptance criteria:
+    - **AC-227**: Given a base branch with many events and a current branch that adds a few, when the base branch's events are loaded, then the same number of Git commands is run whether the base branch has 20 events or 200, and the events loaded are exactly those on the base branch. `TEST-256`.
+    - **AC-228**: Given a base branch that gained or changed events after the current branch left it, when its events are loaded, then those events are read from the base branch, even where the working tree has a file of the same name. `TEST-257`.
+    - **AC-229**: Given an event file that existed when the current branch left the base branch, when it has been changed or deleted on the current branch or in the working tree, then branch-delta and reconcile-events stop with an error naming the file and saying that accepted events must not be changed. `TEST-258`.
 
 ### FEAT-013 — Derive work packages from branch delta (implemented)
 

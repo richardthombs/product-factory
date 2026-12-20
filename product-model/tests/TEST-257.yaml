@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-228
+description: Create a feature branch, then add two events to main and, on the branch, an event file with the same name as one of them but different content; load main's events; both of main's new events are loaded with main's content.
+id: TEST-257
+last_event_id: EVT-20261220-0086
+revision: 1

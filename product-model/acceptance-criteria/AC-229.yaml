@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-229
+last_event_id: EVT-20261220-0087
+requirement_id: REQ-090
+revision: 2
+tests:
+  - TEST-258
+text: Given an event file that existed when the current branch left the base branch, when it has been changed or deleted on the current branch or in the working tree, then branch-delta and reconcile-events stop with an error naming the file and saying that accepted events must not be changed.

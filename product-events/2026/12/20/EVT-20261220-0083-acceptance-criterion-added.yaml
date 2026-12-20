@@ -1,0 +1,18 @@
+id: EVT-20261220-0083
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:10:22.919Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-090
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-228
+  requirement_id: REQ-090
+  text: Given a base branch that gained or changed events after the current branch
+    left it, when its events are loaded, then those events are read from the
+    base branch, even where the working tree has a file of the same name.

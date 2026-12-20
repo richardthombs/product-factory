@@ -1,0 +1,19 @@
+id: EVT-20261220-0086
+type: TestCreated
+occurred_at: 2026-12-20T10:10:27.613Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-228
+        expected_revision: 1
+payload:
+  test_id: TEST-257
+  acceptance_criterion_id: AC-228
+  description: Create a feature branch, then add two events to main and, on the
+    branch, an event file with the same name as one of them but different
+    content; load main's events; both of main's new events are loaded with
+    main's content.
