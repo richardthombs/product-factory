@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { formatPlatformName, type ChangeView, type EntityView, type ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
 import { NodeStatus } from "./NodeStatus.js";
-import { TestResultSummary, TestStatusCounts, TestStatusPills, formatAge } from "./TestResults.js";
+import { TestResultSummary, TestStatusPills, formatAge } from "./TestResults.js";
 import {
   childrenOf,
   ENTITY_KIND_LABELS,
@@ -63,11 +63,6 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         {entity.kind !== "test" ? (
           <Fact label="Test status">
             <TestStatusPills testStatus={entity.testStatus} kind={entity.kind} />
-          </Fact>
-        ) : null}
-        {entity.kind === "product" || entity.kind === "capability" || entity.kind === "feature" || entity.kind === "requirement" ? (
-          <Fact label="Acceptance criteria">
-            <TestStatusCounts counts={entity.testStatusCounts} />
           </Fact>
         ) : null}
         {entity.kind === "test" ? (
@@ -171,11 +166,6 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
             {idLink} <span className="pf-doc__name">{entity.name}</span> <NodeStatus entity={entity} projection={projection} />
           </Heading>
           <p className="pf-doc__text">{entity.description}</p>
-          {entity.kind !== "product" ? (
-            <p className="pf-doc__counts">
-              <TestStatusCounts counts={entity.testStatusCounts} />
-            </p>
-          ) : null}
           {descendants}
         </section>
       );
@@ -187,9 +177,6 @@ function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEn
             Requirement {idLink} <NodeStatus entity={entity} projection={projection} />
           </Heading>
           <p className="pf-doc__text pf-doc__text--requirement">{entity.description}</p>
-          <p className="pf-doc__counts">
-            <TestStatusCounts counts={entity.testStatusCounts} />
-          </p>
           {descendants}
         </section>
       );

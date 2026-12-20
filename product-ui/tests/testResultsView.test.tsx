@@ -18,7 +18,7 @@ function colourRuleFor(className: string): string {
   const rule = css.split("}").find((block) => block.split("{")[0].split(",").some((selector) => selector.trim() === `.${className}`));
   return rule?.split("{")[1]?.trim() ?? "";
 }
-import { createProjectionFixture, neverRun, statusCounts, testStatus } from "./fixtures/projectionFixture.js";
+import { createProjectionFixture, neverRun, nodeStatus, onPlatform, testStatus } from "./fixtures/projectionFixture.js";
 
 afterEach(cleanup);
 
@@ -50,14 +50,11 @@ function results(overrides: Partial<TestResultsView>): PlatformResultsView[] {
   return [{ ...neverRun()[0], ...overrides }];
 }
 
-/** A test's status follows from its results, as the server would work it out. */
+/** A test's status on Linux follows from its latest outcome, as the server would work it out. */
 function statusFromResults([testResults]: PlatformResultsView[]) {
-  return testStatus(testResults.lastResult?.status ?? "never_run", {
-    stale: testResults.stale,
-    flaky: testResults.lastResult?.flaky ?? false,
-    skipped: testResults.skippedSince !== null,
-    running: testResults.runningSince !== null,
-  });
+  const outcome = testResults.skippedSince ? "skipped" : testResults.lastResult?.status ?? "never_run";
+  const counts = { passed: { passed: 1 }, failed: { failed: 1 }, incomplete: { incomplete: 1 }, skipped: { skipped: 1 }, never_run: { neverRun: 1 } }[outcome];
+  return nodeStatus("covered", [onPlatform("linux", counts)]);
 }
 
 function test(id: string, description: string | null, testResults: PlatformResultsView[]): TestView {
@@ -101,8 +98,8 @@ function projectionWithResults(): ProjectionViewModel {
       failingSince: ago(5),
     })),
   );
-  const everyLabel = { stale: true, flaky: true, skipped: true, running: true };
-  ac001.testStatus = testStatus("failed", everyLabel);
+  // On Linux: TEST-001 and TEST-003 passed, TEST-002 failed, TEST-005 skipped, TEST-006 incomplete.
+  ac001.testStatus = nodeStatus("covered", [onPlatform("linux", { passed: 2, failed: 1, skipped: 1, incomplete: 1 })]);
   ac002.testStatus = testStatus("no_tests");
   requirement.acceptanceCriteria.push({
     kind: "acceptance_criterion",
@@ -111,12 +108,10 @@ function projectionWithResults(): ProjectionViewModel {
     revision: null,
     changes: [],
     tests: [test("TEST-004", "Export a large requirement set.", neverRun())],
-    testStatus: testStatus("never_run"),
+    testStatus: nodeStatus("covered", [onPlatform("linux", { neverRun: 1 })]),
   });
-  const counts = statusCounts({ failed: 1, never_run: 1, no_tests: 1 });
   for (const node of [requirement, projection.capabilities[0].features[0], projection.capabilities[0], projection.product]) {
-    node.testStatus = testStatus("failed", everyLabel);
-    node.testStatusCounts = counts;
+    node.testStatus = nodeStatus("partial_coverage", [onPlatform("linux", { passed: 2, failed: 1, skipped: 1, incomplete: 1, neverRun: 1 })]);
   }
   projection.testResults = {
     received: true,
@@ -148,6 +143,18 @@ function visibleText(element: Element): string {
   const copy = element.cloneNode(true) as Element;
   copy.querySelectorAll('[role="tooltip"]').forEach((tooltip) => tooltip.remove());
   return (copy.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** Text shown on screen: no tooltips and nothing only for screen readers. */
+function onScreenText(element: Element): string {
+  const copy = element.cloneNode(true) as Element;
+  copy.querySelectorAll('[role="tooltip"], .pf-visually-hidden').forEach((hidden) => hidden.remove());
+  return (copy.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** A tree row's icon for a platform. */
+function platformIcon(id: string, platform: string): HTMLElement {
+  return document.querySelector<HTMLElement>(`.pf-review__tree [data-entity-id="${id}"] > .pf-tree__row .pf-platform-status[data-platform="${platform}"]`)!;
 }
 
 function tooltipOf(element: Element): string | null {
@@ -233,21 +240,20 @@ describe("test results in the review UI", () => {
     expect(tooltipOf(incomplete)).toBe(TEST_RESULT_DESCRIPTIONS.incomplete);
   });
 
-  it("shows Never run in neutral grey for a test with no result and for every node above it whose worst status is Never run [TEST-115]", () => {
+  it("shows a red platform icon, saying never run, for a test with no result and its acceptance criterion [TEST-115]", () => {
     const details = renderAndSelect(projectionWithResults(), "TEST-004");
     const badge = fact(details, "Last result").querySelector('[data-result="never_run"]')!;
     expect(visibleText(badge)).toBe("Never run");
-    expect(badge.className).toContain("pf-badge--result-never_run");
     expect(fact(details, "Last result").querySelector('[data-result="passed"], [data-result="failed"]')).toBeNull();
 
-    const testRow = document.querySelector('.pf-review__tree [data-entity-id="TEST-004"] > .pf-tree__row')!;
-    expect(testRow.querySelector('[data-test-status="never_run"]')!.className).toContain("pf-badge--test-status-never_run");
-    const acRow = document.querySelector('.pf-review__tree [data-entity-id="AC-003"] > .pf-tree__row')!;
-    const status = acRow.querySelector('[data-test-status]')!;
-    expect(status.getAttribute("data-test-status")).toBe("never_run");
-    expect(visibleText(status)).toBe("Never run");
-    expect(status.className).toContain("pf-badge--test-status-never_run");
-    expect(tooltipOf(status)).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.never_run);
+    const testIcon = platformIcon("TEST-004", "linux");
+    expect(testIcon.getAttribute("data-status")).toBe("none_passed");
+    expect(visibleText(testIcon)).toBe("Linux: never run");
+    expect(tooltipOf(testIcon)).toContain("never run");
+    const criterionIcon = platformIcon("AC-003", "linux");
+    expect(criterionIcon.getAttribute("data-status")).toBe("none_passed");
+    expect(tooltipOf(criterionIcon)).toContain("1 never run");
+    expect(colourRuleFor("pf-platform-status--none_passed")).toContain("#cf222e");
   });
 
   it("shows No tests for a node with no tests beneath it, distinct from Never run [TEST-116]", () => {
@@ -299,59 +305,67 @@ describe("test results in the review UI", () => {
     expect(screen.getByRole("region", { name: "Test results" }).textContent).not.toContain("No test runs received yet");
   });
 
-  it("shows how many acceptance criteria have each test status for requirements, features, capabilities and the product, not a percentage [TEST-118]", () => {
-    for (const id of ["REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
-      const details = id === "PROD-001"
-        ? (render(<ProductModelView projection={projectionWithResults()} />), screen.getByRole("region", { name: "Entity details" }))
-        : renderAndSelect(projectionWithResults(), id);
-      const counts = fact(details, "Acceptance criteria");
-      expect(counts.textContent, id).toBe("0 passed · 1 failed · 0 incomplete · 1 never run · 1 no tests");
-      expect(details.textContent).not.toContain("%");
-      cleanup();
+  it("shows no counts on the page, only in each platform icon's tooltip [TEST-118]", () => {
+    const projection = projectionWithResults();
+    const nodes = [projection.capabilities[0].features[0].requirements[0], projection.capabilities[0].features[0], projection.capabilities[0], projection.product];
+    for (const node of nodes) {
+      node.testStatus = nodeStatus("partial_coverage", [onPlatform("linux", { passed: 2, failed: 1 }), onPlatform("windows", { passed: 3 })]);
     }
+    render(<ProductModelView projection={projection} />);
+    fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
+    for (const id of ["REQ-001", "FEAT-001", "CAP-001"]) {
+      expect(tooltipOf(platformIcon(id, "linux")), id).toContain("Linux: 2 of 3 tests passed");
+      expect(tooltipOf(platformIcon(id, "windows")), id).toContain("Windows: 3 of 3 tests passed");
+    }
+    const summary = screen.getByLabelText("Projection summary");
+    expect(tooltipOf(summary.querySelector('.pf-platform-status[data-platform="linux"]')!)).toContain("Linux: 2 of 3 tests passed");
+    // Nothing on screen counts tests or gives a percentage.
+    expect(onScreenText(document.body)).not.toMatch(/\d+ (of|passed|failed)|%/);
   });
 
-  it("shows a feature's or capability's recorded status followed by its test status, each explained [TEST-132]", () => {
+  it("shows a feature's or capability's recorded status followed by its platform icons, each explained [TEST-132]", () => {
     renderAndSelect(projectionWithResults(), "FEAT-001");
     for (const id of ["FEAT-001", "CAP-001"]) {
       const row = document.querySelector(`.pf-review__tree [data-entity-id="${id}"] > .pf-tree__row`)!;
-      const pills = [...row.querySelectorAll(".pf-badge")];
-      expect(pills[0].className, id).toContain("pf-badge--status");
-      expect(pills[1].getAttribute("data-test-status"), id).toBe("failed");
-      expect(tooltipOf(pills[0]), id).toBeTruthy();
-      expect(tooltipOf(pills[1]), id).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.failed);
+      const status = row.querySelector(".pf-badge--status")!;
+      const icon = platformIcon(id, "linux");
+      expect(tooltipOf(status), id).toBeTruthy();
+      expect(status.compareDocumentPosition(icon) & Node.DOCUMENT_POSITION_FOLLOWING, id).toBeTruthy();
+      expect(tooltipOf(icon), id).toContain("Linux: 2 of 6 tests passed");
     }
   });
 
-  it("shows only a test status for tests, acceptance criteria and requirements [TEST-133]", () => {
+  it("shows only platform icons for tests, acceptance criteria and requirements [TEST-133]", () => {
     renderAndSelect(projectionWithResults(), "FEAT-001");
     for (const id of ["TEST-001", "AC-001", "REQ-001"]) {
       const row = document.querySelector(`.pf-review__tree [data-entity-id="${id}"] > .pf-tree__row`)!;
       expect(row.querySelector(".pf-badge--status"), id).toBeNull();
-      expect(row.querySelectorAll("[data-test-status]"), id).toHaveLength(1);
+      expect(row.querySelectorAll(".pf-platform-status"), id).toHaveLength(1);
     }
-    const testPill = document.querySelector('.pf-review__tree [data-entity-id="TEST-001"] > .pf-tree__row [data-test-status]')!;
-    expect(visibleText(testPill)).toBe("Passed");
-    expect(tooltipOf(testPill)).toBe(TEST_RESULT_DESCRIPTIONS.passed);
+    const testIcon = platformIcon("TEST-001", "linux");
+    expect(testIcon.getAttribute("data-status")).toBe("all_passed");
+    expect(visibleText(testIcon)).toBe("Linux: passed");
+    expect(tooltipOf(testIcon)).toContain(TEST_RESULT_DESCRIPTIONS.passed);
   });
 
   it("shows the product's test status in the header [TEST-134]", () => {
     render(<ProductModelView projection={projectionWithResults()} />);
     const summary = screen.getByLabelText("Projection summary");
     const status = within(summary).getByText("Test status", { selector: "dt" }).nextElementSibling!;
-    expect(status.querySelector("[data-test-status]")!.getAttribute("data-test-status")).toBe("failed");
+    expect(status.querySelector('[data-test-status="partial_coverage"]')).not.toBeNull();
+    expect(status.querySelector('.pf-platform-status[data-platform="linux"]')!.getAttribute("data-status")).toBe("some_passed");
   });
 
-  it("shows Stale, Flaky, Skipped and Running labels after a node's test status, each explained [TEST-135]", () => {
+  it("explains each platform icon in a tooltip and to screen readers, with no number on the page [TEST-135]", () => {
     renderAndSelect(projectionWithResults(), "FEAT-001");
-    const row = document.querySelector('.pf-review__tree [data-entity-id="REQ-001"] > .pf-tree__row')!;
-    const labels = [...row.querySelectorAll("[data-flag]")];
-    expect(labels.map((label) => visibleText(label))).toEqual(["Stale", "Flaky", "Skipped", "Running"]);
-    expect(tooltipOf(labels[0])).toContain("before its acceptance criterion last changed");
-    expect(tooltipOf(labels[1])).toContain("only after the test framework retried it");
-    // Labels come after the test status.
-    const status = row.querySelector("[data-test-status]")!;
-    expect(status.compareDocumentPosition(labels[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const icon = platformIcon("REQ-001", "linux");
+    expect(icon.getAttribute("data-status")).toBe("some_passed");
+    expect(icon.querySelector(".pf-visually-hidden")!.textContent).toBe("Linux: 2 of 6 tests passed");
+    expect(tooltipOf(icon)).toBe("Linux: 2 of 6 tests passed. 1 failed, 1 incomplete, 1 skipped, 1 never run.");
+    expect(icon.querySelector('[data-platform-icon="linux"] svg')).not.toBeNull();
+    const row = document.querySelector('.pf-review__tree [data-entity-id="REQ-001"] > .pf-tree__row .pf-test-status')!;
+    expect(onScreenText(row)).toBe("Partial coverage");
+    expect(colourRuleFor("pf-platform-status--some_passed")).toContain("#bf8700");
   });
 
   it("lists results for TEST ids that are not in the product model [TEST-119]", () => {
@@ -365,47 +379,48 @@ describe("test results in the review UI", () => {
   });
 
   describe("implemented features", () => {
-    function projectionWithFeature(status: "passed" | "failed", flaky = false): ProjectionViewModel {
+    function projectionWithFeature(platforms: ReturnType<typeof onPlatform>[]): ProjectionViewModel {
       const projection = projectionWithResults();
       projection.glossary.featureStatuses.implemented = "Built, with test scenarios for its acceptance criteria.";
       const feature = projection.capabilities[0].features[0];
       feature.status = "implemented";
-      feature.testStatus = testStatus(status, { flaky });
+      feature.testStatus = nodeStatus("covered", platforms);
       return projection;
     }
 
-    function featureRowPills(): Element[] {
-      const row = document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
-      return [...row.querySelectorAll(".pf-badge")];
+    function featureRow(): Element {
+      return document.querySelector('.pf-review__tree [data-entity-id="FEAT-001"] > .pf-tree__row')!;
     }
 
-    it("shows an implemented feature whose test status is Passed as Implemented followed by Passed, with no Verified badge [TEST-128]", () => {
-      const details = renderAndSelect(projectionWithFeature("passed"), "FEAT-001");
+    it("shows an implemented feature whose tests all passed as Implemented followed by green platform icons, with no Verified badge [TEST-128]", () => {
+      const details = renderAndSelect(projectionWithFeature([onPlatform("linux", { passed: 3 }), onPlatform("windows", { passed: 3 })]), "FEAT-001");
 
-      expect(featureRowPills().map((pill) => visibleText(pill))).toEqual(["Implemented", "Passed"]);
-      expect(tooltipOf(featureRowPills()[0])).toBe("Built, with test scenarios for its acceptance criteria.");
-      expect(tooltipOf(featureRowPills()[1])).toBe(GROUP_TEST_STATUS_DESCRIPTIONS.passed);
+      expect([...featureRow().querySelectorAll(".pf-badge")].map((pill) => visibleText(pill))).toEqual(["Implemented"]);
+      expect(tooltipOf(featureRow().querySelector(".pf-badge")!)).toBe("Built, with test scenarios for its acceptance criteria.");
+      const icons = [...featureRow().querySelectorAll(".pf-platform-status")];
+      expect(icons.map((icon) => [icon.getAttribute("data-platform"), icon.getAttribute("data-status")])).toEqual([["linux", "all_passed"], ["windows", "all_passed"]]);
+      expect(icons.every((icon) => tooltipOf(icon))).toBe(true);
       expect(visibleText(fact(details, "Status"))).toBe("Implemented");
-      expect(visibleText(fact(details, "Test status"))).toBe("Passed");
       expect(document.body.textContent).not.toContain("Verified");
+      expect(colourRuleFor("pf-platform-status--all_passed")).toContain("#1a7f37");
     });
 
-    it("shows an implemented feature whose test status is not Passed as Implemented followed by that status [TEST-129]", () => {
-      renderAndSelect(projectionWithFeature("failed"), "FEAT-001");
+    it("shows an implemented feature with some or no tests passed on a platform as Implemented followed by a yellow or red icon [TEST-129]", () => {
+      renderAndSelect(projectionWithFeature([onPlatform("linux", { passed: 2, failed: 1 }), onPlatform("windows", { failed: 3 })]), "FEAT-001");
 
-      expect(featureRowPills().map((pill) => visibleText(pill))).toEqual(["Implemented", "Failed"]);
-      expect(featureRowPills()[1].getAttribute("data-test-status")).toBe("failed");
+      const icons = [...featureRow().querySelectorAll(".pf-platform-status")];
+      expect(icons.map((icon) => icon.getAttribute("data-status"))).toEqual(["some_passed", "none_passed"]);
     });
 
-    it("shows a Flaky label after Implemented and Passed when a feature relies on a flaky pass [TEST-130]", () => {
-      const details = renderAndSelect(projectionWithFeature("passed", true), "FEAT-001");
+    it("shows Implemented followed by one icon for each platform, and no combined badge [TEST-130]", () => {
+      const details = renderAndSelect(projectionWithFeature([onPlatform("linux", { passed: 3 }), onPlatform("windows", { failed: 3 })]), "FEAT-001");
 
-      expect(featureRowPills().map((pill) => visibleText(pill))).toEqual(["Implemented", "Passed", "Flaky"]);
-      expect(visibleText(fact(details, "Test status"))).toBe("Passed Flaky");
-      expect(tooltipOf(fact(details, "Test status").querySelector('[data-flag="flaky"]')!)).toContain("retried");
+      expect([...featureRow().querySelectorAll(".pf-badge")].map((pill) => visibleText(pill))).toEqual(["Implemented"]);
+      expect([...featureRow().querySelectorAll(".pf-platform-status")].map((icon) => visibleText(icon))).toEqual([
+        "Linux: 3 of 3 tests passed",
+        "Windows: 0 of 3 tests passed",
+      ]);
+      expect(onScreenText(fact(details, "Test status"))).toBe("");
     });
   });
 });
-
-
-

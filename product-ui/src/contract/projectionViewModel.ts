@@ -104,51 +104,43 @@ export type TestResultsView = {
  */
 export type PlatformResultsView = TestResultsView & { platform: string | null };
 
-/**
- * Every node in the product tree has a test status, worked out from the tests
- * beneath it and never recorded. A test's comes from its last result; every
- * other node takes the worst of its children's. No tests means exactly zero
- * tests beneath the node; Partial coverage means some tests, but at least one
- * acceptance criterion without any.
- */
+/** Words used for a single test's outcome and for coverage. */
 export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_tests", "never_run", "passed"] as const;
 export type TestStatus = (typeof TEST_STATUSES)[number];
+
+/** A single test's latest outcome on one platform. Only passed counts as a pass. */
+export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "never_run";
 
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type CoverageView = "no_tests" | "partial_coverage" | "covered";
 
-/** What the tests beneath a node last did on one platform, ignoring coverage. */
-export type ResultStatusView = "failed" | "incomplete" | "never_run" | "passed";
+/** All, some or none of the tests beneath a node passed on a platform: shown green, yellow or red. */
+export type PlatformStatusView = "all_passed" | "some_passed" | "none_passed";
 
-/** A node's test status on one platform. Platforms are never combined into one result. */
+/**
+ * A node's tests on one platform, counted by their latest outcome there.
+ * Platforms are never combined. The counts are for tooltips and screen
+ * readers; the page shows only the platform's icon in the status's colour.
+ */
 export type PlatformTestStatusView = {
-  /**
-   * The declared platform. When none are declared, a platform that produced
-   * results beneath the node, or null for tests that have none anywhere.
-   */
-  platform: string | null;
-  /** The worst result of the tests beneath the node on this platform. */
-  result: ResultStatusView;
-  /** The result combined with coverage, in the order Failed, Incomplete, Partial coverage, Never run, Passed. */
-  status: TestStatus;
-  /** Labels carried up from any test beneath the node on this platform. */
-  stale: boolean;
-  flaky: boolean;
-  skipped: boolean;
-  running: boolean;
+  platform: string;
+  status: PlatformStatusView;
+  /** Every test beneath the node, whether or not it ran on this platform. */
+  total: number;
+  passed: number;
+  failed: number;
+  incomplete: number;
+  skipped: number;
+  neverRun: number;
 };
 
 export type NodeTestStatusView = {
   coverage: CoverageView;
-  /** One entry for each platform the node has results for. Empty when there are no tests beneath it. */
+  /** True when there are tests beneath the node but none has a result on any platform. Only without declared platforms. */
+  neverRun: boolean;
+  /** One entry for each platform the node is counted on. Empty when there are no tests beneath it, or none has run anywhere. */
   platforms: PlatformTestStatusView[];
 };
-
-/** How many acceptance criteria beneath a node have each test status. Deliberately not a percentage. */
-export type TestStatusCountsView = Record<Exclude<TestStatus, "partial_coverage">, number>;
-
-/** Acceptance criteria counted by test status on one platform. Criteria without tests count as No tests on every platform. */
-export type PlatformTestStatusCountsView = { platform: string | null; counts: TestStatusCountsView };
 
 export type OrphanResultView = {
   /** A TEST id that test code reported but the product model does not contain. */
@@ -191,7 +183,6 @@ export type RequirementView = {
   changes: ChangeView[];
   acceptanceCriteria: AcceptanceCriterionView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type FeatureView = {
@@ -206,7 +197,6 @@ export type FeatureView = {
   changes: ChangeView[];
   requirements: RequirementView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type CapabilityView = {
@@ -220,7 +210,6 @@ export type CapabilityView = {
   changes: ChangeView[];
   features: FeatureView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type ProductView = {
@@ -231,7 +220,6 @@ export type ProductView = {
   revision: RevisionView | null;
   changes: ChangeView[];
   testStatus: NodeTestStatusView;
-  testStatusCounts: PlatformTestStatusCountsView[];
 };
 
 export type ProjectionSourceView = {

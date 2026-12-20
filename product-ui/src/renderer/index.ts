@@ -20,6 +20,7 @@ export {
 export { NodeStatus, type NodeStatusProps } from "./NodeStatus.js";
 export { PLATFORMS_WITH_ICONS, PlatformIcon } from "./PlatformIcon.js";
 export {
+  describePlatformStatus,
   formatAge,
   GROUP_TEST_STATUS_DESCRIPTIONS,
   ResultBadge,
@@ -27,7 +28,6 @@ export {
   TEST_STATUS_LABELS,
   TestResultsNotice,
   TestResultSummary,
-  TestStatusCounts,
   TestStatusPills,
   type TestResultSummaryProps,
 } from "./TestResults.js";

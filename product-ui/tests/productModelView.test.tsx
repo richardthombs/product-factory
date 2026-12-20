@@ -79,8 +79,9 @@ describe("ProductModelView", () => {
     expect(untestedRow.querySelector('[data-test-status="no_tests"]')).not.toBeNull();
     expect(testedRow.querySelector('[data-test-status="no_tests"]')).toBeNull();
 
+    // The product has a criterion without tests, so it is only partly covered.
     const summary = screen.getByLabelText("Projection summary");
-    expect(summary.querySelector('[data-count="no_tests"]')?.textContent).toMatch(/1 no tests$/);
+    expect(summary.querySelector('[data-test-status="partial_coverage"]')).not.toBeNull();
 
     selectInTree("AC-002");
     expect(detailsPanel().textContent).toContain("No tests are linked to this acceptance criterion.");

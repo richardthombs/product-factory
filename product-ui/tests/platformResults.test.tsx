@@ -98,7 +98,7 @@ function expandAll(): void {
 }
 
 describe("test results by platform in the review UI", () => {
-  it("shows one result per declared platform on every node, in the configuration's order, each with its icon [TEST-227]", async () => {
+  it("shows one icon per declared platform on every node, in the configuration's order, coloured by its tests' passes [TEST-227]", async () => {
     const { eventsRoot, testEventsDir } = await repository(1, { testResults: { platforms: ["windows", "linux"] } });
     await writeRun(testEventsDir, "run-linux", "2026-06-02T09:00:00Z", "failed", "linux");
     await writeRun(testEventsDir, "run-windows", "2026-06-03T09:00:00Z", "passed", "windows");
@@ -107,17 +107,20 @@ describe("test results by platform in the review UI", () => {
     expandAll();
     for (const id of ["CAP-001", "FEAT-001", "REQ-001", "AC-001", "TEST-001"]) {
       const entries = [...row(id).querySelectorAll<HTMLElement>(".pf-platform-status")];
-      expect(entries.map((entry) => entry.getAttribute("data-platform")), id).toEqual(["windows", "linux"]);
+      expect(entries.map((entry) => [entry.getAttribute("data-platform"), entry.getAttribute("data-status")]), id).toEqual([["windows", "all_passed"], ["linux", "none_passed"]]);
       expect(entries[0].querySelector('[data-platform-icon="windows"] svg'), id).not.toBeNull();
       expect(entries[1].querySelector('[data-platform-icon="linux"] svg'), id).not.toBeNull();
-      expect(spokenText(entries[0]), id).toBe("Windows: Passed");
-      expect(spokenText(entries[1]), id).toBe("Linux: Failed");
+      expect(spokenText(entries[0]), id).toBe(id === "TEST-001" ? "Windows: passed" : "Windows: 1 of 1 test passed");
     }
-    const summary = screen.getByLabelText("Projection summary");
-    expect([...summary.querySelectorAll(".pf-counts-by-platform__row[data-platform]")].map((entry) => entry.getAttribute("data-platform"))).toEqual(["windows", "linux"]);
+    const header = screen.getByLabelText("Projection summary");
+    expect([...header.querySelectorAll(".pf-platform-status")].map((entry) => entry.getAttribute("data-platform"))).toEqual(["windows", "linux"]);
+    // No numbers on screen: they are only for tooltips and screen readers.
+    const onScreen = document.body.cloneNode(true) as HTMLElement;
+    onScreen.querySelectorAll('[role="tooltip"], .pf-visually-hidden').forEach((hidden) => hidden.remove());
+    expect(onScreen.textContent).not.toMatch(/\d+ of \d+/);
   });
 
-  it("without declared platforms, shows only the platforms that ran each node's tests, and Never run without a platform [TEST-228]", async () => {
+  it("without declared platforms, shows icons only for the platforms that ran each node's tests, and Never run in red where none did [TEST-228]", async () => {
     const { eventsRoot, testEventsDir } = await repository(3);
     await writeRun(testEventsDir, "run-linux", "2026-06-02T09:00:00Z", "passed", "linux", testEventsDir, "TEST-001");
     await writeRun(testEventsDir, "run-windows", "2026-06-03T09:00:00Z", "passed", "windows", testEventsDir, "TEST-002");
@@ -126,10 +129,14 @@ describe("test results by platform in the review UI", () => {
     expandAll();
     expect(platformsIn(row("TEST-001"))).toEqual(["linux"]);
     expect(platformsIn(row("TEST-002"))).toEqual(["windows"]);
-    expect(platformsIn(row("TEST-003"))).toEqual([null]);
-    expect(spokenText(row("TEST-003").querySelector(".pf-platform-status")!)).toBe("Never run");
-    expect(row("TEST-003").querySelector("[data-platform-icon]")).toBeNull();
-    expect(platformsIn(row("REQ-001"))).toEqual(["linux", "windows", null]);
+    expect(platformsIn(row("TEST-003"))).toEqual([]);
+    const neverRun = row("TEST-003").querySelector('[data-test-status="never_run"]')!;
+    expect(spokenText(neverRun)).toBe("Never run");
+    expect(neverRun.className).toContain("pf-badge--test-status-never_run_anywhere");
+    // Every test of the requirement counts on each platform: one of three passed on each.
+    const requirement = [...row("REQ-001").querySelectorAll<HTMLElement>(".pf-platform-status")];
+    expect(requirement.map((entry) => [entry.getAttribute("data-platform"), entry.getAttribute("data-status")])).toEqual([["linux", "some_passed"], ["windows", "some_passed"]]);
+    expect(spokenText(requirement[0])).toBe("Linux: 1 of 3 tests passed");
   });
 
   it("counts an imported run like a local one and names the source it came from [TEST-238]", async () => {
@@ -140,14 +147,14 @@ describe("test results by platform in the review UI", () => {
     const projection = await projectionOf(eventsRoot);
     expect(projection.testResults.runCount).toBe(1);
     const test = projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0];
-    expect(test.testStatus.platforms.map((entry) => [entry.platform, entry.result])).toEqual([["linux", "passed"]]);
+    expect(test.testStatus.platforms.map((entry) => [entry.platform, entry.status])).toEqual([["linux", "all_passed"]]);
     expect(test.results[0].lastResult).toMatchObject({ runId: "run-shared", importedFrom: "shared" });
 
     render(<ProductModelView projection={projection} defaultSelectedId="TEST-001" />);
     expect(screen.getByLabelText("Entity details").textContent).toContain("from shared");
   });
 
-  it("shows each platform's own result on every node above a test [TEST-232]", async () => {
+  it("shows each platform's own colour on every node above a test [TEST-232]", async () => {
     const { eventsRoot, testEventsDir } = await repository(1, { testResults: { platforms: ["linux", "windows"] } });
     await writeRun(testEventsDir, "run-linux", "2026-06-02T09:00:00Z", "failed", "linux");
     await writeRun(testEventsDir, "run-windows", "2026-06-03T09:00:00Z", "passed", "windows");
@@ -155,9 +162,10 @@ describe("test results by platform in the review UI", () => {
     render(<ProductModelView projection={await projectionOf(eventsRoot)} />);
     expandAll();
     for (const id of ["CAP-001", "FEAT-001", "REQ-001", "AC-001"]) {
-      const results = [...row(id).querySelectorAll(".pf-platform-status")].map((entry) => spokenText(entry));
-      expect(results, id).toEqual(["Linux: Failed", "Windows: Passed"]);
+      const statuses = [...row(id).querySelectorAll(".pf-platform-status")].map((entry) => [entry.getAttribute("data-platform"), entry.getAttribute("data-status")]);
+      expect(statuses, id).toEqual([["linux", "none_passed"], ["windows", "all_passed"]]);
     }
-    expect(spokenText(screen.getByLabelText("Projection summary"))).toContain("Linux: Failed Windows: Passed");
+    const header = screen.getByLabelText("Projection summary");
+    expect([...header.querySelectorAll(".pf-platform-status")].map((entry) => spokenText(entry))).toEqual(["Linux: 0 of 1 test passed", "Windows: 1 of 1 test passed"]);
   });
 });

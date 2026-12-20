@@ -1,0 +1,17 @@
+id: EVT-20261220-0050
+type: TestChanged
+occurred_at: 2026-12-20T00:17:46.291Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-124
+        expected_revision: 2
+payload:
+  test_id: TEST-124
+  description: Run npm run test-results with one implemented feature whose tests
+    all pass and another whose only test fails; it reports one implemented
+    feature with all tests passed and one with none passed.

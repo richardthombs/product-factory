@@ -52,44 +52,38 @@ async function main(): Promise<void> {
   const product = results.testStatuses.get(state.product.id);
   const coverage = product?.coverage ?? "no_tests";
   console.log(`- coverage: ${coverage === "covered" ? "every acceptance criterion has tests" : formatStatus(coverage)}`);
+  if (product?.neverRun) {
+    console.log("- no test has a result on any platform yet");
+  }
 
   // Each platform is reported on its own; results are never combined across platforms.
   const implemented = [...state.features.values()].filter((feature) => feature.status === "implemented");
   for (const entry of product?.platforms ?? []) {
-    const key = entry.platform;
-    const name = key ?? "no platform (never run anywhere)";
-    const onPlatform = (id: string) => results.testStatuses.get(id)?.platforms.find((platform) => platform.platform === key);
-    const tests = [...results.tests.values()].flatMap((entries) => entries.filter((result) => result.platform === key));
-    const count = (predicate: (test: (typeof tests)[number]) => boolean) => tests.filter(predicate).length;
-    const labels = (["stale", "flaky", "skipped", "running"] as const).filter((label) => entry[label]);
-    const counts = results.testStatusCounts.get(state.product.id)?.find((platform) => platform.platform === key)?.counts;
+    const onPlatform = (id: string) => results.testStatuses.get(id)?.platforms.find((platform) => platform.platform === entry.platform);
+    const stale = [...results.tests.values()].filter((entries) => entries.some((result) => result.platform === entry.platform && result.stale)).length;
 
-    console.log(`${name}:`);
-    console.log(`- product test status: ${formatStatus(entry.status)}${labels.length > 0 ? ` (${labels.join(", ")})` : ""}`);
+    console.log(`${entry.platform}:`);
     console.log(
-      `- tests: ${count((test) => test.lastResult?.status === "passed")} passed, ${count((test) => test.lastResult?.status === "failed")} failed, ` +
-        `${count((test) => test.lastResult?.status === "incomplete")} incomplete, ${count((test) => test.lastResult === null)} never run, ${count((test) => test.stale)} stale`,
+      `- tests: ${entry.passed} of ${entry.total} passed; ${entry.failed} failed, ${entry.incomplete} incomplete, ` +
+        `${entry.skipped} skipped, ${entry.neverRun} never run${stale > 0 ? `; ${stale} with stale results` : ""}`,
     );
-    if (counts) {
-      console.log(
-        `- acceptance criteria: ${counts.passed} passed, ${counts.failed} failed, ${counts.incomplete} incomplete, ` +
-          `${counts.never_run} never run, ${counts.no_tests} with no tests`,
-      );
-    }
 
-    // Features recorded as implemented, by test status on this platform. Other recorded statuses are left out.
-    const statusOf = (id: string) => onPlatform(id)?.status ?? results.testStatuses.get(id)?.coverage ?? "no_tests";
-    const byStatus = (status: string) => implemented.filter((feature) => statusOf(feature.id) === status).length;
+    // Features recorded as implemented, by how many of their tests passed on this platform. Other recorded statuses are left out.
+    const statusOfFeature = (id: string) => onPlatform(id)?.status ?? results.testStatuses.get(id)?.coverage ?? "no_tests";
+    const byStatus = (status: string) => implemented.filter((feature) => statusOfFeature(feature.id) === status).length;
     console.log(
-      `- implemented features: ${byStatus("passed")} passed, ${byStatus("failed")} failed, ${byStatus("incomplete")} incomplete, ` +
-        `${byStatus("never_run")} never run, ${byStatus("partial_coverage")} with partial coverage, ${byStatus("no_tests")} with no tests, ` +
-        `${implemented.filter((feature) => onPlatform(feature.id)?.stale).length} stale`,
+      `- implemented features: ${byStatus("all_passed")} all passed, ${byStatus("some_passed")} some passed, ${byStatus("none_passed")} none passed, ` +
+        `${byStatus("no_tests")} with no tests`,
     );
-    for (const feature of implemented.filter((candidate) => statusOf(candidate.id) !== "passed")) {
-      console.log(`- implemented but ${formatStatus(statusOf(feature.id)).toLowerCase()}: ${feature.id}`);
+    for (const feature of implemented.filter((candidate) => statusOfFeature(candidate.id) !== "all_passed")) {
+      const counts = onPlatform(feature.id);
+      console.log(`- implemented but not all passed: ${feature.id}${counts ? ` (${counts.passed} of ${counts.total})` : " (no tests)"}`);
     }
-    for (const test of tests.filter((candidate) => candidate.lastResult?.status === "failed" || candidate.lastResult?.status === "incomplete")) {
-      console.log(`- ${test.lastResult?.status}: ${test.testId} since ${test.failingSince}: ${test.lastResult?.message ?? ""}`);
+    for (const [testId, entries] of results.tests) {
+      const result = entries.find((candidate) => candidate.platform === entry.platform);
+      if (result?.lastResult && (result.lastResult.status === "failed" || result.lastResult.status === "incomplete") && result.skippedSince === null) {
+        console.log(`- ${result.lastResult.status}: ${testId} since ${result.failingSince}: ${result.lastResult.message ?? ""}`);
+      }
     }
   }
 

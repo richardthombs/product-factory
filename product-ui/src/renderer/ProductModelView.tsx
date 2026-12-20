@@ -3,7 +3,7 @@ import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { EntityDetails } from "./EntityDetails.js";
 import { ModelTree } from "./ModelTree.js";
 import { indexProjection } from "./projectionIndex.js";
-import { TestResultsNotice, TestStatusCounts, TestStatusPills } from "./TestResults.js";
+import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -58,7 +58,6 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
           <SummaryItem label="Acceptance criteria" value={counts.acceptanceCriteria} />
           <SummaryItem label="Tests" value={counts.tests} />
           <SummaryItem label="Test status" value={<TestStatusPills testStatus={projection.product.testStatus} kind="product" />} />
-          <SummaryItem label="Acceptance criteria by result" value={<TestStatusCounts counts={projection.product.testStatusCounts} />} />
         </dl>
         <p className="pf-review__source">
           Last event <code>{source.lastEventId}</code> at {source.lastOccurredAt}

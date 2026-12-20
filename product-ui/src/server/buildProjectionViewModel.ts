@@ -26,7 +26,6 @@ import {
   type TestResultView,
   type NodeTestStatusView,
   type PlatformResultsView,
-  type PlatformTestStatusCountsView,
   type TestView,
 } from "../contract/projectionViewModel.js";
 
@@ -112,11 +111,10 @@ export function buildProjectionViewModel(
     }));
   const testStatusOf = (id: string): NodeTestStatusView => {
     const status = testResults.testStatuses.get(id);
-    return status ? { coverage: status.coverage, platforms: status.platforms.map((platform) => ({ ...platform })) } : { coverage: "no_tests", platforms: [] };
+    return status
+      ? { coverage: status.coverage, neverRun: status.neverRun, platforms: status.platforms.map((platform) => ({ ...platform })) }
+      : { coverage: "no_tests", neverRun: false, platforms: [] };
   };
-  const countsOf = (id: string): PlatformTestStatusCountsView[] =>
-    (testResults.testStatusCounts.get(id) ?? [{ platform: null, counts: { failed: 0, incomplete: 0, no_tests: 0, never_run: 0, passed: 0 } }])
-      .map(({ platform, counts }) => ({ platform, counts: { ...counts } }));
 
   const testsByAcceptanceCriterion = new Map<string, TestView[]>();
   for (const test of [...state.tests.values()].sort(byId)) {
@@ -158,7 +156,6 @@ export function buildProjectionViewModel(
       changes: changesOf("requirement", requirement.id),
       acceptanceCriteria: [...requirement.acceptanceCriterionIds].sort().map(acceptanceCriterionView),
       testStatus: testStatusOf(requirement.id),
-      testStatusCounts: countsOf(requirement.id),
     };
   };
 
@@ -176,7 +173,6 @@ export function buildProjectionViewModel(
       changes: changesOf("feature", feature.id),
       requirements: [...feature.requirementIds].sort().map(requirementView),
       testStatus: testStatusOf(feature.id),
-      testStatusCounts: countsOf(feature.id),
     };
   };
 
@@ -191,7 +187,6 @@ export function buildProjectionViewModel(
     changes: changesOf("capability", capability.id),
     features: [...capability.featureIds].sort().map(featureView),
     testStatus: testStatusOf(capability.id),
-    testStatusCounts: countsOf(capability.id),
   }));
 
   return {
@@ -216,7 +211,6 @@ export function buildProjectionViewModel(
       revision: revisionOf("product", state.product.id),
       changes: changesOf("product", state.product.id),
       testStatus: testStatusOf(state.product.id),
-      testStatusCounts: countsOf(state.product.id),
     },
     capabilities,
     testResults: {

@@ -1354,7 +1354,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 902
-  last_event_id: EVT-20261220-0049
-  last_occurred_at: 2026-12-20T00:13:49.239Z
+  event_count: 905
+  last_event_id: EVT-20261220-0052
+  last_occurred_at: 2026-12-20T00:17:52.116Z
   test_count: 245

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-144
-description: Roll up acceptance criteria with all, some and none of their tests run; none is Partial coverage, and counts never include it.
+description: Roll up acceptance criteria with all, some and none of their tests run; none is Partial coverage.
 id: TEST-138
-last_event_id: EVT-20261219-0440
-revision: 1
+last_event_id: EVT-20261220-0052
+revision: 2

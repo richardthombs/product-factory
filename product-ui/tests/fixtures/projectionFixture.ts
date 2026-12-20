@@ -1,39 +1,33 @@
 import type {
   ChangeView,
+  CoverageView,
   NodeTestStatusView,
   PlatformResultsView,
-  PlatformTestStatusCountsView,
   PlatformTestStatusView,
   ProjectionViewModel,
-  TestStatus,
-  TestStatusCountsView,
 } from "../../src/contract/projectionViewModel.js";
 
-export type StatusLabels = Partial<Pick<PlatformTestStatusView, "stale" | "flaky" | "skipped" | "running">>;
+/** A node's tests on one platform; status follows from the counts, which default to zero. */
+export function onPlatform(platform: string, counts: Partial<Omit<PlatformTestStatusView, "platform" | "status" | "total">>): PlatformTestStatusView {
+  const full = { passed: 0, failed: 0, incomplete: 0, skipped: 0, neverRun: 0, ...counts };
+  const total = full.passed + full.failed + full.incomplete + full.skipped + full.neverRun;
+  return { platform, status: full.passed === total ? "all_passed" : full.passed > 0 ? "some_passed" : "none_passed", total, ...full };
+}
+
+/** A node's test status with results on the given platforms. */
+export function nodeStatus(coverage: CoverageView, platforms: PlatformTestStatusView[] = []): NodeTestStatusView {
+  return { coverage, neverRun: false, platforms };
+}
 
 /**
- * A node's test status with one result: on no particular platform unless one
- * is given. No tests and Partial coverage set the coverage; a partially
- * covered node's tested criteria have never run.
+ * A node's test status in the fixture's words: No tests, or tests that have
+ * never run on any platform, either covering every criterion or not.
  */
-export function testStatus(status: TestStatus, labels: StatusLabels = {}, platform: string | null = null): NodeTestStatusView {
+export function testStatus(status: "no_tests" | "never_run" | "partial_coverage"): NodeTestStatusView {
   if (status === "no_tests") {
-    return { coverage: "no_tests", platforms: [] };
+    return { coverage: "no_tests", neverRun: false, platforms: [] };
   }
-  return {
-    coverage: status === "partial_coverage" ? "partial_coverage" : "covered",
-    platforms: [platformStatus(status === "partial_coverage" ? "never_run" : status, labels, platform)],
-  };
-}
-
-/** One platform's entry in a node's test status. */
-export function platformStatus(result: PlatformTestStatusView["result"], labels: StatusLabels = {}, platform: string | null = null): PlatformTestStatusView {
-  return { platform, result, status: result, stale: false, flaky: false, skipped: false, running: false, ...labels };
-}
-
-/** Acceptance criteria counted by test status, with no platform; unspecified statuses are zero. */
-export function statusCounts(counts: Partial<TestStatusCountsView> = {}, platform: string | null = null): PlatformTestStatusCountsView[] {
-  return [{ platform, counts: { passed: 0, failed: 0, incomplete: 0, never_run: 0, no_tests: 0, ...counts } }];
+  return { coverage: status === "partial_coverage" ? "partial_coverage" : "covered", neverRun: true, platforms: [] };
 }
 
 /** Results of a test that has never run anywhere. */
@@ -86,7 +80,6 @@ export function createProjectionFixture(): ProjectionViewModel {
       revision: { revision: 1, lastEventId: "EVT-20260601-0001" },
       changes: [change(1, "ProductCreated", "Product created", "Example Product")],
       testStatus: testStatus("partial_coverage"),
-      testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
     },
     capabilities: [
       {
@@ -169,15 +162,12 @@ export function createProjectionFixture(): ProjectionViewModel {
                   },
                 ],
                 testStatus: testStatus("partial_coverage"),
-                testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
               },
             ],
             testStatus: testStatus("partial_coverage"),
-            testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
           },
         ],
         testStatus: testStatus("partial_coverage"),
-        testStatusCounts: statusCounts({ never_run: 1, no_tests: 1 }),
       },
     ],
     testResults: { received: false, runCount: 0, folder: "test-events", unreadableLines: 0, orphans: [], declaredPlatforms: [], recordedPlatforms: [], ignoredRunCount: 0 },

@@ -95,6 +95,7 @@ function writeRun(
   return file;
 }
 
+/** A node's status on its one platform: all_passed, some_passed or none_passed, or no_tests. */
 const statusOf = (results: OnePlatform, id: string) => results.testStatuses.get(id)?.status;
 
 /** Re-reads the event store after commands have changed it. */
@@ -129,18 +130,18 @@ type OnePlatform = ReturnType<typeof onePlatform>;
 function onePlatform(results: TestResultsProjection) {
   const single = (status: NodeTestStatus) => {
     if (status.coverage === "no_tests") {
-      return { status: "no_tests" as const, stale: false, flaky: false, skipped: false, running: false };
+      return { coverage: status.coverage, status: "no_tests" as const };
     }
     expect(status.platforms).toHaveLength(1);
-    const { platform: _platform, result: _result, ...rest } = status.platforms[0];
-    return rest;
+    const { platform: _platform, ...counts } = status.platforms[0];
+    return { coverage: status.coverage, ...counts };
   };
   return {
     ...results,
+    raw: results,
     tests: new Map([...results.tests].map(([id, entries]) => [id, entries[0]])),
     orphans: new Map([...results.orphans].map(([id, entries]) => [id, entries[0]])),
     testStatuses: new Map([...results.testStatuses].map(([id, status]) => [id, single(status)])),
-    testStatusCounts: new Map([...results.testStatusCounts].map(([id, entries]) => [id, entries[0].counts])),
   };
 }
 
@@ -197,9 +198,14 @@ describe("test results projection", () => {
     const results = await project(store);
     expect(results.tests.get("TEST-001")).toMatchObject({ lastResult: { status: "passed", runId: "run-1" }, skippedSince: "2026-06-03T09:00:03.000Z" });
     expect(results.tests.get("TEST-003")).toMatchObject({ lastResult: { status: "failed", runId: "run-1" }, skippedSince: "2026-06-03T09:00:05.000Z" });
+    // A skipped test does not count as passed.
+    expect(results.testStatuses.get("TEST-001")).toMatchObject({ status: "none_passed", skipped: 1 });
+    expect(results.testStatuses.get("TEST-003")).toMatchObject({ status: "none_passed", skipped: 1 });
 
     writeRun(store.testEventsDir, "run-4", "2026-06-05T09:00:00Z", [["TEST-001", "passed"]]);
-    expect((await project(store)).tests.get("TEST-001")).toMatchObject({ lastResult: { runId: "run-4" }, skippedSince: null });
+    const after = await project(store);
+    expect(after.tests.get("TEST-001")).toMatchObject({ lastResult: { runId: "run-4" }, skippedSince: null });
+    expect(after.testStatuses.get("TEST-001")).toMatchObject({ status: "all_passed", passed: 1 });
   });
 
   it("collapses several results for one TEST id in one run into one outcome [TEST-093]", async () => {
@@ -268,7 +274,7 @@ describe("test results projection", () => {
 
     expect(results.tests.get("TEST-003")?.lastResult?.status).toBe("failed");
     expect(cli.status, cli.stderr).toBe(0);
-    expect(cli.stdout).toContain("1 passed, 1 failed");
+    expect(cli.stdout).toContain("1 of 4 passed; 1 failed");
     expect(await snapshot()).toEqual(before);
   });
 
@@ -315,34 +321,32 @@ describe("test results projection", () => {
     expect(later).toMatchObject({ lastResult: { status: "incomplete", runId: "run-2" }, running: null });
   });
 
-  it("gives each node the worst test status beneath it: Failed, then Incomplete, then Partial coverage, then Never run, then Passed [TEST-100]", async () => {
+  it("counts each node's tests and their passes, giving all passed, some passed or none passed [TEST-100]", async () => {
     const store = await modelStore();
     // REQ-001: AC-001 (TEST-001, TEST-002), AC-002 (TEST-003), AC-003 (no tests). REQ-002: AC-004 (TEST-004).
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-003", "passed"], ["TEST-004", "failed"]]);
     let results = await project(store);
-    expect(statusOf(results, "TEST-001")).toBe("passed");
-    expect(statusOf(results, "TEST-002")).toBe("never_run");
-    expect(statusOf(results, "AC-001")).toBe("never_run");
-    expect(statusOf(results, "AC-002")).toBe("passed");
-    expect(statusOf(results, "AC-004")).toBe("failed");
-    // AC-003 has no tests, so REQ-001 is Partial coverage, which ranks above Never run (AC-001).
-    expect(statusOf(results, "REQ-001")).toBe("partial_coverage");
-    expect(statusOf(results, "REQ-002")).toBe("failed");
+    expect(results.testStatuses.get("TEST-001")).toMatchObject({ status: "all_passed", total: 1, passed: 1 });
+    expect(results.testStatuses.get("TEST-002")).toMatchObject({ status: "none_passed", total: 1, neverRun: 1 });
+    expect(results.testStatuses.get("AC-001")).toMatchObject({ status: "some_passed", total: 2, passed: 1, neverRun: 1 });
+    expect(statusOf(results, "AC-002")).toBe("all_passed");
+    expect(results.testStatuses.get("AC-004")).toMatchObject({ status: "none_passed", failed: 1 });
+    expect(results.testStatuses.get("REQ-001")).toMatchObject({ status: "some_passed", total: 3, passed: 2 });
+    expect(statusOf(results, "REQ-002")).toBe("none_passed");
     for (const id of ["FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(statusOf(results, id), id).toBe("failed");
+      expect(results.testStatuses.get(id), id).toMatchObject({ status: "some_passed", total: 4, passed: 2, failed: 1, neverRun: 1 });
     }
 
-    // Incomplete ranks above Partial coverage but below Failed.
+    // An incomplete run is not a pass.
     writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-004", "started"]]);
     results = await project(store);
-    expect(statusOf(results, "AC-004")).toBe("incomplete");
-    expect(statusOf(results, "FEAT-001")).toBe("incomplete");
+    expect(results.testStatuses.get("AC-004")).toMatchObject({ status: "none_passed", incomplete: 1 });
 
     writeRun(store.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-002", "passed"], ["TEST-004", "passed"]]);
     results = await project(store);
-    expect(statusOf(results, "AC-001")).toBe("passed");
-    expect(statusOf(results, "REQ-002")).toBe("passed");
-    expect(statusOf(results, "FEAT-001")).toBe("partial_coverage");
+    expect(statusOf(results, "AC-001")).toBe("all_passed");
+    expect(statusOf(results, "REQ-002")).toBe("all_passed");
+    expect(results.testStatuses.get("FEAT-001")).toMatchObject({ status: "all_passed", total: 4, passed: 4 });
   });
 
   it("gives a node with no tests beneath it the status No tests [TEST-101]", async () => {
@@ -350,11 +354,11 @@ describe("test results projection", () => {
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"]]);
 
     const results = await project(store);
-    expect(results.testStatuses.get("AC-003")).toEqual({ status: "no_tests", stale: false, flaky: false, skipped: false, running: false });
-    expect(statusOf(results, "AC-002")).toBe("never_run");
+    expect(results.raw.testStatuses.get("AC-003")).toEqual({ coverage: "no_tests", neverRun: false, platforms: [] });
+    expect(results.testStatuses.get("AC-002")).toMatchObject({ status: "none_passed", neverRun: 1 });
   });
 
-  it("keeps a stale result's status, labels it Stale and carries the label up the tree [TEST-102]", async () => {
+  it("labels a stale result in the test's details, counts it by its outcome and carries no label up the tree [TEST-102]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "passed"]], { commit: COMMIT_A });
     // At COMMIT_A, every event file existed except the one that last set AC-001's text.
@@ -371,12 +375,12 @@ describe("test results projection", () => {
     const results = await project(store, { git });
     expect(results.tests.get("TEST-001")?.stale).toBe(true);
     expect(results.tests.get("TEST-003")?.stale).toBe(false);
-    expect(results.testStatuses.get("TEST-001")).toMatchObject({ status: "passed", stale: true });
-    expect(results.testStatuses.get("TEST-003")).toMatchObject({ status: "passed", stale: false });
-    expect(results.testStatuses.get("AC-001")).toMatchObject({ status: "passed", stale: true });
-    expect(results.testStatuses.get("AC-002")).toMatchObject({ status: "passed", stale: false });
-    for (const id of ["REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(results.testStatuses.get(id)?.stale, id).toBe(true);
+    expect(statusOf(results, "TEST-001")).toBe("all_passed");
+    expect(statusOf(results, "AC-001")).toBe("all_passed");
+    for (const id of ["TEST-001", "AC-001", "REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
+      const status = results.raw.testStatuses.get(id)!;
+      expect(Object.keys(status), id).toEqual(["coverage", "neverRun", "platforms"]);
+      expect(Object.keys(status.platforms[0]), id).not.toContain("stale");
     }
   });
 
@@ -412,10 +416,11 @@ describe("test results projection", () => {
     expect(facts.commitsBetween(resultCommit, facts.headCommit() ?? "")).toBe(1);
     expect(results.tests.get("TEST-001")?.stale).toBe(true);
     expect(results.tests.get("TEST-003")?.stale).toBe(false);
-    expect(results.testStatuses.get("AC-001")).toMatchObject({ status: "passed", stale: true });
+    // Still counted by its outcome.
+    expect(statusOf(results, "AC-001")).toBe("all_passed");
   });
 
-  it("carries Flaky, Skipped and Running labels up from the tests beneath a node [TEST-104]", async () => {
+  it("counts a flaky pass as passed, a skip as not passed and a running test by its previous outcome, carrying no labels up [TEST-104]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed", { flaky: true }], ["TEST-002", "passed"], ["TEST-003", "passed"], ["TEST-004", "passed"]]);
     writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-003", "skipped"]]);
@@ -424,23 +429,29 @@ describe("test results projection", () => {
     utimesSync(unfinished, modified, modified);
 
     const results = await project(store, { now: new Date(modified.getTime() + 60_000) });
-    expect(results.testStatuses.get("AC-001")).toMatchObject({ status: "passed", flaky: true, skipped: false, running: false });
-    expect(results.testStatuses.get("AC-002")).toMatchObject({ status: "passed", flaky: false, skipped: true, running: false });
-    expect(results.testStatuses.get("AC-004")).toMatchObject({ status: "passed", running: true });
+    expect(results.testStatuses.get("AC-001")).toMatchObject({ status: "all_passed", passed: 2 });
+    expect(results.testStatuses.get("AC-002")).toMatchObject({ status: "none_passed", skipped: 1 });
+    expect(results.tests.get("TEST-004")?.running).not.toBeNull();
+    expect(results.testStatuses.get("AC-004")).toMatchObject({ status: "all_passed", passed: 1 });
     for (const id of ["FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(results.testStatuses.get(id), id).toMatchObject({ flaky: true, skipped: true, running: true, stale: false });
+      expect(results.testStatuses.get(id), id).toMatchObject({ status: "some_passed", total: 4, passed: 3, skipped: 1 });
+      expect(Object.keys(results.raw.testStatuses.get(id)!.platforms[0]), id).not.toContain("flaky");
     }
   });
 
-  it("counts the acceptance criteria beneath requirements, features, capabilities and the product by test status [TEST-105]", async () => {
+  it("counts the tests beneath requirements, features, capabilities and the product, and their passes, on each platform [TEST-105]", async () => {
     const store = await modelStore();
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "failed"]]);
 
     const results = await project(store);
-    expect(results.testStatusCounts.get("REQ-001")).toEqual({ passed: 1, failed: 1, incomplete: 0, never_run: 0, no_tests: 1 });
-    expect(results.testStatusCounts.get("REQ-002")).toEqual({ passed: 0, failed: 0, incomplete: 0, never_run: 1, no_tests: 0 });
+    const counts = (id: string) => {
+      const { total, passed, failed, incomplete, skipped, neverRun } = results.raw.testStatuses.get(id)!.platforms[0];
+      return { total, passed, failed, incomplete, skipped, neverRun };
+    };
+    expect(counts("REQ-001")).toEqual({ total: 3, passed: 2, failed: 1, incomplete: 0, skipped: 0, neverRun: 0 });
+    expect(counts("REQ-002")).toEqual({ total: 1, passed: 0, failed: 0, incomplete: 0, skipped: 0, neverRun: 1 });
     for (const id of ["FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(results.testStatusCounts.get(id), id).toEqual({ passed: 1, failed: 1, incomplete: 0, never_run: 1, no_tests: 1 });
+      expect(counts(id), id).toEqual({ total: 4, passed: 2, failed: 1, incomplete: 0, skipped: 0, neverRun: 1 });
     }
   });
 
@@ -456,19 +467,18 @@ describe("test results projection", () => {
 
     let current = await refreshedStore(store);
     let results = await project(current);
-    expect(statusOf(results, "FEAT-002")).toBe("failed");
-    expect(statusOf(results, "CAP-001")).toBe("failed");
+    expect(statusOf(results, "FEAT-002")).toBe("none_passed");
+    expect(statusOf(results, "CAP-001")).toBe("some_passed");
 
     await deprecateFeature({ featureId: "FEAT-002", reason: "Replaced.", occurredAt: "2026-06-01T09:08:00.000Z", ...common });
     current = await refreshedStore(store);
     results = await project(current);
-    expect(statusOf(results, "FEAT-002")).toBe("failed");
-    expect(statusOf(results, "CAP-001")).toBe("passed");
-    expect(statusOf(results, "PROD-001")).toBe("passed");
-    expect(results.testStatusCounts.get("CAP-001")).toEqual({ passed: 4, failed: 0, incomplete: 0, never_run: 0, no_tests: 0 });
+    expect(statusOf(results, "FEAT-002")).toBe("none_passed");
+    expect(results.testStatuses.get("CAP-001")).toMatchObject({ status: "all_passed", total: 5, passed: 5 });
+    expect(statusOf(results, "PROD-001")).toBe("all_passed");
   });
 
-  it("gives nodes with some tests but an untested acceptance criterion Partial coverage, unless Failed or Incomplete ranks above it [TEST-136] [TEST-137]", async () => {
+  it("marks nodes with some tests but an untested acceptance criterion Partial coverage, whatever their results [TEST-136] [TEST-137]", async () => {
     const store = await modelStore();
     const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
     // REQ-003 under FEAT-001 has no tests at all; FEAT-002 has no tests anywhere.
@@ -482,16 +492,13 @@ describe("test results projection", () => {
     expect(statusOf(results, "REQ-003")).toBe("no_tests");
     expect(statusOf(results, "FEAT-002")).toBe("no_tests");
     for (const id of ["FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(statusOf(results, id), id).toBe("partial_coverage");
+      expect(results.testStatuses.get(id), id).toMatchObject({ coverage: "partial_coverage", status: "all_passed" });
     }
 
-    writeRun(current.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-004", "started"]]);
+    writeRun(current.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-004", "failed"]]);
     results = await project(current);
-    expect(statusOf(results, "FEAT-001")).toBe("incomplete");
-    writeRun(current.testEventsDir, "run-3", "2026-06-04T09:00:00Z", [["TEST-004", "failed"]]);
-    results = await project(current);
-    expect(statusOf(results, "FEAT-001")).toBe("failed");
-    expect(statusOf(results, "CAP-001")).toBe("failed");
+    expect(results.testStatuses.get("FEAT-001")).toMatchObject({ coverage: "partial_coverage", status: "some_passed" });
+    expect(results.testStatuses.get("CAP-001")).toMatchObject({ coverage: "partial_coverage", status: "some_passed" });
   });
 
   it("never gives an acceptance criterion Partial coverage [TEST-138]", async () => {
@@ -500,12 +507,11 @@ describe("test results projection", () => {
 
     const results = await project(store);
     // AC-001 has one passed and one never-run test; AC-003 has none.
-    expect(statusOf(results, "AC-001")).toBe("never_run");
+    expect(results.testStatuses.get("AC-001")).toMatchObject({ coverage: "covered", status: "some_passed" });
     expect(statusOf(results, "AC-003")).toBe("no_tests");
     for (const id of ["AC-001", "AC-002", "AC-003", "AC-004"]) {
-      expect(statusOf(results, id), id).not.toBe("partial_coverage");
+      expect(results.testStatuses.get(id)?.coverage, id).not.toBe("partial_coverage");
     }
-    expect(Object.keys(results.testStatusCounts.get("REQ-001") ?? {})).not.toContain("partial_coverage");
   });
 
   describe("implemented features in npm run test-results", () => {
@@ -538,35 +544,28 @@ describe("test results projection", () => {
       await setFeatureStatus({ featureId: "FEAT-002", status: "implemented", occurredAt: "2026-06-01T09:09:00.000Z", ...common });
       writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [...allTests.map((id): [string, "passed"] => [id, "passed"]), ["TEST-006", "failed"]]);
 
-      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 1 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 0 stale");
+      expect(testResultsCli(store)).toContain("- implemented features: 1 all passed, 0 some passed, 1 none passed, 0 with no tests");
     });
 
     it("leaves features not recorded as implemented out of the implemented feature counts [TEST-125]", async () => {
       const store = await fullyTestedFeature("evolving");
       writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]));
 
-      expect((await project(store)).testStatuses.get("FEAT-001")?.status).toBe("passed");
-      expect(testResultsCli(store)).toContain("- implemented features: 0 passed, 0 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 0 stale");
+      expect((await project(store)).testStatuses.get("FEAT-001")?.status).toBe("all_passed");
+      expect(testResultsCli(store)).toContain("- implemented features: 0 all passed, 0 some passed, 0 none passed, 0 with no tests");
     });
 
-    it("says how many implemented features are stale [TEST-126]", async () => {
+    it("names, under each platform, the implemented features whose tests have not all passed there [TEST-126]", async () => {
       const store = await fullyTestedFeature("implemented");
-      const git = (...args: string[]) => {
-        const result = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: store.root, encoding: "utf8" });
-        expect(result.status, result.stderr).toBe(0);
-        return result.stdout.trim();
-      };
-      git("init", "--quiet", "--initial-branch=main");
-      git("add", "product-events");
-      git("commit", "--quiet", "-m", "model");
-      writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", allTests.map((id) => [id, "passed"]), { commit: git("rev-parse", "HEAD") });
-      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 0 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 0 stale");
+      writeFileSync(path.join(store.root, "product-factory.config.json"), JSON.stringify({ testResults: { platforms: ["linux", "windows"] } }));
+      writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [...allTests.filter((id) => id !== "TEST-004").map((id): [string, "passed"] => [id, "passed"]), ["TEST-004", "failed"]], { platform: "linux" });
+      writeRun(store.testEventsDir, "run-windows", "2026-06-02T10:00:00Z", allTests.map((id) => [id, "passed"]), { platform: "windows" });
 
-      // AC-001's wording changes after the tests ran.
-      await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 changed", occurredAt: "2026-06-03T09:00:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
-      git("add", "product-events");
-      git("commit", "--quiet", "-m", "change AC-001");
-      expect(testResultsCli(store)).toContain("- implemented features: 1 passed, 0 failed, 0 incomplete, 0 never run, 0 with partial coverage, 0 with no tests, 1 stale");
+      const output = testResultsCli(store);
+      const linux = output.slice(output.indexOf("linux:"), output.indexOf("windows:"));
+      const windows = output.slice(output.indexOf("windows:"));
+      expect(linux).toContain("- implemented but not all passed: FEAT-001 (4 of 5)");
+      expect(windows).not.toContain("- implemented but not all passed");
     });
 
     it("lists implemented features whose test status is not Passed [TEST-127]", async () => {
@@ -575,7 +574,7 @@ describe("test results projection", () => {
       expect(testResultsCli(store)).not.toContain("- implemented but");
 
       writeRun(store.testEventsDir, "run-2", "2026-06-03T09:00:00Z", [["TEST-004", "failed"]]);
-      expect(testResultsCli(store)).toContain("- implemented but failed: FEAT-001");
+      expect(testResultsCli(store)).toContain("- implemented but not all passed: FEAT-001");
     });
   });
 });
@@ -585,7 +584,7 @@ describe("test results by platform", () => {
   const resultsOn = (results: TestResultsProjection, testId: string) =>
     Object.fromEntries((results.tests.get(testId) ?? []).map((entry) => [entry.platform ?? "none", entry.lastResult?.status ?? "never_run"]));
   const statusesOn = (results: TestResultsProjection, id: string) =>
-    Object.fromEntries((results.testStatuses.get(id)?.platforms ?? []).map((entry) => [entry.platform ?? "none", entry.result]));
+    Object.fromEntries((results.testStatuses.get(id)?.platforms ?? []).map((entry) => [entry.platform, entry.status]));
 
   it("records the operating system, architecture and runtime of each run [TEST-222]", async () => {
     const store = await modelStore();
@@ -634,10 +633,11 @@ describe("test results by platform", () => {
 
     const results = await projectAll(store, { platforms: ["linux", "windows"] });
     expect(resultsOn(results, "TEST-001")).toEqual({ linux: "failed", windows: "passed" });
-    expect(statusesOn(results, "TEST-001")).toEqual({ linux: "failed", windows: "passed" });
-    expect(statusesOn(results, "AC-001")).toEqual({ linux: "failed", windows: "never_run" });
+    expect(statusesOn(results, "TEST-001")).toEqual({ linux: "none_passed", windows: "all_passed" });
+    // TEST-002, also under AC-001, has never run.
+    expect(statusesOn(results, "AC-001")).toEqual({ linux: "none_passed", windows: "some_passed" });
     // A node's status is only ever per platform.
-    expect(Object.keys(results.testStatuses.get("TEST-001")!)).toEqual(["coverage", "platforms"]);
+    expect(Object.keys(results.testStatuses.get("TEST-001")!)).toEqual(["coverage", "neverRun", "platforms"]);
   });
 
   it("shows a skip on one platform without affecting another platform's pass [TEST-226]", async () => {
@@ -647,8 +647,9 @@ describe("test results by platform", () => {
 
     const results = await projectAll(store, { platforms: ["linux", "windows"] });
     const [linux, windows] = results.testStatuses.get("TEST-001")!.platforms;
-    expect(linux).toMatchObject({ platform: "linux", result: "passed", skipped: false });
-    expect(windows).toMatchObject({ platform: "windows", result: "never_run", skipped: true });
+    expect(linux).toMatchObject({ platform: "linux", status: "all_passed", passed: 1 });
+    expect(windows).toMatchObject({ platform: "windows", status: "none_passed", skipped: 1 });
+    expect(results.tests.get("TEST-001")?.find((entry) => entry.platform === "windows")?.skippedSince).not.toBeNull();
   });
 
   it("makes a test never run on a declared platform it has no result from [TEST-229]", async () => {
@@ -690,7 +691,10 @@ describe("test results by platform", () => {
     expect(resultsOn(results, "TEST-001")).toEqual({ linux: "passed" });
     expect(resultsOn(results, "TEST-003")).toEqual({ windows: "failed" });
     expect(resultsOn(results, "TEST-002")).toEqual({ none: "never_run" });
-    expect(statusesOn(results, "REQ-001")).toEqual({ linux: "passed", windows: "failed", none: "never_run" });
+    // Every test of the requirement counts on each platform that ran any of them.
+    expect(statusesOn(results, "REQ-001")).toEqual({ linux: "some_passed", windows: "none_passed" });
+    expect(results.testStatuses.get("REQ-001")?.platforms[0]).toMatchObject({ total: 3, passed: 1, neverRun: 2 });
+    expect(results.testStatuses.get("TEST-002")).toEqual({ coverage: "covered", neverRun: true, platforms: [] });
     expect(results.recordedPlatforms).toEqual(["linux", "windows"]);
 
     // Runs that recorded no platform appear as an unrecorded platform.
@@ -705,7 +709,8 @@ describe("test results by platform", () => {
 
     const results = await projectAll(store, { platforms: ["linux", "windows"] });
     for (const id of ["AC-001", "REQ-001", "FEAT-001", "CAP-001", "PROD-001"]) {
-      expect(statusesOn(results, id), id).toEqual({ linux: "failed", windows: "passed" });
+      expect(statusesOn(results, id).linux, id).not.toBe("all_passed");
+      expect(statusesOn(results, id).windows, id).toBe("all_passed");
     }
     // Coverage is shown once, apart from the platforms: AC-003 has no tests.
     expect(results.testStatuses.get("PROD-001")?.coverage).toBe("partial_coverage");

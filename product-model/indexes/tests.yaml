@@ -514,7 +514,7 @@ tests:
     description: Validate a hand-written FeatureStatusChanged event with status verified; validation reports an invalid status.
     id: TEST-123
   - acceptance_criterion_id: AC-131
-    description: Run npm run test-results with one implemented feature passing and another failing; it reports 1 passed and 1 failed implemented feature.
+    description: Run npm run test-results with one implemented feature whose tests all pass and another whose only test fails; it reports one implemented feature with all tests passed and one with none passed.
     id: TEST-124
   - acceptance_criterion_id: AC-132
     description: Run npm run test-results with an evolving feature whose tests all pass; it is not counted among implemented features.
@@ -523,7 +523,7 @@ tests:
     description: With an implemented feature whose tests have not all passed on Linux, run npm run test-results; it names the feature under Linux.
     id: TEST-126
   - acceptance_criterion_id: AC-134
-    description: Run npm run test-results with an implemented feature whose tests pass, then fail; it is listed as implemented but failed only once a test fails.
+    description: Run npm run test-results with an implemented feature whose tests pass, then one fails; it is listed as implemented but not all passed only once a test fails.
     id: TEST-127
   - acceptance_criterion_id: AC-135
     description: Show an implemented feature whose tests all passed on Linux and Windows; it shows Implemented then green Linux and Windows icons, each with its tooltip, and no Verified badge appears.
@@ -556,7 +556,7 @@ tests:
     description: Roll up a requirement and a feature that have acceptance criteria but no tests; both are No tests, not Partial coverage.
     id: TEST-137
   - acceptance_criterion_id: AC-144
-    description: Roll up acceptance criteria with all, some and none of their tests run; none is Partial coverage, and counts never include it.
+    description: Roll up acceptance criteria with all, some and none of their tests run; none is Partial coverage.
     id: TEST-138
   - acceptance_criterion_id: AC-145
     description: Show an acceptance criterion with no tests; its No tests pill uses the same red as Failed.

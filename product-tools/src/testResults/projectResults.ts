@@ -59,62 +59,40 @@ export const UNRECORDED_PLATFORM = "unrecorded";
  */
 export type PlatformResultState = TestResultState & { platform: string | null };
 
-/**
- * The test status of a node in the product tree. Never recorded: it is worked
- * out from the tests beneath the node.
- * - No tests: exactly zero tests beneath the node.
- * - Partial coverage: some tests beneath it, but at least one acceptance criterion has none.
- *   Acceptance criteria themselves are never partially covered.
- */
-export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_tests", "never_run", "passed"] as const;
-export type TestStatus = (typeof TEST_STATUSES)[number];
-
-/** Worst first: a node with tests beneath it takes the worst of these among its children. */
-export const ROLL_UP_ORDER: readonly TestStatus[] = ["failed", "incomplete", "partial_coverage", "never_run", "passed"];
-
-/** The statuses an acceptance criterion can have, so the ones its ancestors count it by. */
-export type AcceptanceCriterionTestStatus = Exclude<TestStatus, "partial_coverage">;
-export const ACCEPTANCE_CRITERION_TEST_STATUSES: readonly AcceptanceCriterionTestStatus[] = ["failed", "incomplete", "no_tests", "never_run", "passed"];
-
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type Coverage = "no_tests" | "partial_coverage" | "covered";
 
-/** What the tests beneath a node last did on one platform, ignoring coverage. Worst first. */
-export const RESULT_ORDER = ["failed", "incomplete", "never_run", "passed"] as const;
-export type ResultStatus = (typeof RESULT_ORDER)[number];
+/** A test's latest outcome on one platform. Only passed counts as a pass. */
+export type TestOutcome = "passed" | "failed" | "incomplete" | "skipped" | "never_run";
 
-/** Labels carried up from any test beneath a node, on one platform. */
-export type TestStatusLabels = {
-  /** A result came from a commit before its acceptance criterion last changed. */
-  stale: boolean;
-  /** A test passed only after a retry. */
-  flaky: boolean;
-  /** Recent runs skipped a test. */
-  skipped: boolean;
-  /** A run that has not finished is running a test. */
-  running: boolean;
+/** All, some or none of the tests beneath a node passed on a platform. */
+export type PlatformStatus = "all_passed" | "some_passed" | "none_passed";
+
+/** A node's tests on one platform, counted by their latest outcome there. */
+export type PlatformTestStatus = {
+  platform: string;
+  status: PlatformStatus;
+  /** Every test beneath the node, whether or not it ran on this platform. */
+  total: number;
+  passed: number;
+  failed: number;
+  incomplete: number;
+  skipped: number;
+  neverRun: number;
 };
 
-/** A node's test status on one platform. Platforms are never combined. */
-export type PlatformTestStatus = TestStatusLabels & {
-  /** The declared platform; when none are declared, a platform that produced results, or null for tests that have none. */
-  platform: string | null;
-  /** The worst result of the tests beneath the node on this platform. */
-  result: ResultStatus;
-  /** The result combined with coverage: Failed, Incomplete, Partial coverage, Never run or Passed. */
-  status: TestStatus;
-};
-
+/**
+ * The test status of a node in the product tree. Never recorded: it is worked
+ * out from the tests beneath the node, separately for each platform, and
+ * platforms are never combined.
+ */
 export type NodeTestStatus = {
   coverage: Coverage;
-  /** One entry for each platform the node has results for. Empty when there are no tests beneath it. */
+  /** True when there are tests beneath the node but none has a result on any platform. Only without declared platforms. */
+  neverRun: boolean;
+  /** One entry for each platform the node is counted on. Empty when there are no tests beneath it, or none has run anywhere. */
   platforms: PlatformTestStatus[];
 };
-
-/** How many acceptance criteria beneath a node have each test status. Never a percentage. */
-export type TestStatusCounts = Record<AcceptanceCriterionTestStatus, number>;
-
-export type PlatformTestStatusCounts = { platform: string | null; counts: TestStatusCounts };
 
 export type TestResultsProjection = {
   /** False when the test-events folder does not exist. */
@@ -127,8 +105,6 @@ export type TestResultsProjection = {
   orphans: Map<string, PlatformResultState[]>;
   /** The test status of every node in the product tree, by id: product, capabilities, features, requirements, acceptance criteria and tests. */
   testStatuses: Map<string, NodeTestStatus>;
-  /** For the product, capabilities, features and requirements: their acceptance criteria counted by test status, per platform. */
-  testStatusCounts: Map<string, PlatformTestStatusCounts[]>;
   /** Platforms declared in the configuration, in its order. Empty when none are declared. */
   declaredPlatforms: string[];
   /** Platforms that runs recorded, in display order, with UNRECORDED_PLATFORM for runs that recorded none. */
@@ -309,57 +285,63 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     }
   }
 
-  // 5. Give every node a test status per platform: a test's comes from its results; every other node rolls up its children's, platform by platform.
-  const keyOrder = (keys: Array<string | null>): Array<string | null> => {
-    const named = keys.filter((key): key is string => key !== null);
-    const ordered = declared.length > 0 ? declared.filter((platform) => named.includes(platform)) : sortPlatforms(named);
-    return keys.includes(null) ? [...ordered, null] : ordered;
+  // 5. Count, for every node and platform, the tests beneath it and those whose latest outcome there is a pass.
+  const outcomeOn = (testId: string, platform: string): TestOutcome => {
+    const result = tests.get(testId)?.find((entry) => entry.platform === platform);
+    return result ? latestOutcome(result) : "never_run";
   };
-  const testStatuses = new Map<string, NodeTestStatus>();
-  const testStatusCounts = new Map<string, PlatformTestStatusCounts[]>();
+  const platformsOf = (testIds: string[]): string[] => {
+    if (declared.length > 0) {
+      return declared;
+    }
+    const ran = testIds.flatMap((id) => (tests.get(id) ?? []).flatMap((entry) => (entry.platform !== null && hasAnyOutcome(entry) ? [entry.platform] : [])));
+    return sortPlatforms(ran);
+  };
+  const statusOf = (testIds: string[], coverage: Coverage): NodeTestStatus => {
+    if (coverage === "no_tests" || testIds.length === 0) {
+      return { coverage, neverRun: false, platforms: [] };
+    }
+    const platforms = platformsOf(testIds).map((platform) => countOn(platform, testIds.map((id) => outcomeOn(id, platform))));
+    return { coverage, neverRun: platforms.length === 0, platforms };
+  };
 
   const testIdsByAcceptanceCriterion = new Map<string, string[]>();
-  for (const test of state.tests.values()) {
-    testStatuses.set(test.id, testNodeStatus(tests.get(test.id) ?? []));
+  for (const test of [...state.tests.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     testIdsByAcceptanceCriterion.set(test.acceptanceCriterionId, [...(testIdsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? []), test.id]);
   }
-
-  const statusesOf = (ids: string[]) => ids.map((id) => testStatuses.get(id)).filter((status): status is NodeTestStatus => status !== undefined);
-  for (const acceptanceCriterion of state.acceptanceCriteria.values()) {
-    const testIds = testIdsByAcceptanceCriterion.get(acceptanceCriterion.id) ?? [];
-    testStatuses.set(acceptanceCriterion.id, rollUp(statusesOf(testIds), keyOrder));
-  }
-
-  const countFor = (nodeId: string, acceptanceCriterionIds: string[]) =>
-    countByPlatform(testStatuses.get(nodeId)!, statusesOf(acceptanceCriterionIds));
+  const testsOfAcceptanceCriterion = (id: string) => testIdsByAcceptanceCriterion.get(id) ?? [];
   const acceptanceCriteriaOfRequirement = (id: string) => state.requirements.get(id)?.acceptanceCriterionIds ?? [];
-
-  for (const requirement of state.requirements.values()) {
-    testStatuses.set(requirement.id, rollUp(statusesOf(requirement.acceptanceCriterionIds), keyOrder));
-    testStatusCounts.set(requirement.id, countFor(requirement.id, requirement.acceptanceCriterionIds));
-  }
-
   const acceptanceCriteriaOfFeature = (id: string) => (state.features.get(id)?.requirementIds ?? []).flatMap(acceptanceCriteriaOfRequirement);
-  for (const feature of state.features.values()) {
-    testStatuses.set(feature.id, rollUp(statusesOf(feature.requirementIds), keyOrder));
-    testStatusCounts.set(feature.id, countFor(feature.id, acceptanceCriteriaOfFeature(feature.id)));
-  }
-
   // Deprecated features and capabilities no longer count towards the nodes above them.
   const liveFeatures = (capabilityId: string) =>
     (state.capabilities.get(capabilityId)?.featureIds ?? []).filter((id) => state.features.get(id)?.status !== "deprecated");
-  const liveCapabilities = [...state.capabilities.values()].filter((capability) => capability.status !== "deprecated");
+  const liveCapabilities = [...state.capabilities.values()].filter((capability) => capability.status !== "deprecated").map((capability) => capability.id);
+  const acceptanceCriteriaOfCapability = (id: string) => liveFeatures(id).flatMap(acceptanceCriteriaOfFeature);
 
-  for (const capability of state.capabilities.values()) {
-    testStatuses.set(capability.id, rollUp(statusesOf(liveFeatures(capability.id)), keyOrder));
-    testStatusCounts.set(capability.id, countFor(capability.id, liveFeatures(capability.id).flatMap(acceptanceCriteriaOfFeature)));
+  const coverageOf = (acceptanceCriterionIds: string[]): Coverage => {
+    const tested = acceptanceCriterionIds.filter((id) => testsOfAcceptanceCriterion(id).length > 0).length;
+    return tested === 0 ? "no_tests" : tested === acceptanceCriterionIds.length ? "covered" : "partial_coverage";
+  };
+  const statusOfAcceptanceCriteria = (acceptanceCriterionIds: string[]) =>
+    statusOf(acceptanceCriterionIds.flatMap(testsOfAcceptanceCriterion), coverageOf(acceptanceCriterionIds));
+
+  const testStatuses = new Map<string, NodeTestStatus>();
+  for (const test of state.tests.values()) {
+    testStatuses.set(test.id, statusOf([test.id], "covered"));
   }
-
-  testStatuses.set(state.product.id, rollUp(statusesOf(liveCapabilities.map((capability) => capability.id)), keyOrder));
-  testStatusCounts.set(
-    state.product.id,
-    countFor(state.product.id, liveCapabilities.flatMap((capability) => liveFeatures(capability.id)).flatMap(acceptanceCriteriaOfFeature)),
-  );
+  for (const acceptanceCriterion of state.acceptanceCriteria.values()) {
+    testStatuses.set(acceptanceCriterion.id, statusOfAcceptanceCriteria([acceptanceCriterion.id]));
+  }
+  for (const requirement of state.requirements.values()) {
+    testStatuses.set(requirement.id, statusOfAcceptanceCriteria(acceptanceCriteriaOfRequirement(requirement.id)));
+  }
+  for (const feature of state.features.values()) {
+    testStatuses.set(feature.id, statusOfAcceptanceCriteria(acceptanceCriteriaOfFeature(feature.id)));
+  }
+  for (const capability of state.capabilities.values()) {
+    testStatuses.set(capability.id, statusOfAcceptanceCriteria(acceptanceCriteriaOfCapability(capability.id)));
+  }
+  testStatuses.set(state.product.id, statusOfAcceptanceCriteria(liveCapabilities.flatMap(acceptanceCriteriaOfCapability)));
 
   return {
     folderExists: read.folderExists,
@@ -368,10 +350,35 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     tests,
     orphans,
     testStatuses,
-    testStatusCounts,
     declaredPlatforms: declared,
     recordedPlatforms,
     ignoredRunCount,
+  };
+}
+
+/**
+ * A test's latest outcome on a platform. A skip after a result means the test
+ * no longer counts as passed; a run still in progress leaves the previous outcome.
+ */
+export function latestOutcome(result: TestResultState): TestOutcome {
+  if (result.skippedSince !== null) {
+    return "skipped";
+  }
+  return result.lastResult?.status ?? "never_run";
+}
+
+function countOn(platform: string, outcomes: TestOutcome[]): PlatformTestStatus {
+  const count = (outcome: TestOutcome) => outcomes.filter((candidate) => candidate === outcome).length;
+  const passed = count("passed");
+  return {
+    platform,
+    status: passed === outcomes.length ? "all_passed" : passed > 0 ? "some_passed" : "none_passed",
+    total: outcomes.length,
+    passed,
+    failed: count("failed"),
+    incomplete: count("incomplete"),
+    skipped: count("skipped"),
+    neverRun: count("never_run"),
   };
 }
 
@@ -433,76 +440,4 @@ function isStale(result: TestResult | null, acceptanceCriterionEventPath: string
   const files = git.filesAtCommit(result.commit, folder);
   // Unknown commit (for example after a shallow clone): we cannot tell, so do not claim it is stale.
   return files !== null && !files.has(acceptanceCriterionEventPath);
-}
-
-/** A test is always covered; on each platform its result is its last result, or never run. */
-function testNodeStatus(results: PlatformResultState[]): NodeTestStatus {
-  return {
-    coverage: "covered",
-    platforms: results.map((result) => {
-      const status = result.lastResult?.status ?? "never_run";
-      return {
-        platform: result.platform,
-        result: status,
-        status,
-        stale: result.stale,
-        flaky: result.lastResult?.flaky ?? false,
-        skipped: result.skippedSince !== null,
-        running: result.running !== null,
-      };
-    }),
-  };
-}
-
-/**
- * Rolls children up platform by platform: on each platform, the worst result
- * among the children that have one, with every label any of them carries.
- * Coverage is the same on every platform: No tests when no child has a test,
- * Partial coverage when some do.
- */
-function rollUp(children: NodeTestStatus[], keyOrder: (keys: Array<string | null>) => Array<string | null>): NodeTestStatus {
-  const coverage: Coverage = children.every((child) => child.coverage === "no_tests")
-    ? "no_tests"
-    : children.every((child) => child.coverage === "covered") ? "covered" : "partial_coverage";
-  if (coverage === "no_tests") {
-    return { coverage, platforms: [] };
-  }
-
-  const keys = keyOrder([...new Set(children.flatMap((child) => child.platforms.map((platform) => platform.platform)))]);
-  return {
-    coverage,
-    platforms: keys.map((key) => {
-      const entries = children.flatMap((child) => child.platforms.filter((platform) => platform.platform === key));
-      const result = RESULT_ORDER.find((candidate) => entries.some((entry) => entry.result === candidate)) ?? "never_run";
-      return {
-        platform: key,
-        result,
-        status: result === "failed" || result === "incomplete" ? result : coverage === "partial_coverage" ? "partial_coverage" : result,
-        stale: entries.some((entry) => entry.stale),
-        flaky: entries.some((entry) => entry.flaky),
-        skipped: entries.some((entry) => entry.skipped),
-        running: entries.some((entry) => entry.running),
-      };
-    }),
-  };
-}
-
-/** Counts acceptance criteria by test status on each of the node's platforms. Criteria without tests count as No tests on every one. */
-function countByPlatform(node: NodeTestStatus, acceptanceCriteria: NodeTestStatus[]): PlatformTestStatusCounts[] {
-  const empty = () => Object.fromEntries(ACCEPTANCE_CRITERION_TEST_STATUSES.map((status) => [status, 0])) as TestStatusCounts;
-  const keys = node.platforms.length > 0 ? node.platforms.map((platform) => platform.platform) : [null];
-  return keys.map((key) => {
-    const counts = empty();
-    for (const criterion of acceptanceCriteria) {
-      if (criterion.coverage === "no_tests") {
-        counts.no_tests += 1;
-        continue;
-      }
-      const entry = criterion.platforms.find((platform) => platform.platform === key);
-      if (entry) {
-        counts[entry.result] += 1;
-      }
-    }
-    return { platform: key, counts };
-  });
 }

@@ -6,7 +6,9 @@ The file is JSON, checked against the schema in [`product-tools/schemas/product-
 
 ## Platforms
 
-Every test run records the operating system it ran on, and results from different platforms are never combined. List the operating systems your tests should run on, and every node in the review UI shows one result for each of them, in the order listed: an icon for the platform, then its result, such as Passed on Windows and Failed on macOS. A listed platform with no result for a test shows Never run. Runs on platforms you have not listed are ignored, and `npm run test-results` says how many.
+Every test run records the operating system it ran on, and results from different platforms are never combined. In the review UI, every node shows one icon per platform, coloured by how many of the tests beneath it passed there the last time they ran: **green** when all passed, **yellow** when some did and **red** when none did. The numbers, such as *Linux: 3 of 4 tests passed*, are in each icon's tooltip and are read out by screen readers. A failed, incomplete, skipped or never-run test all count as not passed.
+
+List the operating systems your tests should run on, and every node shows an icon for each of them, in the order listed. A listed platform without a result for a test counts that test as not passed there. Runs on platforms you have not listed are ignored, and `npm run test-results` says how many.
 
 ```json
 {
@@ -17,9 +19,9 @@ Every test run records the operating system it ran on, and results from differen
 }
 ```
 
-Leave `platforms` out to expect no particular platform. Each node then shows a result only for the platforms that actually ran the tests beneath it, and a test that has never run anywhere shows Never run without a platform.
+Leave `platforms` out to expect no particular platform. Each node then shows an icon only for the platforms that actually ran tests beneath it, still counting every test beneath it, and a node whose tests have never run anywhere shows a red Never run.
 
-Results from runs recorded before platforms were count on every listed platform; with none listed, they are shown as an unrecorded platform. Whether every acceptance criterion has tests is shown once, as No tests or Partial coverage, apart from the platform results.
+Results from runs recorded before platforms were count on every listed platform; with none listed, they are shown as an unrecorded platform. Whether every acceptance criterion has tests is shown once, as a red No tests or a yellow Partial coverage, apart from the platform icons.
 
 ## Test result sources
 

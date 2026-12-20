@@ -161,7 +161,7 @@ Full options and examples for each command are in [`product-tools/README.md`](pr
 
 ### Test results from other platforms
 
-Each test run records the operating system it ran on, and results from different platforms are never combined. This repository's `product-factory.config.json` declares Linux, Windows and macOS, so every node in the review UI shows one result for each, with the platform's icon, and CI runs the tests on all three. A platform with no result for a test shows Never run.
+Each test run records the operating system it ran on, and results from different platforms are never combined. This repository's `product-factory.config.json` declares Linux, Windows and macOS, so every node in the review UI shows an icon for each: green when all the tests beneath it passed on that platform, yellow when some did and red when none did. Hover over an icon to see the numbers. CI runs the tests on all three.
 
 To bring CI results to your machine, set `GITHUB_TOKEN` to a GitHub token that can read this repository's Actions artifacts, then run `npm run fetch-test-results`. It fetches the results for the commit you have checked out. Every setting, and how to use a shared folder instead of GitHub, is described in [`docs/configuration.md`](docs/configuration.md).
 

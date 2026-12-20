@@ -1,0 +1,16 @@
+id: EVT-20261220-0052
+type: TestChanged
+occurred_at: 2026-12-20T00:17:52.116Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-138
+        expected_revision: 1
+payload:
+  test_id: TEST-138
+  description: Roll up acceptance criteria with all, some and none of their tests
+    run; none is Partial coverage.

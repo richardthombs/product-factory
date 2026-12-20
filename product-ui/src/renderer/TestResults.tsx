@@ -4,14 +4,11 @@ import {
   type EntityKind,
   type NodeTestStatusView,
   type PlatformResultsView,
-  type PlatformTestStatusCountsView,
   type PlatformTestStatusView,
   type ProjectionViewModel,
-  type ResultStatusView,
   type TestResultView,
   type TestResultsView,
   type TestStatus,
-  type TestStatusCountsView,
 } from "../contract/projectionViewModel.js";
 import { UNTESTED_DESCRIPTION } from "./Badges.js";
 import { PlatformIcon } from "./PlatformIcon.js";
@@ -63,58 +60,98 @@ function onPlatform(platform: string | null): string {
   return platform ? `${formatPlatformName(platform)}: ` : "";
 }
 
+export const NEVER_RUN_ANYWHERE_DESCRIPTION = "Tests exist beneath this, but none has a result on any platform yet. It is not counted as passing or failing.";
+
 /**
  * A node's test status: its coverage, when some acceptance criteria beneath it
- * have no tests, then one result for each platform, each with any labels
- * carried up from the tests beneath it on that platform. Platforms are never
- * combined into one result.
+ * have no tests, then one icon for each platform, green when every test
+ * beneath it passed there, yellow when some did and red when none did.
+ * Platforms are never combined, and no numbers are shown: they are in each
+ * icon's tooltip and are read out by screen readers.
  */
 export function TestStatusPills({ testStatus, kind }: { testStatus: NodeTestStatusView; kind: EntityKind }) {
-  const single = kind === "test";
+  const items: ReactNode[] = [];
+  if (testStatus.coverage !== "covered") {
+    items.push(
+      <Pill
+        key="coverage"
+        className={`pf-badge--test-status pf-badge--test-status-${testStatus.coverage}`}
+        label={TEST_STATUS_LABELS[testStatus.coverage]}
+        description={kind === "acceptance_criterion" && testStatus.coverage === "no_tests" ? UNTESTED_DESCRIPTION : GROUP_TEST_STATUS_DESCRIPTIONS[testStatus.coverage]}
+        data={{ "data-test-status": testStatus.coverage }}
+      />,
+    );
+  }
+  if (testStatus.neverRun) {
+    items.push(
+      <Pill
+        key="never-run"
+        className="pf-badge--test-status pf-badge--test-status-never_run_anywhere"
+        label={TEST_STATUS_LABELS.never_run}
+        description={kind === "test" ? TEST_RESULT_DESCRIPTIONS.never_run : NEVER_RUN_ANYWHERE_DESCRIPTION}
+        data={{ "data-test-status": "never_run" }}
+      />,
+    );
+  }
+  for (const entry of testStatus.platforms) {
+    items.push(<PlatformStatusIcon key={entry.platform} entry={entry} single={kind === "test"} />);
+  }
   return (
     <span className="pf-test-status">
-      {testStatus.coverage !== "covered" ? (
-        <Pill
-          className={`pf-badge--test-status pf-badge--test-status-${testStatus.coverage}`}
-          label={TEST_STATUS_LABELS[testStatus.coverage]}
-          description={kind === "acceptance_criterion" && testStatus.coverage === "no_tests" ? UNTESTED_DESCRIPTION : GROUP_TEST_STATUS_DESCRIPTIONS[testStatus.coverage]}
-          data={{ "data-test-status": testStatus.coverage }}
-        />
-      ) : null}
-      {testStatus.platforms.map((entry, index) => (
-        <span key={entry.platform ?? "none"}>
-          {index > 0 || testStatus.coverage !== "covered" ? " " : null}
-          <PlatformStatusPill entry={entry} single={single} />
+      {items.map((item, index) => (
+        <span key={index}>
+          {index > 0 ? " " : null}
+          {item}
         </span>
       ))}
     </span>
   );
 }
 
-function PlatformStatusPill({ entry, single }: { entry: PlatformTestStatusView; single: boolean }) {
-  const label = TEST_STATUS_LABELS[entry.result];
-  const description = single ? TEST_RESULT_DESCRIPTIONS[entry.result] : GROUP_TEST_STATUS_DESCRIPTIONS[entry.result];
-  const labels = LABELS.filter((name) => entry[name]);
+/** "Linux: 3 of 4 tests passed", or for a single test "Linux: passed". */
+export function describePlatformStatus(entry: PlatformTestStatusView, single: boolean): { summary: string; detail: string } {
+  const name = formatPlatformName(entry.platform);
+  if (single) {
+    const outcome = entry.passed ? "passed" : entry.failed ? "failed" : entry.incomplete ? "incomplete" : entry.skipped ? "skipped" : "never run";
+    const detail = {
+      passed: TEST_RESULT_DESCRIPTIONS.passed,
+      failed: TEST_RESULT_DESCRIPTIONS.failed,
+      incomplete: TEST_RESULT_DESCRIPTIONS.incomplete,
+      skipped: "The latest run on this platform skipped this test, so it does not count as passed here.",
+      "never run": "No result has been received for this test on this platform. It is not counted as passing or failing.",
+    }[outcome];
+    return { summary: `${name}: ${outcome}`, detail };
+  }
+  const others = (
+    [
+      [entry.failed, "failed"],
+      [entry.incomplete, "incomplete"],
+      [entry.skipped, "skipped"],
+      [entry.neverRun, "never run"],
+    ] as const
+  )
+    .filter(([count]) => count > 0)
+    .map(([count, label]) => `${count} ${label}`);
+  return {
+    summary: `${name}: ${entry.passed} of ${entry.total} ${entry.total === 1 ? "test" : "tests"} passed`,
+    detail: others.length > 0 ? `${others.join(", ")}.` : "Every test beneath this passed on this platform the last time it ran.",
+  };
+}
+
+/** A platform's icon coloured by how many of the tests beneath the node passed there: green all, yellow some, red none. */
+function PlatformStatusIcon({ entry, single }: { entry: PlatformTestStatusView; single: boolean }) {
+  const { summary, detail } = describePlatformStatus(entry, single);
   return (
-    <span className="pf-platform-status" data-platform={entry.platform ?? undefined}>
-      <Pill
-        className={`pf-badge--test-status pf-badge--test-status-${entry.result}`}
-        label={<ResultLabel platform={entry.platform} label={label} />}
-        description={`${onPlatform(entry.platform)}${description}`}
-        data={{ "data-test-status": entry.result }}
-      />
-      {labels.map((name) => (
-        <span key={name}>
-          {" "}
-          <Pill
-            className={`pf-badge--flag pf-badge--flag-${name}`}
-            label={name.charAt(0).toUpperCase() + name.slice(1)}
-            description={`${onPlatform(entry.platform)}${single ? TEST_RESULT_DESCRIPTIONS[name] : GROUP_LABEL_DESCRIPTIONS[name]}`}
-            data={{ "data-flag": name }}
-          />
-        </span>
-      ))}
-    </span>
+    <Tooltip content={`${summary}. ${detail}`}>
+      <span
+        className={`pf-platform-status pf-platform-status--${entry.status}`}
+        data-platform={entry.platform}
+        data-status={entry.status}
+      >
+        <PlatformIcon platform={entry.platform} />
+        <span className="pf-visually-hidden">{summary}</span>
+      </span>
+    </Tooltip>
   );
 }
 
@@ -144,7 +181,7 @@ function Pill({ className, label, description, data }: { className: string; labe
 
 /** The status of a test's last result, or "Never run", with the platform's icon when it has one. */
 export function ResultBadge({ results, platform = null }: { results: Pick<TestResultsView, "lastResult">; platform?: string | null }) {
-  const status: ResultStatusView = results.lastResult?.status ?? "never_run";
+  const status = results.lastResult?.status ?? "never_run";
   return (
     <Pill
       className={`pf-badge--result pf-badge--result-${status}`}
@@ -267,54 +304,6 @@ function ResultFlags({ results, result, branch, now }: { results: TestResultsVie
       ))}
       {result?.status === "failed" && result.message ? <span className="pf-result__message">{result.message}</span> : null}
     </>
-  );
-}
-
-/** Counts of acceptance criteria by test status, one row per platform. Never a percentage. */
-export function TestStatusCounts({ counts }: { counts: PlatformTestStatusCountsView[] }) {
-  if (counts.length === 1 && counts[0].platform === null) {
-    return <CountsRow counts={counts[0].counts} order={["passed", "failed", "incomplete", "never_run", "no_tests"]} />;
-  }
-  // Criteria without tests are the same on every platform, so they are counted once.
-  const untested = counts[0]?.counts.no_tests ?? 0;
-  return (
-    <span className="pf-counts-by-platform" aria-label="Acceptance criteria by test status">
-      {counts.map((entry) => (
-        <span key={entry.platform ?? "none"} className="pf-counts-by-platform__row" data-platform={entry.platform ?? undefined}>
-          {entry.platform ? (
-            <span className="pf-counts-by-platform__platform">
-              <PlatformIcon platform={entry.platform} />
-              <span className="pf-visually-hidden">{formatPlatformName(entry.platform)}: </span>
-            </span>
-          ) : null}
-          <CountsRow counts={entry.counts} order={["passed", "failed", "incomplete", "never_run"]} />
-        </span>
-      ))}
-      {untested > 0 ? (
-        <span className="pf-counts-by-platform__row">
-          <span className={`pf-counts__item pf-counts__item--no_tests pf-counts__item--some`} data-count="no_tests">
-            {untested} {TEST_STATUS_LABELS.no_tests.toLowerCase()}
-          </span>
-        </span>
-      ) : null}
-    </span>
-  );
-}
-
-function CountsRow({ counts, order }: { counts: TestStatusCountsView; order: Array<keyof TestStatusCountsView> }) {
-  return (
-    <span className="pf-counts" aria-label="Acceptance criteria by test status">
-      {order.map((status, index) => (
-        <span
-          key={status}
-          className={`pf-counts__item pf-counts__item--${status}${counts[status] > 0 ? " pf-counts__item--some" : ""}`}
-          data-count={status}
-        >
-          {index > 0 ? " · " : ""}
-          {counts[status]} {TEST_STATUS_LABELS[status].toLowerCase()}
-        </span>
-      ))}
-    </span>
   );
 }
 

@@ -94,18 +94,16 @@ describe("buildProjectionViewModel", () => {
         ],
         // Built without test results, so the test has never run.
         results: [{ platform: null, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }],
-        testStatus: { coverage: "covered", platforms: [{ platform: null, result: "never_run", status: "never_run", stale: false, flaky: false, skipped: false, running: false }] },
+        testStatus: { coverage: "covered", neverRun: true, platforms: [] },
       },
     ]);
     expect(untested.tests).toEqual([]);
-    // Built without test results and without declared platforms, so the test has never run anywhere: one entry, no platform.
-    const neverRunAnywhere = { platform: null, result: "never_run", status: "never_run", stale: false, flaky: false, skipped: false, running: false };
-    expect(tested.tests[0].testStatus).toEqual({ coverage: "covered", platforms: [neverRunAnywhere] });
-    expect(tested.testStatus).toEqual({ coverage: "covered", platforms: [neverRunAnywhere] });
-    expect(untested.testStatus).toEqual({ coverage: "no_tests", platforms: [] });
+    // Built without test results and without declared platforms, so the test has never run anywhere.
+    expect(tested.tests[0].testStatus).toEqual({ coverage: "covered", neverRun: true, platforms: [] });
+    expect(tested.testStatus).toEqual({ coverage: "covered", neverRun: true, platforms: [] });
+    expect(untested.testStatus).toEqual({ coverage: "no_tests", neverRun: false, platforms: [] });
     // AC-001 has a test, AC-002 has none.
-    expect(requirement.testStatus).toEqual({ coverage: "partial_coverage", platforms: [{ ...neverRunAnywhere, status: "partial_coverage" }] });
-    expect(requirement.testStatusCounts).toEqual([{ platform: null, counts: { passed: 0, failed: 0, incomplete: 0, never_run: 1, no_tests: 1 } }]);
+    expect(requirement.testStatus).toEqual({ coverage: "partial_coverage", neverRun: true, platforms: [] });
     expect(model.product.testStatus.coverage).toBe("partial_coverage");
     expect(model.testResults).toMatchObject({ received: false, runCount: 0, orphans: [] });
   });

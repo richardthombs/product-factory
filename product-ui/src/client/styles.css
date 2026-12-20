@@ -341,10 +341,36 @@ code {
 .pf-badge--result-incomplete,
 .pf-badge--test-status-failed,
 .pf-badge--test-status-incomplete,
-.pf-badge--test-status-no_tests {
+.pf-badge--test-status-no_tests,
+.pf-badge--test-status-never_run_anywhere {
   border-color: #ff818266;
   background: #ffebe9;
   color: #a40e26;
+}
+
+/* One icon per platform: green when every test beneath passed there, yellow when some did, red when none did. */
+.pf-platform-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.1rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.pf-platform-status .pf-platform-icon {
+  margin-right: 0;
+}
+
+.pf-platform-status--all_passed {
+  color: #1a7f37;
+}
+
+.pf-platform-status--some_passed {
+  color: #bf8700;
+}
+
+.pf-platform-status--none_passed {
+  color: #cf222e;
 }
 
 .pf-badge--result-never_run,
