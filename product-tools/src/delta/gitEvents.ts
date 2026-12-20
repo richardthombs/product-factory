@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { realpathSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import YAML from "yaml";
@@ -10,7 +11,9 @@ const execFileAsync = promisify(execFile);
 
 export async function loadGitBranchEvents(baseBranch: string, eventsRoot: string, cwd: string): Promise<LoadedEvent[]> {
   const repoRoot = await getRepoRoot(cwd);
-  const eventsRootRelative = normalizeGitPath(path.relative(repoRoot, eventsRoot));
+  // Compare real locations: the same folder can be spelled differently, for example through
+  // a symbolic link (macOS's /var is /private/var) or a Windows short name (RUNNER~1).
+  const eventsRootRelative = normalizeGitPath(path.relative(realPath(repoRoot), realPath(eventsRoot)));
   if (eventsRootRelative.startsWith("..")) {
     throw new Error(`Events root '${eventsRoot}' must be inside the Git repository '${repoRoot}'`);
   }
@@ -93,6 +96,15 @@ async function execGit(
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`git ${args.join(" ")} failed: ${message}`);
+  }
+}
+
+/** The folder's real location, with links and short names resolved, or the path as given if it does not exist. */
+function realPath(value: string): string {
+  try {
+    return realpathSync.native(path.resolve(value));
+  } catch {
+    return path.resolve(value);
   }
 }
 

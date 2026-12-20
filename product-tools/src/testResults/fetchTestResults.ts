@@ -137,9 +137,11 @@ async function gitHubActionsFiles(source: GitHubActionsSourceConfig, options: Fe
 
   const api = (source.apiUrl ?? "https://api.github.com").replace(/\/+$/, "");
   const doFetch = options.fetch ?? fetch;
-  const request = async (url: string, accept = "application/vnd.github+json"): Promise<Response> => {
+  // Every request, including artifact downloads, asks for GitHub's own media type: GitHub refuses
+  // application/zip with 415 and instead answers an archive request with a redirect to the zip.
+  const request = async (url: string): Promise<Response> => {
     const response = await doFetch(url, {
-      headers: { Authorization: `Bearer ${token}`, Accept: accept, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "product-factory" },
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "product-factory" },
       redirect: "follow",
     });
     if (!response.ok) {
@@ -162,7 +164,7 @@ async function gitHubActionsFiles(source: GitHubActionsSourceConfig, options: Fe
     const artifacts = ((await (await request(artifactsUrl)).json()) as { artifacts?: Artifact[] }).artifacts ?? [];
     for (const artifact of artifacts.filter((candidate) => !candidate.expired && matchesArtifact(candidate.name, source.artifact))) {
       artifactCount += 1;
-      const archive = Buffer.from(await (await request(artifact.archive_download_url, "application/zip")).arrayBuffer());
+      const archive = Buffer.from(await (await request(artifact.archive_download_url)).arrayBuffer());
       for (const entry of readZipEntries(archive)) {
         if (entry.name.endsWith(".jsonl")) {
           files.push({ name: `${artifact.name}/${entry.name}`, content: entry.data.toString("utf8") });

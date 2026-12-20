@@ -96,6 +96,11 @@ async function fakeGitHub(options: {
         })),
       });
     } else if ((match = /^\/repos\/owner\/name\/actions\/artifacts\/(\d+)\/zip$/.exec(url.pathname))) {
+      // As GitHub does: only its own media type is accepted, and the answer is a redirect to the archive.
+      if (request.headers.accept !== "application/vnd.github+json") {
+        response.writeHead(415).end();
+        return;
+      }
       if (options.failingArtifactIds?.includes(Number(match[1]))) {
         response.writeHead(500).end();
         return;
