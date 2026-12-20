@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261220-0242
+type: TestChanged
+occurred_at: 2026-12-20T17:08:32.396Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-142
+        expected_revision: 1
+payload:
+  test_id: TEST-142
+  description: Run product-factory --version from the installed package; its first
+    line is exactly the version in the package's package.json.

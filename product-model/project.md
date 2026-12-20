@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 39
 - Requirements: 101
-- Acceptance Criteria: 273
-- Tests: 309
-- Projected from events: 1093
-- Last event: EVT-20261220-0240 @ 2026-12-20T16:30:43.194Z
+- Acceptance Criteria: 274
+- Tests: 310
+- Projected from events: 1098
+- Last event: EVT-20261220-0245 @ 2026-12-20T17:08:58.428Z
 
 # Capabilities
 
@@ -736,10 +736,10 @@ Enables teams to install Product Factory into an existing repository as an npm p
 Status reason: Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder.
 
 
-### FEAT-029 — Package the tooling as an npm package (defining)
+### FEAT-029 — Package the tooling as an npm package (in_delivery)
 
 Publishes the command line, review UI and test reporting as one npm package, @richardthombs/product-factory, providing a single product-factory command.
-Status reason: Specified for packaging Product Factory; not yet reviewed.
+Status reason: Part 3a of the CAP-005 plan: build, the single product-factory command, the Node version check, the vitest export and licences.
 
 
 Requirements:
@@ -876,6 +876,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-171**: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed. `TEST-177`, `TEST-178`.
     - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server. `TEST-179`, `TEST-180`.
+    - **AC-274**: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another. `TEST-310`.
 
 ### FEAT-033 — Release the package (in_delivery)
 

@@ -1,8 +1,8 @@
 # CAP-005 implementation plan: Use Product Factory in other repositories
 
-This plan delivers CAP-005 in seven parts, one pull request each. Each part is merged into `main`, with its CI results imported, before the next part starts. The order follows the dependencies: later parts use what earlier parts build.
+This plan delivers CAP-005 in seven parts (part 3 is split into 3a and 3b), one pull request each. Each part is merged into `main`, with its CI results imported, before the next part starts. The order follows the dependencies: later parts use what earlier parts build.
 
-The specification is in `product-model/`: FEAT-029 to FEAT-034, with 31 requirements, 107 acceptance criteria and 106 test scenarios. TEST-201 to TEST-221 are already built, because they belong to FEAT-018 or REQ-078. That leaves **96 scenarios to build**.
+The specification is in `product-model/`: FEAT-029 to FEAT-034, with 31 requirements, 107 acceptance criteria and 106 test scenarios. TEST-201 to TEST-221 are already built, because they belong to FEAT-018 or REQ-078. That leaves **97 scenarios to build**, including TEST-310, which was added for AC-274 during the review of part 3.
 
 ## Decisions
 
@@ -16,6 +16,8 @@ These are the recommended answers. Parts that depend on a decision do not start 
 | D4 | Publishing | npm trusted publishing from GitHub Actions, so no npm token is stored. The package stays `"private": true` until part 7, so it cannot be published by accident. Nobody pushes a version tag or publishes without the owner's go-ahead. | An `NPM_TOKEN` repository secret. |
 | D5 | Name of the event-format field (REQ-075) | `format_version: 1` in the event envelope, next to `id` and `type`. Events without it are version 1 and are never rewritten. | `schema_version`, which the test result events already use, but which could be confused with them. |
 | D6 | Recognising hand-edited blocks (AC-165, AC-261, AC-269) | The BEGIN line records the block's version and a short hash of the text `init` wrote. If the text no longer matches the hash, it was edited by hand and is left alone unless `--replace-edited-blocks` is given. | Compare the text with every version `init` has ever written. This needs all old templates kept in the package. |
+| D8 | Which files are LGPL (REQ-071) | The vitest reporter and every module it imports, worked out by a test from the reporter's imports, state LGPL-3.0-or-later; everything else states GPL-3.0-or-later. Otherwise the reporter would need GPL code to work. | Only the reporter's own file, which would leave it effectively GPL. |
+| D9 | Browser for TEST-180 | `playwright-core` as a development dependency, driving the Chrome or Edge already installed. No browser download. | jsdom, which does not load fonts or images. |
 | D7 | How other clones get the pre-push hook (AC-166, AC-170) | `init` writes `.githooks/pre-push` (committed) and sets `core.hooksPath` for this clone. If the repository has a `package.json`, `init` also adds a `prepare` script that sets `core.hooksPath`, so `npm install` enables the hook in every clone. Without a `package.json`, `init` explains the one `git config` command each clone needs. | Write `.git/hooks/pre-push` only. It is not shared, so other clones would push unchecked. |
 
 ## How every part is delivered
@@ -57,15 +59,25 @@ This must be in place before any release writes events.
 
 ## Part 3: One packaged command
 
-**Features:** FEAT-029 (REQ-059 to REQ-061), FEAT-032 (REQ-068), and REQ-071 AC-175 (FEAT-033). **Size:** large. **Scenarios:** TEST-141 to TEST-151, TEST-177 to TEST-180, TEST-185, TEST-197.
+**Features:** FEAT-029 (REQ-059 to REQ-061), FEAT-032 (REQ-068), and the licence files of REQ-071 (FEAT-033). **Size:** large, so it is delivered in two pull requests:
+
+- **3a:** the build, the single command, the Node check, the reporter export and the licence files. **Scenarios:** TEST-141 to TEST-148, TEST-150, TEST-151, TEST-197.
+- **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, TEST-310.
+
+TEST-149 and TEST-185 check the `init` templates, so they are built in part 4.
+
+**Specification changes approved in the review of part 3:**
+- TEST-142: the first line of `--version` is exactly the package version; the second gives the event format version (TEST-197).
+- TEST-177: tests never use port 5180, so it runs the review UI on a free port and checks that `--help` names 5180 as the default.
+- AC-274 and TEST-310 (REQ-068): if the port is in use, `review` stops with a message naming the port and how to choose another.
 
 - **Package metadata.** Set `name` to `@richardthombs/product-factory`, with `bin` (`product-factory`), `exports` (`./vitest`, `./package.json`), `engines` (D3), `files`, `license` and `peerDependencies` (an optional `vitest`). Keep `"private": true` until part 7 (D4). Move React and React DOM to `devDependencies`, since they are only bundled into the UI.
 - **Build (D2).** Add `tsconfig.build.json`, which emits only `src` code to `dist/`, and `npm run build`, which also runs `vite build`. `prepack` runs the build. Schemas and templates are found from the package root instead of paths relative to the source files, so they work from `dist/`.
 - **One command.** Add `product-factory <sub-command>`. Each CLI file exports `main(argv): Promise<number>` instead of running when it is imported. The copied argument parsers become one shared module, and options and exit codes stay the same (AC-149). `--help` lists every sub-command, and `--version` prints the package version and the newest event-format version.
 - **Node check.** The entry point checks `process.versions.node` before loading anything else, so even an old Node prints the supported versions instead of a syntax error (AC-152).
-- **`review` sub-command.** It serves the built files from `dist/review-ui/` with a small static file handler, so Vite is not needed. This repository's `npm run review-ui` keeps Vite for development. AC-172 is checked by recording every request the page makes. The UI already loads nothing from other sites.
+- **`review` sub-command.** It serves the built files from `dist/review-ui/` with a small static file handler, so Vite is not needed. This repository's `npm run review-ui` keeps Vite for development. AC-172 is checked by recording every request the page makes in a headless browser (D9). A port that is already in use stops the command with a message naming it (AC-274). The UI already loads nothing from other sites.
 - **Reporter.** `@richardthombs/product-factory/vitest` exports `ProductTestReporter`, compiled.
-- **Licences.** Add `LICENSE` (GPL-3.0), `COPYING.LESSER` (LGPL-3.0, for the reporter) and `LICENSE-MIT-0` (templates and schemas), each with SPDX headers in the files it covers.
+- **Licences.** Add `LICENSE` (GPL-3.0), `COPYING.LESSER` (LGPL-3.0, for the reporter and the modules it imports, D8) and `LICENSE-MIT-0` (templates and schemas), each with SPDX headers in the files it covers.
 - **Tests.** Most tests run `node dist/.../product-factory.js` after one build per test file. One test packs the package with `npm pack` and checks its contents (TEST-149, TEST-150). One test installs the tarball into a temporary repository with a vitest project, which needs the npm registry (TEST-148).
 
 **Risks:**
@@ -74,7 +86,7 @@ This must be in place before any release writes events.
 
 ## Part 4: `check` and the core of `init`
 
-**Features:** FEAT-031 (REQ-064, REQ-065, REQ-067, REQ-074, REQ-097, REQ-099, the hook half of REQ-066, and AC-176). **Size:** large. **Scenarios:** TEST-158 to TEST-171, TEST-173, TEST-174, TEST-175, TEST-176, TEST-186, TEST-192 to TEST-194, TEST-293 to TEST-299, TEST-301 to TEST-306.
+**Features:** FEAT-031 (REQ-064, REQ-065, REQ-067, REQ-074, REQ-097, REQ-099, the hook half of REQ-066, and AC-176). **Size:** large. **Scenarios:** TEST-149, TEST-158 to TEST-171, TEST-173, TEST-174, TEST-175, TEST-176, TEST-185, TEST-186, TEST-192 to TEST-194, TEST-293 to TEST-299, TEST-301 to TEST-306.
 
 - **`check --base <branch>`.** It validates the events, rebuilds the model, checks that the committed model matches (`git diff --exit-code --ignore-cr-at-eol`), and reconciles against the base branch. If one of these fails, it names the check that failed and exits non-zero.
 - **Delimited blocks (D6).** One module handles BEGIN and END comment blocks for any file. It finds a block, recognises incomplete or duplicated delimiters, recognises hand-edited text, and replaces only the text between the delimiters. AGENTS.md uses HTML comments; `.gitattributes` and `.gitignore` use `#` comments. Templates live in `templates/`, and each states that it is MIT-0 (AC-176).
@@ -131,10 +143,11 @@ This must be in place before any release writes events.
 |---|---|---|---|---|
 | 1 Folders and root | FEAT-030 | 6 | none | none |
 | 2 Event format version | FEAT-033 (REQ-072, REQ-075) | 4 | none | D5 |
-| 3 Packaged command | FEAT-029, FEAT-032, REQ-071 | 17 | 1, 2 | D2, D3 |
-| 4 `check` and `init` core | FEAT-031 | 35 | 1, 3 | D6, D7 |
+| 3a Packaged command | FEAT-029, REQ-071 licence files | 11 | 1, 2 | D2, D3, D8 |
+| 3b Packaged review UI | FEAT-032 | 5 | 3a | D9 |
+| 4 `check` and `init` core | FEAT-031, TEST-149, TEST-185 | 37 | 1, 3 | D6, D7 |
 | 5 CI and interactive `init` | FEAT-031 | 22 (21 built) | 4 | D1 |
 | 6 Self-hosting | FEAT-034 | 4 | 3, 4 | none |
 | 7 Release | FEAT-033 | 8 | 3 to 6 | D4, npm scope, first tag |
 
-That makes 96 scenarios. 95 are built in these parts; TEST-282 waits for FEAT-039.
+That makes 97 scenarios. 96 are built in these parts; TEST-282 waits for FEAT-039.

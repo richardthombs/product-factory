@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0243
+type: TestChanged
+occurred_at: 2026-12-20T17:08:35.328Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-177
+        expected_revision: 1
+payload:
+  test_id: TEST-177
+  description: In a temporary repository with only the packed package installed
+    and no vite in node_modules, run product-factory review with a free port;
+    the page and the projection API are served on that port, and product-factory
+    review --help names 5180 as the default port.

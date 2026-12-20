@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 309
+test_count: 310
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -568,7 +568,7 @@ tests:
     description: Install the packed package into a temporary repository and run product-factory --help; it lists init, review and a sub-command for every existing command, and each sub-command's own --help also works.
     id: TEST-141
   - acceptance_criterion_id: AC-147
-    description: Run product-factory --version from the installed package; it prints exactly the version in the package's package.json.
+    description: Run product-factory --version from the installed package; its first line is exactly the version in the package's package.json.
     id: TEST-142
   - acceptance_criterion_id: AC-148
     description: Install only the packed package and its runtime dependencies into a temporary repository, confirm typescript, tsx and vite are absent from node_modules, then run every sub-command's --help and a create, rebuild and validate sequence; all succeed.
@@ -673,7 +673,7 @@ tests:
     description: Run init with --ci github-actions in a repository without a package.json; no package.json is created, and the hook and workflow it writes run the package as @richardthombs/product-factory at the exact version that ran init.
     id: TEST-176
   - acceptance_criterion_id: AC-171
-    description: In a temporary repository with only the packed package installed and no vite in node_modules, run product-factory review; the page and the projection API are served on port 5180.
+    description: In a temporary repository with only the packed package installed and no vite in node_modules, run product-factory review with a free port; the page and the projection API are served on that port, and product-factory review --help names 5180 as the default port.
     id: TEST-177
   - acceptance_criterion_id: AC-171
     description: Run product-factory review with a different port; the page and the projection API are served on that port.
@@ -1073,3 +1073,6 @@ tests:
   - acceptance_criterion_id: AC-273
     description: Rebuild the projection for two temporary repositories, one with results from 1 commit and one from 25, counting Git commands; both counts are equal.
     id: TEST-309
+  - acceptance_criterion_id: AC-274
+    description: Start a server on a free port, then run product-factory review with that port; it exits non-zero with a message naming the port and the --port option, and serves nothing.
+    id: TEST-310
