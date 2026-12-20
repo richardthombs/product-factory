@@ -287,6 +287,8 @@ npm run fetch-test-results
 
 Runs are copied unchanged into `test-events/imported/<source name>/`, once each. Files that are not valid run files are skipped and reported. A GitHub Actions source fetches the artifacts kept by runs of the configured workflow for the checked-out commit, using the token in the environment variable the configuration names. If any source fails, the others are still fetched and the command exits with code 1.
 
+Each run is labelled with the branch it ran on. A pull request's CI run is labelled with the pull request's branch, even though it tests that branch merged into `main`. After merging, wait for the CI run that the push to `main` starts, then fetch again so that `main` has its own results.
+
 ## Current scope
 
 Implemented event types:

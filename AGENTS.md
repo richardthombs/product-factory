@@ -638,7 +638,18 @@ A product-model change is not done until:
 3. generated output reflects the intended change
 4. `npm test` passes if tooling was modified
 5. `npm run reconcile-events -- --base main` is clean before merging to `main`
-6. the agent can explain what changed and why
+6. after merging to `main`, the CI run for the merged commit on `main` has finished and its results are imported (see below)
+7. the agent can explain what changed and why
+
+## After Merging to main
+
+Pushing to `main` starts a new CI run for the merged commit. A merge is not finished until that run has been checked and its results imported:
+
+1. Wait for the CI run on `main` for the merged commit to finish, and check that every job succeeded.
+2. Run `npm run fetch-test-results` on `main`, at that commit, to import the run's results.
+3. Run `npm run test-results` and confirm the results come from `main`.
+
+Results fetched from a pull request's CI run are labelled with the pull request's branch, not `main`, because that run tests the branch merged into `main` before the merge. They are useful for deciding whether to merge, but they do not replace the run on `main`. Do not report a merge as done until the `main` run's results have been imported.
 
 ---
 

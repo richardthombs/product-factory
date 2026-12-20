@@ -248,6 +248,14 @@ After merge:
 - the projected product model becomes accepted current state
 - traceability becomes part of the canonical product memory
 
+The merge is not finished until the test results on `main` are in:
+
+1. wait for the CI run that the push to `main` starts, for the merged commit, and check that it succeeded
+2. run `npm run fetch-test-results` on `main` to import that run's results
+3. run `npm run test-results` to confirm that they come from `main`
+
+Results from the pull request's own CI run carry the pull request's branch name, because that run tests the branch merged into `main` before the merge happens. They support the decision to merge, but they are not results for `main`.
+
 ---
 
 ## Change Categories
