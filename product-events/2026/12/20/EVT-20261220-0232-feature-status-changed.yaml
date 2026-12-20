@@ -1,0 +1,18 @@
+id: EVT-20261220-0232
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T13:53:29.692Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-018
+        expected_revision: 7
+payload:
+  feature_id: FEAT-018
+  status: implemented
+  reason: Rebuilding the projection reuses unchanged files and Git history and
+    asks Git a fixed number of questions, keeping live updates within two
+    seconds on a 2,000-event repository.

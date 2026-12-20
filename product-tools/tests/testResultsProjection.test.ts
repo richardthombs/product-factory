@@ -15,7 +15,7 @@ import { createTest } from "../src/commands/createTest.js";
 import { deprecateFeature } from "../src/commands/deprecateFeature.js";
 import { setFeatureStatus } from "../src/commands/setFeatureStatus.js";
 import { replayEvents } from "../src/projection/replay.js";
-import { createGitFacts, type GitFacts } from "../src/testResults/gitFacts.js";
+import { createGitFacts, loadGitFacts, type GitFacts } from "../src/testResults/gitFacts.js";
 import { currentPlatform, operatingSystemName, validateTestResultEvent } from "../src/testResults/events.js";
 import { projectTestResults, UNRECORDED_PLATFORM, type NodeTestStatus, type ProjectTestResultsOptions, type TestResultsProjection } from "../src/testResults/projectResults.js";
 import { TestRunWriter } from "../src/testResults/writer.js";
@@ -366,10 +366,9 @@ describe("test results projection", () => {
     const ac001Event = store.validation.events
       .filter(({ event }) => event.type === "AcceptanceCriterionAdded" && event.payload.acceptance_criterion_id === "AC-001")
       .map(({ path: file }) => path.relative(store.root, file).replaceAll("\\", "/"))[0];
-    const allEventFiles = store.validation.events.map(({ path: file }) => path.relative(store.root, file).replaceAll("\\", "/"));
     const git: GitFacts = {
       headCommit: () => COMMIT_B,
-      filesAtCommit: (commit) => (commit === COMMIT_A ? new Set(allEventFiles.filter((file) => file !== ac001Event)) : null),
+      hasFileAtCommit: (commit, file) => (commit === COMMIT_A ? file !== ac001Event : null),
       commitsBetween: () => 1,
     };
 
@@ -419,6 +418,18 @@ describe("test results projection", () => {
     expect(results.tests.get("TEST-003")?.stale).toBe(false);
     // Still counted by its outcome.
     expect(statusOf(results, "AC-001")).toBe("all_passed");
+
+    // The review server asks the same questions up front, in a few commands; the answers are the same.
+    const acPaths = validation.events.map(({ path: file }) => path.relative(store.root, file).replaceAll("\\", "/"));
+    const loaded = await loadGitFacts(store.root, { commits: [resultCommit, "f".repeat(40)], paths: acPaths });
+    expect(loaded.headCommit()).toBe(facts.headCommit());
+    expect(loaded.branch()).toBe("main");
+    expect(loaded.commitsBetween(resultCommit, facts.headCommit() ?? "")).toBe(1);
+    expect(loaded.commitsBetween("f".repeat(40), facts.headCommit() ?? "")).toBeNull();
+    for (const file of acPaths) {
+      expect(loaded.hasFileAtCommit(resultCommit, file), file).toBe(facts.hasFileAtCommit(resultCommit, file));
+    }
+    expect(loaded.hasFileAtCommit("f".repeat(40), acPaths[0])).toBeNull();
   });
 
   it("counts a flaky pass as passed, a skip as not passed and a running test by its previous outcome, carrying no labels up [TEST-104]", async () => {

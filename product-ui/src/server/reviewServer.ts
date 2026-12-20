@@ -4,15 +4,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ViteDevServer } from "vite";
 import { ConfigError, loadConfig } from "../../../product-tools/src/config/config.js";
-import { getCurrentBranchName } from "../../../product-tools/src/delta/gitEvents.js";
 import { repositoryRootForEvents } from "../../../product-tools/src/notifications/channel.js";
 import { receiveNotifications, type NotificationReceiver } from "../../../product-tools/src/notifications/hub.js";
 import { replayEvents } from "../../../product-tools/src/projection/replay.js";
-import { createGitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
-import { projectTestResults } from "../../../product-tools/src/testResults/projectResults.js";
-import { readTestEvents } from "../../../product-tools/src/testResults/reader.js";
+import { createGitFactsCache, loadGitFacts, type GitFactsCache } from "../../../product-tools/src/testResults/gitFacts.js";
+import { latestAcceptanceCriterionChanges, projectTestResults } from "../../../product-tools/src/testResults/projectResults.js";
+import { createTestEventFileCache, readTestEvents, type TestEventFileCache } from "../../../product-tools/src/testResults/reader.js";
 import { resolveTestEventsDir } from "../../../product-tools/src/testResults/writer.js";
-import { DEFAULT_EVENTS_ROOT, validateEvents } from "../../../product-tools/src/validation/validateEvents.js";
+import { createEventFileCache, DEFAULT_EVENTS_ROOT, validateEvents, type EventFileCache } from "../../../product-tools/src/validation/validateEvents.js";
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { buildProjectionViewModel } from "./buildProjectionViewModel.js";
 
@@ -55,9 +54,27 @@ export type ReviewServer = {
  * that have not yet been rebuilt. Test results are read from test-events/ on
  * every call, so new runs appear on the next request.
  */
-export async function loadProjection(eventsRoot: string, testEventsDir?: string): Promise<ProjectionResponse> {
+/** What a review server keeps between projections, so that unchanged files and Git history are not read again. */
+export type ProjectionCaches = {
+  eventFiles: EventFileCache;
+  testEventFiles: TestEventFileCache;
+  git: GitFactsCache;
+};
+
+export function createProjectionCaches(): ProjectionCaches {
+  return { eventFiles: createEventFileCache(), testEventFiles: createTestEventFileCache(), git: createGitFactsCache() };
+}
+
+export type LoadProjectionOptions = {
+  /** What was read on earlier loads; a review server keeps one set. */
+  caches?: ProjectionCaches;
+  /** Called with the arguments of every Git command run, for example to count them. */
+  onGitCommand?: (args: string[]) => void;
+};
+
+export async function loadProjection(eventsRoot: string, testEventsDir?: string, options: LoadProjectionOptions = {}): Promise<ProjectionResponse> {
   try {
-    const validation = await validateEvents(eventsRoot);
+    const validation = await validateEvents(eventsRoot, { cache: options.caches?.eventFiles });
     if (validation.errors.length > 0) {
       return {
         status: "invalid",
@@ -66,14 +83,23 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string)
     }
 
     const state = replayEvents(validation.events);
-    const branch = await getCurrentBranchName(eventsRoot).catch(() => null);
     const repoRoot = path.dirname(eventsRoot);
     // Read on every projection, so edits to the configuration apply without a restart.
     const config = await loadConfig(repoRoot);
     const folder = testEventsDir ?? resolveTestEventsDir(repoRoot);
-    const git = createGitFacts(repoRoot);
+    const read = await readTestEvents(folder, { cache: options.caches?.testEventFiles });
+    // Every Git question is asked up front, in a fixed number of commands, without blocking the server.
+    const git = await loadGitFacts(
+      repoRoot,
+      {
+        commits: read.events.flatMap(({ event }) => (event.type === "run_started" && event.commit ? [event.commit] : [])),
+        paths: latestAcceptanceCriterionChanges(validation.events, repoRoot).values(),
+      },
+      { onGitCommand: options.onGitCommand, cache: options.caches?.git },
+    );
+    const branch = git.branch();
     const testResults = projectTestResults({
-      read: await readTestEvents(folder),
+      read,
       state,
       productEvents: validation.events,
       repoRoot,
@@ -102,6 +128,8 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   let vite: ViteDevServer | undefined;
   let receiver: NotificationReceiver | undefined;
   const streams = new Set<http.ServerResponse>();
+  // What was read from each file, and Git's history, reused while unchanged.
+  const caches = createProjectionCaches();
 
   // Re-projects once per burst of notifications: a notification that arrives
   // while a projection is being built causes exactly one more.
@@ -115,7 +143,7 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
     projecting = (async () => {
       do {
         projectAgain = false;
-        const body = await loadProjection(eventsRoot, testEventsDir);
+        const body = await loadProjection(eventsRoot, testEventsDir, { caches });
         for (const stream of streams) {
           sendStreamEvent(stream, body);
         }
@@ -144,7 +172,7 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
         return;
       }
 
-      const body = await loadProjection(eventsRoot, testEventsDir);
+      const body = await loadProjection(eventsRoot, testEventsDir, { caches });
       sendJson(response, body.status === "ok" ? 200 : 422, body);
       return;
     }

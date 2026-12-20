@@ -609,8 +609,8 @@ capabilities:
                 text: Given test results from runs on 1 commit or on 25 commits, when the projection is rebuilt, then the same number of Git commands is run.
             description: "The review server shall keep the two-second live-update promise on a realistically sized repository: rebuilding the projection after a command shall not depend on how many events have not changed, or on how many commits produced test results."
             requirement_id: REQ-101
-        status: in_delivery
-        status_reason: Rebuilding the projection is to keep the two-second live-update promise on realistically sized repositories.
+        status: implemented
+        status_reason: Rebuilding the projection reuses unchanged files and Git history and asks Git a fixed number of questions, keeping live updates within two seconds on a 2,000-event repository.
       - feature_id: FEAT-027
         feature_name: Show test results in the review UI
         requirements:
@@ -1647,7 +1647,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1084
-  last_event_id: EVT-20261220-0231
-  last_occurred_at: 2026-12-20T13:34:11.432Z
+  event_count: 1085
+  last_event_id: EVT-20261220-0232
+  last_occurred_at: 2026-12-20T13:53:29.692Z
   test_count: 309

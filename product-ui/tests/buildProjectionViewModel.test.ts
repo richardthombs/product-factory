@@ -188,7 +188,7 @@ describe("buildProjectionViewModel", () => {
     const head = "c".repeat(40);
     const git: GitFacts = {
       headCommit: () => head,
-      filesAtCommit: () => null,
+      hasFileAtCommit: () => null,
       commitsBetween: (from, to) => (from === reachable && to === head ? 4 : null),
     };
     const run = (runId: string, commit: string, hour: string) => [

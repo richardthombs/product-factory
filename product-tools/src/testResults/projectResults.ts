@@ -436,7 +436,7 @@ function foldOutcomes(testId: string, outcomes: RunOutcome[]): TestResultState {
 }
 
 /** For each acceptance criterion, the repository-relative path of the event that last set its text. */
-function latestAcceptanceCriterionChanges(events: LoadedEvent[], repoRoot: string): Map<string, string> {
+export function latestAcceptanceCriterionChanges(events: LoadedEvent[], repoRoot: string): Map<string, string> {
   const changes = new Map<string, string>();
   for (const { event, path: eventPath } of events) {
     if (event.type === "AcceptanceCriterionAdded" || event.type === "AcceptanceCriterionChanged") {
@@ -450,8 +450,6 @@ function isStale(result: TestResult | null, acceptanceCriterionEventPath: string
   if (!result || !result.commit || !acceptanceCriterionEventPath || !git) {
     return false;
   }
-  const folder = acceptanceCriterionEventPath.split("/")[0];
-  const files = git.filesAtCommit(result.commit, folder);
   // Unknown commit (for example after a shallow clone): we cannot tell, so do not claim it is stale.
-  return files !== null && !files.has(acceptanceCriterionEventPath);
+  return git.hasFileAtCommit(result.commit, acceptanceCriterionEventPath) === false;
 }

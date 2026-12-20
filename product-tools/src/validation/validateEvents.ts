@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import YAML from "yaml";
 import { ZodError } from "zod";
@@ -23,13 +23,53 @@ type EntityEventHistory = {
   [K in EntityType]: Map<string, string[]>;
 };
 
-export async function validateEvents(eventsRoot = DEFAULT_EVENTS_ROOT): Promise<ValidationResult> {
+/**
+ * What was read from each event file, kept between validations so that files
+ * whose size and timestamps have not changed are not read and parsed again.
+ * The whole stream is still checked every time.
+ */
+export type EventFileCache = Map<string, { signature: string; result: LoadedEvent | { errors: ValidationError[] } }>;
+
+export function createEventFileCache(): EventFileCache {
+  return new Map();
+}
+
+export type ValidateEventsOptions = {
+  /** Reuse what was read from unchanged files on an earlier call with the same cache. */
+  cache?: EventFileCache;
+};
+
+export async function validateEvents(eventsRoot = DEFAULT_EVENTS_ROOT, options: ValidateEventsOptions = {}): Promise<ValidationResult> {
   const files = await listEventFiles(eventsRoot);
   const parsed: LoadedEvent[] = [];
   const errors: ValidationError[] = [];
+  const { cache } = options;
 
-  for (const filePath of files) {
-    const fileErrors = await parseEventFile(filePath);
+  // Files are read in parallel; the results are used in file order.
+  const results = await Promise.all(
+    files.map(async (filePath) => {
+      if (!cache) {
+        return parseEventFile(filePath);
+      }
+      const info = await stat(filePath);
+      const signature = `${info.size}:${info.mtimeMs}:${info.ctimeMs}`;
+      const cached = cache.get(filePath);
+      if (cached && cached.signature === signature) {
+        return cached.result;
+      }
+      const result = await parseEventFile(filePath);
+      cache.set(filePath, { signature, result });
+      return result;
+    }),
+  );
+  if (cache) {
+    const present = new Set(files);
+    for (const filePath of [...cache.keys()].filter((key) => !present.has(key))) {
+      cache.delete(filePath);
+    }
+  }
+
+  for (const fileErrors of results) {
     if ("errors" in fileErrors) {
       errors.push(...fileErrors.errors);
       continue;

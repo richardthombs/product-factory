@@ -36,12 +36,33 @@ export type TestEventsRead = {
   folderExists: boolean;
 };
 
+/** What was read from one run file: each line's event, or the problem with it. */
+type ParsedRunFile = {
+  modifiedAt: Date;
+  lines: Array<{ line: number; event: TestResultEvent } | { line: number; problem: string }>;
+};
+
+/**
+ * What was read from each run file, kept between reads so that files whose
+ * size and timestamps have not changed are not read and parsed again.
+ */
+export type TestEventFileCache = Map<string, { signature: string; parsed: ParsedRunFile }>;
+
+export function createTestEventFileCache(): TestEventFileCache {
+  return new Map();
+}
+
+export type ReadTestEventsOptions = {
+  /** Reuse what was read from unchanged run files on an earlier read with the same cache. */
+  cache?: TestEventFileCache;
+};
+
 /**
  * Reads every .jsonl file in a test-events folder, and in each of its
  * imported/<source name>/ folders. Never throws for bad content: bad lines are
  * reported as problems.
  */
-export async function readTestEvents(eventsDir: string): Promise<TestEventsRead> {
+export async function readTestEvents(eventsDir: string, options: ReadTestEventsOptions = {}): Promise<TestEventsRead> {
   let files: Array<{ file: string; importedFrom: string | null }>;
   try {
     files = await listRunFiles(eventsDir);
@@ -52,55 +73,87 @@ export async function readTestEvents(eventsDir: string): Promise<TestEventsRead>
     throw error;
   }
 
+  const { cache } = options;
+  // Files are read in parallel; the results are used in file order.
+  const parsedFiles = await Promise.all(
+    files.map(async ({ file }) => {
+      const info = await stat(file);
+      const signature = `${info.size}:${info.mtimeMs}:${info.ctimeMs}`;
+      const cached = cache?.get(file);
+      if (cached && cached.signature === signature) {
+        return cached.parsed;
+      }
+      const parsed = parseRunFile(await readFile(file, "utf8"), info.mtime);
+      cache?.set(file, { signature, parsed });
+      return parsed;
+    }),
+  );
+  if (cache) {
+    const present = new Set(files.map(({ file }) => file));
+    for (const file of [...cache.keys()].filter((key) => !present.has(key))) {
+      cache.delete(file);
+    }
+  }
+
   const events: LoadedTestResultEvent[] = [];
   const problems: TestEventProblem[] = [];
   const runs = new Map<string, TestRunFile>();
   const seen = new Set<string>();
 
-  for (const { file, importedFrom } of files) {
-    const [content, info] = await Promise.all([readFile(file, "utf8"), stat(file)]);
-    const lines = content.split("\n");
-
-    lines.forEach((rawLine, index) => {
-      const text = rawLine.trim();
-      if (text.length === 0) {
-        return;
+  files.forEach(({ file, importedFrom }, fileIndex) => {
+    const { modifiedAt, lines } = parsedFiles[fileIndex];
+    for (const entry of lines) {
+      if ("problem" in entry) {
+        problems.push({ file, line: entry.line, message: entry.problem });
+        continue;
       }
-      const line = index + 1;
-
-      let value: unknown;
-      try {
-        value = JSON.parse(text);
-      } catch {
-        const lastLine = index === lines.length - 1;
-        problems.push({ file, line, message: lastLine ? "Incomplete last line, probably cut short when the run stopped" : "Not valid JSON" });
-        return;
-      }
-
-      const issues = validateTestResultEvent(value);
-      if (issues.length > 0) {
-        problems.push({ file, line, message: issues.join("; ") });
-        return;
-      }
-
-      const event = value as TestResultEvent;
+      const { event, line } = entry;
       const key = `${event.run_id}#${event.sequence}`;
       if (seen.has(key)) {
         // The same event can appear twice, for example in a compacted file and its original.
-        return;
+        continue;
       }
       seen.add(key);
       events.push({ file, line, event });
 
       const known = runs.get(event.run_id);
-      if (!known || info.mtime > known.modifiedAt) {
-        runs.set(event.run_id, { runId: event.run_id, file, modifiedAt: info.mtime, importedFrom });
+      if (!known || modifiedAt > known.modifiedAt) {
+        runs.set(event.run_id, { runId: event.run_id, file, modifiedAt, importedFrom });
       }
-    });
-  }
+    }
+  });
 
   events.sort((a, b) => compareTestResultEvents(a.event, b.event));
   return { events, problems, runs, folderExists: true };
+}
+
+function parseRunFile(content: string, modifiedAt: Date): ParsedRunFile {
+  const rawLines = content.split("\n");
+  const lines: ParsedRunFile["lines"] = [];
+  rawLines.forEach((rawLine, index) => {
+    const text = rawLine.trim();
+    if (text.length === 0) {
+      return;
+    }
+    const line = index + 1;
+
+    let value: unknown;
+    try {
+      value = JSON.parse(text);
+    } catch {
+      const lastLine = index === rawLines.length - 1;
+      lines.push({ line, problem: lastLine ? "Incomplete last line, probably cut short when the run stopped" : "Not valid JSON" });
+      return;
+    }
+
+    const issues = validateTestResultEvent(value);
+    if (issues.length > 0) {
+      lines.push({ line, problem: issues.join("; ") });
+      return;
+    }
+    lines.push({ line, event: value as TestResultEvent });
+  });
+  return { modifiedAt, lines };
 }
 
 async function listRunFiles(eventsDir: string): Promise<Array<{ file: string; importedFrom: string | null }>> {

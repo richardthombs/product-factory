@@ -13,7 +13,8 @@ import { runFetchTestResults } from "../../product-tools/src/commands/fetchTestR
 import { notifyEventsAppended } from "../../product-tools/src/notifications/publish.js";
 import { runReporterProject, writeReporterProject } from "../../product-tools/tests/helpers/reporterProject.js";
 import type { ProjectionResponse } from "../src/contract/projectionViewModel.js";
-import { PROJECTION_API_PATH, PROJECTION_STREAM_EVENT, PROJECTION_STREAM_PATH, startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
+import { loadProjection, PROJECTION_API_PATH, PROJECTION_STREAM_EVENT, PROJECTION_STREAM_PATH, startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
+import { createScaleRepository } from "./helpers/scaleRepository.js";
 
 const cleanups: Array<() => Promise<void> | void> = [];
 
@@ -282,5 +283,38 @@ describe("live review updates", () => {
     if (pushed.status !== "ok") throw new Error("expected a projection");
     const test = pushed.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0];
     expect(test.results[0].lastResult).toMatchObject({ runId: "run-shared", importedFrom: "shared" });
+  });
+
+  describe("on a realistically sized repository", () => {
+    it("pushes the updated projection within two seconds with 2,000 events and results from 25 commits [TEST-308]", async () => {
+      const repository = await createScaleRepository({ events: 2000, commits: 25 });
+      cleanups.push(() => rm(repository.root, { recursive: true, force: true }));
+      const server = await startServer(repository.eventsRoot);
+      const stream = await openStream(server);
+      // The first projection reads everything; it is not what the promise is about.
+      const first = await stream.next((response) => response.status === "ok", 30_000);
+      if (first.status !== "ok") throw new Error("expected a projection");
+      expect(first.projection.testResults.runCount).toBe(25);
+
+      await createCapability({ eventsRoot: repository.eventsRoot, modelRoot: repository.modelRoot, name: "Added later", description: "Appended by a command.", occurredAt: "2026-06-03T09:00:00.000Z" });
+      // Measured from when the command has written and announced the event.
+      const announcedAt = Date.now();
+      await stream.next((response) => capabilityNames(response).includes("Added later"));
+      expect(Date.now() - announcedAt).toBeLessThan(2000);
+    });
+
+    it("runs the same number of Git commands whether results come from 1 commit or from 25 [TEST-309]", async () => {
+      const counts: number[] = [];
+      for (const commits of [1, 25]) {
+        const repository = await createScaleRepository({ events: 200, commits });
+        cleanups.push(() => rm(repository.root, { recursive: true, force: true }));
+        let gitCommands = 0;
+        const response = await loadProjection(repository.eventsRoot, repository.testEventsDir, { onGitCommand: () => (gitCommands += 1) });
+        if (response.status !== "ok") throw new Error("expected a projection");
+        expect(response.projection.testResults.runCount).toBe(commits);
+        counts.push(gitCommands);
+      }
+      expect(counts[0]).toBe(counts[1]);
+    });
   });
 });

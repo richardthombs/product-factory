@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 101
 - Acceptance Criteria: 273
 - Tests: 309
-- Projected from events: 1084
-- Last event: EVT-20261220-0231 @ 2026-12-20T13:34:11.432Z
+- Projected from events: 1085
+- Last event: EVT-20261220-0232 @ 2026-12-20T13:53:29.692Z
 
 # Capabilities
 
@@ -376,10 +376,10 @@ Requirements:
     - **AC-049**: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it. `TEST-208`.
     - **AC-050**: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected. `TEST-209`.
 
-### FEAT-018 — Live-update the review UI (in_delivery)
+### FEAT-018 — Live-update the review UI (implemented)
 
 Updates the review UI when product events are appended, without a page reload.
-Status reason: Rebuilding the projection is to keep the two-second live-update promise on realistically sized repositories.
+Status reason: Rebuilding the projection reuses unchanged files and Git history and asks Git a fixed number of questions, keeping live updates within two seconds on a 2,000-event repository.
 
 
 Requirements:

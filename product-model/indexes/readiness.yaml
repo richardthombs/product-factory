@@ -86,8 +86,8 @@ features:
     status_reason: Notification hub, channel derivation and publishing from every command are implemented and tested.
   - capability_id: CAP-003
     feature_id: FEAT-018
-    status: in_delivery
-    status_reason: Rebuilding the projection is to keep the two-second live-update promise on realistically sized repositories.
+    status: implemented
+    status_reason: Rebuilding the projection reuses unchanged files and Git history and asks Git a fixed number of questions, keeping live updates within two seconds on a 2,000-event repository.
   - capability_id: CAP-002
     feature_id: FEAT-019
     status: implemented
