@@ -16,7 +16,9 @@ describe("licence lines", () => {
     expect(output.trim()).toBe("");
   });
 
-  it("states GPL in the product-factory entry point", () => {
-    expect(readFileSync(path.join(REPO_ROOT, "bin", "product-factory.js"), "utf8")).toMatch(/^#!.*\n\/\/ SPDX-License-Identifier: GPL-3\.0-or-later\n/);
+  it("states GPL in the product-factory entry point, and keeps it with Unix line endings", () => {
+    // Its first line must end without a carriage return, or Linux and macOS cannot run it.
+    expect(execFileSync("git", ["check-attr", "eol", "--", "bin/product-factory.js"], { cwd: REPO_ROOT, encoding: "utf8" }).trim()).toBe("bin/product-factory.js: eol: lf");
+    expect(readFileSync(path.join(REPO_ROOT, "bin", "product-factory.js"), "utf8").replaceAll("\r\n", "\n")).toMatch(/^#!.*\n\/\/ SPDX-License-Identifier: GPL-3\.0-or-later\n/);
   });
 });
