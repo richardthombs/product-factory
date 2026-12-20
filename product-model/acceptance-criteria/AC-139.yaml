@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-139
-last_event_id: EVT-20261219-0391
+last_event_id: EVT-20261220-0043
 requirement_id: REQ-056
-revision: 2
+revision: 3
 tests:
   - TEST-132
-text: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it.
+text: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by its platform icons, each with a tooltip explaining it.

@@ -1,0 +1,17 @@
+id: EVT-20261220-0042
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:13:31.704Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-136
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-136
+  text: Given an implemented feature whose tests have not all passed on a
+    platform, when it is shown in the review UI, then it shows an Implemented
+    pill followed by that platform's icon in yellow or red.

@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-140
-last_event_id: EVT-20261219-0392
+last_event_id: EVT-20261220-0044
 requirement_id: REQ-056
-revision: 2
+revision: 3
 tests:
   - TEST-133
-text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.
+text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its platform icons are shown on their own, without a recorded status pill.

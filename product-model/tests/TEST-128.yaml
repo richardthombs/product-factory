@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-135
-description: Show an implemented feature whose test status is Passed; it shows Implemented then Passed, each with its tooltip, and no Verified badge appears.
+description: Show an implemented feature whose tests all passed on Linux and Windows; it shows Implemented then green Linux and Windows icons, each with its tooltip, and no Verified badge appears.
 id: TEST-128
-last_event_id: EVT-20261219-0423
-revision: 2
+last_event_id: EVT-20261220-0046
+revision: 3

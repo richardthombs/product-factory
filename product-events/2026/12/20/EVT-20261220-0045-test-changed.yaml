@@ -1,0 +1,17 @@
+id: EVT-20261220-0045
+type: TestChanged
+occurred_at: 2026-12-20T00:13:38.701Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-118
+        expected_revision: 2
+payload:
+  test_id: TEST-118
+  description: Show a requirement, feature, capability and the product with
+    results on two platforms; no count or percentage of tests appears on the
+    page, and each platform icon's tooltip says how many tests passed there.

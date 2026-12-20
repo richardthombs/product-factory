@@ -1,0 +1,18 @@
+id: EVT-20261220-0040
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:13:26.747Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-120
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-120
+  text: Given a requirement, feature, capability or the product, when it is shown
+    in the review UI, then no count or percentage of tests is shown on the page,
+    and each of its platform icons has a tooltip giving how many of the tests
+    beneath it passed on that platform.

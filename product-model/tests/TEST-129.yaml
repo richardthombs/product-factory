@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-136
-description: Show an implemented feature whose test status is Failed; it shows Implemented then Failed.
+description: Show an implemented feature with some tests passed on Linux and none on Windows; it shows Implemented then a yellow Linux icon and a red Windows icon.
 id: TEST-129
-last_event_id: EVT-20261219-0424
-revision: 3
+last_event_id: EVT-20261220-0047
+revision: 4

@@ -595,7 +595,7 @@ capabilities:
               - acceptance_criterion_id: AC-120
                 tests:
                   - TEST-118
-                text: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage.
+                text: Given a requirement, feature, capability or the product, when it is shown in the review UI, then no count or percentage of tests is shown on the page, and each of its platform icons has a tooltip giving how many of the tests beneath it passed on that platform.
               - acceptance_criterion_id: AC-121
                 tests:
                   - TEST-119
@@ -606,11 +606,11 @@ capabilities:
               - acceptance_criterion_id: AC-135
                 tests:
                   - TEST-128
-                text: Given an implemented feature whose test status is Passed, when it is shown in the review UI, then it shows an Implemented pill followed by a Passed pill, and no Verified badge appears.
+                text: Given an implemented feature whose tests all passed on every platform, when it is shown in the review UI, then it shows an Implemented pill followed by a green icon for each platform, and no Verified badge appears.
               - acceptance_criterion_id: AC-136
                 tests:
                   - TEST-129
-                text: Given an implemented feature whose test status is not Passed, when it is shown in the review UI, then it shows an Implemented pill followed by that test status.
+                text: Given an implemented feature whose tests have not all passed on a platform, when it is shown in the review UI, then it shows an Implemented pill followed by that platform's icon in yellow or red.
               - acceptance_criterion_id: AC-137
                 tests:
                   - TEST-130
@@ -621,11 +621,11 @@ capabilities:
               - acceptance_criterion_id: AC-139
                 tests:
                   - TEST-132
-                text: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it.
+                text: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by its platform icons, each with a tooltip explaining it.
               - acceptance_criterion_id: AC-140
                 tests:
                   - TEST-133
-                text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own.
+                text: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its platform icons are shown on their own, without a recorded status pill.
               - acceptance_criterion_id: AC-141
                 tests:
                   - TEST-134
@@ -1354,7 +1354,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 892
-  last_event_id: EVT-20261220-0039
-  last_occurred_at: 2026-12-20T00:09:32.682Z
+  event_count: 902
+  last_event_id: EVT-20261220-0049
+  last_occurred_at: 2026-12-20T00:13:49.239Z
   test_count: 245

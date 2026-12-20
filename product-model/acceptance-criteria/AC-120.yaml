@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-120
-last_event_id: EVT-20261219-0388
+last_event_id: EVT-20261220-0040
 requirement_id: REQ-049
-revision: 3
+revision: 4
 tests:
   - TEST-118
-text: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage.
+text: Given a requirement, feature, capability or the product, when it is shown in the review UI, then no count or percentage of tests is shown on the page, and each of its platform icons has a tooltip giving how many of the tests beneath it passed on that platform.

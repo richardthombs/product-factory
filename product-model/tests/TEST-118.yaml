@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-120
-description: Show a requirement, feature, capability and the product; each shows counts of acceptance criteria by test status and no percentage.
+description: Show a requirement, feature, capability and the product with results on two platforms; no count or percentage of tests appears on the page, and each platform icon's tooltip says how many tests passed there.
 id: TEST-118
-last_event_id: EVT-20261219-0403
-revision: 2
+last_event_id: EVT-20261220-0045
+revision: 3

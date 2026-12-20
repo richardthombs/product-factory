@@ -1,0 +1,16 @@
+id: EVT-20261220-0049
+type: TestChanged
+occurred_at: 2026-12-20T00:13:49.239Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-133
+        expected_revision: 1
+payload:
+  test_id: TEST-133
+  description: Show a test, an acceptance criterion and a requirement in the tree;
+    each shows its platform icons and no recorded status pill.

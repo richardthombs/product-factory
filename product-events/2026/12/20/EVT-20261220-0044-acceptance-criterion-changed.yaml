@@ -1,0 +1,17 @@
+id: EVT-20261220-0044
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:13:36.453Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-140
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-140
+  text: Given a test, acceptance criterion or requirement, when it is shown in the
+    review UI, then its platform icons are shown on their own, without a
+    recorded status pill.

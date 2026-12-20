@@ -1,0 +1,17 @@
+id: EVT-20261220-0046
+type: TestChanged
+occurred_at: 2026-12-20T00:13:41.458Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-128
+        expected_revision: 2
+payload:
+  test_id: TEST-128
+  description: Show an implemented feature whose tests all passed on Linux and
+    Windows; it shows Implemented then green Linux and Windows icons, each with
+    its tooltip, and no Verified badge appears.

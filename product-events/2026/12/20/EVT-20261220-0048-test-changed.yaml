@@ -1,0 +1,16 @@
+id: EVT-20261220-0048
+type: TestChanged
+occurred_at: 2026-12-20T00:13:46.629Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-132
+        expected_revision: 1
+payload:
+  test_id: TEST-132
+  description: Show a feature and a capability in the tree; each shows its
+    recorded status pill followed by its platform icons, all with tooltips.

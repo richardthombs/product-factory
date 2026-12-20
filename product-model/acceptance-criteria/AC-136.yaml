@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-136
-last_event_id: EVT-20261219-0417
+last_event_id: EVT-20261220-0042
 requirement_id: REQ-054
-revision: 4
+revision: 5
 tests:
   - TEST-129
-text: Given an implemented feature whose test status is not Passed, when it is shown in the review UI, then it shows an Implemented pill followed by that test status.
+text: Given an implemented feature whose tests have not all passed on a platform, when it is shown in the review UI, then it shows an Implemented pill followed by that platform's icon in yellow or red.

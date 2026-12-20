@@ -1,0 +1,17 @@
+id: EVT-20261220-0041
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:13:29.247Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-135
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-135
+  text: Given an implemented feature whose tests all passed on every platform,
+    when it is shown in the review UI, then it shows an Implemented pill
+    followed by a green icon for each platform, and no Verified badge appears.

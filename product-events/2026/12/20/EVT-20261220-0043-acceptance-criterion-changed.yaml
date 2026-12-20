@@ -1,0 +1,17 @@
+id: EVT-20261220-0043
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:13:33.991Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-139
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-139
+  text: Given a feature or capability, when it is shown in the review UI, then its
+    recorded status pill is followed by its platform icons, each with a tooltip
+    explaining it.

@@ -1,0 +1,17 @@
+id: EVT-20261220-0047
+type: TestChanged
+occurred_at: 2026-12-20T00:13:43.887Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-129
+        expected_revision: 3
+payload:
+  test_id: TEST-129
+  description: Show an implemented feature with some tests passed on Linux and
+    none on Windows; it shows Implemented then a yellow Linux icon and a red
+    Windows icon.

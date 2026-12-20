@@ -496,7 +496,7 @@ tests:
     description: Open the review UI with no test runs received; it shows No test runs received yet with instructions naming the TEST marker, ProductTestReporter and the test-events folder, and hides them once runs arrive.
     id: TEST-117
   - acceptance_criterion_id: AC-120
-    description: Show a requirement, feature, capability and the product; each shows counts of acceptance criteria by test status and no percentage.
+    description: Show a requirement, feature, capability and the product with results on two platforms; no count or percentage of tests appears on the page, and each platform icon's tooltip says how many tests passed there.
     id: TEST-118
   - acceptance_criterion_id: AC-121
     description: Open the review UI with a result for TEST-999, which is not in the model; it is listed separately with its result.
@@ -526,10 +526,10 @@ tests:
     description: Run npm run test-results with an implemented feature whose tests pass, then fail; it is listed as implemented but failed only once a test fails.
     id: TEST-127
   - acceptance_criterion_id: AC-135
-    description: Show an implemented feature whose test status is Passed; it shows Implemented then Passed, each with its tooltip, and no Verified badge appears.
+    description: Show an implemented feature whose tests all passed on Linux and Windows; it shows Implemented then green Linux and Windows icons, each with its tooltip, and no Verified badge appears.
     id: TEST-128
   - acceptance_criterion_id: AC-136
-    description: Show an implemented feature whose test status is Failed; it shows Implemented then Failed.
+    description: Show an implemented feature with some tests passed on Linux and none on Windows; it shows Implemented then a yellow Linux icon and a red Windows icon.
     id: TEST-129
   - acceptance_criterion_id: AC-137
     description: Show an implemented feature with results on two platforms; Implemented is followed by one icon for each platform and no combined badge.
@@ -538,10 +538,10 @@ tests:
     description: Give a capability a second feature whose test fails, then deprecate that feature; the capability and product go from Failed to Passed, and their counts ignore it.
     id: TEST-131
   - acceptance_criterion_id: AC-139
-    description: Show a feature and a capability in the tree; each shows its recorded status pill followed by its test status pill, both with tooltips.
+    description: Show a feature and a capability in the tree; each shows its recorded status pill followed by its platform icons, all with tooltips.
     id: TEST-132
   - acceptance_criterion_id: AC-140
-    description: Show a test, an acceptance criterion and a requirement in the tree; each shows one test status pill and no recorded status pill.
+    description: Show a test, an acceptance criterion and a requirement in the tree; each shows its platform icons and no recorded status pill.
     id: TEST-133
   - acceptance_criterion_id: AC-141
     description: Open the review UI; the header summary shows the product's test status.

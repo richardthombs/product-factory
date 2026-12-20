@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-139
-description: Show a feature and a capability in the tree; each shows its recorded status pill followed by its test status pill, both with tooltips.
+description: Show a feature and a capability in the tree; each shows its recorded status pill followed by its platform icons, all with tooltips.
 id: TEST-132
-last_event_id: EVT-20261219-0391
-revision: 1
+last_event_id: EVT-20261220-0048
+revision: 2

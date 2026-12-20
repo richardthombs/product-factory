@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 85
 - Acceptance Criteria: 216
 - Tests: 245
-- Projected from events: 892
-- Last event: EVT-20261220-0039 @ 2026-12-20T00:09:32.682Z
+- Projected from events: 902
+- Last event: EVT-20261220-0049 @ 2026-12-20T00:13:49.239Z
 
 # Capabilities
 
@@ -397,19 +397,19 @@ Requirements:
     - **AC-117**: Given a test with no result on a platform, when it is shown in the review UI, then its icon for that platform is red and its tooltip says it has never run there, never that it passed or failed. `TEST-115`.
     - **AC-118**: Given a node with no tests beneath it, when it is shown in the review UI, then its test status shows No tests, distinct from Never run. `TEST-116`.
     - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting. `TEST-117`.
-    - **AC-120**: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage. `TEST-118`.
+    - **AC-120**: Given a requirement, feature, capability or the product, when it is shown in the review UI, then no count or percentage of tests is shown on the page, and each of its platform icons has a tooltip giving how many of the tests beneath it passed on that platform. `TEST-118`.
     - **AC-121**: Given orphan results, when the review UI is opened, then they are listed separately with their TEST ids. `TEST-119`.
 
 - **REQ-054**: The review UI shall show an implemented feature as Implemented followed by its test status, with no combined status badge.
   - Acceptance criteria:
-    - **AC-135**: Given an implemented feature whose test status is Passed, when it is shown in the review UI, then it shows an Implemented pill followed by a Passed pill, and no Verified badge appears. `TEST-128`.
-    - **AC-136**: Given an implemented feature whose test status is not Passed, when it is shown in the review UI, then it shows an Implemented pill followed by that test status. `TEST-129`.
+    - **AC-135**: Given an implemented feature whose tests all passed on every platform, when it is shown in the review UI, then it shows an Implemented pill followed by a green icon for each platform, and no Verified badge appears. `TEST-128`.
+    - **AC-136**: Given an implemented feature whose tests have not all passed on a platform, when it is shown in the review UI, then it shows an Implemented pill followed by that platform's icon in yellow or red. `TEST-129`.
     - **AC-137**: Given an implemented feature, when it is shown in the review UI, then Implemented is followed by one icon for each platform, and nothing combines its recorded status with its test results, or its platforms with each other. `TEST-130`.
 
 - **REQ-056**: The review UI shall show every node's test status after its recorded status, when it has one, as one icon for each platform and no numbers: green when every test beneath it passed on that platform, yellow when some did and red when none did. No tests and Partial coverage are shown as pills.
   - Acceptance criteria:
-    - **AC-139**: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it. `TEST-132`.
-    - **AC-140**: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own. `TEST-133`.
+    - **AC-139**: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by its platform icons, each with a tooltip explaining it. `TEST-132`.
+    - **AC-140**: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its platform icons are shown on their own, without a recorded status pill. `TEST-133`.
     - **AC-141**: Given the product, when the review UI is opened, then the header shows the product's test status. `TEST-134`.
     - **AC-142**: Given a node shown in the review UI, when the user hovers over or focuses on one of its platform icons, then a tooltip, also read by screen readers, gives the platform and how many of the tests beneath it passed there, for example Linux: 3 of 4 tests passed. `TEST-135`.
 
