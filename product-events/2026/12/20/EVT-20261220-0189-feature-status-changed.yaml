@@ -1,0 +1,17 @@
+id: EVT-20261220-0189
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T11:18:36.628Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-038
+        expected_revision: 3
+payload:
+  feature_id: FEAT-038
+  status: implemented
+  reason: The github-actions source, its artifact matching and API address are
+    implemented and tested.

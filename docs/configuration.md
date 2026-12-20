@@ -29,7 +29,9 @@ Results from runs recorded before platforms were count on every listed platform;
 
 `npm run fetch-test-results` copies test runs from each listed source into `test-events/imported/<source name>/`, unchanged. Imported runs count like your own, and the review UI names the source each result came from. An open review UI shows them straight away, without a reload. Running it again copies only runs it has not copied before. If one source fails, the others are still fetched, and the command exits with an error.
 
-Each source needs a `name`, used to label its results, and a `type`.
+No source is used unless you list one: Product Factory never fetches results from anywhere by default.
+
+Each source needs a `name`, used to label its results, and a `type`. The types are `folder` and `github-actions`. Every CI source fetches only the runs for the commit you have checked out, and reads its token from an environment variable you name, never from the file. A source for Azure Pipelines is planned but not yet available.
 
 ### A folder
 

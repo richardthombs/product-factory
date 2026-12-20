@@ -1157,7 +1157,8 @@ capabilities:
                 text: Given a github-actions source that names another API address, when fetch-test-results runs, then every request goes to that address.
             description: A github-actions source shall name a GitHub repository, a workflow file and an artifact name, and shall import the artifacts of that workflow's runs whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall use GitHub's public API unless the configuration names another API address, such as a GitHub Enterprise Server.
             requirement_id: REQ-092
-        status: active
+        status: implemented
+        status_reason: The github-actions source, its artifact matching and API address are implemented and tested.
       - feature_id: FEAT-039
         feature_name: Import test results from Azure Pipelines
         requirements:
@@ -1563,7 +1564,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1041
-  last_event_id: EVT-20261220-0188
-  last_occurred_at: 2026-12-20T11:17:20.211Z
+  event_count: 1042
+  last_event_id: EVT-20261220-0189
+  last_occurred_at: 2026-12-20T11:18:36.628Z
   test_count: 292

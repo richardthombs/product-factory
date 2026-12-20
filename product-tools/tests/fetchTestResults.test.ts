@@ -68,12 +68,21 @@ type Recorded = { url: string; headers: http.IncomingHttpHeaders };
 async function fakeGitHub(options: {
   runs: Array<{ id: number; headSha: string; artifacts: Array<{ id: number; name: string; files: Array<{ name: string; content: string }> }> }>;
   failingArtifactIds?: number[];
+  /** A path the API lives under, as on GitHub Enterprise Server's /api/v3. */
+  prefix?: string;
 }) {
+  const prefix = options.prefix ?? "";
   const requests: Recorded[] = [];
   const artifacts = new Map(options.runs.flatMap((workflowRun) => workflowRun.artifacts.map((artifact) => [artifact.id, artifact] as const)));
   const server = http.createServer((request, response) => {
     requests.push({ url: request.url ?? "", headers: request.headers });
     const url = new URL(request.url ?? "/", "http://localhost");
+    if (prefix && url.pathname.startsWith(`${prefix}/`)) {
+      url.pathname = url.pathname.slice(prefix.length);
+    } else if (prefix && !url.pathname.startsWith("/blob/")) {
+      response.writeHead(404).end();
+      return;
+    }
     const json = (body: unknown) => {
       response.writeHead(200, { "content-type": "application/json" });
       response.end(JSON.stringify(body));
@@ -94,7 +103,7 @@ async function fakeGitHub(options: {
           id: artifact.id,
           name: artifact.name,
           expired: false,
-          archive_download_url: `${base}/repos/owner/name/actions/artifacts/${artifact.id}/zip`,
+          archive_download_url: `${base}${prefix}/repos/owner/name/actions/artifacts/${artifact.id}/zip`,
         })),
       });
     } else if ((match = /^\/repos\/owner\/name\/actions\/artifacts\/(\d+)\/zip$/.exec(url.pathname))) {
@@ -215,6 +224,49 @@ describe("fetch-test-results", () => {
     expect(exitCode, output).toBe(0);
     expect(importedFiles(placeholder.root, "github")).toEqual(["linux-1.jsonl", "linux-2.jsonl", "windows-1.jsonl", "windows-2.jsonl"]);
     expect(github.requests.some((request) => request.url.includes(`head_sha=${placeholder.commit}`))).toBe(true);
+  });
+
+  it("imports only the artifacts whose names match, never downloading the others [TEST-265]", async () => {
+    const { root, commit } = await gitRepository({});
+    const github = await fakeGitHub({
+      runs: [{
+        id: 1,
+        headSha: commit,
+        artifacts: [
+          { id: 11, name: "test-events-Linux", files: [{ name: "linux.jsonl", content: runFile("linux", "TEST-001", "linux") }] },
+          { id: 12, name: "test-events-Windows", files: [{ name: "windows.jsonl", content: runFile("windows", "TEST-001", "windows") }] },
+          { id: 13, name: "coverage", files: [{ name: "coverage.jsonl", content: runFile("coverage") }] },
+          { id: 14, name: "test-eventsextra", files: [{ name: "extra.jsonl", content: runFile("extra") }] },
+        ],
+      }],
+    });
+    await writeFile(path.join(root, CONFIG_FILE_NAME), JSON.stringify({ testResults: { sources: [gitHubSource(github.base)] } }), "utf8");
+
+    const { exitCode, output } = await run(root, { PF_TEST_TOKEN: TOKEN });
+    expect(exitCode, output).toBe(0);
+    expect(importedFiles(root, "github")).toEqual(["linux.jsonl", "windows.jsonl"]);
+    const downloads = github.requests.map((request) => request.url).filter((url) => url.endsWith("/zip"));
+    expect(downloads.map((url) => /artifacts\/(\d+)\/zip$/.exec(url)?.[1])).toEqual(["11", "12"]);
+  });
+
+  it("sends every request to the API address the source names, such as a GitHub Enterprise Server [TEST-266]", async () => {
+    const { root, commit } = await gitRepository({});
+    const github = await fakeGitHub({
+      prefix: "/api/v3",
+      runs: [{ id: 1, headSha: commit, artifacts: [{ id: 11, name: "test-events", files: [{ name: "run.jsonl", content: runFile("run") }] }] }],
+    });
+    const apiUrl = `${github.base}/api/v3/`;
+    await writeFile(path.join(root, CONFIG_FILE_NAME), JSON.stringify({ testResults: { sources: [gitHubSource(apiUrl)] } }), "utf8");
+
+    const { exitCode, output } = await run(root, { PF_TEST_TOKEN: TOKEN });
+    expect(exitCode, output).toBe(0);
+    expect(importedFiles(root, "github")).toEqual(["run.jsonl"]);
+    // Listing runs, listing artifacts and downloading all went to the configured address, under its path.
+    const urls = github.requests.map((request) => request.url);
+    expect(urls.filter((url) => !url.startsWith("/blob/")).every((url) => url.startsWith("/api/v3/repos/owner/name/actions/"))).toBe(true);
+    expect(urls.some((url) => url.includes("/workflows/ci.yml/runs"))).toBe(true);
+    expect(urls.some((url) => url.endsWith("/runs/1/artifacts?per_page=100"))).toBe(true);
+    expect(urls.some((url) => url.endsWith("/artifacts/11/zip"))).toBe(true);
   });
 
   it("imports nothing and says so when the workflow has no runs for the current commit [TEST-243]", async () => {

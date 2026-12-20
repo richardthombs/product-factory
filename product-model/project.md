@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 96
 - Acceptance Criteria: 256
 - Tests: 292
-- Projected from events: 1041
-- Last event: EVT-20261220-0188 @ 2026-12-20T11:17:20.211Z
+- Projected from events: 1042
+- Last event: EVT-20261220-0189 @ 2026-12-20T11:18:36.628Z
 
 # Capabilities
 
@@ -683,9 +683,11 @@ Requirements:
     - **AC-217**: Given the review UI is open, when fetch-test-results imports one or more runs, then the UI shows their results within two seconds without a page reload. `TEST-246`.
     - **AC-218**: Given fetch-test-results imports no new runs, when it finishes, then it publishes no notification. `TEST-247`.
 
-### FEAT-038 — Import test results from GitHub Actions
+### FEAT-038 — Import test results from GitHub Actions (implemented)
 
 Lets fetch-test-results import the test results kept by GitHub Actions workflow runs, through a github-actions test result source that follows the rules every CI source follows.
+Status reason: The github-actions source, its artifact matching and API address are implemented and tested.
+
 
 Requirements:
 
