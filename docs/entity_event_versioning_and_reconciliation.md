@@ -143,6 +143,7 @@ An acceptance-criterion revision should increment when:
 A capability revision should increment when:
 
 - `CapabilityAdded`
+- `CapabilityChanged`
 - `CapabilityStatusChanged`
 - `FeatureAdded` under that capability
 - `FeatureMovedToCapability` into or out of that capability

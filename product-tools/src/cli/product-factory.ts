@@ -16,6 +16,8 @@ const SUB_COMMANDS: Record<string, () => Promise<CommandModule>> = {
   "create-requirement": () => import("./create-requirement.js"),
   "create-acceptance-criterion": () => import("./create-acceptance-criterion.js"),
   "create-test": () => import("./create-test.js"),
+  "change-product": () => import("./change-product.js"),
+  "change-capability": () => import("./change-capability.js"),
   "change-feature": () => import("./change-feature.js"),
   "change-requirement": () => import("./change-requirement.js"),
   "change-acceptance-criterion": () => import("./change-acceptance-criterion.js"),

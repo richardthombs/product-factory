@@ -162,8 +162,32 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
         );
       }
 
-      feature.description = event.payload.description;
+      feature.name = event.payload.name ?? feature.name;
+      feature.description = event.payload.description ?? feature.description;
       touchEntity(state.entityRevisions, "feature", feature.id, event.id);
+      break;
+    }
+    case "ProductChanged": {
+      const product = state.product;
+      if (!product || product.id !== event.payload.product_id) {
+        throw new Error(`Cannot replay ProductChanged from ${path}: missing product '${event.payload.product_id}'`);
+      }
+      product.name = event.payload.name ?? product.name;
+      product.description = event.payload.description ?? product.description;
+      touchEntity(state.entityRevisions, "product", product.id, event.id);
+      break;
+    }
+    case "CapabilityChanged": {
+      const capability = state.capabilities.get(event.payload.capability_id);
+      if (!capability) {
+        throw new Error(
+          `Cannot replay CapabilityChanged from ${path}: missing capability '${event.payload.capability_id}'`,
+        );
+      }
+
+      capability.name = event.payload.name ?? capability.name;
+      capability.description = event.payload.description ?? capability.description;
+      touchEntity(state.entityRevisions, "capability", capability.id, event.id);
       break;
     }
     case "RequirementChanged": {

@@ -3,6 +3,7 @@ import type {
   BranchDeltaAcceptanceCriterionContext,
   BranchDeltaCapabilityContext,
   BranchDeltaFeatureContext,
+  BranchDeltaProductContext,
   BranchDeltaReport,
   BranchDeltaRequirementContext,
 } from "./types.js";
@@ -27,9 +28,13 @@ export function renderBranchDeltaDocument(report: BranchDeltaReport): string {
     "",
   ];
 
-  if (report.contextual_changes.capabilities.length === 0) {
+  if (report.contextual_changes.capabilities.length === 0 && !report.contextual_changes.product) {
     lines.push("- No changed product entities.");
     return `${lines.join("\n")}\n`;
+  }
+
+  if (report.contextual_changes.product) {
+    lines.push(...renderProduct(report.contextual_changes.product));
   }
 
   for (const capability of report.contextual_changes.capabilities) {
@@ -37,6 +42,17 @@ export function renderBranchDeltaDocument(report: BranchDeltaReport): string {
   }
 
   return `${lines.join("\n")}\n`;
+}
+
+function renderProduct(product: BranchDeltaProductContext): string[] {
+  const notes = normalizeChangeNotes(product.change_notes);
+  return [
+    `## ${product.product_id} — ${product.product_name}${formatNotes(notes.labels)}`,
+    "",
+    product.description,
+    ...(notes.details.length > 0 ? [`Change details: ${notes.details.join("; ")}`, ""] : []),
+    "",
+  ];
 }
 
 function renderCapability(capability: BranchDeltaCapabilityContext): string[] {
@@ -122,6 +138,12 @@ function normalizeChangeNotes(notes: string[]): { labels: string[]; details: str
   for (const note of notes) {
     if (note === "added" || note === "changed") {
       labels.push(note);
+      continue;
+    }
+
+    if (note.startsWith("name changed to ") || note === "description changed") {
+      labels.push("changed");
+      details.push(note);
       continue;
     }
 

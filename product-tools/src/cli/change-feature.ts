@@ -7,7 +7,8 @@ import { changeFeature } from "../commands/changeFeature.js";
 async function main(args: ParsedArgs): Promise<void> {
   const result = await changeFeature({
     featureId: requiredArg(args, "feature"),
-    description: requiredArg(args, "description"),
+    name: singleArg(args, "name"),
+    description: singleArg(args, "description"),
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
     changeProposalId: singleArg(args, "change-proposal-id"),
@@ -24,10 +25,11 @@ async function main(args: ParsedArgs): Promise<void> {
 
 export const command = defineCommand({
   name: "change-feature",
-  summary: "Change a feature's description.",
+  summary: "Change a feature's name, its description, or both.",
   options: [
     { name: "feature", value: "ID", description: "The feature to change, such as FEAT-001.", required: true },
-    { name: "description", value: "TEXT", description: "The new description.", required: true },
+    { name: "name", value: "TEXT", description: "The new name. Leave out to keep the current one." },
+    { name: "description", value: "TEXT", description: "The new description. Leave out to keep the current one." },
     ...EVENT_WRITER_OPTIONS,
   ],
   run: main,

@@ -260,7 +260,10 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return entityId === event.payload.acceptance_criterion_id
         ? ["Acceptance criterion added", event.payload.text]
         : [`Acceptance criterion ${event.payload.acceptance_criterion_id} added`, event.payload.text];
+    case "ProductChanged":
+    case "CapabilityChanged":
     case "FeatureChanged":
+      return describeNameAndDescription(event.payload.name, event.payload.description);
     case "RequirementChanged":
       return ["Description changed", event.payload.description];
     case "AcceptanceCriterionChanged":
@@ -301,6 +304,13 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return ["Excluded platforms changed", exclusionText];
     }
   }
+}
+
+function describeNameAndDescription(name: string | undefined, description: string | undefined): [string, string | null] {
+  if (name !== undefined && description !== undefined) {
+    return ["Name and description changed", `${name}: ${description}`];
+  }
+  return name !== undefined ? ["Name changed", name] : ["Description changed", description ?? null];
 }
 
 function required<T>(value: T | undefined, label: string, id: string): T {

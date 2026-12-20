@@ -43,6 +43,7 @@ branch_only_event_count: number
 events_root: string
 
 summary:
+  product_changed: number
   capabilities_added: number
   capabilities_changed: number
   capabilities_status_changed: number
@@ -78,16 +79,28 @@ branch_only_events:
       test_ids: [string]
 
 changed_entities:
+  product:
+    changed:
+      - product_id: string
+        name: string         # only when the change gave a new name
+        description: string  # only when the change gave a new description
   capabilities:
     added:
       - capability_id: string
+    changed:
+      - capability_id: string
+        name: string         # only when given
+        description: string  # only when given
     status_changed:
       - capability_id: string
         status: string
   features:
     added:
       - feature_id: string
-    changed: []
+    changed:
+      - feature_id: string
+        name: string         # only when given
+        description: string  # only when given
     moved:
       - feature_id: string
         from_capability_id: string
@@ -149,6 +162,7 @@ Example:
 
 ```yaml
 summary:
+  product_changed: 0
   capabilities_added: 0
   capabilities_changed: 0
   capabilities_status_changed: 1
@@ -182,7 +196,7 @@ Examples:
 Suggested mapping:
 
 - `CapabilityAdded`, `FeatureAdded`, `RequirementAdded`, `AcceptanceCriterionAdded`, `TestCreated` -> `extend` or `verify`
-- `RequirementChanged`, `AcceptanceCriterionChanged` -> `refine`
+- `ProductChanged`, `CapabilityChanged`, `FeatureChanged`, `RequirementChanged`, `AcceptanceCriterionChanged`, `TestChanged` -> `refine`
 - `FeatureMovedToCapability`, `RequirementMovedToFeature` -> `reshape`
 - `FeatureDeprecated` -> `deprecate`
 - `FeatureStatusChanged`, `CapabilityStatusChanged` -> `readiness`

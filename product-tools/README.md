@@ -150,20 +150,23 @@ npm run create-acceptance-criterion -- \
 
 It verifies the requirement exists and has no criterion with the same text, allocates the next `AC-*` id, writes one `AcceptanceCriterionAdded` event recording the requirement's current revision (so `reconcile-events` reports it as stale if the requirement changes on the base branch first), and rebuilds `product-model/`.
 
-To change an existing feature description:
+To change the name, the description or both of the product, a capability or a feature:
 
 ```bash
+npm run change-product -- --description "Event-sourced product knowledge system."
+npm run change-capability -- --capability CAP-001 --name "Specify product behaviour"
 npm run change-feature -- \
   --feature FEAT-001 \
   --description "Reports the net product delta between a working branch and a base branch."
 ```
 
-What the helper does:
+What the helpers do:
 
-- verifies the feature exists
-- allocates the next `EVT-*` id
-- writes a `FeatureChanged` event
-- rebuilds `product-model/`
+- verify the product, capability or feature exists
+- record only the values given that differ from the current ones, and stop, saying nothing would change, if none does
+- allocate the next `EVT-*` id
+- write a `ProductChanged`, `CapabilityChanged` or `FeatureChanged` event
+- rebuild `product-model/`
 
 To change an existing requirement description:
 
@@ -340,6 +343,8 @@ Implemented event types:
 - `CapabilityStatusChanged`
 - `TestCreated`
 - `TestChanged`
+- `ProductChanged`
+- `CapabilityChanged`
 
 Implemented checks:
 

@@ -75,6 +75,7 @@ describe("branchDelta", () => {
       current_event_count: 2,
       branch_only_event_count: 1,
       summary: {
+        product_changed: 0,
         capabilities_added: 1,
         capabilities_changed: 0,
         capabilities_status_changed: 0,
@@ -108,6 +109,7 @@ describe("branchDelta", () => {
         },
       ],
       changed_entities: {
+        product: { changed: [] },
         capabilities: {
           added: [{ capability_id: "CAP-001" }],
           changed: [],
@@ -142,6 +144,7 @@ describe("branchDelta", () => {
         test_ids: [],
       },
       contextual_changes: {
+        product: null,
         capabilities: [
           {
             capability_id: "CAP-001",
@@ -281,6 +284,7 @@ describe("branchDelta", () => {
     });
 
     expect(report.summary).toEqual({
+      product_changed: 0,
       capabilities_added: 1,
       capabilities_changed: 0,
       capabilities_status_changed: 0,
@@ -298,6 +302,7 @@ describe("branchDelta", () => {
       tests_changed: 0,
     });
     expect(report.changed_entities).toEqual({
+      product: { changed: [] },
       capabilities: {
         added: [{ capability_id: "CAP-002" }],
         changed: [],
@@ -440,6 +445,7 @@ describe("branchDelta", () => {
     });
 
     expect(report.summary).toEqual({
+      product_changed: 0,
       capabilities_added: 0,
       capabilities_changed: 0,
       capabilities_status_changed: 0,
@@ -591,6 +597,7 @@ describe("branchDelta", () => {
     });
 
     expect(report.summary).toEqual({
+      product_changed: 0,
       capabilities_added: 2,
       capabilities_changed: 0,
       capabilities_status_changed: 0,

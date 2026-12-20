@@ -457,6 +457,40 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         }
         break;
       }
+      case "ProductChanged": {
+        if (!productCreated) {
+          errors.push({
+            path: loaded.path,
+            message: "ProductChanged requires ProductCreated to exist first",
+          });
+        }
+        if (!entityIds.product.has(loaded.event.payload.product_id)) {
+          errors.push({
+            path: loaded.path,
+            message: `ProductChanged references missing product '${loaded.event.payload.product_id}'`,
+          });
+        } else {
+          recordEventImpact(eventHistory, "product", loaded.event.payload.product_id, loaded.event.id);
+        }
+        break;
+      }
+      case "CapabilityChanged": {
+        if (!productCreated) {
+          errors.push({
+            path: loaded.path,
+            message: "CapabilityChanged requires ProductCreated to exist first",
+          });
+        }
+        if (!entityIds.capability.has(loaded.event.payload.capability_id)) {
+          errors.push({
+            path: loaded.path,
+            message: `CapabilityChanged references missing capability '${loaded.event.payload.capability_id}'`,
+          });
+        } else {
+          recordEventImpact(eventHistory, "capability", loaded.event.payload.capability_id, loaded.event.id);
+        }
+        break;
+      }
       case "CapabilityStatusChanged": {
         if (!productCreated) {
           errors.push({
@@ -655,6 +689,8 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       CapabilityStatusChanged: 0,
       TestCreated: 0,
       TestChanged: 0,
+      ProductChanged: 0,
+      CapabilityChanged: 0,
     },
   );
 }

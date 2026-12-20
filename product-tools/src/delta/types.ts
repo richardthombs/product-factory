@@ -26,6 +26,7 @@ export type BranchDeltaEventReport = {
 };
 
 export type BranchDeltaSummary = {
+  product_changed: number;
   capabilities_added: number;
   capabilities_changed: number;
   capabilities_status_changed: number;
@@ -43,15 +44,24 @@ export type BranchDeltaSummary = {
   tests_changed: number;
 };
 
+/** The values a change gave; a value that was not changed is left out. */
+export type BranchDeltaNewValues = {
+  name?: string;
+  description?: string;
+};
+
 export type BranchDeltaChangedEntities = {
+  product: {
+    changed: Array<{ product_id: string } & BranchDeltaNewValues>;
+  };
   capabilities: {
     added: Array<{ capability_id: string }>;
-    changed: Array<{ capability_id: string }>;
+    changed: Array<{ capability_id: string } & BranchDeltaNewValues>;
     status_changed: Array<{ capability_id: string; status: string }>;
   };
   features: {
     added: Array<{ feature_id: string }>;
-    changed: Array<{ feature_id: string }>;
+    changed: Array<{ feature_id: string } & BranchDeltaNewValues>;
     moved: Array<{ feature_id: string; from_capability_id: string | null; to_capability_id: string }>;
     deprecated: Array<{ feature_id: string; reason: string }>;
     status_changed: Array<{ feature_id: string; status: string }>;
@@ -113,7 +123,16 @@ export type BranchDeltaCapabilityContext = {
   features: BranchDeltaFeatureContext[];
 };
 
+export type BranchDeltaProductContext = {
+  product_id: string;
+  product_name: string;
+  description: string;
+  change_notes: string[];
+};
+
 export type BranchDeltaContext = {
+  /** The product, when the branch changes it; otherwise null. */
+  product: BranchDeltaProductContext | null;
   capabilities: BranchDeltaCapabilityContext[];
 };
 

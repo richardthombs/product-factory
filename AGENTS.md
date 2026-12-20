@@ -257,22 +257,27 @@ Use this when an existing requirement needs another acceptance criterion, for ex
 
 ---
 
-## 6. Change an existing feature description
+## 6. Change the name or description of the product, a capability or a feature
 
 ```bash
+npm run change-product -- --name "Product Factory" --description "Event-sourced product knowledge system."
+npm run change-capability -- --capability CAP-001 --name "Specify product behaviour"
 npm run change-feature -- \
   --feature FEAT-001 \
+  --name "Export requirements" \
   --description "Exports structured requirements as Markdown with preserved headings."
 ```
 
-What it does:
+What they do:
 
-- verifies the feature exists
-- allocates the next `EVT-*` id
-- writes a `FeatureChanged` event
-- rebuilds `product-model/`
+- verify the product, capability or feature exists
+- take `--name`, `--description` or both, and record only the values that differ from the current ones
+- stop, explaining that nothing would change, when neither is given or both match the current values
+- allocate the next `EVT-*` id
+- write a `ProductChanged`, `CapabilityChanged` or `FeatureChanged` event
+- rebuild `product-model/`
 
-Use this when an existing feature description needs to be refined. It changes the description only, not the name.
+Use these when a name or description is wrong or unclear. The ID and history stay the same. A model file's name ends with the entity's name, so renaming a capability or feature also renames its generated file.
 
 ---
 
@@ -472,6 +477,8 @@ Use:
 - `create-feature`
 - `create-requirement`
 - `create-acceptance-criterion`
+- `change-product`
+- `change-capability`
 - `change-feature`
 - `change-requirement`
 - `change-acceptance-criterion`
@@ -560,6 +567,8 @@ The current vertical slice supports:
 - `CapabilityStatusChanged`
 - `TestCreated`
 - `TestChanged`
+- `ProductChanged`
+- `CapabilityChanged`
 
 The current model depth is:
 
@@ -587,7 +596,7 @@ it("replays events in timestamp order regardless of their ids and file names [TE
 
 Older tests created before scenarios had descriptions also record `file_path` and `test_name`. Those fields are kept for history but are no longer checked.
 
-Do not assume rename, deployment, release, or incident events exist unless you add them explicitly. Feature description changes, feature moves, feature deprecation, and capability/feature status changes are in scope.
+Do not assume deployment, release, or incident events exist unless you add them explicitly. Name and description changes to the product, capabilities and features, feature moves, feature deprecation, and capability/feature status changes are in scope.
 
 Any event may also carry optional concurrency metadata, which `reconcile-events` uses to detect stale branch proposals:
 
@@ -624,8 +633,8 @@ Use `create-requirement`.
 ### If asked to add an acceptance criterion to an existing requirement
 Use `create-acceptance-criterion`.
 
-### If asked to refine an existing feature description
-Use `change-feature`.
+### If asked to rename or redescribe the product, a capability or a feature
+Use `change-product`, `change-capability` or `change-feature`.
 
 ### If asked to refine an existing requirement
 Use `change-requirement`.

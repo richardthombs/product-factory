@@ -11,6 +11,7 @@ import type {
   BranchDeltaEntityRefs,
   BranchDeltaFeatureContext,
   BranchDeltaImpactedEntities,
+  BranchDeltaNewValues,
   BranchDeltaOptions,
   BranchDeltaReport,
   BranchDeltaSummary,
@@ -73,6 +74,9 @@ function buildChangedEntities(
   baseState: ReturnType<typeof replayEvents>,
 ): BranchDeltaChangedEntities {
   const changedEntities: BranchDeltaChangedEntities = {
+    product: {
+      changed: [],
+    },
     capabilities: {
       added: [],
       changed: [],
@@ -135,7 +139,13 @@ function buildChangedEntities(
         changedEntities.acceptance_criteria.added.push({ acceptance_criterion_id: event.payload.acceptance_criterion_id });
         break;
       case "FeatureChanged":
-        changedEntities.features.changed.push({ feature_id: event.payload.feature_id });
+        changedEntities.features.changed.push({ feature_id: event.payload.feature_id, ...newValues(event.payload) });
+        break;
+      case "ProductChanged":
+        changedEntities.product.changed.push({ product_id: event.payload.product_id, ...newValues(event.payload) });
+        break;
+      case "CapabilityChanged":
+        changedEntities.capabilities.changed.push({ capability_id: event.payload.capability_id, ...newValues(event.payload) });
         break;
       case "RequirementChanged":
         changedEntities.requirements.changed.push({ requirement_id: event.payload.requirement_id });
@@ -184,6 +194,9 @@ function buildChangedEntities(
 
   const addedCapabilityIds = new Set(changedEntities.capabilities.added.map((item) => item.capability_id));
   changedEntities.capabilities.status_changed = changedEntities.capabilities.status_changed.filter(
+    (item) => !addedCapabilityIds.has(item.capability_id),
+  );
+  changedEntities.capabilities.changed = changedEntities.capabilities.changed.filter(
     (item) => !addedCapabilityIds.has(item.capability_id),
   );
 
@@ -438,6 +451,7 @@ function buildContextualChanges(
     if (changedEntities.capabilities.added.some((item) => item.capability_id === capabilityId)) {
       notes.push("added");
     }
+    notes.push(...newValueNotes(changedEntities.capabilities.changed.filter((item) => item.capability_id === capabilityId)));
     const capabilityStatus = capabilityStatusById.get(capabilityId);
     if (capabilityStatus) {
       notes.push(`status -> ${capabilityStatus.status}`);
@@ -470,6 +484,7 @@ function buildContextualChanges(
     if (changedEntities.features.added.some((item) => item.feature_id === featureId)) {
       notes.push("added");
     }
+    notes.push(...newValueNotes(changedEntities.features.changed.filter((item) => item.feature_id === featureId)));
     const move = featureMoveById.get(featureId);
     if (move) {
       notes.push(`moved from ${move.from_capability_id ?? "unknown"} to ${move.to_capability_id}`);
@@ -612,11 +627,39 @@ function buildContextualChanges(
     }))
     .sort((a, b) => a.capability_id.localeCompare(b.capability_id));
 
-  return { capabilities };
+  const productNotes = newValueNotes(changedEntities.product.changed);
+  const product = productNotes.length > 0 && state.product
+    ? { product_id: state.product.id, product_name: state.product.name, description: state.product.description, change_notes: productNotes }
+    : null;
+
+  return { product, capabilities };
+}
+
+/** The name and description a change event gave, leaving out any it did not change. */
+function newValues(payload: { name?: string; description?: string }): BranchDeltaNewValues {
+  return {
+    ...(payload.name !== undefined ? { name: payload.name } : {}),
+    ...(payload.description !== undefined ? { description: payload.description } : {}),
+  };
+}
+
+/** Change notes for a name or description change, for example: name changed to "New name". */
+function newValueNotes(changes: BranchDeltaNewValues[]): string[] {
+  if (changes.length === 0) {
+    return [];
+  }
+  const name = [...changes].reverse().find((change) => change.name !== undefined)?.name;
+  const descriptionChanged = changes.some((change) => change.description !== undefined);
+  return [
+    "changed",
+    ...(name !== undefined ? [`name changed to "${name}"`] : []),
+    ...(descriptionChanged ? ["description changed"] : []),
+  ];
 }
 
 function summarizeChangedEntities(changedEntities: BranchDeltaChangedEntities): BranchDeltaSummary {
   return {
+    product_changed: changedEntities.product.changed.length,
     capabilities_added: changedEntities.capabilities.added.length,
     capabilities_changed: changedEntities.capabilities.changed.length,
     capabilities_status_changed: changedEntities.capabilities.status_changed.length,
@@ -657,6 +700,8 @@ function inferChangeCategories(
       case "AcceptanceCriterionAdded":
         categories.add("extend");
         break;
+      case "ProductChanged":
+      case "CapabilityChanged":
       case "FeatureChanged":
       case "RequirementChanged":
       case "AcceptanceCriterionChanged":
@@ -683,7 +728,9 @@ function inferChangeCategories(
   }
 
   if (
-    changedEntities.features.changed.length > 0
+    changedEntities.product.changed.length > 0
+    || changedEntities.capabilities.changed.length > 0
+    || changedEntities.features.changed.length > 0
     || changedEntities.requirements.changed.length > 0
     || changedEntities.acceptance_criteria.changed.length > 0
     || changedEntities.tests.changed.length > 0
@@ -709,8 +756,10 @@ function inferChangeCategories(
 function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["events"][number]["event"]): BranchDeltaEntityRefs {
   switch (event.type) {
     case "ProductCreated":
+    case "ProductChanged":
       return emptyEntityRefs();
     case "CapabilityAdded":
+    case "CapabilityChanged":
     case "CapabilityStatusChanged":
       return {
         ...emptyEntityRefs(),

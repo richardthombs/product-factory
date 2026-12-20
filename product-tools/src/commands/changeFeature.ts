@@ -1,21 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { mkdir, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
-import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
-import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
-import { notifyEventsAppended } from "../notifications/publish.js";
+import { DEFAULT_MODEL_ROOT } from "../projection/projectModel.js";
 import { nextEventId } from "../util/ids.js";
-import { slugify } from "../util/slug.js";
 import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
-import type { ProductEvent } from "../schemas/events.js";
+import { EVENT_FORMAT_VERSION, type ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
-import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
+import { appendEvent, changedNameAndDescription, eventSource, type NewNameAndDescription } from "./nameAndDescription.js";
 
-export type ChangeFeatureOptions = {
-  featureId: string;
-  description: string;
+type EventWriterOptions = {
   actorId?: string;
   actorType?: "agent" | "human" | "system";
   changeProposalId?: string;
@@ -25,81 +18,50 @@ export type ChangeFeatureOptions = {
   occurredAt?: string;
 };
 
+async function currentState(eventsRoot: string) {
+  const validation = await validateEvents(eventsRoot);
+  if (validation.errors.length > 0) {
+    const details = validation.errors.map((error) => `- ${error.path}: ${error.message}`).join("\n");
+    throw new Error(`Cannot change feature because the current event stream is invalid:\n${details}`);
+  }
+  return { validation, state: replayEvents(validation.events) };
+}
+
+export type ChangeFeatureOptions = NewNameAndDescription & EventWriterOptions & {
+  featureId: string;
+};
+
 export type ChangeFeatureResult = {
   featureId: string;
   eventId: string;
   file: string;
 };
 
+/** Changes a feature's name, its description, or both, keeping its ID and history. */
 export async function changeFeature(options: ChangeFeatureOptions): Promise<ChangeFeatureResult> {
   const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
   const modelRoot = options.modelRoot ?? DEFAULT_MODEL_ROOT;
-  const actorType = options.actorType ?? "agent";
-  const actorId = options.actorId ?? "feature_specifier";
-  const validation = await validateEvents(eventsRoot);
-
-  if (validation.errors.length > 0) {
-    const details = validation.errors.map((error) => `- ${error.path}: ${error.message}`).join("\n");
-    throw new Error(`Cannot change feature because the current event stream is invalid:\n${details}`);
-  }
-
-  const state = replayEvents(validation.events);
+  const { validation, state } = await currentState(eventsRoot);
   const feature = state.features.get(options.featureId);
   if (!feature) {
     throw new Error(`Feature '${options.featureId}' does not exist`);
   }
+  const changed = changedNameAndDescription(feature, options, feature.id);
 
   const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
-
-  const source = buildSource(options.changeProposalId, options.conversationId);
-  const metadata = buildConcurrencyMetadata([
-    currentEntityPrecondition(state, "feature", feature.id),
-  ]);
+  const source = eventSource(options.changeProposalId, options.conversationId);
+  const metadata = buildConcurrencyMetadata([currentEntityPrecondition(state, "feature", feature.id)]);
   const event: ProductEvent = {
     format_version: EVENT_FORMAT_VERSION,
     id: nextEventId(validation.events, occurredAt),
     type: "FeatureChanged",
     occurred_at: occurredAt,
-    actor: { type: actorType, id: actorId },
+    actor: { type: options.actorType ?? "agent", id: options.actorId ?? "feature_specifier" },
     ...(source ? { source } : {}),
     ...(metadata ? { metadata } : {}),
-    payload: {
-      feature_id: feature.id,
-      description: options.description,
-    },
+    payload: { feature_id: feature.id, ...changed },
   };
 
-  const file = buildEventFilePath(eventsRoot, event);
-
-  try {
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, YAML.stringify(event), { encoding: "utf8", flag: "wx" });
-    await projectModel(eventsRoot, modelRoot);
-    await notifyEventsAppended(eventsRoot, [event.id]);
-
-    return {
-      featureId: feature.id,
-      eventId: event.id,
-      file,
-    };
-  } catch (error) {
-    await rm(file, { force: true });
-    await projectModel(eventsRoot, modelRoot).catch(() => undefined);
-    throw error;
-  }
-}
-
-function buildSource(changeProposalId?: string, conversationId?: string) {
-  const source = {
-    ...(changeProposalId ? { change_proposal_id: changeProposalId } : {}),
-    ...(conversationId ? { conversation_id: conversationId } : {}),
-  };
-
-  return Object.keys(source).length > 0 ? source : undefined;
-}
-
-function buildEventFilePath(eventsRoot: string, event: ProductEvent): string {
-  const [year, month, day] = event.occurred_at.slice(0, 10).split("-");
-  const typeSlug = slugify(event.type.replace(/([a-z0-9])([A-Z])/g, "$1-$2"));
-  return path.join(eventsRoot, year, month, day, `${event.id}-${typeSlug}.yaml`);
+  const file = await appendEvent(eventsRoot, modelRoot, event);
+  return { featureId: feature.id, eventId: event.id, file };
 }

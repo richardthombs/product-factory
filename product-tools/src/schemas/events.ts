@@ -111,12 +111,38 @@ export const acceptanceCriterionAddedPayloadSchema = z
   })
   .strict();
 
+export const productChangedPayloadSchema = z
+  .object({
+    product_id: productIdSchema,
+    name: z.string().min(1).optional(),
+    description: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine((value) => value.name !== undefined || value.description !== undefined, {
+    message: "a ProductChanged event must change the name, the description or both",
+  });
+
+export const capabilityChangedPayloadSchema = z
+  .object({
+    capability_id: capabilityIdSchema,
+    name: z.string().min(1).optional(),
+    description: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine((value) => value.name !== undefined || value.description !== undefined, {
+    message: "a CapabilityChanged event must change the name, the description or both",
+  });
+
 export const featureChangedPayloadSchema = z
   .object({
     feature_id: featureIdSchema,
-    description: z.string().min(1),
+    name: z.string().min(1).optional(),
+    description: z.string().min(1).optional(),
   })
-  .strict();
+  .strict()
+  .refine((value) => value.name !== undefined || value.description !== undefined, {
+    message: "a FeatureChanged event must change the name, the description or both",
+  });
 
 export const requirementChangedPayloadSchema = z
   .object({
@@ -244,6 +270,8 @@ export const EVENT_TYPES = [
   "CapabilityStatusChanged",
   "TestCreated",
   "TestChanged",
+  "ProductChanged",
+  "CapabilityChanged",
 ] as const;
 
 const baseEventSchema = z
@@ -319,6 +347,14 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("TestChanged"),
     payload: testChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("ProductChanged"),
+    payload: productChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("CapabilityChanged"),
+    payload: capabilityChangedPayloadSchema,
   }),
 ]);
 

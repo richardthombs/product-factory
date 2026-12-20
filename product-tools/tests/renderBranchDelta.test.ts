@@ -13,6 +13,7 @@ describe("renderBranchDeltaDocument", () => {
       current_event_count: 15,
       branch_only_event_count: 5,
       summary: {
+        product_changed: 0,
         capabilities_added: 0,
         capabilities_changed: 0,
         capabilities_status_changed: 1,
@@ -31,6 +32,7 @@ describe("renderBranchDeltaDocument", () => {
       change_categories: ["refine", "reshape", "deprecate", "readiness"],
       branch_only_events: [],
       changed_entities: {
+        product: { changed: [] },
         capabilities: {
           added: [],
           changed: [],
@@ -65,6 +67,7 @@ describe("renderBranchDeltaDocument", () => {
         test_ids: [],
       },
       contextual_changes: {
+        product: null,
         capabilities: [
           {
             capability_id: "CAP-002",
@@ -124,6 +127,7 @@ describe("renderBranchDeltaDocument", () => {
       current_event_count: 14,
       branch_only_event_count: 4,
       summary: {
+        product_changed: 0,
         capabilities_added: 0,
         capabilities_changed: 0,
         capabilities_status_changed: 0,
@@ -142,6 +146,7 @@ describe("renderBranchDeltaDocument", () => {
       change_categories: ["extend"],
       branch_only_events: [],
       changed_entities: {
+        product: { changed: [] },
         capabilities: {
           added: [],
           changed: [],
@@ -175,6 +180,7 @@ describe("renderBranchDeltaDocument", () => {
         test_ids: [],
       },
       contextual_changes: {
+        product: null,
         capabilities: [
           {
             capability_id: "CAP-001",

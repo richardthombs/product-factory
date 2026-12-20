@@ -3,8 +3,10 @@ import os from "node:os";
 import path from "node:path";
 import YAML from "yaml";
 import { changeAcceptanceCriterion } from "../../src/commands/changeAcceptanceCriterion.js";
+import { changeCapability } from "../../src/commands/changeCapability.js";
 import { changeFeature } from "../../src/commands/changeFeature.js";
 import { changeRequirement } from "../../src/commands/changeRequirement.js";
+import { changeProduct } from "../../src/commands/changeProduct.js";
 import { changeTest } from "../../src/commands/changeTest.js";
 import { createCapability } from "../../src/commands/createCapability.js";
 import { createFeature } from "../../src/commands/createFeature.js";
@@ -27,6 +29,8 @@ export type SampleEventStore = {
 /** Text of the entities in the sample store, for assertions. */
 export const SAMPLE = {
   productName: "Sample Product",
+  productDescription: "A product used as test data, whose description has changed.",
+  capability2Description: "Shipping finished work.",
   capability1: "Plan work",
   capability2: "Ship work",
   feature1: "Write plans",
@@ -60,6 +64,7 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  * - EVT-0023 TestCreated TEST-001 for AC-001 (scenario); EVT-0024 TestChanged TEST-001
  * - EVT-0025 TestCreated TEST-002 for AC-002 (written before scenarios had descriptions)
  * - EVT-0026 RequirementMovedToFeature REQ-003, with AC-004, from FEAT-001 to FEAT-002
+ * - EVT-0027 ProductChanged PROD-001; EVT-0028 CapabilityChanged CAP-002 (descriptions only)
  *
  * The product model is projected into modelRoot.
  */
@@ -131,6 +136,8 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
     "utf8",
   );
   await moveRequirement({ requirementId: "REQ-003", featureId: "FEAT-002", occurredAt: at(17), ...common });
+  await changeProduct({ description: SAMPLE.productDescription, occurredAt: at(18), ...common });
+  await changeCapability({ capabilityId: "CAP-002", description: SAMPLE.capability2Description, occurredAt: at(19), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -138,12 +145,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 26,
+  eventCount: 28,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 2,
-  lastEventId: "EVT-20260601-0026",
-  lastOccurredAt: at(17),
+  lastEventId: "EVT-20260601-0028",
+  lastOccurredAt: at(19),
 } as const;

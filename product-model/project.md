@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 105
 - Acceptance Criteria: 286
 - Tests: 322
-- Projected from events: 1133
-- Last event: EVT-20261220-0280 @ 2026-12-20T18:35:50.063Z
+- Projected from events: 1135
+- Last event: EVT-20261220-0282 @ 2026-12-20T18:50:45.692Z
 
 # Capabilities
 
@@ -131,10 +131,10 @@ Requirements:
     - **AC-129**: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written. `TEST-122`.
     - **AC-130**: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported. `TEST-123`.
 
-### FEAT-014 — Change existing feature descriptions (in_delivery)
+### FEAT-014 — Change existing feature descriptions (implemented)
 
 Updates existing feature descriptions incrementally as the product evolves.
-Status reason: Being built: changing the names and descriptions of the product, capabilities and features.
+Status reason: change-feature now also changes a feature's name, and refuses when nothing would change.
 
 
 Requirements:
@@ -148,10 +148,10 @@ Requirements:
     - **AC-285**: Given a feature, when change-feature is run with --name, then one FeatureChanged event records the new name, and the product model, the review UI and branch-delta show it. `TEST-321`.
     - **AC-286**: Given change-feature is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing. `TEST-322`.
 
-### FEAT-040 — Change the product and capabilities (in_delivery)
+### FEAT-040 — Change the product and capabilities (implemented)
 
 Lets the product's and each capability's name and description be changed after they are recorded, keeping their IDs and history.
-Status reason: Being built: changing the names and descriptions of the product, capabilities and features.
+Status reason: change-product and change-capability change names and descriptions, refuse when nothing would change, and branch-delta lists the new values.
 
 
 Requirements:

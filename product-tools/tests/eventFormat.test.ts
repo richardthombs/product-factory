@@ -72,9 +72,9 @@ describe("event format version", () => {
     "stops every command, and shows the problem in the review UI, when an event has a type this release does not know [TEST-188]",
     async () => {
       const store = await sampleStore();
-      await addEvent(store, "EVT-20260601-0027-feature-renamed.yaml", {
+      await addEvent(store, "EVT-20260601-0029-feature-renamed.yaml", {
         format_version: 1,
-        id: "EVT-20260601-0027",
+        id: "EVT-20260601-0029",
         type: "FeatureRenamed",
         ...later,
         payload: { feature_id: "FEAT-001", name: "Renamed" },
@@ -108,9 +108,9 @@ describe("event format version", () => {
     "stops validate-events, naming the event and both versions, when an event has a newer format version [TEST-189]",
     async () => {
       const store = await sampleStore();
-      await addEvent(store, "EVT-20260601-0027-capability-added.yaml", {
+      await addEvent(store, "EVT-20260601-0029-capability-added.yaml", {
         format_version: EVENT_FORMAT_VERSION + 1,
-        id: "EVT-20260601-0027",
+        id: "EVT-20260601-0029",
         type: "CapabilityAdded",
         ...later,
         payload: { capability_id: "CAP-003", name: "Later", description: "Added by a newer release." },
@@ -120,7 +120,7 @@ describe("event format version", () => {
       const output = `${run.stdout}\n${run.stderr}`;
 
       expect(run.code, output).not.toBe(0);
-      expect(output).toContain("EVT-20260601-0027");
+      expect(output).toContain("EVT-20260601-0029");
       expect(output).toContain(`uses event format version ${EVENT_FORMAT_VERSION + 1}`);
       expect(output).toContain(`supports event format versions up to ${EVENT_FORMAT_VERSION}`);
       expect(output).toContain("Upgrade Product Factory");

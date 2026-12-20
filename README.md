@@ -134,7 +134,9 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 
 | Command | What it does |
 | --- | --- |
-| `npm run change-feature` | Change a feature's description |
+| `npm run change-product` | Change the product's name, description or both |
+| `npm run change-capability` | Change a capability's name, description or both |
+| `npm run change-feature` | Change a feature's name, description or both |
 | `npm run change-requirement` | Change a requirement's description |
 | `npm run change-acceptance-criterion` | Change an acceptance criterion's text |
 | `npm run change-test` | Change a test scenario's description |
