@@ -3,6 +3,8 @@
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-048
 description: On macOS and Linux, leave a socket file at a repository's channel address with nothing listening, then start a hub; it removes the stale file, listens, and a subscriber receives notifications through it.
+excluded_platforms:
+  - windows
 id: TEST-207
-last_event_id: EVT-20261219-0609
-revision: 1
+last_event_id: EVT-20261220-0079
+revision: 2

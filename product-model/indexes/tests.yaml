@@ -764,6 +764,8 @@ tests:
     id: TEST-206
   - acceptance_criterion_id: AC-048
     description: On macOS and Linux, leave a socket file at a repository's channel address with nothing listening, then start a hub; it removes the stale file, listens, and a subscriber receives notifications through it.
+    excluded_platforms:
+      - windows
     id: TEST-207
   - acceptance_criterion_id: AC-049
     description: Connect two subscribers to a hub and publish one notification; each subscriber receives it exactly once and the publisher receives nothing back.
