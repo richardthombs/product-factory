@@ -2,7 +2,7 @@
 
 This plan delivers CAP-005 in seven parts (part 3 is split into 3a and 3b), one pull request each. Each part is merged into `main`, with its CI results imported, before the next part starts. The order follows the dependencies: later parts use what earlier parts build.
 
-The specification is in `product-model/`: FEAT-029 to FEAT-034, with 31 requirements, 107 acceptance criteria and 106 test scenarios. TEST-201 to TEST-221 are already built, because they belong to FEAT-018 or REQ-078. That leaves **97 scenarios to build**, including TEST-310, which was added for AC-274 during the review of part 3.
+The specification is in `product-model/`: FEAT-029 to FEAT-034, with 31 requirements, 107 acceptance criteria and 106 test scenarios. TEST-201 to TEST-221 are already built, because they belong to FEAT-018 or REQ-078. That leaves **97 scenarios to build**, including the port-in-use scenario added during the review of part 3.
 
 ## Decisions
 
@@ -62,20 +62,20 @@ This must be in place before any release writes events.
 **Features:** FEAT-029 (REQ-059 to REQ-061), FEAT-032 (REQ-068), and the licence files of REQ-071 (FEAT-033). **Size:** large, so it is delivered in two pull requests:
 
 - **3a:** the build, the single command, the Node check, the reporter export and the licence files. **Scenarios:** TEST-142 to TEST-148, TEST-150, TEST-151, TEST-197.
-- **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, TEST-310.
+- **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, and the port-in-use scenario.
 
 TEST-149 and TEST-185 check the `init` templates, and TEST-141 checks that `--help` lists `init`, so all three are built in part 4.
 
 **Specification changes approved in the review of part 3:**
 - TEST-142: the first line of `--version` is exactly the package version; the second gives the event format version (TEST-197).
 - TEST-177: tests never use port 5180, so it runs the review UI on a free port and checks that `--help` names 5180 as the default.
-- AC-274 and TEST-310 (REQ-068): if the port is in use, `review` stops with a message naming the port and how to choose another.
+- A new criterion and scenario under REQ-068: if the port is in use, `review` stops with a message naming the port and how to choose another. No command can add a criterion to an existing requirement, so they are recorded in part 3b with `create-acceptance-criterion`, which is specified and built first (FEAT-009). An earlier attempt wrote the criterion's event by hand; it was removed before merging, and events are never written by hand.
 
 - **Package metadata.** Set `name` to `@richardthombs/product-factory`, with `bin` (`product-factory`), `exports` (`./vitest`, `./package.json`), `engines` (D3), `files`, `license` and `peerDependencies` (an optional `vitest`). Keep `"private": true` until part 7 (D4). Move React and React DOM to `devDependencies`, since they are only bundled into the UI.
 - **Build (D2).** Add `tsconfig.build.json`, which emits only `src` code to `dist/`, and `npm run build`, which also runs `vite build`. `prepack` runs the build. Schemas and templates are found from the package root instead of paths relative to the source files, so they work from `dist/`.
 - **One command.** Add `product-factory <sub-command>`. Each CLI file exports `main(argv): Promise<number>` instead of running when it is imported. The copied argument parsers become one shared module, and options and exit codes stay the same (AC-149). `--help` lists every sub-command, and `--version` prints the package version and the newest event-format version.
 - **Node check.** The entry point checks `process.versions.node` before loading anything else, so even an old Node prints the supported versions instead of a syntax error (AC-152).
-- **`review` sub-command.** It serves the built files from `dist/review-ui/` with a small static file handler, so Vite is not needed. This repository's `npm run review-ui` keeps Vite for development. AC-172 is checked by recording every request the page makes in a headless browser (D9). A port that is already in use stops the command with a message naming it (AC-274). The UI already loads nothing from other sites.
+- **`review` sub-command.** It serves the built files from `dist/review-ui/` with a small static file handler, so Vite is not needed. This repository's `npm run review-ui` keeps Vite for development. AC-172 is checked by recording every request the page makes in a headless browser (D9). A port that is already in use stops the command with a message naming it (the new criterion under REQ-068). The UI already loads nothing from other sites.
 - **Reporter.** `@richardthombs/product-factory/vitest` exports `ProductTestReporter`, compiled.
 - **Licences.** Add `LICENSE` (GPL-3.0), `COPYING.LESSER` (LGPL-3.0, for the reporter and the modules it imports, D8) and `LICENSE-MIT-0` (templates and schemas), each with SPDX headers in the files it covers.
 - **Tests.** Most tests run `node dist/.../product-factory.js` after one build per test file. One test packs the package with `npm pack` and checks its contents (TEST-149, TEST-150). One test installs the tarball into a temporary repository with a vitest project, which needs the npm registry (TEST-148).

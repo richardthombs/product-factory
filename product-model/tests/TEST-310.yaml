@@ -1,8 +1,0 @@
-# Generated from /product-events.
-# Do not edit directly.
-# To change this file, add or modify product events.
-acceptance_criterion_id: AC-274
-description: Start a server on a free port, then run product-factory review with that port; it exits non-zero with a message naming the port and the --port option, and serves nothing.
-id: TEST-310
-last_event_id: EVT-20261220-0245
-revision: 1

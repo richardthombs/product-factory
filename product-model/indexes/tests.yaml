@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 310
+test_count: 309
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1073,6 +1073,3 @@ tests:
   - acceptance_criterion_id: AC-273
     description: Rebuild the projection for two temporary repositories, one with results from 1 commit and one from 25, counting Git commands; both counts are equal.
     id: TEST-309
-  - acceptance_criterion_id: AC-274
-    description: Start a server on a free port, then run product-factory review with that port; it exits non-zero with a message naming the port and the --port option, and serves nothing.
-    id: TEST-310

@@ -1537,10 +1537,6 @@ capabilities:
                   - TEST-179
                   - TEST-180
                 text: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server.
-              - acceptance_criterion_id: AC-274
-                tests:
-                  - TEST-310
-                text: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another.
             description: The system shall provide product-factory review, which serves the review UI from files built when the package was published, without Vite at runtime.
             requirement_id: REQ-068
         status: defining
@@ -1651,7 +1647,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1098
-  last_event_id: EVT-20261220-0245
-  last_occurred_at: 2026-12-20T17:08:58.428Z
-  test_count: 310
+  event_count: 1096
+  last_event_id: EVT-20261220-0243
+  last_occurred_at: 2026-12-20T17:08:35.328Z
+  test_count: 309

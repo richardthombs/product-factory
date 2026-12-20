@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 39
 - Requirements: 101
-- Acceptance Criteria: 274
-- Tests: 310
-- Projected from events: 1098
-- Last event: EVT-20261220-0245 @ 2026-12-20T17:08:58.428Z
+- Acceptance Criteria: 273
+- Tests: 309
+- Projected from events: 1096
+- Last event: EVT-20261220-0243 @ 2026-12-20T17:08:35.328Z
 
 # Capabilities
 
@@ -876,7 +876,6 @@ Requirements:
   - Acceptance criteria:
     - **AC-171**: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed. `TEST-177`, `TEST-178`.
     - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server. `TEST-179`, `TEST-180`.
-    - **AC-274**: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another. `TEST-310`.
 
 ### FEAT-033 — Release the package (in_delivery)
 

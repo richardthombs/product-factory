@@ -463,7 +463,7 @@ Use:
 - `create-test`
 - `change-test`
 
-Prefer these over manual event authoring.
+Always use these. Never write, edit or delete event files by hand.
 
 ### Step 3: Rebuild
 
@@ -491,23 +491,17 @@ npm test
 
 ---
 
-## When Manual Event Authoring Is Acceptable
+## Never Write Events by Hand
 
-Manual event file creation is acceptable only when:
+Every product event is written by a command. Never create, edit or delete files in `product-events/` by hand, for any reason, including when no command can make the change you need.
 
-- no CLI command exists for the required event type
-- you are extending the event model itself
-- you are adding test fixtures
+If no command can make the change:
 
-If you manually author event files:
+1. stop, and tell the product owner which change is needed and which command is missing
+2. propose specifying the missing command, or the extension to an existing one, through the normal workflow
+3. once it is approved and built, make the change with the command
 
-1. follow the existing event envelope shape, starting with `format_version: 1`, the event format version every command writes
-2. keep one event per file
-3. place files under `/product-events/YYYY/MM/DD/`
-4. use deterministic, reviewable names
-5. give `occurred_at` a UTC timestamp ending in `Z`, no earlier than the latest event that affects the same entities; events are replayed by `occurred_at`, then by event ID with the sequence number compared numerically
-6. run `npm run rebuild`
-7. run `npm test` if tooling changed
+Tests that need event files write them into temporary event stores, never into this repository's `product-events/`.
 
 Do **not** manually edit generated YAML to reflect the change.
 
@@ -518,6 +512,7 @@ Do **not** manually edit generated YAML to reflect the change.
 Do not:
 
 - edit `/product-model` directly to express a product change
+- write, edit or delete files in `/product-events` by hand
 - invent IDs when a command can allocate them
 - create a new capability without checking for an existing suitable one
 - leave the repo in a state where `npm run rebuild` fails
@@ -649,7 +644,7 @@ Use `reconcile-events` relative to the latest base branch (for example `origin/m
 Do not do that. Add or modify events instead.
 
 ### If asked to make a change and no command exists yet
-Add the event(s) manually or extend `product-tools`, then rebuild and test.
+Do not write the event by hand. Tell the product owner which command is missing, and propose specifying and building it.
 
 ---
 
