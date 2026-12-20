@@ -1,0 +1,18 @@
+id: EVT-20261220-0207
+type: RequirementAdded
+occurred_at: 2026-12-20T11:44:28.118Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-034
+        expected_revision: 3
+payload:
+  requirement_id: REQ-098
+  feature_id: FEAT-034
+  description: This repository's .gitattributes shall contain the Product Factory
+    block that init writes, between the same delimiters, with this repository's
+    own rules outside it.

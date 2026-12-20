@@ -1452,6 +1452,37 @@ capabilities:
                 text: Given init without --interactive, when it runs, then it asks nothing and does not wait for input.
             description: With --interactive, init shall ask about each choice that was not given as an option, offering the same choices with the same defaults; without --interactive, init shall ask nothing and never wait for input.
             requirement_id: REQ-096
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-257
+                tests:
+                  - TEST-293
+                text: Given a repository without .gitattributes, when init is run, then .gitattributes is created containing the rules between BEGIN and END delimiter comments that include the rules' version.
+              - acceptance_criterion_id: AC-258
+                tests:
+                  - TEST-294
+                text: Given a .gitattributes with rules of its own, when init is run, then Product Factory's rules are added between the delimiters and the existing content is unchanged.
+              - acceptance_criterion_id: AC-259
+                tests:
+                  - TEST-295
+                text: Given a .gitattributes containing an older version of Product Factory's rules, when init is run, then only the text between the delimiters is replaced.
+              - acceptance_criterion_id: AC-260
+                tests:
+                  - TEST-296
+                text: Given delimiters in .gitattributes that are incomplete or duplicated, when init is run, then .gitattributes is not changed and the problem is explained.
+              - acceptance_criterion_id: AC-261
+                tests:
+                  - TEST-297
+                text: Given text between the delimiters in .gitattributes that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested.
+              - acceptance_criterion_id: AC-262
+                tests:
+                  - TEST-298
+                text: Given a configuration naming other folders for the product events and product model, when init writes the rules, then they name those folders.
+              - acceptance_criterion_id: AC-263
+                tests:
+                  - TEST-299
+                text: Given a clone with core.autocrlf=true and the rules in place, when commands write product events and rebuild the product model and the result is committed and checked out again, then Git gives no line-ending warnings and the files are byte-for-byte as the commands wrote them.
+            description: The system shall add Product Factory's line-ending rules to .gitattributes between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules keep the product events and product model folders, wherever the configuration puts them, with LF line endings on every platform, as the commands write them.
+            requirement_id: REQ-097
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-032
@@ -1560,11 +1591,18 @@ capabilities:
                 text: Given this repository's AGENTS.md, when it is compared with what init writes, then its Product Factory instructions are the ones init writes, between the same delimiters.
             description: This repository shall manage its own product model with the product-factory command built from the same commit, the same way other repositories use the package.
             requirement_id: REQ-073
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-264
+                tests:
+                  - TEST-300
+                text: Given this repository's .gitattributes, when it is compared with what init writes, then its Product Factory rules are the ones init writes, between the same delimiters, and the repository's own rules are outside them.
+            description: This repository's .gitattributes shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own rules outside it.
+            requirement_id: REQ-098
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1042
-  last_event_id: EVT-20261220-0189
-  last_occurred_at: 2026-12-20T11:18:36.628Z
-  test_count: 292
+  event_count: 1062
+  last_event_id: EVT-20261220-0209
+  last_occurred_at: 2026-12-20T11:44:31.085Z
+  test_count: 300

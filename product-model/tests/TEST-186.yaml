@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-176
-description: "After init with --ci github-actions, inspect each file or block it wrote other than the configuration file (the AGENTS.md block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
+description: "After init with --ci github-actions, inspect each file or block it wrote other than the configuration file (the AGENTS.md block, the .gitattributes block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
 id: TEST-186
-last_event_id: EVT-20261220-0152
-revision: 2
+last_event_id: EVT-20261220-0206
+revision: 3

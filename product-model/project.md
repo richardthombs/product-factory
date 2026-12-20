@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 39
-- Requirements: 96
-- Acceptance Criteria: 256
-- Tests: 292
-- Projected from events: 1042
-- Last event: EVT-20261220-0189 @ 2026-12-20T11:18:36.628Z
+- Requirements: 98
+- Acceptance Criteria: 264
+- Tests: 300
+- Projected from events: 1062
+- Last event: EVT-20261220-0209 @ 2026-12-20T11:44:31.085Z
 
 # Capabilities
 
@@ -779,7 +779,7 @@ Requirements:
 
 ### FEAT-031 — Set up an existing repository (defining)
 
-Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
+Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
 Status reason: Specified for packaging Product Factory; not yet reviewed.
 
 
@@ -839,6 +839,16 @@ Requirements:
     - **AC-254**: Given --interactive in a repository without product events, when init runs, then it asks for the product's name and description, the expected platforms, the CI system, with none as the default, and, if a CI system is chosen, whether to fetch its test results, with yes as the default; and the answers have the same effect as the equivalent options. `TEST-289`, `TEST-290`.
     - **AC-255**: Given --interactive together with options, when init runs, then it does not ask about the choices the options already made. `TEST-291`.
     - **AC-256**: Given init without --interactive, when it runs, then it asks nothing and does not wait for input. `TEST-292`.
+
+- **REQ-097**: The system shall add Product Factory's line-ending rules to .gitattributes between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules keep the product events and product model folders, wherever the configuration puts them, with LF line endings on every platform, as the commands write them.
+  - Acceptance criteria:
+    - **AC-257**: Given a repository without .gitattributes, when init is run, then .gitattributes is created containing the rules between BEGIN and END delimiter comments that include the rules' version. `TEST-293`.
+    - **AC-258**: Given a .gitattributes with rules of its own, when init is run, then Product Factory's rules are added between the delimiters and the existing content is unchanged. `TEST-294`.
+    - **AC-259**: Given a .gitattributes containing an older version of Product Factory's rules, when init is run, then only the text between the delimiters is replaced. `TEST-295`.
+    - **AC-260**: Given delimiters in .gitattributes that are incomplete or duplicated, when init is run, then .gitattributes is not changed and the problem is explained. `TEST-296`.
+    - **AC-261**: Given text between the delimiters in .gitattributes that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-297`.
+    - **AC-262**: Given a configuration naming other folders for the product events and product model, when init writes the rules, then they name those folders. `TEST-298`.
+    - **AC-263**: Given a clone with core.autocrlf=true and the rules in place, when commands write product events and rebuild the product model and the result is committed and checked out again, then Git gives no line-ending warnings and the files are byte-for-byte as the commands wrote them. `TEST-299`.
 
 ### FEAT-032 — Serve the review UI from the package (defining)
 
@@ -903,3 +913,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-179**: Given a commit in this repository, when CI validates and rebuilds its product model, then it uses the product-factory command built from that commit. `TEST-190`.
     - **AC-180**: Given this repository's AGENTS.md, when it is compared with what init writes, then its Product Factory instructions are the ones init writes, between the same delimiters. `TEST-191`.
+
+- **REQ-098**: This repository's .gitattributes shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own rules outside it.
+  - Acceptance criteria:
+    - **AC-264**: Given this repository's .gitattributes, when it is compared with what init writes, then its Product Factory rules are the ones init writes, between the same delimiters, and the repository's own rules are outside them. `TEST-300`.

@@ -4,10 +4,11 @@
 capability_id: CAP-005
 description: Makes this repository manage its own product model with the built package, the same way other repositories do.
 id: FEAT-034
-last_event_id: EVT-20261219-0527
+last_event_id: EVT-20261220-0207
 name: Use the packaged tooling in this repository
 requirement_ids:
   - REQ-073
-revision: 3
+  - REQ-098
+revision: 4
 status: defining
 status_reason: Specified for packaging Product Factory; not yet reviewed.

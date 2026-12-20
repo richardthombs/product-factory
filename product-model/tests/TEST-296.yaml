@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-260
+description: Run init with a .gitattributes that has a BEGIN delimiter but no END delimiter, one with two Product Factory blocks, and one whose END delimiter comes before its BEGIN delimiter; .gitattributes is unchanged each time and init exits non-zero explaining the problem.
+id: TEST-296
+last_event_id: EVT-20261220-0202
+revision: 1

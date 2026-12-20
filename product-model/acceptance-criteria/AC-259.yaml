@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-259
+last_event_id: EVT-20261220-0201
+requirement_id: REQ-097
+revision: 2
+tests:
+  - TEST-295
+text: Given a .gitattributes containing an older version of Product Factory's rules, when init is run, then only the text between the delimiters is replaced.

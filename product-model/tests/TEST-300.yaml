@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-264
+description: Generate the .gitattributes block that init would write and compare it with the block in this repository's .gitattributes; the delimiters and the text between them are identical, and the rule for .githooks is outside the block.
+id: TEST-300
+last_event_id: EVT-20261220-0209
+revision: 1

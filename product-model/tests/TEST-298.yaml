@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-262
+description: Run init in a repository whose configuration names other folders for the product events and product model; the rules in the .gitattributes block name those folders and not the default ones.
+id: TEST-298
+last_event_id: EVT-20261220-0204
+revision: 1

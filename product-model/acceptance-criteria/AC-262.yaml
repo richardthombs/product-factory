@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-262
+last_event_id: EVT-20261220-0204
+requirement_id: REQ-097
+revision: 2
+tests:
+  - TEST-298
+text: Given a configuration naming other folders for the product events and product model, when init writes the rules, then they name those folders.

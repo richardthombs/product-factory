@@ -1,0 +1,18 @@
+id: EVT-20261220-0192
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:44:03.636Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-097
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-257
+  requirement_id: REQ-097
+  text: Given a repository without .gitattributes, when init is run, then
+    .gitattributes is created containing the rules between BEGIN and END
+    delimiter comments that include the rules' version.

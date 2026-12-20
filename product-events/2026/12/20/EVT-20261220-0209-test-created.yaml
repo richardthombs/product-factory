@@ -1,0 +1,19 @@
+id: EVT-20261220-0209
+type: TestCreated
+occurred_at: 2026-12-20T11:44:31.085Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-264
+        expected_revision: 1
+payload:
+  test_id: TEST-300
+  acceptance_criterion_id: AC-264
+  description: Generate the .gitattributes block that init would write and compare
+    it with the block in this repository's .gitattributes; the delimiters and
+    the text between them are identical, and the rule for .githooks is outside
+    the block.

@@ -1,0 +1,19 @@
+id: EVT-20261220-0201
+type: TestCreated
+occurred_at: 2026-12-20T11:44:11.481Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-259
+        expected_revision: 1
+payload:
+  test_id: TEST-295
+  acceptance_criterion_id: AC-259
+  description: Run init in a repository whose .gitattributes has rules above and
+    below an older version of the Product Factory block; only the text between
+    the delimiters is replaced with the current version, and the rules around it
+    are byte-for-byte unchanged.

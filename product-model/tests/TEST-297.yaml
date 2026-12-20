@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-261
+description: Edit the rules between the delimiters in .gitattributes by hand and run init; the block is left unchanged and init warns that it was edited, then run init with the explicit replace option; the block is replaced with the current rules.
+id: TEST-297
+last_event_id: EVT-20261220-0203
+revision: 1

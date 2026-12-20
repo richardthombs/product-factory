@@ -1,0 +1,16 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-257
+  - AC-258
+  - AC-259
+  - AC-260
+  - AC-261
+  - AC-262
+  - AC-263
+description: The system shall add Product Factory's line-ending rules to .gitattributes between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules keep the product events and product model folders, wherever the configuration puts them, with LF line endings on every platform, as the commands write them.
+feature_id: FEAT-031
+id: REQ-097
+last_event_id: EVT-20261220-0198
+revision: 8

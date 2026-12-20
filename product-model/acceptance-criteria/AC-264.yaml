@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-264
+last_event_id: EVT-20261220-0209
+requirement_id: REQ-098
+revision: 2
+tests:
+  - TEST-300
+text: Given this repository's .gitattributes, when it is compared with what init writes, then its Product Factory rules are the ones init writes, between the same delimiters, and the repository's own rules are outside them.

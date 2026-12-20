@@ -1,0 +1,18 @@
+id: EVT-20261220-0200
+type: TestCreated
+occurred_at: 2026-12-20T11:44:08.922Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-258
+        expected_revision: 1
+payload:
+  test_id: TEST-294
+  acceptance_criterion_id: AC-258
+  description: Run init in a repository whose .gitattributes has rules of its own
+    and Windows line endings; the rules are added once between the delimiters,
+    and every byte of the original content and its line endings is unchanged.

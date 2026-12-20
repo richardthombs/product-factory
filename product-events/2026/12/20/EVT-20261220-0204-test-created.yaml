@@ -1,0 +1,18 @@
+id: EVT-20261220-0204
+type: TestCreated
+occurred_at: 2026-12-20T11:44:19.438Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-262
+        expected_revision: 1
+payload:
+  test_id: TEST-298
+  acceptance_criterion_id: AC-262
+  description: Run init in a repository whose configuration names other folders
+    for the product events and product model; the rules in the .gitattributes
+    block name those folders and not the default ones.

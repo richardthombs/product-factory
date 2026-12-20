@@ -1,0 +1,19 @@
+id: EVT-20261220-0202
+type: TestCreated
+occurred_at: 2026-12-20T11:44:14.273Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-260
+        expected_revision: 1
+payload:
+  test_id: TEST-296
+  acceptance_criterion_id: AC-260
+  description: Run init with a .gitattributes that has a BEGIN delimiter but no
+    END delimiter, one with two Product Factory blocks, and one whose END
+    delimiter comes before its BEGIN delimiter; .gitattributes is unchanged each
+    time and init exits non-zero explaining the problem.

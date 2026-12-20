@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-257
+last_event_id: EVT-20261220-0199
+requirement_id: REQ-097
+revision: 2
+tests:
+  - TEST-293
+text: Given a repository without .gitattributes, when init is run, then .gitattributes is created containing the rules between BEGIN and END delimiter comments that include the rules' version.

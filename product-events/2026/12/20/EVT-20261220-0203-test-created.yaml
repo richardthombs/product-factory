@@ -1,0 +1,19 @@
+id: EVT-20261220-0203
+type: TestCreated
+occurred_at: 2026-12-20T11:44:16.835Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-261
+        expected_revision: 1
+payload:
+  test_id: TEST-297
+  acceptance_criterion_id: AC-261
+  description: Edit the rules between the delimiters in .gitattributes by hand and
+    run init; the block is left unchanged and init warns that it was edited,
+    then run init with the explicit replace option; the block is replaced with
+    the current rules.

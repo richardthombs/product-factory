@@ -1,0 +1,19 @@
+id: EVT-20261220-0199
+type: TestCreated
+occurred_at: 2026-12-20T11:44:06.231Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-257
+        expected_revision: 1
+payload:
+  test_id: TEST-293
+  acceptance_criterion_id: AC-257
+  description: Run init in a repository without .gitattributes; .gitattributes is
+    created containing a BEGIN delimiter comment that includes the rules'
+    version, rules giving product-events and product-model LF line endings, and
+    an END delimiter comment.

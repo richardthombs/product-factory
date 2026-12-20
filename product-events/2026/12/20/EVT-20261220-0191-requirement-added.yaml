@@ -1,0 +1,20 @@
+id: EVT-20261220-0191
+type: RequirementAdded
+occurred_at: 2026-12-20T11:44:03.636Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-031
+        expected_revision: 12
+payload:
+  requirement_id: REQ-097
+  feature_id: FEAT-031
+  description: The system shall add Product Factory's line-ending rules to
+    .gitattributes between delimiter comments that name the rules' version, so
+    later versions can find and replace exactly that block. The rules keep the
+    product events and product model folders, wherever the configuration puts
+    them, with LF line endings on every platform, as the commands write them.

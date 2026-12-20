@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-260
+last_event_id: EVT-20261220-0202
+requirement_id: REQ-097
+revision: 2
+tests:
+  - TEST-296
+text: Given delimiters in .gitattributes that are incomplete or duplicated, when init is run, then .gitattributes is not changed and the problem is explained.

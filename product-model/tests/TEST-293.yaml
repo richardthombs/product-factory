@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-257
+description: Run init in a repository without .gitattributes; .gitattributes is created containing a BEGIN delimiter comment that includes the rules' version, rules giving product-events and product-model LF line endings, and an END delimiter comment.
+id: TEST-293
+last_event_id: EVT-20261220-0199
+revision: 1

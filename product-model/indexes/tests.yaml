@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 292
+test_count: 300
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -700,7 +700,7 @@ tests:
     description: Inspect the packed package; its license field declares GPL-3.0-or-later, LGPL-3.0-or-later and MIT-0, it includes the full text of each licence, the vitest reporter files state LGPL-3.0-or-later, and the JSON Schemas and templates state MIT-0.
     id: TEST-185
   - acceptance_criterion_id: AC-176
-    description: "After init with --ci github-actions, inspect each file or block it wrote other than the configuration file (the AGENTS.md block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
+    description: "After init with --ci github-actions, inspect each file or block it wrote other than the configuration file (the AGENTS.md block, the .gitattributes block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
     id: TEST-186
   - acceptance_criterion_id: AC-177
     description: For each event store fixture captured from an earlier release, including events in the older TestCreated shape, run the current validate-events and rebuild; both succeed and the fixture files are byte-for-byte unchanged.
@@ -1022,3 +1022,27 @@ tests:
   - acceptance_criterion_id: AC-256
     description: Run init without --interactive with standard input left open and never written to; it completes without printing a question or waiting for input.
     id: TEST-292
+  - acceptance_criterion_id: AC-257
+    description: Run init in a repository without .gitattributes; .gitattributes is created containing a BEGIN delimiter comment that includes the rules' version, rules giving product-events and product-model LF line endings, and an END delimiter comment.
+    id: TEST-293
+  - acceptance_criterion_id: AC-258
+    description: Run init in a repository whose .gitattributes has rules of its own and Windows line endings; the rules are added once between the delimiters, and every byte of the original content and its line endings is unchanged.
+    id: TEST-294
+  - acceptance_criterion_id: AC-259
+    description: Run init in a repository whose .gitattributes has rules above and below an older version of the Product Factory block; only the text between the delimiters is replaced with the current version, and the rules around it are byte-for-byte unchanged.
+    id: TEST-295
+  - acceptance_criterion_id: AC-260
+    description: Run init with a .gitattributes that has a BEGIN delimiter but no END delimiter, one with two Product Factory blocks, and one whose END delimiter comes before its BEGIN delimiter; .gitattributes is unchanged each time and init exits non-zero explaining the problem.
+    id: TEST-296
+  - acceptance_criterion_id: AC-261
+    description: Edit the rules between the delimiters in .gitattributes by hand and run init; the block is left unchanged and init warns that it was edited, then run init with the explicit replace option; the block is replaced with the current rules.
+    id: TEST-297
+  - acceptance_criterion_id: AC-262
+    description: Run init in a repository whose configuration names other folders for the product events and product model; the rules in the .gitattributes block name those folders and not the default ones.
+    id: TEST-298
+  - acceptance_criterion_id: AC-263
+    description: In a temporary repository with core.autocrlf=true, run init, record a product and a capability, rebuild and commit; git add prints no line-ending warning, and after deleting the files and checking them out again, every product event and product model file is byte-for-byte as the commands wrote it.
+    id: TEST-299
+  - acceptance_criterion_id: AC-264
+    description: Generate the .gitattributes block that init would write and compare it with the block in this repository's .gitattributes; the delimiters and the text between them are identical, and the rule for .githooks is outside the block.
+    id: TEST-300

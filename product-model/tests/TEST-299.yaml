@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-263
+description: In a temporary repository with core.autocrlf=true, run init, record a product and a capability, rebuild and commit; git add prints no line-ending warning, and after deleting the files and checking them out again, every product event and product model file is byte-for-byte as the commands wrote it.
+id: TEST-299
+last_event_id: EVT-20261220-0205
+revision: 1

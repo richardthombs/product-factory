@@ -1,0 +1,18 @@
+id: EVT-20261220-0193
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:44:03.636Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-097
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-258
+  requirement_id: REQ-097
+  text: Given a .gitattributes with rules of its own, when init is run, then
+    Product Factory's rules are added between the delimiters and the existing
+    content is unchanged.

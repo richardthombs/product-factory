@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-258
+description: Run init in a repository whose .gitattributes has rules of its own and Windows line endings; the rules are added once between the delimiters, and every byte of the original content and its line endings is unchanged.
+id: TEST-294
+last_event_id: EVT-20261220-0200
+revision: 1

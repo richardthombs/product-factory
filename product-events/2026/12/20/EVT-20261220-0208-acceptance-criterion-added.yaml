@@ -1,0 +1,18 @@
+id: EVT-20261220-0208
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:44:28.118Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-098
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-264
+  requirement_id: REQ-098
+  text: Given this repository's .gitattributes, when it is compared with what init
+    writes, then its Product Factory rules are the ones init writes, between the
+    same delimiters, and the repository's own rules are outside them.
