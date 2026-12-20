@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 41
 - Requirements: 110
-- Acceptance Criteria: 299
-- Tests: 335
-- Projected from events: 1170
-- Last event: EVT-20261220-0317 @ 2026-12-20T19:18:58.953Z
+- Acceptance Criteria: 302
+- Tests: 338
+- Projected from events: 1178
+- Last event: EVT-20261220-0325 @ 2026-12-20T19:31:54.626Z
 
 # Capabilities
 
@@ -850,10 +850,10 @@ Requirements:
     - **AC-192**: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured. `TEST-219`.
     - **AC-193**: Given the published configuration schema, when each configuration example in the documentation is checked against it, then it is valid; and when a configuration with an unknown setting or a value of the wrong type is checked, then it is invalid. `TEST-220`, `TEST-221`.
 
-### FEAT-031 — Set up an existing repository (defining)
+### FEAT-031 — Set up an existing repository (in_delivery)
 
 Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
-Status reason: Specified for packaging Product Factory; not yet reviewed.
+Status reason: Part 4a of the CAP-005 plan: product-factory check, delimited blocks and the core of init.
 
 
 Requirements:
@@ -878,6 +878,8 @@ Requirements:
     - **AC-166**: Given init has been run, when a push to the default branch is attempted with product events that are invalid or a product model that is out of date, then the pre-push hook blocks it. `TEST-170`, `TEST-171`.
     - **AC-167**: Given init was run with a CI system chosen, when a pull request is opened, then the pipeline that init wrote runs the same checks. `TEST-172`, `TEST-275`.
     - **AC-168**: Given an existing pre-push hook, or an existing pipeline file with the name init would use for the chosen CI system, when init is run, then it is not overwritten and init explains how to add the checks to it. `TEST-173`, `TEST-174`, `TEST-276`.
+    - **AC-301**: Given a repository with a package.json, when init is run, then it adds a prepare script that turns the pre-push hook on whenever npm install runs; given a package.json that already has a prepare script, then that script is unchanged and init explains what to add to it. `TEST-337`.
+    - **AC-302**: Given a repository whose Git hooks already run from another folder, or that has active hooks in .git/hooks, when init is run, then it writes .githooks/pre-push but does not change which folder Git runs hooks from, and explains how to run the Product Factory check from the existing hooks. `TEST-338`.
 
 - **REQ-067**: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
   - Acceptance criteria:
@@ -889,6 +891,7 @@ Requirements:
     - **AC-181**: Given a repository whose events are valid, whose committed model is up to date and which has no reconciliation conflicts, when product-factory check is run with a base branch, then it exits successfully. `TEST-192`.
     - **AC-182**: Given invalid events, an out-of-date committed model or a reconciliation conflict, when product-factory check is run, then it exits non-zero and says which check failed. `TEST-193`.
     - **AC-183**: Given init has been run, when the pre-push hook and any pipeline it wrote are inspected, then each runs product-factory check rather than its own list of checks. `TEST-194`.
+    - **AC-300**: Given a repository with no product events yet, when product-factory check is run, then it exits successfully and says there is nothing to check yet. `TEST-336`.
 
 - **REQ-082**: The pipeline that init writes for the chosen CI system shall run the tests on each expected platform in the configuration file, or on a Linux agent alone if none are listed, and keep each platform's test results as an artifact that the test result source init adds will find.
   - Acceptance criteria:

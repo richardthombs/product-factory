@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-300
+description: Run init without a product in a temporary repository, commit, and run product-factory check against a base branch; it exits 0 and says there are no product events to check yet.
+id: TEST-336
+last_event_id: EVT-20261220-0320
+revision: 1

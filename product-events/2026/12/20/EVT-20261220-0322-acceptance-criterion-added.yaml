@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261220-0322
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T19:31:45.471Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-066
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-301
+  requirement_id: REQ-066
+  text: Given a repository with a package.json, when init is run, then it adds a
+    prepare script that turns the pre-push hook on whenever npm install runs;
+    given a package.json that already has a prepare script, then that script is
+    unchanged and init explains what to add to it.

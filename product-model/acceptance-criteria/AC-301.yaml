@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-301
+last_event_id: EVT-20261220-0323
+requirement_id: REQ-066
+revision: 2
+tests:
+  - TEST-337
+text: Given a repository with a package.json, when init is run, then it adds a prepare script that turns the pre-push hook on whenever npm install runs; given a package.json that already has a prepare script, then that script is unchanged and init explains what to add to it.

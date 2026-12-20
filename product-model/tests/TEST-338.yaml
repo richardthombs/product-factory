@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-302
+description: Run init in a repository whose core.hooksPath names another folder, and in one with an active hook in .git/hooks; in each, Git's hooks setting and the existing hooks are unchanged, .githooks/pre-push is written, and init's output explains how to run the Product Factory check from the existing hooks.
+id: TEST-338
+last_event_id: EVT-20261220-0325
+revision: 1

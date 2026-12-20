@@ -1502,6 +1502,14 @@ capabilities:
                   - TEST-174
                   - TEST-276
                 text: Given an existing pre-push hook, or an existing pipeline file with the name init would use for the chosen CI system, when init is run, then it is not overwritten and init explains how to add the checks to it.
+              - acceptance_criterion_id: AC-301
+                tests:
+                  - TEST-337
+                text: Given a repository with a package.json, when init is run, then it adds a prepare script that turns the pre-push hook on whenever npm install runs; given a package.json that already has a prepare script, then that script is unchanged and init explains what to add to it.
+              - acceptance_criterion_id: AC-302
+                tests:
+                  - TEST-338
+                text: Given a repository whose Git hooks already run from another folder, or that has active hooks in .git/hooks, when init is run, then it writes .githooks/pre-push but does not change which folder Git runs hooks from, and explains how to run the Product Factory check from the existing hooks.
             description: The system shall install a pre-push Git hook that validates the product events, rebuilds the product model, checks it is up to date and reconciles against the target branch, and, only when a CI system is chosen, a pipeline for that CI system that runs the same checks on pull requests.
             requirement_id: REQ-066
           - acceptance_criteria:
@@ -1528,6 +1536,10 @@ capabilities:
                 tests:
                   - TEST-194
                 text: Given init has been run, when the pre-push hook and any pipeline it wrote are inspected, then each runs product-factory check rather than its own list of checks.
+              - acceptance_criterion_id: AC-300
+                tests:
+                  - TEST-336
+                text: Given a repository with no product events yet, when product-factory check is run, then it exits successfully and says there is nothing to check yet.
             description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and any pipeline that init writes run it.
             requirement_id: REQ-074
           - acceptance_criteria:
@@ -1658,8 +1670,8 @@ capabilities:
                 text: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders.
             description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
             requirement_id: REQ-099
-        status: defining
-        status_reason: Specified for packaging Product Factory; not yet reviewed.
+        status: in_delivery
+        status_reason: "Part 4a of the CAP-005 plan: product-factory check, delimited blocks and the core of init."
       - feature_id: FEAT-032
         feature_name: Serve the review UI from the package
         requirements:
@@ -1788,7 +1800,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1170
-  last_event_id: EVT-20261220-0317
-  last_occurred_at: 2026-12-20T19:18:58.953Z
-  test_count: 335
+  event_count: 1178
+  last_event_id: EVT-20261220-0325
+  last_occurred_at: 2026-12-20T19:31:54.626Z
+  test_count: 338

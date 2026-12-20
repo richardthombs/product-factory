@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0320
+type: TestCreated
+occurred_at: 2026-12-20T19:31:39.267Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-300
+        expected_revision: 1
+payload:
+  test_id: TEST-336
+  acceptance_criterion_id: AC-300
+  description: Run init without a product in a temporary repository, commit, and
+    run product-factory check against a base branch; it exits 0 and says there
+    are no product events to check yet.

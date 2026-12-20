@@ -140,8 +140,8 @@ features:
     status_reason: Commands, the review UI and the test reporter find the repository root from any subfolder and use the folders named in product-factory.config.json.
   - capability_id: CAP-005
     feature_id: FEAT-031
-    status: defining
-    status_reason: Specified for packaging Product Factory; not yet reviewed.
+    status: in_delivery
+    status_reason: "Part 4a of the CAP-005 plan: product-factory check, delimited blocks and the core of init."
   - capability_id: CAP-005
     feature_id: FEAT-032
     status: implemented

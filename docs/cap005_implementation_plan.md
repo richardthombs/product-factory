@@ -64,7 +64,7 @@ This must be in place before any release writes events.
 - **3a:** the build, the single command, the Node check, the reporter export and the licence files. **Scenarios:** TEST-142 to TEST-148, TEST-150, TEST-151, TEST-197.
 - **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, TEST-313.
 
-TEST-149 and TEST-185 check the `init` templates, and TEST-141 checks that `--help` lists `init`, so all three are built in part 4.
+TEST-149 and TEST-185 check the `init` templates, and TEST-141 checks that `--help` lists `init`, so all three are built in part 4b.
 
 **Specification changes approved in the review of part 3:**
 - TEST-142: the first line of `--version` is exactly the package version; the second gives the event format version (TEST-197).
@@ -86,22 +86,43 @@ TEST-149 and TEST-185 check the `init` templates, and TEST-141 checks that `--he
 
 ## Part 4: `check` and the core of `init`
 
-**Features:** FEAT-031 (REQ-064, REQ-065, REQ-067, REQ-074, REQ-097, REQ-099, the hook half of REQ-066, and AC-176). **Size:** large. **Scenarios:** TEST-141, TEST-149, TEST-158 to TEST-171, TEST-173, TEST-174, TEST-175, TEST-176, TEST-185, TEST-186, TEST-192 to TEST-194, TEST-293 to TEST-299, TEST-301 to TEST-306.
+**Features:** FEAT-031 (REQ-064, REQ-065, REQ-067, REQ-074, REQ-097, REQ-099, the hook half of REQ-066, and AC-176). **Size:** large, so it is built in two pull requests, 4a and 4b. TEST-176, TEST-186 and TEST-194 run `init --ci`, which part 5 adds, so they moved there.
 
-- **`check --base <branch>`.** It validates the events, rebuilds the model, checks that the committed model matches (`git diff --exit-code --ignore-cr-at-eol`), and reconciles against the base branch. If one of these fails, it names the check that failed and exits non-zero.
+The review before building found three gaps, and the owner approved new criteria for them:
+
+- **AC-300 / TEST-336:** `check` passes, saying there is nothing to check yet, in a repository with no product events, so `init` without a product does not block every push.
+- **AC-301 / TEST-337, and TEST-175 reworded:** with a `package.json`, `init` adds a `prepare` script that turns the hook on whenever `npm install` runs, and leaves an existing `prepare` script alone, explaining what to add.
+- **AC-302 / TEST-338:** `init` never changes which folder Git runs hooks from when hooks already run from another folder or from `.git/hooks`, because that would silently switch those hooks off; it writes `.githooks/pre-push` and explains how to call the check from the existing hooks.
+
+Design choices the owner accepted:
+
+- `check` projects the model into a temporary folder and compares it with the model in `HEAD`, so it never changes the working folder (TEST-193).
+- The hook checks only pushes to the remote's default branch, like this repository's own hook.
+- `init` stages the hook with the executable bit, so it runs on Linux and macOS even when committed from Windows.
+- Each block's BEGIN line holds the block's own template version and a hash of its text (D6), so upgrading the package does not rewrite unchanged blocks.
+- With `--name`, `init` refuses before changing anything if product events already exist (TEST-162).
+- Empty `product-events` and `product-model` folders are not committed until a product is recorded; Git does not record empty folders.
+
+### Part 4a: `check`, delimited blocks and the core of `init`
+
+**Scenarios:** TEST-158 to TEST-169, TEST-192, TEST-193, TEST-293 to TEST-299, TEST-301 to TEST-306, TEST-336.
+
+- **`check --base <branch>`.** It validates the events, projects the model into a temporary folder and compares it with the committed one, and reconciles against the base branch. If one of these fails, it names the check that failed and exits non-zero. With no product events, it passes and says there is nothing to check yet.
 - **Delimited blocks (D6).** One module handles BEGIN and END comment blocks for any file. It finds a block, recognises incomplete or duplicated delimiters, recognises hand-edited text, and replaces only the text between the delimiters. AGENTS.md uses HTML comments; `.gitattributes` and `.gitignore` use `#` comments. Templates live in `templates/`, and each states that it is MIT-0 (AC-176).
-- **`init`.** It stops if the folder is not a Git repository. It creates the events and model folders and the three blocks (the `.gitattributes` and `.gitignore` rules name the configured folders), writes `.githooks/pre-push` running `product-factory check` (D7), and pins the version (REQ-067):
-  - with a `package.json`, it adds the package to `devDependencies` at the exact running version and adds the `prepare` script;
-  - without one, the hook runs `npx --yes @richardthombs/product-factory@X.Y.Z check`.
-
-  `--name` and `--description` record the product, and `init` refuses if product events already exist. Running `init` again changes nothing (AC-158). An existing hook is never overwritten; `init` explains how to add the check to it instead.
+- **`init`.** It stops if the folder is not a Git repository. It creates the events and model folders and the three blocks (the `.gitattributes` and `.gitignore` rules name the configured folders). `--name` and `--description` record the product. Running `init` again changes nothing (AC-158).
 - **TEST-299 (line endings).** It is run with `core.autocrlf=true` in the temporary repository. Then it checks out again and compares bytes.
 
-**Risks:** AC-157 still says `init` "adds test-events and branch-delta to .gitignore", which REQ-099 now covers more exactly. It was deliberately left unchanged earlier. I will check that it still reads correctly next to REQ-099 and raise it if not.
+### Part 4b: the hook, version pinning and the package
+
+**Scenarios:** TEST-141, TEST-149, TEST-170, TEST-171, TEST-173, TEST-175, TEST-185, TEST-337, TEST-338.
+
+- **The hook.** `init` writes `.githooks/pre-push` running `product-factory check` (D7), turns it on unless hooks already run from elsewhere (AC-302), and never overwrites an existing hook; it explains how to add the check instead.
+- **Version pinning (REQ-067).** With a `package.json`, `init` adds the package to `devDependencies` at the exact running version and adds the `prepare` script (AC-301). Without one, the hook runs `npx --yes @richardthombs/product-factory@X.Y.Z check`.
+- **The package** includes the templates (TEST-149) and states each licence (TEST-185), and `--help` lists `init` (TEST-141).
 
 ## Part 5: CI pipelines and interactive `init`
 
-**Features:** FEAT-031 (the pipeline half of REQ-066, REQ-082, REQ-095, REQ-096). **Size:** medium. **Scenarios:** TEST-172, TEST-233 to TEST-235, TEST-275 to TEST-292. TEST-282 waits for FEAT-039 (D1).
+**Features:** FEAT-031 (the pipeline half of REQ-066, REQ-082, REQ-095, REQ-096). **Size:** medium. **Scenarios:** TEST-172, TEST-176, TEST-186, TEST-194, TEST-233 to TEST-235, TEST-275 to TEST-292. TEST-282 waits for FEAT-039 (D1). TEST-176, TEST-186 and TEST-194 moved here from part 4, because they run `init --ci`.
 
 - **`--ci github-actions`** writes `.github/workflows/product-factory.yml`. It has a test matrix for each expected platform (Linux only if none are configured), keeps the `test-events-<OS>` artifact, and has a job that runs `product-factory check`. It adds a `github-actions` source, taking the repository's location from the `origin` remote.
 - **`--ci azure-pipelines`** writes `azure-pipelines.yml` in the same shape, then follows D1.

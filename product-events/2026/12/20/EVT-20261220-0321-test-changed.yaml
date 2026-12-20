@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0321
+type: TestChanged
+occurred_at: 2026-12-20T19:31:42.419Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-175
+        expected_revision: 1
+payload:
+  test_id: TEST-175
+  description: Run init in a repository whose package.json has other dependencies
+    and no prepare script; the package is added to devDependencies at the exact
+    running version with no range prefix, a prepare script is added, and the
+    rest of package.json, including its indentation, is unchanged.

@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261220-0324
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T19:31:51.770Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-066
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-302
+  requirement_id: REQ-066
+  text: Given a repository whose Git hooks already run from another folder, or
+    that has active hooks in .git/hooks, when init is run, then it writes
+    .githooks/pre-push but does not change which folder Git runs hooks from, and
+    explains how to run the Product Factory check from the existing hooks.

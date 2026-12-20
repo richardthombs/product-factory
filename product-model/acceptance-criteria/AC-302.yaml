@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-302
+last_event_id: EVT-20261220-0325
+requirement_id: REQ-066
+revision: 2
+tests:
+  - TEST-338
+text: Given a repository whose Git hooks already run from another folder, or that has active hooks in .git/hooks, when init is run, then it writes .githooks/pre-push but does not change which folder Git runs hooks from, and explains how to run the Product Factory check from the existing hooks.

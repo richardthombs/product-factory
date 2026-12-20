@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 335
+test_count: 338
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -667,7 +667,7 @@ tests:
     description: Run init with --ci github-actions in a repository that already has a workflow file with the name init would use; the file is unchanged and init's output explains how to add the checks.
     id: TEST-174
   - acceptance_criterion_id: AC-169
-    description: Run init in a repository whose package.json has other dependencies; the package is added to devDependencies at the exact running version with no range prefix, and the rest of package.json, including its indentation, is unchanged.
+    description: Run init in a repository whose package.json has other dependencies and no prepare script; the package is added to devDependencies at the exact running version with no range prefix, a prepare script is added, and the rest of package.json, including its indentation, is unchanged.
     id: TEST-175
   - acceptance_criterion_id: AC-170
     description: Run init with --ci github-actions in a repository without a package.json; no package.json is created, and the hook and workflow it writes run the package as @richardthombs/product-factory at the exact version that ran init.
@@ -1151,3 +1151,12 @@ tests:
   - acceptance_criterion_id: AC-299
     description: With results from a temporary run, set a capability's status to deprecated; the product's coverage and test status no longer count its features.
     id: TEST-335
+  - acceptance_criterion_id: AC-300
+    description: Run init without a product in a temporary repository, commit, and run product-factory check against a base branch; it exits 0 and says there are no product events to check yet.
+    id: TEST-336
+  - acceptance_criterion_id: AC-301
+    description: Run init in a repository whose package.json has no prepare script, then run its prepare script in a fresh clone; the clone's Git configuration turns the pre-push hook on. Run init in another repository whose package.json has a prepare script; the script is unchanged and init's output names the command to add.
+    id: TEST-337
+  - acceptance_criterion_id: AC-302
+    description: Run init in a repository whose core.hooksPath names another folder, and in one with an active hook in .git/hooks; in each, Git's hooks setting and the existing hooks are unchanged, .githooks/pre-push is written, and init's output explains how to run the Product Factory check from the existing hooks.
+    id: TEST-338

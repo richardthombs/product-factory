@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261220-0323
+type: TestCreated
+occurred_at: 2026-12-20T19:31:48.566Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-301
+        expected_revision: 1
+payload:
+  test_id: TEST-337
+  acceptance_criterion_id: AC-301
+  description: Run init in a repository whose package.json has no prepare script,
+    then run its prepare script in a fresh clone; the clone's Git configuration
+    turns the pre-push hook on. Run init in another repository whose
+    package.json has a prepare script; the script is unchanged and init's output
+    names the command to add.
