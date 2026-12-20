@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-218
+description: With a subscriber connected to the hub of a temporary repository, run fetch-test-results twice against the same folder source; the first run sends one notification naming the imported runs, and the second, which imports nothing, sends none.
+id: TEST-247
+last_event_id: EVT-20261220-0057
+revision: 1

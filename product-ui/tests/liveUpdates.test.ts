@@ -7,6 +7,7 @@ import { createCapability } from "../../product-tools/src/commands/createCapabil
 import { createFeature } from "../../product-tools/src/commands/createFeature.js";
 import { createProduct } from "../../product-tools/src/commands/createProduct.js";
 import { createTest } from "../../product-tools/src/commands/createTest.js";
+import { runFetchTestResults } from "../../product-tools/src/commands/fetchTestResults.js";
 import { notifyEventsAppended } from "../../product-tools/src/notifications/publish.js";
 import { runReporterProject, writeReporterProject } from "../../product-tools/tests/helpers/reporterProject.js";
 import type { ProjectionResponse } from "../src/contract/projectionViewModel.js";
@@ -207,5 +208,44 @@ describe("live review updates", () => {
     if (pushed.status !== "ok") throw new Error("expected a projection");
     const criterion = pushed.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
     expect(criterion.tests[0].results[0].lastResult).toMatchObject({ status: "passed" });
+  });
+
+  it("pushes a projection with imported results within two seconds of fetch-test-results importing them [TEST-246]", async () => {
+    const { root, eventsRoot, modelRoot, common } = await seedRepository();
+    await createFeature({
+      ...common,
+      capabilityId: "CAP-001",
+      name: "Export to Markdown",
+      description: "Exports requirements as Markdown.",
+      requirementDescription: "The system shall export requirements as Markdown.",
+      acceptanceCriterionTexts: ["Given requirements, when exported, then Markdown is returned."],
+      occurredAt: "2026-06-01T11:00:00.000Z",
+    });
+    await createTest({ eventsRoot, modelRoot, acceptanceCriterionId: "AC-001", description: "Export and check.", occurredAt: "2026-06-01T12:00:00.000Z" });
+    await writeFile(path.join(root, "product-factory.config.json"), JSON.stringify({ testResults: { sources: [{ name: "shared", type: "folder", path: "downloads" }] } }), "utf8");
+    await mkdir(path.join(root, "downloads"));
+    const line = (sequence: number, body: Record<string, unknown>) =>
+      JSON.stringify({ schema_version: 1, run_id: "run-shared", sequence, occurred_at: `2026-06-02T09:00:0${sequence}.000Z`, ...body });
+    await writeFile(
+      path.join(root, "downloads", "run-shared.jsonl"),
+      [
+        line(1, { type: "run_started", commit: null, branch: "main", dirty: false, source: "ci", platform: { os: "linux", arch: "x64", runtime: "node", runtime_version: "24.0.0" } }),
+        line(2, { type: "test_started", test_id: "TEST-001" }),
+        line(3, { type: "test_finished", test_id: "TEST-001", status: "passed", duration_ms: 3 }),
+        line(4, { type: "run_finished" }),
+      ].join("\n") + "\n",
+      "utf8",
+    );
+    const server = await startServer(eventsRoot);
+    const stream = await openStream(server);
+    await stream.next((response) => response.status === "ok");
+
+    expect(await runFetchTestResults([], { cwd: root, log: () => undefined })).toBe(0);
+    const importedAt = Date.now();
+    const pushed = await stream.next((response) => response.status === "ok" && response.projection.testResults.runCount === 1, 2000);
+    expect(Date.now() - importedAt).toBeLessThan(2000);
+    if (pushed.status !== "ok") throw new Error("expected a projection");
+    const test = pushed.projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0].tests[0];
+    expect(test.results[0].lastResult).toMatchObject({ runId: "run-shared", importedFrom: "shared" });
   });
 });

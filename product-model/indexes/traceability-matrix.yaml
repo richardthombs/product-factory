@@ -1047,6 +1047,17 @@ capabilities:
                 text: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
             description: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
             requirement_id: REQ-085
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-217
+                tests:
+                  - TEST-246
+                text: Given the review UI is open, when fetch-test-results imports one or more runs, then the UI shows their results within two seconds without a page reload.
+              - acceptance_criterion_id: AC-218
+                tests:
+                  - TEST-247
+                text: Given fetch-test-results imports no new runs, when it finishes, then it publishes no notification.
+            description: When fetch-test-results imports at least one run, it shall publish a notification over the repository's channel, so an open review UI shows the imported results without a page reload.
+            requirement_id: REQ-086
         status: implemented
         status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
   - capability_id: CAP-005
@@ -1354,7 +1365,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 905
-  last_event_id: EVT-20261220-0052
-  last_occurred_at: 2026-12-20T00:17:52.116Z
-  test_count: 245
+  event_count: 910
+  last_event_id: EVT-20261220-0057
+  last_occurred_at: 2026-12-20T07:13:27.187Z
+  test_count: 247

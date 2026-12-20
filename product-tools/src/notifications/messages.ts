@@ -18,7 +18,15 @@ export type TestRunFinishedNotification = {
   run_id: string;
 };
 
-export type Notification = EventsAppendedNotification | TestRunFinishedNotification;
+/** Sent by fetch-test-results after it has copied runs from configured sources into test-events. */
+export type TestRunsImportedNotification = {
+  schema_version: typeof NOTIFICATION_SCHEMA_VERSION;
+  type: "test_runs_imported";
+  repository_root: string;
+  run_ids: string[];
+};
+
+export type Notification = EventsAppendedNotification | TestRunFinishedNotification | TestRunsImportedNotification;
 
 /** Sent by a subscriber when it connects, so the hub forwards notifications to it. */
 export type SubscribeMessage = {
@@ -68,6 +76,12 @@ export function parseMessage(line: string): ChannelMessage | undefined {
     case "test_run_finished":
       return typeof message.repository_root === "string" && typeof message.run_id === "string"
         ? (message as TestRunFinishedNotification)
+        : undefined;
+    case "test_runs_imported":
+      return typeof message.repository_root === "string"
+        && Array.isArray(message.run_ids)
+        && message.run_ids.every((id) => typeof id === "string")
+        ? (message as TestRunsImportedNotification)
         : undefined;
     default:
       return undefined;

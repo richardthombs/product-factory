@@ -1,0 +1,18 @@
+id: EVT-20261220-0054
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:13:19.953Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-086
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-217
+  requirement_id: REQ-086
+  text: Given the review UI is open, when fetch-test-results imports one or more
+    runs, then the UI shows their results within two seconds without a page
+    reload.

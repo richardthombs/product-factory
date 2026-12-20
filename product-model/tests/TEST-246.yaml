@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-217
+description: With a review server running for a temporary repository and its update stream open, run fetch-test-results against a folder source holding a run; within two seconds the stream delivers a projection that includes the imported run's result.
+id: TEST-246
+last_event_id: EVT-20261220-0056
+revision: 1

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 245
+test_count: 247
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -879,3 +879,9 @@ tests:
   - acceptance_criterion_id: AC-216
     description: Run fetch-test-results against a fake GitHub API with a distinctive token, including a failing request; the token appears in no output and in no file under the repository, and is sent only in the Authorization header.
     id: TEST-245
+  - acceptance_criterion_id: AC-217
+    description: With a review server running for a temporary repository and its update stream open, run fetch-test-results against a folder source holding a run; within two seconds the stream delivers a projection that includes the imported run's result.
+    id: TEST-246
+  - acceptance_criterion_id: AC-218
+    description: With a subscriber connected to the hub of a temporary repository, run fetch-test-results twice against the same folder source; the first run sends one notification naming the imported runs, and the second, which imports nothing, sends none.
+    id: TEST-247

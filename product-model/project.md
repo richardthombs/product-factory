@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 37
-- Requirements: 85
-- Acceptance Criteria: 216
-- Tests: 245
-- Projected from events: 905
-- Last event: EVT-20261220-0052 @ 2026-12-20T00:17:52.116Z
+- Requirements: 86
+- Acceptance Criteria: 218
+- Tests: 247
+- Projected from events: 910
+- Last event: EVT-20261220-0057 @ 2026-12-20T07:13:27.187Z
 
 # Capabilities
 
@@ -652,6 +652,11 @@ Requirements:
     - **AC-214**: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit. `TEST-243`.
     - **AC-215**: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable. `TEST-244`.
     - **AC-216**: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-245`.
+
+- **REQ-086**: When fetch-test-results imports at least one run, it shall publish a notification over the repository's channel, so an open review UI shows the imported results without a page reload.
+  - Acceptance criteria:
+    - **AC-217**: Given the review UI is open, when fetch-test-results imports one or more runs, then the UI shows their results within two seconds without a page reload. `TEST-246`.
+    - **AC-218**: Given fetch-test-results imports no new runs, when it finishes, then it publishes no notification. `TEST-247`.
 
 ## CAP-005 — Use Product Factory in other repositories (shaping)
 

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-217
+  - AC-218
+description: When fetch-test-results imports at least one run, it shall publish a notification over the repository's channel, so an open review UI shows the imported results without a page reload.
+feature_id: FEAT-037
+id: REQ-086
+last_event_id: EVT-20261220-0055
+revision: 3

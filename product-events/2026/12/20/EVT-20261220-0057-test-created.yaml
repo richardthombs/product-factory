@@ -1,0 +1,19 @@
+id: EVT-20261220-0057
+type: TestCreated
+occurred_at: 2026-12-20T07:13:27.187Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-218
+        expected_revision: 1
+payload:
+  test_id: TEST-247
+  acceptance_criterion_id: AC-218
+  description: With a subscriber connected to the hub of a temporary repository,
+    run fetch-test-results twice against the same folder source; the first run
+    sends one notification naming the imported runs, and the second, which
+    imports nothing, sends none.

@@ -8,6 +8,8 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { runFetchTestResults } from "../src/commands/fetchTestResults.js";
 import { CONFIG_FILE_NAME } from "../src/config/config.js";
+import { startNotificationHub, subscribeToNotifications } from "../src/notifications/hub.js";
+import type { Notification } from "../src/notifications/messages.js";
 import { createZip } from "./helpers/zip.js";
 
 const cleanups: Array<() => Promise<void> | void> = [];
@@ -286,5 +288,26 @@ describe("fetch-test-results", () => {
       const carrying = Object.entries(request.headers).filter(([, value]) => String(value).includes(TOKEN)).map(([name]) => name);
       expect(carrying.every((name) => name === "authorization"), request.url).toBe(true);
     }
+  });
+
+  it("notifies the review UI when it imports runs, and not when it imports nothing new [TEST-247]", async () => {
+    const root = await tempRepository({ testResults: { sources: [{ name: "shared", type: "folder", path: "runs" }] } });
+    await mkdir(path.join(root, "runs"));
+    await writeFile(path.join(root, "runs", "run-a.jsonl"), runFile("run-a"), "utf8");
+    await writeFile(path.join(root, "runs", "run-b.jsonl"), runFile("run-b"), "utf8");
+    const hub = await startNotificationHub(root);
+    cleanups.push(() => hub.close());
+    const received: Notification[] = [];
+    const subscription = await subscribeToNotifications(root, (notification) => received.push(notification));
+    cleanups.push(() => subscription.close());
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 300));
+
+    expect((await run(root)).exitCode).toBe(0);
+    await settle();
+    expect(received).toEqual([{ schema_version: 1, type: "test_runs_imported", repository_root: root, run_ids: ["run-a", "run-b"] }]);
+
+    expect((await run(root)).output).toContain("imported 0 run(s), 2 already present");
+    await settle();
+    expect(received).toHaveLength(1);
   });
 });

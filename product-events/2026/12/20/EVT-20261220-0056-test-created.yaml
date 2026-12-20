@@ -1,0 +1,19 @@
+id: EVT-20261220-0056
+type: TestCreated
+occurred_at: 2026-12-20T07:13:23.354Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-217
+        expected_revision: 1
+payload:
+  test_id: TEST-246
+  acceptance_criterion_id: AC-217
+  description: With a review server running for a temporary repository and its
+    update stream open, run fetch-test-results against a folder source holding a
+    run; within two seconds the stream delivers a projection that includes the
+    imported run's result.

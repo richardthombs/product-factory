@@ -1,0 +1,18 @@
+id: EVT-20261220-0053
+type: RequirementAdded
+occurred_at: 2026-12-20T07:13:19.953Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-037
+        expected_revision: 6
+payload:
+  requirement_id: REQ-086
+  feature_id: FEAT-037
+  description: When fetch-test-results imports at least one run, it shall publish
+    a notification over the repository's channel, so an open review UI shows the
+    imported results without a page reload.

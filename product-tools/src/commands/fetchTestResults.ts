@@ -1,5 +1,7 @@
 import path from "node:path";
 import { CONFIG_FILE_NAME, loadConfig } from "../config/config.js";
+import { NOTIFICATION_SCHEMA_VERSION } from "../notifications/messages.js";
+import { publishNotification } from "../notifications/publish.js";
 import { fetchTestResults } from "../testResults/fetchTestResults.js";
 import { TEST_EVENTS_DIR_VARIABLE, TEST_EVENTS_FOLDER } from "../testResults/writer.js";
 const DEFAULT_EVENTS_FOLDER = "product-events";
@@ -47,6 +49,17 @@ export async function runFetchTestResults(argv: string[], options: FetchTestResu
       log(`  Skipped ${skipped.file}: ${skipped.reason}.`);
     }
   }
+  // Tell a running review UI about the new results. This gives up quietly, within 200 milliseconds, if nothing is listening.
+  const imported = reports.flatMap((report) => report.imported);
+  if (imported.length > 0) {
+    await publishNotification({
+      schema_version: NOTIFICATION_SCHEMA_VERSION,
+      type: "test_runs_imported",
+      repository_root: repositoryRoot,
+      run_ids: imported,
+    });
+  }
+
   const failed = reports.filter((report) => report.error !== null).length;
   if (failed > 0) {
     log(`${failed} of ${reports.length} source(s) failed.${reports.length > failed ? " Results from the others were still imported." : ""}`);

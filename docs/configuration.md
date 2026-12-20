@@ -25,7 +25,7 @@ Results from runs recorded before platforms were count on every listed platform;
 
 ## Test result sources
 
-`npm run fetch-test-results` copies test runs from each listed source into `test-events/imported/<source name>/`, unchanged. Imported runs count like your own, and the review UI names the source each result came from. Running it again copies only runs it has not copied before. If one source fails, the others are still fetched, and the command exits with an error.
+`npm run fetch-test-results` copies test runs from each listed source into `test-events/imported/<source name>/`, unchanged. Imported runs count like your own, and the review UI names the source each result came from. An open review UI shows them straight away, without a reload. Running it again copies only runs it has not copied before. If one source fails, the others are still fetched, and the command exits with an error.
 
 Each source needs a `name`, used to label its results, and a `type`.
 

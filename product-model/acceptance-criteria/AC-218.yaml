@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-218
+last_event_id: EVT-20261220-0057
+requirement_id: REQ-086
+revision: 2
+tests:
+  - TEST-247
+text: Given fetch-test-results imports no new runs, when it finishes, then it publishes no notification.

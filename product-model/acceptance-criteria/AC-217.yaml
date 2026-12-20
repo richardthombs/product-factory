@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-217
+last_event_id: EVT-20261220-0056
+requirement_id: REQ-086
+revision: 2
+tests:
+  - TEST-246
+text: Given the review UI is open, when fetch-test-results imports one or more runs, then the UI shows their results within two seconds without a page reload.
