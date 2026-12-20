@@ -1,6 +1,8 @@
+import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { afterEach, describe, expect, it } from "vitest";
 import { createCapability } from "../../product-tools/src/commands/createCapability.js";
@@ -38,6 +40,38 @@ async function startServer(eventsRoot: string): Promise<ReviewServer> {
   return server;
 }
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const SERVER_PROCESS_SCRIPT = path.join(REPO_ROOT, "product-ui", "tests", "helpers", "reviewServerProcess.ts");
+
+/** Starts a review server in a process of its own, as a second `npm run review-ui` would run. */
+async function startServerProcess(eventsRoot: string): Promise<{ url: string; role: string }> {
+  const child = spawn(process.execPath, ["--import", "tsx", SERVER_PROCESS_SCRIPT, eventsRoot], { cwd: REPO_ROOT, stdio: ["pipe", "pipe", "pipe"] });
+  cleanups.push(
+    () =>
+      new Promise<void>((resolve) => {
+        if (child.exitCode !== null) {
+          resolve();
+          return;
+        }
+        child.once("exit", () => resolve());
+        child.stdin.end();
+      }),
+  );
+  return new Promise((resolve, reject) => {
+    let output = "";
+    let errors = "";
+    child.stderr.on("data", (chunk: Buffer) => (errors += chunk.toString()));
+    child.stdout.on("data", (chunk: Buffer) => {
+      output += chunk.toString();
+      const line = output.split("\n")[0];
+      if (output.includes("\n")) {
+        resolve(JSON.parse(line) as { url: string; role: string });
+      }
+    });
+    child.once("exit", (code) => reject(new Error(`The review server process exited with code ${code} before it was ready: ${errors}`)));
+  });
+}
+
 type Stream = {
   received: ProjectionResponse[];
   /** Waits for a pushed projection that satisfies the predicate, and returns it. */
@@ -45,7 +79,7 @@ type Stream = {
 };
 
 /** Reads the server-sent events stream the review page listens to. */
-async function openStream(server: ReviewServer): Promise<Stream> {
+async function openStream(server: { url: string }): Promise<Stream> {
   const controller = new AbortController();
   const response = await fetch(new URL(PROJECTION_STREAM_PATH, server.url), { signal: controller.signal });
   expect(response.headers.get("content-type")).toMatch(/^text\/event-stream/);
@@ -123,9 +157,10 @@ describe("live review updates", () => {
   it("lets a second review server for the same repository subscribe to the first one's hub, and both push updates [TEST-212]", async () => {
     const { eventsRoot, common } = await seedRepository();
     const first = await startServer(eventsRoot);
-    const second = await startServer(eventsRoot);
+    // In its own process, as in real use: two servers in one process would wait for each other's work.
+    const second = await startServerProcess(eventsRoot);
     expect(first.notificationRole()).toBe("hub");
-    expect(second.notificationRole()).toBe("subscriber");
+    expect(second.role).toBe("subscriber");
     const firstStream = await openStream(first);
     const secondStream = await openStream(second);
     await Promise.all([firstStream.next(() => true), secondStream.next(() => true)]);
