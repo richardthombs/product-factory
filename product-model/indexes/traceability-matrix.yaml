@@ -1580,7 +1580,7 @@ capabilities:
                 tests:
                   - TEST-188
                   - TEST-189
-                text: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade.
+                text: Given an event store containing an event type or event format version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade.
             description: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
             requirement_id: REQ-072
           - acceptance_criteria:
@@ -1613,8 +1613,8 @@ capabilities:
                 text: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code.
             description: Each release shall add a sample event store written by that release to the repository's compatibility fixtures, and every later release shall be tested against all of them before it is published.
             requirement_id: REQ-076
-        status: defining
-        status_reason: Specified for packaging Product Factory; not yet reviewed.
+        status: in_delivery
+        status_reason: "Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075)."
       - feature_id: FEAT-034
         feature_name: Use the packaged tooling in this repository
         requirements:
@@ -1647,7 +1647,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1089
-  last_event_id: EVT-20261220-0236
-  last_occurred_at: 2026-12-20T16:19:48.292Z
+  event_count: 1093
+  last_event_id: EVT-20261220-0240
+  last_occurred_at: 2026-12-20T16:30:43.194Z
   test_count: 309

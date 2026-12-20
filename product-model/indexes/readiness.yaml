@@ -148,8 +148,8 @@ features:
     status_reason: Specified for packaging Product Factory; not yet reviewed.
   - capability_id: CAP-005
     feature_id: FEAT-033
-    status: defining
-    status_reason: Specified for packaging Product Factory; not yet reviewed.
+    status: in_delivery
+    status_reason: "Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075)."
   - capability_id: CAP-005
     feature_id: FEAT-034
     status: defining

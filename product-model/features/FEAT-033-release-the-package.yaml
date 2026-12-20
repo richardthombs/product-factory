@@ -4,7 +4,7 @@
 capability_id: CAP-005
 description: Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
 id: FEAT-033
-last_event_id: EVT-20261219-0593
+last_event_id: EVT-20261220-0237
 name: Release the package
 requirement_ids:
   - REQ-069
@@ -13,6 +13,6 @@ requirement_ids:
   - REQ-072
   - REQ-075
   - REQ-076
-revision: 8
-status: defining
-status_reason: Specified for packaging Product Factory; not yet reviewed.
+revision: 9
+status: in_delivery
+status_reason: "Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075)."

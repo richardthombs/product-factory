@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-178
-description: Add an event with an event type the installed release does not know to a temporary store and run validate-events, rebuild, test-results, the review server and a create command; each stops with a non-zero exit code, names the unknown event type, suggests upgrading, and writes nothing.
+description: Add an event with an event type the installed release does not know to a temporary store and run validate-events, rebuild, test-results and a create command; each stops with a non-zero exit code, names the unknown event type, suggests upgrading, and writes nothing. The review server shows the same message instead of the model.
 id: TEST-188
-last_event_id: EVT-20261219-0575
-revision: 1
+last_event_id: EVT-20261220-0239
+revision: 2

@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 101
 - Acceptance Criteria: 273
 - Tests: 309
-- Projected from events: 1089
-- Last event: EVT-20261220-0236 @ 2026-12-20T16:19:48.292Z
+- Projected from events: 1093
+- Last event: EVT-20261220-0240 @ 2026-12-20T16:30:43.194Z
 
 # Capabilities
 
@@ -877,10 +877,10 @@ Requirements:
     - **AC-171**: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed. `TEST-177`, `TEST-178`.
     - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server. `TEST-179`, `TEST-180`.
 
-### FEAT-033 — Release the package (defining)
+### FEAT-033 — Release the package (in_delivery)
 
 Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
-Status reason: Specified for packaging Product Factory; not yet reviewed.
+Status reason: Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075).
 
 
 Requirements:
@@ -901,7 +901,7 @@ Requirements:
 - **REQ-072**: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
   - Acceptance criteria:
     - **AC-177**: Given an event store written by an earlier release, when a later release validates and projects it, then it succeeds without the store being changed. `TEST-187`.
-    - **AC-178**: Given an event store containing an event type or schema version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade. `TEST-188`, `TEST-189`.
+    - **AC-178**: Given an event store containing an event type or event format version that the installed release does not know, when any command runs, then it stops with a message naming what it does not recognise and suggesting an upgrade. `TEST-188`, `TEST-189`.
 
 - **REQ-075**: Every product event shall record the version of the event format it was written in, and each release shall state the newest event format version it supports.
   - Acceptance criteria:

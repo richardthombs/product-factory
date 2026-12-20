@@ -706,10 +706,10 @@ tests:
     description: For each event store fixture captured from an earlier release, including events in the older TestCreated shape, run the current validate-events and rebuild; both succeed and the fixture files are byte-for-byte unchanged.
     id: TEST-187
   - acceptance_criterion_id: AC-178
-    description: Add an event with an event type the installed release does not know to a temporary store and run validate-events, rebuild, test-results, the review server and a create command; each stops with a non-zero exit code, names the unknown event type, suggests upgrading, and writes nothing.
+    description: Add an event with an event type the installed release does not know to a temporary store and run validate-events, rebuild, test-results and a create command; each stops with a non-zero exit code, names the unknown event type, suggests upgrading, and writes nothing. The review server shows the same message instead of the model.
     id: TEST-188
   - acceptance_criterion_id: AC-178
-    description: Add an event declaring a schema version newer than the installed release supports and run validate-events; it stops naming the event, its schema version and the newest version supported, and suggests upgrading.
+    description: Add an event declaring an event format version newer than the installed release supports and run validate-events; it stops naming the event, its event format version and the newest version supported, and suggests upgrading.
     id: TEST-189
   - acceptance_criterion_id: AC-179
     description: Read this repository's CI workflow; it builds the package from the checked-out commit and runs that built product-factory command, not the TypeScript sources, to validate events and rebuild the product model.
