@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { EventType, EntityType } from "../schemas/events.js";
 
 export type ReconciliationStatus = "clean" | "conflicts";

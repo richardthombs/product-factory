@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // The projection view model is the only input to the review UI renderer.
 //
 // It is a plain, JSON-serialisable representation of the product model projected

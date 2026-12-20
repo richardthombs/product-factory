@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
 import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";

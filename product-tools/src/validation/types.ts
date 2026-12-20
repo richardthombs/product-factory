@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { ProductEvent } from "../schemas/events.js";
 
 export type ValidationError = {

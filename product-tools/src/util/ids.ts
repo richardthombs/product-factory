@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { LoadedEvent } from "../validation/types.js";
 
 export function nextEntityId(prefix: "PROD" | "CAP" | "FEAT" | "REQ" | "AC" | "TEST", existingIds: string[]): string {

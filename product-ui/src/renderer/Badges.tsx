@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { formatStatusLabel } from "../contract/projectionViewModel.js";
 import { Tooltip } from "./Tooltip.js";
 

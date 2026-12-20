@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { ProductModelState, ProjectionSummary } from "./types.js";
 
 export function renderProjectDocument(state: ProductModelState, summary: ProjectionSummary): string {

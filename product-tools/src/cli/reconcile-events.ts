@@ -1,10 +1,11 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineCommand, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
 import { reportFolders } from "./folders.js";
 import { reconcileEvents } from "../reconciliation/reconcileEvents.js";
 import { writeReconciliationArtifactsForReport } from "../reconciliation/writeReconciliationArtifacts.js";
 
-async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+async function main(args: ParsedArgs): Promise<number> {
   const { cwd, eventsRoot, outputRoot } = reportFolders(singleArg(args, "events-root"), singleArg(args, "output-root") ?? singleArg(args, "model-root"));
   const report = await reconcileEvents({
     baseBranch: requiredArg(args, "base"),
@@ -13,7 +14,7 @@ async function main(): Promise<void> {
   });
 
   if (report.status === "clean") {
-    return;
+    return 0;
   }
 
   const result = await writeReconciliationArtifactsForReport(report, { cwd, outputRoot });
@@ -21,52 +22,19 @@ async function main(): Promise<void> {
   process.stdout.write(
     `Reconciliation failed with ${report.conflicting_event_count} conflict(s). Artifacts written to ${result.yamlPath} and ${result.markdownPath}.\n`,
   );
-  process.exitCode = 1;
+  return 1;
 }
 
-function parseArgs(argv: string[]): Record<string, string[]> {
-  const parsed: Record<string, string[]> = {};
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const token = argv[index];
-    if (!token.startsWith("--")) {
-      throw new Error(`Unexpected argument '${token}'. Expected flags like --base main`);
-    }
-
-    const key = token.slice(2);
-    const value = argv[index + 1];
-    if (!value || value.startsWith("--")) {
-      throw new Error(`Missing value for --${key}`);
-    }
-
-    parsed[key] ??= [];
-    parsed[key].push(value);
-    index += 1;
-  }
-
-  return parsed;
-}
-
-function requiredArg(args: Record<string, string[]>, key: string): string {
-  const value = singleArg(args, key);
-  if (!value) {
-    throw new Error(`Missing required argument --${key}`);
-  }
-  return value;
-}
-
-function singleArg(args: Record<string, string[]>, key: string): string | undefined {
-  const values = args[key];
-  if (!values || values.length === 0) {
-    return undefined;
-  }
-  if (values.length > 1) {
-    throw new Error(`Argument --${key} may only be provided once`);
-  }
-  return values[0];
-}
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export const command = defineCommand({
+  name: "reconcile-events",
+  summary: "Check this branch's product events against the latest base branch; exits 1 and writes reports if any are stale.",
+  options: [
+    { name: "base", value: "BRANCH", description: "The branch to compare with, such as main or origin/main.", required: true },
+    { name: "events-root", value: "FOLDER", description: "The product events folder. Defaults to the configured one." },
+    { name: "output-root", value: "FOLDER", description: "Where to write the reports. Defaults to the configured branch-delta folder." },
+    { name: "model-root", value: "FOLDER", description: "The same as --output-root; kept for earlier scripts." },
+  ],
+  run: main,
 });
+
+runIfMain(import.meta.url, command);

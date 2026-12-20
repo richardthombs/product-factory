@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { compareTestResultEvents, validateTestResultEvent, type TestResultEvent } from "./events.js";

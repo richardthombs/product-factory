@@ -173,11 +173,16 @@ product-events/   Event history — the source of truth (product-events/YYYY/MM/
 product-model/    Generated current-state model — read it, never edit it
 product-tools/    TypeScript command-line tools and their tests
 product-ui/       Web UI for reviewing the product model (React renderer and local server)
+bin/              The product-factory command of the package (npm run build compiles into dist/)
 docs/             Design notes, specifications and workflow guides
 product-factory.config.json  Optional settings: expected platforms and test result sources
 .githooks/        Git hooks that gate pushes and merges to main (enabled by npm install)
 .github/          CI workflow
 ```
+
+## Licence
+
+Product Factory is free software under the GNU General Public License, version 3 or later ([`LICENSE`](LICENSE)). The vitest reporter, which other repositories add to their tests, and the modules it uses are under the GNU Lesser General Public License, version 3 or later ([`COPYING.LESSER`](COPYING.LESSER)), so a repository under any licence can use it. The JSON Schemas, and the files Product Factory will write into other repositories, are under MIT No Attribution ([`LICENSE-MIT-0`](LICENSE-MIT-0)). Each source file states its licence in its first lines.
 
 ## Further reading
 

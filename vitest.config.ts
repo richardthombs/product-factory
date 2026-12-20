@@ -9,6 +9,8 @@ export default defineConfig({
     // child processes. On Windows these regularly exceed vitest's 5s default.
     testTimeout: 60_000,
     hookTimeout: 60_000,
+    // Packs the package once, before any test, for the tests that install it.
+    globalSetup: ["product-tools/tests/setup/packPackage.ts"],
     // Every Git command a test runs (Git reads these variables as configuration) keeps Windows'
     // line-ending conversion but does not warn about it. Tests write files with LF endings, and
     // Git for Windows would otherwise print "LF will be replaced by CRLF" for each one it adds.

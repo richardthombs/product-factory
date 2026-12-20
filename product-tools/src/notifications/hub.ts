@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { unlink } from "node:fs/promises";
 import net from "node:net";
 import path from "node:path";

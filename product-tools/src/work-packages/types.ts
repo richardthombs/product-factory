@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { BranchDeltaChangeCategory, BranchDeltaOptions } from "../delta/types.js";
 
 export type WorkPackage = {

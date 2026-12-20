@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 const GENERATED_HEADER = [
   "<!-- Generated from /product-events. -->",
   "<!-- Do not edit directly. -->",

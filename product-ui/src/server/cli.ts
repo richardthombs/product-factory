@@ -1,22 +1,25 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
+import { defineCommand, runIfMain, singleArg, UsageError, type ParsedArgs } from "../../../product-tools/src/cli/args.js";
 import { eventsFolder } from "../../../product-tools/src/cli/folders.js";
 import { DEFAULT_REVIEW_HOST, DEFAULT_REVIEW_PORT, startReviewServer } from "./reviewServer.js";
 
-async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+async function main(args: ParsedArgs): Promise<void> {
   // The events folder of the repository containing the current folder, unless --events-root is given.
-  const eventsRoot = eventsFolder(args["events-root"]);
-  const port = args.port ? Number.parseInt(args.port, 10) : DEFAULT_REVIEW_PORT;
+  const eventsRoot = eventsFolder(singleArg(args, "events-root"));
+  const portArg = singleArg(args, "port");
+  const port = portArg ? Number(portArg) : DEFAULT_REVIEW_PORT;
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
-    throw new Error(`Invalid --port '${args.port}'`);
+    throw new UsageError(`Invalid --port '${portArg}': give a whole number from 0 to 65535`);
   }
+  const testEventsArg = singleArg(args, "test-events-dir");
 
   const server = await startReviewServer({
     eventsRoot,
-    testEventsDir: args["test-events-dir"] ? path.resolve(process.cwd(), args["test-events-dir"]) : undefined,
+    testEventsDir: testEventsArg ? path.resolve(process.cwd(), testEventsArg) : undefined,
     port,
-    host: args.host ?? DEFAULT_REVIEW_HOST,
+    host: singleArg(args, "host") ?? DEFAULT_REVIEW_HOST,
   });
 
   console.log(`Product model review UI running at ${server.url}`);
@@ -37,24 +40,16 @@ async function main(): Promise<void> {
   process.once("SIGTERM", shutdown);
 }
 
-function parseArgs(argv: string[]): Record<string, string> {
-  const parsed: Record<string, string> = {};
-  for (let index = 0; index < argv.length; index += 1) {
-    const token = argv[index];
-    if (!token.startsWith("--")) {
-      throw new Error(`Unexpected argument '${token}'. Expected flags like --port 5180`);
-    }
-    const value = argv[index + 1];
-    if (!value || value.startsWith("--")) {
-      throw new Error(`Missing value for ${token}`);
-    }
-    parsed[token.slice(2)] = value;
-    index += 1;
-  }
-  return parsed;
-}
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export const command = defineCommand({
+  name: "review",
+  summary: "Serve the review UI, which shows the product model and its test results and updates live.",
+  options: [
+    { name: "port", value: "PORT", description: `The port to serve on. Defaults to ${DEFAULT_REVIEW_PORT}; 0 picks a free one.` },
+    { name: "host", value: "HOST", description: `The address to listen on. Defaults to ${DEFAULT_REVIEW_HOST}.` },
+    { name: "events-root", value: "FOLDER", description: "The product events folder. Defaults to the configured one." },
+    { name: "test-events-dir", value: "FOLDER", description: "The test events folder. Defaults to PRODUCT_TEST_EVENTS_DIR or the configured one." },
+  ],
+  run: main,
 });
+
+runIfMain(import.meta.url, command);

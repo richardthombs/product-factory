@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { Fragment, type ReactNode } from "react";
 import { formatPlatformList, formatPlatformName, type ChangeView, type EntityView, type ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { toGeneratedMarkdown } from "../util/markdown.js";

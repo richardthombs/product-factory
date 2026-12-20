@@ -1,9 +1,10 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
 import { commandFolders } from "./folders.js";
 import { createRequirement } from "../commands/createRequirement.js";
 
-async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+async function main(args: ParsedArgs): Promise<void> {
   const result = await createRequirement({
     featureId: requiredArg(args, "feature"),
     description: requiredArg(args, "description"),
@@ -25,50 +26,16 @@ async function main(): Promise<void> {
   }
 }
 
-function parseArgs(argv: string[]): Record<string, string[]> {
-  const parsed: Record<string, string[]> = {};
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const token = argv[index];
-    if (!token.startsWith("--")) {
-      throw new Error(`Unexpected argument '${token}'. Expected flags like --feature value`);
-    }
-
-    const key = token.slice(2);
-    const value = argv[index + 1];
-    if (!value || value.startsWith("--")) {
-      throw new Error(`Missing value for --${key}`);
-    }
-
-    parsed[key] ??= [];
-    parsed[key].push(value);
-    index += 1;
-  }
-
-  return parsed;
-}
-
-function requiredArg(args: Record<string, string[]>, key: string): string {
-  const value = singleArg(args, key);
-  if (!value) {
-    throw new Error(`Missing required argument --${key}`);
-  }
-  return value;
-}
-
-function singleArg(args: Record<string, string[]>, key: string): string | undefined {
-  const values = args[key];
-  if (!values || values.length === 0) {
-    return undefined;
-  }
-  if (values.length > 1 && key !== "acceptance-criterion-text") {
-    throw new Error(`Argument --${key} may only be provided once`);
-  }
-  return values[0];
-}
-
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export const command = defineCommand({
+  name: "create-requirement",
+  summary: "Add a requirement and its acceptance criteria to a feature.",
+  options: [
+    { name: "feature", value: "ID", description: "The feature the requirement belongs to, such as FEAT-001.", required: true },
+    { name: "description", value: "TEXT", description: "The requirement's text.", required: true },
+    { name: "acceptance-criterion-text", value: "TEXT", description: "An acceptance criterion of the requirement. Give at least one.", repeatable: true },
+    ...EVENT_WRITER_OPTIONS,
+  ],
+  run: main,
 });
+
+runIfMain(import.meta.url, command);

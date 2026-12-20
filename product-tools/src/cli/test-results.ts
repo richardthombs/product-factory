@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineCommand, runIfMain, type ParsedArgs, singleArg } from "./args.js";
 import path from "node:path";
 import { resolveWorkspace, workspaceAt } from "../config/workspace.js";
 import { replayEvents } from "../projection/replay.js";
@@ -10,12 +12,13 @@ import { validateEvents } from "../validation/validateEvents.js";
 
 // Prints the current test results, projected in memory from test-events/.
 // Nothing is written anywhere.
-async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+async function main(args: ParsedArgs): Promise<void> {
+  const eventsArg = singleArg(args, "events-root");
+  const testEventsArg = singleArg(args, "test-events-dir");
   // With --events-root, the repository is the one holding those events.
-  const workspace = args["events-root"] ? workspaceAt(repositoryRootForEvents(path.resolve(args["events-root"]))) : resolveWorkspace();
-  const eventsRoot = args["events-root"] ? path.resolve(args["events-root"]) : workspace.productEvents;
-  const testEventsDir = args["test-events-dir"] ? path.resolve(args["test-events-dir"]) : workspace.testEvents;
+  const workspace = eventsArg ? workspaceAt(repositoryRootForEvents(path.resolve(eventsArg))) : resolveWorkspace();
+  const eventsRoot = eventsArg ? path.resolve(eventsArg) : workspace.productEvents;
+  const testEventsDir = testEventsArg ? path.resolve(testEventsArg) : workspace.testEvents;
   const repoRoot = workspace.root;
 
   const validation = await validateEvents(eventsRoot);
@@ -106,20 +109,14 @@ function formatStatus(status: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-function parseArgs(argv: string[]): Record<string, string> {
-  const parsed: Record<string, string> = {};
-  for (let index = 0; index < argv.length; index += 2) {
-    const token = argv[index];
-    const value = argv[index + 1];
-    if (!token.startsWith("--") || value === undefined) {
-      throw new Error(`Unexpected argument '${token}'. Expected --events-root or --test-events-dir with a value`);
-    }
-    parsed[token.slice(2)] = value;
-  }
-  return parsed;
-}
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export const command = defineCommand({
+  name: "test-results",
+  summary: "Print the current test results for each platform. Writes nothing.",
+  options: [
+    { name: "events-root", value: "FOLDER", description: "The product events folder. Defaults to the configured one." },
+    { name: "test-events-dir", value: "FOLDER", description: "The test events folder. Defaults to PRODUCT_TEST_EVENTS_DIR or the configured one." },
+  ],
+  run: main,
 });
+
+runIfMain(import.meta.url, command);

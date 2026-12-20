@@ -1,9 +1,10 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
 import { commandFolders } from "./folders.js";
 import { createProduct } from "../commands/createProduct.js";
 
-async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+async function main(args: ParsedArgs): Promise<void> {
   const result = await createProduct({
     name: requiredArg(args, "name"),
     description: requiredArg(args, "description"),
@@ -21,50 +22,15 @@ async function main(): Promise<void> {
   console.log(`- wrote: ${result.file}`);
 }
 
-function parseArgs(argv: string[]): Record<string, string[]> {
-  const parsed: Record<string, string[]> = {};
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const token = argv[index];
-    if (!token.startsWith("--")) {
-      throw new Error(`Unexpected argument '${token}'. Expected flags like --name value`);
-    }
-
-    const key = token.slice(2);
-    const value = argv[index + 1];
-    if (!value || value.startsWith("--")) {
-      throw new Error(`Missing value for --${key}`);
-    }
-
-    parsed[key] ??= [];
-    parsed[key].push(value);
-    index += 1;
-  }
-
-  return parsed;
-}
-
-function requiredArg(args: Record<string, string[]>, key: string): string {
-  const value = singleArg(args, key);
-  if (!value) {
-    throw new Error(`Missing required argument --${key}`);
-  }
-  return value;
-}
-
-function singleArg(args: Record<string, string[]>, key: string): string | undefined {
-  const values = args[key];
-  if (!values || values.length === 0) {
-    return undefined;
-  }
-  if (values.length > 1) {
-    throw new Error(`Argument --${key} may only be provided once`);
-  }
-  return values[0];
-}
-
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export const command = defineCommand({
+  name: "create-product",
+  summary: "Record the product. Only when there are no product events yet.",
+  options: [
+    { name: "name", value: "TEXT", description: "The product's name.", required: true },
+    { name: "description", value: "TEXT", description: "What the product is for.", required: true },
+    ...EVENT_WRITER_OPTIONS,
+  ],
+  run: main,
 });
+
+runIfMain(import.meta.url, command);

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Public entry point of the reusable review UI renderer.
 // Everything exported here depends only on React and the projection view model contract.
 export * from "../contract/projectionViewModel.js";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { LoadedEvent } from "../validation/types.js";
 
 // Product event timestamps are always UTC instants written with a trailing Z,

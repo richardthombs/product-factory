@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": ".",
+    "declaration": true,
+    "types": ["node"]
+  },
+  "include": ["product-tools/src/**/*.ts", "product-ui/src/server/**/*.ts", "product-ui/src/contract/**/*.ts"]
+}

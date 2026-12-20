@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
 import { existsSync } from "node:fs";
 import path from "node:path";
 

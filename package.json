@@ -1,8 +1,35 @@
 {
-  "name": "product-factory",
+  "name": "@richardthombs/product-factory",
   "version": "0.1.0",
   "private": true,
+  "description": "Event-sourced product model tooling: record how a product should behave as events, generate a readable model, review it in a live UI and trace test results back to acceptance criteria.",
+  "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT-0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richardthombs/product-factory.git"
+  },
   "type": "module",
+  "bin": {
+    "product-factory": "bin/product-factory.js"
+  },
+  "exports": {
+    "./vitest": {
+      "types": "./dist/product-tools/src/testResults/vitestReporter.d.ts",
+      "default": "./dist/product-tools/src/testResults/vitestReporter.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "LICENSE",
+    "COPYING.LESSER",
+    "LICENSE-MIT-0",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "validate-events": "tsx product-tools/src/cli/validate-events.ts",
     "project-model": "tsx product-tools/src/cli/project-model.ts",
@@ -28,14 +55,22 @@
     "fetch-test-results": "tsx product-tools/src/cli/fetch-test-results.ts",
     "review-ui": "tsx product-ui/src/server/cli.ts",
     "test": "vitest run",
-    "prepare": "node product-tools/scripts/install-git-hooks.mjs"
+    "prepare": "node product-tools/scripts/install-git-hooks.mjs",
+    "build": "node product-tools/scripts/build.mjs",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "ajv": "^8.20.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "yaml": "^2.8.1",
     "zod": "^3.25.76"
+  },
+  "peerDependencies": {
+    "vitest": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
@@ -45,6 +80,8 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsx": "^4.20.3",
     "typescript": "^5.9.2",
     "vite": "^7.3.8",

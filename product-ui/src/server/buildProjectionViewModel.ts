@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {
   CAPABILITY_STATUS_DESCRIPTIONS,
   FEATURE_STATUS_DESCRIPTIONS,

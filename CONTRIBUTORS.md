@@ -19,7 +19,9 @@ You need Node.js 24 or later, npm and Git.
 npm install   # also enables the Git hooks in .githooks/ for this clone
 ```
 
-There is no compile step. All commands run TypeScript directly through [`tsx`](https://github.com/privatenumber/tsx), and `tsconfig.json` is set to `noEmit`.
+In this repository the npm scripts run TypeScript directly through [`tsx`](https://github.com/privatenumber/tsx), and `tsconfig.json` is set to `noEmit`, so there is no compile step while you work.
+
+The package that other repositories install is compiled. `npm run build` compiles the sources to JavaScript in the git-ignored `dist/` folder, using `tsconfig.build.json`, and copies the JSON Schemas beside them. `npm pack` builds first, and the tests pack and install the package once per run to check it as another repository would use it. The single `product-factory` command starts at `bin/product-factory.js`, which checks the Node.js version against `engines` in `package.json` before loading `dist/product-tools/src/cli/product-factory.js`.
 
 | Task | Command |
 | --- | --- |
@@ -28,6 +30,8 @@ There is no compile step. All commands run TypeScript directly through [`tsx`](h
 | Watch mode | `npx vitest` |
 | Type-check | `npx tsc -p tsconfig.json` |
 | Validate events and regenerate the model | `npm run rebuild` |
+| Build the package into `dist/` | `npm run build` |
+| Try the built command | `node bin/product-factory.js --help` |
 
 Main dependencies: [`zod`](https://zod.dev) for event schemas, [`yaml`](https://eemeli.org/yaml/) for reading and writing YAML, and [`vitest`](https://vitest.dev) for tests. The review UI uses [React](https://react.dev) 19 and [Vite](https://vite.dev) 7, with [jsdom](https://github.com/jsdom/jsdom) and [Testing Library](https://testing-library.com) for component tests. Vite is pinned to 7 to match Vitest 3, which is also why `@vitejs/plugin-react` is pinned to 5.
 
@@ -165,8 +169,8 @@ Tests live in `product-tools/tests/` and `product-ui/tests/`, and follow a few c
 ### Adding a new command for an existing event type
 
 1. Add the implementation in `product-tools/src/commands/`, copying the closest existing command.
-2. Add a thin entry point in `product-tools/src/cli/`.
-3. Add the npm script to `package.json`.
+2. Add a thin entry point in `product-tools/src/cli/` that exports `command`, made with `defineCommand` from `cli/args.ts`. List every option it accepts, so `--help` describes it and unknown options are refused, and end it with `runIfMain(import.meta.url, command)`.
+3. Add it to `SUB_COMMANDS` in `cli/product-factory.ts`, and add the npm script to `package.json`.
 4. Add tests in `product-tools/tests/`.
 5. Document it in `product-tools/README.md`, `AGENTS.md` and, if it's user-facing, `README.md`.
 
@@ -188,6 +192,12 @@ A quick way to find every place an existing type is handled:
 ```bash
 git grep -n '"FeatureChanged"' -- product-tools/src
 ```
+
+### Licence lines
+
+Every source file starts with an SPDX licence line. The vitest reporter, and every module it imports directly or indirectly, are `LGPL-3.0-or-later`, so that a repository under any licence can use the reporter. Every other file is `GPL-3.0-or-later`. Files `init` writes and the JSON Schemas are `MIT-0`. The full texts are in `LICENSE`, `COPYING.LESSER` and `LICENSE-MIT-0`.
+
+After adding a source file, or making the reporter import another module, run `node product-tools/scripts/licences.mjs` to write or correct every licence line. A test fails while any line is missing or wrong.
 
 ### Changing what the generated model looks like
 

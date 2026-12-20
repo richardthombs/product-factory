@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectionResponse, ProjectionValidationError, ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { ProductModelView } from "../renderer/index.js";

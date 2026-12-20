@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import { CONFIG_FILE_NAME } from "../config/config.js";
 import { resolveWorkspace, workspaceAt } from "../config/workspace.js";

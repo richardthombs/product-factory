@@ -20,6 +20,8 @@ npm run reconcile-events -- --base main
 npm run rebuild
 ```
 
+Every command is also a sub-command of the single `product-factory` command that the package `@richardthombs/product-factory` provides, with the same options and exit codes: `npm run create-capability -- --name …` here is `product-factory create-capability --name …` in a repository that installs the package. `product-factory --help` lists the sub-commands, `product-factory <sub-command> --help` lists a sub-command's options, and an option a sub-command does not know is refused. `product-factory --version` prints the package version on its first line and the newest event format version on its second. To try it from this repository, run `npm run build`, then `node bin/product-factory.js --help`.
+
 Each command finds the repository root by walking up to the nearest folder containing `product-factory.config.json`, `product-events` or `.git`, and uses the folders that file names, or the defaults (`product-events`, `product-model`, `test-events` and `branch-delta`). The `--events-root` and `--model-root` options take precedence. See [`docs/configuration.md`](../docs/configuration.md).
 
 Local Git hook setup for gating merges to `main` is documented in:

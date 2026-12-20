@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { useMemo, useState, type ReactNode } from "react";
 import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { EntityDetails } from "./EntityDetails.js";

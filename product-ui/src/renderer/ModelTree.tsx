@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { useEffect, useState } from "react";
 import type { EntityKind, EntityView, ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { childrenOf, entitySummary } from "./projectionIndex.js";

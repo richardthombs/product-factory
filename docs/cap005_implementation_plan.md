@@ -61,10 +61,10 @@ This must be in place before any release writes events.
 
 **Features:** FEAT-029 (REQ-059 to REQ-061), FEAT-032 (REQ-068), and the licence files of REQ-071 (FEAT-033). **Size:** large, so it is delivered in two pull requests:
 
-- **3a:** the build, the single command, the Node check, the reporter export and the licence files. **Scenarios:** TEST-141 to TEST-148, TEST-150, TEST-151, TEST-197.
+- **3a:** the build, the single command, the Node check, the reporter export and the licence files. **Scenarios:** TEST-142 to TEST-148, TEST-150, TEST-151, TEST-197.
 - **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, TEST-310.
 
-TEST-149 and TEST-185 check the `init` templates, so they are built in part 4.
+TEST-149 and TEST-185 check the `init` templates, and TEST-141 checks that `--help` lists `init`, so all three are built in part 4.
 
 **Specification changes approved in the review of part 3:**
 - TEST-142: the first line of `--version` is exactly the package version; the second gives the event format version (TEST-197).
@@ -86,7 +86,7 @@ TEST-149 and TEST-185 check the `init` templates, so they are built in part 4.
 
 ## Part 4: `check` and the core of `init`
 
-**Features:** FEAT-031 (REQ-064, REQ-065, REQ-067, REQ-074, REQ-097, REQ-099, the hook half of REQ-066, and AC-176). **Size:** large. **Scenarios:** TEST-149, TEST-158 to TEST-171, TEST-173, TEST-174, TEST-175, TEST-176, TEST-185, TEST-186, TEST-192 to TEST-194, TEST-293 to TEST-299, TEST-301 to TEST-306.
+**Features:** FEAT-031 (REQ-064, REQ-065, REQ-067, REQ-074, REQ-097, REQ-099, the hook half of REQ-066, and AC-176). **Size:** large. **Scenarios:** TEST-141, TEST-149, TEST-158 to TEST-171, TEST-173, TEST-174, TEST-175, TEST-176, TEST-185, TEST-186, TEST-192 to TEST-194, TEST-293 to TEST-299, TEST-301 to TEST-306.
 
 - **`check --base <branch>`.** It validates the events, rebuilds the model, checks that the committed model matches (`git diff --exit-code --ignore-cr-at-eol`), and reconciles against the base branch. If one of these fails, it names the check that failed and exits non-zero.
 - **Delimited blocks (D6).** One module handles BEGIN and END comment blocks for any file. It finds a block, recognises incomplete or duplicated delimiters, recognises hand-edited text, and replaces only the text between the delimiters. AGENTS.md uses HTML comments; `.gitattributes` and `.gitignore` use `#` comments. Templates live in `templates/`, and each states that it is MIT-0 (AC-176).
@@ -143,9 +143,9 @@ TEST-149 and TEST-185 check the `init` templates, so they are built in part 4.
 |---|---|---|---|---|
 | 1 Folders and root | FEAT-030 | 6 | none | none |
 | 2 Event format version | FEAT-033 (REQ-072, REQ-075) | 4 | none | D5 |
-| 3a Packaged command | FEAT-029, REQ-071 licence files | 11 | 1, 2 | D2, D3, D8 |
+| 3a Packaged command | FEAT-029, REQ-071 licence files | 10 | 1, 2 | D2, D3, D8 |
 | 3b Packaged review UI | FEAT-032 | 5 | 3a | D9 |
-| 4 `check` and `init` core | FEAT-031, TEST-149, TEST-185 | 37 | 1, 3 | D6, D7 |
+| 4 `check` and `init` core | FEAT-031, TEST-141, TEST-149, TEST-185 | 38 | 1, 3 | D6, D7 |
 | 5 CI and interactive `init` | FEAT-031 | 22 (21 built) | 4 | D1 |
 | 6 Self-hosting | FEAT-034 | 4 | 3, 4 | none |
 | 7 Release | FEAT-033 | 8 | 3 to 6 | D4, npm scope, first tag |

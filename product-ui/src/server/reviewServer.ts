@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import path from "node:path";

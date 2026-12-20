@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
 import net from "node:net";
 import { channelAddress, repositoryRootForEvents } from "./channel.js";
 import { NOTIFICATION_SCHEMA_VERSION, serialiseMessage, type Notification } from "./messages.js";

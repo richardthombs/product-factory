@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { requireEntityRevision } from "../projection/replay.js";
 import type { ProductModelState } from "../projection/types.js";
 import type { ConcurrencyPrecondition, EntityType, EventMetadata } from "../schemas/events.js";

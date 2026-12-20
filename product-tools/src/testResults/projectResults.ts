@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import type { ProductModelState } from "../projection/types.js";
 import type { LoadedEvent } from "../validation/types.js";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import type { CapabilityStatus, FeatureStatus } from "../domain/status.js";
 import type { EntityType } from "../schemas/events.js";
 

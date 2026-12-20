@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { crc32, inflateRawSync } from "node:zlib";
 
 export type ZipEntry = { name: string; data: Buffer };

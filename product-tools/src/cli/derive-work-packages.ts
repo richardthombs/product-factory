@@ -1,12 +1,13 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineCommand, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import YAML from "yaml";
 import { reportFolders } from "./folders.js";
 import { writeWorkPackageArtifacts } from "../work-packages/writeWorkPackageArtifacts.js";
 
-async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+async function main(args: ParsedArgs): Promise<void> {
   const result = await writeWorkPackageArtifacts({
     baseBranch: requiredArg(args, "base"),
     ...reportFolders(singleArg(args, "events-root"), singleArg(args, "output-root") ?? singleArg(args, "model-root")),
@@ -58,49 +59,18 @@ function renderReport(report: Awaited<ReturnType<typeof writeWorkPackageArtifact
   }
 }
 
-function parseArgs(argv: string[]): Record<string, string[]> {
-  const parsed: Record<string, string[]> = {};
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const token = argv[index];
-    if (!token.startsWith("--")) {
-      throw new Error(`Unexpected argument '${token}'. Expected flags like --base main`);
-    }
-
-    const key = token.slice(2);
-    const value = argv[index + 1];
-    if (!value || value.startsWith("--")) {
-      throw new Error(`Missing value for --${key}`);
-    }
-
-    parsed[key] ??= [];
-    parsed[key].push(value);
-    index += 1;
-  }
-
-  return parsed;
-}
-
-function requiredArg(args: Record<string, string[]>, key: string): string {
-  const value = singleArg(args, key);
-  if (!value) {
-    throw new Error(`Missing required argument --${key}`);
-  }
-  return value;
-}
-
-function singleArg(args: Record<string, string[]>, key: string): string | undefined {
-  const values = args[key];
-  if (!values || values.length === 0) {
-    return undefined;
-  }
-  if (values.length > 1) {
-    throw new Error(`Argument --${key} may only be provided once`);
-  }
-  return values[0];
-}
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export const command = defineCommand({
+  name: "derive-work-packages",
+  summary: "Turn this branch's product changes into implementation work packages, grouped by feature.",
+  options: [
+    { name: "base", value: "BRANCH", description: "The branch to compare with, such as main or origin/main.", required: true },
+    { name: "events-root", value: "FOLDER", description: "The product events folder. Defaults to the configured one." },
+    { name: "output-root", value: "FOLDER", description: "Where to write the reports. Defaults to the configured branch-delta folder." },
+    { name: "model-root", value: "FOLDER", description: "The same as --output-root; kept for earlier scripts." },
+    { name: "format", value: "yaml|json|text", description: "Also print the report in this format." },
+    { name: "output", value: "FILE", description: "With --format, write the printed report to this file instead." },
+  ],
+  run: main,
 });
+
+runIfMain(import.meta.url, command);

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import { getCurrentBranchName, loadGitBranchEvents, resolveGitRevision } from "../delta/gitEvents.js";
 import { getEntityRevision, replayEvents } from "../projection/replay.js";
