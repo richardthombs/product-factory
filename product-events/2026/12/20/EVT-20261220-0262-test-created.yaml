@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0262
+type: TestCreated
+occurred_at: 2026-12-20T18:34:53.703Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-278
+        expected_revision: 1
+payload:
+  test_id: TEST-314
+  acceptance_criterion_id: AC-278
+  description: In a temporary store, change the product's name, then its
+    description, then both; each run writes one ProductChanged event holding
+    only the values given, and product.yaml shows the latest values.

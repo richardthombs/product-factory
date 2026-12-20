@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0261
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T18:34:50.393Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-103
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-280
+  requirement_id: REQ-103
+  text: Given a branch that changes the product's name or description, when
+    branch-delta is run, then the report lists the change with its new values.

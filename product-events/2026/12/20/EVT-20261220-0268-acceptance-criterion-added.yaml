@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0268
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T18:35:23.556Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-104
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-283
+  requirement_id: REQ-104
+  text: Given a branch that changes a capability's name or description, when
+    branch-delta is run, then the report lists the change with its new values.

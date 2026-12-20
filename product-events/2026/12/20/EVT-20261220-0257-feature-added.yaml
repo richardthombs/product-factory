@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0257
+type: FeatureAdded
+occurred_at: 2026-12-20T18:34:50.393Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-001
+        expected_revision: 9
+payload:
+  feature_id: FEAT-040
+  capability_id: CAP-001
+  name: Change the product and capabilities
+  description: Lets the product's and each capability's name and description be
+    changed after they are recorded, keeping their IDs and history.

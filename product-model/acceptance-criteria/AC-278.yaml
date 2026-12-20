@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-278
+last_event_id: EVT-20261220-0262
+requirement_id: REQ-103
+revision: 2
+tests:
+  - TEST-314
+text: Given the product, when change-product is run with --name, --description or both, then one ProductChanged event records only the values given, and the product model and the review UI show them.

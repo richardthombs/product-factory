@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-285
+  - AC-286
+description: change-feature shall also change a feature's name, with --name, alone or together with --description.
+feature_id: FEAT-014
+id: REQ-105
+last_event_id: EVT-20261220-0276
+revision: 3

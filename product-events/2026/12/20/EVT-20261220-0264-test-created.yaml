@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0264
+type: TestCreated
+occurred_at: 2026-12-20T18:35:00.185Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-280
+        expected_revision: 1
+payload:
+  test_id: TEST-316
+  acceptance_criterion_id: AC-280
+  description: On a branch, change the product's name; branch-delta lists a
+    product change with the new name.

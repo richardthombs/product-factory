@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-279
+description: Run change-product with no options, and with the current name; each exits non-zero saying nothing would change, and no event file is written.
+id: TEST-315
+last_event_id: EVT-20261220-0263
+revision: 1

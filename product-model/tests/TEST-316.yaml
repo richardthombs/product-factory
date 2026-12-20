@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-280
+description: On a branch, change the product's name; branch-delta lists a product change with the new name.
+id: TEST-316
+last_event_id: EVT-20261220-0264
+revision: 1

@@ -4,10 +4,11 @@
 capability_id: CAP-001
 description: Updates existing feature descriptions incrementally as the product evolves.
 id: FEAT-014
-last_event_id: EVT-20261219-0458
+last_event_id: EVT-20261220-0280
 name: Change existing feature descriptions
 requirement_ids:
   - REQ-016
-revision: 3
-status: implemented
-status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+  - REQ-105
+revision: 5
+status: in_delivery
+status_reason: "Being built: changing the names and descriptions of the product, capabilities and features."

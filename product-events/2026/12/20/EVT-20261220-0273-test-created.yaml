@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0273
+type: TestCreated
+occurred_at: 2026-12-20T18:35:35.463Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-284
+        expected_revision: 1
+payload:
+  test_id: TEST-320
+  acceptance_criterion_id: AC-284
+  description: Run change-capability with an unknown capability ID; it exits
+    non-zero naming it, and no event file is written.

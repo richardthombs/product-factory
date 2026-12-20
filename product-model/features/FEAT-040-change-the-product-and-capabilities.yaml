@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-001
+description: Lets the product's and each capability's name and description be changed after they are recorded, keeping their IDs and history.
+id: FEAT-040
+last_event_id: EVT-20261220-0279
+name: Change the product and capabilities
+requirement_ids:
+  - REQ-103
+  - REQ-104
+revision: 4
+status: in_delivery
+status_reason: "Being built: changing the names and descriptions of the product, capabilities and features."

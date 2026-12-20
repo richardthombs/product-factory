@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-285
+description: In a temporary store, change a feature's name only; one FeatureChanged event holds the new name and no description, and the feature's model file shows the new name.
+id: TEST-321
+last_event_id: EVT-20261220-0277
+revision: 1

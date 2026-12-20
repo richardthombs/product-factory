@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-282
+last_event_id: EVT-20261220-0271
+requirement_id: REQ-104
+revision: 2
+tests:
+  - TEST-318
+text: Given change-capability is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing.

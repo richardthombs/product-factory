@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261220-0270
+type: TestCreated
+occurred_at: 2026-12-20T18:35:26.425Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-281
+        expected_revision: 1
+payload:
+  test_id: TEST-317
+  acceptance_criterion_id: AC-281
+  description: In a temporary store, change a capability's name, then its
+    description, then both; each run writes one CapabilityChanged event holding
+    only the values given, and the capability's model file shows the latest
+    values.

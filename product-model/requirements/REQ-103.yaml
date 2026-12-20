@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-278
+  - AC-279
+  - AC-280
+description: The system shall provide change-product, which changes the product's name, its description, or both.
+feature_id: FEAT-040
+id: REQ-103
+last_event_id: EVT-20261220-0261
+revision: 4

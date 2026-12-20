@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-284
+last_event_id: EVT-20261220-0273
+requirement_id: REQ-104
+revision: 2
+tests:
+  - TEST-320
+text: Given a capability ID that does not exist, when change-capability is run with it, then it stops with an error naming the capability and writes nothing.

@@ -172,8 +172,58 @@ capabilities:
                 text: Given an existing feature, when the change-feature helper is run with a new description, then the system records a FeatureChanged event and projects the updated feature description.
             description: The system shall provide a helper to change an existing feature description without rewriting accepted history.
             requirement_id: REQ-016
-        status: implemented
-        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-285
+                tests:
+                  - TEST-321
+                text: Given a feature, when change-feature is run with --name, then one FeatureChanged event records the new name, and the product model, the review UI and branch-delta show it.
+              - acceptance_criterion_id: AC-286
+                tests:
+                  - TEST-322
+                text: Given change-feature is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing.
+            description: change-feature shall also change a feature's name, with --name, alone or together with --description.
+            requirement_id: REQ-105
+        status: in_delivery
+        status_reason: "Being built: changing the names and descriptions of the product, capabilities and features."
+      - feature_id: FEAT-040
+        feature_name: Change the product and capabilities
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-278
+                tests:
+                  - TEST-314
+                text: Given the product, when change-product is run with --name, --description or both, then one ProductChanged event records only the values given, and the product model and the review UI show them.
+              - acceptance_criterion_id: AC-279
+                tests:
+                  - TEST-315
+                text: Given change-product is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing.
+              - acceptance_criterion_id: AC-280
+                tests:
+                  - TEST-316
+                text: Given a branch that changes the product's name or description, when branch-delta is run, then the report lists the change with its new values.
+            description: The system shall provide change-product, which changes the product's name, its description, or both.
+            requirement_id: REQ-103
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-281
+                tests:
+                  - TEST-317
+                text: Given a capability, when change-capability is run with --name, --description or both, then one CapabilityChanged event records only the values given, and the product model and the review UI show them.
+              - acceptance_criterion_id: AC-282
+                tests:
+                  - TEST-318
+                text: Given change-capability is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing.
+              - acceptance_criterion_id: AC-283
+                tests:
+                  - TEST-319
+                text: Given a branch that changes a capability's name or description, when branch-delta is run, then the report lists the change with its new values.
+              - acceptance_criterion_id: AC-284
+                tests:
+                  - TEST-320
+                text: Given a capability ID that does not exist, when change-capability is run with it, then it stops with an error naming the capability and writes nothing.
+            description: The system shall provide change-capability, which changes a capability's name, its description, or both.
+            requirement_id: REQ-104
+        status: in_delivery
+        status_reason: "Being built: changing the names and descriptions of the product, capabilities and features."
   - capability_id: CAP-002
     capability_name: Validate and project product model
     features:
@@ -1666,7 +1716,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1109
-  last_event_id: EVT-20261220-0256
-  last_occurred_at: 2026-12-20T18:15:21.638Z
-  test_count: 313
+  event_count: 1133
+  last_event_id: EVT-20261220-0280
+  last_occurred_at: 2026-12-20T18:35:50.063Z
+  test_count: 322

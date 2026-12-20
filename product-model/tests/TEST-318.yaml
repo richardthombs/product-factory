@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-282
+description: Run change-capability with no options, and with the capability's current name; each exits non-zero saying nothing would change, and no event file is written.
+id: TEST-318
+last_event_id: EVT-20261220-0271
+revision: 1

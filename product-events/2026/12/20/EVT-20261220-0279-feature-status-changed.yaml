@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0279
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T18:35:47.217Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-040
+        expected_revision: 3
+payload:
+  feature_id: FEAT-040
+  status: in_delivery
+  reason: "Being built: changing the names and descriptions of the product,
+    capabilities and features."

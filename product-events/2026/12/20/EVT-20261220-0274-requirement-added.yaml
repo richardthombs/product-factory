@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0274
+type: RequirementAdded
+occurred_at: 2026-12-20T18:35:38.243Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-014
+        expected_revision: 3
+payload:
+  requirement_id: REQ-105
+  feature_id: FEAT-014
+  description: change-feature shall also change a feature's name, with --name,
+    alone or together with --description.

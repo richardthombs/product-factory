@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0271
+type: TestCreated
+occurred_at: 2026-12-20T18:35:29.515Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-282
+        expected_revision: 1
+payload:
+  test_id: TEST-318
+  acceptance_criterion_id: AC-282
+  description: Run change-capability with no options, and with the capability's
+    current name; each exits non-zero saying nothing would change, and no event
+    file is written.

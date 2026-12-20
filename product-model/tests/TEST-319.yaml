@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-283
+description: On a branch, change a capability's name; branch-delta lists a capability change with the new name.
+id: TEST-319
+last_event_id: EVT-20261220-0272
+revision: 1

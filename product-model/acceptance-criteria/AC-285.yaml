@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-285
+last_event_id: EVT-20261220-0277
+requirement_id: REQ-105
+revision: 2
+tests:
+  - TEST-321
+text: Given a feature, when change-feature is run with --name, then one FeatureChanged event records the new name, and the product model, the review UI and branch-delta show it.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-279
+last_event_id: EVT-20261220-0263
+requirement_id: REQ-103
+revision: 2
+tests:
+  - TEST-315
+text: Given change-product is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing.

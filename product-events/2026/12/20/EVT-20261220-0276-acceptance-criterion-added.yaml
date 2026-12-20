@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0276
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T18:35:38.243Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-105
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-286
+  requirement_id: REQ-105
+  text: Given change-feature is run without any value that differs from the
+    current one, when it runs, then it stops, explaining that nothing would
+    change, and writes nothing.

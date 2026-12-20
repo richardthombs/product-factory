@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-281
+  - AC-282
+  - AC-283
+  - AC-284
+description: The system shall provide change-capability, which changes a capability's name, its description, or both.
+feature_id: FEAT-040
+id: REQ-104
+last_event_id: EVT-20261220-0269
+revision: 5

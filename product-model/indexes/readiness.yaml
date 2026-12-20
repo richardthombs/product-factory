@@ -70,8 +70,8 @@ features:
     status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-014
-    status: implemented
-    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+    status: in_delivery
+    status_reason: "Being built: changing the names and descriptions of the product, capabilities and features."
   - capability_id: CAP-002
     feature_id: FEAT-015
     status: implemented
@@ -174,5 +174,9 @@ features:
     feature_id: FEAT-039
     status: defining
     status_reason: Specified so the design is kept; implementation is deferred.
+  - capability_id: CAP-001
+    feature_id: FEAT-040
+    status: in_delivery
+    status_reason: "Being built: changing the names and descriptions of the product, capabilities and features."
 implementation_ready_features: []
 product_id: PROD-001

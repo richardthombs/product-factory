@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 5
-- Features: 39
-- Requirements: 102
-- Acceptance Criteria: 277
-- Tests: 313
-- Projected from events: 1109
-- Last event: EVT-20261220-0256 @ 2026-12-20T18:15:21.638Z
+- Features: 40
+- Requirements: 105
+- Acceptance Criteria: 286
+- Tests: 322
+- Projected from events: 1133
+- Last event: EVT-20261220-0280 @ 2026-12-20T18:35:50.063Z
 
 # Capabilities
 
@@ -131,10 +131,10 @@ Requirements:
     - **AC-129**: Given a feature, when set-feature-status is run with status verified, then the command fails with an explanation and no event is written. `TEST-122`.
     - **AC-130**: Given a FeatureStatusChanged event with status verified, when validate-events is run, then an invalid status error is reported. `TEST-123`.
 
-### FEAT-014 — Change existing feature descriptions (implemented)
+### FEAT-014 — Change existing feature descriptions (in_delivery)
 
 Updates existing feature descriptions incrementally as the product evolves.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+Status reason: Being built: changing the names and descriptions of the product, capabilities and features.
 
 
 Requirements:
@@ -142,6 +142,32 @@ Requirements:
 - **REQ-016**: The system shall provide a helper to change an existing feature description without rewriting accepted history.
   - Acceptance criteria:
     - **AC-026**: Given an existing feature, when the change-feature helper is run with a new description, then the system records a FeatureChanged event and projects the updated feature description. `TEST-029`.
+
+- **REQ-105**: change-feature shall also change a feature's name, with --name, alone or together with --description.
+  - Acceptance criteria:
+    - **AC-285**: Given a feature, when change-feature is run with --name, then one FeatureChanged event records the new name, and the product model, the review UI and branch-delta show it. `TEST-321`.
+    - **AC-286**: Given change-feature is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing. `TEST-322`.
+
+### FEAT-040 — Change the product and capabilities (in_delivery)
+
+Lets the product's and each capability's name and description be changed after they are recorded, keeping their IDs and history.
+Status reason: Being built: changing the names and descriptions of the product, capabilities and features.
+
+
+Requirements:
+
+- **REQ-103**: The system shall provide change-product, which changes the product's name, its description, or both.
+  - Acceptance criteria:
+    - **AC-278**: Given the product, when change-product is run with --name, --description or both, then one ProductChanged event records only the values given, and the product model and the review UI show them. `TEST-314`.
+    - **AC-279**: Given change-product is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing. `TEST-315`.
+    - **AC-280**: Given a branch that changes the product's name or description, when branch-delta is run, then the report lists the change with its new values. `TEST-316`.
+
+- **REQ-104**: The system shall provide change-capability, which changes a capability's name, its description, or both.
+  - Acceptance criteria:
+    - **AC-281**: Given a capability, when change-capability is run with --name, --description or both, then one CapabilityChanged event records only the values given, and the product model and the review UI show them. `TEST-317`.
+    - **AC-282**: Given change-capability is run without any value that differs from the current one, when it runs, then it stops, explaining that nothing would change, and writes nothing. `TEST-318`.
+    - **AC-283**: Given a branch that changes a capability's name or description, when branch-delta is run, then the report lists the change with its new values. `TEST-319`.
+    - **AC-284**: Given a capability ID that does not exist, when change-capability is run with it, then it stops with an error naming the capability and writes nothing. `TEST-320`.
 
 ## CAP-002 — Validate and project product model
 
