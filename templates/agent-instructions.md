@@ -1,0 +1,34 @@
+product-factory-template-version: 1
+## Product Factory
+
+<!-- SPDX-License-Identifier: MIT-0 -->
+
+This repository records how its product is meant to behave with [Product Factory](https://github.com/richardthombs/product-factory).
+
+- `{{productEvents}}/` holds the product events: the accepted history of every product change, and the only thing that changes the product.
+- `{{productModel}}/` holds the product model, generated from the events. Read it to understand the product as it is now.
+
+### Rules
+
+1. Never write, edit or delete files in `{{productEvents}}/` or `{{productModel}}/` by hand. Change the product with the commands below; they write one event per change, allocate IDs and rebuild the model.
+2. Record a product change before building it, and set the feature to `in_delivery` while it is being built.
+3. Before adding a capability or feature, read the model to avoid duplicating one that exists.
+4. Reword a requirement, acceptance criterion or test scenario only when it is wrong or unclear. When the meaning changes, add a new acceptance criterion instead, and deprecate what no longer applies.
+5. Run `npx product-factory check --base origin/main` before pushing, naming your default branch in place of `main` if it differs.
+
+### Commands
+
+Run `npx product-factory <command> --help` for each command's options.
+
+- Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
+- Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
+- Move: `move-feature`, `move-requirement`
+- Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
+- Status: `set-feature-status`, `set-capability-status`
+- Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
+- Tests: `test-results`, `fetch-test-results`
+- Review: `review` serves a review UI for people
+
+### Tests
+
+A test scenario has an ID such as `TEST-012` under one acceptance criterion. The test code that implements it puts the ID in square brackets in the test's name, for example `it("exports a plan [TEST-012]", ...)`. With the Product Factory vitest reporter, each run records results in `{{testEvents}}/`, which is not committed.

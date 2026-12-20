@@ -156,6 +156,8 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | `npm run validate-events` | Check every event file against its schema and the repository's rules |
 | `npm run project-model` | Regenerate `product-model/` from events |
 | `npm run rebuild` | Validate and regenerate in one step — run this after any change |
+| `npm run check -- --base main` | Check that the events are valid, the committed model is up to date and the events reconcile with a base branch; changes nothing |
+| `npm run init` | Add Product Factory to another Git repository (`product-factory init` once the package is installed there) |
 | `npm run branch-delta -- --base main` | Report the product change on this branch compared with the base |
 | `npm run derive-work-packages -- --base main` | Group the branch delta into implementation work packages |
 | `npm run reconcile-events -- --base main` | Fail if branch events conflict with newer changes on the base |

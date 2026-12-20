@@ -197,7 +197,7 @@ git grep -n '"FeatureChanged"' -- product-tools/src
 
 ### Licence lines
 
-Every source file starts with an SPDX licence line. The vitest reporter, and every module it imports directly or indirectly, are `LGPL-3.0-or-later`, so that a repository under any licence can use the reporter. Every other file is `GPL-3.0-or-later`. Files `init` writes and the JSON Schemas are `MIT-0`. The full texts are in `LICENSE`, `COPYING.LESSER` and `LICENSE-MIT-0`.
+Every source file starts with an SPDX licence line. The vitest reporter, and every module it imports directly or indirectly, are `LGPL-3.0-or-later`, so that a repository under any licence can use the reporter. Every other file is `GPL-3.0-or-later`. Files `init` writes, their templates in `templates/`, and the JSON Schemas are `MIT-0`. The full texts are in `LICENSE`, `COPYING.LESSER` and `LICENSE-MIT-0`.
 
 After adding a source file, or making the reporter import another module, run `node product-tools/scripts/licences.mjs` to write or correct every licence line. A test fails while any line is missing or wrong.
 

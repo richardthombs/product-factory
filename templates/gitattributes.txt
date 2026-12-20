@@ -1,0 +1,6 @@
+product-factory-template-version: 1
+# SPDX-License-Identifier: MIT-0
+# Product Factory writes the product events and product model with LF line
+# endings on every platform; keep them that way in every clone.
+/{{productEvents}}/** text eol=lf
+/{{productModel}}/** text eol=lf

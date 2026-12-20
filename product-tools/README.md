@@ -341,6 +341,22 @@ Runs are copied unchanged into `test-events/imported/<source name>/`, once each.
 
 Each run is labelled with the branch it ran on. A pull request's CI run is labelled with the pull request's branch, even though it tests that branch merged into `main`. After merging, wait for the CI run that the push to `main` starts, then fetch again so that `main` has its own results.
 
+## Setting up another repository, and checking before a push
+
+`product-factory init` adds Product Factory to an existing Git repository without disturbing its files:
+
+```bash
+npx product-factory init --name "My product" --description "What it is for."
+```
+
+- It stops, changing nothing, outside a Git repository.
+- It creates the product events and product model folders, and adds three blocks, each between BEGIN and END comment lines: agent instructions in `AGENTS.md`, line-ending rules in `.gitattributes` and ignore rules in `.gitignore`. The rules name the folders the configuration file sets. Text outside the blocks is never changed, and new blocks take the file's own line endings.
+- Each BEGIN line holds the block's template version and a hash of its text. A later `init` replaces an unchanged block with a newer version, leaves a block edited by hand alone with a warning (`--replace-edited-blocks` replaces it), and changes nothing at all if a block's delimiters are missing, duplicated or reversed.
+- `--name` and `--description` record the product; `init` refuses them, changing nothing, if product events already exist.
+- Running `init` again changes nothing. The templates are in `templates/`, and what `init` writes from them is MIT-0.
+
+`product-factory check --base origin/main` validates the events, compares the model they project to with the model committed in `HEAD`, and reconciles against the base branch. It changes nothing, names the first check that fails and exits non-zero. With no product events yet, it passes.
+
 ## Current scope
 
 Implemented event types:

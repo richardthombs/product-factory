@@ -22,6 +22,7 @@
   "files": [
     "bin/",
     "dist/",
+    "templates/",
     "LICENSE",
     "COPYING.LESSER",
     "LICENSE-MIT-0",
@@ -37,6 +38,8 @@
     "reconcile-events": "tsx product-tools/src/cli/reconcile-events.ts",
     "derive-work-packages": "tsx product-tools/src/cli/derive-work-packages.ts",
     "rebuild": "tsx product-tools/src/cli/rebuild.ts",
+    "init": "tsx product-tools/src/cli/init.ts",
+    "check": "tsx product-tools/src/cli/check.ts",
     "create-product": "tsx product-tools/src/cli/create-product.ts",
     "create-capability": "tsx product-tools/src/cli/create-capability.ts",
     "create-feature": "tsx product-tools/src/cli/create-feature.ts",

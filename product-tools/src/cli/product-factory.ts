@@ -10,6 +10,8 @@ type CommandModule = { command: CommandSpec };
 
 /** Every sub-command of product-factory, loaded only when it is used. */
 const SUB_COMMANDS: Record<string, () => Promise<CommandModule>> = {
+  init: () => import("./init.js"),
+  check: () => import("./check.js"),
   "create-product": () => import("./create-product.js"),
   "create-capability": () => import("./create-capability.js"),
   "create-feature": () => import("./create-feature.js"),

@@ -24,7 +24,7 @@ async function main(args: ParsedArgs): Promise<void> {
 
 export const command = defineCommand({
   name: "deprecate-acceptance-criterion",
-  summary: "Deprecate a acceptance criterion that no longer applies. It and its history are kept, but it no longer counts towards coverage or test status.",
+  summary: "Deprecate an acceptance criterion that no longer applies. It and its history are kept, but it no longer counts towards coverage or test status.",
   options: [
     { name: "acceptance-criterion", value: "ID", description: "The acceptance criterion to deprecate, such as AC-001.", required: true },
     { name: "reason", value: "TEXT", description: "Why it no longer applies.", required: true },

@@ -1,0 +1,5 @@
+product-factory-template-version: 1
+# SPDX-License-Identifier: MIT-0
+# Test results and branch reports that Product Factory writes locally.
+/{{testEvents}}/
+/{{branchDelta}}/
