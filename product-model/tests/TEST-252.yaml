@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-223
+description: With a test excluded from windows that failed on Windows, project test results; no node counts it on Windows, and its Windows result is not applicable.
+id: TEST-252
+last_event_id: EVT-20261220-0072
+revision: 1

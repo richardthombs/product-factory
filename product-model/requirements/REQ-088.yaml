@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-222
+  - AC-223
+  - AC-224
+description: A test excluded from a platform shall not count towards any node's results on that platform, and results reported for it there shall be ignored. A node whose tests are all excluded from a platform is not applicable on it.
+feature_id: FEAT-035
+id: REQ-088
+last_event_id: EVT-20261220-0070
+revision: 4

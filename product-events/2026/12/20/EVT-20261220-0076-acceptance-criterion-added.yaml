@@ -1,0 +1,18 @@
+id: EVT-20261220-0076
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:27:42.336Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-089
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-226
+  requirement_id: REQ-089
+  text: "Given a node with tests excluded from a platform, when the tooltip of
+    that platform's icon is shown, then it says how many of its tests do not
+    apply there, for example Windows: 8 of 8 tests passed. 1 not applicable."

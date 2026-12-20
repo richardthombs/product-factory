@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-221
+description: Run create-test and change-test with --exclude-platform "Windows XP"; each fails naming the invalid platform, and no event is written.
+id: TEST-250
+last_event_id: EVT-20261220-0066
+revision: 1

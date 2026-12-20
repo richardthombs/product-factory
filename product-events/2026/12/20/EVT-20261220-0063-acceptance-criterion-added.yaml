@@ -1,0 +1,18 @@
+id: EVT-20261220-0063
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:27:21.321Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-087
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-221
+  requirement_id: REQ-087
+  text: Given an excluded platform that is not a valid platform name, when
+    create-test or change-test runs, then it fails, names the problem and writes
+    no event.

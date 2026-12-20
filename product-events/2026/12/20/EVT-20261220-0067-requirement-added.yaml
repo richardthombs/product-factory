@@ -1,0 +1,19 @@
+id: EVT-20261220-0067
+type: RequirementAdded
+occurred_at: 2026-12-20T07:27:31.181Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-035
+        expected_revision: 8
+payload:
+  requirement_id: REQ-088
+  feature_id: FEAT-035
+  description: A test excluded from a platform shall not count towards any node's
+    results on that platform, and results reported for it there shall be
+    ignored. A node whose tests are all excluded from a platform is not
+    applicable on it.

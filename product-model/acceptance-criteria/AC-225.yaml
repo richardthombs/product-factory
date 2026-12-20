@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-225
+last_event_id: EVT-20261220-0077
+requirement_id: REQ-089
+revision: 2
+tests:
+  - TEST-254
+text: Given a test excluded from windows, when it is shown in the review UI, then its Windows icon is grey with a tooltip saying it does not apply to Windows, and its details list Windows as excluded and show its Windows result as not applicable, not as skipped or never run.

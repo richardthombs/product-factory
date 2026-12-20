@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-224
+description: With every test of an acceptance criterion excluded from windows, project test results; the criterion is not applicable on Windows, while nodes above it count their other tests there.
+id: TEST-253
+last_event_id: EVT-20261220-0073
+revision: 1

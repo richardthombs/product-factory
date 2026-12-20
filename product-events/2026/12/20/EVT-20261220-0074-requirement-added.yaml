@@ -1,0 +1,18 @@
+id: EVT-20261220-0074
+type: RequirementAdded
+occurred_at: 2026-12-20T07:27:42.336Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-027
+        expected_revision: 16
+payload:
+  requirement_id: REQ-089
+  feature_id: FEAT-027
+  description: The review UI shall show a platform that a test, or every test
+    beneath a node, does not apply to as not applicable, with a grey platform
+    icon, and shall show in a test's details the platforms it is excluded from.

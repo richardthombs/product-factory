@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 37
-- Requirements: 86
-- Acceptance Criteria: 218
-- Tests: 247
-- Projected from events: 912
-- Last event: EVT-20261220-0059 @ 2026-12-20T07:17:26.135Z
+- Requirements: 89
+- Acceptance Criteria: 226
+- Tests: 255
+- Projected from events: 931
+- Last event: EVT-20261220-0078 @ 2026-12-20T07:27:46.918Z
 
 # Capabilities
 
@@ -199,6 +199,12 @@ Requirements:
   - Acceptance criteria:
     - **AC-071**: Given a TestCreated event whose recorded file or test name has since been renamed or removed, when validate-events is run, then no error is reported for it. `TEST-074`.
     - **AC-072**: Given a TestCreated event recorded before scenario descriptions existed, with a file path and test name but no description, when validate-events is run, then it is accepted. `TEST-075`.
+
+- **REQ-087**: A test scenario shall optionally list the platforms it does not apply to, set when it is created and changed with change-test. A scenario that excludes no platform applies to every platform.
+  - Acceptance criteria:
+    - **AC-219**: Given create-test run with --exclude-platform windows, when the scenario is created, then its TestCreated event and the projected test record that it is excluded from windows. `TEST-248`.
+    - **AC-220**: Given an existing scenario, when change-test is run with --exclude-platform, then its excluded platforms are replaced; when run with --no-excluded-platforms, then it applies to every platform again; and its description is unchanged unless one is also given. `TEST-249`.
+    - **AC-221**: Given an excluded platform that is not a valid platform name, when create-test or change-test runs, then it fails, names the problem and writes no event. `TEST-250`.
 
 ### FEAT-012 — Report branch delta (implemented)
 
@@ -418,6 +424,11 @@ Requirements:
     - **AC-145**: Given a node with no tests beneath it, when it is shown in the review UI, then its test status reads No tests in red. `TEST-139`.
     - **AC-146**: Given a node with Partial coverage, when it is shown in the review UI, then its test status reads Partial coverage in the warning colour, with a tooltip explaining that some acceptance criteria beneath it have no tests. `TEST-140`.
 
+- **REQ-089**: The review UI shall show a platform that a test, or every test beneath a node, does not apply to as not applicable, with a grey platform icon, and shall show in a test's details the platforms it is excluded from.
+  - Acceptance criteria:
+    - **AC-225**: Given a test excluded from windows, when it is shown in the review UI, then its Windows icon is grey with a tooltip saying it does not apply to Windows, and its details list Windows as excluded and show its Windows result as not applicable, not as skipped or never run. `TEST-254`.
+    - **AC-226**: Given a node with tests excluded from a platform, when the tooltip of that platform's icon is shown, then it says how many of its tests do not apply there, for example Windows: 8 of 8 tests passed. 1 not applicable. `TEST-255`.
+
 ## CAP-004 — Verify product behaviour with test results (partially_delivered)
 
 Enables users to see, for each test scenario, acceptance criterion, requirement and feature, whether its tests have run and are passing, using results that the test code reports against TEST ids.
@@ -610,6 +621,12 @@ Requirements:
     - **AC-197**: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it counts as passed on Linux and not passed on Windows, and its details show that it was skipped on Windows. `TEST-226`.
     - **AC-198**: Given declared platforms, when a node is shown in the review UI, then it shows one icon for each declared platform, in the order the configuration lists them, coloured by how many of the tests beneath it passed on that platform, and no numbers. `TEST-227`.
     - **AC-199**: Given no declared platforms, when the review UI is shown, then each node shows an icon only for the platforms that produced results for the tests beneath it, with every test beneath it counting towards each of those platforms, and a node whose tests have no results on any platform shows Never run in red. `TEST-228`.
+
+- **REQ-088**: A test excluded from a platform shall not count towards any node's results on that platform, and results reported for it there shall be ignored. A node whose tests are all excluded from a platform is not applicable on it.
+  - Acceptance criteria:
+    - **AC-222**: Given declared platforms linux, windows and macos, and a feature with nine tests of which one is excluded from windows and skipped there, when results are derived, then on Windows the feature counts eight tests, and all passed when those eight passed. `TEST-251`.
+    - **AC-223**: Given a test excluded from windows that reports a result on Windows, when results are derived, then that result counts towards no node on Windows. `TEST-252`.
+    - **AC-224**: Given a node whose tests are all excluded from a platform, when results are derived, then it is not applicable on that platform, rather than having passed or not. `TEST-253`.
 
 ### FEAT-036 — Expect test results from configured platforms (implemented)
 

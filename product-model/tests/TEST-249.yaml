@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-220
+description: Run change-test with --exclude-platform macos on a scenario excluded from windows, then with --no-excluded-platforms; the exclusions become [macos], then none, and the description stays the same throughout.
+id: TEST-249
+last_event_id: EVT-20261220-0065
+revision: 1

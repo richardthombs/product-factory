@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 247
+test_count: 255
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -885,3 +885,27 @@ tests:
   - acceptance_criterion_id: AC-218
     description: With a subscriber connected to the hub of a temporary repository, run fetch-test-results twice against the same folder source; the first run sends one notification naming the imported runs, and the second, which imports nothing, sends none.
     id: TEST-247
+  - acceptance_criterion_id: AC-219
+    description: Run create-test with --exclude-platform windows on a temporary store; the TestCreated event records excluded_platforms [windows], and the projected test and product-model test file list windows as excluded.
+    id: TEST-248
+  - acceptance_criterion_id: AC-220
+    description: Run change-test with --exclude-platform macos on a scenario excluded from windows, then with --no-excluded-platforms; the exclusions become [macos], then none, and the description stays the same throughout.
+    id: TEST-249
+  - acceptance_criterion_id: AC-221
+    description: Run create-test and change-test with --exclude-platform "Windows XP"; each fails naming the invalid platform, and no event is written.
+    id: TEST-250
+  - acceptance_criterion_id: AC-222
+    description: With declared platforms linux, windows and macos, project a feature whose tests all passed except one excluded from windows and skipped there; on Windows the feature counts its other tests and all passed, and on Linux and macOS it counts every test.
+    id: TEST-251
+  - acceptance_criterion_id: AC-223
+    description: With a test excluded from windows that failed on Windows, project test results; no node counts it on Windows, and its Windows result is not applicable.
+    id: TEST-252
+  - acceptance_criterion_id: AC-224
+    description: With every test of an acceptance criterion excluded from windows, project test results; the criterion is not applicable on Windows, while nodes above it count their other tests there.
+    id: TEST-253
+  - acceptance_criterion_id: AC-225
+    description: Render a test excluded from windows that was skipped on Windows; its Windows icon is grey with a tooltip saying it does not apply to Windows, and its details say it is excluded from Windows and show Not applicable for Windows, never Skipped or Never run.
+    id: TEST-254
+  - acceptance_criterion_id: AC-226
+    description: "Render a feature with eight passing tests and one excluded from windows; its Windows icon is green and its tooltip reads Windows: 8 of 8 tests passed. 1 not applicable."
+    id: TEST-255

@@ -1,0 +1,19 @@
+id: EVT-20261220-0062
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:27:21.321Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-087
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-220
+  requirement_id: REQ-087
+  text: Given an existing scenario, when change-test is run with
+    --exclude-platform, then its excluded platforms are replaced; when run with
+    --no-excluded-platforms, then it applies to every platform again; and its
+    description is unchanged unless one is also given.

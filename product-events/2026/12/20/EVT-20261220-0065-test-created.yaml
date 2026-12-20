@@ -1,0 +1,18 @@
+id: EVT-20261220-0065
+type: TestCreated
+occurred_at: 2026-12-20T07:27:26.196Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-220
+        expected_revision: 1
+payload:
+  test_id: TEST-249
+  acceptance_criterion_id: AC-220
+  description: Run change-test with --exclude-platform macos on a scenario
+    excluded from windows, then with --no-excluded-platforms; the exclusions
+    become [macos], then none, and the description stays the same throughout.

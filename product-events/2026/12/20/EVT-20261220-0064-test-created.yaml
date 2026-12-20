@@ -1,0 +1,18 @@
+id: EVT-20261220-0064
+type: TestCreated
+occurred_at: 2026-12-20T07:27:23.558Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-219
+        expected_revision: 1
+payload:
+  test_id: TEST-248
+  acceptance_criterion_id: AC-219
+  description: Run create-test with --exclude-platform windows on a temporary
+    store; the TestCreated event records excluded_platforms [windows], and the
+    projected test and product-model test file list windows as excluded.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-222
+description: With declared platforms linux, windows and macos, project a feature whose tests all passed except one excluded from windows and skipped there; on Windows the feature counts its other tests and all passed, and on Linux and macOS it counts every test.
+id: TEST-251
+last_event_id: EVT-20261220-0071
+revision: 1

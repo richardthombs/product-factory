@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-226
+last_event_id: EVT-20261220-0078
+requirement_id: REQ-089
+revision: 2
+tests:
+  - TEST-255
+text: "Given a node with tests excluded from a platform, when the tooltip of that platform's icon is shown, then it says how many of its tests do not apply there, for example Windows: 8 of 8 tests passed. 1 not applicable."

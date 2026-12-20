@@ -1,0 +1,18 @@
+id: EVT-20261220-0061
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:27:21.321Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-087
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-219
+  requirement_id: REQ-087
+  text: Given create-test run with --exclude-platform windows, when the scenario
+    is created, then its TestCreated event and the projected test record that it
+    is excluded from windows.

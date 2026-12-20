@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-225
+description: Render a test excluded from windows that was skipped on Windows; its Windows icon is grey with a tooltip saying it does not apply to Windows, and its details say it is excluded from Windows and show Not applicable for Windows, never Skipped or Never run.
+id: TEST-254
+last_event_id: EVT-20261220-0077
+revision: 1

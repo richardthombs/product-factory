@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-219
+  - AC-220
+  - AC-221
+description: A test scenario shall optionally list the platforms it does not apply to, set when it is created and changed with change-test. A scenario that excludes no platform applies to every platform.
+feature_id: FEAT-007
+id: REQ-087
+last_event_id: EVT-20261220-0063
+revision: 4

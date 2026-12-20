@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-222
+last_event_id: EVT-20261220-0071
+requirement_id: REQ-088
+revision: 2
+tests:
+  - TEST-251
+text: Given declared platforms linux, windows and macos, and a feature with nine tests of which one is excluded from windows and skipped there, when results are derived, then on Windows the feature counts eight tests, and all passed when those eight passed.

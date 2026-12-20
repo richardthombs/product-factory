@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-219
+last_event_id: EVT-20261220-0064
+requirement_id: REQ-087
+revision: 2
+tests:
+  - TEST-248
+text: Given create-test run with --exclude-platform windows, when the scenario is created, then its TestCreated event and the projected test record that it is excluded from windows.

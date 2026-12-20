@@ -1,0 +1,19 @@
+id: EVT-20261220-0071
+type: TestCreated
+occurred_at: 2026-12-20T07:27:33.699Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-222
+        expected_revision: 1
+payload:
+  test_id: TEST-251
+  acceptance_criterion_id: AC-222
+  description: With declared platforms linux, windows and macos, project a feature
+    whose tests all passed except one excluded from windows and skipped there;
+    on Windows the feature counts its other tests and all passed, and on Linux
+    and macOS it counts every test.

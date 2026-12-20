@@ -1,0 +1,17 @@
+id: EVT-20261220-0066
+type: TestCreated
+occurred_at: 2026-12-20T07:27:28.496Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-221
+        expected_revision: 1
+payload:
+  test_id: TEST-250
+  acceptance_criterion_id: AC-221
+  description: Run create-test and change-test with --exclude-platform "Windows
+    XP"; each fails naming the invalid platform, and no event is written.

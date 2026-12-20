@@ -1,0 +1,19 @@
+id: EVT-20261220-0077
+type: TestCreated
+occurred_at: 2026-12-20T07:27:44.645Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-225
+        expected_revision: 1
+payload:
+  test_id: TEST-254
+  acceptance_criterion_id: AC-225
+  description: Render a test excluded from windows that was skipped on Windows;
+    its Windows icon is grey with a tooltip saying it does not apply to Windows,
+    and its details say it is excluded from Windows and show Not applicable for
+    Windows, never Skipped or Never run.

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-225
+  - AC-226
+description: The review UI shall show a platform that a test, or every test beneath a node, does not apply to as not applicable, with a grey platform icon, and shall show in a test's details the platforms it is excluded from.
+feature_id: FEAT-027
+id: REQ-089
+last_event_id: EVT-20261220-0076
+revision: 3

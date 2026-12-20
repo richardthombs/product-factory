@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-221
+last_event_id: EVT-20261220-0066
+requirement_id: REQ-087
+revision: 2
+tests:
+  - TEST-250
+text: Given an excluded platform that is not a valid platform name, when create-test or change-test runs, then it fails, names the problem and writes no event.

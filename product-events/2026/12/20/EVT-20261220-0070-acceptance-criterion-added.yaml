@@ -1,0 +1,18 @@
+id: EVT-20261220-0070
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:27:31.181Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-088
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-224
+  requirement_id: REQ-088
+  text: Given a node whose tests are all excluded from a platform, when results
+    are derived, then it is not applicable on that platform, rather than having
+    passed or not.

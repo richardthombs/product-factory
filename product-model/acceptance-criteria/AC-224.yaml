@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-224
+last_event_id: EVT-20261220-0073
+requirement_id: REQ-088
+revision: 2
+tests:
+  - TEST-253
+text: Given a node whose tests are all excluded from a platform, when results are derived, then it is not applicable on that platform, rather than having passed or not.

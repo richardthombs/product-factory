@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-219
+description: Run create-test with --exclude-platform windows on a temporary store; the TestCreated event records excluded_platforms [windows], and the projected test and product-model test file list windows as excluded.
+id: TEST-248
+last_event_id: EVT-20261220-0064
+revision: 1

@@ -1,0 +1,19 @@
+id: EVT-20261220-0068
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T07:27:31.181Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-088
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-222
+  requirement_id: REQ-088
+  text: Given declared platforms linux, windows and macos, and a feature with nine
+    tests of which one is excluded from windows and skipped there, when results
+    are derived, then on Windows the feature counts eight tests, and all passed
+    when those eight passed.
