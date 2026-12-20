@@ -10,6 +10,17 @@
       "description": "Location of this schema, so editors can check and complete the file.",
       "type": "string"
     },
+    "folders": {
+      "description": "Where Product Factory keeps its files, each relative to the repository root. Leave out a folder to use its default. No folder may be the repository root, be outside the repository, or contain another.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "productEvents": { "$ref": "#/$defs/folder", "description": "The product events, the history of the product. Defaults to product-events." },
+        "productModel": { "$ref": "#/$defs/folder", "description": "The product model generated from the events. Defaults to product-model." },
+        "testEvents": { "$ref": "#/$defs/folder", "description": "Test run results; not committed. Defaults to test-events. The PRODUCT_TEST_EVENTS_DIR environment variable, when set, takes precedence." },
+        "branchDelta": { "$ref": "#/$defs/folder", "description": "Reports written by branch-delta, derive-work-packages and reconcile-events; not committed. Defaults to branch-delta." }
+      }
+    },
     "testResults": {
       "description": "Where test results come from and which platforms they are expected from.",
       "type": "object",
@@ -36,6 +47,10 @@
     }
   },
   "$defs": {
+    "folder": {
+      "type": "string",
+      "minLength": 1
+    },
     "sourceName": {
       "description": "Name shown next to results that came from this source. Unique among the sources.",
       "type": "string",

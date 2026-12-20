@@ -1,0 +1,17 @@
+id: EVT-20261220-0234
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T16:10:03.712Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-030
+        expected_revision: 5
+payload:
+  feature_id: FEAT-030
+  status: in_delivery
+  reason: "Part 1 of the CAP-005 plan: folder locations in the configuration and
+    running commands from any folder."

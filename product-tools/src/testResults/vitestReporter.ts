@@ -2,7 +2,8 @@ import path from "node:path";
 import type { Reporter, TestCase, TestModule, TestSpecification, Vitest } from "vitest/node";
 import { NOTIFICATION_SCHEMA_VERSION } from "../notifications/messages.js";
 import { publishNotification } from "../notifications/publish.js";
-import { findCheckoutRoot, TestRunWriter, type StartTestRunOptions } from "./writer.js";
+import { findRepositoryRoot } from "../util/repositoryRoot.js";
+import { TestRunWriter, type StartTestRunOptions } from "./writer.js";
 
 /**
  * A test implements a product test scenario when its own name contains the
@@ -117,7 +118,7 @@ export class ProductTestReporter implements Reporter {
     await publishNotification({
       schema_version: NOTIFICATION_SCHEMA_VERSION,
       type: "test_run_finished",
-      repository_root: findCheckoutRoot(this.root) ?? this.root,
+      repository_root: findRepositoryRoot(this.root) ?? this.root,
       run_id: writer.runId,
     });
   }

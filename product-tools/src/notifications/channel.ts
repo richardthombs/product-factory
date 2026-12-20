@@ -11,13 +11,7 @@ export type ChannelPlatformOptions = {
   tmpdir?: string;
 };
 
-/**
- * The repository root for an event store: the folder containing product-events.
- * Notifications, hubs and subscribers all identify a repository by this folder.
- */
-export function repositoryRootForEvents(eventsRoot: string): string {
-  return path.dirname(path.resolve(eventsRoot));
-}
+export { repositoryRootForEvents } from "../util/repositoryRoot.js";
 
 /**
  * Derives the local IPC channel address for a repository root: a named pipe on

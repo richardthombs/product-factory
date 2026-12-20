@@ -10,8 +10,8 @@ feature_ids:
   - FEAT-033
   - FEAT-034
 id: CAP-005
-last_event_id: EVT-20261219-0523
+last_event_id: EVT-20261220-0236
 name: Use Product Factory in other repositories
-revision: 8
-status: shaping
-status_reason: "Proposed: packaging Product Factory as @richardthombs/product-factory on public npm."
+revision: 10
+status: partially_delivered
+status_reason: "Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder."

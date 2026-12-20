@@ -1,0 +1,17 @@
+id: EVT-20261220-0233
+type: CapabilityStatusChanged
+occurred_at: 2026-12-20T16:10:00.874Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-005
+        expected_revision: 8
+payload:
+  capability_id: CAP-005
+  status: scoped
+  reason: "Implementation plan approved: docs/cap005_implementation_plan.md
+    delivers the capability in seven parts."

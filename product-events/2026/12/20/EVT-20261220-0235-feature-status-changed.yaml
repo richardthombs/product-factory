@@ -1,0 +1,17 @@
+id: EVT-20261220-0235
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T16:19:45.379Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-030
+        expected_revision: 6
+payload:
+  feature_id: FEAT-030
+  status: implemented
+  reason: Commands, the review UI and the test reporter find the repository root
+    from any subfolder and use the folders named in product-factory.config.json.

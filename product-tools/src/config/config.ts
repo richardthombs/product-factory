@@ -1,11 +1,23 @@
 import { readFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 
+import { CONFIG_FILE_NAME } from "../util/repositoryRoot.js";
+
 /** The optional configuration file, at the repository root. */
-export const CONFIG_FILE_NAME = "product-factory.config.json";
+export { CONFIG_FILE_NAME };
+
+/** The folders Product Factory uses, relative to the repository root, when the configuration names none. */
+export const DEFAULT_FOLDERS = {
+  productEvents: "product-events",
+  productModel: "product-model",
+  testEvents: "test-events",
+  branchDelta: "branch-delta",
+} as const;
+
+export type FolderName = keyof typeof DEFAULT_FOLDERS;
+const FOLDER_NAMES = Object.keys(DEFAULT_FOLDERS) as FolderName[];
 
 // Built with path rather than new URL(..., import.meta.url), which bundlers rewrite into asset URLs.
 export const CONFIG_SCHEMA_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "schemas", "product-factory.config.v1.schema.json");
@@ -35,6 +47,8 @@ export type TestResultSourceConfig = FolderSourceConfig | GitHubActionsSourceCon
 export type ProductFactoryConfig = {
   /** The file it was read from, or null when the repository has none. */
   file: string | null;
+  /** Each folder relative to the repository root, with forward slashes. */
+  folders: Record<FolderName, string>;
   testResults: {
     /** Platforms results are expected from. Empty when none are listed. */
     platforms: Platform[];
@@ -105,7 +119,7 @@ export function validateConfig(value: unknown): string[] {
     return [...new Set(messages)];
   }
 
-  const problems: string[] = [];
+  const problems: string[] = [...folderProblems((value as { folders?: Partial<Record<FolderName, string>> }).folders ?? {})];
   const sources = (value as { testResults?: { sources?: Array<{ name: string }> } }).testResults?.sources ?? [];
   const seen = new Set<string>();
   sources.forEach((source, index) => {
@@ -114,6 +128,55 @@ export function validateConfig(value: unknown): string[] {
     }
     seen.add(source.name);
   });
+  return problems;
+}
+
+/** A folder relative to the repository root, with forward slashes and no "." parts. */
+function normaliseFolder(folder: string): string {
+  return path.posix.normalize(folder.replaceAll("\\", "/")).replace(/\/+$/, "");
+}
+
+/**
+ * Folders must be inside the repository and must not be the root itself, and no
+ * folder may contain another: rebuilding replaces the product model folder, so
+ * an events folder inside it would be lost.
+ */
+function folderProblems(folders: Partial<Record<FolderName, string>>): string[] {
+  const problems: string[] = [];
+  const resolved: Array<[FolderName, string]> = [];
+  for (const name of FOLDER_NAMES) {
+    const folder = folders[name];
+    if (folder === undefined) {
+      resolved.push([name, DEFAULT_FOLDERS[name]]);
+      continue;
+    }
+    const normalised = normaliseFolder(folder);
+    if (path.isAbsolute(folder) || path.win32.isAbsolute(folder) || /^[A-Za-z]:/.test(folder)) {
+      problems.push(`folders.${name}: '${folder}' must be relative to the repository root`);
+    } else if (normalised === ".." || normalised.startsWith("../")) {
+      problems.push(`folders.${name}: '${folder}' is outside the repository`);
+    } else if (normalised === "." || normalised === "") {
+      problems.push(`folders.${name}: '${folder}' is the repository root; choose a folder inside it`);
+    } else {
+      resolved.push([name, normalised]);
+    }
+  }
+  if (problems.length > 0) {
+    return problems;
+  }
+  for (const [index, [name, folder]] of resolved.entries()) {
+    for (const [otherName, other] of resolved.slice(index + 1)) {
+      const lower = folder.toLowerCase();
+      const otherLower = other.toLowerCase();
+      // Compared without case, because Windows and macOS file systems usually ignore it.
+      if (lower === otherLower) {
+        problems.push(`folders.${otherName}: '${other}' is also used for folders.${name}`);
+      } else if (otherLower.startsWith(`${lower}/`) || lower.startsWith(`${otherLower}/`)) {
+        const [outer, inner] = otherLower.startsWith(`${lower}/`) ? [name, otherName] : [otherName, name];
+        problems.push(`folders.${inner}: must not be inside folders.${outer}`);
+      }
+    }
+  }
   return problems;
 }
 
@@ -152,11 +215,16 @@ function joinSetting(parent: string, child: string): string {
  * invalid file throws ConfigError naming the file and each problem.
  */
 export async function loadConfig(repositoryRoot: string): Promise<ProductFactoryConfig> {
+  return loadConfigSync(repositoryRoot);
+}
+
+/** loadConfig for callers that cannot wait, such as the test reporter. The file is small. */
+export function loadConfigSync(repositoryRoot: string): ProductFactoryConfig {
   const file = path.join(path.resolve(repositoryRoot), CONFIG_FILE_NAME);
 
   let text: string;
   try {
-    text = await readFile(file, "utf8");
+    text = readFileSync(file, "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return defaultConfig();
@@ -177,9 +245,12 @@ export async function loadConfig(repositoryRoot: string): Promise<ProductFactory
     throw new ConfigError(file, problems);
   }
 
-  const parsed = value as { testResults?: { platforms?: Platform[]; sources?: TestResultSourceConfig[] } };
+  const parsed = value as { folders?: Partial<Record<FolderName, string>>; testResults?: { platforms?: Platform[]; sources?: TestResultSourceConfig[] } };
   return {
     file,
+    folders: Object.fromEntries(
+      FOLDER_NAMES.map((name) => [name, parsed.folders?.[name] === undefined ? DEFAULT_FOLDERS[name] : normaliseFolder(parsed.folders[name]!)]),
+    ) as Record<FolderName, string>,
     testResults: {
       platforms: parsed.testResults?.platforms ?? [],
       sources: parsed.testResults?.sources ?? [],
@@ -188,5 +259,5 @@ export async function loadConfig(repositoryRoot: string): Promise<ProductFactory
 }
 
 export function defaultConfig(): ProductFactoryConfig {
-  return { file: null, testResults: { platforms: [], sources: [] } };
+  return { file: null, folders: { ...DEFAULT_FOLDERS }, testResults: { platforms: [], sources: [] } };
 }

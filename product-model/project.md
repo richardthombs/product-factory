@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 101
 - Acceptance Criteria: 273
 - Tests: 309
-- Projected from events: 1085
-- Last event: EVT-20261220-0232 @ 2026-12-20T13:53:29.692Z
+- Projected from events: 1089
+- Last event: EVT-20261220-0236 @ 2026-12-20T16:19:48.292Z
 
 # Capabilities
 
@@ -730,10 +730,10 @@ Requirements:
     - **AC-244**: Given an azure-pipelines source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting Azure DevOps. `TEST-273`.
     - **AC-245**: Given an azure-pipelines source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-274`.
 
-## CAP-005 — Use Product Factory in other repositories (shaping)
+## CAP-005 — Use Product Factory in other repositories (partially_delivered)
 
 Enables teams to install Product Factory into an existing repository as an npm package and use its commands, review UI and test reporting there.
-Status reason: Proposed: packaging Product Factory as @richardthombs/product-factory on public npm.
+Status reason: Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder.
 
 
 ### FEAT-029 — Package the tooling as an npm package (defining)
@@ -759,10 +759,10 @@ Requirements:
     - **AC-151**: Given the packed package, when its contents are listed, then it contains compiled code, the built review UI, schemas and templates, and no tests, unneeded sources, or this repository's product events or product model. `TEST-149`, `TEST-150`.
     - **AC-152**: Given an unsupported Node version, when a product-factory command is run, then it stops and names the supported versions. `TEST-151`.
 
-### FEAT-030 — Configure Product Factory per repository (defining)
+### FEAT-030 — Configure Product Factory per repository (implemented)
 
 Lets each repository choose where Product Factory keeps its files, and lets commands run from any folder in the repository.
-Status reason: Specified for packaging Product Factory; not yet reviewed.
+Status reason: Commands, the review UI and the test reporter find the repository root from any subfolder and use the folders named in product-factory.config.json.
 
 
 Requirements:

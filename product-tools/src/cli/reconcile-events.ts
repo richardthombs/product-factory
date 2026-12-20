@@ -1,13 +1,14 @@
 #!/usr/bin/env node
+import { reportFolders } from "./folders.js";
 import { reconcileEvents } from "../reconciliation/reconcileEvents.js";
 import { writeReconciliationArtifactsForReport } from "../reconciliation/writeReconciliationArtifacts.js";
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const cwd = process.cwd();
+  const { cwd, eventsRoot, outputRoot } = reportFolders(singleArg(args, "events-root"), singleArg(args, "output-root") ?? singleArg(args, "model-root"));
   const report = await reconcileEvents({
     baseBranch: requiredArg(args, "base"),
-    eventsRoot: singleArg(args, "events-root"),
+    eventsRoot,
     cwd,
   });
 
@@ -15,10 +16,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const result = await writeReconciliationArtifactsForReport(report, {
-    cwd,
-    outputRoot: singleArg(args, "output-root") ?? singleArg(args, "model-root"),
-  });
+  const result = await writeReconciliationArtifactsForReport(report, { cwd, outputRoot });
 
   process.stdout.write(
     `Reconciliation failed with ${report.conflicting_event_count} conflict(s). Artifacts written to ${result.yamlPath} and ${result.markdownPath}.\n`,

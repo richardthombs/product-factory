@@ -3,15 +3,15 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ViteDevServer } from "vite";
-import { ConfigError, loadConfig } from "../../../product-tools/src/config/config.js";
+import { ConfigError } from "../../../product-tools/src/config/config.js";
+import { resolveWorkspace, workspaceAt } from "../../../product-tools/src/config/workspace.js";
 import { repositoryRootForEvents } from "../../../product-tools/src/notifications/channel.js";
 import { receiveNotifications, type NotificationReceiver } from "../../../product-tools/src/notifications/hub.js";
 import { replayEvents } from "../../../product-tools/src/projection/replay.js";
 import { createGitFactsCache, loadGitFacts, type GitFactsCache } from "../../../product-tools/src/testResults/gitFacts.js";
 import { latestAcceptanceCriterionChanges, projectTestResults } from "../../../product-tools/src/testResults/projectResults.js";
 import { createTestEventFileCache, readTestEvents, type TestEventFileCache } from "../../../product-tools/src/testResults/reader.js";
-import { resolveTestEventsDir } from "../../../product-tools/src/testResults/writer.js";
-import { createEventFileCache, DEFAULT_EVENTS_ROOT, validateEvents, type EventFileCache } from "../../../product-tools/src/validation/validateEvents.js";
+import { createEventFileCache, validateEvents, type EventFileCache } from "../../../product-tools/src/validation/validateEvents.js";
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { buildProjectionViewModel } from "./buildProjectionViewModel.js";
 
@@ -83,10 +83,11 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string,
     }
 
     const state = replayEvents(validation.events);
-    const repoRoot = path.dirname(eventsRoot);
     // Read on every projection, so edits to the configuration apply without a restart.
-    const config = await loadConfig(repoRoot);
-    const folder = testEventsDir ?? resolveTestEventsDir(repoRoot);
+    const workspace = workspaceAt(repositoryRootForEvents(eventsRoot));
+    const repoRoot = workspace.root;
+    const config = workspace.config;
+    const folder = testEventsDir ?? workspace.testEvents;
     const read = await readTestEvents(folder, { cache: options.caches?.testEventFiles });
     // Every Git question is asked up front, in a fixed number of commands, without blocking the server.
     const git = await loadGitFacts(
@@ -122,7 +123,8 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string,
 }
 
 export async function startReviewServer(options: ReviewServerOptions = {}): Promise<ReviewServer> {
-  const eventsRoot = path.resolve(options.eventsRoot ?? DEFAULT_EVENTS_ROOT);
+  // Without an events folder, the configured one of the repository containing the current folder.
+  const eventsRoot = path.resolve(options.eventsRoot ?? resolveWorkspace().productEvents);
   const testEventsDir = options.testEventsDir ? path.resolve(options.testEventsDir) : undefined;
   const host = options.host ?? DEFAULT_REVIEW_HOST;
   let vite: ViteDevServer | undefined;

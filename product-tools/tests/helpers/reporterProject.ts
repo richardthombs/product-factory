@@ -8,11 +8,14 @@ const reporterModule = path.join(repoRoot, "product-tools", "src", "testResults"
 
 /**
  * Writes a minimal vitest project into a temporary repository folder, using
- * the product test reporter, as another repository would. The folder gets an
- * empty product-events folder so the reporter treats it as the repository root.
+ * the product test reporter, as another repository would. Unless told not to,
+ * the folder gets an empty product-events folder so the reporter treats it as
+ * the repository root.
  */
-export async function writeReporterProject(root: string, testSource: string): Promise<void> {
-  await mkdir(path.join(root, "product-events"), { recursive: true });
+export async function writeReporterProject(root: string, testSource: string, options: { markRoot?: boolean } = {}): Promise<void> {
+  if (options.markRoot ?? true) {
+    await mkdir(path.join(root, "product-events"), { recursive: true });
+  }
   await writeFile(
     path.join(root, "vitest.config.ts"),
     [
@@ -34,14 +37,18 @@ export async function writeReporterProject(root: string, testSource: string): Pr
 
 export type ReporterProjectRun = { status: number | null; output: string; finishedAt: number };
 
-/** Runs the project's tests in a separate vitest process, without blocking this one. */
-export function runReporterProject(root: string): Promise<ReporterProjectRun> {
+/**
+ * Runs the project's tests in a separate vitest process, without blocking this
+ * one. Variables in `extraEnv` are added to its environment.
+ */
+export function runReporterProject(root: string, extraEnv: NodeJS.ProcessEnv = {}): Promise<ReporterProjectRun> {
   const env = { ...process.env };
   // The reporter must find test-events through the repository root, as it would elsewhere.
   delete env.PRODUCT_TEST_EVENTS_DIR;
   delete env.VITEST;
   delete env.VITEST_POOL_ID;
   delete env.VITEST_WORKER_ID;
+  Object.assign(env, extraEnv);
 
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [vitestEntry, "run", "--config", path.join(root, "vitest.config.ts")], { cwd: root, env });

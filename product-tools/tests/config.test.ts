@@ -21,7 +21,11 @@ async function tempRepository(): Promise<string> {
 describe("configuration file", () => {
   it("gives every setting its default when the repository has no configuration file [TEST-219]", async () => {
     const root = await tempRepository();
-    expect(await loadConfig(root)).toEqual({ file: null, testResults: { platforms: [], sources: [] } });
+    expect(await loadConfig(root)).toEqual({
+      file: null,
+      folders: { productEvents: "product-events", productModel: "product-model", testEvents: "test-events", branchDelta: "branch-delta" },
+      testResults: { platforms: [], sources: [] },
+    });
 
     const lines: string[] = [];
     expect(await runFetchTestResults([], { cwd: root, log: (line) => lines.push(line) })).toBe(0);

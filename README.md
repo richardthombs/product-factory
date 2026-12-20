@@ -117,7 +117,7 @@ Every command that creates an event picks the next free IDs for you and regenera
 
 ## Commands
 
-Run from the repository root. Arguments after `--` are passed to the tool.
+Run from anywhere in the repository. Arguments after `--` are passed to the tool. The folders each command uses can be moved in `product-factory.config.json` (see [docs/configuration.md](docs/configuration.md)).
 
 **Create**
 

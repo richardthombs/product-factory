@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-import path from "node:path";
+import { eventsFolder } from "./folders.js";
 import { summarizeEvents, validateEvents } from "../validation/validateEvents.js";
 
 async function main(): Promise<void> {
-  const inputPath = process.argv[2];
-  const eventsRoot = inputPath ? path.resolve(process.cwd(), inputPath) : undefined;
+  const eventsRoot = eventsFolder(process.argv[2]);
   const { events, errors } = await validateEvents(eventsRoot);
 
   if (errors.length > 0) {

@@ -2,14 +2,14 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import YAML from "yaml";
+import { reportFolders } from "./folders.js";
 import { writeBranchDeltaArtifacts } from "../delta/writeBranchDeltaArtifacts.js";
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const result = await writeBranchDeltaArtifacts({
     baseBranch: requiredArg(args, "base"),
-    eventsRoot: singleArg(args, "events-root"),
-    outputRoot: singleArg(args, "output-root") ?? singleArg(args, "model-root"),
+    ...reportFolders(singleArg(args, "events-root"), singleArg(args, "output-root") ?? singleArg(args, "model-root")),
   });
 
   console.log(`Wrote branch delta YAML to ${result.yamlPath}`);

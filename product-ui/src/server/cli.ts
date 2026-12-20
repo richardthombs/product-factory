@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import path from "node:path";
+import { eventsFolder } from "../../../product-tools/src/cli/folders.js";
 import { DEFAULT_REVIEW_HOST, DEFAULT_REVIEW_PORT, startReviewServer } from "./reviewServer.js";
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const eventsRoot = args["events-root"] ? path.resolve(process.cwd(), args["events-root"]) : undefined;
+  // The events folder of the repository containing the current folder, unless --events-root is given.
+  const eventsRoot = eventsFolder(args["events-root"]);
   const port = args.port ? Number.parseInt(args.port, 10) : DEFAULT_REVIEW_PORT;
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error(`Invalid --port '${args.port}'`);

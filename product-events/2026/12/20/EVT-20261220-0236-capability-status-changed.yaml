@@ -1,0 +1,17 @@
+id: EVT-20261220-0236
+type: CapabilityStatusChanged
+occurred_at: 2026-12-20T16:19:48.292Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-005
+        expected_revision: 9
+payload:
+  capability_id: CAP-005
+  status: partially_delivered
+  reason: "Part 1 of the plan is delivered: FEAT-030, folder locations and running
+    from any folder."

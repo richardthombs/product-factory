@@ -10,7 +10,7 @@ Related references:
 
 ## Commands
 
-From the repository root:
+From the repository root, or any folder inside it:
 
 ```bash
 npm install
@@ -19,6 +19,8 @@ npm run project-model
 npm run reconcile-events -- --base main
 npm run rebuild
 ```
+
+Each command finds the repository root by walking up to the nearest folder containing `product-factory.config.json`, `product-events` or `.git`, and uses the folders that file names, or the defaults (`product-events`, `product-model`, `test-events` and `branch-delta`). The `--events-root` and `--model-root` options take precedence. See [`docs/configuration.md`](../docs/configuration.md).
 
 Local Git hook setup for gating merges to `main` is documented in:
 

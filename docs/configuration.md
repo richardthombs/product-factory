@@ -1,8 +1,37 @@
 # Configuring Product Factory
 
-A repository can add an optional `product-factory.config.json` file at its root. Without the file, everything uses its default: test results come only from runs on your own machine, and no particular platform is expected.
+A repository can add an optional `product-factory.config.json` file at its root. Without the file, everything uses its default: the standard folders, test results only from runs on your own machine, and no particular platform expected.
 
 The file is JSON, checked against the schema in [`product-tools/schemas/product-factory.config.v1.schema.json`](../product-tools/schemas/product-factory.config.v1.schema.json). Point `$schema` at it so your editor can check and complete the file. A command that finds a problem in the file stops and names the setting at fault. The review UI shows the problem instead of the model until it is fixed.
+
+## The repository root
+
+Commands, the review UI and the test reporter can run from any folder in the repository. Each walks up from the current folder to the nearest folder containing `product-factory.config.json`, a `product-events` folder or `.git`, and treats that folder as the repository root. Every folder below, and every relative path in the file, is relative to that root.
+
+## Folders
+
+Product Factory keeps four folders at the repository root. Name any of them in `folders` to keep it somewhere else:
+
+| Setting | Holds | Default | Committed |
+|---|---|---|---|
+| `productEvents` | The product events, the product's history | `product-events` | Yes |
+| `productModel` | The product model generated from the events | `product-model` | Yes |
+| `testEvents` | Test run results | `test-events` | No |
+| `branchDelta` | Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` | `branch-delta` | No |
+
+```json
+{
+  "$schema": "./product-tools/schemas/product-factory.config.v1.schema.json",
+  "folders": {
+    "productEvents": "docs/product/events",
+    "productModel": "docs/product/model"
+  }
+}
+```
+
+Each folder must be inside the repository and must not be the repository root. No folder may contain another, because rebuilding replaces the whole product model folder. The `--events-root` and `--model-root` options of a command still take precedence for that command, and the `PRODUCT_TEST_EVENTS_DIR` environment variable takes precedence over `testEvents`.
+
+If you move a folder that is already committed, move its files with `git mv` in the same commit as the change to `folders`.
 
 ## Platforms
 

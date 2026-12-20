@@ -1,10 +1,10 @@
 import path from "node:path";
-import { CONFIG_FILE_NAME, loadConfig } from "../config/config.js";
+import { CONFIG_FILE_NAME } from "../config/config.js";
+import { resolveWorkspace, workspaceAt } from "../config/workspace.js";
 import { NOTIFICATION_SCHEMA_VERSION } from "../notifications/messages.js";
 import { publishNotification } from "../notifications/publish.js";
 import { fetchTestResults } from "../testResults/fetchTestResults.js";
-import { TEST_EVENTS_DIR_VARIABLE, TEST_EVENTS_FOLDER } from "../testResults/writer.js";
-const DEFAULT_EVENTS_FOLDER = "product-events";
+import { repositoryRootForEvents } from "../util/repositoryRoot.js";
 
 export type FetchTestResultsCliOptions = {
   env?: NodeJS.ProcessEnv;
@@ -23,17 +23,16 @@ export async function runFetchTestResults(argv: string[], options: FetchTestResu
   const cwd = options.cwd ?? process.cwd();
   const env = options.env ?? process.env;
   const args = parseArgs(argv);
-  const eventsRoot = path.resolve(cwd, args["events-root"] ?? DEFAULT_EVENTS_FOLDER);
-  const repositoryRoot = path.dirname(eventsRoot);
-
-  const config = await loadConfig(repositoryRoot);
+  // With --events-root, the repository is the one holding those events.
+  const workspace = args["events-root"] ? workspaceAt(repositoryRootForEvents(path.resolve(cwd, args["events-root"])), cwd, env) : resolveWorkspace(cwd, env);
+  const repositoryRoot = workspace.root;
+  const config = workspace.config;
   if (config.testResults.sources.length === 0) {
     log(`No test result sources are configured in ${CONFIG_FILE_NAME}, so there is nothing to fetch.`);
     return 0;
   }
 
-  const override = args["test-events-dir"] ?? env[TEST_EVENTS_DIR_VARIABLE];
-  const testEventsDir = override ? path.resolve(cwd, override) : path.join(repositoryRoot, TEST_EVENTS_FOLDER);
+  const testEventsDir = args["test-events-dir"] ? path.resolve(cwd, args["test-events-dir"]) : workspace.testEvents;
   const reports = await fetchTestResults({ repositoryRoot, testEventsDir, config, env, fetch: options.fetch });
   for (const report of reports) {
     const label = `${report.name} (${report.type})`;

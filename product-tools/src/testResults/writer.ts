@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { appendFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import {
   currentPlatform,
@@ -12,28 +12,16 @@ import {
   type TestRunSource,
   type TestStatus,
 } from "./events.js";
+import { TEST_EVENTS_DIR_VARIABLE, workspaceAt } from "../config/workspace.js";
+import { CONFIG_FILE_NAME, findRepositoryRoot } from "../util/repositoryRoot.js";
 
 export const TEST_EVENTS_FOLDER = "test-events";
-export const TEST_EVENTS_DIR_VARIABLE = "PRODUCT_TEST_EVENTS_DIR";
-
-/** Walks up from a folder to the nearest one containing .git or product-events. */
-export function findCheckoutRoot(startDir: string): string | undefined {
-  let current = path.resolve(startDir);
-  for (;;) {
-    if (existsSync(path.join(current, ".git")) || existsSync(path.join(current, "product-events"))) {
-      return current;
-    }
-    const parent = path.dirname(current);
-    if (parent === current) {
-      return undefined;
-    }
-    current = parent;
-  }
-}
+export { TEST_EVENTS_DIR_VARIABLE };
 
 /**
  * Where test result events are written: PRODUCT_TEST_EVENTS_DIR if set, otherwise
- * test-events at the checkout root found from the starting folder.
+ * the test events folder that the configuration names, at the repository root
+ * found from the starting folder. Throws ConfigError if the configuration is invalid.
  */
 export function resolveTestEventsDir(startDir = process.cwd(), env: NodeJS.ProcessEnv = process.env): string {
   const override = env[TEST_EVENTS_DIR_VARIABLE];
@@ -41,13 +29,13 @@ export function resolveTestEventsDir(startDir = process.cwd(), env: NodeJS.Proce
     return path.resolve(startDir, override);
   }
 
-  const root = findCheckoutRoot(startDir);
+  const root = findRepositoryRoot(startDir);
   if (!root) {
     throw new Error(
-      `Could not find the checkout root from '${startDir}': no parent folder contains .git or product-events. Set ${TEST_EVENTS_DIR_VARIABLE} to choose where test events are written.`,
+      `Could not find the repository root from '${startDir}': no parent folder contains ${CONFIG_FILE_NAME}, product-events or .git. Set ${TEST_EVENTS_DIR_VARIABLE} to choose where test events are written.`,
     );
   }
-  return path.join(root, TEST_EVENTS_FOLDER);
+  return workspaceAt(root, startDir, env).testEvents;
 }
 
 export type GitContext = Pick<RunStartedEvent, "commit" | "branch" | "dirty">;

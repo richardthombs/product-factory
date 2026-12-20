@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import path from "node:path";
+import { commandFolders } from "./folders.js";
 import { createFeature } from "../commands/createFeature.js";
 
 async function main(): Promise<void> {
@@ -15,8 +15,7 @@ async function main(): Promise<void> {
     changeProposalId: singleArg(args, "change-proposal-id"),
     conversationId: singleArg(args, "conversation-id"),
     occurredAt: singleArg(args, "occurred-at"),
-    eventsRoot: resolveOptionalPath(singleArg(args, "events-root")),
-    modelRoot: resolveOptionalPath(singleArg(args, "model-root")),
+    ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
 
   console.log("Created proposed feature change.");
@@ -71,9 +70,6 @@ function singleArg(args: Record<string, string[]>, key: string): string | undefi
   return values[0];
 }
 
-function resolveOptionalPath(value: string | undefined): string | undefined {
-  return value ? path.resolve(process.cwd(), value) : undefined;
-}
 
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));

@@ -1,27 +1,29 @@
 #!/usr/bin/env node
 import path from "node:path";
-import { loadConfig } from "../config/config.js";
+import { resolveWorkspace, workspaceAt } from "../config/workspace.js";
 import { replayEvents } from "../projection/replay.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
 import { projectTestResults } from "../testResults/projectResults.js";
 import { readTestEvents } from "../testResults/reader.js";
-import { resolveTestEventsDir } from "../testResults/writer.js";
-import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
+import { repositoryRootForEvents } from "../util/repositoryRoot.js";
+import { validateEvents } from "../validation/validateEvents.js";
 
 // Prints the current test results, projected in memory from test-events/.
 // Nothing is written anywhere.
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const eventsRoot = args["events-root"] ? path.resolve(args["events-root"]) : DEFAULT_EVENTS_ROOT;
-  const testEventsDir = args["test-events-dir"] ? path.resolve(args["test-events-dir"]) : resolveTestEventsDir();
-  const repoRoot = path.dirname(eventsRoot);
+  // With --events-root, the repository is the one holding those events.
+  const workspace = args["events-root"] ? workspaceAt(repositoryRootForEvents(path.resolve(args["events-root"]))) : resolveWorkspace();
+  const eventsRoot = args["events-root"] ? path.resolve(args["events-root"]) : workspace.productEvents;
+  const testEventsDir = args["test-events-dir"] ? path.resolve(args["test-events-dir"]) : workspace.testEvents;
+  const repoRoot = workspace.root;
 
   const validation = await validateEvents(eventsRoot);
   if (validation.errors.length > 0) {
     throw new Error(`The product event stream is invalid; run npm run validate-events for details.`);
   }
   const state = replayEvents(validation.events);
-  const config = await loadConfig(repoRoot);
+  const config = workspace.config;
   const read = await readTestEvents(testEventsDir);
   const results = projectTestResults({
     read,

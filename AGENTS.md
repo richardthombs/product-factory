@@ -59,7 +59,7 @@ Important files:
 
 ## Supported Commands
 
-Run all commands from the repository root.
+Run commands from the repository root, or from any folder inside it: they find the root by walking up to the nearest folder containing `product-factory.config.json`, `product-events` or `.git`. `product-factory.config.json` can move the product events, product model, test events and branch-delta folders (see `docs/configuration.md`).
 
 ### Install
 
