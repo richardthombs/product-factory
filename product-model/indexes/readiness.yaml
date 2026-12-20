@@ -144,8 +144,8 @@ features:
     status_reason: Specified for packaging Product Factory; not yet reviewed.
   - capability_id: CAP-005
     feature_id: FEAT-032
-    status: in_delivery
-    status_reason: "Part 3b of the CAP-005 plan: serve the review UI from the built package, without Vite."
+    status: implemented
+    status_reason: product-factory review serves the review UI built into the package, without Vite, on port 5180 or the port given, makes no requests elsewhere, and explains a port in use.
   - capability_id: CAP-005
     feature_id: FEAT-033
     status: in_delivery

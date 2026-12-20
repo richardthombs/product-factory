@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 102
 - Acceptance Criteria: 277
 - Tests: 313
-- Projected from events: 1108
-- Last event: EVT-20261220-0255 @ 2026-12-20T18:09:37.074Z
+- Projected from events: 1109
+- Last event: EVT-20261220-0256 @ 2026-12-20T18:15:21.638Z
 
 # Capabilities
 
@@ -870,10 +870,10 @@ Requirements:
     - **AC-269**: Given text between the delimiters in .gitignore that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-305`.
     - **AC-270**: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders. `TEST-306`.
 
-### FEAT-032 — Serve the review UI from the package (in_delivery)
+### FEAT-032 — Serve the review UI from the package (implemented)
 
 Serves the review UI from files built when the package is published, with no development server at runtime.
-Status reason: Part 3b of the CAP-005 plan: serve the review UI from the built package, without Vite.
+Status reason: product-factory review serves the review UI built into the package, without Vite, on port 5180 or the port given, makes no requests elsewhere, and explains a port in use.
 
 
 Requirements:

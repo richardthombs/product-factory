@@ -1,4 +1,4 @@
-import { execFile, execFileSync } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -15,6 +15,8 @@ export type InstalledPackage = {
   packageRoot: string;
   /** Runs product-factory from the installed package in a folder. */
   run: (args: string[], cwd?: string, options?: { nodeOptions?: string[] }) => Promise<CliRun>;
+  /** Starts product-factory review from the installed package; resolves once it prints its address. */
+  startReview: (args: string[], cwd?: string) => Promise<{ url: string; stop: () => Promise<void> }>;
   remove: () => Promise<void>;
 };
 
@@ -38,5 +40,32 @@ export async function installPackedPackage(): Promise<InstalledPackage> {
       });
     });
 
-  return { root, packageRoot, run, remove: () => rm(root, { recursive: true, force: true }) };
+  const startReview: InstalledPackage["startReview"] = (args, cwd = root) => {
+    const child = spawn(process.execPath, [bin, "review", ...args], { cwd, env: cleanEnv() });
+    const stop = () =>
+      new Promise<void>((resolve) => {
+        if (child.exitCode !== null) {
+          resolve();
+          return;
+        }
+        child.once("exit", () => resolve());
+        child.kill();
+      });
+    return new Promise((resolve, reject) => {
+      let output = "";
+      const onData = (chunk: Buffer) => {
+        output += String(chunk);
+        const match = /running at (http:\/\/\S+)/.exec(output);
+        if (match) {
+          child.stdout.off("data", onData);
+          resolve({ url: match[1], stop });
+        }
+      };
+      child.stdout.on("data", onData);
+      child.stderr.on("data", (chunk) => (output += String(chunk)));
+      child.once("exit", (code) => reject(new Error(`product-factory review stopped with code ${code}:\n${output}`)));
+    });
+  };
+
+  return { root, packageRoot, run, startReview, remove: () => rm(root, { recursive: true, force: true }) };
 }

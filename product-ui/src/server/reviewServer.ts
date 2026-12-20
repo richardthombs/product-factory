@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
@@ -27,6 +29,77 @@ const KEEP_ALIVE_MS = 20_000;
 /** The product-ui folder. Worked out when needed, so importing this module never depends on how it was loaded. */
 const uiRoot = () => path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
+/**
+ * The review UI built when the package was built (dist/review-ui), when this
+ * module is the compiled one beside it, as in the installed package. Running
+ * from the sources, there is none, and the UI is served through Vite.
+ */
+export function builtUiFolder(): string | undefined {
+  const folder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "review-ui");
+  return existsSync(path.join(folder, "index.html")) ? folder : undefined;
+}
+
+const CONTENT_TYPES: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".map": "application/json; charset=utf-8",
+};
+
+/**
+ * Serves a file from the built UI. Paths without a file extension are pages of
+ * the single-page app and get index.html; anything outside the folder, or not
+ * found, is not served.
+ */
+async function serveBuiltUi(folder: string, pathname: string, request: http.IncomingMessage, response: http.ServerResponse): Promise<void> {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    sendJson(response, 405, { error: "Method not allowed" });
+    return;
+  }
+  let relative: string;
+  try {
+    relative = decodeURIComponent(pathname);
+  } catch {
+    sendJson(response, 400, { error: "Bad path" });
+    return;
+  }
+  const candidate = path.resolve(folder, `.${relative}`);
+  const file = path.extname(relative) === "" ? path.join(folder, "index.html") : candidate;
+  if (file !== folder && !file.startsWith(`${folder}${path.sep}`)) {
+    sendJson(response, 404, { error: "Not found" });
+    return;
+  }
+  let content: Buffer;
+  try {
+    content = await readFile(file);
+  } catch {
+    sendJson(response, 404, { error: "Not found" });
+    return;
+  }
+  response.writeHead(200, {
+    "content-type": CONTENT_TYPES[path.extname(file)] ?? "application/octet-stream",
+    // Built assets have content hashes in their names; the page itself must always be fresh.
+    "cache-control": file.endsWith("index.html") ? "no-store" : "public, max-age=31536000, immutable",
+  });
+  response.end(request.method === "HEAD" ? undefined : content);
+}
+
+/** The port a review server was asked to use is taken by another program. */
+export class PortInUseError extends Error {
+  constructor(readonly port: number) {
+    super(
+      `Port ${port} is already in use by another program, so the review UI cannot be served on it. ` +
+        `Stop that program, or choose another port with --port, for example --port ${port === 65535 ? port - 1 : port + 1}.`,
+    );
+    this.name = "PortInUseError";
+  }
+}
+
 export type ReviewServerOptions = {
   /** Folder of product event files to project. Defaults to ./product-events. */
   eventsRoot?: string;
@@ -35,7 +108,10 @@ export type ReviewServerOptions = {
   host?: string;
   /** Port to listen on. Use 0 to pick a free port. */
   port?: number;
-  /** Serve the React UI through Vite. Disable for API-only use, for example in tests. */
+  /**
+   * Serve the React UI: the built files when this is the compiled package, otherwise through
+   * Vite, as when developing this repository. Disable for API-only use, for example in tests.
+   */
   serveUi?: boolean;
   /** Receive event notifications and push new projections to open pages. Defaults to true. */
   liveUpdates?: boolean;
@@ -129,6 +205,8 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   const testEventsDir = options.testEventsDir ? path.resolve(options.testEventsDir) : undefined;
   const host = options.host ?? DEFAULT_REVIEW_HOST;
   let vite: ViteDevServer | undefined;
+  // The built UI when this is the compiled package; otherwise Vite serves the UI from the sources.
+  const builtUi = (options.serveUi ?? true) ? builtUiFolder() : undefined;
   let receiver: NotificationReceiver | undefined;
   const streams = new Set<http.ServerResponse>();
   // What was read from each file, and Git's history, reused while unchanged.
@@ -204,15 +282,20 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
       return;
     }
 
-    if (pathname.startsWith("/api/") || !vite) {
+    if (pathname.startsWith("/api/") || (!vite && !builtUi)) {
       sendJson(response, 404, { error: "Not found" });
       return;
     }
 
-    vite.middlewares(request, response, () => sendJson(response, 404, { error: "Not found" }));
+    if (builtUi) {
+      await serveBuiltUi(builtUi, pathname, request, response);
+      return;
+    }
+
+    vite!.middlewares(request, response, () => sendJson(response, 404, { error: "Not found" }));
   }
 
-  if (options.serveUi ?? true) {
+  if ((options.serveUi ?? true) && !builtUi) {
     const { createServer } = await import("vite");
     vite = await createServer({
       configFile: path.join(uiRoot(), "vite.config.ts"),
@@ -222,17 +305,18 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
     });
   }
 
+  const requestedPort = options.port ?? DEFAULT_REVIEW_PORT;
   try {
     await new Promise<void>((resolve, reject) => {
       server.once("error", reject);
-      server.listen(options.port ?? DEFAULT_REVIEW_PORT, host, () => {
+      server.listen(requestedPort, host, () => {
         server.off("error", reject);
         resolve();
       });
     });
   } catch (error) {
     await vite?.close();
-    throw error;
+    throw (error as NodeJS.ErrnoException).code === "EADDRINUSE" ? new PortInUseError(requestedPort) : error;
   }
 
   if (options.liveUpdates ?? true) {

@@ -25,7 +25,8 @@ afterEach(async () => {
 
 async function tempGitRepository(prefix = "configured-folders-"): Promise<string> {
   const root = await mkdtemp(path.join(os.tmpdir(), prefix));
-  cleanups.push(() => rm(root, { recursive: true, force: true }));
+  // On Windows a folder stays in use briefly after a program started in it, such as Vite's helper, is stopped.
+  cleanups.push(() => rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }));
   git(root, "init", "--quiet", "--initial-branch=main");
   return root;
 }

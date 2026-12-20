@@ -1558,8 +1558,8 @@ capabilities:
                 text: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another.
             description: The system shall provide product-factory review, which serves the review UI from files built when the package was published, without Vite at runtime.
             requirement_id: REQ-068
-        status: in_delivery
-        status_reason: "Part 3b of the CAP-005 plan: serve the review UI from the built package, without Vite."
+        status: implemented
+        status_reason: product-factory review serves the review UI built into the package, without Vite, on port 5180 or the port given, makes no requests elsewhere, and explains a port in use.
       - feature_id: FEAT-033
         feature_name: Release the package
         requirements:
@@ -1666,7 +1666,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1108
-  last_event_id: EVT-20261220-0255
-  last_occurred_at: 2026-12-20T18:09:37.074Z
+  event_count: 1109
+  last_event_id: EVT-20261220-0256
+  last_occurred_at: 2026-12-20T18:15:21.638Z
   test_count: 313

@@ -4,10 +4,10 @@
 capability_id: CAP-005
 description: Serves the review UI from files built when the package is published, with no development server at runtime.
 id: FEAT-032
-last_event_id: EVT-20261220-0253
+last_event_id: EVT-20261220-0256
 name: Serve the review UI from the package
 requirement_ids:
   - REQ-068
-revision: 4
-status: in_delivery
-status_reason: "Part 3b of the CAP-005 plan: serve the review UI from the built package, without Vite."
+revision: 5
+status: implemented
+status_reason: product-factory review serves the review UI built into the package, without Vite, on port 5180 or the port given, makes no requests elsewhere, and explains a port in use.

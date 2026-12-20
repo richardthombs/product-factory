@@ -21,7 +21,7 @@ npm install   # also enables the Git hooks in .githooks/ for this clone
 
 In this repository the npm scripts run TypeScript directly through [`tsx`](https://github.com/privatenumber/tsx), and `tsconfig.json` is set to `noEmit`, so there is no compile step while you work.
 
-The package that other repositories install is compiled. `npm run build` compiles the sources to JavaScript in the git-ignored `dist/` folder, using `tsconfig.build.json`, and copies the JSON Schemas beside them. `npm pack` builds first, and the tests pack and install the package once per run to check it as another repository would use it. The single `product-factory` command starts at `bin/product-factory.js`, which checks the Node.js version against `engines` in `package.json` before loading `dist/product-tools/src/cli/product-factory.js`.
+The package that other repositories install is compiled. `npm run build` compiles the sources to JavaScript in the git-ignored `dist/` folder, using `tsconfig.build.json`, copies the JSON Schemas beside them, and builds the review UI into `dist/review-ui/` with Vite. The compiled review server serves those files itself, so the package does not need Vite; run from the sources, as `npm run review-ui` does, it uses Vite instead. The build fails if the review UI bundles code from a package that `THIRD_PARTY_NOTICES.md` does not credit, because the package then ships that code. `npm pack` builds first, and the tests pack and install the package once per run to check it as another repository would use it. The single `product-factory` command starts at `bin/product-factory.js`, which checks the Node.js version against `engines` in `package.json` before loading `dist/product-tools/src/cli/product-factory.js`.
 
 | Task | Command |
 | --- | --- |
@@ -36,6 +36,8 @@ The package that other repositories install is compiled. `npm run build` compile
 Main dependencies: [`zod`](https://zod.dev) for event schemas, [`yaml`](https://eemeli.org/yaml/) for reading and writing YAML, and [`vitest`](https://vitest.dev) for tests. The review UI uses [React](https://react.dev) 19 and [Vite](https://vite.dev) 7, with [jsdom](https://github.com/jsdom/jsdom) and [Testing Library](https://testing-library.com) for component tests. Vite is pinned to 7 to match Vitest 3, which is also why `@vitejs/plugin-react` is pinned to 5.
 
 To work on the review UI, run `npm run review-ui`. Vite reloads the browser automatically when you edit files under `product-ui/src/`.
+
+One test (TEST-180) opens the packaged review UI in a real browser through [`playwright-core`](https://playwright.dev), using the Chrome or Edge already installed on the machine; it downloads no browser. GitHub's runners have Chrome. Locally, install Chrome or Edge if you have neither.
 
 ## How it works
 
