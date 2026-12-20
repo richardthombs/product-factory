@@ -58,7 +58,12 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
             {entity.statusReason ? <Fact label="Status reason">{entity.statusReason}</Fact> : null}
           </>
         ) : null}
-        {entity.kind === "feature" && entity.deprecatedReason ? (
+        {(entity.kind === "requirement" || entity.kind === "acceptance_criterion" || entity.kind === "test") && entity.deprecatedReason ? (
+          <Fact label="Status">
+            <StatusBadge status="deprecated" description={statusDescription(entity, projection)} />
+          </Fact>
+        ) : null}
+        {(entity.kind === "feature" || entity.kind === "requirement" || entity.kind === "acceptance_criterion" || entity.kind === "test") && entity.deprecatedReason ? (
           <Fact label="Deprecated reason">{entity.deprecatedReason}</Fact>
         ) : null}
         {entity.kind !== "test" ? (

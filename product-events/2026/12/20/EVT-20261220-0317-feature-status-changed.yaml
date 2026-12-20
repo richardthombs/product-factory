@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0317
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T19:18:58.953Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-041
+        expected_revision: 7
+payload:
+  feature_id: FEAT-041
+  status: implemented
+  reason: deprecate-requirement, deprecate-acceptance-criterion and deprecate-test
+    retire entities with a reason; deprecated entities no longer count, refuse
+    changes, and are shown in the review UI, branch-delta and test-results.

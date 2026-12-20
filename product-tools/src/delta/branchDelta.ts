@@ -93,14 +93,17 @@ function buildChangedEntities(
       added: [],
       changed: [],
       moved: [],
+      deprecated: [],
     },
     acceptance_criteria: {
       added: [],
       changed: [],
+      deprecated: [],
     },
     tests: {
       added: [],
       changed: [],
+      deprecated: [],
     },
   };
 
@@ -186,6 +189,18 @@ function buildChangedEntities(
         break;
       case "TestChanged":
         changedEntities.tests.changed.push({ test_id: event.payload.test_id });
+        break;
+      case "RequirementDeprecated":
+        changedEntities.requirements.deprecated.push({ requirement_id: event.payload.requirement_id, reason: event.payload.reason });
+        break;
+      case "AcceptanceCriterionDeprecated":
+        changedEntities.acceptance_criteria.deprecated.push({
+          acceptance_criterion_id: event.payload.acceptance_criterion_id,
+          reason: event.payload.reason,
+        });
+        break;
+      case "TestDeprecated":
+        changedEntities.tests.deprecated.push({ test_id: event.payload.test_id, reason: event.payload.reason });
         break;
       default:
         assertNever(event);
@@ -379,11 +394,20 @@ function buildImpactedEntities(
   for (const acceptanceCriterion of changedEntities.acceptance_criteria.changed) {
     addAcceptanceCriterionImpact(acceptanceCriterion.acceptance_criterion_id);
   }
+  for (const acceptanceCriterion of changedEntities.acceptance_criteria.deprecated) {
+    addAcceptanceCriterionImpact(acceptanceCriterion.acceptance_criterion_id);
+  }
+  for (const requirement of changedEntities.requirements.deprecated) {
+    addRequirementImpact(requirement.requirement_id);
+  }
 
   for (const test of changedEntities.tests.added) {
     addTestImpact(test.test_id);
   }
   for (const test of changedEntities.tests.changed) {
+    addTestImpact(test.test_id);
+  }
+  for (const test of changedEntities.tests.deprecated) {
     addTestImpact(test.test_id);
   }
 
@@ -417,14 +441,17 @@ function buildContextualChanges(
     ...changedEntities.requirements.added.map((item) => item.requirement_id),
     ...changedEntities.requirements.changed.map((item) => item.requirement_id),
     ...changedEntities.requirements.moved.map((item) => item.requirement_id),
+    ...changedEntities.requirements.deprecated.map((item) => item.requirement_id),
   ]);
   const changedAcceptanceCriterionIds = new Set([
     ...changedEntities.acceptance_criteria.added.map((item) => item.acceptance_criterion_id),
     ...changedEntities.acceptance_criteria.changed.map((item) => item.acceptance_criterion_id),
+    ...changedEntities.acceptance_criteria.deprecated.map((item) => item.acceptance_criterion_id),
   ]);
   const changedTestIds = new Set([
     ...changedEntities.tests.added.map((item) => item.test_id),
     ...changedEntities.tests.changed.map((item) => item.test_id),
+    ...changedEntities.tests.deprecated.map((item) => item.test_id),
   ]);
 
   const featureMoveById = new Map(changedEntities.features.moved.map((item) => [item.feature_id, item]));
@@ -536,6 +563,10 @@ function buildContextualChanges(
     if (requirementMove) {
       notes.push(`moved from ${requirementMove.from_feature_id ?? "unknown"} to ${requirementMove.to_feature_id}`);
     }
+    const requirementDeprecation = changedEntities.requirements.deprecated.find((item) => item.requirement_id === requirementId);
+    if (requirementDeprecation) {
+      notes.push(`deprecated: ${requirementDeprecation.reason}`);
+    }
 
     existing = {
       requirement_id: requirement.id,
@@ -566,6 +597,12 @@ function buildContextualChanges(
     if (changedEntities.acceptance_criteria.changed.some((item) => item.acceptance_criterion_id === acceptanceCriterionId)) {
       notes.push("changed");
     }
+    const acceptanceCriterionDeprecation = changedEntities.acceptance_criteria.deprecated.find(
+      (item) => item.acceptance_criterion_id === acceptanceCriterionId,
+    );
+    if (acceptanceCriterionDeprecation) {
+      notes.push(`deprecated: ${acceptanceCriterionDeprecation.reason}`);
+    }
 
     existing = {
       acceptance_criterion_id: acceptanceCriterion.id,
@@ -585,7 +622,8 @@ function buildContextualChanges(
 
     const acceptanceCriterionContext = ensureAcceptanceCriterion(test.acceptanceCriterionId);
     if (!acceptanceCriterionContext.tests.some((item) => item.test_id === testId)) {
-      acceptanceCriterionContext.tests.push({ test_id: test.id });
+      const deprecation = changedEntities.tests.deprecated.find((item) => item.test_id === testId);
+      acceptanceCriterionContext.tests.push({ test_id: test.id, ...(deprecation ? { deprecated_reason: deprecation.reason } : {}) });
     }
   };
 
@@ -671,10 +709,13 @@ function summarizeChangedEntities(changedEntities: BranchDeltaChangedEntities): 
     requirements_added: changedEntities.requirements.added.length,
     requirements_changed: changedEntities.requirements.changed.length,
     requirements_moved: changedEntities.requirements.moved.length,
+    requirements_deprecated: changedEntities.requirements.deprecated.length,
     acceptance_criteria_added: changedEntities.acceptance_criteria.added.length,
     acceptance_criteria_changed: changedEntities.acceptance_criteria.changed.length,
+    acceptance_criteria_deprecated: changedEntities.acceptance_criteria.deprecated.length,
     tests_added: changedEntities.tests.added.length,
     tests_changed: changedEntities.tests.changed.length,
+    tests_deprecated: changedEntities.tests.deprecated.length,
   };
 }
 
@@ -710,6 +751,9 @@ function inferChangeCategories(
       case "RequirementMovedToFeature":
         break;
       case "FeatureDeprecated":
+      case "RequirementDeprecated":
+      case "AcceptanceCriterionDeprecated":
+      case "TestDeprecated":
         break;
       case "TestCreated":
         categories.add("verify");
@@ -740,7 +784,12 @@ function inferChangeCategories(
   if (changedEntities.features.moved.length > 0 || changedEntities.requirements.moved.length > 0) {
     categories.add("reshape");
   }
-  if (changedEntities.features.deprecated.length > 0) {
+  if (
+    changedEntities.features.deprecated.length > 0
+    || changedEntities.requirements.deprecated.length > 0
+    || changedEntities.acceptance_criteria.deprecated.length > 0
+    || changedEntities.tests.deprecated.length > 0
+  ) {
     categories.add("deprecate");
   }
   if (
@@ -789,11 +838,13 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
         feature_ids: [event.payload.feature_id],
       };
     case "RequirementChanged":
+    case "RequirementDeprecated":
       return {
         ...emptyEntityRefs(),
         requirement_ids: [event.payload.requirement_id],
       };
     case "AcceptanceCriterionChanged":
+    case "AcceptanceCriterionDeprecated":
       return {
         ...emptyEntityRefs(),
         acceptance_criterion_ids: [event.payload.acceptance_criterion_id],
@@ -823,6 +874,7 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
         test_ids: [event.payload.test_id],
       };
     case "TestChanged":
+    case "TestDeprecated":
       return {
         ...emptyEntityRefs(),
         test_ids: [event.payload.test_id],

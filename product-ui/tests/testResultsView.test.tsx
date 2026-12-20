@@ -58,7 +58,7 @@ function statusFromResults([testResults]: PlatformResultsView[]) {
 }
 
 function test(id: string, description: string | null, testResults: PlatformResultsView[]): TestView {
-  return { kind: "test", id, description, filePath: null, testName: null, excludedPlatforms: [], revision: null, changes: [], results: testResults, testStatus: statusFromResults(testResults) };
+  return { kind: "test", id, description, filePath: null, testName: null, excludedPlatforms: [], deprecatedReason: null, revision: null, changes: [], results: testResults, testStatus: statusFromResults(testResults) };
 }
 
 /**
@@ -105,6 +105,7 @@ function projectionWithResults(): ProjectionViewModel {
     kind: "acceptance_criterion",
     id: "AC-003",
     text: "Given a large export, when it runs, then it completes.",
+    deprecatedReason: null,
     revision: null,
     changes: [],
     tests: [test("TEST-004", "Export a large requirement set.", neverRun())],

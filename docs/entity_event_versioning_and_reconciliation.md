@@ -128,6 +128,7 @@ A requirement revision should increment when:
 
 - `RequirementAdded`
 - `RequirementChanged`
+- `RequirementDeprecated`
 - `AcceptanceCriterionAdded` under that requirement
 
 #### Acceptance criterion entity
@@ -136,6 +137,7 @@ An acceptance-criterion revision should increment when:
 
 - `AcceptanceCriterionAdded`
 - `AcceptanceCriterionChanged`
+- `AcceptanceCriterionDeprecated`
 - `TestCreated` linked to that acceptance criterion
 
 #### Capability entity

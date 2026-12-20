@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { refuseIfDeprecated } from "../domain/deprecation.js";
 import path from "node:path";
 import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
@@ -48,6 +49,7 @@ export async function changeAcceptanceCriterion(options: ChangeAcceptanceCriteri
   if (!acceptanceCriterion) {
     throw new Error(`Acceptance criterion '${options.acceptanceCriterionId}' does not exist`);
   }
+  refuseIfDeprecated(state, "acceptance_criterion", options.acceptanceCriterionId, "it cannot be changed");
 
   const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
 

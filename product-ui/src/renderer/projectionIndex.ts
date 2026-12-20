@@ -120,7 +120,13 @@ export function entitySummary(entity: EntityView): string {
 
 /** The recorded status of a capability or feature; other nodes have none. */
 export function entityStatus(entity: EntityView): string | null {
-  return entity.kind === "capability" || entity.kind === "feature" ? entity.status : null;
+  if (entity.kind === "capability" || entity.kind === "feature") {
+    return entity.status;
+  }
+  // Requirements, acceptance criteria and test scenarios have no status, except when deprecated.
+  return (entity.kind === "requirement" || entity.kind === "acceptance_criterion" || entity.kind === "test") && entity.deprecatedReason !== null
+    ? "deprecated"
+    : null;
 }
 
 /** Meaning of the entity's status from the projection glossary, or null when unknown or not applicable. */
@@ -131,5 +137,5 @@ export function statusDescription(entity: EntityView, projection: ProjectionView
   if (entity.kind === "feature") {
     return projection.glossary?.featureStatuses[entity.status] ?? null;
   }
-  return null;
+  return entityStatus(entity) === "deprecated" ? projection.glossary?.featureStatuses.deprecated ?? null : null;
 }

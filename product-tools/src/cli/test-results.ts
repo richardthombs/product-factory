@@ -4,8 +4,9 @@ import { defineCommand, runIfMain, type ParsedArgs, singleArg } from "./args.js"
 import path from "node:path";
 import { resolveWorkspace, workspaceAt } from "../config/workspace.js";
 import { replayEvents } from "../projection/replay.js";
+import { deprecationOf } from "../domain/deprecation.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
-import { projectTestResults } from "../testResults/projectResults.js";
+import { hasAnyOutcome, projectTestResults } from "../testResults/projectResults.js";
 import { readTestEvents } from "../testResults/reader.js";
 import { repositoryRootForEvents } from "../util/repositoryRoot.js";
 import { validateEvents } from "../validation/validateEvents.js";
@@ -64,9 +65,15 @@ async function main(args: ParsedArgs): Promise<void> {
 
   // Each platform is reported on its own; results are never combined across platforms.
   const implemented = [...state.features.values()].filter((feature) => feature.status === "implemented");
+  // Deprecated scenarios, directly or through the criterion or requirement above them, count towards nothing.
+  const deprecated = new Map([...state.tests.keys()].flatMap((testId) => {
+    const deprecation = deprecationOf(state, "test", testId);
+    return deprecation ? [[testId, deprecation] as const] : [];
+  }));
+  const liveResults = [...results.tests].filter(([testId]) => !deprecated.has(testId));
   for (const entry of product?.platforms ?? []) {
     const onPlatform = (id: string) => results.testStatuses.get(id)?.platforms.find((platform) => platform.platform === entry.platform);
-    const stale = [...results.tests.values()].filter((entries) => entries.some((result) => result.platform === entry.platform && result.stale)).length;
+    const stale = liveResults.map(([, entries]) => entries).filter((entries) => entries.some((result) => result.platform === entry.platform && result.stale)).length;
 
     console.log(`${entry.platform}:`);
     console.log(
@@ -87,7 +94,7 @@ async function main(args: ParsedArgs): Promise<void> {
       const counts = onPlatform(feature.id);
       console.log(`- implemented but not all passed: ${feature.id}${counts ? ` (${counts.passed} of ${counts.total})` : " (no tests)"}`);
     }
-    for (const [testId, entries] of results.tests) {
+    for (const [testId, entries] of liveResults) {
       const result = entries.find((candidate) => candidate.platform === entry.platform);
       if (result?.lastResult && (result.lastResult.status === "failed" || result.lastResult.status === "incomplete") && result.skippedSince === null) {
         console.log(`- ${result.lastResult.status}: ${testId} since ${result.failingSince}: ${result.lastResult.message ?? ""}`);
@@ -97,6 +104,12 @@ async function main(args: ParsedArgs): Promise<void> {
 
   for (const testId of results.orphans.keys()) {
     console.log(`- orphan result: ${testId} is not in the product model`);
+  }
+  for (const [testId, deprecation] of deprecated) {
+    if ((results.tests.get(testId) ?? []).some(hasAnyOutcome)) {
+      const through = deprecation.id === testId ? "" : ` through ${deprecation.id}`;
+      console.log(`- result for a deprecated scenario: ${testId} is deprecated${through} (${deprecation.reason}); its test code can be removed`);
+    }
   }
   if (results.problems.length > 0) {
     console.log(`- ${results.problems.length} unreadable line(s) were skipped`);

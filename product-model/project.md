@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 110
 - Acceptance Criteria: 299
 - Tests: 335
-- Projected from events: 1169
-- Last event: EVT-20261220-0316 @ 2026-12-20T19:03:13.357Z
+- Projected from events: 1170
+- Last event: EVT-20261220-0317 @ 2026-12-20T19:18:58.953Z
 
 # Capabilities
 
@@ -169,10 +169,10 @@ Requirements:
     - **AC-283**: Given a branch that changes a capability's name or description, when branch-delta is run, then the report lists the change with its new values. `TEST-319`.
     - **AC-284**: Given a capability ID that does not exist, when change-capability is run with it, then it stops with an error naming the capability and writes nothing. `TEST-320`.
 
-### FEAT-041 — Deprecate requirements, acceptance criteria and test scenarios (in_delivery)
+### FEAT-041 — Deprecate requirements, acceptance criteria and test scenarios (implemented)
 
 Retires requirements, acceptance criteria and test scenarios that no longer apply, keeping them and their history but no longer counting them towards coverage or test status.
-Status reason: Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status.
+Status reason: deprecate-requirement, deprecate-acceptance-criterion and deprecate-test retire entities with a reason; deprecated entities no longer count, refuse changes, and are shown in the review UI, branch-delta and test-results.
 
 
 Requirements:

@@ -116,6 +116,7 @@ export function createProjectionFixture(): ProjectionViewModel {
                 kind: "requirement",
                 id: "REQ-001",
                 description: "The system shall export requirements as Markdown.",
+                deprecatedReason: null,
                 revision: { revision: 3, lastEventId: "EVT-20260601-0006" },
                 changes: [
                   change(6, "AcceptanceCriterionAdded", "Acceptance criterion AC-002 added", "Given exported Markdown, when viewed, then headings are preserved."),
@@ -127,6 +128,7 @@ export function createProjectionFixture(): ProjectionViewModel {
                     kind: "acceptance_criterion",
                     id: "AC-001",
                     text: "Given requirements, when exported, then Markdown is returned.",
+                    deprecatedReason: null,
                     revision: { revision: 2, lastEventId: "EVT-20260601-0007" },
                     changes: [
                       change(7, "TestCreated", "Test TEST-001 linked", "exports requirements as markdown"),
@@ -141,6 +143,7 @@ export function createProjectionFixture(): ProjectionViewModel {
                         filePath: "tests/export.test.ts",
                         testName: "exports requirements as markdown",
                         excludedPlatforms: [],
+                        deprecatedReason: null,
                         revision: { revision: 1, lastEventId: "EVT-20260601-0007" },
                         changes: [
                           change(7, "TestCreated", "Test linked", "exports requirements as markdown (tests/export.test.ts)"),
@@ -155,6 +158,7 @@ export function createProjectionFixture(): ProjectionViewModel {
                     kind: "acceptance_criterion",
                     id: "AC-002",
                     text: "Given exported Markdown, when viewed, then headings are preserved.",
+                    deprecatedReason: null,
                     revision: { revision: 1, lastEventId: "EVT-20260601-0006" },
                     changes: [
                       change(6, "AcceptanceCriterionAdded", "Acceptance criterion added", "Given exported Markdown, when viewed, then headings are preserved."),

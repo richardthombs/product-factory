@@ -294,8 +294,8 @@ capabilities:
                 text: Given a deprecated capability, when coverage and test status are worked out, then the product does not count anything beneath it.
             description: Deprecated features and capabilities, and everything beneath them, shall not count towards coverage or test status either.
             requirement_id: REQ-110
-        status: in_delivery
-        status_reason: "Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status."
+        status: implemented
+        status_reason: deprecate-requirement, deprecate-acceptance-criterion and deprecate-test retire entities with a reason; deprecated entities no longer count, refuse changes, and are shown in the review UI, branch-delta and test-results.
   - capability_id: CAP-002
     capability_name: Validate and project product model
     features:
@@ -1788,7 +1788,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1169
-  last_event_id: EVT-20261220-0316
-  last_occurred_at: 2026-12-20T19:03:13.357Z
+  event_count: 1170
+  last_event_id: EVT-20261220-0317
+  last_occurred_at: 2026-12-20T19:18:58.953Z
   test_count: 335

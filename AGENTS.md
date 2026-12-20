@@ -358,7 +358,7 @@ Use this when a requirement belongs to a different feature, for example when spl
 
 ---
 
-## 11. Deprecate an existing feature
+## 11. Deprecate a feature, requirement, acceptance criterion or test scenario
 
 ```bash
 npm run deprecate-feature -- \
@@ -374,6 +374,23 @@ What it does:
 - rebuilds `product-model/`
 
 Use this when a feature should remain in history but no longer be treated as current product direction.
+
+To deprecate a requirement, an acceptance criterion or a test scenario that no longer applies:
+
+```bash
+npm run deprecate-requirement -- --requirement REQ-001 --reason "Covered by REQ-020."
+npm run deprecate-acceptance-criterion -- --acceptance-criterion AC-001 --reason "No longer wanted."
+npm run deprecate-test -- --test TEST-001 --reason "Checked by hand now."
+```
+
+What they do:
+
+- verify the entity exists and is not already deprecated, directly or because the requirement or acceptance criterion above it is
+- allocate the next `EVT-*` id
+- write a `RequirementDeprecated`, `AcceptanceCriterionDeprecated` or `TestDeprecated` event
+- rebuild `product-model/`, where the entity's file shows `deprecated: true` and `deprecated_reason`
+
+A deprecated entity, and everything beneath it, stays in the model and its history, but no longer counts towards coverage or test status, and the commands refuse to add beneath it, change it or move it. Deprecation is final: to bring something back, create a new one. `test-results` lists results still reported for a deprecated scenario, so its test code can be removed.
 
 ---
 
@@ -485,6 +502,9 @@ Use:
 - `move-feature`
 - `move-requirement`
 - `deprecate-feature`
+- `deprecate-requirement`
+- `deprecate-acceptance-criterion`
+- `deprecate-test`
 - `set-feature-status`
 - `set-capability-status`
 - `create-test`
@@ -569,6 +589,9 @@ The current vertical slice supports:
 - `TestChanged`
 - `ProductChanged`
 - `CapabilityChanged`
+- `RequirementDeprecated`
+- `AcceptanceCriterionDeprecated`
+- `TestDeprecated`
 
 The current model depth is:
 
@@ -610,7 +633,7 @@ metadata:
         expected_last_entity_event_id: EVT-20260601-0030  # optional
 ```
 
-Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `evolving`, `deprecated`. Recorded statuses stop at `implemented`; `verified` cannot be recorded. Instead, every node has a test status (Failed, Incomplete, Partial coverage, No tests, Never run or Passed; No tests means exactly zero tests beneath it, Partial coverage means some tests but at least one acceptance criterion without any), worked out from the tests beneath it and shown after its recorded status, so a fully tested feature shows `Implemented` `Passed`. Recorded and test statuses are never combined into one badge.
+Feature statuses: `active`, `proposed`, `defining`, `implementation_ready`, `in_delivery`, `implemented`, `evolving`, `deprecated`. Recorded statuses stop at `implemented`; `verified` cannot be recorded. Instead, every node has a test status (Failed, Incomplete, Partial coverage, No tests, Never run or Passed; No tests means exactly zero tests beneath it, Partial coverage means some tests but at least one acceptance criterion without any), worked out from the tests beneath it and shown after its recorded status, so a fully tested feature shows `Implemented` `Passed`. Recorded and test statuses are never combined into one badge. Deprecated capabilities, features, requirements, acceptance criteria and test scenarios, and everything beneath them, are left out of the test status of the nodes above them.
 
 Capability statuses: `active`, `proposed`, `shaping`, `scoped`, `partially_delivered`, `delivered`, `evolving`, `deprecated`.
 
@@ -650,6 +673,9 @@ Use `move-requirement`.
 
 ### If asked to deprecate an existing feature
 Use `deprecate-feature`.
+
+### If asked to retire a requirement, acceptance criterion or test scenario
+Use `deprecate-requirement`, `deprecate-acceptance-criterion` or `deprecate-test`.
 
 ### If asked to update feature readiness or delivery state
 Use `set-feature-status`.

@@ -54,9 +54,14 @@ summary:
   features_status_changed: number
   requirements_added: number
   requirements_changed: number
+  requirements_moved: number
+  requirements_deprecated: number
   acceptance_criteria_added: number
   acceptance_criteria_changed: number
+  acceptance_criteria_deprecated: number
   tests_added: number
+  tests_changed: number
+  tests_deprecated: number
 
 change_categories:
   - extend
@@ -116,14 +121,29 @@ changed_entities:
       - requirement_id: string
     changed:
       - requirement_id: string
+    moved:
+      - requirement_id: string
+        from_feature_id: string
+        to_feature_id: string
+    deprecated:
+      - requirement_id: string
+        reason: string
   acceptance_criteria:
     added:
       - acceptance_criterion_id: string
     changed:
       - acceptance_criterion_id: string
+    deprecated:
+      - acceptance_criterion_id: string
+        reason: string
   tests:
     added:
       - test_id: string
+    changed:
+      - test_id: string
+    deprecated:
+      - test_id: string
+        reason: string
 
 impacted_entities:
   capability_ids: [string]
@@ -198,7 +218,7 @@ Suggested mapping:
 - `CapabilityAdded`, `FeatureAdded`, `RequirementAdded`, `AcceptanceCriterionAdded`, `TestCreated` -> `extend` or `verify`
 - `ProductChanged`, `CapabilityChanged`, `FeatureChanged`, `RequirementChanged`, `AcceptanceCriterionChanged`, `TestChanged` -> `refine`
 - `FeatureMovedToCapability`, `RequirementMovedToFeature` -> `reshape`
-- `FeatureDeprecated` -> `deprecate`
+- `FeatureDeprecated`, `RequirementDeprecated`, `AcceptanceCriterionDeprecated`, `TestDeprecated` -> `deprecate`
 - `FeatureStatusChanged`, `CapabilityStatusChanged` -> `readiness`
 
 ---

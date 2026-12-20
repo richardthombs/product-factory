@@ -19,13 +19,13 @@ describe("validateEvents", () => {
     const result = await validateEvents(store.eventsRoot);
 
     expect(result.errors).toEqual([]);
-    expect(result.events).toHaveLength(28);
+    expect(result.events).toHaveLength(32);
     const counts = summarizeEvents(result.events);
     for (const [type, count] of Object.entries(counts)) {
       expect(count, type).toBeGreaterThan(0);
     }
     expect(counts.ProductCreated).toBe(1);
-    expect(counts.TestCreated).toBe(2);
+    expect(counts.TestCreated).toBe(3);
   });
 
   it("accepts valid concurrency preconditions that reference prior events for the same entity [TEST-036]", async () => {

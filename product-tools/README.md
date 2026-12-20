@@ -244,6 +244,23 @@ What the helper does:
 - writes a `FeatureDeprecated` event
 - rebuilds `product-model/`
 
+To deprecate a requirement, an acceptance criterion or a test scenario that no longer applies:
+
+```bash
+npm run deprecate-requirement -- --requirement REQ-001 --reason "Covered by REQ-020."
+npm run deprecate-acceptance-criterion -- --acceptance-criterion AC-001 --reason "No longer wanted."
+npm run deprecate-test -- --test TEST-001 --reason "Checked by hand now."
+```
+
+What they do:
+
+- verify the entity exists and is not already deprecated, directly or because the requirement or acceptance criterion above it is
+- allocate the next `EVT-*` id
+- write a `RequirementDeprecated`, `AcceptanceCriterionDeprecated` or `TestDeprecated` event
+- rebuild `product-model/`, where the entity's file shows `deprecated: true` and `deprecated_reason`
+
+A deprecated entity, and everything beneath it, stays in the model and its history, but no longer counts towards coverage or test status, and the commands refuse to add beneath it, change it or move it. Deprecation is final: to bring something back, create a new one. `test-results` lists results still reported for a deprecated scenario, so its test code can be removed.
+
 To update feature readiness state:
 
 ```bash
@@ -345,6 +362,9 @@ Implemented event types:
 - `TestChanged`
 - `ProductChanged`
 - `CapabilityChanged`
+- `RequirementDeprecated`
+- `AcceptanceCriterionDeprecated`
+- `TestDeprecated`
 
 Implemented checks:
 

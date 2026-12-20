@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { refuseIfDeprecated } from "../domain/deprecation.js";
 import path from "node:path";
 import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
@@ -61,6 +62,7 @@ export async function changeTest(options: ChangeTestOptions): Promise<ChangeTest
   if (!test) {
     throw new Error(`Test '${options.testId}' does not exist`);
   }
+  refuseIfDeprecated(state, "test", options.testId, "it cannot be changed");
   if (description !== undefined && description.length === 0) {
     throw new Error("A test scenario description cannot be empty");
   }

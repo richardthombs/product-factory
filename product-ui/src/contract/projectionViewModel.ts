@@ -54,6 +54,8 @@ export type TestView = {
   testName: string | null;
   /** Platforms the scenario does not apply to. Empty when it applies to every platform. */
   excludedPlatforms: string[];
+  /** Why it was deprecated, when it is; otherwise null. */
+  deprecatedReason: string | null;
   revision: RevisionView | null;
   /** Newest first. */
   changes: ChangeView[];
@@ -178,6 +180,8 @@ export type AcceptanceCriterionView = {
   kind: "acceptance_criterion";
   id: string;
   text: string;
+  /** Why it was deprecated, when it is; otherwise null. */
+  deprecatedReason: string | null;
   revision: RevisionView | null;
   changes: ChangeView[];
   tests: TestView[];
@@ -188,6 +192,8 @@ export type RequirementView = {
   kind: "requirement";
   id: string;
   description: string;
+  /** Why it was deprecated, when it is; otherwise null. */
+  deprecatedReason: string | null;
   revision: RevisionView | null;
   changes: ChangeView[];
   acceptanceCriteria: AcceptanceCriterionView[];

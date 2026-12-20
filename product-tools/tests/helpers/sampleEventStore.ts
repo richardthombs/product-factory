@@ -13,6 +13,7 @@ import { createFeature } from "../../src/commands/createFeature.js";
 import { createProduct } from "../../src/commands/createProduct.js";
 import { createRequirement } from "../../src/commands/createRequirement.js";
 import { createTest } from "../../src/commands/createTest.js";
+import { deprecateAcceptanceCriterion, deprecateRequirement, deprecateTest } from "../../src/commands/deprecateEntity.js";
 import { deprecateFeature } from "../../src/commands/deprecateFeature.js";
 import { moveFeature } from "../../src/commands/moveFeature.js";
 import { moveRequirement } from "../../src/commands/moveRequirement.js";
@@ -41,6 +42,7 @@ export const SAMPLE = {
   acceptanceCriterion1: "Given a plan, when it is refined, then the refined text is kept.",
   acceptanceCriterion2: "Given a plan, when it is saved, then it can be read back.",
   test1: "Refine a plan and read back the refined text, a second time.",
+  test3: "Retire an idea and check it is gone.",
   legacyTestFile: "tests/plans.test.ts",
   legacyTestName: "reads back a saved plan",
 } as const;
@@ -65,6 +67,8 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  * - EVT-0025 TestCreated TEST-002 for AC-002 (written before scenarios had descriptions)
  * - EVT-0026 RequirementMovedToFeature REQ-003, with AC-004, from FEAT-001 to FEAT-002
  * - EVT-0027 ProductChanged PROD-001; EVT-0028 CapabilityChanged CAP-002 (descriptions only)
+ * - EVT-0029 TestCreated TEST-003 for AC-005; EVT-0030 TestDeprecated TEST-003;
+ *   EVT-0031 AcceptanceCriterionDeprecated AC-005; EVT-0032 RequirementDeprecated REQ-004 (all under deprecated FEAT-003)
  *
  * The product model is projected into modelRoot.
  */
@@ -138,6 +142,10 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await moveRequirement({ requirementId: "REQ-003", featureId: "FEAT-002", occurredAt: at(17), ...common });
   await changeProduct({ description: SAMPLE.productDescription, occurredAt: at(18), ...common });
   await changeCapability({ capabilityId: "CAP-002", description: SAMPLE.capability2Description, occurredAt: at(19), ...common });
+  await createTest({ acceptanceCriterionId: "AC-005", description: SAMPLE.test3, occurredAt: at(20), ...common });
+  await deprecateTest({ testId: "TEST-003", reason: "Replaced by a manual check.", occurredAt: at(21), ...common });
+  await deprecateAcceptanceCriterion({ acceptanceCriterionId: "AC-005", reason: "No longer applies.", occurredAt: at(22), ...common });
+  await deprecateRequirement({ requirementId: "REQ-004", reason: "The idea was dropped.", occurredAt: at(23), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -145,12 +153,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 28,
+  eventCount: 32,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
-  testCount: 2,
-  lastEventId: "EVT-20260601-0028",
-  lastOccurredAt: at(19),
+  testCount: 3,
+  lastEventId: "EVT-20260601-0032",
+  lastOccurredAt: at(23),
 } as const;

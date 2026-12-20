@@ -185,6 +185,8 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   const testSignatures = new Set<string>();
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
+  // Requirements, acceptance criteria and tests deprecated so far, as entity_type:id.
+  const deprecated = new Set<string>();
 
   for (const loaded of events) {
     const duplicateEventPath = eventIds.get(loaded.event.id);
@@ -457,6 +459,51 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         }
         break;
       }
+      case "RequirementDeprecated": {
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "RequirementDeprecated requires ProductCreated to exist first" });
+        }
+        const id = loaded.event.payload.requirement_id;
+        if (!entityIds.requirement.has(id)) {
+          errors.push({ path: loaded.path, message: `RequirementDeprecated references missing requirement '${id}'` });
+        } else if (deprecated.has(`requirement:${id}`)) {
+          errors.push({ path: loaded.path, message: `RequirementDeprecated deprecates requirement '${id}', which is already deprecated` });
+        } else {
+          deprecated.add(`requirement:${id}`);
+          recordEventImpact(eventHistory, "requirement", id, loaded.event.id);
+        }
+        break;
+      }
+      case "AcceptanceCriterionDeprecated": {
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "AcceptanceCriterionDeprecated requires ProductCreated to exist first" });
+        }
+        const id = loaded.event.payload.acceptance_criterion_id;
+        if (!entityIds.acceptance_criterion.has(id)) {
+          errors.push({ path: loaded.path, message: `AcceptanceCriterionDeprecated references missing acceptance criterion '${id}'` });
+        } else if (deprecated.has(`acceptance_criterion:${id}`)) {
+          errors.push({ path: loaded.path, message: `AcceptanceCriterionDeprecated deprecates acceptance criterion '${id}', which is already deprecated` });
+        } else {
+          deprecated.add(`acceptance_criterion:${id}`);
+          recordEventImpact(eventHistory, "acceptance_criterion", id, loaded.event.id);
+        }
+        break;
+      }
+      case "TestDeprecated": {
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "TestDeprecated requires ProductCreated to exist first" });
+        }
+        const id = loaded.event.payload.test_id;
+        if (!entityIds.test.has(id)) {
+          errors.push({ path: loaded.path, message: `TestDeprecated references missing test '${id}'` });
+        } else if (deprecated.has(`test:${id}`)) {
+          errors.push({ path: loaded.path, message: `TestDeprecated deprecates test '${id}', which is already deprecated` });
+        } else {
+          deprecated.add(`test:${id}`);
+          recordEventImpact(eventHistory, "test", id, loaded.event.id);
+        }
+        break;
+      }
       case "ProductChanged": {
         if (!productCreated) {
           errors.push({
@@ -691,6 +738,9 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       TestChanged: 0,
       ProductChanged: 0,
       CapabilityChanged: 0,
+      RequirementDeprecated: 0,
+      AcceptanceCriterionDeprecated: 0,
+      TestDeprecated: 0,
     },
   );
 }

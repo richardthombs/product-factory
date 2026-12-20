@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { refuseIfDeprecated } from "../domain/deprecation.js";
 import path from "node:path";
 import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
@@ -58,6 +59,7 @@ export async function createAcceptanceCriterion(options: CreateAcceptanceCriteri
   if (!requirement) {
     throw new Error(`Requirement '${options.requirementId}' does not exist`);
   }
+  refuseIfDeprecated(state, "requirement", options.requirementId, "no acceptance criterion can be added beneath it");
   // Running the same command twice would otherwise add the same criterion twice.
   const duplicate = [...state.acceptanceCriteria.values()].find((criterion) => criterion.requirementId === requirement.id && criterion.text === text);
   if (duplicate) {

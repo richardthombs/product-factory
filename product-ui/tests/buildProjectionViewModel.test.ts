@@ -82,6 +82,7 @@ describe("buildProjectionViewModel", () => {
         filePath: "tests/a.test.ts",
         testName: "covers the first criterion",
         excludedPlatforms: [],
+        deprecatedReason: null,
         revision: { revision: 1, lastEventId: "EVT-20260601-0008" },
         changes: [
           {

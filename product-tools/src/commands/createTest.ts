@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { refuseIfDeprecated } from "../domain/deprecation.js";
 import path from "node:path";
 import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
@@ -64,6 +65,7 @@ export async function createTest(options: CreateTestOptions): Promise<CreateTest
   if (!acceptanceCriterion) {
     throw new Error(`Acceptance criterion '${options.acceptanceCriterionId}' does not exist`);
   }
+  refuseIfDeprecated(state, "acceptance_criterion", options.acceptanceCriterionId, "no test scenario can be added beneath it");
 
   const duplicate = [...state.tests.values()].find(
     (test) => test.acceptanceCriterionId === acceptanceCriterion.id && test.description === description,

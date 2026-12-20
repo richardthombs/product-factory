@@ -297,6 +297,33 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       touchEntity(state.entityRevisions, "feature", feature.id, event.id);
       break;
     }
+    case "RequirementDeprecated": {
+      const entity = state.requirements.get(event.payload.requirement_id);
+      if (!entity) {
+        throw new Error(`Cannot replay RequirementDeprecated from ${path}: missing requirement '${event.payload.requirement_id}'`);
+      }
+      entity.deprecatedReason = event.payload.reason;
+      touchEntity(state.entityRevisions, "requirement", entity.id, event.id);
+      break;
+    }
+    case "AcceptanceCriterionDeprecated": {
+      const entity = state.acceptanceCriteria.get(event.payload.acceptance_criterion_id);
+      if (!entity) {
+        throw new Error(`Cannot replay AcceptanceCriterionDeprecated from ${path}: missing acceptance criterion '${event.payload.acceptance_criterion_id}'`);
+      }
+      entity.deprecatedReason = event.payload.reason;
+      touchEntity(state.entityRevisions, "acceptance_criterion", entity.id, event.id);
+      break;
+    }
+    case "TestDeprecated": {
+      const entity = state.tests.get(event.payload.test_id);
+      if (!entity) {
+        throw new Error(`Cannot replay TestDeprecated from ${path}: missing test '${event.payload.test_id}'`);
+      }
+      entity.deprecatedReason = event.payload.reason;
+      touchEntity(state.entityRevisions, "test", entity.id, event.id);
+      break;
+    }
     case "CapabilityStatusChanged": {
       const capability = state.capabilities.get(event.payload.capability_id);
       if (!capability) {

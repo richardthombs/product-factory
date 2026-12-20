@@ -123,11 +123,12 @@ function renderRequirement(requirement: BranchDeltaRequirementContext): string[]
 function renderAcceptanceCriterion(acceptanceCriterion: BranchDeltaAcceptanceCriterionContext): string[] {
   const notes = normalizeChangeNotes(acceptanceCriterion.change_notes);
   const testsSuffix = acceptanceCriterion.tests.length > 0
-    ? ` ${acceptanceCriterion.tests.map((test) => `\`${test.test_id}\``).join(", ")}.`
+    ? ` ${acceptanceCriterion.tests.map((test) => `\`${test.test_id}\`${test.deprecated_reason !== undefined ? ` *(deprecated: ${test.deprecated_reason})*` : ""}`).join(", ")}.`
     : "";
 
   return [
     `    - **${acceptanceCriterion.acceptance_criterion_id}**${formatInlineNotes(notes.labels)}: ${acceptanceCriterion.text}${testsSuffix}`,
+    ...(notes.details.length > 0 ? [`      - Change details: ${notes.details.join("; ")}`] : []),
   ];
 }
 

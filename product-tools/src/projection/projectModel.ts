@@ -167,6 +167,7 @@ async function writeRequirementFiles(modelRoot: string, state: ProductModelState
         revision: revision.revision,
         last_event_id: revision.lastEventId,
         acceptance_criterion_ids: [...requirement.acceptanceCriterionIds].sort(),
+        ...deprecationFields(requirement),
       };
 
       await writeGeneratedYaml(path.join(modelRoot, "requirements", `${requirement.id}.yaml`), document);
@@ -187,6 +188,7 @@ async function writeAcceptanceCriterionFiles(modelRoot: string, state: ProductMo
         revision: revision.revision,
         last_event_id: revision.lastEventId,
         tests: buildTestIdsForAcceptanceCriterion(state, acceptanceCriterion.id),
+        ...deprecationFields(acceptanceCriterion),
       };
 
       await writeGeneratedYaml(
@@ -209,6 +211,7 @@ async function writeTestFiles(modelRoot: string, state: ProductModelState): Prom
         ...testDetails(test),
         revision: revision.revision,
         last_event_id: revision.lastEventId,
+        ...deprecationFields(test),
       };
 
       await writeGeneratedYaml(path.join(modelRoot, "tests", `${test.id}.yaml`), document);
@@ -253,6 +256,7 @@ async function writeIndexes(modelRoot: string, state: ProductModelState, summary
       id: test.id,
       acceptance_criterion_id: test.acceptanceCriterionId,
       ...testDetails(test),
+      ...deprecationFields(test),
     })),
   };
 
@@ -308,6 +312,7 @@ function buildRequirementTraceability(state: ProductModelState, requirementId: s
   return {
     requirement_id: requirement.id,
     description: requirement.description,
+    ...deprecationFields(requirement),
     acceptance_criteria: [...requirement.acceptanceCriterionIds]
       .sort()
       .map((acceptanceCriterionId) => buildAcceptanceCriterionTraceability(state, acceptanceCriterionId)),
@@ -325,8 +330,14 @@ function buildAcceptanceCriterionTraceability(state: ProductModelState, acceptan
   return {
     acceptance_criterion_id: acceptanceCriterion.id,
     text: acceptanceCriterion.text,
+    ...deprecationFields(acceptanceCriterion),
     tests: buildTestIdsForAcceptanceCriterion(state, acceptanceCriterion.id),
   };
+}
+
+/** deprecated and deprecated_reason for a deprecated requirement, acceptance criterion or test scenario; nothing otherwise. */
+function deprecationFields(entity: { deprecatedReason?: string }) {
+  return entity.deprecatedReason !== undefined ? { deprecated: true, deprecated_reason: entity.deprecatedReason } : {};
 }
 
 function buildTestIdsForAcceptanceCriterion(state: ProductModelState, acceptanceCriterionId: string): string[] {

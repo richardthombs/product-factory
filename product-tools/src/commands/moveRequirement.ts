@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { refuseIfDeprecated } from "../domain/deprecation.js";
 import path from "node:path";
 import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
@@ -54,6 +55,7 @@ export async function moveRequirement(options: MoveRequirementOptions): Promise<
   if (!requirement) {
     throw new Error(`Requirement '${options.requirementId}' does not exist`);
   }
+  refuseIfDeprecated(state, "requirement", options.requirementId, "it cannot be moved");
 
   const feature = state.features.get(options.featureId);
   if (!feature) {

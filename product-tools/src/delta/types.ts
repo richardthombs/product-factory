@@ -38,10 +38,13 @@ export type BranchDeltaSummary = {
   requirements_added: number;
   requirements_changed: number;
   requirements_moved: number;
+  requirements_deprecated: number;
   acceptance_criteria_added: number;
   acceptance_criteria_changed: number;
+  acceptance_criteria_deprecated: number;
   tests_added: number;
   tests_changed: number;
+  tests_deprecated: number;
 };
 
 /** The values a change gave; a value that was not changed is left out. */
@@ -70,14 +73,17 @@ export type BranchDeltaChangedEntities = {
     added: Array<{ requirement_id: string }>;
     changed: Array<{ requirement_id: string }>;
     moved: Array<{ requirement_id: string; from_feature_id: string | null; to_feature_id: string }>;
+    deprecated: Array<{ requirement_id: string; reason: string }>;
   };
   acceptance_criteria: {
     added: Array<{ acceptance_criterion_id: string }>;
     changed: Array<{ acceptance_criterion_id: string }>;
+    deprecated: Array<{ acceptance_criterion_id: string; reason: string }>;
   };
   tests: {
     added: Array<{ test_id: string }>;
     changed: Array<{ test_id: string }>;
+    deprecated: Array<{ test_id: string; reason: string }>;
   };
 };
 
@@ -91,6 +97,8 @@ export type BranchDeltaImpactedEntities = {
 
 export type BranchDeltaTestContext = {
   test_id: string;
+  /** Present when the branch deprecates the test scenario. */
+  deprecated_reason?: string;
 };
 
 export type BranchDeltaAcceptanceCriterionContext = {

@@ -4,7 +4,7 @@
 capability_id: CAP-001
 description: Retires requirements, acceptance criteria and test scenarios that no longer apply, keeping them and their history but no longer counting them towards coverage or test status.
 id: FEAT-041
-last_event_id: EVT-20261220-0316
+last_event_id: EVT-20261220-0317
 name: Deprecate requirements, acceptance criteria and test scenarios
 requirement_ids:
   - REQ-106
@@ -12,6 +12,6 @@ requirement_ids:
   - REQ-108
   - REQ-109
   - REQ-110
-revision: 7
-status: in_delivery
-status_reason: "Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status."
+revision: 8
+status: implemented
+status_reason: deprecate-requirement, deprecate-acceptance-criterion and deprecate-test retire entities with a reason; deprecated entities no longer count, refuse changes, and are shown in the review UI, branch-delta and test-results.

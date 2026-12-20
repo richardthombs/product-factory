@@ -180,7 +180,7 @@ features:
     status_reason: change-product and change-capability change names and descriptions, refuse when nothing would change, and branch-delta lists the new values.
   - capability_id: CAP-001
     feature_id: FEAT-041
-    status: in_delivery
-    status_reason: "Being built: deprecating requirements, acceptance criteria and test scenarios, and leaving deprecated entities out of coverage and test status."
+    status: implemented
+    status_reason: deprecate-requirement, deprecate-acceptance-criterion and deprecate-test retire entities with a reason; deprecated entities no longer count, refuse changes, and are shown in the review UI, branch-delta and test-results.
 implementation_ready_features: []
 product_id: PROD-001

@@ -128,6 +128,7 @@ export function buildProjectionViewModel(
       filePath: test.filePath ?? null,
       testName: test.testName ?? null,
       excludedPlatforms: test.excludedPlatforms ?? [],
+      deprecatedReason: test.deprecatedReason ?? null,
       revision: revisionOf("test", test.id),
       changes: changesOf("test", test.id),
       results: resultsView(testResults.tests.get(test.id) ?? []),
@@ -142,6 +143,7 @@ export function buildProjectionViewModel(
       kind: "acceptance_criterion",
       id: criterion.id,
       text: criterion.text,
+      deprecatedReason: criterion.deprecatedReason ?? null,
       revision: revisionOf("acceptance_criterion", criterion.id),
       changes: changesOf("acceptance_criterion", criterion.id),
       tests: testsByAcceptanceCriterion.get(criterion.id) ?? [],
@@ -155,6 +157,7 @@ export function buildProjectionViewModel(
       kind: "requirement",
       id: requirement.id,
       description: requirement.description,
+      deprecatedReason: requirement.deprecatedReason ?? null,
       revision: revisionOf("requirement", requirement.id),
       changes: changesOf("requirement", requirement.id),
       acceptanceCriteria: [...requirement.acceptanceCriterionIds].sort().map(acceptanceCriterionView),
@@ -283,6 +286,9 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
         ? [`Requirement ${event.payload.requirement_id} moved in`, null]
         : [`Requirement ${event.payload.requirement_id} moved out`, null];
     case "FeatureDeprecated":
+    case "RequirementDeprecated":
+    case "AcceptanceCriterionDeprecated":
+    case "TestDeprecated":
       return ["Deprecated", event.payload.reason];
     case "FeatureStatusChanged":
     case "CapabilityStatusChanged":

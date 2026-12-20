@@ -34,7 +34,7 @@ describe("projectModel", () => {
     const projectMarkdown = await readFile(path.join(modelRoot, "project.md"), "utf8");
     expect(projectMarkdown).toContain("<!-- Generated from /product-events. -->");
     expect(projectMarkdown).toContain(`# ${SAMPLE.productName}`);
-    expect(projectMarkdown).toContain("- Tests: 2");
+    expect(projectMarkdown).toContain("- Tests: 3");
     expect(projectMarkdown).toContain(`## CAP-001 — ${SAMPLE.capability1}`);
     expect(projectMarkdown).toContain(`## CAP-002 — ${SAMPLE.capability2}`);
     expect(projectMarkdown).toContain(`### FEAT-001 — ${SAMPLE.feature1}`);
@@ -63,7 +63,7 @@ describe("projectModel", () => {
 
     // Tests: a scenario with a description, and an older test with a file path and test name.
     const testsIndex = YAML.parse(await readFile(path.join(modelRoot, "indexes", "tests.yaml"), "utf8"));
-    expect(testsIndex.test_count).toBe(2);
+    expect(testsIndex.test_count).toBe(3);
     const scenario = YAML.parse(await readFile(path.join(modelRoot, "tests", "TEST-001.yaml"), "utf8"));
     expect(scenario).toMatchObject({ acceptance_criterion_id: "AC-001", description: SAMPLE.test1, revision: 2, last_event_id: "EVT-20260601-0024" });
     expect(scenario).not.toHaveProperty("file_path");

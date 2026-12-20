@@ -111,6 +111,27 @@ export const acceptanceCriterionAddedPayloadSchema = z
   })
   .strict();
 
+export const requirementDeprecatedPayloadSchema = z
+  .object({
+    requirement_id: requirementIdSchema,
+    reason: z.string().min(1),
+  })
+  .strict();
+
+export const acceptanceCriterionDeprecatedPayloadSchema = z
+  .object({
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+    reason: z.string().min(1),
+  })
+  .strict();
+
+export const testDeprecatedPayloadSchema = z
+  .object({
+    test_id: testIdSchema,
+    reason: z.string().min(1),
+  })
+  .strict();
+
 export const productChangedPayloadSchema = z
   .object({
     product_id: productIdSchema,
@@ -272,6 +293,9 @@ export const EVENT_TYPES = [
   "TestChanged",
   "ProductChanged",
   "CapabilityChanged",
+  "RequirementDeprecated",
+  "AcceptanceCriterionDeprecated",
+  "TestDeprecated",
 ] as const;
 
 const baseEventSchema = z
@@ -355,6 +379,18 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("CapabilityChanged"),
     payload: capabilityChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("RequirementDeprecated"),
+    payload: requirementDeprecatedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("AcceptanceCriterionDeprecated"),
+    payload: acceptanceCriterionDeprecatedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("TestDeprecated"),
+    payload: testDeprecatedPayloadSchema,
   }),
 ]);
 

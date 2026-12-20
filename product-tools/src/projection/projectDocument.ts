@@ -95,7 +95,7 @@ function renderRequirementSection(state: ProductModelState, requirementId: strin
   }
 
   const lines = [
-    `- **${requirement.id}**: ${requirement.description}`,
+    `- **${requirement.id}**${deprecatedNote(requirement)}: ${requirement.description}`,
   ];
 
   const acceptanceCriterionIds = [...requirement.acceptanceCriterionIds].sort();
@@ -124,8 +124,13 @@ function renderAcceptanceCriterionSection(state: ProductModelState, acceptanceCr
     .sort((a, b) => a.id.localeCompare(b.id));
 
   const testSuffix = tests.length > 0
-    ? ` ${tests.map((test) => `\`${test.id}\``).join(", ")}.`
+    ? ` ${tests.map((test) => `\`${test.id}\`${deprecatedNote(test)}`).join(", ")}.`
     : "";
 
-  return [`    - **${acceptanceCriterion.id}**: ${acceptanceCriterion.text}${testSuffix}`];
+  return [`    - **${acceptanceCriterion.id}**${deprecatedNote(acceptanceCriterion)}: ${acceptanceCriterion.text}${testSuffix}`];
+}
+
+/** " *(deprecated: reason)*" after a deprecated requirement, acceptance criterion or test scenario. */
+function deprecatedNote(entity: { deprecatedReason?: string }): string {
+  return entity.deprecatedReason !== undefined ? ` *(deprecated: ${entity.deprecatedReason})*` : "";
 }

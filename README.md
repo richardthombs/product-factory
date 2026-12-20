@@ -143,6 +143,9 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | `npm run move-feature` | Move a feature to a different capability |
 | `npm run move-requirement` | Move a requirement, with its acceptance criteria and test scenarios, to a different feature |
 | `npm run deprecate-feature` | Mark a feature as deprecated, keeping its history |
+| `npm run deprecate-requirement` | Mark a requirement as deprecated, keeping its history |
+| `npm run deprecate-acceptance-criterion` | Mark an acceptance criterion as deprecated, keeping its history |
+| `npm run deprecate-test` | Mark a test scenario as deprecated, keeping its history |
 | `npm run set-feature-status` | Change a feature's readiness status |
 | `npm run set-capability-status` | Change a capability's readiness status |
 

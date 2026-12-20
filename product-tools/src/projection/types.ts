@@ -33,12 +33,16 @@ export type RequirementState = {
   featureId: string;
   description: string;
   acceptanceCriterionIds: string[];
+  /** Set when the requirement is deprecated. */
+  deprecatedReason?: string;
 };
 
 export type AcceptanceCriterionState = {
   id: string;
   requirementId: string;
   text: string;
+  /** Set when the acceptance criterion is deprecated. */
+  deprecatedReason?: string;
 };
 
 export type TestState = {
@@ -51,6 +55,8 @@ export type TestState = {
   testName?: string;
   /** Platforms the scenario does not apply to. Absent when it applies to every platform. */
   excludedPlatforms?: string[];
+  /** Set when the test scenario is deprecated. */
+  deprecatedReason?: string;
 };
 
 export type EntityRevisionState = {

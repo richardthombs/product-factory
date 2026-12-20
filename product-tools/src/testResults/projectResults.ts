@@ -317,13 +317,19 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     return { coverage, neverRun: platforms.length === 0, platforms };
   };
 
+  // Deprecated requirements, acceptance criteria and tests, like deprecated features and capabilities,
+  // no longer count towards the nodes above them. A deprecated node still shows the status of what is beneath it.
   const testIdsByAcceptanceCriterion = new Map<string, string[]>();
-  for (const test of [...state.tests.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+  for (const test of [...state.tests.values()].filter((candidate) => candidate.deprecatedReason === undefined).sort((a, b) => a.id.localeCompare(b.id))) {
     testIdsByAcceptanceCriterion.set(test.acceptanceCriterionId, [...(testIdsByAcceptanceCriterion.get(test.acceptanceCriterionId) ?? []), test.id]);
   }
   const testsOfAcceptanceCriterion = (id: string) => testIdsByAcceptanceCriterion.get(id) ?? [];
-  const acceptanceCriteriaOfRequirement = (id: string) => state.requirements.get(id)?.acceptanceCriterionIds ?? [];
-  const acceptanceCriteriaOfFeature = (id: string) => (state.features.get(id)?.requirementIds ?? []).flatMap(acceptanceCriteriaOfRequirement);
+  const acceptanceCriteriaOfRequirement = (id: string) =>
+    (state.requirements.get(id)?.acceptanceCriterionIds ?? []).filter((criterionId) => state.acceptanceCriteria.get(criterionId)?.deprecatedReason === undefined);
+  const acceptanceCriteriaOfFeature = (id: string) =>
+    (state.features.get(id)?.requirementIds ?? [])
+      .filter((requirementId) => state.requirements.get(requirementId)?.deprecatedReason === undefined)
+      .flatMap(acceptanceCriteriaOfRequirement);
   // Deprecated features and capabilities no longer count towards the nodes above them.
   const liveFeatures = (capabilityId: string) =>
     (state.capabilities.get(capabilityId)?.featureIds ?? []).filter((id) => state.features.get(id)?.status !== "deprecated");
@@ -401,7 +407,7 @@ function emptyState(testId: string): TestResultState {
   return { testId, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, running: null, stale: false };
 }
 
-function hasAnyOutcome(result: TestResultState): boolean {
+export function hasAnyOutcome(result: TestResultState): boolean {
   return result.lastResult !== null || result.skippedSince !== null || result.running !== null;
 }
 
