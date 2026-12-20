@@ -1,0 +1,18 @@
+id: EVT-20261220-0120
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:15:11.977Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-093
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-238
+  requirement_id: REQ-093
+  text: Given an azure-pipelines source, when fetch-test-results runs, then it
+    imports run files only from runs of the named pipeline in the named project
+    for the current commit, and only from artifacts matching the artifact name.

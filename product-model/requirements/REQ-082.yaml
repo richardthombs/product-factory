@@ -5,8 +5,8 @@ acceptance_criterion_ids:
   - AC-204
   - AC-205
   - AC-206
-description: The GitHub Actions workflow that init installs shall run the tests on each expected platform in the configuration file, or on Linux alone if none are listed, and keep each platform's test results as an artifact.
+description: The pipeline that init writes for the chosen CI system shall run the tests on each expected platform in the configuration file, or on a Linux agent alone if none are listed, and keep each platform's test results as an artifact that the test result source init adds will find.
 feature_id: FEAT-031
 id: REQ-082
-last_event_id: EVT-20261219-0648
-revision: 4
+last_event_id: EVT-20261220-0153
+revision: 5

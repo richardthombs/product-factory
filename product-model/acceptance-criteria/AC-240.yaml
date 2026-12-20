@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-240
+last_event_id: EVT-20261220-0126
+requirement_id: REQ-093
+revision: 2
+tests:
+  - TEST-269
+text: Given an azure-pipelines source whose organisation URL names an Azure DevOps Server collection rather than dev.azure.com, when fetch-test-results runs, then every request goes to that server.

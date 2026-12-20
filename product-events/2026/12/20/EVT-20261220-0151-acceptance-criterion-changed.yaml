@@ -1,0 +1,17 @@
+id: EVT-20261220-0151
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:16:14.300Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-176
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-176
+  text: Given a file or block that init writes into a repository, other than the
+    configuration file, when it is inspected, then it states that it is licensed
+    MIT-0.

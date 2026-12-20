@@ -1,0 +1,21 @@
+id: EVT-20261220-0163
+type: RequirementAdded
+occurred_at: 2026-12-20T11:16:44.577Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-031
+        expected_revision: 9
+payload:
+  requirement_id: REQ-095
+  feature_id: FEAT-031
+  description: init shall accept optional choices of the platforms the repository
+    expects test results from and of a CI system, either github-actions or
+    azure-pipelines. Without a CI system it writes no pipeline and configures no
+    test result source. With one, it writes that CI system's pipeline and adds a
+    matching test result source to the configuration file, unless asked not to
+    add the source.

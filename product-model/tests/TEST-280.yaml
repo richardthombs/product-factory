@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-246
+description: Run init without --ci in a temporary Git repository; no .github folder or azure-pipelines.yml is created, and loading the configuration gives no test result sources.
+id: TEST-280
+last_event_id: EVT-20261220-0172
+revision: 1

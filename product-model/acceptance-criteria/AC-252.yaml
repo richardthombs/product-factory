@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-252
+last_event_id: EVT-20261220-0179
+requirement_id: REQ-095
+revision: 2
+tests:
+  - TEST-287
+text: Given init is run with --platform linux --platform windows, when it finishes, then the configuration file expects linux and windows, in that order; and given no --platform, then it declares no expected platforms.

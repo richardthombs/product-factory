@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-254
+description: Run init --interactive with scripted answers naming a product, platforms linux and windows, azure-pipelines and the default for fetching results; the repository ends up identical to one where init was run with the equivalent options.
+id: TEST-289
+last_event_id: EVT-20261220-0185
+revision: 1

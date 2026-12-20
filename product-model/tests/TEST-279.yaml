@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-206
+description: Run init with --ci azure-pipelines and read the pipeline it writes; every test job publishes its test-events folder as a pipeline artifact whose name the azure-pipelines source init added matches.
+id: TEST-279
+last_event_id: EVT-20261220-0162
+revision: 1

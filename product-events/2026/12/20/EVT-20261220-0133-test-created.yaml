@@ -1,0 +1,19 @@
+id: EVT-20261220-0133
+type: TestCreated
+occurred_at: 2026-12-20T11:15:26.586Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-242
+        expected_revision: 1
+payload:
+  test_id: TEST-271
+  acceptance_criterion_id: AC-242
+  description: Against a fake Azure DevOps API offering two pipeline runs for the
+    current commit, each with test-events artifacts for two platforms, run
+    fetch-test-results with an azure-pipelines source; the run files inside all
+    four artifacts are imported.

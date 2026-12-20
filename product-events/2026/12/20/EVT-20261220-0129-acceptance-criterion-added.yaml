@@ -1,0 +1,19 @@
+id: EVT-20261220-0129
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:15:23.914Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-094
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-242
+  requirement_id: REQ-094
+  text: Given an azure-pipelines source whose pipeline has runs for the current
+    commit that kept test results under the configured artifact name, when
+    fetch-test-results runs, then the test run files in each of those artifacts
+    are imported.

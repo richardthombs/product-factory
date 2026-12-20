@@ -1,0 +1,18 @@
+id: EVT-20261220-0139
+type: RequirementChanged
+occurred_at: 2026-12-20T11:15:42.292Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-066
+        expected_revision: 4
+payload:
+  requirement_id: REQ-066
+  description: The system shall install a pre-push Git hook that validates the
+    product events, rebuilds the product model, checks it is up to date and
+    reconciles against the target branch, and, only when a CI system is chosen,
+    a pipeline for that CI system that runs the same checks on pull requests.

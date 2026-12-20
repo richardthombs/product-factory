@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-241
+last_event_id: EVT-20261220-0127
+requirement_id: REQ-093
+revision: 2
+tests:
+  - TEST-270
+text: Given an azure-pipelines source missing its organisation URL, project, pipeline, artifact or token variable, when the configuration is loaded, then it is rejected with a message naming the file and the setting.

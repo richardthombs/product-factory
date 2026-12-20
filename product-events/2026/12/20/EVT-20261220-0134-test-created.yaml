@@ -1,0 +1,19 @@
+id: EVT-20261220-0134
+type: TestCreated
+occurred_at: 2026-12-20T11:15:28.995Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-243
+        expected_revision: 1
+payload:
+  test_id: TEST-272
+  acceptance_criterion_id: AC-243
+  description: Against a fake Azure DevOps API with pipeline runs only for other
+    commits, run fetch-test-results with an azure-pipelines source; nothing is
+    imported and the source reports that no runs were found for the current
+    commit.

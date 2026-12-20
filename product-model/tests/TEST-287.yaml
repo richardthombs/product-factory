@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-252
+description: Run init with --platform linux --platform windows; the configuration declares linux then windows as expected platforms. Run init in another repository without --platform; it declares none.
+id: TEST-287
+last_event_id: EVT-20261220-0179
+revision: 1

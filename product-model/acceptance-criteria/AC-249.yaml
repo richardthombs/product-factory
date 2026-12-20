@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-249
+last_event_id: EVT-20261220-0176
+requirement_id: REQ-095
+revision: 2
+tests:
+  - TEST-284
+text: Given a repository where init was run without a CI system, when init is run again with one, then the pipeline and source are added and nothing else changes; and when it is run again with the same choice, nothing is added twice.

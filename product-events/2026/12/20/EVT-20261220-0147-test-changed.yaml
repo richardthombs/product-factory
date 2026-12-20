@@ -1,0 +1,18 @@
+id: EVT-20261220-0147
+type: TestChanged
+occurred_at: 2026-12-20T11:16:03.744Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-176
+        expected_revision: 1
+payload:
+  test_id: TEST-176
+  description: Run init with --ci github-actions in a repository without a
+    package.json; no package.json is created, and the hook and workflow it
+    writes run the package as @richardthombs/product-factory at the exact
+    version that ran init.

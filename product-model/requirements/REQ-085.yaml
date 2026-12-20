@@ -6,8 +6,8 @@ acceptance_criterion_ids:
   - AC-214
   - AC-215
   - AC-216
-description: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
-feature_id: FEAT-037
+description: "A github-actions source shall follow the rules every CI source follows: it imports only the results kept by workflow runs for the checked-out commit, reads its token only from the environment variable the configuration names, and never shows or stores that token."
+feature_id: FEAT-038
 id: REQ-085
-last_event_id: EVT-20261219-0663
-revision: 5
+last_event_id: EVT-20261220-0113
+revision: 7

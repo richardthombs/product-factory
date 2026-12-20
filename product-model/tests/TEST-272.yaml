@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-243
+description: Against a fake Azure DevOps API with pipeline runs only for other commits, run fetch-test-results with an azure-pipelines source; nothing is imported and the source reports that no runs were found for the current commit.
+id: TEST-272
+last_event_id: EVT-20261220-0134
+revision: 1

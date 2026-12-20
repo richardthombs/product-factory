@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-236
+  - AC-237
+description: A github-actions source shall name a GitHub repository, a workflow file and an artifact name, and shall import the artifacts of that workflow's runs whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall use GitHub's public API unless the configuration names another API address, such as a GitHub Enterprise Server.
+feature_id: FEAT-038
+id: REQ-092
+last_event_id: EVT-20261220-0109
+revision: 3

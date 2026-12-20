@@ -1,0 +1,18 @@
+id: EVT-20261220-0130
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:15:23.914Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-094
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-243
+  requirement_id: REQ-094
+  text: Given an azure-pipelines source whose pipeline has runs only for other
+    commits, when fetch-test-results runs, then nothing is imported and the
+    source reports that no runs were found for the current commit.

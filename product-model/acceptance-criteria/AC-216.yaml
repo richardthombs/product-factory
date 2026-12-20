@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-216
-last_event_id: EVT-20261219-0692
+last_event_id: EVT-20261220-0117
 requirement_id: REQ-085
-revision: 2
+revision: 3
 tests:
   - TEST-245
-text: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
+text: Given a github-actions source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.

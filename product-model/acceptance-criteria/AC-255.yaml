@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-255
+last_event_id: EVT-20261220-0187
+requirement_id: REQ-096
+revision: 2
+tests:
+  - TEST-291
+text: Given --interactive together with options, when init runs, then it does not ask about the choices the options already made.

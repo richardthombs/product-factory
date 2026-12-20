@@ -1,0 +1,18 @@
+id: EVT-20261220-0141
+type: TestChanged
+occurred_at: 2026-12-20T11:15:48.110Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-172
+        expected_revision: 1
+payload:
+  test_id: TEST-172
+  description: Run init with --ci github-actions; the workflow file it writes runs
+    on pull requests and runs the same Product Factory check command, with the
+    same arguments, as the pre-push hook, against the pull request's base
+    branch.

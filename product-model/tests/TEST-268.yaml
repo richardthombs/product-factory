@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-239
+description: Run fetch-test-results against a fake Azure DevOps API once with a personal access token and once with a Microsoft Entra access token in the variable; each is sent in the form Azure DevOps expects for that kind of token, and both imports succeed.
+id: TEST-268
+last_event_id: EVT-20261220-0125
+revision: 1

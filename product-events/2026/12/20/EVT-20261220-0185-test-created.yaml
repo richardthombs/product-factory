@@ -1,0 +1,19 @@
+id: EVT-20261220-0185
+type: TestCreated
+occurred_at: 2026-12-20T11:17:12.708Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-254
+        expected_revision: 1
+payload:
+  test_id: TEST-289
+  acceptance_criterion_id: AC-254
+  description: Run init --interactive with scripted answers naming a product,
+    platforms linux and windows, azure-pipelines and the default for fetching
+    results; the repository ends up identical to one where init was run with the
+    equivalent options.

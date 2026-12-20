@@ -1,0 +1,17 @@
+id: EVT-20261220-0143
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:15:53.280Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-168
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-168
+  text: Given an existing pre-push hook, or an existing pipeline file with the
+    name init would use for the chosen CI system, when init is run, then it is
+    not overwritten and init explains how to add the checks to it.

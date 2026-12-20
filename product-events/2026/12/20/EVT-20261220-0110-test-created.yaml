@@ -1,0 +1,19 @@
+id: EVT-20261220-0110
+type: TestCreated
+occurred_at: 2026-12-20T11:14:52.678Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-236
+        expected_revision: 1
+payload:
+  test_id: TEST-265
+  acceptance_criterion_id: AC-236
+  description: Against a fake GitHub API offering one run with artifacts
+    test-events-Linux, test-events-Windows and coverage, run fetch-test-results
+    with artifact name test-events; the run files from both test-events
+    artifacts are imported and the coverage artifact is never requested.

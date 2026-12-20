@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-248
+last_event_id: EVT-20261220-0175
+requirement_id: REQ-095
+revision: 2
+tests:
+  - TEST-283
+text: Given init is run with a CI system and --no-test-results-source, when it finishes, then the pipeline is written and no test result source is added.

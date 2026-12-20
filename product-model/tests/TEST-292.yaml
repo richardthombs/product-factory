@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-256
+description: Run init without --interactive with standard input left open and never written to; it completes without printing a question or waiting for input.
+id: TEST-292
+last_event_id: EVT-20261220-0188
+revision: 1

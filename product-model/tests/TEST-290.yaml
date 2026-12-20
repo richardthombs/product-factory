@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-254
+description: Run init --interactive accepting every default; no product is recorded, no platforms or test result sources are configured, no pipeline is written, and the rest of the setup completes.
+id: TEST-290
+last_event_id: EVT-20261220-0186
+revision: 1

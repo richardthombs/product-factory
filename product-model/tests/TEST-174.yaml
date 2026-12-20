@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-168
-description: Run init in a repository that already has a workflow file with the name init would use; the file is unchanged and init's output explains how to add the checks.
+description: Run init with --ci github-actions in a repository that already has a workflow file with the name init would use; the file is unchanged and init's output explains how to add the checks.
 id: TEST-174
-last_event_id: EVT-20261219-0561
-revision: 1
+last_event_id: EVT-20261220-0144
+revision: 2

@@ -1,0 +1,17 @@
+id: EVT-20261220-0160
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:16:37.131Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-206
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-206
+  text: Given the pipeline that init writes, when it runs, then each platform's
+    test-events folder is kept as an artifact named so that the test result
+    source init adds finds it.

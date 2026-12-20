@@ -1,0 +1,19 @@
+id: EVT-20261220-0125
+type: TestCreated
+occurred_at: 2026-12-20T11:15:16.612Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-239
+        expected_revision: 1
+payload:
+  test_id: TEST-268
+  acceptance_criterion_id: AC-239
+  description: Run fetch-test-results against a fake Azure DevOps API once with a
+    personal access token and once with a Microsoft Entra access token in the
+    variable; each is sent in the form Azure DevOps expects for that kind of
+    token, and both imports succeed.

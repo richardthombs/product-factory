@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 5
-- Features: 37
-- Requirements: 91
-- Acceptance Criteria: 235
-- Tests: 264
-- Projected from events: 957
-- Last event: EVT-20261220-0104 @ 2026-12-20T11:07:10.092Z
+- Features: 39
+- Requirements: 96
+- Acceptance Criteria: 256
+- Tests: 292
+- Projected from events: 1041
+- Last event: EVT-20261220-0188 @ 2026-12-20T11:17:20.211Z
 
 # Capabilities
 
@@ -660,7 +660,7 @@ Requirements:
 
 ### FEAT-037 — Import test results from other sources (implemented)
 
-Copies test runs from optional, configured sources, such as a shared folder or GitHub Actions artifacts, into the local test-events folder so they count alongside local runs.
+Copies test runs into the local test-events folder from the sources a repository lists in its configuration, such as a shared folder, so they count alongside local runs, and tells an open review UI. Each CI system that sources can fetch from is a feature of its own. No source is used unless one is configured.
 Status reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
 
 
@@ -678,17 +678,50 @@ Requirements:
   - Acceptance criteria:
     - **AC-212**: Given a folder source whose folder contains test run files, when fetch-test-results runs, then every run file in it is imported; and given a folder that does not exist, then that source fails with a message naming the folder. `TEST-241`.
 
-- **REQ-085**: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
-  - Acceptance criteria:
-    - **AC-213**: Given workflow runs for the current commit that have the named artifact, when fetch-test-results runs, then the test run files in each such artifact are imported. `TEST-242`.
-    - **AC-214**: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit. `TEST-243`.
-    - **AC-215**: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable. `TEST-244`.
-    - **AC-216**: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-245`.
-
 - **REQ-086**: When fetch-test-results imports at least one run, it shall publish a notification over the repository's channel, so an open review UI shows the imported results without a page reload.
   - Acceptance criteria:
     - **AC-217**: Given the review UI is open, when fetch-test-results imports one or more runs, then the UI shows their results within two seconds without a page reload. `TEST-246`.
     - **AC-218**: Given fetch-test-results imports no new runs, when it finishes, then it publishes no notification. `TEST-247`.
+
+### FEAT-038 — Import test results from GitHub Actions
+
+Lets fetch-test-results import the test results kept by GitHub Actions workflow runs, through a github-actions test result source that follows the rules every CI source follows.
+
+Requirements:
+
+- **REQ-085**: A github-actions source shall follow the rules every CI source follows: it imports only the results kept by workflow runs for the checked-out commit, reads its token only from the environment variable the configuration names, and never shows or stores that token.
+  - Acceptance criteria:
+    - **AC-213**: Given a github-actions source whose workflow has runs for the current commit that kept test results under the configured artifact name, when fetch-test-results runs, then the test run files in each of those artifacts are imported. `TEST-242`.
+    - **AC-214**: Given a github-actions source whose workflow has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit. `TEST-243`.
+    - **AC-215**: Given a github-actions source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting GitHub. `TEST-244`.
+    - **AC-216**: Given a github-actions source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-245`.
+
+- **REQ-092**: A github-actions source shall name a GitHub repository, a workflow file and an artifact name, and shall import the artifacts of that workflow's runs whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall use GitHub's public API unless the configuration names another API address, such as a GitHub Enterprise Server.
+  - Acceptance criteria:
+    - **AC-236**: Given a workflow run with artifacts named test-events-Linux, test-events-Windows and coverage, and a github-actions source whose artifact name is test-events, when fetch-test-results runs, then the run files in the two test-events artifacts are imported and the coverage artifact is not downloaded. `TEST-265`.
+    - **AC-237**: Given a github-actions source that names another API address, when fetch-test-results runs, then every request goes to that address. `TEST-266`.
+
+### FEAT-039 — Import test results from Azure Pipelines (defining)
+
+Lets fetch-test-results import the test results kept by Azure Pipelines runs, through an azure-pipelines test result source that follows the rules every CI source follows.
+Status reason: Specified so the design is kept; implementation is deferred.
+
+
+Requirements:
+
+- **REQ-093**: An azure-pipelines source shall name an Azure DevOps organisation URL, a project, a pipeline and an artifact name, and shall import the pipeline artifacts of that pipeline's runs for the checked-out commit whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall accept either a personal access token or a Microsoft Entra access token in the named environment variable.
+  - Acceptance criteria:
+    - **AC-238**: Given an azure-pipelines source, when fetch-test-results runs, then it imports run files only from runs of the named pipeline in the named project for the current commit, and only from artifacts matching the artifact name. `TEST-267`.
+    - **AC-239**: Given a personal access token, or a Microsoft Entra access token such as one from az account get-access-token, in the named environment variable, when fetch-test-results runs, then it authenticates with that token. `TEST-268`.
+    - **AC-240**: Given an azure-pipelines source whose organisation URL names an Azure DevOps Server collection rather than dev.azure.com, when fetch-test-results runs, then every request goes to that server. `TEST-269`.
+    - **AC-241**: Given an azure-pipelines source missing its organisation URL, project, pipeline, artifact or token variable, when the configuration is loaded, then it is rejected with a message naming the file and the setting. `TEST-270`.
+
+- **REQ-094**: An azure-pipelines source shall follow the rules every CI source follows: it imports only results kept by runs for the checked-out commit, reads its token only from the environment variable the configuration names, and never shows or stores that token.
+  - Acceptance criteria:
+    - **AC-242**: Given an azure-pipelines source whose pipeline has runs for the current commit that kept test results under the configured artifact name, when fetch-test-results runs, then the test run files in each of those artifacts are imported. `TEST-271`.
+    - **AC-243**: Given an azure-pipelines source whose pipeline has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit. `TEST-272`.
+    - **AC-244**: Given an azure-pipelines source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting Azure DevOps. `TEST-273`.
+    - **AC-245**: Given an azure-pipelines source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-274`.
 
 ## CAP-005 — Use Product Factory in other repositories (shaping)
 
@@ -744,7 +777,7 @@ Requirements:
 
 ### FEAT-031 — Set up an existing repository (defining)
 
-Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, checks and a pinned version.
+Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
 Status reason: Specified for packaging Product Factory; not yet reviewed.
 
 
@@ -765,28 +798,45 @@ Requirements:
     - **AC-164**: Given delimiters that are incomplete or duplicated, when init is run, then AGENTS.md is not changed and the problem is explained. `TEST-167`, `TEST-168`.
     - **AC-165**: Given text between the delimiters that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-169`.
 
-- **REQ-066**: The system shall install a pre-push Git hook and a GitHub Actions workflow that validate the product events, rebuild the product model, check it is up to date and reconcile against the target branch.
+- **REQ-066**: The system shall install a pre-push Git hook that validates the product events, rebuilds the product model, checks it is up to date and reconciles against the target branch, and, only when a CI system is chosen, a pipeline for that CI system that runs the same checks on pull requests.
   - Acceptance criteria:
     - **AC-166**: Given init has been run, when a push to the default branch is attempted with product events that are invalid or a product model that is out of date, then the pre-push hook blocks it. `TEST-170`, `TEST-171`.
-    - **AC-167**: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks. `TEST-172`.
-    - **AC-168**: Given an existing pre-push hook or workflow file of the same name, when init is run, then it is not overwritten and init explains how to add the checks to it. `TEST-173`, `TEST-174`.
+    - **AC-167**: Given init was run with a CI system chosen, when a pull request is opened, then the pipeline that init wrote runs the same checks. `TEST-172`, `TEST-275`.
+    - **AC-168**: Given an existing pre-push hook, or an existing pipeline file with the name init would use for the chosen CI system, when init is run, then it is not overwritten and init explains how to add the checks to it. `TEST-173`, `TEST-174`, `TEST-276`.
 
 - **REQ-067**: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
   - Acceptance criteria:
     - **AC-169**: Given a repository with a package.json, when init is run, then the package is added as a development dependency at the exact running version. `TEST-175`.
-    - **AC-170**: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them. `TEST-176`.
+    - **AC-170**: Given a repository without a package.json, when init is run, then the hook, and any pipeline it writes, run the package at the exact version that installed them. `TEST-176`.
 
-- **REQ-074**: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and the workflow that init installs both run it.
+- **REQ-074**: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and any pipeline that init writes run it.
   - Acceptance criteria:
     - **AC-181**: Given a repository whose events are valid, whose committed model is up to date and which has no reconciliation conflicts, when product-factory check is run with a base branch, then it exits successfully. `TEST-192`.
     - **AC-182**: Given invalid events, an out-of-date committed model or a reconciliation conflict, when product-factory check is run, then it exits non-zero and says which check failed. `TEST-193`.
-    - **AC-183**: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks. `TEST-194`.
+    - **AC-183**: Given init has been run, when the pre-push hook and any pipeline it wrote are inspected, then each runs product-factory check rather than its own list of checks. `TEST-194`.
 
-- **REQ-082**: The GitHub Actions workflow that init installs shall run the tests on each expected platform in the configuration file, or on Linux alone if none are listed, and keep each platform's test results as an artifact.
+- **REQ-082**: The pipeline that init writes for the chosen CI system shall run the tests on each expected platform in the configuration file, or on a Linux agent alone if none are listed, and keep each platform's test results as an artifact that the test result source init adds will find.
   - Acceptance criteria:
-    - **AC-204**: Given expected platforms linux, windows and macos, when init writes the workflow, then it runs the tests on Ubuntu, Windows and macOS runners. `TEST-233`.
-    - **AC-205**: Given no expected platforms, when init writes the workflow, then it runs the tests on Ubuntu only. `TEST-234`.
-    - **AC-206**: Given the workflow that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that a github-actions test result source configured by init finds it. `TEST-235`.
+    - **AC-204**: Given expected platforms linux, windows and macos and a chosen CI system, when init writes its pipeline, then the pipeline runs the tests on Linux, Windows and macOS agents. `TEST-233`, `TEST-277`.
+    - **AC-205**: Given no expected platforms and a chosen CI system, when init writes its pipeline, then the pipeline runs the tests on a Linux agent only. `TEST-234`, `TEST-278`.
+    - **AC-206**: Given the pipeline that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that the test result source init adds finds it. `TEST-235`, `TEST-279`.
+
+- **REQ-095**: init shall accept optional choices of the platforms the repository expects test results from and of a CI system, either github-actions or azure-pipelines. Without a CI system it writes no pipeline and configures no test result source. With one, it writes that CI system's pipeline and adds a matching test result source to the configuration file, unless asked not to add the source.
+  - Acceptance criteria:
+    - **AC-246**: Given init is run without --ci, when it finishes, then it has written no pipeline file and the configuration lists no test result sources. `TEST-280`.
+    - **AC-247**: Given init is run with --ci github-actions or --ci azure-pipelines, when it finishes, then it has written that CI system's pipeline and added to the configuration file a test result source of the same type whose settings find the results that pipeline keeps, taking the repository's location from its origin remote. `TEST-281`, `TEST-282`.
+    - **AC-248**: Given init is run with a CI system and --no-test-results-source, when it finishes, then the pipeline is written and no test result source is added. `TEST-283`.
+    - **AC-249**: Given a repository where init was run without a CI system, when init is run again with one, then the pipeline and source are added and nothing else changes; and when it is run again with the same choice, nothing is added twice. `TEST-284`.
+    - **AC-250**: Given the settings for the source cannot be worked out, for example because the origin remote is not hosted by the chosen CI system, when init runs, then it still writes the pipeline, adds no source, and explains which settings to add. `TEST-285`.
+    - **AC-251**: Given an existing pipeline file with the name init would use, when init is run with that CI system, then the file is unchanged, the source is still added, and init explains how to make the pipeline keep the results the source looks for. `TEST-286`.
+    - **AC-252**: Given init is run with --platform linux --platform windows, when it finishes, then the configuration file expects linux and windows, in that order; and given no --platform, then it declares no expected platforms. `TEST-287`.
+    - **AC-253**: Given an unknown CI system or an invalid platform name, when init runs, then it stops, names the problem and the allowed values, and changes nothing. `TEST-288`.
+
+- **REQ-096**: With --interactive, init shall ask about each choice that was not given as an option, offering the same choices with the same defaults; without --interactive, init shall ask nothing and never wait for input.
+  - Acceptance criteria:
+    - **AC-254**: Given --interactive in a repository without product events, when init runs, then it asks for the product's name and description, the expected platforms, the CI system, with none as the default, and, if a CI system is chosen, whether to fetch its test results, with yes as the default; and the answers have the same effect as the equivalent options. `TEST-289`, `TEST-290`.
+    - **AC-255**: Given --interactive together with options, when init runs, then it does not ask about the choices the options already made. `TEST-291`.
+    - **AC-256**: Given init without --interactive, when it runs, then it asks nothing and does not wait for input. `TEST-292`.
 
 ### FEAT-032 — Serve the review UI from the package (defining)
 
@@ -820,7 +870,7 @@ Requirements:
 - **REQ-071**: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the JSON Schemas the package publishes MIT-0, each stated in the package and in the files it covers.
   - Acceptance criteria:
     - **AC-175**: Given the published package, when its licence information is inspected, then the package declares GPL-3.0-or-later for the tool, LGPL-3.0-or-later for the vitest reporter and MIT-0 for the templates and JSON Schema, and includes each licence text. `TEST-185`.
-    - **AC-176**: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0. `TEST-186`.
+    - **AC-176**: Given a file or block that init writes into a repository, other than the configuration file, when it is inspected, then it states that it is licensed MIT-0. `TEST-186`.
 
 - **REQ-072**: Each release shall read every event store written by earlier releases, and refuse to work with events it does not understand.
   - Acceptance criteria:

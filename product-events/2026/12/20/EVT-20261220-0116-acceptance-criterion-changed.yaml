@@ -1,0 +1,17 @@
+id: EVT-20261220-0116
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:15:07.530Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-215
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-215
+  text: Given a github-actions source whose token environment variable is not set,
+    when fetch-test-results runs, then the source fails with a message naming
+    the variable, without contacting GitHub.

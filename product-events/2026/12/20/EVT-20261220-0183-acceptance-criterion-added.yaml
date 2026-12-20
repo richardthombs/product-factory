@@ -1,0 +1,17 @@
+id: EVT-20261220-0183
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:17:10.242Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-096
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-255
+  requirement_id: REQ-096
+  text: Given --interactive together with options, when init runs, then it does
+    not ask about the choices the options already made.

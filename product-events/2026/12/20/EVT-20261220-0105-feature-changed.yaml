@@ -1,0 +1,19 @@
+id: EVT-20261220-0105
+type: FeatureChanged
+occurred_at: 2026-12-20T11:14:47.551Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-037
+        expected_revision: 7
+payload:
+  feature_id: FEAT-037
+  description: Copies test runs into the local test-events folder from the sources
+    a repository lists in its configuration, such as a shared folder, so they
+    count alongside local runs, and tells an open review UI. Each CI system that
+    sources can fetch from is a feature of its own. No source is used unless one
+    is configured.

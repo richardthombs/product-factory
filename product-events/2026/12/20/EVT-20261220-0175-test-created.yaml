@@ -1,0 +1,17 @@
+id: EVT-20261220-0175
+type: TestCreated
+occurred_at: 2026-12-20T11:16:54.815Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-248
+        expected_revision: 1
+payload:
+  test_id: TEST-283
+  acceptance_criterion_id: AC-248
+  description: Run init with --ci github-actions --no-test-results-source; the
+    workflow is written and the configuration lists no test result sources.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-238
+last_event_id: EVT-20261220-0124
+requirement_id: REQ-093
+revision: 2
+tests:
+  - TEST-267
+text: Given an azure-pipelines source, when fetch-test-results runs, then it imports run files only from runs of the named pipeline in the named project for the current commit, and only from artifacts matching the artifact name.

@@ -1,0 +1,18 @@
+id: EVT-20261220-0111
+type: TestCreated
+occurred_at: 2026-12-20T11:14:55.135Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-237
+        expected_revision: 1
+payload:
+  test_id: TEST-266
+  acceptance_criterion_id: AC-237
+  description: Run fetch-test-results with a github-actions source whose apiUrl
+    names a fake GitHub Enterprise Server API; every request goes to that
+    address and its runs are imported.

@@ -1,0 +1,18 @@
+id: EVT-20261220-0113
+type: RequirementChanged
+occurred_at: 2026-12-20T11:15:00.358Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-085
+        expected_revision: 6
+payload:
+  requirement_id: REQ-085
+  description: "A github-actions source shall follow the rules every CI source
+    follows: it imports only the results kept by workflow runs for the
+    checked-out commit, reads its token only from the environment variable the
+    configuration names, and never shows or stores that token."

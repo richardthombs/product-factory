@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-254
+  - AC-255
+  - AC-256
+description: With --interactive, init shall ask about each choice that was not given as an option, offering the same choices with the same defaults; without --interactive, init shall ask nothing and never wait for input.
+feature_id: FEAT-031
+id: REQ-096
+last_event_id: EVT-20261220-0184
+revision: 4

@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Lets fetch-test-results import the test results kept by Azure Pipelines runs, through an azure-pipelines test result source that follows the rules every CI source follows.
+id: FEAT-039
+last_event_id: EVT-20261220-0137
+name: Import test results from Azure Pipelines
+requirement_ids:
+  - REQ-093
+  - REQ-094
+revision: 4
+status: defining
+status_reason: Specified so the design is kept; implementation is deferred.

@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-176
-last_event_id: EVT-20261219-0573
+last_event_id: EVT-20261220-0151
 requirement_id: REQ-071
-revision: 2
+revision: 3
 tests:
   - TEST-186
-text: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0.
+text: Given a file or block that init writes into a repository, other than the configuration file, when it is inspected, then it states that it is licensed MIT-0.

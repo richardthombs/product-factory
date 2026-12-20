@@ -1,0 +1,17 @@
+id: EVT-20261220-0117
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:15:09.781Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-216
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-216
+  text: Given a github-actions source with a token in its environment variable,
+    when fetch-test-results runs, then the token does not appear in its output,
+    in the test-events folder or in any other file it writes.

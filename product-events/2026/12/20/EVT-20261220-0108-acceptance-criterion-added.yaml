@@ -1,0 +1,20 @@
+id: EVT-20261220-0108
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:14:50.259Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-092
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-236
+  requirement_id: REQ-092
+  text: Given a workflow run with artifacts named test-events-Linux,
+    test-events-Windows and coverage, and a github-actions source whose artifact
+    name is test-events, when fetch-test-results runs, then the run files in the
+    two test-events artifacts are imported and the coverage artifact is not
+    downloaded.

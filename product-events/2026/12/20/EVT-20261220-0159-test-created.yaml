@@ -1,0 +1,18 @@
+id: EVT-20261220-0159
+type: TestCreated
+occurred_at: 2026-12-20T11:16:34.575Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-205
+        expected_revision: 3
+payload:
+  test_id: TEST-278
+  acceptance_criterion_id: AC-205
+  description: Run init with --ci azure-pipelines in a temporary repository with
+    no expected platforms; the pipeline it writes runs the tests on the
+    ubuntu-latest agent image only.

@@ -2,15 +2,14 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-004
-description: Copies test runs from optional, configured sources, such as a shared folder or GitHub Actions artifacts, into the local test-events folder so they count alongside local runs.
+description: Copies test runs into the local test-events folder from the sources a repository lists in its configuration, such as a shared folder, so they count alongside local runs, and tells an open review UI. Each CI system that sources can fetch from is a feature of its own. No source is used unless one is configured.
 id: FEAT-037
-last_event_id: EVT-20261220-0053
+last_event_id: EVT-20261220-0112
 name: Import test results from other sources
 requirement_ids:
   - REQ-083
   - REQ-084
-  - REQ-085
   - REQ-086
-revision: 7
+revision: 9
 status: implemented
 status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.

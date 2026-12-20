@@ -1,0 +1,19 @@
+id: EVT-20261220-0142
+type: TestCreated
+occurred_at: 2026-12-20T11:15:50.699Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-167
+        expected_revision: 3
+payload:
+  test_id: TEST-275
+  acceptance_criterion_id: AC-167
+  description: Run init with --ci azure-pipelines; the pipeline file it writes
+    runs for pull requests and runs the same Product Factory check command, with
+    the same arguments, as the pre-push hook, against the pull request's target
+    branch.

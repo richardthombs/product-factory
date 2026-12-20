@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-240
+description: Run fetch-test-results with an azure-pipelines source whose organisation URL names a fake Azure DevOps Server collection; every request goes to that address and its runs are imported.
+id: TEST-269
+last_event_id: EVT-20261220-0126
+revision: 1

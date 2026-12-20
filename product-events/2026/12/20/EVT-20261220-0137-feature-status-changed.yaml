@@ -1,0 +1,16 @@
+id: EVT-20261220-0137
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T11:15:36.643Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-039
+        expected_revision: 3
+payload:
+  feature_id: FEAT-039
+  status: defining
+  reason: Specified so the design is kept; implementation is deferred.

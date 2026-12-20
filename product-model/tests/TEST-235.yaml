@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-206
-description: Read the workflow init writes; every test job uploads its test-events folder as an artifact whose name the github-actions source configured by init matches.
+description: Run init with --ci github-actions and read the workflow it writes; every test job uploads its test-events folder as an artifact whose name the github-actions source init added matches.
 id: TEST-235
-last_event_id: EVT-20261219-0682
-revision: 1
+last_event_id: EVT-20261220-0161
+revision: 2

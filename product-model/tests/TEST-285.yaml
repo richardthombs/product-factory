@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-250
+description: Run init with --ci github-actions in a temporary repository whose origin remote is not on GitHub, and in one with no remote; the workflow is written, no source is added, and the output names the settings to add to the configuration.
+id: TEST-285
+last_event_id: EVT-20261220-0177
+revision: 1

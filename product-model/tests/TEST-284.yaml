@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-249
+description: Run init without --ci and commit, then run init with --ci azure-pipelines; only the pipeline file and the configuration's new source change. Run it again with --ci azure-pipelines; git status is clean.
+id: TEST-284
+last_event_id: EVT-20261220-0176
+revision: 1

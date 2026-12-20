@@ -1,0 +1,17 @@
+id: EVT-20261220-0161
+type: TestChanged
+occurred_at: 2026-12-20T11:16:39.547Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-235
+        expected_revision: 1
+payload:
+  test_id: TEST-235
+  description: Run init with --ci github-actions and read the workflow it writes;
+    every test job uploads its test-events folder as an artifact whose name the
+    github-actions source init added matches.

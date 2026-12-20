@@ -1,0 +1,18 @@
+id: EVT-20261220-0135
+type: TestCreated
+occurred_at: 2026-12-20T11:15:31.544Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-244
+        expected_revision: 1
+payload:
+  test_id: TEST-273
+  acceptance_criterion_id: AC-244
+  description: Run fetch-test-results with an azure-pipelines source whose token
+    variable is not set; the source fails with a message naming the variable and
+    nothing is requested from the API.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-168
+description: Run init with --ci azure-pipelines in a repository that already has an azure-pipelines.yml; the file is unchanged and init's output explains how to add the checks.
+id: TEST-276
+last_event_id: EVT-20261220-0145
+revision: 1

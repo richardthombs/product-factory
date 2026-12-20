@@ -1,0 +1,18 @@
+id: EVT-20261220-0172
+type: TestCreated
+occurred_at: 2026-12-20T11:16:47.191Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-246
+        expected_revision: 1
+payload:
+  test_id: TEST-280
+  acceptance_criterion_id: AC-246
+  description: Run init without --ci in a temporary Git repository; no .github
+    folder or azure-pipelines.yml is created, and loading the configuration
+    gives no test result sources.

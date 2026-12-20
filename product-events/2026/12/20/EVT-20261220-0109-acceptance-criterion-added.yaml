@@ -1,0 +1,17 @@
+id: EVT-20261220-0109
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:14:50.259Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-092
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-237
+  requirement_id: REQ-092
+  text: Given a github-actions source that names another API address, when
+    fetch-test-results runs, then every request goes to that address.

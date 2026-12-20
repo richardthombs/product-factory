@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-255
+description: Run init --interactive --ci github-actions with scripted answers; it never asks which CI system to use, but asks whether to fetch its test results.
+id: TEST-291
+last_event_id: EVT-20261220-0187
+revision: 1

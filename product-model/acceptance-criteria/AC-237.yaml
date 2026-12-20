@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-237
+last_event_id: EVT-20261220-0111
+requirement_id: REQ-092
+revision: 2
+tests:
+  - TEST-266
+text: Given a github-actions source that names another API address, when fetch-test-results runs, then every request goes to that address.

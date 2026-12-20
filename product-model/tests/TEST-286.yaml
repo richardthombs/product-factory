@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-251
+description: Run init with --ci github-actions in a repository that already has the workflow file init would write; the file is unchanged, the github-actions source is added, and the output explains how to upload test-events artifacts with the name the source looks for.
+id: TEST-286
+last_event_id: EVT-20261220-0178
+revision: 1

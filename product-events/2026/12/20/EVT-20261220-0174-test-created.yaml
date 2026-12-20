@@ -1,0 +1,21 @@
+id: EVT-20261220-0174
+type: TestCreated
+occurred_at: 2026-12-20T11:16:52.430Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-247
+        expected_revision: 2
+payload:
+  test_id: TEST-282
+  acceptance_criterion_id: AC-247
+  description: Run init with --ci azure-pipelines in a temporary repository whose
+    origin remote is an Azure Repos repository; the pipeline is written, the
+    configuration gains an azure-pipelines source naming that organisation and
+    project, a pipeline name, the artifact name the pipeline publishes and a
+    token variable, and init's output explains how to register the pipeline in
+    Azure DevOps under that name.

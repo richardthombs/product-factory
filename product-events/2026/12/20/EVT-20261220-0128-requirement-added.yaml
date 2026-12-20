@@ -1,0 +1,19 @@
+id: EVT-20261220-0128
+type: RequirementAdded
+occurred_at: 2026-12-20T11:15:23.914Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-039
+        expected_revision: 2
+payload:
+  requirement_id: REQ-094
+  feature_id: FEAT-039
+  description: "An azure-pipelines source shall follow the rules every CI source
+    follows: it imports only results kept by runs for the checked-out commit,
+    reads its token only from the environment variable the configuration names,
+    and never shows or stores that token."

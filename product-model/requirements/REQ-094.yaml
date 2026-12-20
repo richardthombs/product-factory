@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-242
+  - AC-243
+  - AC-244
+  - AC-245
+description: "An azure-pipelines source shall follow the rules every CI source follows: it imports only results kept by runs for the checked-out commit, reads its token only from the environment variable the configuration names, and never shows or stores that token."
+feature_id: FEAT-039
+id: REQ-094
+last_event_id: EVT-20261220-0132
+revision: 5

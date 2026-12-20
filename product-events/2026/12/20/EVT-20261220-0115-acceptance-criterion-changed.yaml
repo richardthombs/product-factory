@@ -1,0 +1,17 @@
+id: EVT-20261220-0115
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:15:05.103Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-214
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-214
+  text: Given a github-actions source whose workflow has runs only for other
+    commits, when fetch-test-results runs, then nothing is imported and the
+    source reports that no runs were found for the current commit.

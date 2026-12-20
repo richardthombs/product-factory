@@ -1,0 +1,19 @@
+id: EVT-20261220-0173
+type: TestCreated
+occurred_at: 2026-12-20T11:16:49.689Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-247
+        expected_revision: 1
+payload:
+  test_id: TEST-281
+  acceptance_criterion_id: AC-247
+  description: Run init with --ci github-actions in a temporary repository whose
+    origin remote is a GitHub repository; the workflow is written, and the
+    configuration gains a github-actions source naming that repository, that
+    workflow file, the artifact name the workflow uploads and a token variable.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-236
+last_event_id: EVT-20261220-0110
+requirement_id: REQ-092
+revision: 2
+tests:
+  - TEST-265
+text: Given a workflow run with artifacts named test-events-Linux, test-events-Windows and coverage, and a github-actions source whose artifact name is test-events, when fetch-test-results runs, then the run files in the two test-events artifacts are imported and the coverage artifact is not downloaded.

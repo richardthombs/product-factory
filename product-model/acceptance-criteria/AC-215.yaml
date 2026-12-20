@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-215
-last_event_id: EVT-20261219-0691
+last_event_id: EVT-20261220-0116
 requirement_id: REQ-085
-revision: 2
+revision: 3
 tests:
   - TEST-244
-text: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable.
+text: Given a github-actions source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting GitHub.

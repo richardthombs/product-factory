@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-205
+description: Run init with --ci azure-pipelines in a temporary repository with no expected platforms; the pipeline it writes runs the tests on the ubuntu-latest agent image only.
+id: TEST-278
+last_event_id: EVT-20261220-0159
+revision: 1

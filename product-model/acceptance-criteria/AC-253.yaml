@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-253
+last_event_id: EVT-20261220-0180
+requirement_id: REQ-095
+revision: 2
+tests:
+  - TEST-288
+text: Given an unknown CI system or an invalid platform name, when init runs, then it stops, names the problem and the allowed values, and changes nothing.

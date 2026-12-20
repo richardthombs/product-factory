@@ -1,0 +1,19 @@
+id: EVT-20261220-0156
+type: TestCreated
+occurred_at: 2026-12-20T11:16:26.938Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-204
+        expected_revision: 3
+payload:
+  test_id: TEST-277
+  acceptance_criterion_id: AC-204
+  description: Run init with --ci azure-pipelines in a temporary repository whose
+    configuration expects linux, windows and macos; the pipeline it writes runs
+    the tests on the ubuntu-latest, windows-latest and macOS-latest agent
+    images.

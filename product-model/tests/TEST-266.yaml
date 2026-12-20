@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-237
+description: Run fetch-test-results with a github-actions source whose apiUrl names a fake GitHub Enterprise Server API; every request goes to that address and its runs are imported.
+id: TEST-266
+last_event_id: EVT-20261220-0111
+revision: 1

@@ -1,0 +1,19 @@
+id: EVT-20261220-0178
+type: TestCreated
+occurred_at: 2026-12-20T11:17:02.382Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-251
+        expected_revision: 1
+payload:
+  test_id: TEST-286
+  acceptance_criterion_id: AC-251
+  description: Run init with --ci github-actions in a repository that already has
+    the workflow file init would write; the file is unchanged, the
+    github-actions source is added, and the output explains how to upload
+    test-events artifacts with the name the source looks for.

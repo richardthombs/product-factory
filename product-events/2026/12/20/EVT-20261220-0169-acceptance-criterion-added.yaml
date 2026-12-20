@@ -1,0 +1,19 @@
+id: EVT-20261220-0169
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:16:44.577Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-095
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-251
+  requirement_id: REQ-095
+  text: Given an existing pipeline file with the name init would use, when init is
+    run with that CI system, then the file is unchanged, the source is still
+    added, and init explains how to make the pipeline keep the results the
+    source looks for.

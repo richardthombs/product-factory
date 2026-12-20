@@ -1,0 +1,17 @@
+id: EVT-20261220-0158
+type: TestChanged
+occurred_at: 2026-12-20T11:16:32.031Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-234
+        expected_revision: 1
+payload:
+  test_id: TEST-234
+  description: Run init with --ci github-actions in a temporary repository with no
+    expected platforms; the workflow it writes runs the tests on ubuntu-latest
+    only.

@@ -5,8 +5,8 @@ acceptance_criterion_ids:
   - AC-181
   - AC-182
   - AC-183
-description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and the workflow that init installs both run it.
+description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and any pipeline that init writes run it.
 feature_id: FEAT-031
 id: REQ-074
-last_event_id: EVT-20261219-0582
-revision: 4
+last_event_id: EVT-20261220-0148
+revision: 5

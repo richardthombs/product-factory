@@ -1,0 +1,18 @@
+id: EVT-20261220-0132
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:15:23.914Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-094
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-245
+  requirement_id: REQ-094
+  text: Given an azure-pipelines source with a token in its environment variable,
+    when fetch-test-results runs, then the token does not appear in its output,
+    in the test-events folder or in any other file it writes.

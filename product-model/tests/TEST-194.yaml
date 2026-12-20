@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-183
-description: After init, read the pre-push hook and the workflow file; each invokes product-factory check and neither lists validation, rebuild or reconciliation commands of its own.
+description: After init with --ci github-actions, and in another repository with --ci azure-pipelines, read the pre-push hook and the pipeline file; each invokes product-factory check and none lists validation, rebuild or reconciliation commands of its own.
 id: TEST-194
-last_event_id: EVT-20261219-0585
-revision: 1
+last_event_id: EVT-20261220-0150
+revision: 2

@@ -1,0 +1,20 @@
+id: EVT-20261220-0165
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:16:44.577Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-095
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-247
+  requirement_id: REQ-095
+  text: Given init is run with --ci github-actions or --ci azure-pipelines, when
+    it finishes, then it has written that CI system's pipeline and added to the
+    configuration file a test result source of the same type whose settings find
+    the results that pipeline keeps, taking the repository's location from its
+    origin remote.

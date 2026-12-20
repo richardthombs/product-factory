@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-241
+description: Check configurations with an azure-pipelines source missing its organisation URL, project, pipeline, artifact or tokenVariable; each is rejected with a message naming the file and the setting.
+id: TEST-270
+last_event_id: EVT-20261220-0127
+revision: 1

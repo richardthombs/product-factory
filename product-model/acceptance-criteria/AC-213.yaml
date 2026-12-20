@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-213
-last_event_id: EVT-20261219-0689
+last_event_id: EVT-20261220-0114
 requirement_id: REQ-085
-revision: 2
+revision: 3
 tests:
   - TEST-242
-text: Given workflow runs for the current commit that have the named artifact, when fetch-test-results runs, then the test run files in each such artifact are imported.
+text: Given a github-actions source whose workflow has runs for the current commit that kept test results under the configured artifact name, when fetch-test-results runs, then the test run files in each of those artifacts are imported.

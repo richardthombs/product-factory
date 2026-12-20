@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-243
+last_event_id: EVT-20261220-0134
+requirement_id: REQ-094
+revision: 2
+tests:
+  - TEST-272
+text: Given an azure-pipelines source whose pipeline has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.

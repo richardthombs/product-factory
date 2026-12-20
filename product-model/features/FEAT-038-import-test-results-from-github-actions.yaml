@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Lets fetch-test-results import the test results kept by GitHub Actions workflow runs, through a github-actions test result source that follows the rules every CI source follows.
+id: FEAT-038
+last_event_id: EVT-20261220-0112
+name: Import test results from GitHub Actions
+requirement_ids:
+  - REQ-085
+  - REQ-092
+revision: 3
+status: active

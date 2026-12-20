@@ -1,0 +1,17 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-246
+  - AC-247
+  - AC-248
+  - AC-249
+  - AC-250
+  - AC-251
+  - AC-252
+  - AC-253
+description: init shall accept optional choices of the platforms the repository expects test results from and of a CI system, either github-actions or azure-pipelines. Without a CI system it writes no pipeline and configures no test result source. With one, it writes that CI system's pipeline and adds a matching test result source to the configuration file, unless asked not to add the source.
+feature_id: FEAT-031
+id: REQ-095
+last_event_id: EVT-20261220-0171
+revision: 9

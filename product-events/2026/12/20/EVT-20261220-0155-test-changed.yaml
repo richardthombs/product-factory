@@ -1,0 +1,17 @@
+id: EVT-20261220-0155
+type: TestChanged
+occurred_at: 2026-12-20T11:16:24.483Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-233
+        expected_revision: 1
+payload:
+  test_id: TEST-233
+  description: Run init with --ci github-actions in a temporary repository whose
+    configuration expects linux, windows and macos; the workflow it writes runs
+    the tests on ubuntu-latest, windows-latest and macos-latest.

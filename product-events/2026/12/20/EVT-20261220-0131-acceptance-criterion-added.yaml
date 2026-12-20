@@ -1,0 +1,18 @@
+id: EVT-20261220-0131
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:15:23.914Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-094
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-244
+  requirement_id: REQ-094
+  text: Given an azure-pipelines source whose token environment variable is not
+    set, when fetch-test-results runs, then the source fails with a message
+    naming the variable, without contacting Azure DevOps.

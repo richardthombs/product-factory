@@ -1,0 +1,18 @@
+id: EVT-20261220-0152
+type: TestChanged
+occurred_at: 2026-12-20T11:16:16.665Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-186
+        expected_revision: 1
+payload:
+  test_id: TEST-186
+  description: "After init with --ci github-actions, inspect each file or block it
+    wrote other than the configuration file (the AGENTS.md block, the workflow,
+    the hook and the .gitignore section); each states SPDX-License-Identifier:
+    MIT-0."

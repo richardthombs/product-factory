@@ -1,0 +1,21 @@
+id: EVT-20261220-0119
+type: RequirementAdded
+occurred_at: 2026-12-20T11:15:11.977Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-039
+        expected_revision: 1
+payload:
+  requirement_id: REQ-093
+  feature_id: FEAT-039
+  description: An azure-pipelines source shall name an Azure DevOps organisation
+    URL, a project, a pipeline and an artifact name, and shall import the
+    pipeline artifacts of that pipeline's runs for the checked-out commit whose
+    names are the artifact name, or the artifact name followed by a hyphen and a
+    suffix such as the platform. It shall accept either a personal access token
+    or a Microsoft Entra access token in the named environment variable.

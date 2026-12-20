@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-251
+last_event_id: EVT-20261220-0178
+requirement_id: REQ-095
+revision: 2
+tests:
+  - TEST-286
+text: Given an existing pipeline file with the name init would use, when init is run with that CI system, then the file is unchanged, the source is still added, and init explains how to make the pipeline keep the results the source looks for.

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-167
-description: Read the workflow file init writes; it runs on pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's base branch.
+description: Run init with --ci github-actions; the workflow file it writes runs on pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's base branch.
 id: TEST-172
-last_event_id: EVT-20261219-0559
-revision: 1
+last_event_id: EVT-20261220-0141
+revision: 2

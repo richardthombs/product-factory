@@ -1,0 +1,17 @@
+id: EVT-20261220-0146
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:16:01.155Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-170
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-170
+  text: Given a repository without a package.json, when init is run, then the
+    hook, and any pipeline it writes, run the package at the exact version that
+    installed them.

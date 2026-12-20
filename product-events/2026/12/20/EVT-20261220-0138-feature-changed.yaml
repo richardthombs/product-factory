@@ -1,0 +1,20 @@
+id: EVT-20261220-0138
+type: FeatureChanged
+occurred_at: 2026-12-20T11:15:39.149Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-031
+        expected_revision: 8
+payload:
+  feature_id: FEAT-031
+  description: "Adds Product Factory to an existing Git repository with
+    product-factory init: folders, ignore rules, agent instructions, a pre-push
+    check and a pinned version, and, only if chosen, expected platforms and a CI
+    pipeline for GitHub Actions or Azure Pipelines with a matching test result
+    source. Choices are given as options, or as answers to questions with
+    --interactive."

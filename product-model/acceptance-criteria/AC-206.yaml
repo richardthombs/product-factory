@@ -2,9 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-206
-last_event_id: EVT-20261219-0682
+last_event_id: EVT-20261220-0162
 requirement_id: REQ-082
-revision: 2
+revision: 4
 tests:
   - TEST-235
-text: Given the workflow that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that a github-actions test result source configured by init finds it.
+  - TEST-279
+text: Given the pipeline that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that the test result source init adds finds it.

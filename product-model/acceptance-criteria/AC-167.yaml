@@ -2,9 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-167
-last_event_id: EVT-20261219-0559
+last_event_id: EVT-20261220-0142
 requirement_id: REQ-066
-revision: 2
+revision: 4
 tests:
   - TEST-172
-text: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks.
+  - TEST-275
+text: Given init was run with a CI system chosen, when a pull request is opened, then the pipeline that init wrote runs the same checks.

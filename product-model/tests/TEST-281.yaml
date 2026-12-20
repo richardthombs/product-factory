@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-247
+description: Run init with --ci github-actions in a temporary repository whose origin remote is a GitHub repository; the workflow is written, and the configuration gains a github-actions source naming that repository, that workflow file, the artifact name the workflow uploads and a token variable.
+id: TEST-281
+last_event_id: EVT-20261220-0173
+revision: 1

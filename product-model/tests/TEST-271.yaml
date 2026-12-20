@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-242
+description: Against a fake Azure DevOps API offering two pipeline runs for the current commit, each with test-events artifacts for two platforms, run fetch-test-results with an azure-pipelines source; the run files inside all four artifacts are imported.
+id: TEST-271
+last_event_id: EVT-20261220-0133
+revision: 1

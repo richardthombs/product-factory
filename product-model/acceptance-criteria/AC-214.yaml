@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-214
-last_event_id: EVT-20261219-0690
+last_event_id: EVT-20261220-0115
 requirement_id: REQ-085
-revision: 2
+revision: 3
 tests:
   - TEST-243
-text: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.
+text: Given a github-actions source whose workflow has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.

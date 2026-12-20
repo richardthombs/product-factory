@@ -1,0 +1,16 @@
+id: EVT-20261220-0140
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:15:45.090Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-167
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-167
+  text: Given init was run with a CI system chosen, when a pull request is opened,
+    then the pipeline that init wrote runs the same checks.

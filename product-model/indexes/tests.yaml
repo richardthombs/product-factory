@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 264
+test_count: 292
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -658,19 +658,19 @@ tests:
     description: In a temporary repository with a bare remote and init run, commit a valid product event without rebuilding the model and push to the default branch; the push is rejected with a message that the product model is out of date, and succeeds once the rebuilt model is committed.
     id: TEST-171
   - acceptance_criterion_id: AC-167
-    description: Read the workflow file init writes; it runs on pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's base branch.
+    description: Run init with --ci github-actions; the workflow file it writes runs on pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's base branch.
     id: TEST-172
   - acceptance_criterion_id: AC-168
     description: Run init in a repository that already has a pre-push hook; the hook is unchanged and init's output explains the line to add to run the Product Factory checks.
     id: TEST-173
   - acceptance_criterion_id: AC-168
-    description: Run init in a repository that already has a workflow file with the name init would use; the file is unchanged and init's output explains how to add the checks.
+    description: Run init with --ci github-actions in a repository that already has a workflow file with the name init would use; the file is unchanged and init's output explains how to add the checks.
     id: TEST-174
   - acceptance_criterion_id: AC-169
     description: Run init in a repository whose package.json has other dependencies; the package is added to devDependencies at the exact running version with no range prefix, and the rest of package.json, including its indentation, is unchanged.
     id: TEST-175
   - acceptance_criterion_id: AC-170
-    description: Run init in a repository without a package.json; no package.json is created, and the hook and workflow it writes run the package as @richardthombs/product-factory at the exact version that ran init.
+    description: Run init with --ci github-actions in a repository without a package.json; no package.json is created, and the hook and workflow it writes run the package as @richardthombs/product-factory at the exact version that ran init.
     id: TEST-176
   - acceptance_criterion_id: AC-171
     description: In a temporary repository with only the packed package installed and no vite in node_modules, run product-factory review; the page and the projection API are served on port 5180.
@@ -700,7 +700,7 @@ tests:
     description: Inspect the packed package; its license field declares GPL-3.0-or-later, LGPL-3.0-or-later and MIT-0, it includes the full text of each licence, the vitest reporter files state LGPL-3.0-or-later, and the JSON Schemas and templates state MIT-0.
     id: TEST-185
   - acceptance_criterion_id: AC-176
-    description: "After init, inspect each file or block it wrote (the AGENTS.md block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
+    description: "After init with --ci github-actions, inspect each file or block it wrote other than the configuration file (the AGENTS.md block, the workflow, the hook and the .gitignore section); each states SPDX-License-Identifier: MIT-0."
     id: TEST-186
   - acceptance_criterion_id: AC-177
     description: For each event store fixture captured from an earlier release, including events in the older TestCreated shape, run the current validate-events and rebuild; both succeed and the fixture files are byte-for-byte unchanged.
@@ -724,7 +724,7 @@ tests:
     description: "Run product-factory check in three temporary repositories: one with an invalid event, one with a stale committed model and one with a reconciliation conflict; each exits non-zero and names the failing check, and the model is left as committed."
     id: TEST-193
   - acceptance_criterion_id: AC-183
-    description: After init, read the pre-push hook and the workflow file; each invokes product-factory check and neither lists validation, rebuild or reconciliation commands of its own.
+    description: After init with --ci github-actions, and in another repository with --ci azure-pipelines, read the pre-push hook and the pipeline file; each invokes product-factory check and none lists validation, rebuild or reconciliation commands of its own.
     id: TEST-194
   - acceptance_criterion_id: AC-184
     description: Run every command that writes product events against a temporary store; each event written records the current event format version.
@@ -843,13 +843,13 @@ tests:
     description: With declared platforms linux and windows and a test that failed on Linux and passed on Windows, project and render the tree; no node above it is green for Linux, and on Windows they are green.
     id: TEST-232
   - acceptance_criterion_id: AC-204
-    description: Run init in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.
+    description: Run init with --ci github-actions in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.
     id: TEST-233
   - acceptance_criterion_id: AC-205
-    description: Run init in a temporary repository with no expected platforms; the workflow it writes runs the tests on ubuntu-latest only.
+    description: Run init with --ci github-actions in a temporary repository with no expected platforms; the workflow it writes runs the tests on ubuntu-latest only.
     id: TEST-234
   - acceptance_criterion_id: AC-206
-    description: Read the workflow init writes; every test job uploads its test-events folder as an artifact whose name the github-actions source configured by init matches.
+    description: Run init with --ci github-actions and read the workflow it writes; every test job uploads its test-events folder as an artifact whose name the github-actions source init added matches.
     id: TEST-235
   - acceptance_criterion_id: AC-207
     description: Run fetch-test-results in a temporary repository whose configuration has no sources; it exits 0, says no sources are configured and creates no test-events folder.
@@ -938,3 +938,87 @@ tests:
   - acceptance_criterion_id: AC-235
     description: Record a passing result for the test scenario of a requirement, move the requirement to another feature, and derive results; the test counts towards the target feature and not the original one.
     id: TEST-264
+  - acceptance_criterion_id: AC-236
+    description: Against a fake GitHub API offering one run with artifacts test-events-Linux, test-events-Windows and coverage, run fetch-test-results with artifact name test-events; the run files from both test-events artifacts are imported and the coverage artifact is never requested.
+    id: TEST-265
+  - acceptance_criterion_id: AC-237
+    description: Run fetch-test-results with a github-actions source whose apiUrl names a fake GitHub Enterprise Server API; every request goes to that address and its runs are imported.
+    id: TEST-266
+  - acceptance_criterion_id: AC-238
+    description: Against a fake Azure DevOps API with two pipelines in the project, runs of the named pipeline for the current commit and for another commit, and artifacts test-events-Linux and coverage, run fetch-test-results; only the run files in test-events-Linux from the named pipeline's run for the current commit are imported.
+    id: TEST-267
+  - acceptance_criterion_id: AC-239
+    description: Run fetch-test-results against a fake Azure DevOps API once with a personal access token and once with a Microsoft Entra access token in the variable; each is sent in the form Azure DevOps expects for that kind of token, and both imports succeed.
+    id: TEST-268
+  - acceptance_criterion_id: AC-240
+    description: Run fetch-test-results with an azure-pipelines source whose organisation URL names a fake Azure DevOps Server collection; every request goes to that address and its runs are imported.
+    id: TEST-269
+  - acceptance_criterion_id: AC-241
+    description: Check configurations with an azure-pipelines source missing its organisation URL, project, pipeline, artifact or tokenVariable; each is rejected with a message naming the file and the setting.
+    id: TEST-270
+  - acceptance_criterion_id: AC-242
+    description: Against a fake Azure DevOps API offering two pipeline runs for the current commit, each with test-events artifacts for two platforms, run fetch-test-results with an azure-pipelines source; the run files inside all four artifacts are imported.
+    id: TEST-271
+  - acceptance_criterion_id: AC-243
+    description: Against a fake Azure DevOps API with pipeline runs only for other commits, run fetch-test-results with an azure-pipelines source; nothing is imported and the source reports that no runs were found for the current commit.
+    id: TEST-272
+  - acceptance_criterion_id: AC-244
+    description: Run fetch-test-results with an azure-pipelines source whose token variable is not set; the source fails with a message naming the variable and nothing is requested from the API.
+    id: TEST-273
+  - acceptance_criterion_id: AC-245
+    description: Run fetch-test-results against a fake Azure DevOps API with a distinctive token, including a failing request; the token appears in no output and in no file under the repository, and is sent only in the Authorization header.
+    id: TEST-274
+  - acceptance_criterion_id: AC-167
+    description: Run init with --ci azure-pipelines; the pipeline file it writes runs for pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's target branch.
+    id: TEST-275
+  - acceptance_criterion_id: AC-168
+    description: Run init with --ci azure-pipelines in a repository that already has an azure-pipelines.yml; the file is unchanged and init's output explains how to add the checks.
+    id: TEST-276
+  - acceptance_criterion_id: AC-204
+    description: Run init with --ci azure-pipelines in a temporary repository whose configuration expects linux, windows and macos; the pipeline it writes runs the tests on the ubuntu-latest, windows-latest and macOS-latest agent images.
+    id: TEST-277
+  - acceptance_criterion_id: AC-205
+    description: Run init with --ci azure-pipelines in a temporary repository with no expected platforms; the pipeline it writes runs the tests on the ubuntu-latest agent image only.
+    id: TEST-278
+  - acceptance_criterion_id: AC-206
+    description: Run init with --ci azure-pipelines and read the pipeline it writes; every test job publishes its test-events folder as a pipeline artifact whose name the azure-pipelines source init added matches.
+    id: TEST-279
+  - acceptance_criterion_id: AC-246
+    description: Run init without --ci in a temporary Git repository; no .github folder or azure-pipelines.yml is created, and loading the configuration gives no test result sources.
+    id: TEST-280
+  - acceptance_criterion_id: AC-247
+    description: Run init with --ci github-actions in a temporary repository whose origin remote is a GitHub repository; the workflow is written, and the configuration gains a github-actions source naming that repository, that workflow file, the artifact name the workflow uploads and a token variable.
+    id: TEST-281
+  - acceptance_criterion_id: AC-247
+    description: Run init with --ci azure-pipelines in a temporary repository whose origin remote is an Azure Repos repository; the pipeline is written, the configuration gains an azure-pipelines source naming that organisation and project, a pipeline name, the artifact name the pipeline publishes and a token variable, and init's output explains how to register the pipeline in Azure DevOps under that name.
+    id: TEST-282
+  - acceptance_criterion_id: AC-248
+    description: Run init with --ci github-actions --no-test-results-source; the workflow is written and the configuration lists no test result sources.
+    id: TEST-283
+  - acceptance_criterion_id: AC-249
+    description: Run init without --ci and commit, then run init with --ci azure-pipelines; only the pipeline file and the configuration's new source change. Run it again with --ci azure-pipelines; git status is clean.
+    id: TEST-284
+  - acceptance_criterion_id: AC-250
+    description: Run init with --ci github-actions in a temporary repository whose origin remote is not on GitHub, and in one with no remote; the workflow is written, no source is added, and the output names the settings to add to the configuration.
+    id: TEST-285
+  - acceptance_criterion_id: AC-251
+    description: Run init with --ci github-actions in a repository that already has the workflow file init would write; the file is unchanged, the github-actions source is added, and the output explains how to upload test-events artifacts with the name the source looks for.
+    id: TEST-286
+  - acceptance_criterion_id: AC-252
+    description: Run init with --platform linux --platform windows; the configuration declares linux then windows as expected platforms. Run init in another repository without --platform; it declares none.
+    id: TEST-287
+  - acceptance_criterion_id: AC-253
+    description: Run init with --ci jenkins, and in another repository with --platform "Windows XP"; each exits non-zero naming the value and the allowed values, and nothing in the repository changes.
+    id: TEST-288
+  - acceptance_criterion_id: AC-254
+    description: Run init --interactive with scripted answers naming a product, platforms linux and windows, azure-pipelines and the default for fetching results; the repository ends up identical to one where init was run with the equivalent options.
+    id: TEST-289
+  - acceptance_criterion_id: AC-254
+    description: Run init --interactive accepting every default; no product is recorded, no platforms or test result sources are configured, no pipeline is written, and the rest of the setup completes.
+    id: TEST-290
+  - acceptance_criterion_id: AC-255
+    description: Run init --interactive --ci github-actions with scripted answers; it never asks which CI system to use, but asks whether to fetch its test results.
+    id: TEST-291
+  - acceptance_criterion_id: AC-256
+    description: Run init without --interactive with standard input left open and never written to; it completes without printing a question or waiting for input.
+    id: TEST-292

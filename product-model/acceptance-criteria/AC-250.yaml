@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-250
+last_event_id: EVT-20261220-0177
+requirement_id: REQ-095
+revision: 2
+tests:
+  - TEST-285
+text: Given the settings for the source cannot be worked out, for example because the origin remote is not hosted by the chosen CI system, when init runs, then it still writes the pipeline, adds no source, and explains which settings to add.

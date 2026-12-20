@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-247
+last_event_id: EVT-20261220-0174
+requirement_id: REQ-095
+revision: 3
+tests:
+  - TEST-281
+  - TEST-282
+text: Given init is run with --ci github-actions or --ci azure-pipelines, when it finishes, then it has written that CI system's pipeline and added to the configuration file a test result source of the same type whose settings find the results that pipeline keeps, taking the repository's location from its origin remote.

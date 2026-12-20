@@ -1,0 +1,18 @@
+id: EVT-20261220-0150
+type: TestChanged
+occurred_at: 2026-12-20T11:16:11.786Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-194
+        expected_revision: 1
+payload:
+  test_id: TEST-194
+  description: After init with --ci github-actions, and in another repository with
+    --ci azure-pipelines, read the pre-push hook and the pipeline file; each
+    invokes product-factory check and none lists validation, rebuild or
+    reconciliation commands of its own.

@@ -1,0 +1,19 @@
+id: EVT-20261220-0167
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:16:44.577Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-095
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-249
+  requirement_id: REQ-095
+  text: Given a repository where init was run without a CI system, when init is
+    run again with one, then the pipeline and source are added and nothing else
+    changes; and when it is run again with the same choice, nothing is added
+    twice.

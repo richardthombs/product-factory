@@ -5,8 +5,8 @@ acceptance_criterion_ids:
   - AC-166
   - AC-167
   - AC-168
-description: The system shall install a pre-push Git hook and a GitHub Actions workflow that validate the product events, rebuild the product model, check it is up to date and reconcile against the target branch.
+description: The system shall install a pre-push Git hook that validates the product events, rebuilds the product model, checks it is up to date and reconciles against the target branch, and, only when a CI system is chosen, a pipeline for that CI system that runs the same checks on pull requests.
 feature_id: FEAT-031
 id: REQ-066
-last_event_id: EVT-20261219-0502
-revision: 4
+last_event_id: EVT-20261220-0139
+revision: 5

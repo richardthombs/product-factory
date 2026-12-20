@@ -1,0 +1,20 @@
+id: EVT-20261220-0124
+type: TestCreated
+occurred_at: 2026-12-20T11:15:14.437Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-238
+        expected_revision: 1
+payload:
+  test_id: TEST-267
+  acceptance_criterion_id: AC-238
+  description: Against a fake Azure DevOps API with two pipelines in the project,
+    runs of the named pipeline for the current commit and for another commit,
+    and artifacts test-events-Linux and coverage, run fetch-test-results; only
+    the run files in test-events-Linux from the named pipeline's run for the
+    current commit are imported.

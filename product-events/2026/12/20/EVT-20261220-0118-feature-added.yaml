@@ -1,0 +1,19 @@
+id: EVT-20261220-0118
+type: FeatureAdded
+occurred_at: 2026-12-20T11:15:11.977Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-004
+        expected_revision: 16
+payload:
+  feature_id: FEAT-039
+  capability_id: CAP-004
+  name: Import test results from Azure Pipelines
+  description: Lets fetch-test-results import the test results kept by Azure
+    Pipelines runs, through an azure-pipelines test result source that follows
+    the rules every CI source follows.

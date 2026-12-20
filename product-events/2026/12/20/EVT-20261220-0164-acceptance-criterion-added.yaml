@@ -1,0 +1,17 @@
+id: EVT-20261220-0164
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:16:44.577Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-095
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-246
+  requirement_id: REQ-095
+  text: Given init is run without --ci, when it finishes, then it has written no
+    pipeline file and the configuration lists no test result sources.

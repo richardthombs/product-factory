@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-167
+description: Run init with --ci azure-pipelines; the pipeline file it writes runs for pull requests and runs the same Product Factory check command, with the same arguments, as the pre-push hook, against the pull request's target branch.
+id: TEST-275
+last_event_id: EVT-20261220-0142
+revision: 1

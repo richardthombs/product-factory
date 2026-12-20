@@ -1,0 +1,21 @@
+id: EVT-20261220-0107
+type: RequirementAdded
+occurred_at: 2026-12-20T11:14:50.259Z
+actor:
+  type: agent
+  id: feature_specifier
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-038
+        expected_revision: 1
+payload:
+  requirement_id: REQ-092
+  feature_id: FEAT-038
+  description: A github-actions source shall name a GitHub repository, a workflow
+    file and an artifact name, and shall import the artifacts of that workflow's
+    runs whose names are the artifact name, or the artifact name followed by a
+    hyphen and a suffix such as the platform. It shall use GitHub's public API
+    unless the configuration names another API address, such as a GitHub
+    Enterprise Server.

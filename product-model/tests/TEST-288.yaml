@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-253
+description: Run init with --ci jenkins, and in another repository with --platform "Windows XP"; each exits non-zero naming the value and the allowed values, and nothing in the repository changes.
+id: TEST-288
+last_event_id: EVT-20261220-0180
+revision: 1

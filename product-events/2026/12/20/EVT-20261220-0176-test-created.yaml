@@ -1,0 +1,18 @@
+id: EVT-20261220-0176
+type: TestCreated
+occurred_at: 2026-12-20T11:16:57.281Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-249
+        expected_revision: 1
+payload:
+  test_id: TEST-284
+  acceptance_criterion_id: AC-249
+  description: Run init without --ci and commit, then run init with --ci
+    azure-pipelines; only the pipeline file and the configuration's new source
+    change. Run it again with --ci azure-pipelines; git status is clean.

@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-238
+  - AC-239
+  - AC-240
+  - AC-241
+description: An azure-pipelines source shall name an Azure DevOps organisation URL, a project, a pipeline and an artifact name, and shall import the pipeline artifacts of that pipeline's runs for the checked-out commit whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall accept either a personal access token or a Microsoft Entra access token in the named environment variable.
+feature_id: FEAT-039
+id: REQ-093
+last_event_id: EVT-20261220-0123
+revision: 5

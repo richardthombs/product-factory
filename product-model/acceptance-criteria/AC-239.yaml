@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-239
+last_event_id: EVT-20261220-0125
+requirement_id: REQ-093
+revision: 2
+tests:
+  - TEST-268
+text: Given a personal access token, or a Microsoft Entra access token such as one from az account get-access-token, in the named environment variable, when fetch-test-results runs, then it authenticates with that token.

@@ -1,0 +1,17 @@
+id: EVT-20261220-0149
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:16:09.115Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-183
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-183
+  text: Given init has been run, when the pre-push hook and any pipeline it wrote
+    are inspected, then each runs product-factory check rather than its own list
+    of checks.

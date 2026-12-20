@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-204
-description: Run init in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.
+description: Run init with --ci github-actions in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.
 id: TEST-233
-last_event_id: EVT-20261219-0680
-revision: 1
+last_event_id: EVT-20261220-0155
+revision: 2

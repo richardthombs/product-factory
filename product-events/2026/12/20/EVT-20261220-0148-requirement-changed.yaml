@@ -1,0 +1,18 @@
+id: EVT-20261220-0148
+type: RequirementChanged
+occurred_at: 2026-12-20T11:16:06.636Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-074
+        expected_revision: 4
+payload:
+  requirement_id: REQ-074
+  description: The system shall provide product-factory check, which validates the
+    product events, rebuilds the product model, checks that the committed model
+    is up to date and reconciles against a given base branch; the pre-push hook
+    and any pipeline that init writes run it.

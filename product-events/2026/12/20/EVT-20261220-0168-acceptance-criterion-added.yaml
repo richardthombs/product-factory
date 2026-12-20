@@ -1,0 +1,19 @@
+id: EVT-20261220-0168
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T11:16:44.577Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-095
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-250
+  requirement_id: REQ-095
+  text: Given the settings for the source cannot be worked out, for example
+    because the origin remote is not hosted by the chosen CI system, when init
+    runs, then it still writes the pipeline, adds no source, and explains which
+    settings to add.

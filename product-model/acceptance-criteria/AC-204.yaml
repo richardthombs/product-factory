@@ -2,9 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-204
-last_event_id: EVT-20261219-0680
+last_event_id: EVT-20261220-0156
 requirement_id: REQ-082
-revision: 2
+revision: 4
 tests:
   - TEST-233
-text: Given expected platforms linux, windows and macos, when init writes the workflow, then it runs the tests on Ubuntu, Windows and macOS runners.
+  - TEST-277
+text: Given expected platforms linux, windows and macos and a chosen CI system, when init writes its pipeline, then the pipeline runs the tests on Linux, Windows and macOS agents.

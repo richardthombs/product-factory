@@ -1,0 +1,17 @@
+id: EVT-20261220-0144
+type: TestChanged
+occurred_at: 2026-12-20T11:15:55.986Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-174
+        expected_revision: 1
+payload:
+  test_id: TEST-174
+  description: Run init with --ci github-actions in a repository that already has
+    a workflow file with the name init would use; the file is unchanged and
+    init's output explains how to add the checks.

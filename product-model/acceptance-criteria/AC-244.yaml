@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-244
+last_event_id: EVT-20261220-0135
+requirement_id: REQ-094
+revision: 2
+tests:
+  - TEST-273
+text: Given an azure-pipelines source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting Azure DevOps.

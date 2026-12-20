@@ -1,0 +1,18 @@
+id: EVT-20261220-0188
+type: TestCreated
+occurred_at: 2026-12-20T11:17:20.211Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-256
+        expected_revision: 1
+payload:
+  test_id: TEST-292
+  acceptance_criterion_id: AC-256
+  description: Run init without --interactive with standard input left open and
+    never written to; it completes without printing a question or waiting for
+    input.

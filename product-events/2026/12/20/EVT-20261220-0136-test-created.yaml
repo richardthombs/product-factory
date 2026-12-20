@@ -1,0 +1,19 @@
+id: EVT-20261220-0136
+type: TestCreated
+occurred_at: 2026-12-20T11:15:33.890Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-245
+        expected_revision: 1
+payload:
+  test_id: TEST-274
+  acceptance_criterion_id: AC-245
+  description: Run fetch-test-results against a fake Azure DevOps API with a
+    distinctive token, including a failing request; the token appears in no
+    output and in no file under the repository, and is sent only in the
+    Authorization header.

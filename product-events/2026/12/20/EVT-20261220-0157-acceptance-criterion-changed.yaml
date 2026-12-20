@@ -1,0 +1,16 @@
+id: EVT-20261220-0157
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T11:16:29.610Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-205
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-205
+  text: Given no expected platforms and a chosen CI system, when init writes its
+    pipeline, then the pipeline runs the tests on a Linux agent only.

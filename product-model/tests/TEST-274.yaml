@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-245
+description: Run fetch-test-results against a fake Azure DevOps API with a distinctive token, including a failing request; the token appears in no output and in no file under the repository, and is sent only in the Authorization header.
+id: TEST-274
+last_event_id: EVT-20261220-0136
+revision: 1

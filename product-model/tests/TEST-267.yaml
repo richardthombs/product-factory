@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-238
+description: Against a fake Azure DevOps API with two pipelines in the project, runs of the named pipeline for the current commit and for another commit, and artifacts test-events-Linux and coverage, run fetch-test-results; only the run files in test-events-Linux from the named pipeline's run for the current commit are imported.
+id: TEST-267
+last_event_id: EVT-20261220-0124
+revision: 1

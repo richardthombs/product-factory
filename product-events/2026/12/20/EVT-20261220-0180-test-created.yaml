@@ -1,0 +1,18 @@
+id: EVT-20261220-0180
+type: TestCreated
+occurred_at: 2026-12-20T11:17:07.542Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-253
+        expected_revision: 1
+payload:
+  test_id: TEST-288
+  acceptance_criterion_id: AC-253
+  description: Run init with --ci jenkins, and in another repository with
+    --platform "Windows XP"; each exits non-zero naming the value and the
+    allowed values, and nothing in the repository changes.

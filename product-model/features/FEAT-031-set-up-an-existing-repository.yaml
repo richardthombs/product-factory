@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-005
-description: "Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, checks and a pinned version."
+description: "Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive."
 id: FEAT-031
-last_event_id: EVT-20261219-0645
+last_event_id: EVT-20261220-0181
 name: Set up an existing repository
 requirement_ids:
   - REQ-064
@@ -13,6 +13,8 @@ requirement_ids:
   - REQ-067
   - REQ-074
   - REQ-082
-revision: 8
+  - REQ-095
+  - REQ-096
+revision: 11
 status: defining
 status_reason: Specified for packaging Product Factory; not yet reviewed.

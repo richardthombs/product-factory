@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-236
+description: Against a fake GitHub API offering one run with artifacts test-events-Linux, test-events-Windows and coverage, run fetch-test-results with artifact name test-events; the run files from both test-events artifacts are imported and the coverage artifact is never requested.
+id: TEST-265
+last_event_id: EVT-20261220-0110
+revision: 1

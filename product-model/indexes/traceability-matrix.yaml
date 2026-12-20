@@ -1112,25 +1112,6 @@ capabilities:
             description: A folder source shall import every test run file in the folder named by its path.
             requirement_id: REQ-084
           - acceptance_criteria:
-              - acceptance_criterion_id: AC-213
-                tests:
-                  - TEST-242
-                text: Given workflow runs for the current commit that have the named artifact, when fetch-test-results runs, then the test run files in each such artifact are imported.
-              - acceptance_criterion_id: AC-214
-                tests:
-                  - TEST-243
-                text: Given workflow runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.
-              - acceptance_criterion_id: AC-215
-                tests:
-                  - TEST-244
-                text: Given the named environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable.
-              - acceptance_criterion_id: AC-216
-                tests:
-                  - TEST-245
-                text: Given a token in the named environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
-            description: A github-actions source shall download the named artifact from runs of the named workflow in the named repository for the current commit, authenticating with the token held in the environment variable that the configuration names.
-            requirement_id: REQ-085
-          - acceptance_criteria:
               - acceptance_criterion_id: AC-217
                 tests:
                   - TEST-246
@@ -1143,6 +1124,83 @@ capabilities:
             requirement_id: REQ-086
         status: implemented
         status_reason: Implemented and tested on Windows; CI tests it on Linux, Windows and macOS.
+      - feature_id: FEAT-038
+        feature_name: Import test results from GitHub Actions
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-213
+                tests:
+                  - TEST-242
+                text: Given a github-actions source whose workflow has runs for the current commit that kept test results under the configured artifact name, when fetch-test-results runs, then the test run files in each of those artifacts are imported.
+              - acceptance_criterion_id: AC-214
+                tests:
+                  - TEST-243
+                text: Given a github-actions source whose workflow has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.
+              - acceptance_criterion_id: AC-215
+                tests:
+                  - TEST-244
+                text: Given a github-actions source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting GitHub.
+              - acceptance_criterion_id: AC-216
+                tests:
+                  - TEST-245
+                text: Given a github-actions source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
+            description: "A github-actions source shall follow the rules every CI source follows: it imports only the results kept by workflow runs for the checked-out commit, reads its token only from the environment variable the configuration names, and never shows or stores that token."
+            requirement_id: REQ-085
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-236
+                tests:
+                  - TEST-265
+                text: Given a workflow run with artifacts named test-events-Linux, test-events-Windows and coverage, and a github-actions source whose artifact name is test-events, when fetch-test-results runs, then the run files in the two test-events artifacts are imported and the coverage artifact is not downloaded.
+              - acceptance_criterion_id: AC-237
+                tests:
+                  - TEST-266
+                text: Given a github-actions source that names another API address, when fetch-test-results runs, then every request goes to that address.
+            description: A github-actions source shall name a GitHub repository, a workflow file and an artifact name, and shall import the artifacts of that workflow's runs whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall use GitHub's public API unless the configuration names another API address, such as a GitHub Enterprise Server.
+            requirement_id: REQ-092
+        status: active
+      - feature_id: FEAT-039
+        feature_name: Import test results from Azure Pipelines
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-238
+                tests:
+                  - TEST-267
+                text: Given an azure-pipelines source, when fetch-test-results runs, then it imports run files only from runs of the named pipeline in the named project for the current commit, and only from artifacts matching the artifact name.
+              - acceptance_criterion_id: AC-239
+                tests:
+                  - TEST-268
+                text: Given a personal access token, or a Microsoft Entra access token such as one from az account get-access-token, in the named environment variable, when fetch-test-results runs, then it authenticates with that token.
+              - acceptance_criterion_id: AC-240
+                tests:
+                  - TEST-269
+                text: Given an azure-pipelines source whose organisation URL names an Azure DevOps Server collection rather than dev.azure.com, when fetch-test-results runs, then every request goes to that server.
+              - acceptance_criterion_id: AC-241
+                tests:
+                  - TEST-270
+                text: Given an azure-pipelines source missing its organisation URL, project, pipeline, artifact or token variable, when the configuration is loaded, then it is rejected with a message naming the file and the setting.
+            description: An azure-pipelines source shall name an Azure DevOps organisation URL, a project, a pipeline and an artifact name, and shall import the pipeline artifacts of that pipeline's runs for the checked-out commit whose names are the artifact name, or the artifact name followed by a hyphen and a suffix such as the platform. It shall accept either a personal access token or a Microsoft Entra access token in the named environment variable.
+            requirement_id: REQ-093
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-242
+                tests:
+                  - TEST-271
+                text: Given an azure-pipelines source whose pipeline has runs for the current commit that kept test results under the configured artifact name, when fetch-test-results runs, then the test run files in each of those artifacts are imported.
+              - acceptance_criterion_id: AC-243
+                tests:
+                  - TEST-272
+                text: Given an azure-pipelines source whose pipeline has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit.
+              - acceptance_criterion_id: AC-244
+                tests:
+                  - TEST-273
+                text: Given an azure-pipelines source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting Azure DevOps.
+              - acceptance_criterion_id: AC-245
+                tests:
+                  - TEST-274
+                text: Given an azure-pipelines source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes.
+            description: "An azure-pipelines source shall follow the rules every CI source follows: it imports only results kept by runs for the checked-out commit, reads its token only from the environment variable the configuration names, and never shows or stores that token."
+            requirement_id: REQ-094
+        status: defining
+        status_reason: Specified so the design is kept; implementation is deferred.
   - capability_id: CAP-005
     capability_name: Use Product Factory in other repositories
     features:
@@ -1287,13 +1345,15 @@ capabilities:
               - acceptance_criterion_id: AC-167
                 tests:
                   - TEST-172
-                text: Given init has been run, when a pull request is opened, then the GitHub Actions workflow runs the same checks.
+                  - TEST-275
+                text: Given init was run with a CI system chosen, when a pull request is opened, then the pipeline that init wrote runs the same checks.
               - acceptance_criterion_id: AC-168
                 tests:
                   - TEST-173
                   - TEST-174
-                text: Given an existing pre-push hook or workflow file of the same name, when init is run, then it is not overwritten and init explains how to add the checks to it.
-            description: The system shall install a pre-push Git hook and a GitHub Actions workflow that validate the product events, rebuild the product model, check it is up to date and reconcile against the target branch.
+                  - TEST-276
+                text: Given an existing pre-push hook, or an existing pipeline file with the name init would use for the chosen CI system, when init is run, then it is not overwritten and init explains how to add the checks to it.
+            description: The system shall install a pre-push Git hook that validates the product events, rebuilds the product model, checks it is up to date and reconciles against the target branch, and, only when a CI system is chosen, a pipeline for that CI system that runs the same checks on pull requests.
             requirement_id: REQ-066
           - acceptance_criteria:
               - acceptance_criterion_id: AC-169
@@ -1303,7 +1363,7 @@ capabilities:
               - acceptance_criterion_id: AC-170
                 tests:
                   - TEST-176
-                text: Given a repository without a package.json, when init is run, then the hook and workflow it installs run the package at the exact version that installed them.
+                text: Given a repository without a package.json, when init is run, then the hook, and any pipeline it writes, run the package at the exact version that installed them.
             description: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
             requirement_id: REQ-067
           - acceptance_criteria:
@@ -1318,24 +1378,79 @@ capabilities:
               - acceptance_criterion_id: AC-183
                 tests:
                   - TEST-194
-                text: Given init has been run, when the pre-push hook and workflow it installed are inspected, then both run product-factory check rather than their own list of checks.
-            description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and the workflow that init installs both run it.
+                text: Given init has been run, when the pre-push hook and any pipeline it wrote are inspected, then each runs product-factory check rather than its own list of checks.
+            description: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and any pipeline that init writes run it.
             requirement_id: REQ-074
           - acceptance_criteria:
               - acceptance_criterion_id: AC-204
                 tests:
                   - TEST-233
-                text: Given expected platforms linux, windows and macos, when init writes the workflow, then it runs the tests on Ubuntu, Windows and macOS runners.
+                  - TEST-277
+                text: Given expected platforms linux, windows and macos and a chosen CI system, when init writes its pipeline, then the pipeline runs the tests on Linux, Windows and macOS agents.
               - acceptance_criterion_id: AC-205
                 tests:
                   - TEST-234
-                text: Given no expected platforms, when init writes the workflow, then it runs the tests on Ubuntu only.
+                  - TEST-278
+                text: Given no expected platforms and a chosen CI system, when init writes its pipeline, then the pipeline runs the tests on a Linux agent only.
               - acceptance_criterion_id: AC-206
                 tests:
                   - TEST-235
-                text: Given the workflow that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that a github-actions test result source configured by init finds it.
-            description: The GitHub Actions workflow that init installs shall run the tests on each expected platform in the configuration file, or on Linux alone if none are listed, and keep each platform's test results as an artifact.
+                  - TEST-279
+                text: Given the pipeline that init writes, when it runs, then each platform's test-events folder is kept as an artifact named so that the test result source init adds finds it.
+            description: The pipeline that init writes for the chosen CI system shall run the tests on each expected platform in the configuration file, or on a Linux agent alone if none are listed, and keep each platform's test results as an artifact that the test result source init adds will find.
             requirement_id: REQ-082
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-246
+                tests:
+                  - TEST-280
+                text: Given init is run without --ci, when it finishes, then it has written no pipeline file and the configuration lists no test result sources.
+              - acceptance_criterion_id: AC-247
+                tests:
+                  - TEST-281
+                  - TEST-282
+                text: Given init is run with --ci github-actions or --ci azure-pipelines, when it finishes, then it has written that CI system's pipeline and added to the configuration file a test result source of the same type whose settings find the results that pipeline keeps, taking the repository's location from its origin remote.
+              - acceptance_criterion_id: AC-248
+                tests:
+                  - TEST-283
+                text: Given init is run with a CI system and --no-test-results-source, when it finishes, then the pipeline is written and no test result source is added.
+              - acceptance_criterion_id: AC-249
+                tests:
+                  - TEST-284
+                text: Given a repository where init was run without a CI system, when init is run again with one, then the pipeline and source are added and nothing else changes; and when it is run again with the same choice, nothing is added twice.
+              - acceptance_criterion_id: AC-250
+                tests:
+                  - TEST-285
+                text: Given the settings for the source cannot be worked out, for example because the origin remote is not hosted by the chosen CI system, when init runs, then it still writes the pipeline, adds no source, and explains which settings to add.
+              - acceptance_criterion_id: AC-251
+                tests:
+                  - TEST-286
+                text: Given an existing pipeline file with the name init would use, when init is run with that CI system, then the file is unchanged, the source is still added, and init explains how to make the pipeline keep the results the source looks for.
+              - acceptance_criterion_id: AC-252
+                tests:
+                  - TEST-287
+                text: Given init is run with --platform linux --platform windows, when it finishes, then the configuration file expects linux and windows, in that order; and given no --platform, then it declares no expected platforms.
+              - acceptance_criterion_id: AC-253
+                tests:
+                  - TEST-288
+                text: Given an unknown CI system or an invalid platform name, when init runs, then it stops, names the problem and the allowed values, and changes nothing.
+            description: init shall accept optional choices of the platforms the repository expects test results from and of a CI system, either github-actions or azure-pipelines. Without a CI system it writes no pipeline and configures no test result source. With one, it writes that CI system's pipeline and adds a matching test result source to the configuration file, unless asked not to add the source.
+            requirement_id: REQ-095
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-254
+                tests:
+                  - TEST-289
+                  - TEST-290
+                text: Given --interactive in a repository without product events, when init runs, then it asks for the product's name and description, the expected platforms, the CI system, with none as the default, and, if a CI system is chosen, whether to fetch its test results, with yes as the default; and the answers have the same effect as the equivalent options.
+              - acceptance_criterion_id: AC-255
+                tests:
+                  - TEST-291
+                text: Given --interactive together with options, when init runs, then it does not ask about the choices the options already made.
+              - acceptance_criterion_id: AC-256
+                tests:
+                  - TEST-292
+                text: Given init without --interactive, when it runs, then it asks nothing and does not wait for input.
+            description: With --interactive, init shall ask about each choice that was not given as an option, offering the same choices with the same defaults; without --interactive, init shall ask nothing and never wait for input.
+            requirement_id: REQ-096
         status: defining
         status_reason: Specified for packaging Product Factory; not yet reviewed.
       - feature_id: FEAT-032
@@ -1383,7 +1498,7 @@ capabilities:
               - acceptance_criterion_id: AC-176
                 tests:
                   - TEST-186
-                text: Given a file that init writes into a repository, when it is inspected, then it states that it is licensed MIT-0.
+                text: Given a file or block that init writes into a repository, other than the configuration file, when it is inspected, then it states that it is licensed MIT-0.
             description: The tool shall be licensed GPL-3.0-or-later, the vitest reporter LGPL-3.0-or-later, and the files init generates and the JSON Schemas the package publishes MIT-0, each stated in the package and in the files it covers.
             requirement_id: REQ-071
           - acceptance_criteria:
@@ -1448,7 +1563,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 957
-  last_event_id: EVT-20261220-0104
-  last_occurred_at: 2026-12-20T11:07:10.092Z
-  test_count: 264
+  event_count: 1041
+  last_event_id: EVT-20261220-0188
+  last_occurred_at: 2026-12-20T11:17:20.211Z
+  test_count: 292

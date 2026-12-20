@@ -49,6 +49,8 @@ capabilities:
       - FEAT-035
       - FEAT-036
       - FEAT-037
+      - FEAT-038
+      - FEAT-039
     status: partially_delivered
     status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
   - capability_id: CAP-005

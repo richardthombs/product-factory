@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-254
+last_event_id: EVT-20261220-0186
+requirement_id: REQ-096
+revision: 3
+tests:
+  - TEST-289
+  - TEST-290
+text: Given --interactive in a repository without product events, when init runs, then it asks for the product's name and description, the expected platforms, the CI system, with none as the default, and, if a CI system is chosen, whether to fetch its test results, with yes as the default; and the answers have the same effect as the equivalent options.
