@@ -30,7 +30,7 @@ async function tempRepository(config: unknown): Promise<string> {
 /** A temporary Git repository with one commit, so it has a current commit. */
 async function gitRepository(config: unknown): Promise<{ root: string; commit: string }> {
   const root = await tempRepository(config);
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "-q");
   git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-q", "--allow-empty", "-m", "Initial");
   return { root, commit: git("rev-parse", "HEAD") };

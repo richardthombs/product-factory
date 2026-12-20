@@ -26,7 +26,7 @@ describe("events on a Git branch", () => {
     const common = { eventsRoot: path.join(repository, "product-events"), modelRoot: path.join(repository, "product-model") };
     await createProduct({ ...common, name: "P", description: "Product.", occurredAt: "2026-06-01T09:00:00.000Z" });
     await createCapability({ ...common, name: "C", description: "Capability.", occurredAt: "2026-06-01T09:01:00.000Z" });
-    const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: repository, encoding: "utf8" });
+    const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: repository, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     git("init", "--quiet", "--initial-branch=main");
     git("add", "product-events");
     git("commit", "--quiet", "-m", "model");
@@ -45,7 +45,7 @@ describe("events on a Git branch", () => {
       const root = await mkdtemp(path.join(os.tmpdir(), prefix));
       tempDirs.push(root);
       const git = (...args: string[]) =>
-        execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.autocrlf=false", ...args], { cwd: root, encoding: "utf8" });
+        execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.autocrlf=false", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
       git("init", "--quiet", "--initial-branch=main");
       const relativeFile = (sequence: number) =>
         `product-events/2026/06/01/EVT-20260601-${String(sequence).padStart(4, "0")}-${sequence === 1 ? "product-created" : "capability-added"}.yaml`;

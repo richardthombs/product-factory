@@ -53,7 +53,7 @@ async function twoFeatureStore(prefix: string) {
   });
   await createTest({ ...common, acceptanceCriterionId: "AC-001", description: "Run the first thing.", occurredAt: "2026-06-01T09:04:00.000Z" });
   const git = (...args: string[]) =>
-    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root, encoding: "utf8" });
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   return { root, ...common, git };
 }
 
