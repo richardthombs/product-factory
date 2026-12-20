@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 39
-- Requirements: 100
-- Acceptance Criteria: 271
-- Tests: 307
-- Projected from events: 1078
-- Last event: EVT-20261220-0225 @ 2026-12-20T11:51:57.904Z
+- Requirements: 101
+- Acceptance Criteria: 273
+- Tests: 309
+- Projected from events: 1084
+- Last event: EVT-20261220-0231 @ 2026-12-20T13:34:11.432Z
 
 # Capabilities
 
@@ -376,10 +376,10 @@ Requirements:
     - **AC-049**: Given two subscribers connected to the notification hub, when a publisher sends a notification, then both subscribers receive it. `TEST-208`.
     - **AC-050**: Given a notification hub already listening on a repository's channel, when a second hub attempts to start for the same repository, then it reports that the channel is in use and the running hub is unaffected. `TEST-209`.
 
-### FEAT-018 — Live-update the review UI (implemented)
+### FEAT-018 — Live-update the review UI (in_delivery)
 
 Updates the review UI when product events are appended, without a page reload.
-Status reason: The review server re-projects on every notification and pushes the result to open pages; the page keeps the last valid projection when events are invalid and can be refreshed by hand.
+Status reason: Rebuilding the projection is to keep the two-second live-update promise on realistically sized repositories.
 
 
 Requirements:
@@ -394,6 +394,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-190**: Given the review UI is open, when a test run using the product test reporter finishes, then the UI shows the run's results within two seconds without a page reload. `TEST-217`.
     - **AC-191**: Given no notification hub is listening on the repository's channel, when a test run using the product test reporter finishes, then the run is unaffected and the reporter waits no more than 200 milliseconds for the channel. `TEST-218`.
+
+- **REQ-101**: The review server shall keep the two-second live-update promise on a realistically sized repository: rebuilding the projection after a command shall not depend on how many events have not changed, or on how many commits produced test results.
+  - Acceptance criteria:
+    - **AC-272**: Given a repository with 2,000 product events and test results from runs on 25 commits, when a command appends an event, then the review UI shows the updated projection within two seconds. `TEST-308`.
+    - **AC-273**: Given test results from runs on 1 commit or on 25 commits, when the projection is rebuilt, then the same number of Git commands is run. `TEST-309`.
 
 ### FEAT-027 — Show test results in the review UI (implemented)
 

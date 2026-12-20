@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 307
+test_count: 309
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1067,3 +1067,9 @@ tests:
   - acceptance_criterion_id: AC-271
     description: Generate the .gitignore block that init would write and compare it with the block in this repository's .gitignore; the delimiters and the text between them are identical, and entries such as node_modules are outside the block.
     id: TEST-307
+  - acceptance_criterion_id: AC-272
+    description: Build a temporary Git repository with 2,000 events and test result runs on 25 of its commits, start a review server and open its update stream, then append an event with a command; the updated projection arrives within two seconds.
+    id: TEST-308
+  - acceptance_criterion_id: AC-273
+    description: Rebuild the projection for two temporary repositories, one with results from 1 commit and one from 25, counting Git commands; both counts are equal.
+    id: TEST-309

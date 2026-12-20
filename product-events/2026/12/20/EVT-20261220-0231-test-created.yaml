@@ -1,0 +1,18 @@
+id: EVT-20261220-0231
+type: TestCreated
+occurred_at: 2026-12-20T13:34:11.432Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-273
+        expected_revision: 1
+payload:
+  test_id: TEST-309
+  acceptance_criterion_id: AC-273
+  description: Rebuild the projection for two temporary repositories, one with
+    results from 1 commit and one from 25, counting Git commands; both counts
+    are equal.

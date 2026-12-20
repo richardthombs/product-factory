@@ -1,0 +1,19 @@
+id: EVT-20261220-0230
+type: TestCreated
+occurred_at: 2026-12-20T13:34:08.260Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-272
+        expected_revision: 1
+payload:
+  test_id: TEST-308
+  acceptance_criterion_id: AC-272
+  description: Build a temporary Git repository with 2,000 events and test result
+    runs on 25 of its commits, start a review server and open its update stream,
+    then append an event with a command; the updated projection arrives within
+    two seconds.

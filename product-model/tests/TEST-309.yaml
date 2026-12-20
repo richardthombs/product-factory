@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-273
+description: Rebuild the projection for two temporary repositories, one with results from 1 commit and one from 25, counting Git commands; both counts are equal.
+id: TEST-309
+last_event_id: EVT-20261220-0231
+revision: 1

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-272
+  - AC-273
+description: "The review server shall keep the two-second live-update promise on a realistically sized repository: rebuilding the projection after a command shall not depend on how many events have not changed, or on how many commits produced test results."
+feature_id: FEAT-018
+id: REQ-101
+last_event_id: EVT-20261220-0229
+revision: 3

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-273
+last_event_id: EVT-20261220-0231
+requirement_id: REQ-101
+revision: 2
+tests:
+  - TEST-309
+text: Given test results from runs on 1 commit or on 25 commits, when the projection is rebuilt, then the same number of Git commands is run.

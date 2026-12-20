@@ -1,0 +1,17 @@
+id: EVT-20261220-0229
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T13:34:05.227Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-101
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-273
+  requirement_id: REQ-101
+  text: Given test results from runs on 1 commit or on 25 commits, when the
+    projection is rebuilt, then the same number of Git commands is run.

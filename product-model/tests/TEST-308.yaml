@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-272
+description: Build a temporary Git repository with 2,000 events and test result runs on 25 of its commits, start a review server and open its update stream, then append an event with a command; the updated projection arrives within two seconds.
+id: TEST-308
+last_event_id: EVT-20261220-0230
+revision: 1
