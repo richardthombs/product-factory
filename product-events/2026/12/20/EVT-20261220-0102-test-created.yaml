@@ -1,0 +1,18 @@
+id: EVT-20261220-0102
+type: TestCreated
+occurred_at: 2026-12-20T10:56:20.641Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-234
+        expected_revision: 1
+payload:
+  test_id: TEST-263
+  acceptance_criterion_id: AC-234
+  description: Create a branch that moves a requirement, then change that
+    requirement on the base branch; reconcile-events reports a conflict for the
+    move.

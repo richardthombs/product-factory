@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-234
+last_event_id: EVT-20261220-0102
+requirement_id: REQ-091
+revision: 2
+tests:
+  - TEST-263
+text: Given a branch that moves a requirement while the base branch has since changed that requirement or either feature, when reconcile-events runs, then it reports a conflict.

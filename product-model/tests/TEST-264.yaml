@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-235
+description: Record a passing result for the test scenario of a requirement, move the requirement to another feature, and derive results; the test counts towards the target feature and not the original one.
+id: TEST-264
+last_event_id: EVT-20261220-0103
+revision: 1

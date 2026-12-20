@@ -1,0 +1,18 @@
+id: EVT-20261220-0095
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:56:07.282Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-091
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-233
+  requirement_id: REQ-091
+  text: Given a branch that moves a requirement, when branch-delta reports it and
+    the review UI shows the changelog, then the change is described as the
+    requirement moving from one feature to the other.

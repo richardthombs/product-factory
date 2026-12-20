@@ -1,0 +1,18 @@
+id: EVT-20261220-0101
+type: TestCreated
+occurred_at: 2026-12-20T10:56:17.744Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-233
+        expected_revision: 1
+payload:
+  test_id: TEST-262
+  acceptance_criterion_id: AC-233
+  description: On a temporary branch that moves a requirement, run branch-delta
+    and build the review UI changelog; both describe the requirement as moved
+    from the original feature to the target feature.

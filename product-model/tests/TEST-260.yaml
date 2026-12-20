@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-231
+description: Run move-requirement with a requirement that does not exist, with a feature that does not exist, and with the feature the requirement is already in; each fails naming the problem and writes no event.
+id: TEST-260
+last_event_id: EVT-20261220-0099
+revision: 1

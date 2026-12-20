@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-233
+last_event_id: EVT-20261220-0101
+requirement_id: REQ-091
+revision: 2
+tests:
+  - TEST-262
+text: Given a branch that moves a requirement, when branch-delta reports it and the review UI shows the changelog, then the change is described as the requirement moving from one feature to the other.

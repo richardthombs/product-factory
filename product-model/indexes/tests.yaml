@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 258
+test_count: 264
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -920,3 +920,21 @@ tests:
   - acceptance_criterion_id: AC-229
     description: On a feature branch, commit a change to one accepted event file and delete another without committing; branch-delta and reconcile-events each exit with an error naming both files and saying accepted events must not be changed.
     id: TEST-258
+  - acceptance_criterion_id: AC-230
+    description: Run move-requirement on a temporary store to move a requirement with two acceptance criteria and a test scenario to another feature; one RequirementMovedToFeature event is written, the projected requirement, its criteria and its test keep their ids and sit under the target feature, and the original feature no longer lists the requirement.
+    id: TEST-259
+  - acceptance_criterion_id: AC-231
+    description: Run move-requirement with a requirement that does not exist, with a feature that does not exist, and with the feature the requirement is already in; each fails naming the problem and writes no event.
+    id: TEST-260
+  - acceptance_criterion_id: AC-232
+    description: Validate event streams containing a RequirementMovedToFeature event for a missing requirement, for a missing feature, and for the feature the requirement is already in; each is rejected with an error naming the event file.
+    id: TEST-261
+  - acceptance_criterion_id: AC-233
+    description: On a temporary branch that moves a requirement, run branch-delta and build the review UI changelog; both describe the requirement as moved from the original feature to the target feature.
+    id: TEST-262
+  - acceptance_criterion_id: AC-234
+    description: Create a branch that moves a requirement, then change that requirement on the base branch; reconcile-events reports a conflict for the move.
+    id: TEST-263
+  - acceptance_criterion_id: AC-235
+    description: Record a passing result for the test scenario of a requirement, move the requirement to another feature, and derive results; the test counts towards the target feature and not the original one.
+    id: TEST-264

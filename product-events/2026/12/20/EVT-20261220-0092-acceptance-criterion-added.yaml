@@ -1,0 +1,20 @@
+id: EVT-20261220-0092
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:56:07.282Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-091
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-230
+  requirement_id: REQ-091
+  text: Given an existing requirement and a different existing feature, when
+    move-requirement is run, then one RequirementMovedToFeature event is written
+    and the projected model shows the requirement, with its acceptance criteria
+    and test scenarios, under the target feature and no longer under the
+    original feature.

@@ -1,0 +1,18 @@
+id: EVT-20261220-0093
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:56:07.282Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-091
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-231
+  requirement_id: REQ-091
+  text: Given a requirement or feature that does not exist, or the feature the
+    requirement is already in, when move-requirement runs, then it fails, names
+    the problem and writes no event.

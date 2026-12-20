@@ -54,8 +54,8 @@ features:
     status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-001
     feature_id: FEAT-010
-    status: implemented
-    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+    status: in_delivery
+    status_reason: Adding move-requirement, so requirements can be moved between features.
   - capability_id: CAP-001
     feature_id: FEAT-011
     status: implemented

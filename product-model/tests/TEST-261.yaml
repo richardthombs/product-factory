@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-232
+description: Validate event streams containing a RequirementMovedToFeature event for a missing requirement, for a missing feature, and for the feature the requirement is already in; each is rejected with an error naming the event file.
+id: TEST-261
+last_event_id: EVT-20261220-0100
+revision: 1

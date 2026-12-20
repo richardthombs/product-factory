@@ -1,0 +1,18 @@
+id: EVT-20261220-0094
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:56:07.282Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-091
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-232
+  requirement_id: REQ-091
+  text: Given an event stream with a RequirementMovedToFeature event naming a
+    missing requirement or feature, or the feature the requirement is already
+    in, when the events are validated, then validation fails naming that event.

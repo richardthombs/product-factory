@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-234
+description: Create a branch that moves a requirement, then change that requirement on the base branch; reconcile-events reports a conflict for the move.
+id: TEST-263
+last_event_id: EVT-20261220-0102
+revision: 1

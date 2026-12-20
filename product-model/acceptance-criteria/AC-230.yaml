@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-230
+last_event_id: EVT-20261220-0098
+requirement_id: REQ-091
+revision: 2
+tests:
+  - TEST-259
+text: Given an existing requirement and a different existing feature, when move-requirement is run, then one RequirementMovedToFeature event is written and the projected model shows the requirement, with its acceptance criteria and test scenarios, under the target feature and no longer under the original feature.

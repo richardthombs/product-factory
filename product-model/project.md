@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 37
-- Requirements: 90
-- Acceptance Criteria: 229
-- Tests: 258
-- Projected from events: 942
-- Last event: EVT-20261220-0089 @ 2026-12-20T10:18:14.963Z
+- Requirements: 91
+- Acceptance Criteria: 235
+- Tests: 264
+- Projected from events: 956
+- Last event: EVT-20261220-0103 @ 2026-12-20T10:56:23.141Z
 
 # Capabilities
 
@@ -85,10 +85,10 @@ Requirements:
     - **AC-012**: Given an existing requirement, when the change-requirement helper is run with a new description, then the system records a RequirementChanged event and projects the updated requirement description. `TEST-013`.
     - **AC-013**: Given an existing acceptance criterion, when the change-acceptance-criterion helper is run with new text, then the system records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text. `TEST-014`.
 
-### FEAT-010 — Reshape feature structure (implemented)
+### FEAT-010 — Reshape feature structure (in_delivery)
 
 Moves and deprecates existing features while preserving append-only product history.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+Status reason: Adding move-requirement, so requirements can be moved between features.
 
 
 Requirements:
@@ -97,6 +97,15 @@ Requirements:
   - Acceptance criteria:
     - **AC-014**: Given an existing feature and a target capability, when the move-feature helper is run, then the system records a FeatureMovedToCapability event and projects the feature under the target capability. `TEST-015`.
     - **AC-015**: Given an existing feature, when the deprecate-feature helper is run with a reason, then the system records a FeatureDeprecated event and projects the feature as deprecated with its deprecation reason. `TEST-016`.
+
+- **REQ-091**: The system shall provide move-requirement, which moves an existing requirement, together with its acceptance criteria and their test scenarios, to another existing feature by writing a RequirementMovedToFeature event, keeping every id unchanged.
+  - Acceptance criteria:
+    - **AC-230**: Given an existing requirement and a different existing feature, when move-requirement is run, then one RequirementMovedToFeature event is written and the projected model shows the requirement, with its acceptance criteria and test scenarios, under the target feature and no longer under the original feature. `TEST-259`.
+    - **AC-231**: Given a requirement or feature that does not exist, or the feature the requirement is already in, when move-requirement runs, then it fails, names the problem and writes no event. `TEST-260`.
+    - **AC-232**: Given an event stream with a RequirementMovedToFeature event naming a missing requirement or feature, or the feature the requirement is already in, when the events are validated, then validation fails naming that event. `TEST-261`.
+    - **AC-233**: Given a branch that moves a requirement, when branch-delta reports it and the review UI shows the changelog, then the change is described as the requirement moving from one feature to the other. `TEST-262`.
+    - **AC-234**: Given a branch that moves a requirement while the base branch has since changed that requirement or either feature, when reconcile-events runs, then it reports a conflict. `TEST-263`.
+    - **AC-235**: Given test results for the scenarios of a moved requirement, when results are derived, then they count towards the target feature and no longer towards the original feature. `TEST-264`.
 
 ### FEAT-011 — Track capability and feature readiness (implemented)
 

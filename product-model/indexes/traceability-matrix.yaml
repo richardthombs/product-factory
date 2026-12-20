@@ -91,8 +91,35 @@ capabilities:
                 text: Given an existing feature, when the deprecate-feature helper is run with a reason, then the system records a FeatureDeprecated event and projects the feature as deprecated with its deprecation reason.
             description: The system shall support moving an existing feature to another capability and deprecating an existing feature without deleting its history.
             requirement_id: REQ-010
-        status: implemented
-        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-230
+                tests:
+                  - TEST-259
+                text: Given an existing requirement and a different existing feature, when move-requirement is run, then one RequirementMovedToFeature event is written and the projected model shows the requirement, with its acceptance criteria and test scenarios, under the target feature and no longer under the original feature.
+              - acceptance_criterion_id: AC-231
+                tests:
+                  - TEST-260
+                text: Given a requirement or feature that does not exist, or the feature the requirement is already in, when move-requirement runs, then it fails, names the problem and writes no event.
+              - acceptance_criterion_id: AC-232
+                tests:
+                  - TEST-261
+                text: Given an event stream with a RequirementMovedToFeature event naming a missing requirement or feature, or the feature the requirement is already in, when the events are validated, then validation fails naming that event.
+              - acceptance_criterion_id: AC-233
+                tests:
+                  - TEST-262
+                text: Given a branch that moves a requirement, when branch-delta reports it and the review UI shows the changelog, then the change is described as the requirement moving from one feature to the other.
+              - acceptance_criterion_id: AC-234
+                tests:
+                  - TEST-263
+                text: Given a branch that moves a requirement while the base branch has since changed that requirement or either feature, when reconcile-events runs, then it reports a conflict.
+              - acceptance_criterion_id: AC-235
+                tests:
+                  - TEST-264
+                text: Given test results for the scenarios of a moved requirement, when results are derived, then they count towards the target feature and no longer towards the original feature.
+            description: The system shall provide move-requirement, which moves an existing requirement, together with its acceptance criteria and their test scenarios, to another existing feature by writing a RequirementMovedToFeature event, keeping every id unchanged.
+            requirement_id: REQ-091
+        status: in_delivery
+        status_reason: Adding move-requirement, so requirements can be moved between features.
       - feature_id: FEAT-011
         feature_name: Track capability and feature readiness
         requirements:
@@ -1421,7 +1448,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 942
-  last_event_id: EVT-20261220-0089
-  last_occurred_at: 2026-12-20T10:18:14.963Z
-  test_count: 258
+  event_count: 956
+  last_event_id: EVT-20261220-0103
+  last_occurred_at: 2026-12-20T10:56:23.141Z
+  test_count: 264

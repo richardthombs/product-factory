@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-230
+  - AC-231
+  - AC-232
+  - AC-233
+  - AC-234
+  - AC-235
+description: The system shall provide move-requirement, which moves an existing requirement, together with its acceptance criteria and their test scenarios, to another existing feature by writing a RequirementMovedToFeature event, keeping every id unchanged.
+feature_id: FEAT-010
+id: REQ-091
+last_event_id: EVT-20261220-0097
+revision: 7

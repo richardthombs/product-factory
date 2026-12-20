@@ -1,0 +1,18 @@
+id: EVT-20261220-0096
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T10:56:07.282Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-091
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-234
+  requirement_id: REQ-091
+  text: Given a branch that moves a requirement while the base branch has since
+    changed that requirement or either feature, when reconcile-events runs, then
+    it reports a conflict.

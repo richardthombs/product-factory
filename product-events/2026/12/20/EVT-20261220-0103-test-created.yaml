@@ -1,0 +1,18 @@
+id: EVT-20261220-0103
+type: TestCreated
+occurred_at: 2026-12-20T10:56:23.141Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-235
+        expected_revision: 1
+payload:
+  test_id: TEST-264
+  acceptance_criterion_id: AC-235
+  description: Record a passing result for the test scenario of a requirement,
+    move the requirement to another feature, and derive results; the test counts
+    towards the target feature and not the original one.

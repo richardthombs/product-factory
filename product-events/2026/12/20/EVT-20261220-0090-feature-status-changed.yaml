@@ -1,0 +1,16 @@
+id: EVT-20261220-0090
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T10:56:04.691Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-010
+        expected_revision: 3
+payload:
+  feature_id: FEAT-010
+  status: in_delivery
+  reason: Adding move-requirement, so requirements can be moved between features.

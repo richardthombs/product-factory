@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-230
+description: Run move-requirement on a temporary store to move a requirement with two acceptance criteria and a test scenario to another feature; one RequirementMovedToFeature event is written, the projected requirement, its criteria and its test keep their ids and sit under the target feature, and the original feature no longer lists the requirement.
+id: TEST-259
+last_event_id: EVT-20261220-0098
+revision: 1

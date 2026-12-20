@@ -1,0 +1,19 @@
+id: EVT-20261220-0100
+type: TestCreated
+occurred_at: 2026-12-20T10:56:15.387Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-232
+        expected_revision: 1
+payload:
+  test_id: TEST-261
+  acceptance_criterion_id: AC-232
+  description: Validate event streams containing a RequirementMovedToFeature event
+    for a missing requirement, for a missing feature, and for the feature the
+    requirement is already in; each is rejected with an error naming the event
+    file.

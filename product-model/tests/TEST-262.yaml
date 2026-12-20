@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-233
+description: On a temporary branch that moves a requirement, run branch-delta and build the review UI changelog; both describe the requirement as moved from the original feature to the target feature.
+id: TEST-262
+last_event_id: EVT-20261220-0101
+revision: 1
