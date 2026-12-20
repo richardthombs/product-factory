@@ -219,6 +219,29 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       touchEntity(state.entityRevisions, "capability", targetCapability.id, event.id);
       break;
     }
+    case "RequirementMovedToFeature": {
+      const requirement = state.requirements.get(event.payload.requirement_id);
+      if (!requirement) {
+        throw new Error(`Cannot replay RequirementMovedToFeature from ${path}: missing requirement '${event.payload.requirement_id}'`);
+      }
+      const targetFeature = state.features.get(event.payload.feature_id);
+      if (!targetFeature) {
+        throw new Error(`Cannot replay RequirementMovedToFeature from ${path}: missing feature '${event.payload.feature_id}'`);
+      }
+      const currentFeature = state.features.get(requirement.featureId);
+      if (!currentFeature) {
+        throw new Error(`Cannot replay RequirementMovedToFeature from ${path}: missing current feature '${requirement.featureId}'`);
+      }
+
+      // The requirement keeps its id, acceptance criteria and test scenarios; only its feature changes.
+      currentFeature.requirementIds = currentFeature.requirementIds.filter((requirementId) => requirementId !== requirement.id);
+      targetFeature.requirementIds = [...targetFeature.requirementIds, requirement.id].sort();
+      requirement.featureId = targetFeature.id;
+      touchEntity(state.entityRevisions, "requirement", requirement.id, event.id);
+      touchEntity(state.entityRevisions, "feature", currentFeature.id, event.id);
+      touchEntity(state.entityRevisions, "feature", targetFeature.id, event.id);
+      break;
+    }
     case "FeatureDeprecated": {
       const feature = state.features.get(event.payload.feature_id);
       if (!feature) {

@@ -83,6 +83,18 @@ payload:
   new_capability_id: CAP-003
 ```
 
+### RequirementMovedToFeature
+
+Use when a requirement belongs to a different feature, for example when a feature is split in two. The requirement keeps its id, acceptance criteria and test scenarios.
+
+Example payload:
+
+```yaml
+payload:
+  requirement_id: REQ-012
+  feature_id: FEAT-004
+```
+
 ### RequirementChanged
 
 Use when the expected behaviour of an existing requirement changes.
@@ -260,6 +272,7 @@ Examples:
 - `FeatureStatusChanged` updates feature status in YAML and markdown projections
 - `FeatureDeprecated` marks a feature as deprecated instead of silently removing it
 - `FeatureMovedToCapability` updates parent-child relationships and indexes
+- `RequirementMovedToFeature` moves a requirement and everything beneath it to another feature
 
 Projection should never erase history; it should represent current state while preserving the reviewable event history.
 

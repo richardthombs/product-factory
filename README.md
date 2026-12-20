@@ -138,6 +138,7 @@ Run from the repository root. Arguments after `--` are passed to the tool.
 | `npm run change-acceptance-criterion` | Change an acceptance criterion's text |
 | `npm run change-test` | Change a test scenario's description |
 | `npm run move-feature` | Move a feature to a different capability |
+| `npm run move-requirement` | Move a requirement, with its acceptance criteria and test scenarios, to a different feature |
 | `npm run deprecate-feature` | Mark a feature as deprecated, keeping its history |
 | `npm run set-feature-status` | Change a feature's readiness status |
 | `npm run set-capability-status` | Change a capability's readiness status |

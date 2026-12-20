@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 91
 - Acceptance Criteria: 235
 - Tests: 264
-- Projected from events: 956
-- Last event: EVT-20261220-0103 @ 2026-12-20T10:56:23.141Z
+- Projected from events: 957
+- Last event: EVT-20261220-0104 @ 2026-12-20T11:07:10.092Z
 
 # Capabilities
 
@@ -85,10 +85,10 @@ Requirements:
     - **AC-012**: Given an existing requirement, when the change-requirement helper is run with a new description, then the system records a RequirementChanged event and projects the updated requirement description. `TEST-013`.
     - **AC-013**: Given an existing acceptance criterion, when the change-acceptance-criterion helper is run with new text, then the system records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text. `TEST-014`.
 
-### FEAT-010 — Reshape feature structure (in_delivery)
+### FEAT-010 — Reshape feature structure (implemented)
 
 Moves and deprecates existing features while preserving append-only product history.
-Status reason: Adding move-requirement, so requirements can be moved between features.
+Status reason: move-requirement and the RequirementMovedToFeature event are implemented and tested.
 
 
 Requirements:

@@ -34,7 +34,7 @@ describe("rebuildModel", () => {
     const modelRoot = await mkdtemp(path.join(os.tmpdir(), "rebuild-model-invalid-out-"));
     tempDirs.push(store.root, modelRoot);
     const { writeFile } = await import("node:fs/promises");
-    await writeFile(path.join(store.eventsRoot, "2026", "06", "01", "EVT-20260601-0026-broken.yaml"), "id: EVT-20260601-0026\ntype: Nonsense\n", "utf8");
+    await writeFile(path.join(store.eventsRoot, "2026", "06", "01", "EVT-20260601-0027-broken.yaml"), "id: EVT-20260601-0027\ntype: Nonsense\n", "utf8");
 
     await expect(rebuildModel(store.eventsRoot, modelRoot)).rejects.toThrow();
     await expect(readFile(path.join(modelRoot, "product.yaml"), "utf8")).rejects.toThrow();

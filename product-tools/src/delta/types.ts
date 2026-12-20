@@ -35,6 +35,7 @@ export type BranchDeltaSummary = {
   features_status_changed: number;
   requirements_added: number;
   requirements_changed: number;
+  requirements_moved: number;
   acceptance_criteria_added: number;
   acceptance_criteria_changed: number;
   tests_added: number;
@@ -57,6 +58,7 @@ export type BranchDeltaChangedEntities = {
   requirements: {
     added: Array<{ requirement_id: string }>;
     changed: Array<{ requirement_id: string }>;
+    moved: Array<{ requirement_id: string; from_feature_id: string | null; to_feature_id: string }>;
   };
   acceptance_criteria: {
     added: Array<{ acceptance_criterion_id: string }>;

@@ -33,6 +33,7 @@ type ChangedEntitySets = {
   requirements: {
     added: Set<string>;
     changed: Set<string>;
+    moved: Map<string, { from_feature_id: string | null; to_feature_id: string }>;
   };
   acceptance_criteria: {
     added: Set<string>;
@@ -53,6 +54,7 @@ const CHANGE_SUMMARY_ORDER = [
   "feature status transition",
   "add requirements",
   "refine requirements",
+  "move requirements",
   "add acceptance criteria",
   "refine acceptance criteria",
   "add tests",
@@ -153,6 +155,10 @@ export async function deriveWorkPackages(options: DeriveWorkPackagesOptions): Pr
     addRequirementScopeForChangedEntity(ensureFeaturePackage(requireFeatureId(state, requirementId)), requirementId, state, testsByAcceptanceCriterion);
   }
   for (const requirementId of changed.requirements.changed) {
+    addRequirementScopeForChangedEntity(ensureFeaturePackage(requireFeatureId(state, requirementId)), requirementId, state, testsByAcceptanceCriterion);
+  }
+  // A moved requirement is work for the feature it now belongs to.
+  for (const requirementId of changed.requirements.moved.keys()) {
     addRequirementScopeForChangedEntity(ensureFeaturePackage(requireFeatureId(state, requirementId)), requirementId, state, testsByAcceptanceCriterion);
   }
 
@@ -276,6 +282,8 @@ function hasChangeSummaryLabel(label: (typeof CHANGE_SUMMARY_ORDER)[number], dra
       return intersects(draft.requirement_ids, changed.requirements.added);
     case "refine requirements":
       return intersects(draft.requirement_ids, changed.requirements.changed);
+    case "move requirements":
+      return intersectsMap(draft.requirement_ids, changed.requirements.moved);
     case "add acceptance criteria":
       return intersects(draft.acceptance_criterion_ids, changed.acceptance_criteria.added);
     case "refine acceptance criteria":
@@ -299,7 +307,7 @@ function buildTitle(draft: DraftWorkPackage, state: ProductModelState, changeSum
     if (changeSummary.includes("add feature")) {
       return `Implement ${feature.id} ${feature.name}`;
     }
-    if (changeSummary.includes("move feature")) {
+    if (changeSummary.includes("move feature") || changeSummary.includes("move requirements")) {
       return `Reshape ${feature.id} ${feature.name}`;
     }
     if (changeSummary.includes("deprecate feature")) {
@@ -362,6 +370,10 @@ function toChangedEntitySets(delta: Awaited<ReturnType<typeof branchDelta>>): Ch
     requirements: {
       added: new Set(delta.changed_entities.requirements.added.map((item) => item.requirement_id)),
       changed: new Set(delta.changed_entities.requirements.changed.map((item) => item.requirement_id)),
+      moved: new Map(delta.changed_entities.requirements.moved.map((item) => [item.requirement_id, {
+        from_feature_id: item.from_feature_id,
+        to_feature_id: item.to_feature_id,
+      }])),
     },
     acceptance_criteria: {
       added: new Set(delta.changed_entities.acceptance_criteria.added.map((item) => item.acceptance_criterion_id)),

@@ -118,8 +118,8 @@ capabilities:
                 text: Given test results for the scenarios of a moved requirement, when results are derived, then they count towards the target feature and no longer towards the original feature.
             description: The system shall provide move-requirement, which moves an existing requirement, together with its acceptance criteria and their test scenarios, to another existing feature by writing a RequirementMovedToFeature event, keeping every id unchanged.
             requirement_id: REQ-091
-        status: in_delivery
-        status_reason: Adding move-requirement, so requirements can be moved between features.
+        status: implemented
+        status_reason: move-requirement and the RequirementMovedToFeature event are implemented and tested.
       - feature_id: FEAT-011
         feature_name: Track capability and feature readiness
         requirements:
@@ -1448,7 +1448,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 956
-  last_event_id: EVT-20261220-0103
-  last_occurred_at: 2026-12-20T10:56:23.141Z
+  event_count: 957
+  last_event_id: EVT-20261220-0104
+  last_occurred_at: 2026-12-20T11:07:10.092Z
   test_count: 264

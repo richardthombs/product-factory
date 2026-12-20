@@ -174,7 +174,7 @@ describe("buildProjectionViewModel", () => {
       const model = buildProjectionViewModel(replayEvents(validation.events), validation.events);
       expectChangelogsMatchRevisions(model);
       // A spot check against revisions worked out by hand.
-      expect(model.capabilities[0].features[0].revision).toEqual({ revision: 5, lastEventId: "EVT-20260601-0021" });
+      expect(model.capabilities[0].features[0].revision).toEqual({ revision: 6, lastEventId: "EVT-20260601-0026" });
     } finally {
       await rm(store.root, { recursive: true, force: true });
     }

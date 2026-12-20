@@ -195,6 +195,21 @@ What the helper does:
 - writes a `FeatureMovedToCapability` event
 - rebuilds `product-model/`
 
+To move an existing requirement, with its acceptance criteria and test scenarios, to another feature:
+
+```bash
+npm run move-requirement -- \
+  --requirement REQ-001 \
+  --feature FEAT-002
+```
+
+What the helper does:
+
+- verifies the requirement and the target feature exist, and that the requirement is not already in that feature
+- allocates the next `EVT-*` id
+- writes a `RequirementMovedToFeature` event; every id stays the same
+- rebuilds `product-model/`
+
 To deprecate an existing feature:
 
 ```bash
@@ -303,6 +318,7 @@ Implemented event types:
 - `RequirementChanged`
 - `AcceptanceCriterionChanged`
 - `FeatureMovedToCapability`
+- `RequirementMovedToFeature`
 - `FeatureDeprecated`
 - `FeatureStatusChanged`
 - `CapabilityStatusChanged`

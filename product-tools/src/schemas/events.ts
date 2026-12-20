@@ -138,6 +138,13 @@ export const featureMovedToCapabilityPayloadSchema = z
   })
   .strict();
 
+export const requirementMovedToFeaturePayloadSchema = z
+  .object({
+    requirement_id: requirementIdSchema,
+    feature_id: featureIdSchema,
+  })
+  .strict();
+
 export const featureDeprecatedPayloadSchema = z
   .object({
     feature_id: featureIdSchema,
@@ -226,6 +233,7 @@ const baseEventSchema = z
       "RequirementChanged",
       "AcceptanceCriterionChanged",
       "FeatureMovedToCapability",
+      "RequirementMovedToFeature",
       "FeatureDeprecated",
       "FeatureStatusChanged",
       "CapabilityStatusChanged",
@@ -276,6 +284,10 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("FeatureMovedToCapability"),
     payload: featureMovedToCapabilityPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("RequirementMovedToFeature"),
+    payload: requirementMovedToFeaturePayloadSchema,
   }),
   baseEventSchema.extend({
     type: z.literal("FeatureDeprecated"),

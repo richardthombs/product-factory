@@ -85,6 +85,9 @@ function renderFeature(feature: BranchDeltaFeatureContext): string[] {
 function renderRequirement(requirement: BranchDeltaRequirementContext): string[] {
   const notes = normalizeChangeNotes(requirement.change_notes);
   const lines = [`- **${requirement.requirement_id}**${formatInlineNotes(notes.labels)}: ${requirement.description}`];
+  if (notes.details.length > 0) {
+    lines.push(`  - Change details: ${notes.details.join("; ")}`);
+  }
 
   if (requirement.acceptance_criteria.length === 0) {
     lines.push("");
@@ -123,6 +126,12 @@ function normalizeChangeNotes(notes: string[]): { labels: string[]; details: str
 
     if (note.startsWith("moved from ")) {
       labels.push("moved");
+      details.push(note);
+      continue;
+    }
+
+    if (note.startsWith("requirement ") && note.includes(" moved to ")) {
+      labels.push("requirement moved out");
       details.push(note);
       continue;
     }

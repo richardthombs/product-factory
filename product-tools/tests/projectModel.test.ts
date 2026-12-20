@@ -75,7 +75,7 @@ describe("projectModel", () => {
 
     // Revisions count every event that affected an entity.
     const feature = YAML.parse(await readFile(path.join(modelRoot, "features", "FEAT-001-write-plans.yaml"), "utf8"));
-    expect(feature).toMatchObject({ revision: 5, last_event_id: "EVT-20260601-0021", status: "implementation_ready" });
+    expect(feature).toMatchObject({ revision: 6, last_event_id: "EVT-20260601-0026", status: "implementation_ready" });
     const requirement = YAML.parse(await readFile(path.join(modelRoot, "requirements", "REQ-001.yaml"), "utf8"));
     expect(requirement).toMatchObject({ description: SAMPLE.requirement1, revision: 4, last_event_id: "EVT-20260601-0014" });
   });

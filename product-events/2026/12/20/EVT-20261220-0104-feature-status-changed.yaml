@@ -1,0 +1,17 @@
+id: EVT-20261220-0104
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T11:07:10.092Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-010
+        expected_revision: 5
+payload:
+  feature_id: FEAT-010
+  status: implemented
+  reason: move-requirement and the RequirementMovedToFeature event are implemented
+    and tested.

@@ -22,7 +22,7 @@ describe("renderBranchDeltaDocument", () => {
         features_deprecated: 1,
         features_status_changed: 1,
         requirements_added: 0,
-        requirements_changed: 1,
+        requirements_changed: 1, requirements_moved: 0,
         acceptance_criteria_added: 0,
         acceptance_criteria_changed: 1,
         tests_added: 0,
@@ -46,6 +46,7 @@ describe("renderBranchDeltaDocument", () => {
         requirements: {
           added: [],
           changed: [{ requirement_id: "REQ-001" }],
+          moved: [],
         },
         acceptance_criteria: {
           added: [],
@@ -132,7 +133,7 @@ describe("renderBranchDeltaDocument", () => {
         features_deprecated: 0,
         features_status_changed: 0,
         requirements_added: 1,
-        requirements_changed: 0,
+        requirements_changed: 0, requirements_moved: 0,
         acceptance_criteria_added: 1,
         acceptance_criteria_changed: 0,
         tests_added: 0,
@@ -155,7 +156,7 @@ describe("renderBranchDeltaDocument", () => {
         },
         requirements: {
           added: [{ requirement_id: "REQ-001" }],
-          changed: [],
+          changed: [], moved: []
         },
         acceptance_criteria: {
           added: [{ acceptance_criterion_id: "AC-001" }],

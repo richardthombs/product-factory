@@ -13,6 +13,7 @@ import { createRequirement } from "../../src/commands/createRequirement.js";
 import { createTest } from "../../src/commands/createTest.js";
 import { deprecateFeature } from "../../src/commands/deprecateFeature.js";
 import { moveFeature } from "../../src/commands/moveFeature.js";
+import { moveRequirement } from "../../src/commands/moveRequirement.js";
 import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
 import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
 import { projectModel } from "../../src/projection/projectModel.js";
@@ -58,6 +59,7 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  * - EVT-0021 FeatureStatusChanged FEAT-001 implementation_ready; EVT-0022 CapabilityStatusChanged CAP-002 shaping
  * - EVT-0023 TestCreated TEST-001 for AC-001 (scenario); EVT-0024 TestChanged TEST-001
  * - EVT-0025 TestCreated TEST-002 for AC-002 (written before scenarios had descriptions)
+ * - EVT-0026 RequirementMovedToFeature REQ-003, with AC-004, from FEAT-001 to FEAT-002
  *
  * The product model is projected into modelRoot.
  */
@@ -128,6 +130,7 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
     }),
     "utf8",
   );
+  await moveRequirement({ requirementId: "REQ-003", featureId: "FEAT-002", occurredAt: at(17), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -135,12 +138,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 25,
+  eventCount: 26,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 2,
-  lastEventId: "EVT-20260601-0025",
-  lastOccurredAt: at(16),
+  lastEventId: "EVT-20260601-0026",
+  lastOccurredAt: at(17),
 } as const;

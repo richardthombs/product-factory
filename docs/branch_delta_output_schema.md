@@ -183,7 +183,7 @@ Suggested mapping:
 
 - `CapabilityAdded`, `FeatureAdded`, `RequirementAdded`, `AcceptanceCriterionAdded`, `TestCreated` -> `extend` or `verify`
 - `RequirementChanged`, `AcceptanceCriterionChanged` -> `refine`
-- `FeatureMovedToCapability` -> `reshape`
+- `FeatureMovedToCapability`, `RequirementMovedToFeature` -> `reshape`
 - `FeatureDeprecated` -> `deprecate`
 - `FeatureStatusChanged`, `CapabilityStatusChanged` -> `readiness`
 

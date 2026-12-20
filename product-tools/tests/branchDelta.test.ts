@@ -85,6 +85,7 @@ describe("branchDelta", () => {
         features_status_changed: 0,
         requirements_added: 0,
         requirements_changed: 0,
+        requirements_moved: 0,
         acceptance_criteria_added: 0,
         acceptance_criteria_changed: 0,
         tests_added: 0,
@@ -122,6 +123,7 @@ describe("branchDelta", () => {
         requirements: {
           added: [],
           changed: [],
+          moved: [],
         },
         acceptance_criteria: {
           added: [],
@@ -289,6 +291,7 @@ describe("branchDelta", () => {
       features_status_changed: 0,
       requirements_added: 0,
       requirements_changed: 1,
+      requirements_moved: 0,
       acceptance_criteria_added: 0,
       acceptance_criteria_changed: 1,
       tests_added: 0,
@@ -314,6 +317,7 @@ describe("branchDelta", () => {
       requirements: {
         added: [],
         changed: [{ requirement_id: "REQ-001" }],
+        moved: [],
       },
       acceptance_criteria: {
         added: [],
@@ -446,6 +450,7 @@ describe("branchDelta", () => {
       features_status_changed: 0,
       requirements_added: 1,
       requirements_changed: 0,
+      requirements_moved: 0,
       acceptance_criteria_added: 1,
       acceptance_criteria_changed: 0,
       tests_added: 0,
@@ -455,6 +460,7 @@ describe("branchDelta", () => {
     expect(report.changed_entities.requirements).toEqual({
       added: [{ requirement_id: "REQ-001" }],
       changed: [],
+      moved: [],
     });
     expect(report.changed_entities.acceptance_criteria).toEqual({
       added: [{ acceptance_criterion_id: "AC-001" }],
@@ -595,6 +601,7 @@ describe("branchDelta", () => {
       features_status_changed: 0,
       requirements_added: 0,
       requirements_changed: 0,
+      requirements_moved: 0,
       acceptance_criteria_added: 0,
       acceptance_criteria_changed: 0,
       tests_added: 0,

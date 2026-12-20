@@ -87,6 +87,7 @@ function buildChangedEntities(
     requirements: {
       added: [],
       changed: [],
+      moved: [],
     },
     acceptance_criteria: {
       added: [],
@@ -102,6 +103,10 @@ function buildChangedEntities(
     [...baseState.features.values()].map((feature) => [feature.id, feature.capabilityId]),
   );
 
+  const currentRequirementFeatures = new Map(
+    [...baseState.requirements.values()].map((requirement) => [requirement.id, requirement.featureId]),
+  );
+
   for (const { event } of branchOnlyEvents) {
     switch (event.type) {
       case "ProductCreated":
@@ -115,6 +120,15 @@ function buildChangedEntities(
         break;
       case "RequirementAdded":
         changedEntities.requirements.added.push({ requirement_id: event.payload.requirement_id });
+        currentRequirementFeatures.set(event.payload.requirement_id, event.payload.feature_id);
+        break;
+      case "RequirementMovedToFeature":
+        changedEntities.requirements.moved.push({
+          requirement_id: event.payload.requirement_id,
+          from_feature_id: currentRequirementFeatures.get(event.payload.requirement_id) ?? null,
+          to_feature_id: event.payload.feature_id,
+        });
+        currentRequirementFeatures.set(event.payload.requirement_id, event.payload.feature_id);
         break;
       case "AcceptanceCriterionAdded":
         changedEntities.acceptance_criteria.added.push({ acceptance_criterion_id: event.payload.acceptance_criterion_id });
@@ -187,6 +201,10 @@ function buildChangedEntities(
   );
 
   const addedRequirementIds = new Set(changedEntities.requirements.added.map((item) => item.requirement_id));
+  // A requirement added on this branch is reported where it ends up, not as a move.
+  changedEntities.requirements.moved = changedEntities.requirements.moved.filter(
+    (item) => !addedRequirementIds.has(item.requirement_id),
+  );
   changedEntities.requirements.changed = changedEntities.requirements.changed.filter(
     (item) => !addedRequirementIds.has(item.requirement_id),
   );
@@ -333,6 +351,13 @@ function buildImpactedEntities(
   for (const requirement of changedEntities.requirements.changed) {
     addRequirementImpact(requirement.requirement_id);
   }
+  for (const requirement of changedEntities.requirements.moved) {
+    addRequirementImpact(requirement.requirement_id);
+    if (requirement.from_feature_id) {
+      addFeatureImpact(requirement.from_feature_id);
+    }
+    addFeatureImpact(requirement.to_feature_id);
+  }
 
   for (const acceptanceCriterion of changedEntities.acceptance_criteria.added) {
     addAcceptanceCriterionImpact(acceptanceCriterion.acceptance_criterion_id);
@@ -372,10 +397,12 @@ function buildContextualChanges(
     ...changedEntities.features.moved.map((item) => item.feature_id),
     ...changedEntities.features.deprecated.map((item) => item.feature_id),
     ...changedEntities.features.status_changed.map((item) => item.feature_id),
+    ...changedEntities.requirements.moved.flatMap((item) => (item.from_feature_id ? [item.from_feature_id] : [])),
   ]);
   const changedRequirementIds = new Set([
     ...changedEntities.requirements.added.map((item) => item.requirement_id),
     ...changedEntities.requirements.changed.map((item) => item.requirement_id),
+    ...changedEntities.requirements.moved.map((item) => item.requirement_id),
   ]);
   const changedAcceptanceCriterionIds = new Set([
     ...changedEntities.acceptance_criteria.added.map((item) => item.acceptance_criterion_id),
@@ -387,6 +414,7 @@ function buildContextualChanges(
   ]);
 
   const featureMoveById = new Map(changedEntities.features.moved.map((item) => [item.feature_id, item]));
+  const requirementMoveById = new Map(changedEntities.requirements.moved.map((item) => [item.requirement_id, item]));
   const featureDeprecationById = new Map(changedEntities.features.deprecated.map((item) => [item.feature_id, item]));
   const featureStatusById = new Map(changedEntities.features.status_changed.map((item) => [item.feature_id, item]));
   const capabilityStatusById = new Map(changedEntities.capabilities.status_changed.map((item) => [item.capability_id, item]));
@@ -445,6 +473,9 @@ function buildContextualChanges(
     if (move) {
       notes.push(`moved from ${move.from_capability_id ?? "unknown"} to ${move.to_capability_id}`);
     }
+    for (const requirementMove of changedEntities.requirements.moved.filter((item) => item.from_feature_id === featureId)) {
+      notes.push(`requirement ${requirementMove.requirement_id} moved to ${requirementMove.to_feature_id}`);
+    }
     const deprecation = featureDeprecationById.get(featureId);
     if (deprecation) {
       notes.push(`deprecated: ${deprecation.reason}`);
@@ -484,6 +515,10 @@ function buildContextualChanges(
     }
     if (changedEntities.requirements.changed.some((item) => item.requirement_id === requirementId)) {
       notes.push("changed");
+    }
+    const requirementMove = requirementMoveById.get(requirementId);
+    if (requirementMove) {
+      notes.push(`moved from ${requirementMove.from_feature_id ?? "unknown"} to ${requirementMove.to_feature_id}`);
     }
 
     existing = {
@@ -591,6 +626,7 @@ function summarizeChangedEntities(changedEntities: BranchDeltaChangedEntities): 
     features_status_changed: changedEntities.features.status_changed.length,
     requirements_added: changedEntities.requirements.added.length,
     requirements_changed: changedEntities.requirements.changed.length,
+    requirements_moved: changedEntities.requirements.moved.length,
     acceptance_criteria_added: changedEntities.acceptance_criteria.added.length,
     acceptance_criteria_changed: changedEntities.acceptance_criteria.changed.length,
     tests_added: changedEntities.tests.added.length,
@@ -625,6 +661,7 @@ function inferChangeCategories(
       case "AcceptanceCriterionChanged":
         break;
       case "FeatureMovedToCapability":
+      case "RequirementMovedToFeature":
         break;
       case "FeatureDeprecated":
         break;
@@ -652,7 +689,7 @@ function inferChangeCategories(
   ) {
     categories.add("refine");
   }
-  if (changedEntities.features.moved.length > 0) {
+  if (changedEntities.features.moved.length > 0 || changedEntities.requirements.moved.length > 0) {
     categories.add("reshape");
   }
   if (changedEntities.features.deprecated.length > 0) {
@@ -716,6 +753,12 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
         ...emptyEntityRefs(),
         capability_ids: [event.payload.capability_id],
         feature_ids: [event.payload.feature_id],
+      };
+    case "RequirementMovedToFeature":
+      return {
+        ...emptyEntityRefs(),
+        feature_ids: [event.payload.feature_id],
+        requirement_ids: [event.payload.requirement_id],
       };
     case "FeatureDeprecated":
     case "FeatureStatusChanged":

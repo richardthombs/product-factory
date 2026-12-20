@@ -140,6 +140,7 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   };
   const eventHistory = createEntityEventHistory();
   const currentFeatureCapabilities = new Map<string, string>();
+  const currentRequirementFeatures = new Map<string, string>();
   const testSignatures = new Set<string>();
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
@@ -219,6 +220,8 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
             path: loaded.path,
             message: `RequirementAdded references missing feature '${loaded.event.payload.feature_id}'`,
           });
+        } else {
+          currentRequirementFeatures.set(loaded.event.payload.requirement_id, loaded.event.payload.feature_id);
         }
         recordEventImpact(eventHistory, "requirement", loaded.event.payload.requirement_id, loaded.event.id);
         if (entityIds.feature.has(loaded.event.payload.feature_id)) {
@@ -341,6 +344,34 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         }
         if (entityIds.capability.has(loaded.event.payload.capability_id)) {
           recordEventImpact(eventHistory, "capability", loaded.event.payload.capability_id, loaded.event.id);
+        }
+        break;
+      }
+      case "RequirementMovedToFeature": {
+        const { requirement_id: requirementId, feature_id: featureId } = loaded.event.payload;
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "RequirementMovedToFeature requires ProductCreated to exist first" });
+        }
+        if (!entityIds.requirement.has(requirementId)) {
+          errors.push({ path: loaded.path, message: `RequirementMovedToFeature references missing requirement '${requirementId}'` });
+        }
+        if (!entityIds.feature.has(featureId)) {
+          errors.push({ path: loaded.path, message: `RequirementMovedToFeature references missing feature '${featureId}'` });
+        }
+        const currentFeatureId = currentRequirementFeatures.get(requirementId);
+        if (currentFeatureId === featureId) {
+          errors.push({ path: loaded.path, message: `RequirementMovedToFeature would not change the feature for requirement '${requirementId}'` });
+        } else if (currentFeatureId && entityIds.feature.has(featureId)) {
+          currentRequirementFeatures.set(requirementId, featureId);
+        }
+        if (entityIds.requirement.has(requirementId)) {
+          recordEventImpact(eventHistory, "requirement", requirementId, loaded.event.id);
+        }
+        if (currentFeatureId && entityIds.feature.has(currentFeatureId)) {
+          recordEventImpact(eventHistory, "feature", currentFeatureId, loaded.event.id);
+        }
+        if (entityIds.feature.has(featureId)) {
+          recordEventImpact(eventHistory, "feature", featureId, loaded.event.id);
         }
         break;
       }
@@ -577,6 +608,7 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       RequirementChanged: 0,
       AcceptanceCriterionChanged: 0,
       FeatureMovedToCapability: 0,
+      RequirementMovedToFeature: 0,
       FeatureDeprecated: 0,
       FeatureStatusChanged: 0,
       CapabilityStatusChanged: 0,

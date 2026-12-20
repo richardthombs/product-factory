@@ -271,6 +271,13 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return entityId === event.payload.capability_id
         ? [`Feature ${event.payload.feature_id} moved in`, null]
         : [`Feature ${event.payload.feature_id} moved out`, null];
+    case "RequirementMovedToFeature":
+      if (entityId === event.payload.requirement_id) {
+        return [`Moved to ${event.payload.feature_id}`, null];
+      }
+      return entityId === event.payload.feature_id
+        ? [`Requirement ${event.payload.requirement_id} moved in`, null]
+        : [`Requirement ${event.payload.requirement_id} moved out`, null];
     case "FeatureDeprecated":
       return ["Deprecated", event.payload.reason];
     case "FeatureStatusChanged":

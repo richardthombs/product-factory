@@ -18,6 +18,7 @@
     "change-requirement": "tsx product-tools/src/cli/change-requirement.ts",
     "change-acceptance-criterion": "tsx product-tools/src/cli/change-acceptance-criterion.ts",
     "move-feature": "tsx product-tools/src/cli/move-feature.ts",
+    "move-requirement": "tsx product-tools/src/cli/move-requirement.ts",
     "deprecate-feature": "tsx product-tools/src/cli/deprecate-feature.ts",
     "set-feature-status": "tsx product-tools/src/cli/set-feature-status.ts",
     "set-capability-status": "tsx product-tools/src/cli/set-capability-status.ts",

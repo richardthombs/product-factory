@@ -315,7 +315,26 @@ Use this when product-model clarification shows a feature belongs under a differ
 
 ---
 
-## 9. Deprecate an existing feature
+## 9. Move an existing requirement to another feature
+
+```bash
+npm run move-requirement -- \
+  --requirement REQ-001 \
+  --feature FEAT-002
+```
+
+What it does:
+
+- verifies the requirement exists, the target feature exists, and the requirement is not already in it
+- allocates the next `EVT-*` id
+- writes a `RequirementMovedToFeature` event; the requirement keeps its id, acceptance criteria and test scenarios
+- rebuilds `product-model/`
+
+Use this when a requirement belongs to a different feature, for example when splitting a feature in two. Reword the requirement afterwards with `change-requirement` if its wording assumed the old feature.
+
+---
+
+## 10. Deprecate an existing feature
 
 ```bash
 npm run deprecate-feature -- \
@@ -334,7 +353,7 @@ Use this when a feature should remain in history but no longer be treated as cur
 
 ---
 
-## 10. Change feature readiness status
+## 11. Change feature readiness status
 
 ```bash
 npm run set-feature-status -- \
@@ -354,7 +373,7 @@ Use this when a feature moves between definition, delivery, verification, or dep
 
 ---
 
-## 11. Change capability readiness status
+## 12. Change capability readiness status
 
 ```bash
 npm run set-capability-status -- \
@@ -374,7 +393,7 @@ Use this when a capability moves between shaping, scoping, delivery, or deprecat
 
 ---
 
-## 12. Create a test scenario for an acceptance criterion
+## 13. Create a test scenario for an acceptance criterion
 
 ```bash
 npm run create-test -- \
@@ -437,6 +456,7 @@ Use:
 - `change-requirement`
 - `change-acceptance-criterion`
 - `move-feature`
+- `move-requirement`
 - `deprecate-feature`
 - `set-feature-status`
 - `set-capability-status`
@@ -519,6 +539,7 @@ The current vertical slice supports:
 - `RequirementChanged`
 - `AcceptanceCriterionChanged`
 - `FeatureMovedToCapability`
+- `RequirementMovedToFeature`
 - `FeatureDeprecated`
 - `FeatureStatusChanged`
 - `CapabilityStatusChanged`
@@ -596,6 +617,9 @@ Use `change-acceptance-criterion`.
 
 ### If asked to move a feature under a different capability
 Use `move-feature`.
+
+### If asked to move a requirement to a different feature
+Use `move-requirement`.
 
 ### If asked to deprecate an existing feature
 Use `deprecate-feature`.
