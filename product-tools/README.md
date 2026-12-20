@@ -58,7 +58,8 @@ npm run reconcile-events -- --base main
 What the helper does in its current version:
 
 - loads product events from the current working tree
-- loads product events from the base branch using Git
+- loads product events from the base branch: accepted events are never changed, so those that existed when the current branch left the base branch are read from the working tree, and only the events the base branch has gained or changed since then are read from Git, in one batch. The time this takes does not grow with the number of events.
+- stops with an error naming any event file that existed when the current branch left the base branch and has since been changed or removed, because accepted events must not be changed
 - validates both event streams
 - derives entity-specific revisions and last accepted entity event ids by deterministic replay
 - replays branch-only events against the latest base state

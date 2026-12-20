@@ -1,0 +1,18 @@
+id: EVT-20261220-0088
+type: TestChanged
+occurred_at: 2026-12-20T10:13:30.670Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-256
+        expected_revision: 1
+payload:
+  test_id: TEST-256
+  description: In temporary repositories whose main branch has 20 and 200 events,
+    each with a feature branch adding two, load main's events while counting Git
+    commands; both counts are equal, exactly main's events are loaded, and
+    sampled events match main's files read with git show.

@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 90
 - Acceptance Criteria: 229
 - Tests: 258
-- Projected from events: 940
-- Last event: EVT-20261220-0087 @ 2026-12-20T10:10:29.917Z
+- Projected from events: 942
+- Last event: EVT-20261220-0089 @ 2026-12-20T10:18:14.963Z
 
 # Capabilities
 
@@ -206,10 +206,10 @@ Requirements:
     - **AC-220**: Given an existing scenario, when change-test is run with --exclude-platform, then its excluded platforms are replaced; when run with --no-excluded-platforms, then it applies to every platform again; and its description is unchanged unless one is also given. `TEST-249`.
     - **AC-221**: Given an excluded platform that is not a valid platform name, when create-test or change-test runs, then it fails, names the problem and writes no event. `TEST-250`.
 
-### FEAT-012 — Report branch delta (in_delivery)
+### FEAT-012 — Report branch delta (implemented)
 
 Reports the net product delta between a working branch and a base branch.
-Status reason: Base branch events are to be read from the working tree, with Git used only for the differences.
+Status reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
 
 
 Requirements:

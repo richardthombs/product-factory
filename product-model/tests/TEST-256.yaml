@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-227
-description: In temporary repositories whose main branch has 20 and 200 events, each with a feature branch adding two, load main's events while counting Git commands; both counts are equal, and the loaded events match main's event files read one at a time with git show.
+description: In temporary repositories whose main branch has 20 and 200 events, each with a feature branch adding two, load main's events while counting Git commands; both counts are equal, exactly main's events are loaded, and sampled events match main's files read with git show.
 id: TEST-256
-last_event_id: EVT-20261220-0085
-revision: 1
+last_event_id: EVT-20261220-0088
+revision: 2

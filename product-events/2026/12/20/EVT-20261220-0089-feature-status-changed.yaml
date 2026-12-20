@@ -1,0 +1,17 @@
+id: EVT-20261220-0089
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T10:18:14.963Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-012
+        expected_revision: 8
+payload:
+  feature_id: FEAT-012
+  status: implemented
+  reason: Base branch events are read from the working tree, with Git used only
+    for the differences; reports are unchanged.

@@ -62,8 +62,8 @@ features:
     status_reason: Verified is derived from test results instead of being recorded.
   - capability_id: CAP-002
     feature_id: FEAT-012
-    status: in_delivery
-    status_reason: Base branch events are to be read from the working tree, with Git used only for the differences.
+    status: implemented
+    status_reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
   - capability_id: CAP-002
     feature_id: FEAT-013
     status: implemented

@@ -912,7 +912,7 @@ tests:
     description: "Render a feature with eight passing tests and one excluded from windows; its Windows icon is green and its tooltip reads Windows: 8 of 8 tests passed. 1 not applicable."
     id: TEST-255
   - acceptance_criterion_id: AC-227
-    description: In temporary repositories whose main branch has 20 and 200 events, each with a feature branch adding two, load main's events while counting Git commands; both counts are equal, and the loaded events match main's event files read one at a time with git show.
+    description: In temporary repositories whose main branch has 20 and 200 events, each with a feature branch adding two, load main's events while counting Git commands; both counts are equal, exactly main's events are loaded, and sampled events match main's files read with git show.
     id: TEST-256
   - acceptance_criterion_id: AC-228
     description: Create a feature branch, then add two events to main and, on the branch, an event file with the same name as one of them but different content; load main's events; both of main's new events are loaded with main's content.

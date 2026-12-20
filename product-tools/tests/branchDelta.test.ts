@@ -905,7 +905,7 @@ describe("branchDelta", () => {
     await expect(branchDelta({
       baseBranch: "does-not-exist",
       cwd: repoRoot,
-    })).rejects.toThrow("git ls-tree -r --name-only does-not-exist");
+    })).rejects.toThrow("Base branch 'does-not-exist' could not be resolved");
   });
 });
 
