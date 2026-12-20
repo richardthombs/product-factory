@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0248
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T17:55:29.925Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-102
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-276
+  requirement_id: REQ-102
+  text: Given a requirement that has changed on the base branch since an
+    acceptance criterion was added to it on another branch, when
+    reconcile-events is run, then it reports the addition as a conflict.

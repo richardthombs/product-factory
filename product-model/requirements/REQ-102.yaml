@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-274
+  - AC-275
+  - AC-276
+description: The system shall provide create-acceptance-criterion, which adds one acceptance criterion to an existing requirement.
+feature_id: FEAT-009
+id: REQ-102
+last_event_id: EVT-20261220-0248
+revision: 4

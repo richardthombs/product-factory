@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-274
+description: In a temporary event store, add an acceptance criterion to an existing requirement; one AcceptanceCriterionAdded event with the next acceptance criterion ID is written, and the requirement's model file lists the new criterion.
+id: TEST-310
+last_event_id: EVT-20261220-0249
+revision: 1

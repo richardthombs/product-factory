@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 309
+test_count: 312
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1073,3 +1073,12 @@ tests:
   - acceptance_criterion_id: AC-273
     description: Rebuild the projection for two temporary repositories, one with results from 1 commit and one from 25, counting Git commands; both counts are equal.
     id: TEST-309
+  - acceptance_criterion_id: AC-274
+    description: In a temporary event store, add an acceptance criterion to an existing requirement; one AcceptanceCriterionAdded event with the next acceptance criterion ID is written, and the requirement's model file lists the new criterion.
+    id: TEST-310
+  - acceptance_criterion_id: AC-275
+    description: Run create-acceptance-criterion with a requirement ID that does not exist; it exits non-zero naming the requirement, and no event file is written.
+    id: TEST-311
+  - acceptance_criterion_id: AC-276
+    description: Add an acceptance criterion to a requirement on a branch while the requirement changes on main; reconcile-events reports the addition as a conflict.
+    id: TEST-312

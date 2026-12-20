@@ -4,10 +4,11 @@
 capability_id: CAP-001
 description: Updates existing requirement and acceptance criterion definitions incrementally as the product evolves.
 id: FEAT-009
-last_event_id: EVT-20261219-0454
+last_event_id: EVT-20261220-0245
 name: Change existing requirements and acceptance criteria
 requirement_ids:
   - REQ-009
-revision: 3
-status: implemented
-status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+  - REQ-102
+revision: 5
+status: in_delivery
+status_reason: "Adding create-acceptance-criterion: no command could add an acceptance criterion to an existing requirement."

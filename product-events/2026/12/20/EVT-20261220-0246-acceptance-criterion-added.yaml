@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261220-0246
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T17:55:29.925Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-102
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-274
+  requirement_id: REQ-102
+  text: Given an existing requirement, when create-acceptance-criterion is run
+    with its ID and the criterion's text, then one AcceptanceCriterionAdded
+    event is written with the next acceptance criterion ID, and the product
+    model is rebuilt.

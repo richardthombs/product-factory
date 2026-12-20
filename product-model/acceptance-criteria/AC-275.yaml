@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-275
+last_event_id: EVT-20261220-0250
+requirement_id: REQ-102
+revision: 2
+tests:
+  - TEST-311
+text: Given a requirement ID that does not exist, when create-acceptance-criterion is run with it, then it stops with an error naming the requirement and writes nothing.

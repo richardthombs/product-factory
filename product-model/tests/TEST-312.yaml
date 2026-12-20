@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-276
+description: Add an acceptance criterion to a requirement on a branch while the requirement changes on main; reconcile-events reports the addition as a conflict.
+id: TEST-312
+last_event_id: EVT-20261220-0251
+revision: 1

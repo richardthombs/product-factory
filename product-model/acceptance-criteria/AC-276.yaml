@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-276
+last_event_id: EVT-20261220-0251
+requirement_id: REQ-102
+revision: 2
+tests:
+  - TEST-312
+text: Given a requirement that has changed on the base branch since an acceptance criterion was added to it on another branch, when reconcile-events is run, then it reports the addition as a conflict.

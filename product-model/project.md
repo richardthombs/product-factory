@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 39
-- Requirements: 101
-- Acceptance Criteria: 273
-- Tests: 309
-- Projected from events: 1096
-- Last event: EVT-20261220-0243 @ 2026-12-20T17:08:35.328Z
+- Requirements: 102
+- Acceptance Criteria: 276
+- Tests: 312
+- Projected from events: 1104
+- Last event: EVT-20261220-0251 @ 2026-12-20T17:55:49.120Z
 
 # Capabilities
 
@@ -72,10 +72,10 @@ Requirements:
     - **AC-010**: Given an existing feature, when the create-requirement helper is run, then the system writes a RequirementAdded event and one AcceptanceCriterionAdded event per acceptance criterion and rebuilds the model. `TEST-010`.
     - **AC-011**: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria. `TEST-011`.
 
-### FEAT-009 — Change existing requirements and acceptance criteria (implemented)
+### FEAT-009 — Change existing requirements and acceptance criteria (in_delivery)
 
 Updates existing requirement and acceptance criterion definitions incrementally as the product evolves.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+Status reason: Adding create-acceptance-criterion: no command could add an acceptance criterion to an existing requirement.
 
 
 Requirements:
@@ -84,6 +84,12 @@ Requirements:
   - Acceptance criteria:
     - **AC-012**: Given an existing requirement, when the change-requirement helper is run with a new description, then the system records a RequirementChanged event and projects the updated requirement description. `TEST-013`.
     - **AC-013**: Given an existing acceptance criterion, when the change-acceptance-criterion helper is run with new text, then the system records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text. `TEST-014`.
+
+- **REQ-102**: The system shall provide create-acceptance-criterion, which adds one acceptance criterion to an existing requirement.
+  - Acceptance criteria:
+    - **AC-274**: Given an existing requirement, when create-acceptance-criterion is run with its ID and the criterion's text, then one AcceptanceCriterionAdded event is written with the next acceptance criterion ID, and the product model is rebuilt. `TEST-310`.
+    - **AC-275**: Given a requirement ID that does not exist, when create-acceptance-criterion is run with it, then it stops with an error naming the requirement and writes nothing. `TEST-311`.
+    - **AC-276**: Given a requirement that has changed on the base branch since an acceptance criterion was added to it on another branch, when reconcile-events is run, then it reports the addition as a conflict. `TEST-312`.
 
 ### FEAT-010 — Reshape feature structure (implemented)
 

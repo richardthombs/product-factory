@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261220-0249
+type: TestCreated
+occurred_at: 2026-12-20T17:55:42.951Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-274
+        expected_revision: 1
+payload:
+  test_id: TEST-310
+  acceptance_criterion_id: AC-274
+  description: In a temporary event store, add an acceptance criterion to an
+    existing requirement; one AcceptanceCriterionAdded event with the next
+    acceptance criterion ID is written, and the requirement's model file lists
+    the new criterion.

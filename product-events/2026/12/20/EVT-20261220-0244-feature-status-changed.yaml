@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261220-0244
+type: FeatureStatusChanged
+occurred_at: 2026-12-20T17:55:26.747Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-009
+        expected_revision: 3
+payload:
+  feature_id: FEAT-009
+  status: in_delivery
+  reason: "Adding create-acceptance-criterion: no command could add an acceptance
+    criterion to an existing requirement."

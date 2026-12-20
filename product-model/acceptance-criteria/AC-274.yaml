@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-274
+last_event_id: EVT-20261220-0249
+requirement_id: REQ-102
+revision: 2
+tests:
+  - TEST-310
+text: Given an existing requirement, when create-acceptance-criterion is run with its ID and the criterion's text, then one AcceptanceCriterionAdded event is written with the next acceptance criterion ID, and the product model is rebuilt.

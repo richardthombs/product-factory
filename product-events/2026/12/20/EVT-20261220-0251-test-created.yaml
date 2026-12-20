@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0251
+type: TestCreated
+occurred_at: 2026-12-20T17:55:49.120Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-276
+        expected_revision: 1
+payload:
+  test_id: TEST-312
+  acceptance_criterion_id: AC-276
+  description: Add an acceptance criterion to a requirement on a branch while the
+    requirement changes on main; reconcile-events reports the addition as a
+    conflict.

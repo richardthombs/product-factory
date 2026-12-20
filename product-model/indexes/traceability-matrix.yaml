@@ -75,8 +75,23 @@ capabilities:
                 text: Given an existing acceptance criterion, when the change-acceptance-criterion helper is run with new text, then the system records an AcceptanceCriterionChanged event and projects the updated acceptance criterion text.
             description: The system shall provide helpers to change existing requirements and acceptance criteria without rewriting accepted history.
             requirement_id: REQ-009
-        status: implemented
-        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-274
+                tests:
+                  - TEST-310
+                text: Given an existing requirement, when create-acceptance-criterion is run with its ID and the criterion's text, then one AcceptanceCriterionAdded event is written with the next acceptance criterion ID, and the product model is rebuilt.
+              - acceptance_criterion_id: AC-275
+                tests:
+                  - TEST-311
+                text: Given a requirement ID that does not exist, when create-acceptance-criterion is run with it, then it stops with an error naming the requirement and writes nothing.
+              - acceptance_criterion_id: AC-276
+                tests:
+                  - TEST-312
+                text: Given a requirement that has changed on the base branch since an acceptance criterion was added to it on another branch, when reconcile-events is run, then it reports the addition as a conflict.
+            description: The system shall provide create-acceptance-criterion, which adds one acceptance criterion to an existing requirement.
+            requirement_id: REQ-102
+        status: in_delivery
+        status_reason: "Adding create-acceptance-criterion: no command could add an acceptance criterion to an existing requirement."
       - feature_id: FEAT-010
         feature_name: Reshape feature structure
         requirements:
@@ -1647,7 +1662,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1096
-  last_event_id: EVT-20261220-0243
-  last_occurred_at: 2026-12-20T17:08:35.328Z
-  test_count: 309
+  event_count: 1104
+  last_event_id: EVT-20261220-0251
+  last_occurred_at: 2026-12-20T17:55:49.120Z
+  test_count: 312
