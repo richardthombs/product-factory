@@ -102,6 +102,7 @@ export function buildProjectionViewModel(
   const resultsView = (results: PlatformResultState[]): PlatformResultsView[] =>
     results.map((result) => ({
       platform: result.platform,
+      excluded: result.excluded,
       lastResult: resultView(result.lastResult),
       lastPassed: resultView(result.lastPassed),
       failingSince: result.failingSince,
@@ -125,6 +126,7 @@ export function buildProjectionViewModel(
       description: test.description ?? null,
       filePath: test.filePath ?? null,
       testName: test.testName ?? null,
+      excludedPlatforms: test.excludedPlatforms ?? [],
       revision: revisionOf("test", test.id),
       changes: changesOf("test", test.id),
       results: resultsView(testResults.tests.get(test.id) ?? []),
@@ -280,8 +282,16 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
         ? ["Test created", detail]
         : [`Test ${event.payload.test_id} created`, detail];
     }
-    case "TestChanged":
-      return ["Description changed", event.payload.description];
+    case "TestChanged": {
+      const exclusions = event.payload.excluded_platforms;
+      const exclusionText = exclusions === undefined
+        ? null
+        : exclusions.length > 0 ? `Excluded from ${exclusions.join(", ")}` : "Applies to every platform";
+      if (event.payload.description !== undefined) {
+        return [exclusionText ? "Description and excluded platforms changed" : "Description changed", exclusionText ? `${event.payload.description} ${exclusionText}.` : event.payload.description];
+      }
+      return ["Excluded platforms changed", exclusionText];
+    }
   }
 }
 

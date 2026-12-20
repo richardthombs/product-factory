@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { formatPlatformName, type ChangeView, type EntityView, type ProjectionViewModel } from "../contract/projectionViewModel.js";
+import { formatPlatformList, formatPlatformName, type ChangeView, type EntityView, type ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
 import { NodeStatus } from "./NodeStatus.js";
 import { TestResultSummary, TestStatusPills, formatAge } from "./TestResults.js";
@@ -74,6 +74,9 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
               </Fact>
             ) : null}
             {entity.testName ? <Fact label="Test name">{entity.testName}</Fact> : null}
+            {entity.excludedPlatforms.length > 0 ? (
+              <Fact label="Excluded from">{formatPlatformList(entity.excludedPlatforms)}</Fact>
+            ) : null}
             <Fact label="Last result">
               <TestResultSummary results={entity.results} now={now} branch={branch} />
             </Fact>

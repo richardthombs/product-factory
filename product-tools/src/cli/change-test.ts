@@ -3,10 +3,17 @@ import path from "node:path";
 import { changeTest } from "../commands/changeTest.js";
 
 async function main(): Promise<void> {
-  const args = parseArgs(process.argv.slice(2));
+  // --no-excluded-platforms takes no value: the scenario applies to every platform again.
+  const argv = process.argv.slice(2);
+  const includeAll = argv.includes("--no-excluded-platforms");
+  const args = parseArgs(argv.filter((token) => token !== "--no-excluded-platforms"));
+  if (includeAll && args["exclude-platform"]) {
+    throw new Error("Use either --exclude-platform or --no-excluded-platforms, not both");
+  }
   const result = await changeTest({
     testId: requiredArg(args, "test"),
-    description: requiredArg(args, "description"),
+    description: singleArg(args, "description"),
+    excludedPlatforms: includeAll ? [] : args["exclude-platform"],
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
     changeProposalId: singleArg(args, "change-proposal-id"),

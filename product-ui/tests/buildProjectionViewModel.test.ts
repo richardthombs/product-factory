@@ -81,6 +81,7 @@ describe("buildProjectionViewModel", () => {
         description: null,
         filePath: "tests/a.test.ts",
         testName: "covers the first criterion",
+        excludedPlatforms: [],
         revision: { revision: 1, lastEventId: "EVT-20260601-0008" },
         changes: [
           {
@@ -93,7 +94,7 @@ describe("buildProjectionViewModel", () => {
           },
         ],
         // Built without test results, so the test has never run.
-        results: [{ platform: null, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }],
+        results: [{ platform: null, excluded: false, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }],
         testStatus: { coverage: "covered", neverRun: true, platforms: [] },
       },
     ]);

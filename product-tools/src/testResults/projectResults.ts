@@ -57,28 +57,34 @@ export const UNRECORDED_PLATFORM = "unrecorded";
  * alone. Platform null is used only when no platforms are declared, for a test
  * with no results on any platform.
  */
-export type PlatformResultState = TestResultState & { platform: string | null };
+export type PlatformResultState = TestResultState & {
+  platform: string | null;
+  /** True when the scenario is excluded from this platform: it does not apply there, and results reported there are ignored. */
+  excluded: boolean;
+};
 
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type Coverage = "no_tests" | "partial_coverage" | "covered";
 
-/** A test's latest outcome on one platform. Only passed counts as a pass. */
-export type TestOutcome = "passed" | "failed" | "incomplete" | "skipped" | "never_run";
+/** A test's latest outcome on one platform. Only passed counts as a pass; not applicable does not count at all. */
+export type TestOutcome = "passed" | "failed" | "incomplete" | "skipped" | "never_run" | "not_applicable";
 
-/** All, some or none of the tests beneath a node passed on a platform. */
-export type PlatformStatus = "all_passed" | "some_passed" | "none_passed";
+/** All, some or none of the tests beneath a node passed on a platform, or none of them applies to it. */
+export type PlatformStatus = "all_passed" | "some_passed" | "none_passed" | "not_applicable";
 
 /** A node's tests on one platform, counted by their latest outcome there. */
 export type PlatformTestStatus = {
   platform: string;
   status: PlatformStatus;
-  /** Every test beneath the node, whether or not it ran on this platform. */
+  /** Every test beneath the node that applies to this platform, whether or not it ran there. */
   total: number;
   passed: number;
   failed: number;
   incomplete: number;
   skipped: number;
   neverRun: number;
+  /** Tests beneath the node excluded from this platform. They are not in the total. */
+  notApplicable: number;
 };
 
 /**
@@ -250,28 +256,30 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     return platform !== null && !declared.includes(platform);
   }).length;
 
-  const platformStates = (testId: string, outcomes: RunOutcome[]): PlatformResultState[] => {
+  const platformStates = (testId: string, outcomes: RunOutcome[], excludedPlatforms: string[] = []): PlatformResultState[] => {
     const sorted = [...outcomes].sort((a, b) => a.order - b.order);
+    // A platform the scenario is excluded from has no result there: anything reported there is ignored.
+    const stateOn = (platform: string, own: RunOutcome[]): PlatformResultState =>
+      excludedPlatforms.includes(platform)
+        ? { ...emptyState(testId), platform, excluded: true }
+        : { ...foldOutcomes(testId, own), platform, excluded: false };
     if (declared.length > 0) {
       // Runs that recorded no platform count on every declared platform; runs on others count nowhere.
-      return declared.map((platform) => ({
-        ...foldOutcomes(testId, sorted.filter((outcome) => outcome.platform === null || outcome.platform === platform)),
-        platform,
-      }));
+      return declared.map((platform) => stateOn(platform, sorted.filter((outcome) => outcome.platform === null || outcome.platform === platform)));
     }
     const keyOf = (outcome: RunOutcome) => outcome.platform ?? UNRECORDED_PLATFORM;
     const keys = sortPlatforms(sorted.map(keyOf));
     if (keys.length === 0) {
-      return [{ ...emptyState(testId), platform: null }];
+      return [{ ...emptyState(testId), platform: null, excluded: false }];
     }
-    return keys.map((platform) => ({ ...foldOutcomes(testId, sorted.filter((outcome) => keyOf(outcome) === platform)), platform }));
+    return keys.map((platform) => stateOn(platform, sorted.filter((outcome) => keyOf(outcome) === platform)));
   };
 
   // 4. Results for every test in the model, flagged stale per platform, and for orphans.
   const acceptanceCriterionChange = latestAcceptanceCriterionChanges(options.productEvents, options.repoRoot);
   const tests = new Map<string, PlatformResultState[]>();
   for (const test of [...state.tests.values()].sort((a, b) => a.id.localeCompare(b.id))) {
-    const results = platformStates(test.id, outcomesByTest.get(test.id) ?? []);
+    const results = platformStates(test.id, outcomesByTest.get(test.id) ?? [], test.excludedPlatforms);
     for (const result of results) {
       result.stale = isStale(result.lastResult, acceptanceCriterionChange.get(test.acceptanceCriterionId), options.git);
     }
@@ -287,6 +295,9 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
 
   // 5. Count, for every node and platform, the tests beneath it and those whose latest outcome there is a pass.
   const outcomeOn = (testId: string, platform: string): TestOutcome => {
+    if (state.tests.get(testId)?.excludedPlatforms?.includes(platform)) {
+      return "not_applicable";
+    }
     const result = tests.get(testId)?.find((entry) => entry.platform === platform);
     return result ? latestOutcome(result) : "never_run";
   };
@@ -294,7 +305,7 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     if (declared.length > 0) {
       return declared;
     }
-    const ran = testIds.flatMap((id) => (tests.get(id) ?? []).flatMap((entry) => (entry.platform !== null && hasAnyOutcome(entry) ? [entry.platform] : [])));
+    const ran = testIds.flatMap((id) => (tests.get(id) ?? []).flatMap((entry) => (entry.platform !== null && (hasAnyOutcome(entry) || entry.excluded) ? [entry.platform] : [])));
     return sortPlatforms(ran);
   };
   const statusOf = (testIds: string[], coverage: Coverage): NodeTestStatus => {
@@ -370,15 +381,18 @@ export function latestOutcome(result: TestResultState): TestOutcome {
 function countOn(platform: string, outcomes: TestOutcome[]): PlatformTestStatus {
   const count = (outcome: TestOutcome) => outcomes.filter((candidate) => candidate === outcome).length;
   const passed = count("passed");
+  const notApplicable = count("not_applicable");
+  const total = outcomes.length - notApplicable;
   return {
     platform,
-    status: passed === outcomes.length ? "all_passed" : passed > 0 ? "some_passed" : "none_passed",
-    total: outcomes.length,
+    status: total === 0 ? "not_applicable" : passed === total ? "all_passed" : passed > 0 ? "some_passed" : "none_passed",
+    total,
     passed,
     failed: count("failed"),
     incomplete: count("incomplete"),
     skipped: count("skipped"),
     neverRun: count("never_run"),
+    notApplicable,
   };
 }
 

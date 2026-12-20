@@ -334,12 +334,13 @@ function buildTestIdsForAcceptanceCriterion(state: ProductModelState, acceptance
   ).map((test) => test.id);
 }
 
-/** The scenario description, plus the file path and test name recorded by tests created before descriptions existed. */
-function testDetails(test: { description?: string; filePath?: string; testName?: string }) {
+/** The scenario description, plus the file path and test name recorded by tests created before descriptions existed, and any platforms it does not apply to. */
+function testDetails(test: { description?: string; filePath?: string; testName?: string; excludedPlatforms?: string[] }) {
   return {
     ...(test.description !== undefined ? { description: test.description } : {}),
     ...(test.filePath !== undefined ? { file_path: test.filePath } : {}),
     ...(test.testName !== undefined ? { test_name: test.testName } : {}),
+    ...(test.excludedPlatforms !== undefined ? { excluded_platforms: test.excludedPlatforms } : {}),
   };
 }
 

@@ -276,6 +276,7 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
         ...(event.payload.description !== undefined ? { description: event.payload.description } : {}),
         ...(event.payload.file_path !== undefined ? { filePath: event.payload.file_path } : {}),
         ...(event.payload.test_name !== undefined ? { testName: event.payload.test_name } : {}),
+        ...(event.payload.excluded_platforms !== undefined ? { excludedPlatforms: [...event.payload.excluded_platforms] } : {}),
       };
 
       state.tests.set(nextTest.id, nextTest);
@@ -289,7 +290,16 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
         throw new Error(`Cannot replay TestChanged from ${path}: missing test '${event.payload.test_id}'`);
       }
 
-      test.description = event.payload.description;
+      if (event.payload.description !== undefined) {
+        test.description = event.payload.description;
+      }
+      if (event.payload.excluded_platforms !== undefined) {
+        if (event.payload.excluded_platforms.length > 0) {
+          test.excludedPlatforms = [...event.payload.excluded_platforms];
+        } else {
+          delete test.excludedPlatforms;
+        }
+      }
       touchEntity(state.entityRevisions, "test", test.id, event.id);
       break;
     }

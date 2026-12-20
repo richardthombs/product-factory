@@ -10,10 +10,14 @@ import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
+import { normaliseExcludedPlatforms } from "./excludedPlatforms.js";
 
 export type ChangeTestOptions = {
   testId: string;
-  description: string;
+  /** The new description. Omit to keep the current one. */
+  description?: string;
+  /** Replaces the platforms the scenario does not apply to; an empty list makes it apply to every platform. Omit to keep them. */
+  excludedPlatforms?: string[];
   actorId?: string;
   actorType?: "agent" | "human" | "system";
   changeProposalId?: string;
@@ -29,13 +33,20 @@ export type ChangeTestResult = {
   file: string;
 };
 
-/** Changes what an existing test scenario describes. Its TEST id, and so the test code that refers to it, stay the same. */
+/**
+ * Changes what an existing test scenario describes, the platforms it does not
+ * apply to, or both. Its TEST id, and so the test code that refers to it, stay the same.
+ */
 export async function changeTest(options: ChangeTestOptions): Promise<ChangeTestResult> {
   const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
   const modelRoot = options.modelRoot ?? DEFAULT_MODEL_ROOT;
   const actorType = options.actorType ?? "agent";
   const actorId = options.actorId ?? "test_agent";
-  const description = options.description.trim();
+  const description = options.description?.trim();
+  const excludedPlatforms = options.excludedPlatforms === undefined ? undefined : normaliseExcludedPlatforms(options.excludedPlatforms);
+  if (description === undefined && excludedPlatforms === undefined) {
+    throw new Error("Give a new description, excluded platforms, or both");
+  }
   const validation = await validateEvents(eventsRoot);
 
   if (validation.errors.length > 0) {
@@ -48,11 +59,14 @@ export async function changeTest(options: ChangeTestOptions): Promise<ChangeTest
   if (!test) {
     throw new Error(`Test '${options.testId}' does not exist`);
   }
-  if (description.length === 0) {
-    throw new Error("A test scenario description is required");
+  if (description !== undefined && description.length === 0) {
+    throw new Error("A test scenario description cannot be empty");
   }
-  if (test.description === description) {
-    throw new Error(`Test '${test.id}' already has this description`);
+  const sameDescription = description === undefined || test.description === description;
+  const current = [...(test.excludedPlatforms ?? [])].sort().join(",");
+  const sameExclusions = excludedPlatforms === undefined || [...excludedPlatforms].sort().join(",") === current;
+  if (sameDescription && sameExclusions) {
+    throw new Error(`Test '${test.id}' already has this description and these excluded platforms`);
   }
 
   const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
@@ -67,7 +81,8 @@ export async function changeTest(options: ChangeTestOptions): Promise<ChangeTest
     ...(metadata ? { metadata } : {}),
     payload: {
       test_id: test.id,
-      description,
+      ...(description !== undefined && !sameDescription ? { description } : {}),
+      ...(excludedPlatforms !== undefined && !sameExclusions ? { excluded_platforms: excludedPlatforms } : {}),
     },
   };
 

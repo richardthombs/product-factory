@@ -7,6 +7,7 @@ async function main(): Promise<void> {
   const result = await createTest({
     acceptanceCriterionId: requiredArg(args, "acceptance-criterion"),
     description: requiredArg(args, "description"),
+    excludedPlatforms: args["exclude-platform"],
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
     changeProposalId: singleArg(args, "change-proposal-id"),

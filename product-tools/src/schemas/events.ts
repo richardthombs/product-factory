@@ -161,6 +161,16 @@ export const capabilityStatusChangedPayloadSchema = z
   })
   .strict();
 
+/** An operating system name as test runs record it: linux, windows, macos, or another lower-case name. */
+export const platformNameSchema = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9._-]*$/, "must be a platform name such as linux, windows or macos");
+
+/** Platforms a test scenario does not apply to. Results reported on them are ignored. */
+const excludedPlatformsSchema = z
+  .array(platformNameSchema)
+  .refine((platforms) => new Set(platforms).size === platforms.length, "must not list a platform twice");
+
 export const testCreatedPayloadSchema = z
   .object({
     test_id: testIdSchema,
@@ -170,6 +180,8 @@ export const testCreatedPayloadSchema = z
     // Recorded only by TestCreated events written before tests had scenario descriptions.
     file_path: z.string().min(1).optional(),
     test_name: z.string().min(1).optional(),
+    // Platforms the scenario does not apply to. Absent when it applies to every platform.
+    excluded_platforms: excludedPlatformsSchema.refine((platforms) => platforms.length > 0, "must list at least one platform").optional(),
   })
   .strict()
   .superRefine((value, context) => {
@@ -192,9 +204,14 @@ export const testCreatedPayloadSchema = z
 export const testChangedPayloadSchema = z
   .object({
     test_id: testIdSchema,
-    description: z.string().min(1),
+    description: z.string().min(1).optional(),
+    // Replaces the platforms the scenario does not apply to; an empty list means it applies to every platform.
+    excluded_platforms: excludedPlatformsSchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine((value) => value.description !== undefined || value.excluded_platforms !== undefined, {
+    message: "a TestChanged event must change the description, the excluded platforms or both",
+  });
 
 const baseEventSchema = z
   .object({

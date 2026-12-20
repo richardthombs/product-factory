@@ -172,4 +172,57 @@ describe("test scenarios", () => {
     const invalid = await validateEvents(store.eventsRoot);
     expect(invalid.errors.map((error) => error.message)).toEqual(["payload: file_path and test_name must be given together"]);
   });
+
+  describe("platforms a scenario does not apply to", () => {
+    async function eventFiles(store: Store): Promise<string[]> {
+      return (await listFilesRecursive(store.eventsRoot)).sort();
+    }
+
+    it("records the platforms a new scenario is excluded from [TEST-248]", async () => {
+      const store = await storeWithAcceptanceCriterion("exclude-create-");
+      const result = await createTest({
+        acceptanceCriterionId: "AC-001",
+        description: "Clean up a socket file left by a crashed hub.",
+        excludedPlatforms: ["windows"],
+        occurredAt: "2026-05-31T09:15:00.000Z",
+        eventsRoot: store.eventsRoot,
+        modelRoot: store.modelRoot,
+      });
+
+      const event = YAML.parse(await readFile(result.file, "utf8"));
+      expect(event.payload).toMatchObject({ test_id: result.testId, excluded_platforms: ["windows"] });
+      const projected = YAML.parse(await readFile(path.join(store.modelRoot, "tests", `${result.testId}.yaml`), "utf8"));
+      expect(projected.excluded_platforms).toEqual(["windows"]);
+      expect((await validateEvents(store.eventsRoot)).errors).toEqual([]);
+    });
+
+    it("replaces a scenario's excluded platforms, or clears them, keeping its description [TEST-249]", async () => {
+      const store = await storeWithAcceptanceCriterion("exclude-change-");
+      const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
+      const created = await createTest({ ...common, acceptanceCriterionId: "AC-001", description: "Runs everywhere but Windows.", excludedPlatforms: ["windows"], occurredAt: "2026-05-31T09:15:00.000Z" });
+      const projected = async () => YAML.parse(await readFile(path.join(store.modelRoot, "tests", `${created.testId}.yaml`), "utf8"));
+
+      const changed = await changeTest({ ...common, testId: created.testId, excludedPlatforms: ["macos"], occurredAt: "2026-05-31T09:16:00.000Z" });
+      expect(YAML.parse(await readFile(changed.file, "utf8")).payload).toEqual({ test_id: created.testId, excluded_platforms: ["macos"] });
+      expect(await projected()).toMatchObject({ description: "Runs everywhere but Windows.", excluded_platforms: ["macos"] });
+
+      await changeTest({ ...common, testId: created.testId, excludedPlatforms: [], occurredAt: "2026-05-31T09:17:00.000Z" });
+      const cleared = await projected();
+      expect(cleared.description).toBe("Runs everywhere but Windows.");
+      expect(cleared.excluded_platforms).toBeUndefined();
+    });
+
+    it("rejects a platform name that is not valid, writing nothing [TEST-250]", async () => {
+      const store = await storeWithAcceptanceCriterion("exclude-invalid-");
+      const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
+      const before = await eventFiles(store);
+      await expect(createTest({ ...common, acceptanceCriterionId: "AC-001", description: "S", excludedPlatforms: ["Windows XP"] })).rejects.toThrow("Not a platform name: 'Windows XP'");
+      expect(await eventFiles(store)).toEqual(before);
+
+      const created = await createTest({ ...common, acceptanceCriterionId: "AC-001", description: "S", occurredAt: "2026-05-31T09:15:00.000Z" });
+      const afterCreate = await eventFiles(store);
+      await expect(changeTest({ ...common, testId: created.testId, excludedPlatforms: ["Windows XP"] })).rejects.toThrow("Not a platform name: 'Windows XP'");
+      expect(await eventFiles(store)).toEqual(afterCreate);
+    });
+  });
 });

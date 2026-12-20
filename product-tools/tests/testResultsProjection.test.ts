@@ -6,6 +6,7 @@ import path from "node:path";
 import YAML from "yaml";
 import { afterEach, describe, expect, it } from "vitest";
 import { changeAcceptanceCriterion } from "../src/commands/changeAcceptanceCriterion.js";
+import { changeTest } from "../src/commands/changeTest.js";
 import { createCapability } from "../src/commands/createCapability.js";
 import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
@@ -714,5 +715,53 @@ describe("test results by platform", () => {
     }
     // Coverage is shown once, apart from the platforms: AC-003 has no tests.
     expect(results.testStatuses.get("PROD-001")?.coverage).toBe("partial_coverage");
+  });
+
+  describe("tests excluded from a platform", () => {
+    /** The model with TEST-ids excluded from windows. */
+    async function storeExcluding(testIds: string[]) {
+      const store = await modelStore();
+      for (const [index, testId] of testIds.entries()) {
+        await changeTest({ testId, excludedPlatforms: ["windows"], occurredAt: `2026-06-01T09:1${index}:00.000Z`, eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
+      }
+      return refreshedStore(store);
+    }
+    const countsOn = (results: TestResultsProjection, id: string, platform: string) =>
+      results.testStatuses.get(id)?.platforms.find((entry) => entry.platform === platform);
+
+    it("leaves a test out of every count on a platform it is excluded from [TEST-251]", async () => {
+      const store = await storeExcluding(["TEST-004"]);
+      const all = ["TEST-001", "TEST-002", "TEST-003"].map((id): [string, "passed"] => [id, "passed"]);
+      writeRun(store.testEventsDir, "run-linux", "2026-06-02T09:00:00Z", [...all, ["TEST-004", "passed"]], { platform: "linux" });
+      writeRun(store.testEventsDir, "run-windows", "2026-06-02T10:00:00Z", [...all, ["TEST-004", "skipped"]], { platform: "windows" });
+      writeRun(store.testEventsDir, "run-macos", "2026-06-02T11:00:00Z", [...all, ["TEST-004", "passed"]], { platform: "macos" });
+
+      const results = await projectAll(store, { platforms: ["linux", "windows", "macos"] });
+      expect(countsOn(results, "FEAT-001", "windows")).toMatchObject({ status: "all_passed", total: 3, passed: 3, skipped: 0, notApplicable: 1 });
+      expect(countsOn(results, "FEAT-001", "linux")).toMatchObject({ status: "all_passed", total: 4, passed: 4, notApplicable: 0 });
+      expect(countsOn(results, "FEAT-001", "macos")).toMatchObject({ status: "all_passed", total: 4, passed: 4 });
+    });
+
+    it("ignores results a test reports on a platform it is excluded from [TEST-252]", async () => {
+      const store = await storeExcluding(["TEST-001"]);
+      writeRun(store.testEventsDir, "run-windows", "2026-06-02T09:00:00Z", [["TEST-001", "failed"], ["TEST-002", "passed"]], { platform: "windows" });
+
+      const results = await projectAll(store, { platforms: ["linux", "windows"] });
+      const windows = results.tests.get("TEST-001")?.find((entry) => entry.platform === "windows");
+      expect(windows).toMatchObject({ excluded: true, lastResult: null, skippedSince: null });
+      expect(countsOn(results, "TEST-001", "windows")).toMatchObject({ status: "not_applicable", total: 0, failed: 0, notApplicable: 1 });
+      expect(countsOn(results, "AC-001", "windows")).toMatchObject({ status: "all_passed", total: 1, passed: 1, failed: 0, notApplicable: 1 });
+    });
+
+    it("makes a node not applicable on a platform none of its tests applies to [TEST-253]", async () => {
+      // AC-001 has TEST-001 and TEST-002.
+      const store = await storeExcluding(["TEST-001", "TEST-002"]);
+      writeRun(store.testEventsDir, "run-windows", "2026-06-02T09:00:00Z", [["TEST-003", "passed"], ["TEST-004", "passed"]], { platform: "windows" });
+
+      const results = await projectAll(store, { platforms: ["windows"] });
+      expect(countsOn(results, "AC-001", "windows")).toMatchObject({ status: "not_applicable", total: 0, notApplicable: 2 });
+      expect(countsOn(results, "REQ-001", "windows")).toMatchObject({ status: "all_passed", total: 1, passed: 1, notApplicable: 2 });
+      expect(countsOn(results, "FEAT-001", "windows")).toMatchObject({ status: "all_passed", total: 2, passed: 2 });
+    });
   });
 });

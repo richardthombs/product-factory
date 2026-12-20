@@ -19,6 +19,8 @@ List the operating systems your tests should run on, and every node shows an ico
 }
 ```
 
+A test scenario that cannot apply to one of these platforms can exclude it, for example `npm run create-test -- … --exclude-platform windows`. It then counts towards nothing on that platform, and the review UI shows that platform as not applicable, in grey.
+
 Leave `platforms` out to expect no particular platform. Each node then shows an icon only for the platforms that actually ran tests beneath it, still counting every test beneath it, and a node whose tests have never run anywhere shows a red Never run.
 
 Results from runs recorded before platforms were count on every listed platform; with none listed, they are shown as an unrecorded platform. Whether every acceptance criterion has tests is shown once, as a red No tests or a yellow Partial coverage, apart from the platform icons.

@@ -373,6 +373,17 @@ code {
   color: #cf222e;
 }
 
+/* No test beneath applies to this platform. */
+.pf-platform-status--not_applicable {
+  color: #8c959f;
+}
+
+.pf-badge--result-not_applicable {
+  border-color: #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+}
+
 .pf-badge--result-never_run,
 .pf-badge--test-status-never_run {
   border-color: #d0d7de;

@@ -111,6 +111,14 @@ export function TestStatusPills({ testStatus, kind }: { testStatus: NodeTestStat
 /** "Linux: 3 of 4 tests passed", or for a single test "Linux: passed". */
 export function describePlatformStatus(entry: PlatformTestStatusView, single: boolean): { summary: string; detail: string } {
   const name = formatPlatformName(entry.platform);
+  if (entry.status === "not_applicable") {
+    return {
+      summary: `${name}: not applicable`,
+      detail: single
+        ? `This test does not apply to ${name}, so it is not counted there and any results reported there are ignored.`
+        : `None of the tests beneath this applies to ${name}.`,
+    };
+  }
   if (single) {
     const outcome = entry.passed ? "passed" : entry.failed ? "failed" : entry.incomplete ? "incomplete" : entry.skipped ? "skipped" : "never run";
     const detail = {
@@ -128,6 +136,7 @@ export function describePlatformStatus(entry: PlatformTestStatusView, single: bo
       [entry.incomplete, "incomplete"],
       [entry.skipped, "skipped"],
       [entry.neverRun, "never run"],
+      [entry.notApplicable, "not applicable"],
     ] as const
   )
     .filter(([count]) => count > 0)
@@ -243,6 +252,19 @@ export function TestResultSummary({ results, now, branch }: TestResultSummaryPro
 }
 
 function PlatformResultLine({ results, now, branch }: { results: PlatformResultsView; now: string; branch: string | null }) {
+  if (results.excluded && results.platform) {
+    const name = formatPlatformName(results.platform);
+    return (
+      <span className="pf-result" data-platform={results.platform}>
+        <Pill
+          className="pf-badge--result pf-badge--result-not_applicable"
+          label={<ResultLabel platform={results.platform} label="Not applicable" />}
+          description={`This test does not apply to ${name}. Any results reported on ${name} are ignored.`}
+          data={{ "data-result": "not_applicable" }}
+        />
+      </span>
+    );
+  }
   const result = results.lastResult;
   return (
     <span className="pf-result" data-platform={results.platform ?? undefined}>

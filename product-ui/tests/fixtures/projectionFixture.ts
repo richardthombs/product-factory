@@ -9,9 +9,10 @@ import type {
 
 /** A node's tests on one platform; status follows from the counts, which default to zero. */
 export function onPlatform(platform: string, counts: Partial<Omit<PlatformTestStatusView, "platform" | "status" | "total">>): PlatformTestStatusView {
-  const full = { passed: 0, failed: 0, incomplete: 0, skipped: 0, neverRun: 0, ...counts };
+  const full = { passed: 0, failed: 0, incomplete: 0, skipped: 0, neverRun: 0, notApplicable: 0, ...counts };
   const total = full.passed + full.failed + full.incomplete + full.skipped + full.neverRun;
-  return { platform, status: full.passed === total ? "all_passed" : full.passed > 0 ? "some_passed" : "none_passed", total, ...full };
+  const status = total === 0 ? "not_applicable" : full.passed === total ? "all_passed" : full.passed > 0 ? "some_passed" : "none_passed";
+  return { platform, status, total, ...full };
 }
 
 /** A node's test status with results on the given platforms. */
@@ -32,7 +33,7 @@ export function testStatus(status: "no_tests" | "never_run" | "partial_coverage"
 
 /** Results of a test that has never run anywhere. */
 export function neverRun(): PlatformResultsView[] {
-  return [{ platform: null, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }];
+  return [{ platform: null, excluded: false, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }];
 }
 
 function change(eventNumber: number, eventType: string, summary: string, detail: string | null = null): ChangeView {
@@ -139,6 +140,7 @@ export function createProjectionFixture(): ProjectionViewModel {
                         description: null,
                         filePath: "tests/export.test.ts",
                         testName: "exports requirements as markdown",
+                        excludedPlatforms: [],
                         revision: { revision: 1, lastEventId: "EVT-20260601-0007" },
                         changes: [
                           change(7, "TestCreated", "Test linked", "exports requirements as markdown (tests/export.test.ts)"),

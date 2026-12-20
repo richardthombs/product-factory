@@ -10,11 +10,14 @@ import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
+import { normaliseExcludedPlatforms } from "./excludedPlatforms.js";
 
 export type CreateTestOptions = {
   acceptanceCriterionId: string;
   /** What the test scenario checks. The test code refers to the scenario by its TEST id. */
   description: string;
+  /** Platforms the scenario does not apply to, such as windows. Omit when it applies to every platform. */
+  excludedPlatforms?: string[];
   actorId?: string;
   actorType?: "agent" | "human" | "system";
   changeProposalId?: string;
@@ -52,6 +55,7 @@ export async function createTest(options: CreateTestOptions): Promise<CreateTest
   if (description.length === 0) {
     throw new Error("A test scenario description is required");
   }
+  const excludedPlatforms = normaliseExcludedPlatforms(options.excludedPlatforms ?? []);
 
   const state = replayEvents(validation.events);
   const acceptanceCriterion = state.acceptanceCriteria.get(options.acceptanceCriterionId);
@@ -83,6 +87,7 @@ export async function createTest(options: CreateTestOptions): Promise<CreateTest
       test_id: testId,
       acceptance_criterion_id: acceptanceCriterion.id,
       description,
+      ...(excludedPlatforms.length > 0 ? { excluded_platforms: excludedPlatforms } : {}),
     },
   };
 

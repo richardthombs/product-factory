@@ -65,7 +65,8 @@ async function main(): Promise<void> {
     console.log(`${entry.platform}:`);
     console.log(
       `- tests: ${entry.passed} of ${entry.total} passed; ${entry.failed} failed, ${entry.incomplete} incomplete, ` +
-        `${entry.skipped} skipped, ${entry.neverRun} never run${stale > 0 ? `; ${stale} with stale results` : ""}`,
+        `${entry.skipped} skipped, ${entry.neverRun} never run${entry.notApplicable > 0 ? `; ${entry.notApplicable} not applicable` : ""}` +
+        `${stale > 0 ? `; ${stale} with stale results` : ""}`,
     );
 
     // Features recorded as implemented, by how many of their tests passed on this platform. Other recorded statuses are left out.
@@ -75,7 +76,8 @@ async function main(): Promise<void> {
       `- implemented features: ${byStatus("all_passed")} all passed, ${byStatus("some_passed")} some passed, ${byStatus("none_passed")} none passed, ` +
         `${byStatus("no_tests")} with no tests`,
     );
-    for (const feature of implemented.filter((candidate) => statusOfFeature(candidate.id) !== "all_passed")) {
+    // A feature whose tests all do not apply to this platform has nothing to pass here.
+    for (const feature of implemented.filter((candidate) => !["all_passed", "not_applicable"].includes(statusOfFeature(candidate.id)))) {
       const counts = onPlatform(feature.id);
       console.log(`- implemented but not all passed: ${feature.id}${counts ? ` (${counts.passed} of ${counts.total})` : " (no tests)"}`);
     }

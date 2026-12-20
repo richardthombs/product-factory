@@ -267,6 +267,8 @@ npm run change-test -- --test TEST-071 --description "A clearer description."
 
 This verifies the test exists and writes a `TestChanged` event.
 
+A scenario that cannot apply to some platform, such as a test of Unix socket files on Windows, can exclude it. Give `--exclude-platform windows` (repeatable) to `create-test`, or to `change-test` to replace a scenario's exclusions; `change-test --no-excluded-platforms` makes it apply everywhere again. An excluded test counts towards nothing on that platform, results it reports there are ignored, and the review UI shows that platform as not applicable, with a grey icon. The test code should still skip itself there.
+
 To see the latest results:
 
 ```bash

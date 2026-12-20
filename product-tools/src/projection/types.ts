@@ -48,6 +48,8 @@ export type TestState = {
   /** Recorded only by tests created before scenarios had descriptions. */
   filePath?: string;
   testName?: string;
+  /** Platforms the scenario does not apply to. Absent when it applies to every platform. */
+  excludedPlatforms?: string[];
 };
 
 export type EntityRevisionState = {

@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createCapability } from "../../product-tools/src/commands/createCapability.js";
 import { createFeature } from "../../product-tools/src/commands/createFeature.js";
 import { createProduct } from "../../product-tools/src/commands/createProduct.js";
+import { changeTest } from "../../product-tools/src/commands/changeTest.js";
 import { createTest } from "../../product-tools/src/commands/createTest.js";
 import { runFetchTestResults } from "../../product-tools/src/commands/fetchTestResults.js";
 import type { ProjectionViewModel } from "../src/contract/projectionViewModel.js";
@@ -167,5 +168,48 @@ describe("test results by platform in the review UI", () => {
     }
     const header = screen.getByLabelText("Projection summary");
     expect([...header.querySelectorAll(".pf-platform-status")].map((entry) => spokenText(entry))).toEqual(["Linux: 0 of 1 test passed", "Windows: 1 of 1 test passed"]);
+  });
+
+  describe("tests that do not apply to a platform", () => {
+    async function excludeFromWindows(root: string, testId: string) {
+      await changeTest({ testId, excludedPlatforms: ["windows"], occurredAt: "2026-06-01T09:30:00.000Z", eventsRoot: path.join(root, "product-events"), modelRoot: path.join(root, "product-model") });
+    }
+
+    it("shows a test excluded from Windows as not applicable there, not as skipped or never run [TEST-254]", async () => {
+      const { root, eventsRoot, testEventsDir } = await repository(1, { testResults: { platforms: ["linux", "windows"] } });
+      await excludeFromWindows(root, "TEST-001");
+      await writeRun(testEventsDir, "run-linux", "2026-06-02T09:00:00Z", "passed", "linux");
+      await writeRun(testEventsDir, "run-windows", "2026-06-02T10:00:00Z", "skipped", "windows");
+
+      render(<ProductModelView projection={await projectionOf(eventsRoot)} defaultSelectedId="TEST-001" />);
+      expandAll();
+      const icon = row("TEST-001").querySelector<HTMLElement>('.pf-platform-status[data-platform="windows"]')!;
+      expect(icon.getAttribute("data-status")).toBe("not_applicable");
+      expect(spokenText(icon)).toBe("Windows: not applicable");
+      expect(icon.closest(".pf-tooltip__trigger")?.getAttribute("aria-describedby")).toBeTruthy();
+      const tooltip = document.getElementById(icon.closest(".pf-tooltip__trigger")!.getAttribute("aria-describedby")!)!;
+      expect(tooltip.textContent).toContain("does not apply to Windows");
+
+      const details = screen.getByLabelText("Entity details");
+      const excluded = within(details).getByText("Excluded from", { selector: "dt" }).nextElementSibling!;
+      expect(excluded.textContent).toBe("Windows");
+      const windowsLine = details.querySelector('.pf-result[data-platform="windows"]')!;
+      expect(spokenText(windowsLine)).toBe("Windows: Not applicable");
+      expect(windowsLine.textContent).not.toMatch(/Skipped|Never run/);
+    });
+
+    it("counts tests that do not apply to a platform separately in the icon's tooltip [TEST-255]", async () => {
+      const { root, eventsRoot, testEventsDir } = await repository(3, { testResults: { platforms: ["windows"] } });
+      await excludeFromWindows(root, "TEST-003");
+      for (const testId of ["TEST-001", "TEST-002", "TEST-003"]) {
+        await writeRun(testEventsDir, `run-${testId}`, "2026-06-02T09:00:00Z", testId === "TEST-003" ? "skipped" : "passed", "windows", testEventsDir, testId);
+      }
+
+      render(<ProductModelView projection={await projectionOf(eventsRoot)} />);
+      const icon = row("FEAT-001").querySelector<HTMLElement>('.pf-platform-status[data-platform="windows"]')!;
+      expect(icon.getAttribute("data-status")).toBe("all_passed");
+      const tooltip = document.getElementById(icon.closest(".pf-tooltip__trigger")!.getAttribute("aria-describedby")!)!;
+      expect(tooltip.textContent).toBe("Windows: 2 of 2 tests passed. 1 not applicable.");
+    });
   });
 });

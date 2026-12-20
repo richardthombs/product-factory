@@ -51,6 +51,8 @@ export type TestView = {
   /** Recorded only by tests created before scenarios had descriptions; otherwise null. */
   filePath: string | null;
   testName: string | null;
+  /** Platforms the scenario does not apply to. Empty when it applies to every platform. */
+  excludedPlatforms: string[];
   revision: RevisionView | null;
   /** Newest first. */
   changes: ChangeView[];
@@ -102,20 +104,24 @@ export type TestResultsView = {
  * null appears only when no platforms are declared, for a test that has no
  * results on any platform.
  */
-export type PlatformResultsView = TestResultsView & { platform: string | null };
+export type PlatformResultsView = TestResultsView & {
+  platform: string | null;
+  /** True when the scenario does not apply to this platform; any results reported there are ignored. */
+  excluded: boolean;
+};
 
 /** Words used for a single test's outcome and for coverage. */
 export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_tests", "never_run", "passed"] as const;
 export type TestStatus = (typeof TEST_STATUSES)[number];
 
-/** A single test's latest outcome on one platform. Only passed counts as a pass. */
-export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "never_run";
+/** A single test's latest outcome on one platform. Only passed counts as a pass; not applicable does not count. */
+export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "never_run" | "not_applicable";
 
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type CoverageView = "no_tests" | "partial_coverage" | "covered";
 
-/** All, some or none of the tests beneath a node passed on a platform: shown green, yellow or red. */
-export type PlatformStatusView = "all_passed" | "some_passed" | "none_passed";
+/** All, some or none of the tests beneath a node passed on a platform (green, yellow or red), or none applies to it (grey). */
+export type PlatformStatusView = "all_passed" | "some_passed" | "none_passed" | "not_applicable";
 
 /**
  * A node's tests on one platform, counted by their latest outcome there.
@@ -125,13 +131,15 @@ export type PlatformStatusView = "all_passed" | "some_passed" | "none_passed";
 export type PlatformTestStatusView = {
   platform: string;
   status: PlatformStatusView;
-  /** Every test beneath the node, whether or not it ran on this platform. */
+  /** Every test beneath the node that applies to this platform, whether or not it ran there. */
   total: number;
   passed: number;
   failed: number;
   incomplete: number;
   skipped: number;
   neverRun: number;
+  /** Tests beneath the node excluded from this platform. They are not in the total. */
+  notApplicable: number;
 };
 
 export type NodeTestStatusView = {

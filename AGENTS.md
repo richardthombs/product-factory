@@ -398,6 +398,8 @@ npm run change-test -- --test TEST-071 --description "A clearer description of t
 
 This writes a `TestChanged` event. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
 
+If a scenario cannot apply to a platform, for example because it tests something only Linux and macOS have, exclude that platform with `--exclude-platform windows` on `create-test`, or on `change-test` for an existing scenario (`--no-excluded-platforms` removes exclusions). Do not leave such a test simply skipped: a skip counts as not passed, while an excluded platform is not counted at all. Keep the test code's own skip in line with the exclusion.
+
 ---
 
 ## Agent Workflow Expectations

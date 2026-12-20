@@ -58,7 +58,7 @@ function statusFromResults([testResults]: PlatformResultsView[]) {
 }
 
 function test(id: string, description: string | null, testResults: PlatformResultsView[]): TestView {
-  return { kind: "test", id, description, filePath: null, testName: null, revision: null, changes: [], results: testResults, testStatus: statusFromResults(testResults) };
+  return { kind: "test", id, description, filePath: null, testName: null, excludedPlatforms: [], revision: null, changes: [], results: testResults, testStatus: statusFromResults(testResults) };
 }
 
 /**
