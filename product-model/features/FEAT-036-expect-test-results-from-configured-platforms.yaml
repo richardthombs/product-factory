@@ -4,10 +4,10 @@
 capability_id: CAP-004
 description: Lets a repository declare in its configuration the platforms it tests on. Each declared platform gets its own result, a declared platform without results shows as never run, and results from other platforms are ignored.
 id: FEAT-036
-last_event_id: EVT-20261219-0699
+last_event_id: EVT-20261220-0059
 name: Expect test results from configured platforms
 requirement_ids:
   - REQ-081
-revision: 6
-status: in_delivery
-status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
+revision: 7
+status: implemented
+status_reason: Implemented and passing on Linux, Windows and macOS in CI.

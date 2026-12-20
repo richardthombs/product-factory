@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 86
 - Acceptance Criteria: 218
 - Tests: 247
-- Projected from events: 910
-- Last event: EVT-20261220-0057 @ 2026-12-20T07:13:27.187Z
+- Projected from events: 912
+- Last event: EVT-20261220-0059 @ 2026-12-20T07:17:26.135Z
 
 # Capabilities
 
@@ -591,10 +591,10 @@ Requirements:
     - **AC-127**: Given an NUnit test with a [Retry] attribute that passes only after failing, when it runs, then its test_finished event has status passed and is flagged flaky.
     - **AC-128**: Given an NUnit test with an [Ignore] attribute and a ProductTest attribute, when the tests run, then a test_finished event with status skipped is written for its TEST id.
 
-### FEAT-035 — Record the platform of test runs (in_delivery)
+### FEAT-035 — Record the platform of test runs (implemented)
 
 Records which operating system, processor architecture and runtime each test run used, and gives every node a separate test result for each platform declared in the configuration, never combining platforms into one result.
-Status reason: Reworking: each declared platform gets its own result, with no combined result across platforms.
+Status reason: Implemented and passing on Linux, Windows and macOS in CI.
 
 
 Requirements:
@@ -611,10 +611,10 @@ Requirements:
     - **AC-198**: Given declared platforms, when a node is shown in the review UI, then it shows one icon for each declared platform, in the order the configuration lists them, coloured by how many of the tests beneath it passed on that platform, and no numbers. `TEST-227`.
     - **AC-199**: Given no declared platforms, when the review UI is shown, then each node shows an icon only for the platforms that produced results for the tests beneath it, with every test beneath it counting towards each of those platforms, and a node whose tests have no results on any platform shows Never run in red. `TEST-228`.
 
-### FEAT-036 — Expect test results from configured platforms (in_delivery)
+### FEAT-036 — Expect test results from configured platforms (implemented)
 
 Lets a repository declare in its configuration the platforms it tests on. Each declared platform gets its own result, a declared platform without results shows as never run, and results from other platforms are ignored.
-Status reason: Reworking: each declared platform gets its own result, with no combined result across platforms.
+Status reason: Implemented and passing on Linux, Windows and macOS in CI.
 
 
 Requirements:

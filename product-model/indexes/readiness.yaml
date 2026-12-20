@@ -156,12 +156,12 @@ features:
     status_reason: Specified for packaging Product Factory; not yet reviewed.
   - capability_id: CAP-004
     feature_id: FEAT-035
-    status: in_delivery
-    status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
+    status: implemented
+    status_reason: Implemented and passing on Linux, Windows and macOS in CI.
   - capability_id: CAP-004
     feature_id: FEAT-036
-    status: in_delivery
-    status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
+    status: implemented
+    status_reason: Implemented and passing on Linux, Windows and macOS in CI.
   - capability_id: CAP-004
     feature_id: FEAT-037
     status: implemented

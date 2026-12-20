@@ -969,8 +969,8 @@ capabilities:
                 text: Given no declared platforms, when the review UI is shown, then each node shows an icon only for the platforms that produced results for the tests beneath it, with every test beneath it counting towards each of those platforms, and a node whose tests have no results on any platform shows Never run in red.
             description: Every node shall have a separate test status for each platform, from that platform's results alone, and no status combining platforms. When the configuration declares platforms, a node has a status for each of them; when it declares none, a node has a status only for each platform that produced results for the tests beneath it, and a node whose tests have no results on any platform is shown as never run.
             requirement_id: REQ-080
-        status: in_delivery
-        status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
+        status: implemented
+        status_reason: Implemented and passing on Linux, Windows and macOS in CI.
       - feature_id: FEAT-036
         feature_name: Expect test results from configured platforms
         requirements:
@@ -993,8 +993,8 @@ capabilities:
                 text: Given declared platforms and a test that failed on one of them, when the model tree is shown, then no node above the test shows that platform in green, and its other platforms are unaffected.
             description: The system shall read an optional list of platforms from the configuration file. When it lists platforms, a test with no result on a listed platform shall be never run on that platform, results from runs on other platforms shall count towards no result, and the test-results report shall say how many runs it ignored.
             requirement_id: REQ-081
-        status: in_delivery
-        status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
+        status: implemented
+        status_reason: Implemented and passing on Linux, Windows and macOS in CI.
       - feature_id: FEAT-037
         feature_name: Import test results from other sources
         requirements:
@@ -1365,7 +1365,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 910
-  last_event_id: EVT-20261220-0057
-  last_occurred_at: 2026-12-20T07:13:27.187Z
+  event_count: 912
+  last_event_id: EVT-20261220-0059
+  last_occurred_at: 2026-12-20T07:17:26.135Z
   test_count: 247

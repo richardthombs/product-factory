@@ -4,11 +4,11 @@
 capability_id: CAP-004
 description: Records which operating system, processor architecture and runtime each test run used, and gives every node a separate test result for each platform declared in the configuration, never combining platforms into one result.
 id: FEAT-035
-last_event_id: EVT-20261219-0698
+last_event_id: EVT-20261220-0058
 name: Record the platform of test runs
 requirement_ids:
   - REQ-079
   - REQ-080
-revision: 7
-status: in_delivery
-status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
+revision: 8
+status: implemented
+status_reason: Implemented and passing on Linux, Windows and macOS in CI.
