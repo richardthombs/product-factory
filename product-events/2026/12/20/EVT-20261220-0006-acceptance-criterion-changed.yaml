@@ -1,0 +1,18 @@
+id: EVT-20261220-0006
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:21.258Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-096
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-096
+  text: Given a skip after an earlier pass or failure on the same platform, when
+    results are projected, then the test's details still show that earlier
+    result, labelled skipped, and on that platform the test counts as not
+    passed.

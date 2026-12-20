@@ -1,0 +1,17 @@
+id: EVT-20261220-0008
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:25.560Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-117
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-117
+  text: Given a test with no result on a platform, when it is shown in the review
+    UI, then its icon for that platform is red and its tooltip says it has never
+    run there, never that it passed or failed.

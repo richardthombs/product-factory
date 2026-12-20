@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-096
-last_event_id: EVT-20261219-0292
+last_event_id: EVT-20261220-0006
 requirement_id: REQ-044
-revision: 2
+revision: 3
 tests:
   - TEST-092
-text: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run.
+text: Given a skip after an earlier pass or failure on the same platform, when results are projected, then the test's details still show that earlier result, labelled skipped, and on that platform the test counts as not passed.

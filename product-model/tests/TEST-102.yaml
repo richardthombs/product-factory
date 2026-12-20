@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-106
-description: Project results from a commit that predates AC-001's latest wording; its tests keep Passed with a Stale label, which every node above carries.
+description: Project results from a commit that predates AC-001's latest wording; its tests are labelled Stale in their details, still count by their outcome, and no node above carries a Stale label.
 id: TEST-102
-last_event_id: EVT-20261219-0397
-revision: 2
+last_event_id: EVT-20261220-0024
+revision: 3

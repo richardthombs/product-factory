@@ -1,0 +1,17 @@
+id: EVT-20261220-0010
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:29.661Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-133
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-133
+  text: Given an implemented feature whose tests have not all passed on a
+    platform, when npm run test-results is run, then the report names that
+    feature under that platform.

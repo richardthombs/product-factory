@@ -1,0 +1,16 @@
+id: EVT-20261220-0030
+type: TestChanged
+occurred_at: 2026-12-20T00:09:13.407Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-130
+        expected_revision: 2
+payload:
+  test_id: TEST-130
+  description: Show an implemented feature with results on two platforms;
+    Implemented is followed by one icon for each platform and no combined badge.

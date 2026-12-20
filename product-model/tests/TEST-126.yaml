@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-133
-description: In a real Git repository, change an acceptance criterion of an implemented feature after its tests ran; npm run test-results then reports 1 stale implemented feature.
+description: With an implemented feature whose tests have not all passed on Linux, run npm run test-results; it names the feature under Linux.
 id: TEST-126
-last_event_id: EVT-20261219-0421
-revision: 2
+last_event_id: EVT-20261220-0029
+revision: 3

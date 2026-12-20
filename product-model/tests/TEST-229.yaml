@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-200
-description: With declared platforms linux, windows and macos and results only from Linux and Windows, project test results; the test is Never run on macOS and its Linux and Windows results are unchanged.
+description: With declared platforms linux, windows and macos and results only from Linux and Windows, project test results; the test counts as not passed on macOS, and its Linux and Windows results are unchanged.
 id: TEST-229
-last_event_id: EVT-20261219-0717
-revision: 2
+last_event_id: EVT-20261220-0037
+revision: 3

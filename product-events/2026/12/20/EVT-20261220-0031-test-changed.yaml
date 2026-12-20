@@ -1,0 +1,17 @@
+id: EVT-20261220-0031
+type: TestChanged
+occurred_at: 2026-12-20T00:09:15.521Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-135
+        expected_revision: 1
+payload:
+  test_id: TEST-135
+  description: Show a requirement with results on Linux; its Linux icon has a
+    tooltip, also read by screen readers, saying how many of its tests passed on
+    Linux, and no number appears on the page.

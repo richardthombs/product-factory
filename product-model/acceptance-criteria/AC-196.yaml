@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-196
-last_event_id: EVT-20261219-0702
+last_event_id: EVT-20261220-0015
 requirement_id: REQ-080
-revision: 3
+revision: 4
 tests:
   - TEST-225
-text: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it is Failed on Linux and Passed on Windows, and no combined result is given.
+text: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it has not passed on Linux and has passed on Windows, and nothing combines the two.

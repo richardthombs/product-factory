@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-133
-last_event_id: EVT-20261219-0413
+last_event_id: EVT-20261220-0010
 requirement_id: REQ-053
-revision: 3
+revision: 4
 tests:
   - TEST-126
-text: Given an implemented feature carrying a Stale label, when npm run test-results is run, then the report says how many implemented features are stale.
+text: Given an implemented feature whose tests have not all passed on a platform, when npm run test-results is run, then the report names that feature under that platform.

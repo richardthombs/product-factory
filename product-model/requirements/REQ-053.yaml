@@ -6,8 +6,8 @@ acceptance_criterion_ids:
   - AC-132
   - AC-133
   - AC-134
-description: The system shall report, in npm run test-results, how many features recorded as implemented have each test status.
+description: The system shall report, in npm run test-results, for each platform, how many features recorded as implemented have all, some or none of their tests passed.
 feature_id: FEAT-025
 id: REQ-053
-last_event_id: EVT-20261219-0410
-revision: 7
+last_event_id: EVT-20261220-0009
+revision: 8

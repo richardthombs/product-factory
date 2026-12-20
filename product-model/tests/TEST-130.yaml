@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-137
-description: Show an implemented feature with a flaky pass; Implemented and Passed are followed by a Flaky label with its explanation.
+description: Show an implemented feature with results on two platforms; Implemented is followed by one icon for each platform and no combined badge.
 id: TEST-130
-last_event_id: EVT-20261219-0425
-revision: 2
+last_event_id: EVT-20261220-0030
+revision: 3

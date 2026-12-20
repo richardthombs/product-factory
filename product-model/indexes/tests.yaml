@@ -418,7 +418,7 @@ tests:
     description: Project two runs whose file names sort opposite to their times; the later run supplies the last result.
     id: TEST-091
   - acceptance_criterion_id: AC-096
-    description: Project a pass and a failure followed by runs that skip both tests; the last results are unchanged and marked skipped since the first skipping run, until a later pass clears it.
+    description: On one platform, project a pass and a failure followed by runs that skip both tests; the details keep the earlier results, marked skipped since the first skipping run, both tests count as not passed, and a later pass counts again.
     id: TEST-092
   - acceptance_criterion_id: AC-097
     description: "Project parameterised cases in one run: passed, failed and passed counts as failed; skipped twice as skipped; passed and skipped as passed."
@@ -442,22 +442,22 @@ tests:
     description: Project an unfinished run one minute and thirty minutes after its file last changed; first the test is running with its earlier result kept, then it is incomplete.
     id: TEST-099
   - acceptance_criterion_id: AC-104
-    description: Roll up a model through several runs; each node takes the worst status beneath it, with Partial coverage above Never run, Incomplete above Partial coverage and Failed above all.
+    description: Roll up a model through several runs on one platform; each node counts its tests and their passes, and is all passed, some passed or none passed accordingly.
     id: TEST-100
   - acceptance_criterion_id: AC-105
     description: Roll up an acceptance criterion with no tests; its test status is No tests with no labels.
     id: TEST-101
   - acceptance_criterion_id: AC-106
-    description: Project results from a commit that predates AC-001's latest wording; its tests keep Passed with a Stale label, which every node above carries.
+    description: Project results from a commit that predates AC-001's latest wording; its tests are labelled Stale in their details, still count by their outcome, and no node above carries a Stale label.
     id: TEST-102
   - acceptance_criterion_id: AC-106
-    description: In a real Git repository, change AC-001 after the commit the results came from; its tests are stale, AC-001 stays Passed with a Stale label, and the commit distance is one.
+    description: In a real Git repository, change AC-001 after the commit the results came from; its tests are stale in their details, still count by their outcome, and the commit distance is one.
     id: TEST-103
   - acceptance_criterion_id: AC-107
-    description: Roll up flaky, skipped and running tests; each acceptance criterion carries its test's label, and the feature, capability and product carry all three.
+    description: Roll up flaky, skipped and running tests; a flaky pass counts as passed, a skipped test as not passed, a running test by its previous outcome, and no label reaches the nodes above.
     id: TEST-104
   - acceptance_criterion_id: AC-108
-    description: Count acceptance criteria by test status for two requirements, the feature, the capability and the product.
+    description: Count the tests and their passes on each platform for two requirements, the feature, the capability and the product.
     id: TEST-105
   - acceptance_criterion_id: AC-110
     description: Select a described test and an older test in the review UI; the first shows its scenario, the second its recorded file path and test name.
@@ -487,7 +487,7 @@ tests:
     description: Show tests with stale, flaky, skipped, running and incomplete results in the document view; each carries its label and the matching tooltip explanation.
     id: TEST-114
   - acceptance_criterion_id: AC-117
-    description: Show a test with no result and its acceptance criterion; both show Never run in neutral grey, with no pass or failure.
+    description: Show a test with no result and its acceptance criterion; both show a red platform icon whose tooltip says it has never run, with no pass or failure.
     id: TEST-115
   - acceptance_criterion_id: AC-118
     description: Show an acceptance criterion and a requirement with no tests; both read No tests, with explanations different from Never run.
@@ -520,7 +520,7 @@ tests:
     description: Run npm run test-results with an evolving feature whose tests all pass; it is not counted among implemented features.
     id: TEST-125
   - acceptance_criterion_id: AC-133
-    description: In a real Git repository, change an acceptance criterion of an implemented feature after its tests ran; npm run test-results then reports 1 stale implemented feature.
+    description: With an implemented feature whose tests have not all passed on Linux, run npm run test-results; it names the feature under Linux.
     id: TEST-126
   - acceptance_criterion_id: AC-134
     description: Run npm run test-results with an implemented feature whose tests pass, then fail; it is listed as implemented but failed only once a test fails.
@@ -532,7 +532,7 @@ tests:
     description: Show an implemented feature whose test status is Failed; it shows Implemented then Failed.
     id: TEST-129
   - acceptance_criterion_id: AC-137
-    description: Show an implemented feature with a flaky pass; Implemented and Passed are followed by a Flaky label with its explanation.
+    description: Show an implemented feature with results on two platforms; Implemented is followed by one icon for each platform and no combined badge.
     id: TEST-130
   - acceptance_criterion_id: AC-138
     description: Give a capability a second feature whose test fails, then deprecate that feature; the capability and product go from Failed to Passed, and their counts ignore it.
@@ -547,10 +547,10 @@ tests:
     description: Open the review UI; the header summary shows the product's test status.
     id: TEST-134
   - acceptance_criterion_id: AC-142
-    description: Show a requirement whose tests carry every label; Stale, Flaky, Skipped and Running follow its test status, each with an explanation.
+    description: Show a requirement with results on Linux; its Linux icon has a tooltip, also read by screen readers, saying how many of its tests passed on Linux, and no number appears on the page.
     id: TEST-135
   - acceptance_criterion_id: AC-143
-    description: Roll up a feature with tested acceptance criteria plus an untested requirement; the feature, capability and product are Partial coverage until a test is incomplete or fails, which then rank above it.
+    description: Roll up a feature with tested acceptance criteria plus an untested requirement; the feature, capability and product are marked Partial coverage, whatever their platform results.
     id: TEST-136
   - acceptance_criterion_id: AC-105
     description: Roll up a requirement and a feature that have acceptance criteria but no tests; both are No tests, not Partial coverage.
@@ -817,28 +817,28 @@ tests:
     description: With declared platforms linux and macos, read only result files that record no platform; every test has the same result on Linux and on macOS.
     id: TEST-224
   - acceptance_criterion_id: AC-196
-    description: With declared platforms linux and windows, project a failure from a Linux run followed by a pass from a later Windows run; the test is Failed on Linux and Passed on Windows, and nothing combines the two.
+    description: With declared platforms linux and windows, project a failure from a Linux run followed by a pass from a later Windows run; the test has not passed on Linux and has passed on Windows, and nothing combines the two.
     id: TEST-225
   - acceptance_criterion_id: AC-197
-    description: With declared platforms linux and windows, project a pass from Linux and a later skip from Windows; the test is Passed on Linux, and on Windows it has no result and is labelled skipped.
+    description: With declared platforms linux and windows, project a pass from Linux and a later skip from Windows; the test counts as passed on Linux and not passed on Windows, and its details show it skipped on Windows.
     id: TEST-226
   - acceptance_criterion_id: AC-198
-    description: "With declared platforms windows and linux, in that order, render a projection; every node shows a Windows then a Linux result, each with its platform's icon and an accessible name such as Windows: Passed, and the summary counts acceptance criteria separately for each platform."
+    description: "With declared platforms windows and linux, in that order, render a projection; every node shows a Windows then a Linux icon, coloured by its tests' passes there, with an accessible name such as Windows: 1 of 1 tests passed, and no numbers on the page."
     id: TEST-227
   - acceptance_criterion_id: AC-199
-    description: With no declared platforms, render a projection in which one test has results from Linux, another from Windows and a third has none; the first shows only a Linux result, the second only a Windows result, the third Never run without a platform icon, and their requirement shows a Linux result, a Windows result and Never run.
+    description: With no declared platforms, render a projection in which one test has results from Linux, another from Windows and a third has none; the first shows only a Linux icon, the second only a Windows icon, the third Never run in red, and their requirement shows Linux and Windows icons in yellow or red.
     id: TEST-228
   - acceptance_criterion_id: AC-200
-    description: With declared platforms linux, windows and macos and results only from Linux and Windows, project test results; the test is Never run on macOS and its Linux and Windows results are unchanged.
+    description: With declared platforms linux, windows and macos and results only from Linux and Windows, project test results; the test counts as not passed on macOS, and its Linux and Windows results are unchanged.
     id: TEST-229
   - acceptance_criterion_id: AC-201
     description: With declared platforms linux and windows, project results that include a macOS run; the macOS results change no result, and test-results reports one run from an undeclared platform ignored.
     id: TEST-230
   - acceptance_criterion_id: AC-202
-    description: With no declared platforms, project a pass from Linux for one test and a failure from Windows for another test of the same requirement; the requirement is Passed on Linux and Failed on Windows, and neither test has a result for the other's platform.
+    description: With no declared platforms, project a pass from Linux for one test and a failure from Windows for another test of the same requirement; the requirement has one of its two tests passed on Linux and none on Windows.
     id: TEST-231
   - acceptance_criterion_id: AC-203
-    description: With declared platforms linux and windows and a test that failed on Linux and passed on Windows, project and render the tree; its acceptance criterion, requirement, feature, capability and product show Failed for Linux and Passed for Windows.
+    description: With declared platforms linux and windows and a test that failed on Linux and passed on Windows, project and render the tree; no node above it is green for Linux, and on Windows they are green.
     id: TEST-232
   - acceptance_criterion_id: AC-204
     description: Run init in a temporary repository whose configuration expects linux, windows and macos; the workflow it writes runs the tests on ubuntu-latest, windows-latest and macos-latest.

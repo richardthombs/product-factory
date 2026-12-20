@@ -1,0 +1,17 @@
+id: EVT-20261220-0023
+type: TestChanged
+occurred_at: 2026-12-20T00:08:57.749Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-100
+        expected_revision: 3
+payload:
+  test_id: TEST-100
+  description: Roll up a model through several runs on one platform; each node
+    counts its tests and their passes, and is all passed, some passed or none
+    passed accordingly.

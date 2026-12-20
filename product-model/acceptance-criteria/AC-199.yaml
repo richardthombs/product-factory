@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-199
-last_event_id: EVT-20261219-0723
+last_event_id: EVT-20261220-0018
 requirement_id: REQ-080
-revision: 4
+revision: 5
 tests:
   - TEST-228
-text: Given no declared platforms, when the review UI is shown, then each node shows a result only for the platforms that produced results for the tests beneath it, and a test with no results on any platform shows Never run without a platform.
+text: Given no declared platforms, when the review UI is shown, then each node shows an icon only for the platforms that produced results for the tests beneath it, with every test beneath it counting towards each of those platforms, and a node whose tests have no results on any platform shows Never run in red.

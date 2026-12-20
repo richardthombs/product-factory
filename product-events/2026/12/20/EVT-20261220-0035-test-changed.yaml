@@ -1,0 +1,18 @@
+id: EVT-20261220-0035
+type: TestChanged
+occurred_at: 2026-12-20T00:09:24.243Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-227
+        expected_revision: 2
+payload:
+  test_id: TEST-227
+  description: "With declared platforms windows and linux, in that order, render a
+    projection; every node shows a Windows then a Linux icon, coloured by its
+    tests' passes there, with an accessible name such as Windows: 1 of 1 tests
+    passed, and no numbers on the page."

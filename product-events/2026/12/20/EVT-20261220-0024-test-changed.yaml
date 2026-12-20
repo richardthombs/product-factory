@@ -1,0 +1,17 @@
+id: EVT-20261220-0024
+type: TestChanged
+occurred_at: 2026-12-20T00:08:59.998Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-102
+        expected_revision: 2
+payload:
+  test_id: TEST-102
+  description: Project results from a commit that predates AC-001's latest
+    wording; its tests are labelled Stale in their details, still count by their
+    outcome, and no node above carries a Stale label.

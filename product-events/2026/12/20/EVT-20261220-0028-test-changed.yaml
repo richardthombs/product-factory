@@ -1,0 +1,17 @@
+id: EVT-20261220-0028
+type: TestChanged
+occurred_at: 2026-12-20T00:09:08.916Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-115
+        expected_revision: 2
+payload:
+  test_id: TEST-115
+  description: Show a test with no result and its acceptance criterion; both show
+    a red platform icon whose tooltip says it has never run, with no pass or
+    failure.

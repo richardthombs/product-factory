@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-096
-description: Project a pass and a failure followed by runs that skip both tests; the last results are unchanged and marked skipped since the first skipping run, until a later pass clears it.
+description: On one platform, project a pass and a failure followed by runs that skip both tests; the details keep the earlier results, marked skipped since the first skipping run, both tests count as not passed, and a later pass counts again.
 id: TEST-092
-last_event_id: EVT-20261219-0292
-revision: 1
+last_event_id: EVT-20261220-0022
+revision: 2

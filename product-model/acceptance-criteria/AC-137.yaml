@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-137
-last_event_id: EVT-20261219-0418
+last_event_id: EVT-20261220-0011
 requirement_id: REQ-054
-revision: 3
+revision: 4
 tests:
   - TEST-130
-text: Given an implemented feature with a flaky pass beneath it, when it is shown in the review UI, then Implemented and Passed are followed by a Flaky label.
+text: Given an implemented feature, when it is shown in the review UI, then Implemented is followed by one icon for each platform, and nothing combines its recorded status with its test results, or its platforms with each other.

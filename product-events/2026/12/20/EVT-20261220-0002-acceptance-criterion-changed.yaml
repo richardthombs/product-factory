@@ -1,0 +1,19 @@
+id: EVT-20261220-0002
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:12.811Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-104
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-104
+  text: Given a node with tests beneath it, when results are rolled up for a
+    platform, then it counts every test beneath it and those whose latest
+    outcome on that platform is a pass, and its status on that platform is all
+    passed when every test passed, some passed when at least one but not all
+    did, and none passed when none did.

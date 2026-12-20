@@ -7,8 +7,8 @@ acceptance_criterion_ids:
   - AC-106
   - AC-107
   - AC-108
-description: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
+description: "The system shall give every node in the product tree, on each platform, a count of the tests beneath it and of those whose latest outcome on that platform is a pass, and from those a test status for that platform: all passed, some passed or none passed. A node with no tests beneath it has the status No tests instead."
 feature_id: FEAT-025
 id: REQ-046
-last_event_id: EVT-20261219-0370
-revision: 7
+last_event_id: EVT-20261220-0001
+revision: 8

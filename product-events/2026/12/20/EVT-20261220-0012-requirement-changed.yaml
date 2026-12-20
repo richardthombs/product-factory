@@ -1,0 +1,19 @@
+id: EVT-20261220-0012
+type: RequirementChanged
+occurred_at: 2026-12-20T00:08:33.980Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-056
+        expected_revision: 5
+payload:
+  requirement_id: REQ-056
+  description: "The review UI shall show every node's test status after its
+    recorded status, when it has one, as one icon for each platform and no
+    numbers: green when every test beneath it passed on that platform, yellow
+    when some did and red when none did. No tests and Partial coverage are shown
+    as pills."

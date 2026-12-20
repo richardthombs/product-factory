@@ -1,0 +1,17 @@
+id: EVT-20261220-0005
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:19.166Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-108
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-108
+  text: Given a requirement, feature, capability or the product, when results are
+    rolled up, then for each platform it records how many tests are beneath it
+    and how many of them passed there, and never a percentage.

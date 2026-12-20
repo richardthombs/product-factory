@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-202
-description: With no declared platforms, project a pass from Linux for one test and a failure from Windows for another test of the same requirement; the requirement is Passed on Linux and Failed on Windows, and neither test has a result for the other's platform.
+description: With no declared platforms, project a pass from Linux for one test and a failure from Windows for another test of the same requirement; the requirement has one of its two tests passed on Linux and none on Windows.
 id: TEST-231
-last_event_id: EVT-20261219-0727
-revision: 3
+last_event_id: EVT-20261220-0038
+revision: 4

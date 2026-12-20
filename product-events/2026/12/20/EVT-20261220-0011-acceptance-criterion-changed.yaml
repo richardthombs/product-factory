@@ -1,0 +1,17 @@
+id: EVT-20261220-0011
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:31.846Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-137
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-137
+  text: Given an implemented feature, when it is shown in the review UI, then
+    Implemented is followed by one icon for each platform, and nothing combines
+    its recorded status with its test results, or its platforms with each other.

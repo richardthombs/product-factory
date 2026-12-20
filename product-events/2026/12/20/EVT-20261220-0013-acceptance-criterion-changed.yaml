@@ -1,0 +1,18 @@
+id: EVT-20261220-0013
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:36.194Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-142
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-142
+  text: "Given a node shown in the review UI, when the user hovers over or focuses
+    on one of its platform icons, then a tooltip, also read by screen readers,
+    gives the platform and how many of the tests beneath it passed there, for
+    example Linux: 3 of 4 tests passed."

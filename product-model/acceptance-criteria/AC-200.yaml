@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-200
-last_event_id: EVT-20261219-0707
+last_event_id: EVT-20261220-0019
 requirement_id: REQ-081
-revision: 3
+revision: 4
 tests:
   - TEST-229
-text: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it is never run on macOS and its Linux and Windows results are unaffected.
+text: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it counts as not passed on macOS and its Linux and Windows results are unaffected.

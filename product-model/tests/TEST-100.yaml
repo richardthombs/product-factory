@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-104
-description: Roll up a model through several runs; each node takes the worst status beneath it, with Partial coverage above Never run, Incomplete above Partial coverage and Failed above all.
+description: Roll up a model through several runs on one platform; each node counts its tests and their passes, and is all passed, some passed or none passed accordingly.
 id: TEST-100
-last_event_id: EVT-20261219-0443
-revision: 3
+last_event_id: EVT-20261220-0023
+revision: 4

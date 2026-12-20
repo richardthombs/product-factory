@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-142
-description: Show a requirement whose tests carry every label; Stale, Flaky, Skipped and Running follow its test status, each with an explanation.
+description: Show a requirement with results on Linux; its Linux icon has a tooltip, also read by screen readers, saying how many of its tests passed on Linux, and no number appears on the page.
 id: TEST-135
-last_event_id: EVT-20261219-0394
-revision: 1
+last_event_id: EVT-20261220-0031
+revision: 2

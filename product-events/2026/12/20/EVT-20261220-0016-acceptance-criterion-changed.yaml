@@ -1,0 +1,18 @@
+id: EVT-20261220-0016
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:42.730Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-197
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-197
+  text: Given declared platforms linux and windows, and a test that passed on
+    Linux and was later skipped on Windows, when its results are derived, then
+    it counts as passed on Linux and not passed on Windows, and its details show
+    that it was skipped on Windows.

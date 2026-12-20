@@ -1,0 +1,16 @@
+id: EVT-20261220-0027
+type: TestChanged
+occurred_at: 2026-12-20T00:09:06.578Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-105
+        expected_revision: 2
+payload:
+  test_id: TEST-105
+  description: Count the tests and their passes on each platform for two
+    requirements, the feature, the capability and the product.

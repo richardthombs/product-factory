@@ -1,0 +1,20 @@
+id: EVT-20261220-0014
+type: RequirementChanged
+occurred_at: 2026-12-20T00:08:38.236Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-080
+        expected_revision: 7
+payload:
+  requirement_id: REQ-080
+  description: Every node shall have a separate test status for each platform,
+    from that platform's results alone, and no status combining platforms. When
+    the configuration declares platforms, a node has a status for each of them;
+    when it declares none, a node has a status only for each platform that
+    produced results for the tests beneath it, and a node whose tests have no
+    results on any platform is shown as never run.

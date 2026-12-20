@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-202
-last_event_id: EVT-20261219-0724
+last_event_id: EVT-20261220-0020
 requirement_id: REQ-081
-revision: 4
+revision: 5
 tests:
   - TEST-231
-text: Given no declared platforms, and a requirement with one test that passed only on Linux and another that failed only on Windows, when the requirement's results are derived, then it is Passed on Linux and Failed on Windows, and neither test counts as never run on the other platform.
+text: Given no declared platforms, and a requirement with two tests, one passed only on Linux and the other failed only on Windows, when the requirement's results are derived, then one of its two tests passed on Linux and none on Windows.

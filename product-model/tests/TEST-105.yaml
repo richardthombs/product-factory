@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-108
-description: Count acceptance criteria by test status for two requirements, the feature, the capability and the product.
+description: Count the tests and their passes on each platform for two requirements, the feature, the capability and the product.
 id: TEST-105
-last_event_id: EVT-20261219-0400
-revision: 2
+last_event_id: EVT-20261220-0027
+revision: 3

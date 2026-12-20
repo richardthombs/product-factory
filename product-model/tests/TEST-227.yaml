@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-198
-description: "With declared platforms windows and linux, in that order, render a projection; every node shows a Windows then a Linux result, each with its platform's icon and an accessible name such as Windows: Passed, and the summary counts acceptance criteria separately for each platform."
+description: "With declared platforms windows and linux, in that order, render a projection; every node shows a Windows then a Linux icon, coloured by its tests' passes there, with an accessible name such as Windows: 1 of 1 tests passed, and no numbers on the page."
 id: TEST-227
-last_event_id: EVT-20261219-0715
-revision: 2
+last_event_id: EVT-20261220-0035
+revision: 3

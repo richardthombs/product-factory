@@ -583,7 +583,7 @@ capabilities:
               - acceptance_criterion_id: AC-117
                 tests:
                   - TEST-115
-                text: Given a test with no result, when it is shown in the review UI, then its test status shows Never run in neutral grey, and so does every node above it whose worst status is Never run.
+                text: Given a test with no result on a platform, when it is shown in the review UI, then its icon for that platform is red and its tooltip says it has never run there, never that it passed or failed.
               - acceptance_criterion_id: AC-118
                 tests:
                   - TEST-116
@@ -614,7 +614,7 @@ capabilities:
               - acceptance_criterion_id: AC-137
                 tests:
                   - TEST-130
-                text: Given an implemented feature with a flaky pass beneath it, when it is shown in the review UI, then Implemented and Passed are followed by a Flaky label.
+                text: Given an implemented feature, when it is shown in the review UI, then Implemented is followed by one icon for each platform, and nothing combines its recorded status with its test results, or its platforms with each other.
             description: The review UI shall show an implemented feature as Implemented followed by its test status, with no combined status badge.
             requirement_id: REQ-054
           - acceptance_criteria:
@@ -633,8 +633,8 @@ capabilities:
               - acceptance_criterion_id: AC-142
                 tests:
                   - TEST-135
-                text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
-            description: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
+                text: "Given a node shown in the review UI, when the user hovers over or focuses on one of its platform icons, then a tooltip, also read by screen readers, gives the platform and how many of the tests beneath it passed there, for example Linux: 3 of 4 tests passed."
+            description: "The review UI shall show every node's test status after its recorded status, when it has one, as one icon for each platform and no numbers: green when every test beneath it passed on that platform, yellow when some did and red when none did. No tests and Partial coverage are shown as pills."
             requirement_id: REQ-056
           - acceptance_criteria:
               - acceptance_criterion_id: AC-145
@@ -802,7 +802,7 @@ capabilities:
               - acceptance_criterion_id: AC-096
                 tests:
                   - TEST-092
-                text: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run.
+                text: Given a skip after an earlier pass or failure on the same platform, when results are projected, then the test's details still show that earlier result, labelled skipped, and on that platform the test counts as not passed.
               - acceptance_criterion_id: AC-097
                 tests:
                   - TEST-093
@@ -840,7 +840,7 @@ capabilities:
               - acceptance_criterion_id: AC-104
                 tests:
                   - TEST-100
-                text: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, Partial coverage, Never run, Passed, where a child with no tests counts as Partial coverage, and a test's own status is its last result, or Never run if it has none.
+                text: Given a node with tests beneath it, when results are rolled up for a platform, then it counts every test beneath it and those whose latest outcome on that platform is a pass, and its status on that platform is all passed when every test passed, some passed when at least one but not all did, and none passed when none did.
               - acceptance_criterion_id: AC-105
                 tests:
                   - TEST-101
@@ -850,16 +850,16 @@ capabilities:
                 tests:
                   - TEST-102
                   - TEST-103
-                text: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too.
+                text: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are projected, then the result is labelled Stale in the test's details and still counts in the roll-up by its outcome.
               - acceptance_criterion_id: AC-107
                 tests:
                   - TEST-104
-                text: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label.
+                text: Given a test whose latest outcome on a platform is a failure, an incomplete run, a skip or no run at all, when results are rolled up, then it counts as not passed on that platform, and no Stale, Flaky, Skipped or Running label is carried up to the nodes above it.
               - acceptance_criterion_id: AC-108
                 tests:
                   - TEST-105
-                text: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage.
-            description: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
+                text: Given a requirement, feature, capability or the product, when results are rolled up, then for each platform it records how many tests are beneath it and how many of them passed there, and never a percentage.
+            description: "The system shall give every node in the product tree, on each platform, a count of the tests beneath it and of those whose latest outcome on that platform is a pass, and from those a test status for that platform: all passed, some passed or none passed. A node with no tests beneath it has the status No tests instead."
             requirement_id: REQ-046
           - acceptance_criteria:
               - acceptance_criterion_id: AC-131
@@ -873,12 +873,12 @@ capabilities:
               - acceptance_criterion_id: AC-133
                 tests:
                   - TEST-126
-                text: Given an implemented feature carrying a Stale label, when npm run test-results is run, then the report says how many implemented features are stale.
+                text: Given an implemented feature whose tests have not all passed on a platform, when npm run test-results is run, then the report names that feature under that platform.
               - acceptance_criterion_id: AC-134
                 tests:
                   - TEST-127
                 text: Given an implemented feature whose test status is not Passed, when npm run test-results is run, then it is listed by id with its test status.
-            description: The system shall report, in npm run test-results, how many features recorded as implemented have each test status.
+            description: The system shall report, in npm run test-results, for each platform, how many features recorded as implemented have all, some or none of their tests passed.
             requirement_id: REQ-053
           - acceptance_criteria:
               - acceptance_criterion_id: AC-138
@@ -891,7 +891,7 @@ capabilities:
               - acceptance_criterion_id: AC-143
                 tests:
                   - TEST-136
-                text: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it.
+                text: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then it is marked Partial coverage, whatever its results on each platform.
               - acceptance_criterion_id: AC-144
                 tests:
                   - TEST-138
@@ -954,20 +954,20 @@ capabilities:
               - acceptance_criterion_id: AC-196
                 tests:
                   - TEST-225
-                text: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it is Failed on Linux and Passed on Windows, and no combined result is given.
+                text: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it has not passed on Linux and has passed on Windows, and nothing combines the two.
               - acceptance_criterion_id: AC-197
                 tests:
                   - TEST-226
-                text: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it is Passed on Linux and shown as skipped on Windows.
+                text: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it counts as passed on Linux and not passed on Windows, and its details show that it was skipped on Windows.
               - acceptance_criterion_id: AC-198
                 tests:
                   - TEST-227
-                text: Given declared platforms, when a node is shown in the review UI, then it shows one result for each declared platform, in the order the configuration lists them, each as the platform's icon followed by its test result, and the counts of acceptance criteria by result are shown for each platform.
+                text: Given declared platforms, when a node is shown in the review UI, then it shows one icon for each declared platform, in the order the configuration lists them, coloured by how many of the tests beneath it passed on that platform, and no numbers.
               - acceptance_criterion_id: AC-199
                 tests:
                   - TEST-228
-                text: Given no declared platforms, when the review UI is shown, then each node shows a result only for the platforms that produced results for the tests beneath it, and a test with no results on any platform shows Never run without a platform.
-            description: Every node shall have a separate test result for each platform, worked out from that platform's results alone, and no result combining platforms. When the configuration declares platforms, a node has a result for each of them; when it declares none, a node has a result only for each platform that produced results for the tests beneath it, and tests with no results on any platform are shown as never run without a platform. Whether acceptance criteria have tests is shown once, apart from the platform results.
+                text: Given no declared platforms, when the review UI is shown, then each node shows an icon only for the platforms that produced results for the tests beneath it, with every test beneath it counting towards each of those platforms, and a node whose tests have no results on any platform shows Never run in red.
+            description: Every node shall have a separate test status for each platform, from that platform's results alone, and no status combining platforms. When the configuration declares platforms, a node has a status for each of them; when it declares none, a node has a status only for each platform that produced results for the tests beneath it, and a node whose tests have no results on any platform is shown as never run.
             requirement_id: REQ-080
         status: in_delivery
         status_reason: "Reworking: each declared platform gets its own result, with no combined result across platforms."
@@ -978,7 +978,7 @@ capabilities:
               - acceptance_criterion_id: AC-200
                 tests:
                   - TEST-229
-                text: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it is never run on macOS and its Linux and Windows results are unaffected.
+                text: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it counts as not passed on macOS and its Linux and Windows results are unaffected.
               - acceptance_criterion_id: AC-201
                 tests:
                   - TEST-230
@@ -986,11 +986,11 @@ capabilities:
               - acceptance_criterion_id: AC-202
                 tests:
                   - TEST-231
-                text: Given no declared platforms, and a requirement with one test that passed only on Linux and another that failed only on Windows, when the requirement's results are derived, then it is Passed on Linux and Failed on Windows, and neither test counts as never run on the other platform.
+                text: Given no declared platforms, and a requirement with two tests, one passed only on Linux and the other failed only on Windows, when the requirement's results are derived, then one of its two tests passed on Linux and none on Windows.
               - acceptance_criterion_id: AC-203
                 tests:
                   - TEST-232
-                text: Given declared platforms and a test that failed on one of them, when the model tree is shown, then every node above the test shows Failed for that platform, and its results on the other platforms are unaffected.
+                text: Given declared platforms and a test that failed on one of them, when the model tree is shown, then no node above the test shows that platform in green, and its other platforms are unaffected.
             description: The system shall read an optional list of platforms from the configuration file. When it lists platforms, a test with no result on a listed platform shall be never run on that platform, results from runs on other platforms shall count towards no result, and the test-results report shall say how many runs it ignored.
             requirement_id: REQ-081
         status: in_delivery
@@ -1354,7 +1354,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 853
-  last_event_id: EVT-20261219-0727
-  last_occurred_at: 2026-12-19T23:40:41.267Z
+  event_count: 892
+  last_event_id: EVT-20261220-0039
+  last_occurred_at: 2026-12-20T00:09:32.682Z
   test_count: 245

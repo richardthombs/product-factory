@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-107
-last_event_id: EVT-20261219-0382
+last_event_id: EVT-20261220-0004
 requirement_id: REQ-046
-revision: 3
+revision: 4
 tests:
   - TEST-104
-text: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label.
+text: Given a test whose latest outcome on a platform is a failure, an incomplete run, a skip or no run at all, when results are rolled up, then it counts as not passed on that platform, and no Stale, Flaky, Skipped or Running label is carried up to the nodes above it.

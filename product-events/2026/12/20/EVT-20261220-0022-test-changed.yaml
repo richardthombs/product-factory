@@ -1,0 +1,18 @@
+id: EVT-20261220-0022
+type: TestChanged
+occurred_at: 2026-12-20T00:08:55.715Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-092
+        expected_revision: 1
+payload:
+  test_id: TEST-092
+  description: On one platform, project a pass and a failure followed by runs that
+    skip both tests; the details keep the earlier results, marked skipped since
+    the first skipping run, both tests count as not passed, and a later pass
+    counts again.

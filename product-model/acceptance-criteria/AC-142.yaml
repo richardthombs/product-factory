@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-142
-last_event_id: EVT-20261219-0394
+last_event_id: EVT-20261220-0013
 requirement_id: REQ-056
-revision: 2
+revision: 3
 tests:
   - TEST-135
-text: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip.
+text: "Given a node shown in the review UI, when the user hovers over or focuses on one of its platform icons, then a tooltip, also read by screen readers, gives the platform and how many of the tests beneath it passed there, for example Linux: 3 of 4 tests passed."

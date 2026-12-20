@@ -1,0 +1,17 @@
+id: EVT-20261220-0025
+type: TestChanged
+occurred_at: 2026-12-20T00:09:02.106Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-103
+        expected_revision: 2
+payload:
+  test_id: TEST-103
+  description: In a real Git repository, change AC-001 after the commit the
+    results came from; its tests are stale in their details, still count by
+    their outcome, and the commit distance is one.

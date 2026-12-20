@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 85
 - Acceptance Criteria: 216
 - Tests: 245
-- Projected from events: 853
-- Last event: EVT-20261219-0727 @ 2026-12-19T23:40:41.267Z
+- Projected from events: 892
+- Last event: EVT-20261220-0039 @ 2026-12-20T00:09:32.682Z
 
 # Capabilities
 
@@ -394,7 +394,7 @@ Requirements:
 
 - **REQ-049**: The review UI shall never show a missing result as a pass or a failure.
   - Acceptance criteria:
-    - **AC-117**: Given a test with no result, when it is shown in the review UI, then its test status shows Never run in neutral grey, and so does every node above it whose worst status is Never run. `TEST-115`.
+    - **AC-117**: Given a test with no result on a platform, when it is shown in the review UI, then its icon for that platform is red and its tooltip says it has never run there, never that it passed or failed. `TEST-115`.
     - **AC-118**: Given a node with no tests beneath it, when it is shown in the review UI, then its test status shows No tests, distinct from Never run. `TEST-116`.
     - **AC-119**: Given a missing or empty test-events folder, when the review UI is opened, then it shows that no test runs have been received yet, with instructions for setting up test reporting. `TEST-117`.
     - **AC-120**: Given a requirement, feature, capability or the product, when it is shown in the review UI, then it shows how many of its acceptance criteria have each test status, not a single percentage. `TEST-118`.
@@ -404,14 +404,14 @@ Requirements:
   - Acceptance criteria:
     - **AC-135**: Given an implemented feature whose test status is Passed, when it is shown in the review UI, then it shows an Implemented pill followed by a Passed pill, and no Verified badge appears. `TEST-128`.
     - **AC-136**: Given an implemented feature whose test status is not Passed, when it is shown in the review UI, then it shows an Implemented pill followed by that test status. `TEST-129`.
-    - **AC-137**: Given an implemented feature with a flaky pass beneath it, when it is shown in the review UI, then Implemented and Passed are followed by a Flaky label. `TEST-130`.
+    - **AC-137**: Given an implemented feature, when it is shown in the review UI, then Implemented is followed by one icon for each platform, and nothing combines its recorded status with its test results, or its platforms with each other. `TEST-130`.
 
-- **REQ-056**: The review UI shall show every node's test status as a pill, after the node's recorded status when it has one.
+- **REQ-056**: The review UI shall show every node's test status after its recorded status, when it has one, as one icon for each platform and no numbers: green when every test beneath it passed on that platform, yellow when some did and red when none did. No tests and Partial coverage are shown as pills.
   - Acceptance criteria:
     - **AC-139**: Given a feature or capability, when it is shown in the review UI, then its recorded status pill is followed by a test status pill, each with a tooltip explaining it. `TEST-132`.
     - **AC-140**: Given a test, acceptance criterion or requirement, when it is shown in the review UI, then its test status pill is shown on its own. `TEST-133`.
     - **AC-141**: Given the product, when the review UI is opened, then the header shows the product's test status. `TEST-134`.
-    - **AC-142**: Given a node carrying Stale, Flaky, Skipped or Running labels, when it is shown in the review UI, then those labels follow its test status, each with a tooltip. `TEST-135`.
+    - **AC-142**: Given a node shown in the review UI, when the user hovers over or focuses on one of its platform icons, then a tooltip, also read by screen readers, gives the platform and how many of the tests beneath it passed there, for example Linux: 3 of 4 tests passed. `TEST-135`.
 
 - **REQ-058**: The review UI shall show No tests in red and Partial coverage in the warning colour.
   - Acceptance criteria:
@@ -525,7 +525,7 @@ Requirements:
     - **AC-093**: Given events from several runs, when results are projected, then each TEST id has a last result recording status, finish time, commit, branch, uncommitted-changes flag, run id, duration, failure message and local or CI source, and separately its last pass. `TEST-089`.
     - **AC-094**: Given a run that reported only some tests, when results are projected, then only those tests change and every other test keeps its earlier result. `TEST-090`.
     - **AC-095**: Given two results for the same TEST id from different runs, when results are projected, then the one that comes later in test result event order is the last result. `TEST-091`.
-    - **AC-096**: Given a skipped result after an earlier pass or failure, when results are projected, then the last result remains that pass or failure and the test is also marked as skipped since the skipping run. `TEST-092`.
+    - **AC-096**: Given a skip after an earlier pass or failure on the same platform, when results are projected, then the test's details still show that earlier result, labelled skipped, and on that platform the test counts as not passed. `TEST-092`.
     - **AC-097**: Given several test_finished events for one TEST id in one run, such as parameterised cases, when results are projected, then that run counts as failed if any of them failed, as skipped if all were skipped, and otherwise as passed. `TEST-093`.
     - **AC-098**: Given a test_finished event that the test framework reported as passing only after a retry, when results are projected, then the result is passed and flagged as flaky. `TEST-094`.
     - **AC-099**: Given the same event read twice, identified by its run id and sequence number, when results are projected, then it is counted only once. `TEST-095`.
@@ -537,19 +537,19 @@ Requirements:
     - **AC-102**: Given a run with a run_finished event, when a test has a test_started event but no test_finished event in that run, then its result for that run is incomplete. `TEST-098`.
     - **AC-103**: Given a run without a run_finished event whose file has not changed for 30 minutes, when results are projected, then its unfinished tests are incomplete; if the file changed more recently, they are shown as running. `TEST-099`.
 
-- **REQ-046**: The system shall give every node in the product tree (test, acceptance criterion, requirement, feature, capability and product) a test status that is worked out from the tests beneath it and never recorded.
+- **REQ-046**: The system shall give every node in the product tree, on each platform, a count of the tests beneath it and of those whose latest outcome on that platform is a pass, and from those a test status for that platform: all passed, some passed or none passed. A node with no tests beneath it has the status No tests instead.
   - Acceptance criteria:
-    - **AC-104**: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, Partial coverage, Never run, Passed, where a child with no tests counts as Partial coverage, and a test's own status is its last result, or Never run if it has none. `TEST-100`.
+    - **AC-104**: Given a node with tests beneath it, when results are rolled up for a platform, then it counts every test beneath it and those whose latest outcome on that platform is a pass, and its status on that platform is all passed when every test passed, some passed when at least one but not all did, and none passed when none did. `TEST-100`.
     - **AC-105**: Given a node with no tests anywhere beneath it, when results are rolled up, then its test status is No tests, even when it has children. `TEST-101`, `TEST-137`.
-    - **AC-106**: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too. `TEST-102`, `TEST-103`.
-    - **AC-107**: Given a node with a flaky, skipped or running test beneath it, when results are rolled up, then it carries the same Flaky, Skipped or Running label. `TEST-104`.
-    - **AC-108**: Given a requirement, feature, capability or the product, when results are rolled up, then it also reports how many of its acceptance criteria have each test status, rather than a single percentage. `TEST-105`.
+    - **AC-106**: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are projected, then the result is labelled Stale in the test's details and still counts in the roll-up by its outcome. `TEST-102`, `TEST-103`.
+    - **AC-107**: Given a test whose latest outcome on a platform is a failure, an incomplete run, a skip or no run at all, when results are rolled up, then it counts as not passed on that platform, and no Stale, Flaky, Skipped or Running label is carried up to the nodes above it. `TEST-104`.
+    - **AC-108**: Given a requirement, feature, capability or the product, when results are rolled up, then for each platform it records how many tests are beneath it and how many of them passed there, and never a percentage. `TEST-105`.
 
-- **REQ-053**: The system shall report, in npm run test-results, how many features recorded as implemented have each test status.
+- **REQ-053**: The system shall report, in npm run test-results, for each platform, how many features recorded as implemented have all, some or none of their tests passed.
   - Acceptance criteria:
     - **AC-131**: Given implemented features with different test statuses, when npm run test-results is run, then it reports how many implemented features have each test status. `TEST-124`.
     - **AC-132**: Given a feature whose recorded status is not implemented, such as evolving, when npm run test-results is run, then it is not counted among the implemented features, whatever its test status. `TEST-125`.
-    - **AC-133**: Given an implemented feature carrying a Stale label, when npm run test-results is run, then the report says how many implemented features are stale. `TEST-126`.
+    - **AC-133**: Given an implemented feature whose tests have not all passed on a platform, when npm run test-results is run, then the report names that feature under that platform. `TEST-126`.
     - **AC-134**: Given an implemented feature whose test status is not Passed, when npm run test-results is run, then it is listed by id with its test status. `TEST-127`.
 
 - **REQ-055**: The system shall leave deprecated features and deprecated capabilities out of the test status of the nodes above them.
@@ -558,7 +558,7 @@ Requirements:
 
 - **REQ-057**: The system shall distinguish a node with no tests beneath it (No tests) from one with some tests but at least one acceptance criterion without any (Partial coverage).
   - Acceptance criteria:
-    - **AC-143**: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then its test status is Partial coverage, unless Failed or Incomplete ranks above it. `TEST-136`.
+    - **AC-143**: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then it is marked Partial coverage, whatever its results on each platform. `TEST-136`.
     - **AC-144**: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none. `TEST-138`.
 
 ### FEAT-026 — Compact old test runs (deprecated)
@@ -604,12 +604,12 @@ Requirements:
     - **AC-194**: Given a test run on Linux, Windows or macOS, when its run_started event is written, then it records the operating system as linux, windows or macos, the processor architecture, and the runtime name and version. `TEST-222`.
     - **AC-195**: Given test result files written before platforms were recorded, when they are read, then they are valid, and their results count on every declared platform, or, when none are declared, on a platform shown as unrecorded. `TEST-223`, `TEST-224`.
 
-- **REQ-080**: Every node shall have a separate test result for each platform, worked out from that platform's results alone, and no result combining platforms. When the configuration declares platforms, a node has a result for each of them; when it declares none, a node has a result only for each platform that produced results for the tests beneath it, and tests with no results on any platform are shown as never run without a platform. Whether acceptance criteria have tests is shown once, apart from the platform results.
+- **REQ-080**: Every node shall have a separate test status for each platform, from that platform's results alone, and no status combining platforms. When the configuration declares platforms, a node has a status for each of them; when it declares none, a node has a status only for each platform that produced results for the tests beneath it, and a node whose tests have no results on any platform is shown as never run.
   - Acceptance criteria:
-    - **AC-196**: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it is Failed on Linux and Passed on Windows, and no combined result is given. `TEST-225`.
-    - **AC-197**: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it is Passed on Linux and shown as skipped on Windows. `TEST-226`.
-    - **AC-198**: Given declared platforms, when a node is shown in the review UI, then it shows one result for each declared platform, in the order the configuration lists them, each as the platform's icon followed by its test result, and the counts of acceptance criteria by result are shown for each platform. `TEST-227`.
-    - **AC-199**: Given no declared platforms, when the review UI is shown, then each node shows a result only for the platforms that produced results for the tests beneath it, and a test with no results on any platform shows Never run without a platform. `TEST-228`.
+    - **AC-196**: Given declared platforms linux and windows, and a test that failed on Linux and later passed on Windows, when its results are derived, then it has not passed on Linux and has passed on Windows, and nothing combines the two. `TEST-225`.
+    - **AC-197**: Given declared platforms linux and windows, and a test that passed on Linux and was later skipped on Windows, when its results are derived, then it counts as passed on Linux and not passed on Windows, and its details show that it was skipped on Windows. `TEST-226`.
+    - **AC-198**: Given declared platforms, when a node is shown in the review UI, then it shows one icon for each declared platform, in the order the configuration lists them, coloured by how many of the tests beneath it passed on that platform, and no numbers. `TEST-227`.
+    - **AC-199**: Given no declared platforms, when the review UI is shown, then each node shows an icon only for the platforms that produced results for the tests beneath it, with every test beneath it counting towards each of those platforms, and a node whose tests have no results on any platform shows Never run in red. `TEST-228`.
 
 ### FEAT-036 — Expect test results from configured platforms (in_delivery)
 
@@ -621,10 +621,10 @@ Requirements:
 
 - **REQ-081**: The system shall read an optional list of platforms from the configuration file. When it lists platforms, a test with no result on a listed platform shall be never run on that platform, results from runs on other platforms shall count towards no result, and the test-results report shall say how many runs it ignored.
   - Acceptance criteria:
-    - **AC-200**: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it is never run on macOS and its Linux and Windows results are unaffected. `TEST-229`.
+    - **AC-200**: Given declared platforms linux, windows and macos, and a test with results only from Linux and Windows, when its results are derived, then it counts as not passed on macOS and its Linux and Windows results are unaffected. `TEST-229`.
     - **AC-201**: Given declared platforms linux and windows, and a run on macOS, when results are derived, then the macOS run counts towards no result and the test-results report says that one run from an undeclared platform was ignored. `TEST-230`.
-    - **AC-202**: Given no declared platforms, and a requirement with one test that passed only on Linux and another that failed only on Windows, when the requirement's results are derived, then it is Passed on Linux and Failed on Windows, and neither test counts as never run on the other platform. `TEST-231`.
-    - **AC-203**: Given declared platforms and a test that failed on one of them, when the model tree is shown, then every node above the test shows Failed for that platform, and its results on the other platforms are unaffected. `TEST-232`.
+    - **AC-202**: Given no declared platforms, and a requirement with two tests, one passed only on Linux and the other failed only on Windows, when the requirement's results are derived, then one of its two tests passed on Linux and none on Windows. `TEST-231`.
+    - **AC-203**: Given declared platforms and a test that failed on one of them, when the model tree is shown, then no node above the test shows that platform in green, and its other platforms are unaffected. `TEST-232`.
 
 ### FEAT-037 — Import test results from other sources (implemented)
 

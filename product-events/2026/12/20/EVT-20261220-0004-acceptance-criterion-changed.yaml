@@ -1,0 +1,18 @@
+id: EVT-20261220-0004
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:16.904Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-107
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-107
+  text: Given a test whose latest outcome on a platform is a failure, an
+    incomplete run, a skip or no run at all, when results are rolled up, then it
+    counts as not passed on that platform, and no Stale, Flaky, Skipped or
+    Running label is carried up to the nodes above it.

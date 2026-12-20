@@ -1,0 +1,17 @@
+id: EVT-20261220-0026
+type: TestChanged
+occurred_at: 2026-12-20T00:09:04.319Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-104
+        expected_revision: 2
+payload:
+  test_id: TEST-104
+  description: Roll up flaky, skipped and running tests; a flaky pass counts as
+    passed, a skipped test as not passed, a running test by its previous
+    outcome, and no label reaches the nodes above.

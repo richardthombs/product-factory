@@ -2,9 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-104
-last_event_id: EVT-20261219-0430
+last_event_id: EVT-20261220-0002
 requirement_id: REQ-046
-revision: 4
+revision: 5
 tests:
   - TEST-100
-text: Given a node with tests beneath it, when results are rolled up, then its test status is the worst status among its children, in the order Failed, Incomplete, Partial coverage, Never run, Passed, where a child with no tests counts as Partial coverage, and a test's own status is its last result, or Never run if it has none.
+text: Given a node with tests beneath it, when results are rolled up for a platform, then it counts every test beneath it and those whose latest outcome on that platform is a pass, and its status on that platform is all passed when every test passed, some passed when at least one but not all did, and none passed when none did.

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-197
-description: With declared platforms linux and windows, project a pass from Linux and a later skip from Windows; the test is Passed on Linux, and on Windows it has no result and is labelled skipped.
+description: With declared platforms linux and windows, project a pass from Linux and a later skip from Windows; the test counts as passed on Linux and not passed on Windows, and its details show it skipped on Windows.
 id: TEST-226
-last_event_id: EVT-20261219-0714
-revision: 2
+last_event_id: EVT-20261220-0034
+revision: 3

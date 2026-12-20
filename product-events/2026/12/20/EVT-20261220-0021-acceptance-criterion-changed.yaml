@@ -1,0 +1,17 @@
+id: EVT-20261220-0021
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-20T00:08:53.703Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-203
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-203
+  text: Given declared platforms and a test that failed on one of them, when the
+    model tree is shown, then no node above the test shows that platform in
+    green, and its other platforms are unaffected.

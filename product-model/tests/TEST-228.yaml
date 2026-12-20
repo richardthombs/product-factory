@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-199
-description: With no declared platforms, render a projection in which one test has results from Linux, another from Windows and a third has none; the first shows only a Linux result, the second only a Windows result, the third Never run without a platform icon, and their requirement shows a Linux result, a Windows result and Never run.
+description: With no declared platforms, render a projection in which one test has results from Linux, another from Windows and a third has none; the first shows only a Linux icon, the second only a Windows icon, the third Never run in red, and their requirement shows Linux and Windows icons in yellow or red.
 id: TEST-228
-last_event_id: EVT-20261219-0726
-revision: 3
+last_event_id: EVT-20261220-0036
+revision: 4

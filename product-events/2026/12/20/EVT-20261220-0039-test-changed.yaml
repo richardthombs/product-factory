@@ -1,0 +1,17 @@
+id: EVT-20261220-0039
+type: TestChanged
+occurred_at: 2026-12-20T00:09:32.682Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-232
+        expected_revision: 2
+payload:
+  test_id: TEST-232
+  description: With declared platforms linux and windows and a test that failed on
+    Linux and passed on Windows, project and render the tree; no node above it
+    is green for Linux, and on Windows they are green.

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-196
-description: With declared platforms linux and windows, project a failure from a Linux run followed by a pass from a later Windows run; the test is Failed on Linux and Passed on Windows, and nothing combines the two.
+description: With declared platforms linux and windows, project a failure from a Linux run followed by a pass from a later Windows run; the test has not passed on Linux and has passed on Windows, and nothing combines the two.
 id: TEST-225
-last_event_id: EVT-20261219-0713
-revision: 2
+last_event_id: EVT-20261220-0033
+revision: 3

@@ -1,0 +1,19 @@
+id: EVT-20261220-0001
+type: RequirementChanged
+occurred_at: 2026-12-20T00:08:10.647Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-046
+        expected_revision: 7
+payload:
+  requirement_id: REQ-046
+  description: "The system shall give every node in the product tree, on each
+    platform, a count of the tests beneath it and of those whose latest outcome
+    on that platform is a pass, and from those a test status for that platform:
+    all passed, some passed or none passed. A node with no tests beneath it has
+    the status No tests instead."

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-107
-description: Roll up flaky, skipped and running tests; each acceptance criterion carries its test's label, and the feature, capability and product carry all three.
+description: Roll up flaky, skipped and running tests; a flaky pass counts as passed, a skipped test as not passed, a running test by its previous outcome, and no label reaches the nodes above.
 id: TEST-104
-last_event_id: EVT-20261219-0399
-revision: 2
+last_event_id: EVT-20261220-0026
+revision: 3

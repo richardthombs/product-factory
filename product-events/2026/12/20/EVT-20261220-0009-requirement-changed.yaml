@@ -1,0 +1,17 @@
+id: EVT-20261220-0009
+type: RequirementChanged
+occurred_at: 2026-12-20T00:08:27.572Z
+actor:
+  type: agent
+  id: requirement_analyst
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-053
+        expected_revision: 7
+payload:
+  requirement_id: REQ-053
+  description: The system shall report, in npm run test-results, for each
+    platform, how many features recorded as implemented have all, some or none
+    of their tests passed.

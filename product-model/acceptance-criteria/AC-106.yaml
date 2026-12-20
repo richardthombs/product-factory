@@ -2,10 +2,10 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-106
-last_event_id: EVT-20261219-0381
+last_event_id: EVT-20261220-0003
 requirement_id: REQ-046
-revision: 4
+revision: 5
 tests:
   - TEST-102
   - TEST-103
-text: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are rolled up, then the test keeps its status and is labelled Stale, and every node above it carries the Stale label too.
+text: Given a test whose last result came from a commit before its acceptance criterion last changed, when results are projected, then the result is labelled Stale in the test's details and still counts in the roll-up by its outcome.

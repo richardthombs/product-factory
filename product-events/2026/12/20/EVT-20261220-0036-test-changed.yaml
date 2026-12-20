@@ -1,0 +1,19 @@
+id: EVT-20261220-0036
+type: TestChanged
+occurred_at: 2026-12-20T00:09:26.291Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-228
+        expected_revision: 3
+payload:
+  test_id: TEST-228
+  description: With no declared platforms, render a projection in which one test
+    has results from Linux, another from Windows and a third has none; the first
+    shows only a Linux icon, the second only a Windows icon, the third Never run
+    in red, and their requirement shows Linux and Windows icons in yellow or
+    red.
