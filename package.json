@@ -28,7 +28,7 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "validate-events": "tsx product-tools/src/cli/validate-events.ts",

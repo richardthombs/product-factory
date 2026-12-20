@@ -2,7 +2,7 @@
 
 This plan delivers CAP-005 in seven parts (part 3 is split into 3a and 3b), one pull request each. Each part is merged into `main`, with its CI results imported, before the next part starts. The order follows the dependencies: later parts use what earlier parts build.
 
-The specification is in `product-model/`: FEAT-029 to FEAT-034, with 31 requirements, 107 acceptance criteria and 106 test scenarios. TEST-201 to TEST-221 are already built, because they belong to FEAT-018 or REQ-078. That leaves **97 scenarios to build**, including the port-in-use scenario added during the review of part 3.
+The specification is in `product-model/`: FEAT-029 to FEAT-034, with 31 requirements, 107 acceptance criteria and 106 test scenarios. TEST-201 to TEST-221 are already built, because they belong to FEAT-018 or REQ-078. That leaves **97 scenarios to build**, including TEST-313, the port-in-use scenario added during the review of part 3.
 
 ## Decisions
 
@@ -12,7 +12,7 @@ These are the recommended answers. Parts that depend on a decision do not start 
 |---|---|---|---|
 | D1 | `init --ci azure-pipelines`, whose results source is FEAT-039, which is deferred | Write the Azure pipeline, add no results source, and explain that the source is not available yet. This is the AC-250 behaviour. TEST-282 waits for FEAT-039. | Build FEAT-039 first (8 more tests). Or reject `azure-pipelines`, which means rewording REQ-095. |
 | D2 | Build tooling | `tsc` compiles to `dist/`; `vite build` builds the review UI into `dist/review-ui/`. No new dependencies. | A bundler such as tsup: a smaller package and slightly faster start, but one more dependency. |
-| D3 | Supported Node versions | 22 and later (`engines.node: ">=22"`). Node 20 is past its end of life. | `>=20`, or `>=24` only. |
+| D3 | Supported Node versions | 24 and later (`engines.node: ">=24"`), the version CI tests. The owner chose this over 22 and later, which CI would not have tested. | `>=22`, with an extra Node 22 test job. |
 | D4 | Publishing | npm trusted publishing from GitHub Actions, so no npm token is stored. The package stays `"private": true` until part 7, so it cannot be published by accident. Nobody pushes a version tag or publishes without the owner's go-ahead. | An `NPM_TOKEN` repository secret. |
 | D5 | Name of the event-format field (REQ-075) | `format_version: 1` in the event envelope, next to `id` and `type`. Events without it are version 1 and are never rewritten. | `schema_version`, which the test result events already use, but which could be confused with them. |
 | D6 | Recognising hand-edited blocks (AC-165, AC-261, AC-269) | The BEGIN line records the block's version and a short hash of the text `init` wrote. If the text no longer matches the hash, it was edited by hand and is left alone unless `--replace-edited-blocks` is given. | Compare the text with every version `init` has ever written. This needs all old templates kept in the package. |
@@ -62,20 +62,20 @@ This must be in place before any release writes events.
 **Features:** FEAT-029 (REQ-059 to REQ-061), FEAT-032 (REQ-068), and the licence files of REQ-071 (FEAT-033). **Size:** large, so it is delivered in two pull requests:
 
 - **3a:** the build, the single command, the Node check, the reporter export and the licence files. **Scenarios:** TEST-142 to TEST-148, TEST-150, TEST-151, TEST-197.
-- **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, and the port-in-use scenario.
+- **3b:** `review` served from the built files. **Scenarios:** TEST-177 to TEST-180, TEST-313.
 
 TEST-149 and TEST-185 check the `init` templates, and TEST-141 checks that `--help` lists `init`, so all three are built in part 4.
 
 **Specification changes approved in the review of part 3:**
 - TEST-142: the first line of `--version` is exactly the package version; the second gives the event format version (TEST-197).
 - TEST-177: tests never use port 5180, so it runs the review UI on a free port and checks that `--help` names 5180 as the default.
-- A new criterion and scenario under REQ-068: if the port is in use, `review` stops with a message naming the port and how to choose another. No command can add a criterion to an existing requirement, so they are recorded in part 3b with `create-acceptance-criterion`, which is specified and built first (FEAT-009). An earlier attempt wrote the criterion's event by hand; it was removed before merging, and events are never written by hand.
+- A new criterion and scenario under REQ-068: if the port is in use, `review` stops with a message naming the port and how to choose another. No command can add a criterion to an existing requirement, so `create-acceptance-criterion` was specified and built first (FEAT-009), and part 3b recorded them with it as AC-277 and TEST-313. An earlier attempt wrote the criterion's event by hand; it was removed before merging, and events are never written by hand.
 
 - **Package metadata.** Set `name` to `@richardthombs/product-factory`, with `bin` (`product-factory`), `exports` (`./vitest`, `./package.json`), `engines` (D3), `files`, `license` and `peerDependencies` (an optional `vitest`). Keep `"private": true` until part 7 (D4). Move React and React DOM to `devDependencies`, since they are only bundled into the UI.
 - **Build (D2).** Add `tsconfig.build.json`, which emits only `src` code to `dist/`, and `npm run build`, which also runs `vite build`. `prepack` runs the build. Schemas and templates are found from the package root instead of paths relative to the source files, so they work from `dist/`.
 - **One command.** Add `product-factory <sub-command>`. Each CLI file exports `main(argv): Promise<number>` instead of running when it is imported. The copied argument parsers become one shared module, and options and exit codes stay the same (AC-149). `--help` lists every sub-command, and `--version` prints the package version and the newest event-format version.
 - **Node check.** The entry point checks `process.versions.node` before loading anything else, so even an old Node prints the supported versions instead of a syntax error (AC-152).
-- **`review` sub-command.** It serves the built files from `dist/review-ui/` with a small static file handler, so Vite is not needed. This repository's `npm run review-ui` keeps Vite for development. AC-172 is checked by recording every request the page makes in a headless browser (D9). A port that is already in use stops the command with a message naming it (the new criterion under REQ-068). The UI already loads nothing from other sites.
+- **`review` sub-command.** It serves the built files from `dist/review-ui/` with a small static file handler, so Vite is not needed. This repository's `npm run review-ui` keeps Vite for development. AC-172 is checked by recording every request the page makes in a headless browser (D9). A port that is already in use stops the command with a message naming it (AC-277). The UI already loads nothing from other sites.
 - **Reporter.** `@richardthombs/product-factory/vitest` exports `ProductTestReporter`, compiled.
 - **Licences.** Add `LICENSE` (GPL-3.0), `COPYING.LESSER` (LGPL-3.0, for the reporter and the modules it imports, D8) and `LICENSE-MIT-0` (templates and schemas), each with SPDX headers in the files it covers.
 - **Tests.** Most tests run `node dist/.../product-factory.js` after one build per test file. One test packs the package with `npm pack` and checks its contents (TEST-149, TEST-150). One test installs the tarball into a temporary repository with a vitest project, which needs the npm registry (TEST-148).

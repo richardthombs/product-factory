@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0254
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-20T18:09:34.203Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-068
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-277
+  requirement_id: REQ-068
+  text: Given another program is already using the port, when product-factory
+    review is run with that port, then it stops with a message naming the port
+    and explaining how to choose another.

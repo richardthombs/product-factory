@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 39
 - Requirements: 102
-- Acceptance Criteria: 276
-- Tests: 312
-- Projected from events: 1105
-- Last event: EVT-20261220-0252 @ 2026-12-20T17:59:10.971Z
+- Acceptance Criteria: 277
+- Tests: 313
+- Projected from events: 1108
+- Last event: EVT-20261220-0255 @ 2026-12-20T18:09:37.074Z
 
 # Capabilities
 
@@ -870,10 +870,10 @@ Requirements:
     - **AC-269**: Given text between the delimiters in .gitignore that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-305`.
     - **AC-270**: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders. `TEST-306`.
 
-### FEAT-032 — Serve the review UI from the package (defining)
+### FEAT-032 — Serve the review UI from the package (in_delivery)
 
 Serves the review UI from files built when the package is published, with no development server at runtime.
-Status reason: Specified for packaging Product Factory; not yet reviewed.
+Status reason: Part 3b of the CAP-005 plan: serve the review UI from the built package, without Vite.
 
 
 Requirements:
@@ -882,6 +882,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-171**: Given the package is installed, when product-factory review is run, then the review UI is served on port 5180, or the port given, and Vite is not needed. `TEST-177`, `TEST-178`.
     - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server. `TEST-179`, `TEST-180`.
+    - **AC-277**: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another. `TEST-313`.
 
 ### FEAT-033 — Release the package (in_delivery)
 

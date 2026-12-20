@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261220-0255
+type: TestCreated
+occurred_at: 2026-12-20T18:09:37.074Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-277
+        expected_revision: 1
+payload:
+  test_id: TEST-313
+  acceptance_criterion_id: AC-277
+  description: Start a server on a free port, then run product-factory review with
+    that port; it exits non-zero with a message naming the port and the --port
+    option, and serves nothing.

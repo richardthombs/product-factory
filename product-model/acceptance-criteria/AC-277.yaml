@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-277
+last_event_id: EVT-20261220-0255
+requirement_id: REQ-068
+revision: 2
+tests:
+  - TEST-313
+text: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another.
