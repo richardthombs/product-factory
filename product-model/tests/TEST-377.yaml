@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-346
+description: Search with a list of types and check that only entities of those types are found.
+id: TEST-377
+last_event_id: EVT-20261221-0145
+revision: 1

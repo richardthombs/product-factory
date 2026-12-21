@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0144
+type: TestCreated
+occurred_at: 2026-12-21T19:56:48.528Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-345
+        expected_revision: 1
+payload:
+  test_id: TEST-376
+  acceptance_criterion_id: AC-345
+  description: Search with words that one entity contains every one of and another
+    only some of, and check that only the first is found.

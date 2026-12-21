@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-345
-last_event_id: EVT-20261221-0115
+last_event_id: EVT-20261221-0144
 requirement_id: REQ-122
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-376
 text: Given one entity containing every word of the query and another containing only some, when search is called, then only the first is found.

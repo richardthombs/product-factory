@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-345
+description: Search with words that one entity contains every one of and another only some of, and check that only the first is found.
+id: TEST-376
+last_event_id: EVT-20261221-0144
+revision: 1

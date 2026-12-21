@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0143
+type: TestCreated
+occurred_at: 2026-12-21T19:56:44.945Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-344
+        expected_revision: 1
+payload:
+  test_id: TEST-375
+  acceptance_criterion_id: AC-344
+  description: Search with the words of an entity's text in a different order and
+    case, and check that the entity is found.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-344
+description: Search with the words of an entity's text in a different order and case, and check that the entity is found.
+id: TEST-375
+last_event_id: EVT-20261221-0143
+revision: 1

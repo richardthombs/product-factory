@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-347
+description: Search with words one entity has in its name and another only in its description; the first is listed before the second, and each result's extract shows the matching text.
+id: TEST-378
+last_event_id: EVT-20261221-0146
+revision: 1

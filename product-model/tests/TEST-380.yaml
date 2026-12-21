@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-349
+description: Search with a limit smaller than the number of matches; it returns that many and says that more were left out.
+id: TEST-380
+last_event_id: EVT-20261221-0148
+revision: 1

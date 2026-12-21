@@ -2021,30 +2021,36 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-344
-                tests: []
+                tests:
+                  - TEST-375
                 text: Given text containing the query's words in a different order and case, when search is called, then the entity is found.
               - acceptance_criterion_id: AC-345
-                tests: []
+                tests:
+                  - TEST-376
                 text: Given one entity containing every word of the query and another containing only some, when search is called, then only the first is found.
               - acceptance_criterion_id: AC-346
-                tests: []
+                tests:
+                  - TEST-377
                 text: Given a list of types, when search is called with it, then only entities of those types are found.
               - acceptance_criterion_id: AC-347
-                tests: []
+                tests:
+                  - TEST-378
                 text: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text.
               - acceptance_criterion_id: AC-348
-                tests: []
+                tests:
+                  - TEST-379
                 text: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true.
               - acceptance_criterion_id: AC-349
-                tests: []
+                tests:
+                  - TEST-380
                 text: Given more matches than the limit, when search is called, then it returns that many and says that more were left out.
             description: The system shall offer search, which finds the entities whose name, description or text contains every word of a query, in any order and ignoring case, optionally only entities of given types, and returns for each its id, its type, the ids of its parents and an extract showing where it matched, listing entities matched by name before others, leaving out deprecated entities unless asked, and returning at most a given number of results.
             requirement_id: REQ-122
-        status: defining
-        status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+        status: in_delivery
+        status_reason: Being built in part 3 of docs/cap006_implementation_plan.md.
 product_id: PROD-001
 projected_from:
-  event_count: 1319
-  last_event_id: EVT-20261221-0141
-  last_occurred_at: 2026-12-21T19:22:54.662Z
-  test_count: 374
+  event_count: 1326
+  last_event_id: EVT-20261221-0148
+  last_occurred_at: 2026-12-21T19:57:03.988Z
+  test_count: 380

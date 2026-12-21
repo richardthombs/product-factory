@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 374
+test_count: 380
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1270,3 +1270,21 @@ tests:
   - acceptance_criterion_id: AC-343
     description: On a 2,000-event repository whose projection is built, time get_entity, list_entities and search with nothing changed, each within 200 ms, and after one new event file, within 2 seconds.
     id: TEST-374
+  - acceptance_criterion_id: AC-344
+    description: Search with the words of an entity's text in a different order and case, and check that the entity is found.
+    id: TEST-375
+  - acceptance_criterion_id: AC-345
+    description: Search with words that one entity contains every one of and another only some of, and check that only the first is found.
+    id: TEST-376
+  - acceptance_criterion_id: AC-346
+    description: Search with a list of types and check that only entities of those types are found.
+    id: TEST-377
+  - acceptance_criterion_id: AC-347
+    description: Search with words one entity has in its name and another only in its description; the first is listed before the second, and each result's extract shows the matching text.
+    id: TEST-378
+  - acceptance_criterion_id: AC-348
+    description: Search with words a deprecated entity contains, and check that it is found only when include_deprecated is true.
+    id: TEST-379
+  - acceptance_criterion_id: AC-349
+    description: Search with a limit smaller than the number of matches; it returns that many and says that more were left out.
+    id: TEST-380

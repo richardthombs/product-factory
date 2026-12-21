@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-346
-last_event_id: EVT-20261221-0116
+last_event_id: EVT-20261221-0145
 requirement_id: REQ-122
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-377
 text: Given a list of types, when search is called with it, then only entities of those types are found.

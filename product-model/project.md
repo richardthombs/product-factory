@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 45
 - Requirements: 122
 - Acceptance Criteria: 349
-- Tests: 374
-- Projected from events: 1319
-- Last event: EVT-20261221-0141 @ 2026-12-21T19:22:54.662Z
+- Tests: 380
+- Projected from events: 1326
+- Last event: EVT-20261221-0148 @ 2026-12-21T19:57:03.988Z
 
 # Capabilities
 
@@ -1112,19 +1112,19 @@ Requirements:
     - **AC-342**: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt. `TEST-373`.
     - **AC-343**: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds. `TEST-374`.
 
-### FEAT-045 — Search the product model through MCP (defining)
+### FEAT-045 — Search the product model through MCP (in_delivery)
 
 Offers an MCP tool that finds entities whose text contains the given words.
-Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+Status reason: Being built in part 3 of docs/cap006_implementation_plan.md.
 
 
 Requirements:
 
 - **REQ-122**: The system shall offer search, which finds the entities whose name, description or text contains every word of a query, in any order and ignoring case, optionally only entities of given types, and returns for each its id, its type, the ids of its parents and an extract showing where it matched, listing entities matched by name before others, leaving out deprecated entities unless asked, and returning at most a given number of results.
   - Acceptance criteria:
-    - **AC-344**: Given text containing the query's words in a different order and case, when search is called, then the entity is found.
-    - **AC-345**: Given one entity containing every word of the query and another containing only some, when search is called, then only the first is found.
-    - **AC-346**: Given a list of types, when search is called with it, then only entities of those types are found.
-    - **AC-347**: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text.
-    - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true.
-    - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out.
+    - **AC-344**: Given text containing the query's words in a different order and case, when search is called, then the entity is found. `TEST-375`.
+    - **AC-345**: Given one entity containing every word of the query and another containing only some, when search is called, then only the first is found. `TEST-376`.
+    - **AC-346**: Given a list of types, when search is called with it, then only entities of those types are found. `TEST-377`.
+    - **AC-347**: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text. `TEST-378`.
+    - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true. `TEST-379`.
+    - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out. `TEST-380`.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-348
+description: Search with words a deprecated entity contains, and check that it is found only when include_deprecated is true.
+id: TEST-379
+last_event_id: EVT-20261221-0147
+revision: 1

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-348
-last_event_id: EVT-20261221-0118
+last_event_id: EVT-20261221-0147
 requirement_id: REQ-122
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-379
 text: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true.

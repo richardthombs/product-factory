@@ -4,10 +4,10 @@
 capability_id: CAP-006
 description: Offers an MCP tool that finds entities whose text contains the given words.
 id: FEAT-045
-last_event_id: EVT-20261221-0120
+last_event_id: EVT-20261221-0142
 name: Search the product model through MCP
 requirement_ids:
   - REQ-122
-revision: 3
-status: defining
-status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+revision: 4
+status: in_delivery
+status_reason: Being built in part 3 of docs/cap006_implementation_plan.md.

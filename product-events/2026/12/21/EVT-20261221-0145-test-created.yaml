@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0145
+type: TestCreated
+occurred_at: 2026-12-21T19:56:52.687Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-346
+        expected_revision: 1
+payload:
+  test_id: TEST-377
+  acceptance_criterion_id: AC-346
+  description: Search with a list of types and check that only entities of those
+    types are found.
