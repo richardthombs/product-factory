@@ -93,12 +93,14 @@ Every CLI command already declares its options in a `defineCommand` spec. Change
 
 ## Decisions
 
+The owner approved M1, M2, M3 and M5 as recommended, and declined M4: `init`'s agent instructions do not mention MCP.
+
 | # | Decision | Recommendation | Alternatives |
 |---|---|---|---|
 | M1 | What `test_status` in `list_entities` accepts. A node's test status is its coverage, a never-run mark, and one status for each platform. Platforms are never combined. | `no_tests`, `partial_coverage` or `never_run`, or the status on a platform: `all_passed`, `some_passed` or `none_passed`. With `platform`, the platform status must hold on that platform; without it, on any platform. So "find anything failing anywhere" is `test_status: none_passed` or `some_passed`. | Require `platform` for the platform statuses. That is stricter, but agents would have to list the platforms first. |
 | M2 | What counts as a word matching in search | Part of a word counts, so `move` finds "moved" and "moves". This is simpler, and agents rarely know the exact form a word takes. | Whole words only. This gives fewer false matches, but misses word forms. |
 | M3 | Client used by the tests | `@modelcontextprotocol/client` 2.x as a **development** dependency only, so the tests show that a real MCP client works with the server. It isn't installed by people who install Product Factory. | Raw `fetch` calls with JSON-RPC bodies. That means no extra package, but it doesn't prove that a client works. |
-| M4 | Agent instructions written by `init` | In part 4, add one sentence to the shared block saying that the same changes can be made through the review server's `/mcp` tools when it is running. A `review-ui` that has already been started then becomes a second way to make changes, with the same rules. | Mention MCP only in the README. |
+| M4 | Agent instructions written by `init` | **Declined.** The shared block does not mention MCP; it is described only in the READMEs. | One sentence in the shared block about the `/mcp` tools. |
 | M5 | Packaged check | Extend the existing packaged review test so it also lists the tools at `/mcp`, which catches a dependency missing from the published package. This is not a new scenario. | No packaged check. |
 
 ## How every part is delivered
@@ -159,4 +161,4 @@ Build the search index in the store and the `search` tool. AC-343's timing test 
 2. **Add the server folders:** a `--model-root` option on `review-ui`.
 3. **Generate the tools:** one change tool for each command, from its spec, with the write queue and the actor rule.
 4. **Extend the loopback test:** AC-327's test now lists no change tools and refuses a call to one.
-5. **Docs:** the shared agent instructions (decision M4), `AGENTS.md` and the READMEs.
+5. **Docs:** `AGENTS.md` and the READMEs. This repository's own `AGENTS.md` may mention the tools outside `init`'s block; the shared block stays as it is (decision M4).
