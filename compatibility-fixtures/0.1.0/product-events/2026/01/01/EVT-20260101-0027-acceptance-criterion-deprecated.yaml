@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0027
+occurred_at: 2026-01-01T00:21:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-004
+        expected_revision: 2
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-004
+  reason: Plans no longer need a title.

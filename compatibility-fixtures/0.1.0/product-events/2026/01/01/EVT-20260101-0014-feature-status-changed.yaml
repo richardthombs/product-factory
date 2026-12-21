@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20260101-0014
+type: FeatureStatusChanged
+occurred_at: 2026-01-01T00:09:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-001
+        expected_revision: 3
+payload:
+  feature_id: FEAT-001
+  status: in_delivery
+  reason: Being built.

@@ -1,0 +1,54 @@
+# Publishes @richardthombs/product-factory to npm when a release tag such as
+# v1.2.3 is pushed. Each step runs only if every step before it succeeded, so
+# nothing is published unless the tag is on main and matches package.json, the
+# release's compatibility fixture exists, the tests pass, and the packed package
+# works end to end. See RELEASING.md.
+name: release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  # npm trusted publishing and provenance use GitHub's OpenID Connect token.
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Check the tag, version and compatibility fixture
+        run: node product-tools/scripts/release.mjs check --tag "$GITHUB_REF_NAME"
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build and pack the package
+        run: |
+          npm run build
+          mkdir -p release
+          npm pack --ignore-scripts --pack-destination release
+
+      - name: Smoke test the packed package
+        run: node product-tools/scripts/release.mjs smoke-test --package release/*.tgz
+
+      - name: Publish to npm
+        run: node product-tools/scripts/release.mjs publish --tag "$GITHUB_REF_NAME" --package release/*.tgz

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0012
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T08:29:46.926Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 10
+payload:
+  feature_id: FEAT-033
+  status: implemented
+  reason: "Part 7 of the CAP-005 plan: the release workflow, its tested checks,
+    smoke test and dry-run publish, and the compatibility fixtures. Publishing
+    the first version is the owner's step (RELEASING.md)."

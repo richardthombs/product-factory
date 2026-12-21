@@ -1,0 +1,11 @@
+format_version: 1
+id: EVT-20260101-0001
+type: ProductCreated
+occurred_at: 2026-01-01T00:00:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  product_id: PROD-001
+  name: Sample product
+  description: A product history written by one release, for later releases to read.

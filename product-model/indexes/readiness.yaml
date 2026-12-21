@@ -148,8 +148,8 @@ features:
     status_reason: product-factory review serves the review UI built into the package, without Vite, on port 5180 or the port given, makes no requests elsewhere, and explains a port in use.
   - capability_id: CAP-005
     feature_id: FEAT-033
-    status: in_delivery
-    status_reason: "Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075)."
+    status: implemented
+    status_reason: "Part 7 of the CAP-005 plan: the release workflow, its tested checks, smoke test and dry-run publish, and the compatibility fixtures. Publishing the first version is the owner's step (RELEASING.md)."
   - capability_id: CAP-005
     feature_id: FEAT-034
     status: implemented

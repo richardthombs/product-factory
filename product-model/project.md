@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 110
 - Acceptance Criteria: 303
 - Tests: 339
-- Projected from events: 1188
-- Last event: EVT-20261221-0010 @ 2026-12-21T07:33:32.123Z
+- Projected from events: 1190
+- Last event: EVT-20261221-0012 @ 2026-12-21T08:29:46.926Z
 
 # Capabilities
 
@@ -950,10 +950,10 @@ Requirements:
     - **AC-172**: Given the review UI is open, when its page loads and refreshes, then it makes no requests to anywhere but the local server. `TEST-179`, `TEST-180`.
     - **AC-277**: Given another program is already using the port, when product-factory review is run with that port, then it stops with a message naming the port and explaining how to choose another. `TEST-313`.
 
-### FEAT-033 — Release the package (in_delivery)
+### FEAT-033 — Release the package (implemented)
 
 Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
-Status reason: Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075).
+Status reason: Part 7 of the CAP-005 plan: the release workflow, its tested checks, smoke test and dry-run publish, and the compatibility fixtures. Publishing the first version is the owner's step (RELEASING.md).
 
 
 Requirements:

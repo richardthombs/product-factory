@@ -188,7 +188,7 @@ The event type has to be handled at every stage of the pipeline. Using `FeatureC
 4. `projection/` writers, if the event introduces new fields to show.
 5. `delta/branchDelta.ts` — how the event contributes to net change and change categories.
 6. A command, entry point and npm script, as above.
-7. Tests for validation, replay or projection, and the command.
+7. Tests for validation, replay or projection, and the command. Add the command to `FIXTURE_COMMANDS` in `product-tools/scripts/write-compatibility-fixture.mjs`, so each release's compatibility fixture uses the new type; a test fails until it does.
 8. Documentation: `AGENTS.md` ("Current Event Types in Scope"), `product-tools/README.md`, and `product-tools/IMPLEMENTATION_CHECKLIST.md` if relevant.
 
 A quick way to find every place an existing type is handled:
@@ -230,11 +230,10 @@ Then check that:
 
 [`.github/workflows/product-model.yml`](.github/workflows/product-model.yml) runs on every pull request and every push to `main`:
 
-1. `npm ci`
-2. `npm test`
-3. `npm run rebuild`
-4. Fails if `product-model/` differs from what is committed.
-5. **Pull requests only:** fetches the target branch and runs `npm run reconcile-events` against it. If that fails, the `branch-delta/` reports are uploaded as a build artifact so you can see the conflict.
+1. **`test`**, on Linux, Windows and macOS: `npm ci`, then `npm test`, keeping each platform's `test-events/` as an artifact for `npm run fetch-test-results`.
+2. **`validate-and-project`**, on Linux: builds the package and runs the built `product-factory check` against the pull request's target branch, or against `main` as it was before the push. `check` validates the events, fails if the committed `product-model/` differs from a rebuild, and reconciles. If it fails, the `branch-delta/` reports are uploaded as a build artifact so you can see the conflict.
+
+[`.github/workflows/release.yml`](.github/workflows/release.yml) publishes the package when a version tag is pushed; see [RELEASING.md](RELEASING.md).
 
 The local hooks in `.githooks/` (enabled by `npm install`) run similar checks before you push to, or merge into, `main`, including a check that the committed `product-model/` is up to date. They can be bypassed, so CI is the gate that counts. Hook files must stay executable and keep LF line endings; `.gitattributes` enforces the line endings.
 

@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20260101-0016
+type: AcceptanceCriterionAdded
+occurred_at: 2026-01-01T00:10:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-003
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-003
+  requirement_id: REQ-003
+  text: Given a new plan, when it is saved, then it has a name.

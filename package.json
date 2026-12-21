@@ -1,7 +1,6 @@
 {
   "name": "@richardthombs/product-factory",
   "version": "0.1.0",
-  "private": true,
   "description": "Event-sourced product model tooling: record how a product should behave as events, generate a readable model, review it in a live UI and trace test results back to acceptance criteria.",
   "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT-0",
   "repository": {
@@ -66,6 +65,7 @@
     "test": "vitest run",
     "prepare": "node product-tools/scripts/install-git-hooks.mjs && npm run build",
     "build": "node product-tools/scripts/build.mjs",
+    "write-compatibility-fixture": "node product-tools/scripts/write-compatibility-fixture.mjs",
     "prepack": "npm run build"
   },
   "dependencies": {

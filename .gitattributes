@@ -11,3 +11,6 @@
 # So must the package's command: its first line, #!/usr/bin/env node, cannot end in a
 # carriage return, or Linux and macOS cannot run it, even when the package is packed on Windows.
 bin/* text eol=lf
+
+# Compatibility fixtures are product events written by earlier releases; keep their bytes as they were written.
+compatibility-fixtures/** text eol=lf
