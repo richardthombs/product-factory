@@ -51,7 +51,7 @@ export const concurrencyPreconditionSchema = z
     const entityIdSchema = entityIdSchemaForType(value.entity_type);
     if (!entityIdSchema.safeParse(value.entity_id).success) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["entity_id"],
         message: `entity_id '${value.entity_id}' is not valid for entity_type '${value.entity_type}'`,
       });
@@ -257,13 +257,13 @@ export const testCreatedPayloadSchema = z
     const hasLocator = value.file_path !== undefined || value.test_name !== undefined;
     if (hasLocator && (value.file_path === undefined || value.test_name === undefined)) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "file_path and test_name must be given together",
       });
     }
     if (value.description === undefined && !hasLocator) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["description"],
         message: "a test scenario description is required",
       });
@@ -487,5 +487,46 @@ export function parseProductEvent(raw: unknown): ProductEvent {
       throw new UnsupportedEventError(`${name} has event type '${type}', which this release of Product Factory does not recognise. ${UPGRADE_ADVICE}`);
     }
   }
-  return eventSchema.parse(raw);
+  return eventSchema.parse(raw, { error: zod3Messages });
 }
+
+/** "array", "null" and so on: how zod 3 named the type of a value it did not expect. */
+function receivedType(value: unknown): string {
+  return value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+}
+
+/**
+ * Zod 3's wording for the problems an event can have, kept when moving to zod 4
+ * so that validate-events reports the same messages. It applies only to event
+ * parsing, not to other code that uses zod. Messages written into a schema
+ * take precedence over these.
+ */
+const zod3Messages: z.core.$ZodErrorMap = (issue) => {
+  switch (issue.code) {
+    case "invalid_type":
+      return issue.input === undefined ? "Required" : `Expected ${issue.expected}, received ${receivedType(issue.input)}`;
+    case "invalid_value":
+      return issue.values.length === 1
+        ? `Invalid literal value, expected ${JSON.stringify(issue.values[0])}`
+        : `Invalid enum value. Expected ${issue.values.map((value) => `'${String(value)}'`).join(" | ")}, received '${String(issue.input)}'`;
+    case "too_small":
+    case "too_big": {
+      const limit = issue.code === "too_small" ? issue.minimum : issue.maximum;
+      const least = issue.code === "too_small";
+      if (issue.origin === "array") return `Array must contain at ${least ? "least" : "most"} ${limit} element(s)`;
+      if (issue.origin === "string") return `String must contain at ${least ? "least" : "most"} ${limit} character(s)`;
+      return `Number must be ${least ? "greater" : "less"} than ${issue.inclusive ? "or equal to " : ""}${limit}`;
+    }
+    case "unrecognized_keys":
+      return `Unrecognized key(s) in object: ${issue.keys.map((key) => `'${key}'`).join(", ")}`;
+    case "invalid_format":
+      return issue.format === "regex" ? "Invalid" : `Invalid ${issue.format}`;
+    case "invalid_union":
+      // The event schema is the only discriminated union, so its discriminator's values are the event types.
+      return "note" in issue && issue.note === "No matching discriminator"
+        ? `Invalid discriminator value. Expected ${eventSchema.options.map((option) => `'${option.shape.type.value}'`).join(" | ")}`
+        : "Invalid input";
+    default:
+      return undefined;
+  }
+};
