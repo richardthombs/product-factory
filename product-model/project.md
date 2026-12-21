@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 41
 - Requirements: 111
-- Acceptance Criteria: 306
-- Tests: 342
-- Projected from events: 1199
-- Last event: EVT-20261221-0021 @ 2026-12-21T09:19:11.220Z
+- Acceptance Criteria: 308
+- Tests: 344
+- Projected from events: 1205
+- Last event: EVT-20261221-0027 @ 2026-12-21T11:52:08.158Z
 
 # Capabilities
 
@@ -953,7 +953,7 @@ Requirements:
 ### FEAT-033 — Release the package (implemented)
 
 Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
-Status reason: npm run release runs the whole release the same way on Linux, Windows and macOS, and the release workflow rehearses it on all three before publishing once (REQ-111).
+Status reason: The release can be rehearsed without a tag, with npm run release -- --rehearse or by starting the release workflow by hand, which rehearses on all three platforms and never publishes (AC-307, AC-308).
 
 
 Requirements:
@@ -993,6 +993,8 @@ Requirements:
     - **AC-304**: Given a release tag and --dry-run, when the release command runs, then it runs the checks, tests, build, pack and smoke test in that order, and stops before publishing, saying what it would publish. `TEST-340`.
     - **AC-305**: Given a step of the release command fails, when it runs, then it stops at that step, runs none of the later steps, and publishes nothing. `TEST-341`.
     - **AC-306**: Given a release tag, when the release workflow runs, then it runs the release command with --dry-run on Linux, Windows and macOS, and publishes once, only after all three have passed. `TEST-342`.
+    - **AC-307**: Given --rehearse instead of a tag, when the release command runs, then it checks that a compatibility fixture exists for the version in package.json, runs the tests, build, pack and smoke test, and stops without a publish step. `TEST-343`.
+    - **AC-308**: Given the release workflow is started by hand, when it runs, then it rehearses the release on Linux, Windows and macOS for the checked-out commit, without needing a tag, and never publishes. `TEST-344`.
 
 ### FEAT-034 — Use the packaged tooling in this repository (implemented)
 

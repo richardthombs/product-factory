@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0027
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T11:52:08.158Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 15
+payload:
+  feature_id: FEAT-033
+  status: implemented
+  reason: The release can be rehearsed without a tag, with npm run release --
+    --rehearse or by starting the release workflow by hand, which rehearses on
+    all three platforms and never publishes (AC-307, AC-308).

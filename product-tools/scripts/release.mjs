@@ -13,6 +13,9 @@
 //     The whole release, as npm run release: the checks, tests, build, pack, smoke
 //     test and publish, in that order, stopping at the first that fails. The same on
 //     Linux, Windows and macOS. --keep-package keeps the packed package in a folder.
+//   node product-tools/scripts/release.mjs run --rehearse [--keep-package <folder>]
+//     Rehearses the release of this checkout before it is tagged: checks the version's
+//     compatibility fixture, then the tests, build, pack and smoke test, with no publish step.
 //
 // Each exits non-zero, publishing nothing, if anything fails. Run from the repository.
 import { execFileSync, spawn } from "node:child_process";
@@ -51,6 +54,17 @@ function npm(args, cwd, stdio = ["ignore", "pipe", "pipe"]) {
     : execFileSync("npm", args, { cwd, encoding: "utf8", stdio });
 }
 
+/** Checks that compatibility-fixtures/ holds a fixture written by a version. */
+function checkFixture(root, version) {
+  const fixture = path.join(root, "compatibility-fixtures", version, "product-events");
+  if (!existsSync(fixture) || !readdirSync(fixture, { recursive: true }).some((file) => String(file).endsWith(".yaml"))) {
+    throw new ReleaseError(
+      `compatibility-fixtures/${version}/ has no product events. Write it with npm run write-compatibility-fixture -- --package <the packed ${version} package>, ` +
+        "commit it, and tag that commit. Nothing was published.",
+    );
+  }
+}
+
 /** Checks a release tag; returns the version it names. */
 export function checkRelease(root, tag) {
   const match = /^v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/.exec(tag ?? "");
@@ -77,13 +91,14 @@ export function checkRelease(root, tag) {
     throw new ReleaseError(`The tag ${tag} is on a commit that is not on main, so it is not released. Nothing was published.`);
   }
 
-  const fixture = path.join(root, "compatibility-fixtures", version, "product-events");
-  if (!existsSync(fixture) || !readdirSync(fixture, { recursive: true }).some((file) => String(file).endsWith(".yaml"))) {
-    throw new ReleaseError(
-      `compatibility-fixtures/${version}/ has no product events. Write it with npm run write-compatibility-fixture -- --package <the packed ${version} package>, ` +
-        "commit it, and tag that commit. Nothing was published.",
-    );
-  }
+  checkFixture(root, version);
+  return version;
+}
+
+/** The checks a rehearsal can make without a tag; returns the version in package.json. */
+export function checkRehearsal(root) {
+  const version = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
+  checkFixture(root, version);
   return version;
 }
 
@@ -203,10 +218,13 @@ async function reviewOnce(bin, cwd) {
   }
 }
 
-/** The whole release, stopping at the first step that fails. */
+/**
+ * The whole release, stopping at the first step that fails. A rehearsal needs no
+ * tag: it checks only what it can without one, and has no publish step.
+ */
 export async function runRelease(root, tag, options) {
   const steps = [
-    ["running the checks", () => checkRelease(root, tag)],
+    ["running the checks", () => (options.rehearse ? checkRehearsal(root) : checkRelease(root, tag))],
     ["running the tests", () => npm(["test"], root, "inherit")],
     ["building", () => npm(["run", "build"], root, "inherit")],
     ["packing", () => {
@@ -218,7 +236,7 @@ export async function runRelease(root, tag, options) {
       console.log(`release: packed ${tarball}`);
     }],
     ["smoke testing the packed package", () => smokeTest(tarball)],
-    [options.dryRun ? "publishing (dry run)" : "publishing", () => publish(root, tag, tarball, options.dryRun)],
+    ...(options.rehearse ? [] : [[options.dryRun ? "publishing (dry run)" : "publishing", () => publish(root, tag, tarball, options.dryRun)]]),
   ];
   let tarball;
   for (const [name, action] of steps) {
@@ -230,6 +248,9 @@ export async function runRelease(root, tag, options) {
       const reason = error instanceof ReleaseError ? error.message : error.status !== undefined ? `it exited with code ${error.status}${output ? `:\n${output}` : ""}` : String(error);
       throw new ReleaseError(`release: stopped while ${name}, so nothing was published: ${reason}`);
     }
+  }
+  if (options.rehearse) {
+    console.log("release: rehearsal finished; there is no publish step, so nothing was published.");
   }
 }
 
@@ -246,11 +267,18 @@ async function main(args) {
     case "smoke-test":
       await smokeTest(option(args, "package"));
       return;
-    case "run":
-      await runRelease(root, option(args, "tag"), { dryRun: args.includes("--dry-run"), keepPackage: option(args, "keep-package") });
+    case "run": {
+      const rehearse = args.includes("--rehearse");
+      if (rehearse === (option(args, "tag") !== undefined)) {
+        throw new ReleaseError("Give either --tag vX.Y.Z, to release that tag, or --rehearse, to rehearse the release of this checkout without a tag.");
+      }
+      await runRelease(root, option(args, "tag"), { rehearse, dryRun: args.includes("--dry-run"), keepPackage: option(args, "keep-package") });
       return;
+    }
     default:
-      throw new ReleaseError("Usage: release.mjs run --tag vX.Y.Z [--dry-run] [--keep-package <folder>] | check --tag vX.Y.Z | smoke-test --package <tgz> | publish --tag vX.Y.Z --package <tgz> [--dry-run]");
+      throw new ReleaseError(
+        "Usage: release.mjs run (--tag vX.Y.Z [--dry-run] | --rehearse) [--keep-package <folder>] | check --tag vX.Y.Z | smoke-test --package <tgz> | publish --tag vX.Y.Z --package <tgz> [--dry-run]",
+      );
   }
 }
 

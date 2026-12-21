@@ -17,7 +17,9 @@ The same command runs the whole release on Linux, Windows and macOS, in PowerShe
 5. **Smoke test** (`release.mjs smoke-test`): installs the packed package into a new temporary Git repository, runs `init` with a product, records a capability, rebuilds, runs `test-results`, and starts the review UI, loads its page, script and projection, and stops it.
 6. **Publish** (`release.mjs publish`): repeats the checks, confirms the packed package has the tagged version, and runs `npm publish --access public` on that same packed file. When GitHub Actions runs it, it adds `--provenance`, so npm records where the package was built; npm cannot do that anywhere else.
 
-With `--dry-run`, the command does everything but publish, and ends by saying what it would publish. Use it to rehearse a release on your own computer before tagging. Each step can also be run on its own; see [`product-tools/scripts/release.mjs`](product-tools/scripts/release.mjs).
+With `--dry-run`, the command does everything but publish, and ends by saying what it would publish.
+
+`npm run release -- --rehearse` rehearses the release of what you have checked out before you tag it: it checks that the compatibility fixture for the version in `package.json` exists, then runs the tests, build, pack and smoke test. It has no publish step. Each step can also be run on its own; see [`product-tools/scripts/release.mjs`](product-tools/scripts/release.mjs).
 
 ## The release workflow
 
@@ -25,6 +27,8 @@ With `--dry-run`, the command does everything but publish, and ends by saying wh
 
 1. **`verify`**, on Linux, Windows and macOS at once: `npm run release -- --tag <tag> --dry-run`. The Linux job keeps the package it packed and smoke tested.
 2. **`publish`**, once, on Linux, only if all three passed: publishes the package the Linux job kept, after repeating the checks, through npm trusted publishing, with provenance.
+
+To check that the release process works without releasing anything, start the workflow by hand: on GitHub, open **Actions**, choose **release**, click **Run workflow** and pick the branch, usually `main`. The `verify` jobs then rehearse the release of that branch with `--rehearse` on all three platforms, and the `publish` job is skipped.
 
 ## Releasing a version
 
@@ -38,11 +42,10 @@ With `--dry-run`, the command does everything but publish, and ends by saying wh
 
    This writes `compatibility-fixtures/<x.y.z>/`: a sample product history using every event type, recorded only with that package's own commands, at fixed times so the same package always writes the same files. Every later release's tests validate and rebuild it, so histories written by this release keep loading. A released version's fixture must never change; `--replace` rewrites one only for a version not yet released.
 3. Commit the fixture through a pull request, merge it to `main`, and wait for CI to pass.
-4. Tag that commit on `main`, and rehearse the release on your computer:
+4. Rehearse the release, on your computer with `npm run release -- --rehearse`, or on all three platforms by starting the release workflow by hand. Then tag that commit on `main`:
 
    ```bash
    git tag v<x.y.z>
-   npm run release -- --tag v<x.y.z> --dry-run
    ```
 
 5. Push the tag (`git push origin v<x.y.z>`) and watch the release workflow. If it fails, nothing was published: fix the cause on `main`, delete the tag locally and on GitHub, and tag again.

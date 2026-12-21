@@ -1783,10 +1783,18 @@ capabilities:
                 tests:
                   - TEST-342
                 text: Given a release tag, when the release workflow runs, then it runs the release command with --dry-run on Linux, Windows and macOS, and publishes once, only after all three have passed.
+              - acceptance_criterion_id: AC-307
+                tests:
+                  - TEST-343
+                text: Given --rehearse instead of a tag, when the release command runs, then it checks that a compatibility fixture exists for the version in package.json, runs the tests, build, pack and smoke test, and stops without a publish step.
+              - acceptance_criterion_id: AC-308
+                tests:
+                  - TEST-344
+                text: Given the release workflow is started by hand, when it runs, then it rehearses the release on Linux, Windows and macOS for the checked-out commit, without needing a tag, and never publishes.
             description: The system shall provide one release command, npm run release, that runs the release checks, tests, build, pack, smoke test and publish in order, in the same way on Linux, Windows and macOS.
             requirement_id: REQ-111
         status: implemented
-        status_reason: npm run release runs the whole release the same way on Linux, Windows and macOS, and the release workflow rehearses it on all three before publishing once (REQ-111).
+        status_reason: The release can be rehearsed without a tag, with npm run release -- --rehearse or by starting the release workflow by hand, which rehearses on all three platforms and never publishes (AC-307, AC-308).
       - feature_id: FEAT-034
         feature_name: Use the packaged tooling in this repository
         requirements:
@@ -1819,7 +1827,7 @@ capabilities:
         status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
 product_id: PROD-001
 projected_from:
-  event_count: 1199
-  last_event_id: EVT-20261221-0021
-  last_occurred_at: 2026-12-21T09:19:11.220Z
-  test_count: 342
+  event_count: 1205
+  last_event_id: EVT-20261221-0027
+  last_occurred_at: 2026-12-21T11:52:08.158Z
+  test_count: 344

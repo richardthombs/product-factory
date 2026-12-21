@@ -3,6 +3,9 @@
 # npm run release -- --dry-run: the checks, tests, build, pack and smoke test,
 # stopping at the first that fails. Only if all three pass does the publish job
 # publish, once, the package the Linux rehearsal packed and smoke tested.
+#
+# Started by hand (Actions > release > Run workflow), it rehearses the release of
+# the chosen branch on all three platforms without a tag, and never publishes.
 # See RELEASING.md.
 name: release
 
@@ -10,6 +13,7 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -37,8 +41,15 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      # For a pushed tag, everything but publishing; started by hand, a rehearsal without a tag.
       - name: Rehearse the release
-        run: node product-tools/scripts/release.mjs run --tag "${{ github.ref_name }}" --dry-run --keep-package release
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            node product-tools/scripts/release.mjs run --tag "${{ github.ref_name }}" --dry-run --keep-package release
+          else
+            node product-tools/scripts/release.mjs run --rehearse --keep-package release
+          fi
 
       - name: Keep the packed package
         if: runner.os == 'Linux'
@@ -50,6 +61,8 @@ jobs:
 
   publish:
     needs: verify
+    # Only for a pushed release tag; a run started by hand only rehearses.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: read

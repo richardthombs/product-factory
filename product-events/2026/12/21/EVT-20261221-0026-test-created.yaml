@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0026
+type: TestCreated
+occurred_at: 2026-12-21T11:42:59.582Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-308
+        expected_revision: 1
+payload:
+  test_id: TEST-344
+  acceptance_criterion_id: AC-308
+  description: Read the release workflow; it can be started by hand, its rehearsal
+    step then runs the release command in rehearsal mode without a tag, and its
+    publish job runs only for a pushed tag.

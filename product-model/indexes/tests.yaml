@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 342
+test_count: 344
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1172,3 +1172,9 @@ tests:
   - acceptance_criterion_id: AC-306
     description: Read the release workflow; one job runs the release command with --dry-run on ubuntu-latest, windows-latest and macos-latest, and the only job that publishes needs that job and runs once.
     id: TEST-342
+  - acceptance_criterion_id: AC-307
+    description: In a temporary repository holding the packed package's files with stand-in test and build scripts, and no tag, run the release command with --rehearse; it runs the checks, tests, build, pack and smoke test in order, reports no publish step, and exits successfully.
+    id: TEST-343
+  - acceptance_criterion_id: AC-308
+    description: Read the release workflow; it can be started by hand, its rehearsal step then runs the release command in rehearsal mode without a tag, and its publish job runs only for a pushed tag.
+    id: TEST-344

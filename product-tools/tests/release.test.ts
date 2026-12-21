@@ -166,7 +166,7 @@ async function releaseWorkflowJobs(): Promise<{ verify: WorkflowJob; publish: Wo
  * with its compatibility fixture, whose test and build scripts are quick stand-ins,
  * so the whole release command can run without running this test suite inside itself.
  */
-async function packageRepository(options: { failingTests: boolean }): Promise<string> {
+async function packageRepository(options: { failingTests: boolean; tagged?: boolean }): Promise<string> {
   const root = await tempFolder("release-command-");
   extractTar(await readFile(inject("packedPackage")), root);
   const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
@@ -182,7 +182,9 @@ async function packageRepository(options: { failingTests: boolean }): Promise<st
   await git(root, "init", "--quiet", "--initial-branch=main");
   await git(root, "add", "-A");
   await git(root, "commit", "--quiet", "-m", `Release ${VERSION}`);
-  await git(root, "tag", TAG);
+  if (options.tagged !== false) {
+    await git(root, "tag", TAG);
+  }
   return root;
 }
 
@@ -221,6 +223,46 @@ describe("the release command", () => {
     }
     expect(run.stdout).not.toContain("would publish");
   }, SLOW);
+
+  it(
+    "rehearses the release of an untagged checkout with --rehearse, running every step but publishing [TEST-343]",
+    async () => {
+      const root = await packageRepository({ failingTests: false, tagged: false });
+      expect((await execFileAsync("git", ["tag", "--list"], { cwd: root })).stdout.trim()).toBe("");
+      const run = await runScript(RELEASE, ["run", "--rehearse"], root);
+      expect(run.code, `${run.stdout}\n${run.stderr}`).toBe(0);
+      const steps = RELEASE_STEPS.slice(0, -1);
+      const positions = steps.map((step) => run.stdout.indexOf(`release: ${step}\n`));
+      expect(positions.every((position) => position >= 0), run.stdout).toBe(true);
+      expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+      expect(run.stdout).toContain("stand-in tests ran");
+      expect(run.stdout).toContain("Smoke test passed.");
+      expect(run.stdout).not.toContain("release: publishing");
+      expect(run.stdout).not.toContain("would publish");
+      expect(run.stdout.trimEnd().split("\n").at(-1)).toBe("release: rehearsal finished; there is no publish step, so nothing was published.");
+
+      // The rehearsal checks the version's compatibility fixture.
+      await rm(path.join(root, "compatibility-fixtures"), { recursive: true });
+      const withoutFixture = await runScript(RELEASE, ["run", "--rehearse"], root);
+      expect(withoutFixture.code).not.toBe(0);
+      expect(withoutFixture.stderr).toContain(`compatibility-fixtures/${VERSION}/ has no product events.`);
+      expect(withoutFixture.stdout).not.toContain("release: running the tests");
+    },
+    SLOW,
+  );
+
+  it("can be started by hand to rehearse without a tag, and then never publishes [TEST-344]", async () => {
+    const workflow = YAML.parse(await readFile(path.join(REPO_ROOT, ".github", "workflows", "release.yml"), "utf8"));
+    expect(workflow.on).toHaveProperty("workflow_dispatch");
+    expect(workflow.on.push.tags).toEqual(["v*.*.*"]);
+    const { verify, publish } = await releaseWorkflowJobs();
+    const rehearsal = verify.steps.find((step) => step.run?.includes("release.mjs run"))!.run!;
+    const handStarted = rehearsal.split("\n").filter((line) => line.includes("release.mjs run --rehearse"));
+    expect(handStarted).toHaveLength(1);
+    expect(handStarted[0]).not.toContain("--tag");
+    expect(rehearsal).toMatch(/if \[ "\$\{\{ github\.event_name \}\}" = "push" \]; then\s+node product-tools\/scripts\/release\.mjs run --tag [^\n]+--dry-run[^\n]*\n\s*else\s+node product-tools\/scripts\/release\.mjs run --rehearse/);
+    expect((publish as WorkflowJob & { if?: string }).if).toBe("github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')");
+  });
 
   it("rehearses the release on Linux, Windows and macOS in the workflow, and publishes once, after all three [TEST-342]", async () => {
     const { verify, publish, jobs } = await releaseWorkflowJobs();

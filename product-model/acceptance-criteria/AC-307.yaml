@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-307
+last_event_id: EVT-20261221-0025
+requirement_id: REQ-111
+revision: 2
+tests:
+  - TEST-343
+text: Given --rehearse instead of a tag, when the release command runs, then it checks that a compatibility fixture exists for the version in package.json, runs the tests, build, pack and smoke test, and stops without a publish step.
