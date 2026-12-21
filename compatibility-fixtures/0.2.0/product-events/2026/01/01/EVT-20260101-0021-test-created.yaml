@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20260101-0021
+type: TestCreated
+occurred_at: 2026-01-01T00:20:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-004
+        expected_revision: 1
+payload:
+  test_id: TEST-002
+  acceptance_criterion_id: AC-004
+  description: Create a plan from a goal without a title; it is refused.

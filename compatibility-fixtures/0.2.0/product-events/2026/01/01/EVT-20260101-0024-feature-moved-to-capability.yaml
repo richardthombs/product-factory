@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20260101-0024
+type: FeatureMovedToCapability
+occurred_at: 2026-01-01T00:23:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-002
+        expected_revision: 2
+      - entity_type: capability
+        entity_id: CAP-001
+        expected_revision: 5
+      - entity_type: capability
+        entity_id: CAP-002
+        expected_revision: 1
+payload:
+  feature_id: FEAT-002
+  capability_id: CAP-002

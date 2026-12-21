@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0018
+type: RequirementChanged
+occurred_at: 2026-01-01T00:17:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-001
+        expected_revision: 3
+payload:
+  requirement_id: REQ-001
+  description: The system shall create and save a plan.
