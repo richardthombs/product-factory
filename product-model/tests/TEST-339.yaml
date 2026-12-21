@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-303
+description: Run init in a temporary Git repository whose package.json is named @richardthombs/product-factory; package.json is unchanged, and init's output says that the package does not pin itself.
+id: TEST-339
+last_event_id: EVT-20261221-0007
+revision: 1

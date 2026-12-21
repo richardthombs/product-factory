@@ -57,11 +57,11 @@ async function yaml(root: string, file: string): Promise<any> {
   return YAML.parse(await text(root, file));
 }
 
-/** The line that runs product-factory check, as written. */
+/** The line that runs product-factory check, without the hook's "|| exit 1", which stops it when the check fails. */
 function checkLine(fileText: string): string {
   const lines = fileText.split(/\r?\n/).filter((line) => /product-factory\S*( check|@\S+ check)/.test(line) && !line.trim().startsWith("#") && !line.includes("echo"));
   expect(lines, fileText).toHaveLength(1);
-  return lines[0].trim();
+  return lines[0].trim().replace(/ \|\| exit 1$/, "");
 }
 
 /** Every file in the repository, outside .git, with its contents. */

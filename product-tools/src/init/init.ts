@@ -52,7 +52,7 @@ export class InitError extends Error {
   }
 }
 
-type BlockFile = { file: string; template: string; name: string; style: BlockStyle; label: string };
+export type BlockFile = { file: string; template: string; name: string; style: BlockStyle; label: string };
 
 const BLOCK_FILES: BlockFile[] = [
   { file: "AGENTS.md", template: "agent-instructions.md", name: "agent-instructions", style: "html", label: "agent instructions" },
@@ -72,13 +72,7 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
   const platforms = platformChoice(options.platforms);
   const root = gitRoot(options.cwd ?? process.cwd());
   const workspace = workspaceAt(root);
-  const folders = {
-    productEvents: relativeFolder(root, workspace.productEvents),
-    productModel: relativeFolder(root, workspace.productModel),
-    // The configured folder, not PRODUCT_TEST_EVENTS_DIR, which only redirects one run.
-    testEvents: relativeFolder(root, path.resolve(root, workspace.config.folders.testEvents)),
-    branchDelta: relativeFolder(root, workspace.branchDelta),
-  };
+  const folders = repositoryFolders(root);
 
   const name = options.name?.trim();
   const description = options.description?.trim();
@@ -100,10 +94,9 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
 
   // Plan every block before writing anything, so a problem in one file leaves every file as it was.
   const planned: Array<{ block: BlockFile; plan: ReturnType<typeof planBlock> }> = [];
-  for (const block of BLOCK_FILES) {
+  for (const { block, spec } of await sharedFileBlocks(root)) {
     const filePath = path.join(root, block.file);
     const existing = existsSync(filePath) ? await readFile(filePath, "utf8") : null;
-    const spec = await blockSpec(block, folders);
     planned.push({ block, plan: planBlock(existing, spec, { replaceEdited: options.replaceEditedBlocks, newFileEol }) });
   }
   const problems = planned.flatMap(({ block, plan }) => (plan.action === "invalid" ? plan.problems.map((problem) => `${block.file}: ${problem}.`) : []));
@@ -119,7 +112,9 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
     problems.push(...hook.block.problems.map((problem) => `${HOOK_FILE}: ${problem}.`));
   }
   let packageJson: ReturnType<typeof planPackageJson> | undefined;
-  if (hasPackageJson) {
+  // Product Factory's own repository runs the command it builds; npm cannot install a package into itself.
+  const ownPackage = hasPackageJson && packageName(await readFile(packageJsonPath, "utf8")) === own.name;
+  if (hasPackageJson && !ownPackage) {
     try {
       packageJson = planPackageJson(await readFile(packageJsonPath, "utf8"), own.name, own.version, { prepare: hook.ours && (hook.turnOn || hook.alreadyOn) });
     } catch (error) {
@@ -267,6 +262,9 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
     await writeFile(configPath, configPlan.text, "utf8");
   }
   changes.push(...configPlan.changes);
+  if (ownPackage) {
+    warnings.push(`package.json is Product Factory's own package, which does not pin itself, so init left package.json as it is.`);
+  }
   notes.unshift(...hook.notes, ...(packageJson?.notes ?? []));
 
   if (name !== undefined && description !== undefined) {
@@ -283,6 +281,16 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
   }
 
   return { root, changes, warnings, notes };
+}
+
+/** The name in a package.json, or undefined when it has none or is not valid JSON, which planPackageJson reports. */
+function packageName(text: string): string | undefined {
+  try {
+    const name = (JSON.parse(text) as { name?: unknown }).name;
+    return typeof name === "string" ? name : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** The CI system chosen, checked before anything changes. */
@@ -334,6 +342,24 @@ function gitConfig(root: string, key: string): string | undefined {
 
 function relativeFolder(root: string, folder: string): string {
   return path.relative(root, folder).replaceAll("\\", "/");
+}
+
+/** The repository's folders, relative to its root, as the templates name them. */
+function repositoryFolders(root: string): Record<"productEvents" | "productModel" | "testEvents" | "branchDelta", string> {
+  const workspace = workspaceAt(root);
+  return {
+    productEvents: relativeFolder(root, workspace.productEvents),
+    productModel: relativeFolder(root, workspace.productModel),
+    // The configured folder, not PRODUCT_TEST_EVENTS_DIR, which only redirects one run.
+    testEvents: relativeFolder(root, path.resolve(root, workspace.config.folders.testEvents)),
+    branchDelta: relativeFolder(root, workspace.branchDelta),
+  };
+}
+
+/** The blocks init writes into files it shares with the repository (AGENTS.md, .gitattributes and .gitignore), for a repository's root. */
+export async function sharedFileBlocks(root: string): Promise<Array<{ block: BlockFile; spec: BlockSpec }>> {
+  const folders = repositoryFolders(root);
+  return Promise.all(BLOCK_FILES.map(async (block) => ({ block, spec: await blockSpec(block, folders) })));
 }
 
 /** The block a template describes, with the repository's folders filled in. */

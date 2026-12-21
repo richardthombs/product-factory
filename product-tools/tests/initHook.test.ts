@@ -210,6 +210,17 @@ describe("the pinned version", () => {
   );
 });
 
+describe("Product Factory's own repository", () => {
+  it("does not add the package to its own package.json as a dependency of itself [TEST-339]", async () => {
+    const original = `${JSON.stringify({ name: PACKAGE_NAME, version: "0.1.0", scripts: { test: "vitest run" } }, null, 2)}\n`;
+    const root = await repository({ packageJson: original });
+    const run = await runInit(root);
+    expect(run.code, run.stderr).toBe(0);
+    expect(await readFile(path.join(root, "package.json"), "utf8")).toBe(original);
+    expect(run.stderr).toContain("package.json is Product Factory's own package, which does not pin itself");
+  });
+});
+
 describe("existing Git hooks", () => {
   it("never changes where Git runs hooks from when hooks already run elsewhere, and explains how to add the check [TEST-338]", async () => {
     // Hooks that run from another folder, as Husky sets up.

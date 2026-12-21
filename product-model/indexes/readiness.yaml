@@ -141,7 +141,7 @@ features:
   - capability_id: CAP-005
     feature_id: FEAT-031
     status: implemented
-    status_reason: "Parts 4 and 5 of the CAP-005 plan: check, init with its blocks, hook, pinned version, expected platforms, GitHub Actions and Azure Pipelines pipelines, the GitHub test result source and --interactive. TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1)."
+    status_reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
   - capability_id: CAP-005
     feature_id: FEAT-032
     status: implemented
@@ -152,8 +152,8 @@ features:
     status_reason: "Part 2 of the CAP-005 plan: event format version and refusing unknown events (REQ-072, REQ-075)."
   - capability_id: CAP-005
     feature_id: FEAT-034
-    status: defining
-    status_reason: Specified for packaging Product Factory; not yet reviewed.
+    status: implemented
+    status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
   - capability_id: CAP-004
     feature_id: FEAT-035
     status: implemented

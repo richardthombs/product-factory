@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0009
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T07:33:29.234Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-034
+        expected_revision: 6
+payload:
+  feature_id: FEAT-034
+  status: implemented
+  reason: This repository runs its own product model with the product-factory
+    command built from the same commit, in its npm scripts, pre-push hook and
+    CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the
+    blocks init writes.

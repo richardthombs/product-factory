@@ -1,5 +1,41 @@
 # AGENTS.md
 
+<!-- BEGIN product-factory agent-instructions version 1 sha256:85e77c629f013367 -->
+## Product Factory
+
+<!-- SPDX-License-Identifier: MIT-0 -->
+
+This repository records how its product is meant to behave with [Product Factory](https://github.com/richardthombs/product-factory).
+
+- `product-events/` holds the product events: the accepted history of every product change, and the only thing that changes the product.
+- `product-model/` holds the product model, generated from the events. Read it to understand the product as it is now.
+
+### Rules
+
+1. Never write, edit or delete files in `product-events/` or `product-model/` by hand. Change the product with the commands below; they write one event per change, allocate IDs and rebuild the model.
+2. Record a product change before building it, and set the feature to `in_delivery` while it is being built.
+3. Before adding a capability or feature, read the model to avoid duplicating one that exists.
+4. Reword a requirement, acceptance criterion or test scenario only when it is wrong or unclear. When the meaning changes, add a new acceptance criterion instead, and deprecate what no longer applies.
+5. Run `npx product-factory check --base origin/main` before pushing, naming your default branch in place of `main` if it differs.
+
+### Commands
+
+Run `npx product-factory <command> --help` for each command's options.
+
+- Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
+- Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
+- Move: `move-feature`, `move-requirement`
+- Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
+- Status: `set-feature-status`, `set-capability-status`
+- Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
+- Tests: `test-results`, `fetch-test-results`
+- Review: `review` serves a review UI for people
+
+### Tests
+
+A test scenario has an ID such as `TEST-012` under one acceptance criterion. The test code that implements it puts the ID in square brackets in the test's name, for example `it("exports a plan [TEST-012]", ...)`. With the Product Factory vitest reporter, each run records results in `test-events/`, which is not committed.
+<!-- END product-factory agent-instructions -->
+
 ## Purpose
 
 This repository implements an event-sourced product model.
@@ -67,7 +103,9 @@ Run commands from the repository root, or from any folder inside it: they find t
 npm install
 ```
 
-Run this first in a fresh clone. No command works until dependencies are installed (`tsx` and `vitest` will be missing).
+Run this first in a fresh clone. No command works until dependencies are installed (`tsx` and `vitest` will be missing). It also builds the package into `dist/`.
+
+The npm scripts for `product-factory` sub-commands, such as `npm run rebuild` or `npm run create-feature`, run the command built from this checkout, the same way another repository runs the package; `npx product-factory <command>` does the same. They build the package first, in about 5 seconds, whenever `dist/` is missing or older than the sources, so after changing tooling the next command runs the new code. `npm run review-ui` still runs from the sources with Vite.
 
 `npm install` also enables the local merge-gating hooks by setting `core.hooksPath` to `.githooks` (see `docs/local_git_hooks.md`). Pushes to `main` will then run tests, rebuild, check that `product-model/` is committed and up to date, and reconcile against `origin/main`.
 

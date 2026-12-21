@@ -142,6 +142,8 @@ Design choices the owner accepted:
 - **Line endings (decision 5 from the earlier discussion).** All 1,085 event files are already stored with LF line endings in Git, so adding `product-events/** eol=lf` changes no stored content. Only working copies on Windows may need checking out again. The commit is checked with `git add --renormalize` and must show no event file changes.
 - This repository's own pre-push hook still runs `npm test` before `check`. That command stays outside the generated hook text, or the hook is kept as this repository's own file, as AC-168 allows.
 
+- **Decisions from the part 6 review:** the npm scripts build automatically when `dist/` is stale (a build takes about 5 seconds), rather than stopping. `npm run review-ui` stays on the sources. Each shared file starts with `init`'s block, and holds this repository's own content outside it: rules every repository needs go inside the block, rules only this repository needs (such as `bin/* eol=lf`) outside, so TEST-300 was reworded to name the `bin/` rule. `init` does not pin Product Factory in its own package (AC-303, TEST-339), because npm cannot install a package into itself. CI keeps `product-model.yml`; its `validate-and-project` job builds and runs the built `check`.
+
 **Risks:** this repository's commands then need a build first. Mitigation: `prepare` builds, and the scripts tell you to run `npm run build` if `dist/` is missing or older than the sources.
 
 ## Part 7: Release

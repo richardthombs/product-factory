@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 41
 - Requirements: 110
-- Acceptance Criteria: 302
-- Tests: 338
-- Projected from events: 1181
-- Last event: EVT-20261221-0003 @ 2026-12-21T06:10:09.547Z
+- Acceptance Criteria: 303
+- Tests: 339
+- Projected from events: 1188
+- Last event: EVT-20261221-0010 @ 2026-12-21T07:33:32.123Z
 
 # Capabilities
 
@@ -853,7 +853,7 @@ Requirements:
 ### FEAT-031 — Set up an existing repository (implemented)
 
 Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
-Status reason: Parts 4 and 5 of the CAP-005 plan: check, init with its blocks, hook, pinned version, expected platforms, GitHub Actions and Azure Pipelines pipelines, the GitHub test result source and --interactive. TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
+Status reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
 
 
 Requirements:
@@ -885,6 +885,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-169**: Given a repository with a package.json, when init is run, then the package is added as a development dependency at the exact running version. `TEST-175`.
     - **AC-170**: Given a repository without a package.json, when init is run, then the hook, and any pipeline it writes, run the package at the exact version that installed them. `TEST-176`.
+    - **AC-303**: Given a repository whose package.json is Product Factory's own package, when init is run, then it does not add Product Factory to that package.json as a dependency of itself. `TEST-339`.
 
 - **REQ-074**: The system shall provide product-factory check, which validates the product events, rebuilds the product model, checks that the committed model is up to date and reconciles against a given base branch; the pre-push hook and any pipeline that init writes run it.
   - Acceptance criteria:
@@ -987,10 +988,10 @@ Requirements:
     - **AC-188**: Given a version tag, when the release workflow runs, then it fails and publishes nothing unless the compatibility fixtures include a sample store written by that version. `TEST-199`.
     - **AC-189**: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code. `TEST-200`.
 
-### FEAT-034 — Use the packaged tooling in this repository (defining)
+### FEAT-034 — Use the packaged tooling in this repository (implemented)
 
 Makes this repository manage its own product model with the built package, the same way other repositories do.
-Status reason: Specified for packaging Product Factory; not yet reviewed.
+Status reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
 
 
 Requirements:

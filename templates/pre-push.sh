@@ -26,4 +26,5 @@ if git fetch --quiet "$remote" "$default_branch" 2>/dev/null; then
 fi
 
 echo "pre-push: checking the push to $default_branch with product-factory check" >&2
-{{checkCommand}} --base "$base"
+# Stop here if the check fails, so any steps after this block cannot let the push through.
+{{checkCommand}} --base "$base" || exit 1

@@ -1521,6 +1521,10 @@ capabilities:
                 tests:
                   - TEST-176
                 text: Given a repository without a package.json, when init is run, then the hook, and any pipeline it writes, run the package at the exact version that installed them.
+              - acceptance_criterion_id: AC-303
+                tests:
+                  - TEST-339
+                text: Given a repository whose package.json is Product Factory's own package, when init is run, then it does not add Product Factory to that package.json as a dependency of itself.
             description: The system shall pin the Product Factory version used by each repository, so every clone, hook and CI run uses the same version.
             requirement_id: REQ-067
           - acceptance_criteria:
@@ -1671,7 +1675,7 @@ capabilities:
             description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
             requirement_id: REQ-099
         status: implemented
-        status_reason: "Parts 4 and 5 of the CAP-005 plan: check, init with its blocks, hook, pinned version, expected platforms, GitHub Actions and Azure Pipelines pipelines, the GitHub test result source and --interactive. TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1)."
+        status_reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
       - feature_id: FEAT-032
         feature_name: Serve the review UI from the package
         requirements:
@@ -1796,11 +1800,11 @@ capabilities:
                 text: Given this repository's .gitignore, when it is compared with what init writes, then its Product Factory entries are the ones init writes, between the same delimiters, and the repository's own entries are outside them.
             description: This repository's .gitignore shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own entries outside it.
             requirement_id: REQ-100
-        status: defining
-        status_reason: Specified for packaging Product Factory; not yet reviewed.
+        status: implemented
+        status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
 product_id: PROD-001
 projected_from:
-  event_count: 1181
-  last_event_id: EVT-20261221-0003
-  last_occurred_at: 2026-12-21T06:10:09.547Z
-  test_count: 338
+  event_count: 1188
+  last_event_id: EVT-20261221-0010
+  last_occurred_at: 2026-12-21T07:33:32.123Z
+  test_count: 339

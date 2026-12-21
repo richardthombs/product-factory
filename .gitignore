@@ -1,9 +1,14 @@
+# BEGIN product-factory ignore-rules version 1 sha256:84def64c0fefc354
+# SPDX-License-Identifier: MIT-0
+# Test results and branch reports that Product Factory writes locally.
+/test-events/
+/branch-delta/
+# END product-factory ignore-rules
+
 node_modules/
 coverage/
 .vitest/
-branch-delta/
 product-ui/dist/
-test-events/
 
 # The built package (npm run build)
 /dist/

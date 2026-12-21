@@ -4,12 +4,12 @@
 capability_id: CAP-005
 description: Makes this repository manage its own product model with the built package, the same way other repositories do.
 id: FEAT-034
-last_event_id: EVT-20261220-0223
+last_event_id: EVT-20261221-0009
 name: Use the packaged tooling in this repository
 requirement_ids:
   - REQ-073
   - REQ-098
   - REQ-100
-revision: 5
-status: defining
-status_reason: Specified for packaging Product Factory; not yet reviewed.
+revision: 7
+status: implemented
+status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.

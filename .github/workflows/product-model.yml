@@ -43,12 +43,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+  # Checks the product model with the product-factory command built from this
+  # commit, the same way another repository runs the package.
   validate-and-project:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -56,25 +60,26 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Without scripts, so the package is built once, by the next step.
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
-      - name: Rebuild product model
-        run: npm run rebuild
+      - name: Build the package
+        run: npm run build
 
-      - name: Verify generated output is committed
-        run: git diff --exit-code -- product-model
-
-      - name: Fetch base branch
-        if: github.event_name == 'pull_request'
-        run: git fetch origin "${{ github.base_ref }}" --depth=1
-
-      - name: Reconcile branch events against base branch
-        if: github.event_name == 'pull_request'
-        run: npm run reconcile-events -- --base "origin/${{ github.base_ref }}"
+      - name: Check the product events and model
+        shell: bash
+        env:
+          # The pull request's base branch, or main as it was before this push.
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          base="$BASE"
+          # A branch's first push has nothing before it to reconcile against.
+          git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base=HEAD
+          node bin/product-factory.js check --base "$base"
 
       - name: Upload reconciliation artifacts
-        if: failure() && github.event_name == 'pull_request'
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: reconciliation

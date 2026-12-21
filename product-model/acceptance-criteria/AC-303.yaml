@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-303
+last_event_id: EVT-20261221-0007
+requirement_id: REQ-067
+revision: 2
+tests:
+  - TEST-339
+text: Given a repository whose package.json is Product Factory's own package, when init is run, then it does not add Product Factory to that package.json as a dependency of itself.

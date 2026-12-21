@@ -55,23 +55,17 @@ Git runs `pre-push` before refs are pushed to a remote.
 
 ### What this hook does
 
-This hook only gates pushes that target:
+The hook is the one `product-factory init` writes into every repository, between `# BEGIN product-factory pre-push` and `# END product-factory pre-push`, with this repository's own steps before and after it. Change the block in `templates/pre-push.sh`, not here; `npm run init` then updates it.
 
-```text
-refs/heads/main
-```
+1. **Before the block** (this repository only): `node product-tools/scripts/run-built.mjs --version` builds the package if `dist/` is older than the sources, so the block runs the command built from this checkout.
+2. **The block** works out the remote's default branch (`main` if it cannot tell) and lets any push that does not update it through. For a push to it, it fetches that branch and runs:
 
-For pushes to `main`, it runs:
+   ```bash
+   npx --no -- product-factory check --base <remote>/main || exit 1
+   ```
 
-```bash
-git fetch <remote> main --quiet
-npm test
-npm run rebuild
-git diff --exit-code --ignore-cr-at-eol HEAD -- product-model
-npm run reconcile-events -- --base <remote>/main
-```
-
-The `git diff` step fails if rebuilding changed `product-model/` compared with the commit being pushed, meaning the generated model was not committed alongside its events. Line-ending-only differences are ignored.
+   `check` validates the product events, rebuilds the product model into a temporary folder, fails if it differs from the committed `product-model/`, and reconciles against the remote's `main`. If it fails, the hook stops and the push is blocked.
+3. **After the block** (this repository only): `npm test` runs the full test suite. It only runs for pushes to `main`, because the block has already let any other push through.
 
 If any step fails, the push is blocked.
 

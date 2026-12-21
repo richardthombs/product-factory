@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 338
+test_count: 339
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1044,7 +1044,7 @@ tests:
     description: In a temporary repository with core.autocrlf=true, run init, record a product and a capability, rebuild and commit; git add prints no line-ending warning, and after deleting the files and checking them out again, every product event and product model file is byte-for-byte as the commands wrote it.
     id: TEST-299
   - acceptance_criterion_id: AC-264
-    description: Generate the .gitattributes block that init would write and compare it with the block in this repository's .gitattributes; the delimiters and the text between them are identical, and the rule for .githooks is outside the block.
+    description: Generate the .gitattributes block that init would write and compare it with the block in this repository's .gitattributes; the delimiters and the text between them are identical, and the rule for bin/ is outside the block.
     id: TEST-300
   - acceptance_criterion_id: AC-265
     description: Run init in a repository without .gitignore; .gitignore is created containing a BEGIN delimiter comment that includes the rules' version, rules ignoring test-events and branch-delta, and an END delimiter comment.
@@ -1160,3 +1160,6 @@ tests:
   - acceptance_criterion_id: AC-302
     description: Run init in a repository whose core.hooksPath names another folder, and in one with an active hook in .git/hooks; in each, Git's hooks setting and the existing hooks are unchanged, .githooks/pre-push is written, and init's output explains how to run the Product Factory check from the existing hooks.
     id: TEST-338
+  - acceptance_criterion_id: AC-303
+    description: Run init in a temporary Git repository whose package.json is named @richardthombs/product-factory; package.json is unchanged, and init's output says that the package does not pin itself.
+    id: TEST-339

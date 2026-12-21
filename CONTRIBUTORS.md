@@ -19,7 +19,9 @@ You need Node.js 24 or later, npm and Git.
 npm install   # also enables the Git hooks in .githooks/ for this clone
 ```
 
-In this repository the npm scripts run TypeScript directly through [`tsx`](https://github.com/privatenumber/tsx), and `tsconfig.json` is set to `noEmit`, so there is no compile step while you work.
+This repository manages its own product model with the `product-factory` command built from the same commit, the same way other repositories use the package. The npm scripts for its sub-commands run `product-tools/scripts/run-built.mjs`, which builds the package first whenever `dist/` is missing or older than anything the build reads, then runs `bin/product-factory.js`. The tests and `npm run review-ui` run the TypeScript sources directly through [`tsx`](https://github.com/privatenumber/tsx) and Vite, and `tsconfig.json` is set to `noEmit`. CI's `validate-and-project` job builds the package and runs the built `product-factory check`.
+
+`AGENTS.md`, `.gitattributes` and `.gitignore` each start with the block `init` writes into every repository; this repository's own instructions, rules and entries are outside it. Running `npm run init` here reports nothing to do while they match; a test checks they do. Change the shared text in `templates/`, then run `npm run init` to update the blocks.
 
 The package that other repositories install is compiled. `npm run build` compiles the sources to JavaScript in the git-ignored `dist/` folder, using `tsconfig.build.json`, copies the JSON Schemas beside them, and builds the review UI into `dist/review-ui/` with Vite. The compiled review server serves those files itself, so the package does not need Vite; run from the sources, as `npm run review-ui` does, it uses Vite instead. The build fails if the review UI bundles code from a package that `THIRD_PARTY_NOTICES.md` does not credit, because the package then ships that code. TypeScript drops a file's first comment when it removes the type-only import beneath it, so the build puts each source file's SPDX licence line back at the top of its compiled file. `npm pack` builds first, and the tests pack and install the package once per run to check it as another repository would use it. The single `product-factory` command starts at `bin/product-factory.js`, which checks the Node.js version against `engines` in `package.json` before loading `dist/product-tools/src/cli/product-factory.js`.
 
@@ -97,7 +99,7 @@ product-tools/
     work-packages/    Derives work packages from a branch delta.
     reconciliation/   Checks branch events against the latest base-branch state.
     util/             IDs, slugs, file listing, and helpers that add the "generated" header to YAML and Markdown.
-  scripts/            Repository maintenance scripts (install-git-hooks.mjs, run by npm's prepare step).
+  scripts/            Repository maintenance scripts (install-git-hooks.mjs, run by npm's prepare step; build.mjs; run-built.mjs, which the npm scripts use to run the built command).
   tests/              Vitest tests, one file per command or area.
   README.md           Detailed command reference.
   IMPLEMENTATION_CHECKLIST.md
