@@ -15,7 +15,8 @@ capabilities:
       - FEAT-014
       - FEAT-040
       - FEAT-041
-    status: active
+    status: delivered
+    status_reason: All 10 of its features are implemented.
   - capability_id: CAP-002
     capability_name: Validate and project product model
     feature_ids:
@@ -27,7 +28,8 @@ capabilities:
       - FEAT-013
       - FEAT-015
       - FEAT-019
-    status: active
+    status: delivered
+    status_reason: All 8 of its features are implemented.
   - capability_id: CAP-003
     capability_name: Review product model
     feature_ids:

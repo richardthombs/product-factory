@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261221-0161
+type: CapabilityStatusChanged
+occurred_at: 2026-12-21T21:13:37.139Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-002
+        expected_revision: 9
+payload:
+  capability_id: CAP-002
+  status: delivered
+  reason: All 8 of its features are implemented.

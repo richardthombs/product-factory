@@ -3,9 +3,11 @@
 # To change this file, add or modify product events.
 capabilities:
   - capability_id: CAP-001
-    status: active
+    status: delivered
+    status_reason: All 10 of its features are implemented.
   - capability_id: CAP-002
-    status: active
+    status: delivered
+    status_reason: All 8 of its features are implemented.
   - capability_id: CAP-003
     status: delivered
     status_reason: Browsing, test results, event notifications and live updates of the review UI are implemented and tested.

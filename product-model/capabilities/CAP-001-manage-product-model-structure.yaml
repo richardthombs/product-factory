@@ -14,7 +14,8 @@ feature_ids:
   - FEAT-040
   - FEAT-041
 id: CAP-001
-last_event_id: EVT-20261220-0284
+last_event_id: EVT-20261221-0160
 name: Manage product model structure
-revision: 11
-status: active
+revision: 12
+status: delivered
+status_reason: All 10 of its features are implemented.

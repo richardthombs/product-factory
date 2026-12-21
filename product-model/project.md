@@ -13,14 +13,16 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 122
 - Acceptance Criteria: 349
 - Tests: 386
-- Projected from events: 1337
-- Last event: EVT-20261221-0159 @ 2026-12-21T20:42:11.213Z
+- Projected from events: 1339
+- Last event: EVT-20261221-0161 @ 2026-12-21T21:13:37.139Z
 
 # Capabilities
 
-## CAP-001 — Manage product model structure
+## CAP-001 — Manage product model structure (delivered)
 
 Enables users to define and extend the core structure of the product model.
+Status reason: All 10 of its features are implemented.
+
 
 ### FEAT-001 — Create initial product (implemented)
 
@@ -216,9 +218,11 @@ Requirements:
     - **AC-298**: Given a deprecated feature whose tests failed or never ran, when test status is worked out, then the capability and product above it do not count them. `TEST-334`.
     - **AC-299**: Given a deprecated capability, when coverage and test status are worked out, then the product does not count anything beneath it. `TEST-335`.
 
-## CAP-002 — Validate and project product model
+## CAP-002 — Validate and project product model (delivered)
 
 Enables users to validate product events and regenerate the current-state product model.
+Status reason: All 8 of its features are implemented.
+
 
 ### FEAT-004 — Validate product events (implemented)
 

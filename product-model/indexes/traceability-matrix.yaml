@@ -2056,7 +2056,7 @@ capabilities:
         status_reason: The search tool finds entities containing every word of a query (part 3 of docs/cap006_implementation_plan.md).
 product_id: PROD-001
 projected_from:
-  event_count: 1337
-  last_event_id: EVT-20261221-0159
-  last_occurred_at: 2026-12-21T20:42:11.213Z
+  event_count: 1339
+  last_event_id: EVT-20261221-0161
+  last_occurred_at: 2026-12-21T21:13:37.139Z
   test_count: 386
