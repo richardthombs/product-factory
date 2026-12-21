@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { inject } from "vitest";
 import { cleanEnv, type CliRun } from "./cli.js";
-import { npm } from "./npm.js";
+import { npmAsync } from "./npm.js";
 
 export const PACKAGE_NAME = "@richardthombs/product-factory";
 
@@ -25,7 +25,7 @@ export async function installPackedPackage(): Promise<InstalledPackage> {
   const root = await mkdtemp(path.join(os.tmpdir(), "installed-package-"));
   execFileSync("git", ["init", "--quiet", "--initial-branch=main"], { cwd: root, stdio: "ignore" });
   await writeFile(path.join(root, "package.json"), JSON.stringify({ name: "uses-product-factory", private: true }), "utf8");
-  npm(["install", "--no-audit", "--no-fund", "--prefer-offline", inject("packedPackage")], root);
+  await npmAsync(["install", "--no-audit", "--no-fund", "--prefer-offline", inject("packedPackage")], root);
   const packageRoot = path.join(root, "node_modules", ...PACKAGE_NAME.split("/"));
   const bin = path.join(packageRoot, "bin", "product-factory.js");
 

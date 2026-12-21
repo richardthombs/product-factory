@@ -1,4 +1,5 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
 import { existsSync } from "node:fs";
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -14,6 +15,7 @@ import { importClosure, REPORTER_ENTRY } from "../scripts/licences.mjs";
 import { installPackedPackage, type InstalledPackage } from "./helpers/installedPackage.js";
 
 const SLOW = 300_000;
+const execFileAsync = promisify(execFile);
 let installed: InstalledPackage;
 const temporary: string[] = [];
 
@@ -217,7 +219,7 @@ describe("the packaged product-factory command", () => {
       // This repository's vitest runs the other repository's tests; the reporter comes from the installed package.
       const env = { ...process.env };
       for (const name of ["PRODUCT_TEST_EVENTS_DIR", "VITEST", "VITEST_POOL_ID", "VITEST_WORKER_ID"]) delete env[name];
-      execFileSync(process.execPath, [path.join(REPO_ROOT, "node_modules", "vitest", "vitest.mjs"), "run", "--config", path.join(root, "vitest.config.mjs")], { cwd: root, env, stdio: "pipe" });
+      await execFileAsync(process.execPath, [path.join(REPO_ROOT, "node_modules", "vitest", "vitest.mjs"), "run", "--config", path.join(root, "vitest.config.mjs")], { cwd: root, env });
 
       const runFiles = (await readdir(path.join(root, "test-events"))).filter((name) => name.endsWith(".jsonl"));
       expect(runFiles).toHaveLength(1);

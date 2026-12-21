@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -14,11 +14,15 @@ let events: TestResultEvent[];
 // Runs the fixture tests once, in a separate vitest process, and reads what the reporter wrote.
 beforeAll(async () => {
   eventsDir = await mkdtemp(path.join(os.tmpdir(), "vitest-reporter-"));
-  const run = spawnSync(
-    process.execPath,
-    [path.join(repoRoot, "node_modules", "vitest", "vitest.mjs"), "run", "--config", "product-tools/tests/fixtures/vitest-reporter/vitest.config.ts"],
-    { cwd: repoRoot, env: { ...process.env, PRODUCT_TEST_EVENTS_DIR: eventsDir }, encoding: "utf8" },
-  );
+  // Without blocking this worker, which vitest would otherwise time out while the fixture run lasts.
+  const run = await new Promise<{ status: number; stderr: string }>((resolve) => {
+    execFile(
+      process.execPath,
+      [path.join(repoRoot, "node_modules", "vitest", "vitest.mjs"), "run", "--config", "product-tools/tests/fixtures/vitest-reporter/vitest.config.ts"],
+      { cwd: repoRoot, env: { ...process.env, PRODUCT_TEST_EVENTS_DIR: eventsDir }, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+      (error, _stdout, stderr) => resolve({ status: error ? Number((error as { code?: number }).code ?? 1) : 0, stderr }),
+    );
+  });
   // The fixture contains failing tests on purpose, so vitest exits with 1.
   expect(run.status, run.stderr).toBe(1);
 
