@@ -54,5 +54,7 @@ The workflow publishes through [npm trusted publishing](https://docs.npmjs.com/t
    ```
 
    (A hand publish has no provenance statement; later releases from the workflow do.)
+
+   Then push the tag (`git push origin v0.1.0`). This starts the release workflow, which runs every check, the tests and the smoke test, and is then **expected to fail at "Publish to npm"**, because npm already has 0.1.0 and never lets a published version be overwritten. That failure is safe: the version you published by hand stays as it is, and the earlier steps confirm the tagged commit passes everything. The workflow does not skip versions npm already has, so that a tag pointing at different code from what was published always shows up as a failed run.
 3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, owner `richardthombs`, repository `product-factory`, workflow `release.yml`.
 4. Release every later version with a tag, as above. Optionally, in the package's settings, then require trusted publishing and disallow tokens.
