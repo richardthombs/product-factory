@@ -4,8 +4,9 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { createCapability } from "../commands/createCapability.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await createCapability({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return createCapability({
     name: requiredArg(args, "name"),
     description: requiredArg(args, "description"),
     actorId: singleArg(args, "actor-id"),
@@ -15,6 +16,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created proposed capability change.");
   console.log(`- capability: ${result.capabilityId}`);
@@ -30,6 +35,7 @@ export const command = defineCommand({
     { name: "description", value: "TEXT", description: "What the capability enables.", required: true },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

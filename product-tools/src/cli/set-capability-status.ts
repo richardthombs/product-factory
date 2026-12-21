@@ -5,8 +5,9 @@ import { commandFolders } from "./folders.js";
 import { setCapabilityStatus } from "../commands/setCapabilityStatus.js";
 import { CAPABILITY_STATUSES } from "../domain/status.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await setCapabilityStatus({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return setCapabilityStatus({
     capabilityId: requiredArg(args, "capability"),
     status: requiredArg(args, "status") as Parameters<typeof setCapabilityStatus>[0]["status"],
     reason: singleArg(args, "reason"),
@@ -17,6 +18,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created proposed capability status change event.");
   console.log(`- capability: ${result.capabilityId}`);
@@ -34,6 +39,7 @@ export const command = defineCommand({
     { name: "reason", value: "TEXT", description: "Why the status changed." },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

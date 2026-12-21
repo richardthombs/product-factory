@@ -4,12 +4,12 @@
 capability_id: CAP-006
 description: Offers one MCP tool for each command that creates, changes, moves or deprecates an entity or sets a status, with the same effect as the command.
 id: FEAT-043
-last_event_id: EVT-20261221-0151
+last_event_id: EVT-20261221-0158
 name: Change the product model through MCP
 requirement_ids:
   - REQ-116
   - REQ-117
   - REQ-118
-revision: 6
-status: in_delivery
-status_reason: Being built in part 4 of docs/cap006_implementation_plan.md.
+revision: 7
+status: implemented
+status_reason: One MCP tool for each create, change, move, deprecate and set-status command, running the command's own code one change at a time (part 4 of docs/cap006_implementation_plan.md).

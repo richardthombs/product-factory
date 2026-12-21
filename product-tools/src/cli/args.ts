@@ -28,6 +28,11 @@ export type CommandSpec = {
   positionals?: PositionalSpec[];
   /** Runs the sub-command. Returns its exit code, or nothing for success. */
   run: (args: ParsedArgs) => Promise<number | void>;
+  /**
+   * For commands that change the product model: makes the change and returns
+   * what the command reports, without printing. The MCP server's change tools call it.
+   */
+  execute?: (args: ParsedArgs) => Promise<object>;
 };
 
 /** Option values by name, each a list because some options may repeat; flags have an empty list. */

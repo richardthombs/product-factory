@@ -1966,8 +1966,8 @@ capabilities:
                 text: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.
             description: The system shall apply changes made through MCP one at a time, so that changes requested at the same moment never receive the same id.
             requirement_id: REQ-118
-        status: in_delivery
-        status_reason: Being built in part 4 of docs/cap006_implementation_plan.md.
+        status: implemented
+        status_reason: One MCP tool for each create, change, move, deprecate and set-status command, running the command's own code one change at a time (part 4 of docs/cap006_implementation_plan.md).
       - feature_id: FEAT-044
         feature_name: Look up the product model through MCP
         requirements:
@@ -2056,7 +2056,7 @@ capabilities:
         status_reason: The search tool finds entities containing every word of a query (part 3 of docs/cap006_implementation_plan.md).
 product_id: PROD-001
 projected_from:
-  event_count: 1335
-  last_event_id: EVT-20261221-0157
-  last_occurred_at: 2026-12-21T20:32:11.498Z
+  event_count: 1337
+  last_event_id: EVT-20261221-0159
+  last_occurred_at: 2026-12-21T20:42:11.213Z
   test_count: 386

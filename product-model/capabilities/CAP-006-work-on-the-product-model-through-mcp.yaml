@@ -8,8 +8,8 @@ feature_ids:
   - FEAT-044
   - FEAT-045
 id: CAP-006
-last_event_id: EVT-20261221-0141
+last_event_id: EVT-20261221-0159
 name: Work on the product model through MCP
-revision: 7
-status: partially_delivered
-status_reason: FEAT-042 is implemented, and FEAT-044 is built apart from timing search, which part 3 adds.
+revision: 8
+status: delivered
+status_reason: "All four features are implemented: /mcp on the review server, looking up, searching and changing the product model."

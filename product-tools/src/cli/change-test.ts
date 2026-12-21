@@ -4,13 +4,14 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { changeTest } from "../commands/changeTest.js";
 
-async function main(args: ParsedArgs): Promise<void> {
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
   // --no-excluded-platforms takes no value: the scenario applies to every platform again.
   const includeAll = hasFlag(args, "no-excluded-platforms");
   if (includeAll && args["exclude-platform"]) {
     throw new Error("Use either --exclude-platform or --no-excluded-platforms, not both");
   }
-  const result = await changeTest({
+  return changeTest({
     testId: requiredArg(args, "test"),
     description: singleArg(args, "description"),
     excludedPlatforms: includeAll ? [] : args["exclude-platform"],
@@ -21,6 +22,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created test change event.");
   console.log(`- test: ${result.testId}`);
@@ -38,6 +43,7 @@ export const command = defineCommand({
     { name: "no-excluded-platforms", description: "Make the scenario apply to every platform again." },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

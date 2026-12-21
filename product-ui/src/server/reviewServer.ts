@@ -100,6 +100,8 @@ export type ReviewServerOptions = {
   eventsRoot?: string;
   /** Folder of test result files. Defaults to test-events at the checkout root, or PRODUCT_TEST_EVENTS_DIR. */
   testEventsDir?: string;
+  /** Folder of the generated product model, which MCP change tools rebuild. Defaults to the configured one. */
+  modelRoot?: string;
   host?: string;
   /** Port to listen on. Use 0 to pick a free port. */
   port?: number;
@@ -118,6 +120,8 @@ export type ReviewServer = {
   url: string;
   /** Where the MCP server is: the UI's address followed by mcp. */
   mcpUrl: string;
+  /** Whether MCP offers tools that change the product model, which it does only on a loopback address. */
+  mcpChangesAllowed: boolean;
   port: number;
   /** How this server receives notifications: by running the repository's hub, by subscribing to another server's, or not at all. */
   notificationRole(): "hub" | "subscriber" | "none";
@@ -138,7 +142,7 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   const streams = new Set<http.ServerResponse>();
   // One projection, kept in memory and shared by the UI and MCP; rebuilt only when something it was built from changes.
   const store = createProjectionStore({ eventsRoot, testEventsDir, ...options.projectionHooks });
-  const mcp = createMcpEndpoint({ store, host });
+  const mcp = createMcpEndpoint({ store, host, eventsRoot, modelRoot: options.modelRoot ? path.resolve(options.modelRoot) : undefined });
 
   // Re-projects once per burst of notifications: a notification that arrives
   // while a projection is being built causes exactly one more.
@@ -269,6 +273,7 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   return {
     url: `http://${urlHost}:${port}/`,
     mcpUrl: `http://${urlHost}:${port}${MCP_PATH}`,
+    mcpChangesAllowed: mcp.changesAllowed,
     port,
     notificationRole: () => receiver?.role() ?? "none",
     async close() {

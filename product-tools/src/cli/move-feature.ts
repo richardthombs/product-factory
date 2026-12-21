@@ -4,8 +4,9 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { moveFeature } from "../commands/moveFeature.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await moveFeature({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return moveFeature({
     featureId: requiredArg(args, "feature"),
     capabilityId: requiredArg(args, "capability"),
     actorId: singleArg(args, "actor-id"),
@@ -15,6 +16,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created proposed feature move event.");
   console.log(`- feature: ${result.featureId}`);
@@ -31,6 +36,7 @@ export const command = defineCommand({
     { name: "capability", value: "ID", description: "The capability to move it to, such as CAP-002.", required: true },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

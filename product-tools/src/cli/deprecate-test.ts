@@ -4,8 +4,9 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { deprecateTest } from "../commands/deprecateEntity.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await deprecateTest({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return deprecateTest({
     testId: requiredArg(args, "test"),
     reason: requiredArg(args, "reason"),
     actorId: singleArg(args, "actor-id"),
@@ -15,6 +16,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created proposed test scenario deprecation event.");
   console.log(`- test scenario: ${result.id}`);
@@ -30,6 +35,7 @@ export const command = defineCommand({
     { name: "reason", value: "TEXT", description: "Why it no longer applies.", required: true },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

@@ -4,8 +4,9 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { changeFeature } from "../commands/changeFeature.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await changeFeature({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return changeFeature({
     featureId: requiredArg(args, "feature"),
     name: singleArg(args, "name"),
     description: singleArg(args, "description"),
@@ -16,6 +17,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created proposed feature change event.");
   console.log(`- feature: ${result.featureId}`);
@@ -32,6 +37,7 @@ export const command = defineCommand({
     { name: "description", value: "TEXT", description: "The new description. Leave out to keep the current one." },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

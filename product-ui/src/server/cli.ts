@@ -14,16 +14,21 @@ async function main(args: ParsedArgs): Promise<void> {
     throw new UsageError(`Invalid --port '${portArg}': give a whole number from 0 to 65535`);
   }
   const testEventsArg = singleArg(args, "test-events-dir");
+  const modelArg = singleArg(args, "model-root");
 
   const server = await startReviewServer({
     eventsRoot,
     testEventsDir: testEventsArg ? path.resolve(process.cwd(), testEventsArg) : undefined,
+    modelRoot: modelArg ? path.resolve(process.cwd(), modelArg) : undefined,
     port,
     host: singleArg(args, "host") ?? DEFAULT_REVIEW_HOST,
   });
 
   console.log(`Product model review UI running at ${server.url}`);
   console.log(`MCP server running at ${server.mcpUrl}`);
+  if (!server.mcpChangesAllowed) {
+    console.log("MCP offers only tools that read the product model, because this server is not listening on a loopback address.");
+  }
   const role = server.notificationRole();
   console.log(
     role === "hub"
@@ -49,6 +54,7 @@ export const command = defineCommand({
     { name: "host", value: "HOST", description: `The address to listen on. Defaults to ${DEFAULT_REVIEW_HOST}.` },
     { name: "events-root", value: "FOLDER", description: "The product events folder. Defaults to the configured one." },
     { name: "test-events-dir", value: "FOLDER", description: "The test events folder. Defaults to PRODUCT_TEST_EVENTS_DIR or the configured one." },
+    { name: "model-root", value: "FOLDER", description: "The product model folder, which MCP tools that change the product rebuild. Defaults to the configured one." },
   ],
   run: main,
 });

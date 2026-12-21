@@ -114,7 +114,7 @@ describe("the packaged review UI", () => {
       // The package brings everything MCP needs: a client can list the tools.
       const client = await connectClient(`${url}mcp`);
       cleanups.push(() => client.close());
-      expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual(expect.arrayContaining(["get_entity", "list_entities"]));
+      expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual(expect.arrayContaining(["get_entity", "list_entities", "search", "create_feature", "move_test"]));
     },
     SLOW,
   );

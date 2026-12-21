@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 122
 - Acceptance Criteria: 349
 - Tests: 386
-- Projected from events: 1335
-- Last event: EVT-20261221-0157 @ 2026-12-21T20:32:11.498Z
+- Projected from events: 1337
+- Last event: EVT-20261221-0159 @ 2026-12-21T20:42:11.213Z
 
 # Capabilities
 
@@ -1036,10 +1036,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-271**: Given this repository's .gitignore, when it is compared with what init writes, then its Product Factory entries are the ones init writes, between the same delimiters, and the repository's own entries are outside them. `TEST-307`.
 
-## CAP-006 — Work on the product model through MCP (partially_delivered)
+## CAP-006 — Work on the product model through MCP (delivered)
 
 Enables agents to query, search and change the product model through an MCP server hosted by the review UI's server at /mcp.
-Status reason: FEAT-042 is implemented, and FEAT-044 is built apart from timing search, which part 3 adds.
+Status reason: All four features are implemented: /mcp on the review server, looking up, searching and changing the product model.
 
 
 ### FEAT-042 — Serve MCP from the review server (implemented)
@@ -1062,10 +1062,10 @@ Requirements:
     - **AC-326**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs. `TEST-363`.
     - **AC-327**: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event. `TEST-364`.
 
-### FEAT-043 — Change the product model through MCP (in_delivery)
+### FEAT-043 — Change the product model through MCP (implemented)
 
 Offers one MCP tool for each command that creates, changes, moves or deprecates an entity or sets a status, with the same effect as the command.
-Status reason: Being built in part 4 of docs/cap006_implementation_plan.md.
+Status reason: One MCP tool for each create, change, move, deprecate and set-status command, running the command's own code one change at a time (part 4 of docs/cap006_implementation_plan.md).
 
 
 Requirements:

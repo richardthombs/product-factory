@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0159
+type: CapabilityStatusChanged
+occurred_at: 2026-12-21T20:42:11.213Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-006
+        expected_revision: 7
+payload:
+  capability_id: CAP-006
+  status: delivered
+  reason: "All four features are implemented: /mcp on the review server, looking
+    up, searching and changing the product model."

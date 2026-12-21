@@ -73,6 +73,6 @@ capabilities:
       - FEAT-043
       - FEAT-044
       - FEAT-045
-    status: partially_delivered
-    status_reason: FEAT-042 is implemented, and FEAT-044 is built apart from timing search, which part 3 adds.
+    status: delivered
+    status_reason: "All four features are implemented: /mcp on the review server, looking up, searching and changing the product model."
 product_id: PROD-001

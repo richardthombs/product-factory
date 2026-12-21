@@ -4,8 +4,9 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { createAcceptanceCriterion } from "../commands/createAcceptanceCriterion.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await createAcceptanceCriterion({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return createAcceptanceCriterion({
     requirementId: requiredArg(args, "requirement"),
     text: requiredArg(args, "text"),
     actorId: singleArg(args, "actor-id"),
@@ -15,6 +16,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created acceptance criterion.");
   console.log(`- acceptance criterion: ${result.acceptanceCriterionId}`);
@@ -31,6 +36,7 @@ export const command = defineCommand({
     { name: "text", value: "TEXT", description: "The criterion, usually in Given, when, then form.", required: true },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 

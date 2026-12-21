@@ -109,7 +109,7 @@ describe("the MCP endpoint", () => {
     // Configured as a server listening on 192.0.2.10 would be. Opening a port on such an
     // address in a test could prompt a firewall, so requests are given to the endpoint directly.
     const store = createProjectionStore({ eventsRoot: fixture.eventsRoot, testEventsDir: fixture.testEventsDir, watch: false });
-    const endpoint = createMcpEndpoint({ store, host: "192.0.2.10" });
+    const endpoint = createMcpEndpoint({ store, host: "192.0.2.10", eventsRoot: fixture.eventsRoot, modelRoot: fixture.modelRoot });
     cleanups.push(async () => {
       await endpoint.close();
       store.close();
@@ -130,10 +130,13 @@ describe("the MCP endpoint", () => {
     expect(refusal).not.toBe("not refused");
     expect(await listFilesRecursive(fixture.eventsRoot)).toEqual(before);
 
-    // A loopback server offers the same query tools.
-    const local = createMcpEndpoint({ store, host: "127.0.0.1" });
+    // A loopback server offers the change tools as well.
+    const local = createMcpEndpoint({ store, host: "127.0.0.1", eventsRoot: fixture.eventsRoot, modelRoot: fixture.modelRoot });
     cleanups.push(() => local.close());
     expect(local.changesAllowed).toBe(true);
+    const localClient = await connectClient({ url: "http://127.0.0.1/mcp", fetch: local.fetch });
+    cleanups.push(() => localClient.close());
+    expect((await localClient.listTools()).tools.map((tool) => tool.name)).toEqual(expect.arrayContaining(["get_entity", "create_feature", "move_test"]));
   });
 });
 

@@ -2,10 +2,13 @@
 import type http from "node:http";
 import { Readable } from "node:stream";
 import { createMcpHandler, hostHeaderValidationResponse, localhostAllowedHostnames, McpServer, originValidationResponse } from "@modelcontextprotocol/server";
+import { workspaceAt } from "../../../../product-tools/src/config/workspace.js";
+import { repositoryRootForEvents } from "../../../../product-tools/src/notifications/channel.js";
 import { packageInfo } from "../../../../product-tools/src/util/packageInfo.js";
 import type { ProjectionStore } from "../projectionStore.js";
 import { registerQueryTools } from "./queryTools.js";
 import { registerSearchTool } from "./searchTool.js";
+import { createChangeQueue, registerChangeTools } from "./changeTools.js";
 
 /** Where the review server serves MCP. */
 export const MCP_PATH = "/mcp";
@@ -18,6 +21,10 @@ export function isLoopbackHost(host: string): boolean {
 
 export type McpEndpointOptions = {
   store: ProjectionStore;
+  /** The product events folder that change tools write to. */
+  eventsRoot: string;
+  /** The product model folder that change tools rebuild. Defaults to the configured one, worked out when a change is made. */
+  modelRoot?: string;
   /** The address the review server listens on. */
   host: string;
 };
@@ -44,11 +51,20 @@ export function createMcpEndpoint(options: McpEndpointOptions): McpEndpoint {
   const listening = options.host.includes(":") && !options.host.startsWith("[") ? `[${options.host}]` : options.host;
   const allowedHostnames = [...new Set([...localhostAllowedHostnames(), listening.toLowerCase()])];
   const version = packageInfo().version;
+  // One queue for every request, so that changes are made one at a time.
+  const queue = createChangeQueue();
+  const folders = () => ({
+    eventsRoot: options.eventsRoot,
+    modelRoot: options.modelRoot ?? workspaceAt(repositoryRootForEvents(options.eventsRoot)).productModel,
+  });
   const handler = createMcpHandler(
     () => {
       const server = new McpServer({ name: "product-factory", version });
       registerQueryTools(server, options.store);
       registerSearchTool(server, options.store);
+      if (changesAllowed) {
+        registerChangeTools(server, { store: options.store, folders, queue });
+      }
       return server;
     },
     // The default response mode: JSON or a short event stream, as the client accepts. Choosing JSON only prints a warning.

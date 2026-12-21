@@ -4,8 +4,9 @@ import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requir
 import { commandFolders } from "./folders.js";
 import { moveTest } from "../commands/moveTest.js";
 
-async function main(args: ParsedArgs): Promise<void> {
-  const result = await moveTest({
+/** Makes the change and returns what the command reports, without printing; MCP calls this too. */
+async function execute(args: ParsedArgs) {
+  return moveTest({
     testId: requiredArg(args, "test"),
     acceptanceCriterionId: requiredArg(args, "acceptance-criterion"),
     actorId: singleArg(args, "actor-id"),
@@ -15,6 +16,10 @@ async function main(args: ParsedArgs): Promise<void> {
     occurredAt: singleArg(args, "occurred-at"),
     ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
   });
+}
+
+async function main(args: ParsedArgs): Promise<void> {
+  const result = await execute(args);
 
   console.log("Created proposed test move event.");
   console.log(`- test: ${result.testId}`);
@@ -32,6 +37,7 @@ export const command = defineCommand({
     { name: "acceptance-criterion", value: "ID", description: "The acceptance criterion to move it to, such as AC-002.", required: true },
     ...EVENT_WRITER_OPTIONS,
   ],
+  execute,
   run: main,
 });
 
