@@ -4,3 +4,5 @@ product-factory-template-version: 1
 # endings on every platform; keep them that way in every clone.
 /{{productEvents}}/** text eol=lf
 /{{productModel}}/** text eol=lf
+# Git hooks are shell scripts, which need LF line endings to run.
+/.githooks/** text eol=lf

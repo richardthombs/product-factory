@@ -69,7 +69,7 @@ describe("product-factory check", () => {
       await commitAll(invalid, "Broken event");
       const invalidRun = await runCheck(invalid);
       expect(invalidRun.code).not.toBe(0);
-      expect(invalidRun.stderr).toContain("Check failed: product events are valid.");
+      expect(invalidRun.stderr).toContain("Check failed: the product events are not valid.");
 
       // A committed model that is out of date: the new event is committed, the rebuilt model is not.
       const stale = await repository();
@@ -82,7 +82,7 @@ describe("product-factory check", () => {
       const staleRun = await runCheck(stale);
       expect(staleRun.code).not.toBe(0);
       expect(staleRun.stdout).toContain("Passed: product events are valid.");
-      expect(staleRun.stderr).toContain("Check failed: committed product model is up to date.");
+      expect(staleRun.stderr).toContain("Check failed: the committed product model is out of date.");
       expect(staleRun.stderr).toContain("product-model/capabilities/CAP-002-ship-work.yaml is not committed");
       expect(await snapshotFiles(path.join(stale, "product-model"))).toEqual(before);
 
@@ -98,7 +98,7 @@ describe("product-factory check", () => {
       const conflictRun = await runCheck(conflict);
       expect(conflictRun.code).not.toBe(0);
       expect(conflictRun.stdout).toContain("Passed: committed product model is up to date.");
-      expect(conflictRun.stderr).toContain("Check failed: no reconciliation conflicts with the base branch.");
+      expect(conflictRun.stderr).toContain("Check failed: the product events conflict with the base branch.");
       expect(conflictRun.stderr).toContain("CAP-001");
     },
     120_000,

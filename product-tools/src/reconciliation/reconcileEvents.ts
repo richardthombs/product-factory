@@ -18,7 +18,10 @@ export async function reconcileEvents(options: ReconcileEventsOptions): Promise<
   }
 
   const baseLoadedEvents = await loadGitBranchEvents(options.baseBranch, eventsRoot, cwd);
-  const baseValidation = await validateLoadedEvents(baseLoadedEvents, `${options.baseBranch}:${eventsRoot}`);
+  // A base branch without product events yet, such as a new repository's first push, has nothing to conflict with.
+  const baseValidation = baseLoadedEvents.length === 0
+    ? { events: [] as LoadedEvent[], errors: [] }
+    : await validateLoadedEvents(baseLoadedEvents, `${options.baseBranch}:${eventsRoot}`);
   if (baseValidation.errors.length > 0) {
     const details = baseValidation.errors.map((error) => `- ${error.path}: ${error.message}`).join("\n");
     throw new Error(`Base branch events are invalid:\n${details}`);

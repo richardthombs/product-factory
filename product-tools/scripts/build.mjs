@@ -3,7 +3,7 @@
 // copies the JSON Schemas beside them, where the compiled code finds them, and
 // builds the review UI into dist/review-ui/, so the package serves it without Vite.
 import { execFileSync } from "node:child_process";
-import { cpSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +15,30 @@ const require = createRequire(import.meta.url);
 rmSync(dist, { recursive: true, force: true });
 execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", path.join(root, "tsconfig.build.json")], { cwd: root, stdio: "inherit" });
 cpSync(path.join(root, "product-tools", "schemas"), path.join(dist, "product-tools", "schemas"), { recursive: true });
+
+// TypeScript drops a file's first comment when it removes the type-only import it sits on, so put
+// each source file's SPDX licence line back at the top of its compiled file wherever it was lost.
+const restoreLicenceLines = (folder) => {
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const compiled = path.join(folder, entry.name);
+    if (entry.isDirectory()) {
+      restoreLicenceLines(compiled);
+      continue;
+    }
+    if (!entry.name.endsWith(".js")) {
+      continue;
+    }
+    const relative = path.relative(dist, compiled).replace(/\.js$/, "");
+    const source = [".ts", ".tsx"].map((suffix) => path.join(root, relative + suffix)).find((candidate) => existsSync(candidate));
+    const licence = source && /^\/\/ SPDX-License-Identifier: .+$/m.exec(readFileSync(source, "utf8").split("\n").slice(0, 3).join("\n"))?.[0];
+    const text = readFileSync(compiled, "utf8");
+    if (licence && !text.split("\n").slice(0, 3).some((line) => line.startsWith("// SPDX-License-Identifier:"))) {
+      writeFileSync(compiled, `${licence}\n${text}`, "utf8");
+    }
+  }
+};
+restoreLicenceLines(path.join(dist, "product-tools"));
+restoreLicenceLines(path.join(dist, "product-ui"));
 
 // Every package whose code ends up in the built UI, so its licence notice can be checked.
 const bundled = new Set();

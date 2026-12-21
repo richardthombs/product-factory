@@ -119,6 +119,7 @@ Design choices the owner accepted:
 - **The hook.** `init` writes `.githooks/pre-push` running `product-factory check` (D7), turns it on unless hooks already run from elsewhere (AC-302), and never overwrites an existing hook; it explains how to add the check instead.
 - **Version pinning (REQ-067).** With a `package.json`, `init` adds the package to `devDependencies` at the exact running version and adds the `prepare` script (AC-301). Without one, the hook runs `npx --yes @richardthombs/product-factory@X.Y.Z check`.
 - **The package** includes the templates (TEST-149) and states each licence (TEST-185), and `--help` lists `init` (TEST-141).
+- **Found while building 4b:** reconciliation refused a base branch with no product events, so the first push of a new repository was always blocked; such a base branch now has nothing to conflict with. TypeScript dropped the SPDX line of 13 compiled files, so the build now restores it. Where hooks already run from elsewhere (AC-302), `init` adds no `prepare` script either, since it would point Git at `.githooks` on the next `npm install`.
 
 ## Part 5: CI pipelines and interactive `init`
 

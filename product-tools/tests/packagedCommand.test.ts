@@ -9,6 +9,8 @@ import { commandHelp } from "../src/cli/args.js";
 import { loadSubCommand, SUB_COMMAND_NAMES } from "../src/cli/product-factory.js";
 import { EVENT_FORMAT_VERSION } from "../src/schemas/events.js";
 import { REPO_ROOT, runTool, snapshotFiles, type CliRun } from "./helpers/cli.js";
+// @ts-expect-error The licence script is plain JavaScript without type declarations.
+import { importClosure, REPORTER_ENTRY } from "../scripts/licences.mjs";
 import { installPackedPackage, type InstalledPackage } from "./helpers/installedPackage.js";
 
 const SLOW = 300_000;
@@ -253,4 +255,65 @@ describe("the packaged product-factory command", () => {
     },
     SLOW,
   );
+});
+
+describe("the package's contents and licences", () => {
+  it("lists init, review and every other sub-command in --help, and each sub-command's own --help works [TEST-141]", async () => {
+    const help = await installed.run(["--help"]);
+    expectSuccess(help);
+    expect(SUB_COMMAND_NAMES).toEqual(expect.arrayContaining(["init", "check", "review"]));
+    for (const name of SUB_COMMAND_NAMES) {
+      expect(help.stdout, name).toMatch(new RegExp(`^  ${name} `, "m"));
+      const own = await installed.run([name, "--help"]);
+      expectSuccess(own, name);
+      expect(own.stdout, name).toContain(`Usage: product-factory ${name}`);
+    }
+  }, SLOW);
+
+  it("contains the compiled code, the built review UI, the JSON Schemas, the init templates and the licence texts [TEST-149]", async () => {
+    const files = await listFiles(installed.packageRoot);
+    for (const expected of [
+      "bin/product-factory.js",
+      "dist/product-tools/src/cli/product-factory.js",
+      "dist/product-tools/src/init/init.js",
+      "dist/review-ui/index.html",
+      "dist/product-tools/schemas/product-factory.config.v1.schema.json",
+      "dist/product-tools/schemas/test-result-event.v1.schema.json",
+      "templates/agent-instructions.md",
+      "templates/gitattributes.txt",
+      "templates/gitignore.txt",
+      "templates/pre-push.sh",
+      "LICENSE",
+      "COPYING.LESSER",
+      "LICENSE-MIT-0",
+    ]) {
+      expect(files, expected).toContain(expected);
+    }
+    expect(files.some((file) => /^dist\/review-ui\/assets\/.+\.js$/.test(file))).toBe(true);
+  });
+
+  it("declares and includes each licence, and states it in the files it covers [TEST-185]", async () => {
+    const manifest = JSON.parse(await readFile(path.join(installed.packageRoot, "package.json"), "utf8")) as { license: string };
+    expect(manifest.license).toBe("GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT-0");
+    const text = (file: string) => readFile(path.join(installed.packageRoot, file), "utf8");
+    expect(await text("LICENSE")).toContain("GNU GENERAL PUBLIC LICENSE");
+    expect(await text("LICENSE")).toContain("Version 3, 29 June 2007");
+    expect(await text("COPYING.LESSER")).toContain("GNU LESSER GENERAL PUBLIC LICENSE");
+    expect(await text("LICENSE-MIT-0")).toContain("MIT No Attribution");
+
+    // The vitest reporter and every module it imports, compiled.
+    const reporterFiles = [...(importClosure(REPORTER_ENTRY) as Set<string>)].map((file) =>
+      path.join("dist", path.relative(REPO_ROOT, file)).replace(/\.tsx?$/, ".js").replaceAll("\\", "/"),
+    );
+    expect(reporterFiles).toContain("dist/product-tools/src/testResults/vitestReporter.js");
+    for (const file of reporterFiles) {
+      expect(await text(file), file).toMatch(/^\/\/ SPDX-License-Identifier: LGPL-3\.0-or-later\r?\n/);
+    }
+    for (const file of ["dist/product-tools/schemas/product-factory.config.v1.schema.json", "dist/product-tools/schemas/test-result-event.v1.schema.json"]) {
+      expect(await text(file), file).toContain("SPDX-License-Identifier: MIT-0");
+    }
+    for (const file of (await listFiles(installed.packageRoot)).filter((name) => name.startsWith("templates/"))) {
+      expect(await text(file), file).toContain("SPDX-License-Identifier: MIT-0");
+    }
+  });
 });

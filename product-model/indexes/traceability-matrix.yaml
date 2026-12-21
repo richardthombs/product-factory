@@ -1394,8 +1394,8 @@ capabilities:
                 text: Given an unsupported Node version, when a product-factory command is run, then it stops and names the supported versions.
             description: The package shall declare the Node versions it supports and contain only the files needed to run it.
             requirement_id: REQ-061
-        status: in_delivery
-        status_reason: "Part 3a of the CAP-005 plan: build, the single product-factory command, the Node version check, the vitest export and licences."
+        status: implemented
+        status_reason: The package installs and runs every sub-command from compiled code, lists them all in --help, and contains the compiled code, built review UI, schemas, templates and licence texts and nothing else.
       - feature_id: FEAT-030
         feature_name: Configure Product Factory per repository
         requirements:
@@ -1800,7 +1800,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1178
-  last_event_id: EVT-20261220-0325
-  last_occurred_at: 2026-12-20T19:31:54.626Z
+  event_count: 1179
+  last_event_id: EVT-20261221-0001
+  last_occurred_at: 2026-12-21T05:34:28.253Z
   test_count: 338

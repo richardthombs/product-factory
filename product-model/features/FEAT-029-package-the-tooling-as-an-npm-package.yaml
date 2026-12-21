@@ -4,12 +4,12 @@
 capability_id: CAP-005
 description: Publishes the command line, review UI and test reporting as one npm package, @richardthombs/product-factory, providing a single product-factory command.
 id: FEAT-029
-last_event_id: EVT-20261220-0241
+last_event_id: EVT-20261221-0001
 name: Package the tooling as an npm package
 requirement_ids:
   - REQ-059
   - REQ-060
   - REQ-061
-revision: 6
-status: in_delivery
-status_reason: "Part 3a of the CAP-005 plan: build, the single product-factory command, the Node version check, the vitest export and licences."
+revision: 7
+status: implemented
+status_reason: The package installs and runs every sub-command from compiled code, lists them all in --help, and contains the compiled code, built review UI, schemas, templates and licence texts and nothing else.

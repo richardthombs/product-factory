@@ -24,11 +24,17 @@ async function main(args: ParsedArgs): Promise<void> {
   for (const warning of result.warnings) {
     console.warn(`Warning: ${warning}`);
   }
+  if (result.notes.length > 0) {
+    console.log("To do by hand:");
+    for (const note of result.notes) {
+      console.log(`- ${note}`);
+    }
+  }
 }
 
 export const command = defineCommand({
   name: "init",
-  summary: "Add Product Factory to an existing Git repository: folders, agent instructions, line-ending and ignore rules, and optionally the product.",
+  summary: "Add Product Factory to an existing Git repository: folders, agent instructions, line-ending and ignore rules, a pre-push check, a pinned version, and optionally the product.",
   options: [
     { name: "name", value: "TEXT", description: "Record the product with this name. Needs --description, and a repository without product events." },
     { name: "description", value: "TEXT", description: "The product's description, with --name." },

@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { workspaceAt } from "../config/workspace.js";
 import { createProduct } from "../commands/createProduct.js";
 import { listFilesRecursive } from "../util/fs.js";
+import { packageInfo } from "../util/packageInfo.js";
 import { planBlock, type BlockSpec, type BlockStyle } from "./blocks.js";
+import { HOOK_FILE, HOOKS_FOLDER, planHook } from "./hook.js";
+import { planPackageJson } from "./packageJson.js";
 
 export type InitOptions = {
   /** Any folder in the repository. Defaults to the current folder. */
@@ -28,6 +31,8 @@ export type InitResult = {
   changes: string[];
   /** Things init left alone that someone may want to look at. */
   warnings: string[];
+  /** What init left for a person to do, with the exact text to add. */
+  notes: string[];
 };
 
 /** Something stops init before it changes anything. */
@@ -91,6 +96,25 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
     planned.push({ block, plan: planBlock(existing, spec, { replaceEdited: options.replaceEditedBlocks, newFileEol }) });
   }
   const problems = planned.flatMap(({ block, plan }) => (plan.action === "invalid" ? plan.problems.map((problem) => `${block.file}: ${problem}.`) : []));
+
+  // The hook runs the pinned version: the development dependency with a package.json, otherwise that exact version through npx.
+  const own = packageInfo();
+  const packageJsonPath = path.join(root, "package.json");
+  const hasPackageJson = existsSync(packageJsonPath);
+  const checkCommand = hasPackageJson ? "npx --no -- product-factory check" : `npx --yes ${own.name}@${own.version} check`;
+  const hookSpec = await blockSpec({ template: "pre-push.sh", name: "pre-push", style: "hash" }, { checkCommand });
+  const hook = await planHook(root, hookSpec, checkCommand, { replaceEdited: options.replaceEditedBlocks });
+  if (hook.block?.action === "invalid") {
+    problems.push(...hook.block.problems.map((problem) => `${HOOK_FILE}: ${problem}.`));
+  }
+  let packageJson: ReturnType<typeof planPackageJson> | undefined;
+  if (hasPackageJson) {
+    try {
+      packageJson = planPackageJson(await readFile(packageJsonPath, "utf8"), own.name, own.version, { prepare: hook.ours && (hook.turnOn || hook.alreadyOn) });
+    } catch (error) {
+      problems.push(`${(error as Error).message}.`);
+    }
+  }
   if (problems.length > 0) {
     throw new InitError(
       `init changed nothing, because the Product Factory delimiters in these files need fixing by hand first:\n${problems.map((problem) => `- ${problem}`).join("\n")}`,
@@ -132,6 +156,27 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
     }
   }
 
+  if (hook.text !== undefined) {
+    const hookPath = path.join(root, HOOK_FILE);
+    await mkdir(path.dirname(hookPath), { recursive: true });
+    await writeFile(hookPath, hook.text, "utf8");
+    await chmod(hookPath, 0o755);
+    // Staged as executable, so the hook runs on Linux and macOS even when committed from Windows.
+    execFileSync("git", ["add", "--chmod=+x", "--", HOOK_FILE], { cwd: root, stdio: "ignore" });
+    changes.push(hook.block?.action === "create" ? `Created ${HOOK_FILE}, which runs product-factory check before a push to the default branch.` : `Updated ${HOOK_FILE}.`);
+  } else if (hook.block?.action === "edited") {
+    warnings.push(`Product Factory's part of ${HOOK_FILE} was edited by hand, so it was left as it is. Run init with --replace-edited-blocks to replace it with the current version.`);
+  }
+  if (hook.turnOn) {
+    execFileSync("git", ["config", "core.hooksPath", HOOKS_FOLDER], { cwd: root, stdio: "ignore" });
+    changes.push(`Turned the pre-push hook on: Git now runs this repository's hooks from ${HOOKS_FOLDER}.`);
+  }
+  if (packageJson?.text !== undefined) {
+    await writeFile(packageJsonPath, packageJson.text, "utf8");
+  }
+  changes.push(...(packageJson?.changes ?? []));
+  const notes = [...hook.notes, ...(packageJson?.notes ?? [])];
+
   if (name !== undefined && description !== undefined) {
     const result = await createProduct({
       name,
@@ -145,7 +190,7 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
     changes.push(`Recorded the product ${result.productId} in ${result.eventId}.`);
   }
 
-  return { root, changes, warnings };
+  return { root, changes, warnings, notes };
 }
 
 /** The top folder of the Git repository holding a folder. */
@@ -172,7 +217,7 @@ function relativeFolder(root: string, folder: string): string {
 }
 
 /** The block a template describes, with the repository's folders filled in. */
-export async function blockSpec(block: Pick<BlockFile, "template" | "name" | "style">, folders: Record<string, string>): Promise<BlockSpec> {
+export async function blockSpec(block: Pick<BlockFile, "template" | "name" | "style">, values: Record<string, string>): Promise<BlockSpec> {
   const raw = (await readFile(path.join(templatesFolder(), block.template), "utf8")).replace(/\r\n/g, "\n");
   const [first, ...rest] = raw.split("\n");
   const version = /^product-factory-template-version: (\d+)$/.exec(first);
@@ -180,7 +225,7 @@ export async function blockSpec(block: Pick<BlockFile, "template" | "name" | "st
     throw new Error(`The template ${block.template} does not start with its product-factory-template-version line`);
   }
   const content = rest.join("\n").replace(/\{\{(\w+)\}\}/g, (match, key: string) => {
-    const value = folders[key];
+    const value = values[key];
     if (value === undefined) {
       throw new Error(`The template ${block.template} uses an unknown placeholder ${match}`);
     }

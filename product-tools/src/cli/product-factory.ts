@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
+import { packageInfo } from "../util/packageInfo.js";
 import { executeCommand, isMainModule, type CommandIo, type CommandSpec } from "./args.js";
 
 type CommandModule = { command: CommandSpec };
@@ -45,27 +43,7 @@ const SUB_COMMANDS: Record<string, () => Promise<CommandModule>> = {
 
 export const SUB_COMMAND_NAMES = Object.keys(SUB_COMMANDS);
 
-export type PackageInfo = { name: string; version: string; engines?: { node?: string } };
-
-/** The package.json of Product Factory, found by walking up from this file, in the source tree or in dist. */
-export function packageInfo(): PackageInfo {
-  let folder = path.dirname(fileURLToPath(import.meta.url));
-  for (;;) {
-    try {
-      const info = JSON.parse(readFileSync(path.join(folder, "package.json"), "utf8")) as PackageInfo;
-      if (info.name === "@richardthombs/product-factory") {
-        return info;
-      }
-    } catch {
-      // No package.json here; keep looking.
-    }
-    const parent = path.dirname(folder);
-    if (parent === folder) {
-      throw new Error("Could not find the package.json of @richardthombs/product-factory");
-    }
-    folder = parent;
-  }
-}
+export { packageInfo, type PackageInfo } from "../util/packageInfo.js";
 
 /** Loads a sub-command by name, or returns undefined if there is none. */
 export async function loadSubCommand(name: string): Promise<CommandSpec | undefined> {

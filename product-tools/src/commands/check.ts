@@ -21,6 +21,13 @@ export const CHECK_NAMES = {
 
 export type CheckName = keyof typeof CHECK_NAMES;
 
+/** What a failed check means, for the message that names it. */
+export const CHECK_FAILURES: Record<CheckName, string> = {
+  events: "the product events are not valid",
+  model: "the committed product model is out of date",
+  reconcile: "the product events conflict with the base branch",
+};
+
 export type CheckOptions = {
   /** The repository root. */
   root: string;

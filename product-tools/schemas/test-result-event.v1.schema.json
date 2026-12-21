@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/richardthombs/product-factory/schemas/test-result-event.v1.schema.json",
   "title": "Product Factory test result event, version 1",
-  "description": "One line of a test-events/<run_id>.jsonl file. Test runs write these events so that results can be matched to product test scenarios by TEST id. Events are ordered by occurred_at as a point in time, then run_id, then sequence.",
+  "description": "SPDX-License-Identifier: MIT-0. One line of a test-events/<run_id>.jsonl file. Test runs write these events so that results can be matched to product test scenarios by TEST id. Events are ordered by occurred_at as a point in time, then run_id, then sequence.",
   "type": "object",
   "required": ["schema_version", "type", "run_id", "sequence", "occurred_at"],
   "properties": {

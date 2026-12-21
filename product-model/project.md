@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 110
 - Acceptance Criteria: 302
 - Tests: 338
-- Projected from events: 1178
-- Last event: EVT-20261220-0325 @ 2026-12-20T19:31:54.626Z
+- Projected from events: 1179
+- Last event: EVT-20261221-0001 @ 2026-12-21T05:34:28.253Z
 
 # Capabilities
 
@@ -804,10 +804,10 @@ Enables teams to install Product Factory into an existing repository as an npm p
 Status reason: Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder.
 
 
-### FEAT-029 — Package the tooling as an npm package (in_delivery)
+### FEAT-029 — Package the tooling as an npm package (implemented)
 
 Publishes the command line, review UI and test reporting as one npm package, @richardthombs/product-factory, providing a single product-factory command.
-Status reason: Part 3a of the CAP-005 plan: build, the single product-factory command, the Node version check, the vitest export and licences.
+Status reason: The package installs and runs every sub-command from compiled code, lists them all in --help, and contains the compiled code, built review UI, schemas, templates and licence texts and nothing else.
 
 
 Requirements:

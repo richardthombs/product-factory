@@ -3,7 +3,7 @@
 import path from "node:path";
 import { defineCommand, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
 import { resolveWorkspace } from "../config/workspace.js";
-import { check, CHECK_NAMES } from "../commands/check.js";
+import { check, CHECK_FAILURES, CHECK_NAMES } from "../commands/check.js";
 import { writeReconciliationArtifactsForReport } from "../reconciliation/writeReconciliationArtifacts.js";
 
 async function main(args: ParsedArgs): Promise<number> {
@@ -35,7 +35,7 @@ async function main(args: ParsedArgs): Promise<number> {
     model: "Run product-factory rebuild and commit the product model it writes.",
     reconcile: `Bring ${baseBranch} into this branch and record the change again against its latest state.`,
   }[result.failed];
-  console.error(`Check failed: ${CHECK_NAMES[result.failed]}.`);
+  console.error(`Check failed: ${CHECK_FAILURES[result.failed]}.`);
   for (const detail of result.details) {
     console.error(`- ${detail}`);
   }
