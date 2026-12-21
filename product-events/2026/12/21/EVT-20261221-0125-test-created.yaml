@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0125
+type: TestCreated
+occurred_at: 2026-12-21T19:02:01.251Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-323
+        expected_revision: 1
+payload:
+  test_id: TEST-360
+  acceptance_criterion_id: AC-323
+  description: Initialise an MCP client against /mcp and list the tools; both
+    succeed and the server returns no session id.

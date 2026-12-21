@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-340
+description: Call list_entities with a small page size and follow every returned cursor; every match is returned exactly once, in id order.
+id: TEST-371
+last_event_id: EVT-20261221-0136
+revision: 1

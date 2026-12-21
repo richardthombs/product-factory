@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-342
+description: Query twice with nothing changed; the second query reads no event file or test result file and does not rebuild the projection.
+id: TEST-373
+last_event_id: EVT-20261221-0138
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-324
+description: Send a GET request to /mcp and check that it is refused with status 405.
+id: TEST-361
+last_event_id: EVT-20261221-0126
+revision: 1

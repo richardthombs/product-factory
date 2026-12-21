@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-334
+description: Call get_entity for a product, a capability, a feature, a requirement, an acceptance criterion and a test scenario, and check each result's name, description or text, parent ids, child ids, recorded status, test status on each platform, deprecation and changes.
+id: TEST-365
+last_event_id: EVT-20261221-0130
+revision: 1

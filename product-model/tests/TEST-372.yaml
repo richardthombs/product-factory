@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-341
+description: Add, remove and change event files without a notification, including by switching branch, then query; each answer reflects the files on disk.
+id: TEST-372
+last_event_id: EVT-20261221-0137
+revision: 1

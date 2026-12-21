@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 45
 - Requirements: 122
 - Acceptance Criteria: 349
-- Tests: 358
-- Projected from events: 1299
-- Last event: EVT-20261221-0121 @ 2026-12-21T17:57:41.046Z
+- Tests: 374
+- Projected from events: 1317
+- Last event: EVT-20261221-0139 @ 2026-12-21T19:02:56.796Z
 
 # Capabilities
 
@@ -1042,25 +1042,25 @@ Enables agents to query, search and change the product model through an MCP serv
 Status reason: Its four features, their requirements and acceptance criteria are specified.
 
 
-### FEAT-042 — Serve MCP from the review server (defining)
+### FEAT-042 — Serve MCP from the review server (in_delivery)
 
 Hosts a stateless MCP server, using Streamable HTTP, at /mcp on the review UI's server, accepting requests only from the server's own address or loopback.
-Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+Status reason: Being built in part 2 of docs/cap006_implementation_plan.md.
 
 
 Requirements:
 
 - **REQ-114**: The system shall serve a stateless MCP server, using Streamable HTTP, at /mcp on the same server and port as the review UI whenever review-ui runs, and shall show its address when the server starts.
   - Acceptance criteria:
-    - **AC-322**: Given review-ui is started, when it reports where it is listening, then its output also gives the MCP address, which is the UI's address followed by mcp.
-    - **AC-323**: Given a running review server, when an MCP client initialises and lists the tools at /mcp, then the server answers both without giving a session id.
-    - **AC-324**: Given a running review server, when a GET request is made to /mcp, then it is refused with status 405.
+    - **AC-322**: Given review-ui is started, when it reports where it is listening, then its output also gives the MCP address, which is the UI's address followed by mcp. `TEST-359`.
+    - **AC-323**: Given a running review server, when an MCP client initialises and lists the tools at /mcp, then the server answers both without giving a session id. `TEST-360`.
+    - **AC-324**: Given a running review server, when a GET request is made to /mcp, then it is refused with status 405. `TEST-361`.
 
 - **REQ-115**: The system shall refuse any MCP request whose Host header, or Origin header when present, names anything other than a loopback address or the address the review server listens on, and shall offer no tools that change the product model unless the review server listens only on a loopback address.
   - Acceptance criteria:
-    - **AC-325**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Host header names another host, then it is refused with status 403 and no tool runs.
-    - **AC-326**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs.
-    - **AC-327**: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event.
+    - **AC-325**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Host header names another host, then it is refused with status 403 and no tool runs. `TEST-362`.
+    - **AC-326**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs. `TEST-363`.
+    - **AC-327**: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event. `TEST-364`.
 
 ### FEAT-043 — Change the product model through MCP (defining)
 
@@ -1085,32 +1085,32 @@ Requirements:
   - Acceptance criteria:
     - **AC-333**: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.
 
-### FEAT-044 — Look up the product model through MCP (defining)
+### FEAT-044 — Look up the product model through MCP (in_delivery)
 
 Offers MCP tools that return entities, with their context and test status, from a projection the review server keeps in memory.
-Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+Status reason: Being built in part 2 of docs/cap006_implementation_plan.md.
 
 
 Requirements:
 
 - **REQ-119**: The system shall offer get_entity, which returns one entity by its id with its name, description or text, the ids of its parents up to the product, its children's ids, its recorded status, its test status on each platform, whether and why it is deprecated, and its changes.
   - Acceptance criteria:
-    - **AC-334**: Given an existing entity of any type, from product to test scenario, when get_entity is called with its id, then the result gives each of those details for it.
-    - **AC-335**: Given an id that does not exist, when get_entity is called with it, then it returns an error saying the id does not exist.
-    - **AC-336**: Given a deprecated entity, when get_entity is called with its id, then it is returned, marked as deprecated with its reason.
+    - **AC-334**: Given an existing entity of any type, from product to test scenario, when get_entity is called with its id, then the result gives each of those details for it. `TEST-365`.
+    - **AC-335**: Given an id that does not exist, when get_entity is called with it, then it returns an error saying the id does not exist. `TEST-366`.
+    - **AC-336**: Given a deprecated entity, when get_entity is called with its id, then it is returned, marked as deprecated with its reason. `TEST-367`.
 
 - **REQ-120**: The system shall offer list_entities, which lists entities of one type, optionally only those beneath a given entity or with a given recorded status or test status, leaving out deprecated entities unless asked to include them, and returns them a page at a time in id order.
   - Acceptance criteria:
-    - **AC-337**: Given a type and the id of an entity above that type, when list_entities is called, then it lists exactly the entities of that type beneath it, in id order.
-    - **AC-338**: Given a recorded status or a test status, when list_entities is called with it, then it lists only entities with that status.
-    - **AC-339**: Given deprecated and current entities of a type, when list_entities is called, then deprecated ones are left out unless include_deprecated is true.
-    - **AC-340**: Given more matches than one page holds, when list_entities is called and each returned cursor is followed, then every match is returned exactly once.
+    - **AC-337**: Given a type and the id of an entity above that type, when list_entities is called, then it lists exactly the entities of that type beneath it, in id order. `TEST-368`.
+    - **AC-338**: Given a recorded status or a test status, when list_entities is called with it, then it lists only entities with that status. `TEST-369`.
+    - **AC-339**: Given deprecated and current entities of a type, when list_entities is called, then deprecated ones are left out unless include_deprecated is true. `TEST-370`.
+    - **AC-340**: Given more matches than one page holds, when list_entities is called and each returned cursor is followed, then every match is returned exactly once. `TEST-371`.
 
 - **REQ-121**: The system shall answer every query and search from a projection that the review server keeps in memory, brought up to date before each answer by re-reading only the event files and test result files that changed since it was last built.
   - Acceptance criteria:
-    - **AC-341**: Given event files changed without a notification, such as by switching branch, when a query is made, then the answer reflects the files on disk.
-    - **AC-342**: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt.
-    - **AC-343**: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds.
+    - **AC-341**: Given event files changed without a notification, such as by switching branch, when a query is made, then the answer reflects the files on disk. `TEST-372`.
+    - **AC-342**: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt. `TEST-373`.
+    - **AC-343**: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds. `TEST-374`.
 
 ### FEAT-045 — Search the product model through MCP (defining)
 

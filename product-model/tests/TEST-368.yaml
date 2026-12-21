@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-337
+description: Call list_entities for a type beneath a given entity, at more than one level, and check that exactly the entities of that type beneath it are listed, in id order.
+id: TEST-368
+last_event_id: EVT-20261221-0133
+revision: 1

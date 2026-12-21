@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0134
+type: TestCreated
+occurred_at: 2026-12-21T19:02:38.743Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-338
+        expected_revision: 1
+payload:
+  test_id: TEST-369
+  acceptance_criterion_id: AC-338
+  description: Call list_entities with a recorded status and with each kind of
+    test status, and check that only entities with that status are listed.

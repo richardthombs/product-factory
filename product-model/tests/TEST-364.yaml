@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-327
+description: Start a review server on an address other than loopback and list its tools; only query and search tools are listed, and calling a tool that changes the product model is refused without writing an event.
+id: TEST-364
+last_event_id: EVT-20261221-0129
+revision: 1

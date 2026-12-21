@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0132
+type: TestCreated
+occurred_at: 2026-12-21T19:02:30.826Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-336
+        expected_revision: 1
+payload:
+  test_id: TEST-367
+  acceptance_criterion_id: AC-336
+  description: Deprecate an entity, call get_entity for it, and check that it is
+    returned marked as deprecated with its reason.

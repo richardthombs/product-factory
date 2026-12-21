@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0128
+type: TestCreated
+occurred_at: 2026-12-21T19:02:13.651Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-326
+        expected_revision: 1
+payload:
+  test_id: TEST-363
+  acceptance_criterion_id: AC-326
+  description: Send an MCP request whose Origin header names another site; it is
+    refused with status 403 and no tool runs, while the same request without an
+    Origin header succeeds.

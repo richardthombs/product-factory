@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-323
+description: Initialise an MCP client against /mcp and list the tools; both succeed and the server returns no session id.
+id: TEST-360
+last_event_id: EVT-20261221-0125
+revision: 1

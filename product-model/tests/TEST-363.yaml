@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-326
+description: Send an MCP request whose Origin header names another site; it is refused with status 403 and no tool runs, while the same request without an Origin header succeeds.
+id: TEST-363
+last_event_id: EVT-20261221-0128
+revision: 1

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-325
-last_event_id: EVT-20261221-0082
+last_event_id: EVT-20261221-0127
 requirement_id: REQ-115
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-362
 text: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Host header names another host, then it is refused with status 403 and no tool runs.

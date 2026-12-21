@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-343
+description: On a 2,000-event repository whose projection is built, time get_entity, list_entities and search with nothing changed, each within 200 ms, and after one new event file, within 2 seconds.
+id: TEST-374
+last_event_id: EVT-20261221-0139
+revision: 1

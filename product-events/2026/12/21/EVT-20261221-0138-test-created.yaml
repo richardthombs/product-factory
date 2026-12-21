@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0138
+type: TestCreated
+occurred_at: 2026-12-21T19:02:53.225Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-342
+        expected_revision: 1
+payload:
+  test_id: TEST-373
+  acceptance_criterion_id: AC-342
+  description: Query twice with nothing changed; the second query reads no event
+    file or test result file and does not rebuild the projection.

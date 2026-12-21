@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 358
+test_count: 374
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1222,3 +1222,51 @@ tests:
   - acceptance_criterion_id: AC-295
     description: For a deprecated acceptance criterion and a deprecated test scenario, run move-acceptance-criterion and move-test, and move a live entity under a deprecated requirement or acceptance criterion; each command exits non-zero saying it is deprecated, and no event file is written.
     id: TEST-358
+  - acceptance_criterion_id: AC-322
+    description: Start review-ui on a free port and check that its start-up output gives the MCP address, which is the UI's address followed by mcp.
+    id: TEST-359
+  - acceptance_criterion_id: AC-323
+    description: Initialise an MCP client against /mcp and list the tools; both succeed and the server returns no session id.
+    id: TEST-360
+  - acceptance_criterion_id: AC-324
+    description: Send a GET request to /mcp and check that it is refused with status 405.
+    id: TEST-361
+  - acceptance_criterion_id: AC-325
+    description: Send an MCP request whose Host header names another host to a review server on 127.0.0.1; it is refused with status 403 and no tool runs.
+    id: TEST-362
+  - acceptance_criterion_id: AC-326
+    description: Send an MCP request whose Origin header names another site; it is refused with status 403 and no tool runs, while the same request without an Origin header succeeds.
+    id: TEST-363
+  - acceptance_criterion_id: AC-327
+    description: Start a review server on an address other than loopback and list its tools; only query and search tools are listed, and calling a tool that changes the product model is refused without writing an event.
+    id: TEST-364
+  - acceptance_criterion_id: AC-334
+    description: Call get_entity for a product, a capability, a feature, a requirement, an acceptance criterion and a test scenario, and check each result's name, description or text, parent ids, child ids, recorded status, test status on each platform, deprecation and changes.
+    id: TEST-365
+  - acceptance_criterion_id: AC-335
+    description: Call get_entity with an id that does not exist and check that it returns an error saying the id does not exist.
+    id: TEST-366
+  - acceptance_criterion_id: AC-336
+    description: Deprecate an entity, call get_entity for it, and check that it is returned marked as deprecated with its reason.
+    id: TEST-367
+  - acceptance_criterion_id: AC-337
+    description: Call list_entities for a type beneath a given entity, at more than one level, and check that exactly the entities of that type beneath it are listed, in id order.
+    id: TEST-368
+  - acceptance_criterion_id: AC-338
+    description: Call list_entities with a recorded status and with each kind of test status, and check that only entities with that status are listed.
+    id: TEST-369
+  - acceptance_criterion_id: AC-339
+    description: Call list_entities with and without include_deprecated and check that deprecated entities are listed only when it is true.
+    id: TEST-370
+  - acceptance_criterion_id: AC-340
+    description: Call list_entities with a small page size and follow every returned cursor; every match is returned exactly once, in id order.
+    id: TEST-371
+  - acceptance_criterion_id: AC-341
+    description: Add, remove and change event files without a notification, including by switching branch, then query; each answer reflects the files on disk.
+    id: TEST-372
+  - acceptance_criterion_id: AC-342
+    description: Query twice with nothing changed; the second query reads no event file or test result file and does not rebuild the projection.
+    id: TEST-373
+  - acceptance_criterion_id: AC-343
+    description: On a 2,000-event repository whose projection is built, time get_entity, list_entities and search with nothing changed, each within 200 ms, and after one new event file, within 2 seconds.
+    id: TEST-374

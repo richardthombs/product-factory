@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-335
+description: Call get_entity with an id that does not exist and check that it returns an error saying the id does not exist.
+id: TEST-366
+last_event_id: EVT-20261221-0131
+revision: 1

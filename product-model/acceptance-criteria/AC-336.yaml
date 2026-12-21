@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-336
-last_event_id: EVT-20261221-0101
+last_event_id: EVT-20261221-0132
 requirement_id: REQ-119
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-367
 text: Given a deprecated entity, when get_entity is called with its id, then it is returned, marked as deprecated with its reason.

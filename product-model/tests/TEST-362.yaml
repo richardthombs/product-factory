@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-325
+description: Send an MCP request whose Host header names another host to a review server on 127.0.0.1; it is refused with status 403 and no tool runs.
+id: TEST-362
+last_event_id: EVT-20261221-0127
+revision: 1

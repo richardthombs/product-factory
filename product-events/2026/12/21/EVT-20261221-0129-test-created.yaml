@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0129
+type: TestCreated
+occurred_at: 2026-12-21T19:02:18.381Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-327
+        expected_revision: 1
+payload:
+  test_id: TEST-364
+  acceptance_criterion_id: AC-327
+  description: Start a review server on an address other than loopback and list
+    its tools; only query and search tools are listed, and calling a tool that
+    changes the product model is refused without writing an event.

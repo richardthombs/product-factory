@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0127
+type: TestCreated
+occurred_at: 2026-12-21T19:02:09.591Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-325
+        expected_revision: 1
+payload:
+  test_id: TEST-362
+  acceptance_criterion_id: AC-325
+  description: Send an MCP request whose Host header names another host to a
+    review server on 127.0.0.1; it is refused with status 403 and no tool runs.

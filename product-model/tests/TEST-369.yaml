@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-338
+description: Call list_entities with a recorded status and with each kind of test status, and check that only entities with that status are listed.
+id: TEST-369
+last_event_id: EVT-20261221-0134
+revision: 1

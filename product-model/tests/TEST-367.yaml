@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-336
+description: Deprecate an entity, call get_entity for it, and check that it is returned marked as deprecated with its reason.
+id: TEST-367
+last_event_id: EVT-20261221-0132
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-339
+description: Call list_entities with and without include_deprecated and check that deprecated entities are listed only when it is true.
+id: TEST-370
+last_event_id: EVT-20261221-0135
+revision: 1

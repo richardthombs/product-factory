@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-322
+description: Start review-ui on a free port and check that its start-up output gives the MCP address, which is the UI's address followed by mcp.
+id: TEST-359
+last_event_id: EVT-20261221-0124
+revision: 1
