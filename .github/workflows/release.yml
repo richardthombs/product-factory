@@ -1,8 +1,9 @@
 # Publishes @richardthombs/product-factory to npm when a release tag such as
-# v1.2.3 is pushed. Each step runs only if every step before it succeeded, so
-# nothing is published unless the tag is on main and matches package.json, the
-# release's compatibility fixture exists, the tests pass, and the packed package
-# works end to end. See RELEASING.md.
+# v1.2.3 is pushed. Each platform rehearses the whole release with
+# npm run release -- --dry-run: the checks, tests, build, pack and smoke test,
+# stopping at the first that fails. Only if all three pass does the publish job
+# publish, once, the package the Linux rehearsal packed and smoke tested.
+# See RELEASING.md.
 name: release
 
 on:
@@ -12,12 +13,14 @@ on:
 
 permissions:
   contents: read
-  # npm trusted publishing and provenance use GitHub's OpenID Connect token.
-  id-token: write
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  verify:
+    name: verify (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
 
     steps:
       - name: Checkout
@@ -30,25 +33,47 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Check the tag, version and compatibility fixture
-        run: node product-tools/scripts/release.mjs check --tag "$GITHUB_REF_NAME"
+      - name: Rehearse the release
+        run: node product-tools/scripts/release.mjs run --tag "${{ github.ref_name }}" --dry-run --keep-package release
 
-      - name: Run tests
-        run: npm test
+      - name: Keep the packed package
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: release/*.tgz
+          if-no-files-found: error
 
-      - name: Build and pack the package
-        run: |
-          npm run build
-          mkdir -p release
-          npm pack --ignore-scripts --pack-destination release
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm trusted publishing and provenance use GitHub's OpenID Connect token.
+      id-token: write
 
-      - name: Smoke test the packed package
-        run: node product-tools/scripts/release.mjs smoke-test --package release/*.tgz
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Get the packed package
+        uses: actions/download-artifact@v7
+        with:
+          name: package
+          path: release
 
       - name: Publish to npm
-        run: node product-tools/scripts/release.mjs publish --tag "$GITHUB_REF_NAME" --package release/*.tgz
+        shell: bash
+        run: node product-tools/scripts/release.mjs publish --tag "${{ github.ref_name }}" --package release/*.tgz

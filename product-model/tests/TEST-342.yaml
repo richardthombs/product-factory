@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-306
+description: Read the release workflow; one job runs the release command with --dry-run on ubuntu-latest, windows-latest and macos-latest, and the only job that publishes needs that job and runs once.
+id: TEST-342
+last_event_id: EVT-20261221-0020
+revision: 1

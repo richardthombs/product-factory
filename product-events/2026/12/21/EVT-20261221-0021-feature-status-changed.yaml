@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0021
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T09:19:11.220Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 13
+payload:
+  feature_id: FEAT-033
+  status: implemented
+  reason: npm run release runs the whole release the same way on Linux, Windows
+    and macOS, and the release workflow rehearses it on all three before
+    publishing once (REQ-111).

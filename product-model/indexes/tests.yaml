@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 339
+test_count: 342
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1163,3 +1163,12 @@ tests:
   - acceptance_criterion_id: AC-303
     description: Run init in a temporary Git repository whose package.json is named @richardthombs/product-factory; package.json is unchanged, and init's output says that the package does not pin itself.
     id: TEST-339
+  - acceptance_criterion_id: AC-304
+    description: In a temporary repository holding the packed package's files, with stand-in test and build scripts, run the release command with --dry-run for its tag; it reports the checks, tests, build, pack and smoke test in that order, then says what it would publish, and publishes nothing.
+    id: TEST-340
+  - acceptance_criterion_id: AC-305
+    description: In the same kind of repository with a test script that fails, run the release command with --dry-run; it exits non-zero after the tests, and reports no build, pack, smoke test or publish.
+    id: TEST-341
+  - acceptance_criterion_id: AC-306
+    description: Read the release workflow; one job runs the release command with --dry-run on ubuntu-latest, windows-latest and macos-latest, and the only job that publishes needs that job and runs once.
+    id: TEST-342

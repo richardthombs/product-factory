@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-306
+last_event_id: EVT-20261221-0020
+requirement_id: REQ-111
+revision: 2
+tests:
+  - TEST-342
+text: Given a release tag, when the release workflow runs, then it runs the release command with --dry-run on Linux, Windows and macOS, and publishes once, only after all three have passed.

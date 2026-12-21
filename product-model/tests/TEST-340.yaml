@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-304
+description: In a temporary repository holding the packed package's files, with stand-in test and build scripts, run the release command with --dry-run for its tag; it reports the checks, tests, build, pack and smoke test in that order, then says what it would publish, and publishes nothing.
+id: TEST-340
+last_event_id: EVT-20261221-0018
+revision: 1

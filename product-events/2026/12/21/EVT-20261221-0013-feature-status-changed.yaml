@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0013
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T09:07:27.019Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 11
+payload:
+  feature_id: FEAT-033
+  status: in_delivery
+  reason: Adding one release command for Linux, Windows and macOS, and running it
+    on all three in the release workflow.

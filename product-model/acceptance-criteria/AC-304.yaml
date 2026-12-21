@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-304
+last_event_id: EVT-20261221-0018
+requirement_id: REQ-111
+revision: 2
+tests:
+  - TEST-340
+text: Given a release tag and --dry-run, when the release command runs, then it runs the checks, tests, build, pack and smoke test in that order, and stops before publishing, saying what it would publish.

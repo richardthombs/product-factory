@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 // @ts-expect-error The tarball script is plain JavaScript without type declarations.
-import { filterTar } from "../scripts/tarball.mjs";
+import { extractTar, filterTar } from "../scripts/tarball.mjs";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -28,9 +28,9 @@ async function tempFolder(prefix: string): Promise<string> {
 }
 
 /** Runs a Node script without blocking this test worker. */
-function runScript(script: string, args: string[], cwd: string): Promise<CliRun> {
+function runScript(script: string, args: string[], cwd: string, env: NodeJS.ProcessEnv = process.env): Promise<CliRun> {
   return new Promise((resolve) => {
-    execFile(process.execPath, [script, ...args], { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) =>
+    execFile(process.execPath, [script, ...args], { cwd, env, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) =>
       resolve({ code: error ? Number((error as { code?: number }).code ?? 1) || 1 : 0, stdout, stderr }),
     );
   });
@@ -66,10 +66,15 @@ describe("the release workflow's checks", () => {
     await git(root, "tag", TAG);
     const check = await runScript(RELEASE, ["check", "--tag", TAG], root);
     expect(check.code, check.stderr).toBe(0);
-    const publish = await runScript(RELEASE, ["publish", "--tag", TAG, "--package", inject("packedPackage"), "--dry-run"], root);
-    expect(publish.code, publish.stderr).toBe(0);
-    expect(publish.stdout).toContain(WOULD_PUBLISH);
-    expect(publish.stdout).toContain("--provenance --access public");
+    // With provenance only where npm can record it: when GitHub Actions runs the release.
+    const onGitHub = await runScript(RELEASE, ["publish", "--tag", TAG, "--package", inject("packedPackage"), "--dry-run"], root, { ...process.env, GITHUB_ACTIONS: "true" });
+    expect(onGitHub.code, onGitHub.stderr).toBe(0);
+    expect(onGitHub.stdout).toContain(WOULD_PUBLISH);
+    expect(onGitHub.stdout).toContain("--provenance --access public");
+    const elsewhere = await runScript(RELEASE, ["publish", "--tag", TAG, "--package", inject("packedPackage"), "--dry-run"], root, { ...process.env, GITHUB_ACTIONS: "" });
+    expect(elsewhere.code, elsewhere.stderr).toBe(0);
+    expect(elsewhere.stdout).toContain(WOULD_PUBLISH);
+    expect(elsewhere.stdout).not.toContain("--provenance");
   });
 
   it("fails without reaching the publish step for a tag that does not match the version, or a tag not on main [TEST-182]", async () => {
@@ -138,24 +143,100 @@ describe("the release smoke test", () => {
       expect(run.stdout).toContain("smoke test: ran test-results");
       expect(run.stderr).toMatch(/review UI/);
 
-      const workflow = YAML.parse(await readFile(path.join(REPO_ROOT, ".github", "workflows", "release.yml"), "utf8"));
-      expect(Object.keys(workflow.jobs)).toEqual(["release"]);
-      const steps = workflow.jobs.release.steps as Array<{ run?: string; if?: string; "continue-on-error"?: boolean }>;
-      const index = (text: string) => steps.findIndex((step) => step.run?.includes(text));
-      const smoke = index("release.mjs smoke-test");
-      const publish = index("release.mjs publish");
-      expect(smoke).toBeGreaterThan(index("release.mjs check"));
-      expect(smoke).toBeGreaterThan(index("npm test"));
-      expect(publish).toBe(steps.length - 1);
-      expect(publish).toBeGreaterThan(smoke);
-      // Every step runs only when all before it succeeded.
-      for (const step of steps) {
-        expect(step.if).toBeUndefined();
-        expect(step["continue-on-error"]).toBeUndefined();
-      }
+      // The smoke test runs inside the release rehearsal (TEST-340 shows it comes before publishing),
+      // and the job that publishes needs the rehearsal to have passed.
+      const { verify, publish } = await releaseWorkflowJobs();
+      expect(verify.steps.some((step) => step.run?.includes("release.mjs run") && step.run.includes("--dry-run"))).toBe(true);
+      expect(publish.needs).toBe("verify");
     },
     SLOW,
   );
+});
+
+type WorkflowStep = { run?: string; uses?: string; if?: string; with?: Record<string, unknown>; "continue-on-error"?: boolean };
+type WorkflowJob = { needs?: string | string[]; "runs-on": string; strategy?: { matrix: { os: string[] } }; steps: WorkflowStep[] };
+
+async function releaseWorkflowJobs(): Promise<{ verify: WorkflowJob; publish: WorkflowJob; jobs: Record<string, WorkflowJob> }> {
+  const workflow = YAML.parse(await readFile(path.join(REPO_ROOT, ".github", "workflows", "release.yml"), "utf8"));
+  return { verify: workflow.jobs.verify, publish: workflow.jobs.publish, jobs: workflow.jobs };
+}
+
+/**
+ * A release repository holding the packed package's files, tagged at its version
+ * with its compatibility fixture, whose test and build scripts are quick stand-ins,
+ * so the whole release command can run without running this test suite inside itself.
+ */
+async function packageRepository(options: { failingTests: boolean }): Promise<string> {
+  const root = await tempFolder("release-command-");
+  extractTar(await readFile(inject("packedPackage")), root);
+  const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+  manifest.scripts = { test: `node stand-in.mjs tests${options.failingTests ? " fail" : ""}`, build: "node stand-in.mjs build" };
+  await writeFile(path.join(root, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  await writeFile(
+    path.join(root, "stand-in.mjs"),
+    'const [step, fail] = process.argv.slice(2);\nconsole.log(`stand-in ${step} ran`);\nprocess.exit(fail ? 1 : 0);\n',
+    "utf8",
+  );
+  await mkdir(path.join(root, "compatibility-fixtures", VERSION, "product-events"), { recursive: true });
+  await writeFile(path.join(root, "compatibility-fixtures", VERSION, "product-events", "EVT-20260101-0001-product-created.yaml"), "id: EVT-20260101-0001\n", "utf8");
+  await git(root, "init", "--quiet", "--initial-branch=main");
+  await git(root, "add", "-A");
+  await git(root, "commit", "--quiet", "-m", `Release ${VERSION}`);
+  await git(root, "tag", TAG);
+  return root;
+}
+
+const RELEASE_STEPS = ["running the checks", "running the tests", "building", "packing", "smoke testing the packed package", "publishing (dry run)"];
+
+describe("the release command", () => {
+  it(
+    "runs the checks, tests, build, pack and smoke test in order, then says what it would publish, with --dry-run [TEST-340]",
+    async () => {
+      const root = await packageRepository({ failingTests: false });
+      const run = await runScript(RELEASE, ["run", "--tag", TAG, "--dry-run"], root);
+      expect(run.code, `${run.stdout}\n${run.stderr}`).toBe(0);
+      const positions = RELEASE_STEPS.map((step) => run.stdout.indexOf(`release: ${step}\n`));
+      expect(positions.every((position) => position >= 0), run.stdout).toBe(true);
+      expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+      expect(run.stdout).toContain("stand-in tests ran");
+      expect(run.stdout).toContain("stand-in build ran");
+      expect(run.stdout).toContain("Smoke test passed.");
+      expect(run.stdout.trimEnd().split("\n").at(-1)).toContain(WOULD_PUBLISH);
+      expect(run.stdout).not.toContain("Published ");
+    },
+    SLOW,
+  );
+
+  it("stops at a failing step, running none of the later ones and publishing nothing [TEST-341]", async () => {
+    const root = await packageRepository({ failingTests: true });
+    const run = await runScript(RELEASE, ["run", "--tag", TAG, "--dry-run"], root);
+    expect(run.code).not.toBe(0);
+    expect(run.stdout).toContain("release: running the tests\n");
+    expect(run.stderr).toContain("release: stopped while running the tests, so nothing was published");
+    for (const later of ["building", "packing", "smoke testing", "publishing"]) {
+      expect(run.stdout).not.toContain(`release: ${later}`);
+    }
+    expect(run.stdout).not.toContain("would publish");
+  }, SLOW);
+
+  it("rehearses the release on Linux, Windows and macOS in the workflow, and publishes once, after all three [TEST-342]", async () => {
+    const { verify, publish, jobs } = await releaseWorkflowJobs();
+    expect(verify.strategy?.matrix.os).toEqual(["ubuntu-latest", "windows-latest", "macos-latest"]);
+    expect(verify["runs-on"]).toBe("${{ matrix.os }}");
+    const rehearsals = verify.steps.filter((step) => step.run?.includes("release.mjs run"));
+    expect(rehearsals).toHaveLength(1);
+    expect(rehearsals[0].run).toContain("--dry-run");
+
+    // Exactly one job publishes: once, on one platform, after the rehearsal on every platform.
+    const publishing = Object.entries(jobs).filter(([, job]) => job.steps.some((step) => step.run?.includes("release.mjs publish") && !step.run.includes("--dry-run")));
+    expect(publishing.map(([name]) => name)).toEqual(["publish"]);
+    expect(publish.needs).toBe("verify");
+    expect(publish.strategy).toBeUndefined();
+    expect(publish["runs-on"]).toBe("ubuntu-latest");
+    for (const step of [...verify.steps, ...publish.steps]) {
+      expect(step["continue-on-error"]).toBeUndefined();
+    }
+  });
 });
 
 describe("the compatibility fixture command", () => {

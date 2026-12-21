@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-304
+  - AC-305
+  - AC-306
+description: The system shall provide one release command, npm run release, that runs the release checks, tests, build, pack, smoke test and publish in order, in the same way on Linux, Windows and macOS.
+feature_id: FEAT-033
+id: REQ-111
+last_event_id: EVT-20261221-0017
+revision: 4

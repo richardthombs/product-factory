@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0014
+type: RequirementAdded
+occurred_at: 2026-12-21T09:07:30.054Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 12
+payload:
+  requirement_id: REQ-111
+  feature_id: FEAT-033
+  description: The system shall provide one release command, npm run release, that
+    runs the release checks, tests, build, pack, smoke test and publish in
+    order, in the same way on Linux, Windows and macOS.

@@ -7,8 +7,12 @@
 //   node product-tools/scripts/release.mjs smoke-test --package <packed .tgz>
 //     Installs the package into a new temporary Git repository and uses it end to end.
 //   node product-tools/scripts/release.mjs publish --tag v1.2.3 --package <packed .tgz> [--dry-run]
-//     Repeats the checks, then publishes that packed package to npm with provenance.
-//     With --dry-run it only says what it would publish.
+//     Repeats the checks, then publishes that packed package to npm, with provenance
+//     when run by GitHub Actions. With --dry-run it only says what it would publish.
+//   node product-tools/scripts/release.mjs run --tag v1.2.3 [--dry-run] [--keep-package <folder>]
+//     The whole release, as npm run release: the checks, tests, build, pack, smoke
+//     test and publish, in that order, stopping at the first that fails. The same on
+//     Linux, Windows and macOS. --keep-package keeps the packed package in a folder.
 //
 // Each exits non-zero, publishing nothing, if anything fails. Run from the repository.
 import { execFileSync, spawn } from "node:child_process";
@@ -101,7 +105,9 @@ export function publish(root, tag, tarball, dryRun) {
   if (packed !== version) {
     throw new ReleaseError(`The packed package ${path.basename(tarball)} is version ${packed}, not ${version}. Nothing was published.`);
   }
-  const args = ["publish", path.resolve(tarball), "--provenance", "--access", "public"];
+  // npm can only state where a package was built when it is built by a CI system it trusts.
+  const provenance = process.env.GITHUB_ACTIONS === "true" ? ["--provenance"] : [];
+  const args = ["publish", path.resolve(tarball), ...provenance, "--access", "public"];
   if (dryRun) {
     console.log(`Dry run: would publish ${PACKAGE_NAME}@${version} from ${path.basename(tarball)} with npm ${args.join(" ")}`);
     return;
@@ -197,6 +203,33 @@ async function reviewOnce(bin, cwd) {
   }
 }
 
+/** The whole release, stopping at the first step that fails. */
+export async function runRelease(root, tag, options) {
+  const steps = [
+    ["running the checks", () => checkRelease(root, tag)],
+    ["running the tests", () => npm(["test"], root, "inherit")],
+    ["building", () => npm(["run", "build"], root, "inherit")],
+    ["packing", () => {
+      const folder = options.keepPackage ? path.resolve(options.keepPackage) : mkdtempSync(path.join(os.tmpdir(), "release-package-"));
+      const [packed] = JSON.parse(npm(["pack", "--ignore-scripts", "--json", "--pack-destination", folder], root));
+      tarball = path.join(folder, packed.filename);
+      console.log(`release: packed ${tarball}`);
+    }],
+    ["smoke testing the packed package", () => smokeTest(tarball)],
+    [options.dryRun ? "publishing (dry run)" : "publishing", () => publish(root, tag, tarball, options.dryRun)],
+  ];
+  let tarball;
+  for (const [name, action] of steps) {
+    console.log(`release: ${name}`);
+    try {
+      await action();
+    } catch (error) {
+      const reason = error instanceof ReleaseError ? error.message : error.status !== undefined ? `it exited with code ${error.status}` : String(error);
+      throw new ReleaseError(`release: stopped while ${name}, so nothing was published: ${reason}`);
+    }
+  }
+}
+
 async function main(args) {
   const [command] = args;
   const root = process.cwd();
@@ -210,8 +243,11 @@ async function main(args) {
     case "smoke-test":
       await smokeTest(option(args, "package"));
       return;
+    case "run":
+      await runRelease(root, option(args, "tag"), { dryRun: args.includes("--dry-run"), keepPackage: option(args, "keep-package") });
+      return;
     default:
-      throw new ReleaseError("Usage: release.mjs check --tag vX.Y.Z | smoke-test --package <tgz> | publish --tag vX.Y.Z --package <tgz> [--dry-run]");
+      throw new ReleaseError("Usage: release.mjs run --tag vX.Y.Z [--dry-run] [--keep-package <folder>] | check --tag vX.Y.Z | smoke-test --package <tgz> | publish --tag vX.Y.Z --package <tgz> [--dry-run]");
   }
 }
 

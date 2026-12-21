@@ -2,6 +2,8 @@
 // Reads npm's packed packages (.tgz) without the tar program, whose versions
 // differ between systems: under Git for Windows' shell, GNU tar takes the C: of a
 // Windows path for a remote host.
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 
 const BLOCK = 512;
@@ -45,6 +47,22 @@ export function tarEntries(tgz) {
 /** The text of one file in a gzipped tar archive, or undefined. */
 export function readTarFile(tgz, name) {
   return tarEntries(tgz).find((entry) => entry.name === name)?.data.toString("utf8");
+}
+
+/** Writes every file of a gzipped tar archive into a folder, dropping the first part of each path, such as package/. */
+export function extractTar(tgz, folder) {
+  for (const entry of tarEntries(tgz)) {
+    const relative = entry.name.split("/").slice(1).join("/");
+    if (!relative || entry.name.endsWith("/")) {
+      continue;
+    }
+    const target = path.resolve(folder, relative);
+    if (!target.startsWith(path.resolve(folder) + path.sep)) {
+      throw new Error(`The archive entry ${entry.name} would be written outside ${folder}`);
+    }
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, entry.data);
+  }
 }
 
 /** The archive without the entries a test rejects, otherwise byte for byte as it was. */

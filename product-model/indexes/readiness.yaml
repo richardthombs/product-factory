@@ -149,7 +149,7 @@ features:
   - capability_id: CAP-005
     feature_id: FEAT-033
     status: implemented
-    status_reason: "Part 7 of the CAP-005 plan: the release workflow, its tested checks, smoke test and dry-run publish, and the compatibility fixtures. Publishing the first version is the owner's step (RELEASING.md)."
+    status_reason: npm run release runs the whole release the same way on Linux, Windows and macOS, and the release workflow rehearses it on all three before publishing once (REQ-111).
   - capability_id: CAP-005
     feature_id: FEAT-034
     status: implemented

@@ -1770,8 +1770,23 @@ capabilities:
                 text: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code.
             description: Each release shall add a sample event store written by that release to the repository's compatibility fixtures, and every later release shall be tested against all of them before it is published.
             requirement_id: REQ-076
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-304
+                tests:
+                  - TEST-340
+                text: Given a release tag and --dry-run, when the release command runs, then it runs the checks, tests, build, pack and smoke test in that order, and stops before publishing, saying what it would publish.
+              - acceptance_criterion_id: AC-305
+                tests:
+                  - TEST-341
+                text: Given a step of the release command fails, when it runs, then it stops at that step, runs none of the later steps, and publishes nothing.
+              - acceptance_criterion_id: AC-306
+                tests:
+                  - TEST-342
+                text: Given a release tag, when the release workflow runs, then it runs the release command with --dry-run on Linux, Windows and macOS, and publishes once, only after all three have passed.
+            description: The system shall provide one release command, npm run release, that runs the release checks, tests, build, pack, smoke test and publish in order, in the same way on Linux, Windows and macOS.
+            requirement_id: REQ-111
         status: implemented
-        status_reason: "Part 7 of the CAP-005 plan: the release workflow, its tested checks, smoke test and dry-run publish, and the compatibility fixtures. Publishing the first version is the owner's step (RELEASING.md)."
+        status_reason: npm run release runs the whole release the same way on Linux, Windows and macOS, and the release workflow rehearses it on all three before publishing once (REQ-111).
       - feature_id: FEAT-034
         feature_name: Use the packaged tooling in this repository
         requirements:
@@ -1804,7 +1819,7 @@ capabilities:
         status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
 product_id: PROD-001
 projected_from:
-  event_count: 1190
-  last_event_id: EVT-20261221-0012
-  last_occurred_at: 2026-12-21T08:29:46.926Z
-  test_count: 339
+  event_count: 1199
+  last_event_id: EVT-20261221-0021
+  last_occurred_at: 2026-12-21T09:19:11.220Z
+  test_count: 342

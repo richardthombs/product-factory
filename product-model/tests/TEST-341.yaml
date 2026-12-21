@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-305
+description: In the same kind of repository with a test script that fails, run the release command with --dry-run; it exits non-zero after the tests, and reports no build, pack, smoke test or publish.
+id: TEST-341
+last_event_id: EVT-20261221-0019
+revision: 1

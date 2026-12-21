@@ -66,6 +66,7 @@
     "prepare": "node product-tools/scripts/install-git-hooks.mjs && npm run build",
     "build": "node product-tools/scripts/build.mjs",
     "write-compatibility-fixture": "node product-tools/scripts/write-compatibility-fixture.mjs",
+    "release": "node product-tools/scripts/release.mjs run",
     "prepack": "npm run build"
   },
   "dependencies": {

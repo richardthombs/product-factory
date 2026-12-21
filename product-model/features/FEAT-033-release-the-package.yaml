@@ -4,7 +4,7 @@
 capability_id: CAP-005
 description: Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
 id: FEAT-033
-last_event_id: EVT-20261221-0012
+last_event_id: EVT-20261221-0021
 name: Release the package
 requirement_ids:
   - REQ-069
@@ -13,6 +13,7 @@ requirement_ids:
   - REQ-072
   - REQ-075
   - REQ-076
-revision: 11
+  - REQ-111
+revision: 14
 status: implemented
-status_reason: "Part 7 of the CAP-005 plan: the release workflow, its tested checks, smoke test and dry-run publish, and the compatibility fixtures. Publishing the first version is the owner's step (RELEASING.md)."
+status_reason: npm run release runs the whole release the same way on Linux, Windows and macOS, and the release workflow rehearses it on all three before publishing once (REQ-111).

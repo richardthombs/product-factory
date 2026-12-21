@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0020
+type: TestCreated
+occurred_at: 2026-12-21T09:07:45.472Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-306
+        expected_revision: 1
+payload:
+  test_id: TEST-342
+  acceptance_criterion_id: AC-306
+  description: Read the release workflow; one job runs the release command with
+    --dry-run on ubuntu-latest, windows-latest and macos-latest, and the only
+    job that publishes needs that job and runs once.

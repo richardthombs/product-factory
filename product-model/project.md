@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 41
-- Requirements: 110
-- Acceptance Criteria: 303
-- Tests: 339
-- Projected from events: 1190
-- Last event: EVT-20261221-0012 @ 2026-12-21T08:29:46.926Z
+- Requirements: 111
+- Acceptance Criteria: 306
+- Tests: 342
+- Projected from events: 1199
+- Last event: EVT-20261221-0021 @ 2026-12-21T09:19:11.220Z
 
 # Capabilities
 
@@ -953,7 +953,7 @@ Requirements:
 ### FEAT-033 — Release the package (implemented)
 
 Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
-Status reason: Part 7 of the CAP-005 plan: the release workflow, its tested checks, smoke test and dry-run publish, and the compatibility fixtures. Publishing the first version is the owner's step (RELEASING.md).
+Status reason: npm run release runs the whole release the same way on Linux, Windows and macOS, and the release workflow rehearses it on all three before publishing once (REQ-111).
 
 
 Requirements:
@@ -987,6 +987,12 @@ Requirements:
     - **AC-187**: Given the fixture command is run with a release's package, when it completes, then it writes a sample event store using every event type, named after that release's version, using only that release's commands. `TEST-198`.
     - **AC-188**: Given a version tag, when the release workflow runs, then it fails and publishes nothing unless the compatibility fixtures include a sample store written by that version. `TEST-199`.
     - **AC-189**: Given the compatibility fixtures, when the test suite runs, then every sample store is validated and projected by the current code. `TEST-200`.
+
+- **REQ-111**: The system shall provide one release command, npm run release, that runs the release checks, tests, build, pack, smoke test and publish in order, in the same way on Linux, Windows and macOS.
+  - Acceptance criteria:
+    - **AC-304**: Given a release tag and --dry-run, when the release command runs, then it runs the checks, tests, build, pack and smoke test in that order, and stops before publishing, saying what it would publish. `TEST-340`.
+    - **AC-305**: Given a step of the release command fails, when it runs, then it stops at that step, runs none of the later steps, and publishes nothing. `TEST-341`.
+    - **AC-306**: Given a release tag, when the release workflow runs, then it runs the release command with --dry-run on Linux, Windows and macOS, and publishes once, only after all three have passed. `TEST-342`.
 
 ### FEAT-034 — Use the packaged tooling in this repository (implemented)
 

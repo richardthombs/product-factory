@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0019
+type: TestCreated
+occurred_at: 2026-12-21T09:07:42.740Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-305
+        expected_revision: 1
+payload:
+  test_id: TEST-341
+  acceptance_criterion_id: AC-305
+  description: In the same kind of repository with a test script that fails, run
+    the release command with --dry-run; it exits non-zero after the tests, and
+    reports no build, pack, smoke test or publish.
