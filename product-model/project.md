@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 41
-- Requirements: 111
-- Acceptance Criteria: 308
-- Tests: 344
-- Projected from events: 1206
-- Last event: EVT-20261221-0028 @ 2026-12-21T12:10:43.495Z
+- Requirements: 112
+- Acceptance Criteria: 313
+- Tests: 349
+- Projected from events: 1219
+- Last event: EVT-20261221-0041 @ 2026-12-21T13:02:01.177Z
 
 # Capabilities
 
@@ -953,7 +953,7 @@ Requirements:
 ### FEAT-033 — Release the package (implemented)
 
 Publishes versioned releases of @richardthombs/product-factory to public npm, with smoke tests, licences and compatibility guarantees.
-Status reason: The release can be rehearsed without a tag, with npm run release -- --rehearse or by starting the release workflow by hand, which rehearses on all three platforms and never publishes (AC-307, AC-308).
+Status reason: A version can be released with one command, npm run release -- <x.y.z>, which checks, prepares, commits, tags and reports the release, and resumes after a failure (REQ-112).
 
 
 Requirements:
@@ -995,6 +995,14 @@ Requirements:
     - **AC-306**: Given a release tag, when the release workflow runs, then it runs the release command with --dry-run on Linux, Windows and macOS, and publishes once, only after all three have passed. `TEST-342`.
     - **AC-307**: Given --rehearse instead of a tag, when the release command runs, then it checks that a compatibility fixture exists for the version in package.json, runs the tests, build, pack and smoke test, and stops without a publish step. `TEST-343`.
     - **AC-308**: Given the release workflow is started by hand, when it runs, then it rehearses the release on Linux, Windows and macOS for the checked-out commit, without needing a tag, and never publishes. `TEST-344`.
+
+- **REQ-112**: The system shall release a given version with one command, npm run release -- <x.y.z>, that checks the repository, sets the version, writes its compatibility fixture, commits and pushes to main, tags and pushes the tag, and reports whether the release workflow published it.
+  - Acceptance criteria:
+    - **AC-309**: Given npm run release -- <x.y.z>, when the checkout is not main, has uncommitted changes, differs from origin/main, names a version neither higher than the one in package.json nor an unpublished release being resumed, names a version npm already has, or the GitHub CLI cannot confirm that CI passed for the checked-out commit, then it says which and changes no files, commits or tags. `TEST-345`.
+    - **AC-310**: Given a version that passes the checks, when the release command runs, then it sets the version in package.json and package-lock.json, writes that version's compatibility fixture from the package it packs, and commits both to main in one commit named Release <x.y.z>. `TEST-346`.
+    - **AC-311**: Given the push to main fails, for example because the pre-push hook's checks or tests fail, when the release command runs, then it reports the failure and creates no tag. `TEST-347`.
+    - **AC-312**: Given the tag is pushed, when the release workflow finishes, then the release command ends with Published <x.y.z> if it published, or otherwise with the step that failed and a link to the run, exiting with an error. `TEST-348`.
+    - **AC-313**: Given a version that is set and tagged but not on npm, when the release command runs again for that version, then it rewrites the compatibility fixture if the package now writes it differently, commits any change, moves the tag to the new commit locally and on GitHub, and releases again; it never moves the tag of a version npm has. `TEST-349`.
 
 ### FEAT-034 — Use the packaged tooling in this repository (implemented)
 

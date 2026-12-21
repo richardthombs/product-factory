@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-309
+  - AC-310
+  - AC-311
+  - AC-312
+  - AC-313
+description: The system shall release a given version with one command, npm run release -- <x.y.z>, that checks the repository, sets the version, writes its compatibility fixture, commits and pushes to main, tags and pushes the tag, and reports whether the release workflow published it.
+feature_id: FEAT-033
+id: REQ-112
+last_event_id: EVT-20261221-0035
+revision: 6

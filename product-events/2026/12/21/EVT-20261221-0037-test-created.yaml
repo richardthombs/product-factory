@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0037
+type: TestCreated
+occurred_at: 2026-12-21T12:49:36.684Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-310
+        expected_revision: 1
+payload:
+  test_id: TEST-346
+  acceptance_criterion_id: AC-310
+  description: In the same kind of temporary repository, run the release command
+    for the next version; the remote's main gains one commit named Release
+    <x.y.z> that sets the version in package.json and package-lock.json and adds
+    compatibility-fixtures/<x.y.z>/, and the remote has the tag v<x.y.z> on that
+    commit.

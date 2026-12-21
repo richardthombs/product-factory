@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-313
+last_event_id: EVT-20261221-0040
+requirement_id: REQ-112
+revision: 2
+tests:
+  - TEST-349
+text: Given a version that is set and tagged but not on npm, when the release command runs again for that version, then it rewrites the compatibility fixture if the package now writes it differently, commits any change, moves the tag to the new commit locally and on GitHub, and releases again; it never moves the tag of a version npm has.

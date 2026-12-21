@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-309
+last_event_id: EVT-20261221-0036
+requirement_id: REQ-112
+revision: 2
+tests:
+  - TEST-345
+text: Given npm run release -- <x.y.z>, when the checkout is not main, has uncommitted changes, differs from origin/main, names a version neither higher than the one in package.json nor an unpublished release being resumed, names a version npm already has, or the GitHub CLI cannot confirm that CI passed for the checked-out commit, then it says which and changes no files, commits or tags.

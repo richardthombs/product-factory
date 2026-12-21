@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 344
+test_count: 349
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1178,3 +1178,18 @@ tests:
   - acceptance_criterion_id: AC-308
     description: Read the release workflow; it can be started by hand, its rehearsal step then runs the release command in rehearsal mode without a tag, and its publish job runs only for a pushed tag.
     id: TEST-344
+  - acceptance_criterion_id: AC-309
+    description: In a temporary repository with a local bare repository as its GitHub remote and stand-ins for the GitHub CLI and the npm registry, run the release command once for each failing check; each run names the problem and leaves the files, commits and tags unchanged.
+    id: TEST-345
+  - acceptance_criterion_id: AC-310
+    description: In the same kind of temporary repository, run the release command for the next version; the remote's main gains one commit named Release <x.y.z> that sets the version in package.json and package-lock.json and adds compatibility-fixtures/<x.y.z>/, and the remote has the tag v<x.y.z> on that commit.
+    id: TEST-346
+  - acceptance_criterion_id: AC-311
+    description: In a temporary repository whose remote rejects pushes to main, run the release command; it reports that the push failed, and no tag exists locally or on the remote.
+    id: TEST-347
+  - acceptance_criterion_id: AC-312
+    description: With a stand-in GitHub CLI reporting the release workflow run as succeeded, and then as failed at a named step, the release command ends with Published <x.y.z>, and then with the failed step and the run's link and a non-zero exit code.
+    id: TEST-348
+  - acceptance_criterion_id: AC-313
+    description: After a release whose workflow failed, change the packaged code on main and run the release command again for the same version; the fixture is rewritten and committed and the tag moves to the new commit locally and on the remote; with the stand-in registry reporting the version as published, the command refuses and moves nothing.
+    id: TEST-349

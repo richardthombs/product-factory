@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0030
+type: RequirementAdded
+occurred_at: 2026-12-21T12:49:19.083Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-033
+        expected_revision: 17
+payload:
+  requirement_id: REQ-112
+  feature_id: FEAT-033
+  description: The system shall release a given version with one command, npm run
+    release -- <x.y.z>, that checks the repository, sets the version, writes its
+    compatibility fixture, commits and pushes to main, tags and pushes the tag,
+    and reports whether the release workflow published it.

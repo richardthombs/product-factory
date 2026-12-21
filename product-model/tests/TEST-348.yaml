@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-312
+description: With a stand-in GitHub CLI reporting the release workflow run as succeeded, and then as failed at a named step, the release command ends with Published <x.y.z>, and then with the failed step and the run's link and a non-zero exit code.
+id: TEST-348
+last_event_id: EVT-20261221-0039
+revision: 1

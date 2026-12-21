@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0040
+type: TestCreated
+occurred_at: 2026-12-21T12:49:45.030Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-313
+        expected_revision: 1
+payload:
+  test_id: TEST-349
+  acceptance_criterion_id: AC-313
+  description: After a release whose workflow failed, change the packaged code on
+    main and run the release command again for the same version; the fixture is
+    rewritten and committed and the tag moves to the new commit locally and on
+    the remote; with the stand-in registry reporting the version as published,
+    the command refuses and moves nothing.

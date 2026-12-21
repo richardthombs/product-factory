@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-310
+last_event_id: EVT-20261221-0037
+requirement_id: REQ-112
+revision: 2
+tests:
+  - TEST-346
+text: Given a version that passes the checks, when the release command runs, then it sets the version in package.json and package-lock.json, writes that version's compatibility fixture from the package it packs, and commits both to main in one commit named Release <x.y.z>.

@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0035
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T12:49:19.083Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-112
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-313
+  requirement_id: REQ-112
+  text: Given a version that is set and tagged but not on npm, when the release
+    command runs again for that version, then it rewrites the compatibility
+    fixture if the package now writes it differently, commits any change, moves
+    the tag to the new commit locally and on GitHub, and releases again; it
+    never moves the tag of a version npm has.

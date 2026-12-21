@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-313
+description: After a release whose workflow failed, change the packaged code on main and run the release command again for the same version; the fixture is rewritten and committed and the tag moves to the new commit locally and on the remote; with the stand-in registry reporting the version as published, the command refuses and moves nothing.
+id: TEST-349
+last_event_id: EVT-20261221-0040
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-309
+description: In a temporary repository with a local bare repository as its GitHub remote and stand-ins for the GitHub CLI and the npm registry, run the release command once for each failing check; each run names the problem and leaves the files, commits and tags unchanged.
+id: TEST-345
+last_event_id: EVT-20261221-0036
+revision: 1

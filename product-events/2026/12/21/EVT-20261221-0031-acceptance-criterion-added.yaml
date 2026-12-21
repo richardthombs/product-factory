@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20261221-0031
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T12:49:19.083Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-112
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-309
+  requirement_id: REQ-112
+  text: Given npm run release -- <x.y.z>, when the checkout is not main, has
+    uncommitted changes, differs from origin/main, names a version neither
+    higher than the one in package.json nor an unpublished release being
+    resumed, names a version npm already has, or the GitHub CLI cannot confirm
+    that CI passed for the checked-out commit, then it says which and changes no
+    files, commits or tags.

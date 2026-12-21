@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0036
+type: TestCreated
+occurred_at: 2026-12-21T12:49:33.772Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-309
+        expected_revision: 1
+payload:
+  test_id: TEST-345
+  acceptance_criterion_id: AC-309
+  description: In a temporary repository with a local bare repository as its
+    GitHub remote and stand-ins for the GitHub CLI and the npm registry, run the
+    release command once for each failing check; each run names the problem and
+    leaves the files, commits and tags unchanged.

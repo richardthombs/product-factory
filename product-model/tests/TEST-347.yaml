@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-311
+description: In a temporary repository whose remote rejects pushes to main, run the release command; it reports that the push failed, and no tag exists locally or on the remote.
+id: TEST-347
+last_event_id: EVT-20261221-0038
+revision: 1

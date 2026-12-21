@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-310
+description: In the same kind of temporary repository, run the release command for the next version; the remote's main gains one commit named Release <x.y.z> that sets the version in package.json and package-lock.json and adds compatibility-fixtures/<x.y.z>/, and the remote has the tag v<x.y.z> on that commit.
+id: TEST-346
+last_event_id: EVT-20261221-0037
+revision: 1

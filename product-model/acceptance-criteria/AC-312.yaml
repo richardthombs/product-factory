@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-312
+last_event_id: EVT-20261221-0039
+requirement_id: REQ-112
+revision: 2
+tests:
+  - TEST-348
+text: Given the tag is pushed, when the release workflow finishes, then the release command ends with Published <x.y.z> if it published, or otherwise with the step that failed and a link to the run, exiting with an error.
