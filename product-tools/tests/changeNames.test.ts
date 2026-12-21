@@ -17,6 +17,7 @@ import { replayEvents } from "../src/projection/replay.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
 import { buildProjectionViewModel } from "../../product-ui/src/server/buildProjectionViewModel.js";
 import { runCli, snapshotFiles } from "./helpers/cli.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const execFileAsync = promisify(execFile);
 const tempDirs: string[] = [];
@@ -34,7 +35,7 @@ async function createStore(): Promise<Store> {
   const store = { root, eventsRoot: path.join(root, "product-events"), modelRoot: path.join(root, "product-model") };
   await createProduct({ name: "Old product", description: "The old product description.", ...folders(store) });
   await createCapability({ name: "Old capability", description: "The old capability description.", ...folders(store) });
-  await createFeature({
+  await createFeatureWithRequirement({
     capabilityId: "CAP-001",
     name: "Old feature",
     description: "The old feature description.",

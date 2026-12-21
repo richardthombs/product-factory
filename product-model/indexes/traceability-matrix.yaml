@@ -30,37 +30,53 @@ capabilities:
         status: implemented
         status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
       - feature_id: FEAT-003
-        feature_name: Create feature with requirements and acceptance criteria
+        feature_name: Create feature
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-003
+                deprecated: true
+                deprecated_reason: create-feature and create-requirement no longer create child entities.
                 tests:
                   - TEST-003
                 text: Given an existing capability, when the create-feature command is run with one acceptance criterion, then the system writes FeatureAdded, RequirementAdded, and AcceptanceCriterionAdded events and rebuilds the model.
               - acceptance_criterion_id: AC-004
+                deprecated: true
+                deprecated_reason: create-feature and create-requirement no longer create child entities.
                 tests:
                   - TEST-004
                 text: Given an existing capability, when the create-feature command is run with multiple acceptance criterion texts, then the system creates one acceptance criterion event for each text.
-            description: The system shall create a feature, a linked requirement, and one or more linked acceptance criteria for an existing capability.
+              - acceptance_criterion_id: AC-314
+                tests:
+                  - TEST-350
+                text: Given an existing capability, when create-feature is run with a name and a description, then the system writes one FeatureAdded event, and the rebuilt model shows the feature under the capability with no requirements.
+            description: The system shall create a feature under an existing capability, with no requirements; requirements are added afterwards with create-requirement.
             requirement_id: REQ-003
         status: implemented
-        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+        status_reason: create-feature adds a feature with no requirements, writing one FeatureAdded event (AC-314).
       - feature_id: FEAT-008
         feature_name: Create requirement
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-010
+                deprecated: true
+                deprecated_reason: create-feature and create-requirement no longer create child entities.
                 tests:
                   - TEST-010
                 text: Given an existing feature, when the create-requirement helper is run, then the system writes a RequirementAdded event and one AcceptanceCriterionAdded event per acceptance criterion and rebuilds the model.
               - acceptance_criterion_id: AC-011
+                deprecated: true
+                deprecated_reason: create-feature and create-requirement no longer create child entities.
                 tests:
                   - TEST-011
                 text: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria.
-            description: The system shall create a requirement under an existing feature and attach one or more acceptance criteria to it.
+              - acceptance_criterion_id: AC-315
+                tests:
+                  - TEST-351
+                text: Given an existing feature, when create-requirement is run with a description, then the system writes one RequirementAdded event, and the rebuilt model shows the requirement under the feature with no acceptance criteria.
+            description: The system shall create a requirement under an existing feature, with no acceptance criteria; acceptance criteria are added afterwards with create-acceptance-criterion.
             requirement_id: REQ-008
         status: implemented
-        status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+        status_reason: create-requirement adds a requirement with no acceptance criteria, writing one RequirementAdded event (AC-315).
       - feature_id: FEAT-009
         feature_name: Change existing requirements and acceptance criteria
         requirements:
@@ -1850,7 +1866,7 @@ capabilities:
         status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
 product_id: PROD-001
 projected_from:
-  event_count: 1219
-  last_event_id: EVT-20261221-0041
-  last_occurred_at: 2026-12-21T13:02:01.177Z
-  test_count: 349
+  event_count: 1236
+  last_event_id: EVT-20261221-0058
+  last_occurred_at: 2026-12-21T16:17:06.850Z
+  test_count: 351

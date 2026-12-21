@@ -15,6 +15,7 @@ import { runReporterProject, writeReporterProject } from "../../product-tools/te
 import type { ProjectionResponse } from "../src/contract/projectionViewModel.js";
 import { loadProjection, PROJECTION_API_PATH, PROJECTION_STREAM_EVENT, PROJECTION_STREAM_PATH, startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
 import { createScaleRepository } from "./helpers/scaleRepository.js";
+import { createFeatureWithRequirement } from "../../product-tools/tests/helpers/specify.js";
 
 const cleanups: Array<() => Promise<void> | void> = [];
 
@@ -222,7 +223,7 @@ describe("live review updates", () => {
 
   it("pushes a projection with a test run's results within two seconds of the run finishing [TEST-217]", async () => {
     const { root, eventsRoot, modelRoot, common } = await seedRepository();
-    await createFeature({
+    await createFeatureWithRequirement({
       ...common,
       capabilityId: "CAP-001",
       name: "Export to Markdown",
@@ -248,7 +249,7 @@ describe("live review updates", () => {
 
   it("pushes a projection with imported results within two seconds of fetch-test-results importing them [TEST-246]", async () => {
     const { root, eventsRoot, modelRoot, common } = await seedRepository();
-    await createFeature({
+    await createFeatureWithRequirement({
       ...common,
       capabilityId: "CAP-001",
       name: "Export to Markdown",

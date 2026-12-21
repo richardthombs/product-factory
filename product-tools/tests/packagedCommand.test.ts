@@ -136,7 +136,9 @@ describe("the packaged product-factory command", () => {
       const steps = [
         ["create-product", "--name", "Sample", "--description", "A sample.", "--occurred-at", "2026-06-01T09:00:00.000Z"],
         ["create-capability", "--name", "Plan", "--description", "Plans things.", "--occurred-at", "2026-06-01T09:01:00.000Z"],
-        ["create-feature", "--capability", "CAP-001", "--name", "Write plans", "--description", "Writes plans.", "--requirement-description", "The system shall keep plans.", "--acceptance-criterion-text", "Given a plan, when saved, then it is kept.", "--occurred-at", "2026-06-01T09:02:00.000Z"],
+        ["create-feature", "--capability", "CAP-001", "--name", "Write plans", "--description", "Writes plans.", "--occurred-at", "2026-06-01T09:02:00.000Z"],
+        ["create-requirement", "--feature", "FEAT-001", "--description", "The system shall keep plans.", "--occurred-at", "2026-06-01T09:02:00.000Z"],
+        ["create-acceptance-criterion", "--requirement", "REQ-001", "--text", "Given a plan, when saved, then it is kept.", "--occurred-at", "2026-06-01T09:02:00.000Z"],
         ["set-feature-status", "--feature", "FEAT-001", "--status", "in_delivery", "--reason", "Started.", "--occurred-at", "2026-06-01T09:03:00.000Z"],
       ];
       const packagedStore = await tempGitRepository("packaged-store-");

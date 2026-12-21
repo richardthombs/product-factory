@@ -12,6 +12,7 @@ import { createProduct } from "../src/commands/createProduct.js";
 import { reconcileEvents } from "../src/reconciliation/reconcileEvents.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
 import { runTool, snapshotFiles } from "./helpers/cli.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -26,7 +27,7 @@ async function store(prefix: string) {
   const common = { eventsRoot: path.join(root, "product-events"), modelRoot: path.join(root, "product-model") };
   await createProduct({ ...common, name: "P", description: "Product.", occurredAt: "2026-06-01T09:00:00.000Z" });
   await createCapability({ ...common, name: "C", description: "Capability.", occurredAt: "2026-06-01T09:01:00.000Z" });
-  await createFeature({
+  await createFeatureWithRequirement({
     ...common,
     capabilityId: "CAP-001",
     name: "First",

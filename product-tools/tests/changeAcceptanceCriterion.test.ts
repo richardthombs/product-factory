@@ -7,6 +7,7 @@ import { createCapability } from "../src/commands/createCapability.js";
 import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -41,7 +42,7 @@ describe("changeAcceptanceCriterion", () => {
       modelRoot,
     });
 
-    await createFeature({
+    await createFeatureWithRequirement({
       capabilityId: "CAP-001",
       name: "Export requirements to Markdown",
       description: "Exports structured requirements as Markdown.",

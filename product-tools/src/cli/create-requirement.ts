@@ -8,7 +8,6 @@ async function main(args: ParsedArgs): Promise<void> {
   const result = await createRequirement({
     featureId: requiredArg(args, "feature"),
     description: requiredArg(args, "description"),
-    acceptanceCriterionTexts: args["acceptance-criterion-text"] ?? [],
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
     changeProposalId: singleArg(args, "change-proposal-id"),
@@ -19,20 +18,16 @@ async function main(args: ParsedArgs): Promise<void> {
 
   console.log("Created proposed requirement change.");
   console.log(`- requirement: ${result.requirementId}`);
-  console.log(`- acceptance criteria: ${result.acceptanceCriterionIds.join(", ")}`);
-  console.log(`- events: ${result.eventIds.join(", ")}`);
-  for (const file of result.files) {
-    console.log(`- wrote: ${file}`);
-  }
+  console.log(`- event: ${result.eventId}`);
+  console.log(`- wrote: ${result.file}`);
 }
 
 export const command = defineCommand({
   name: "create-requirement",
-  summary: "Add a requirement and its acceptance criteria to a feature.",
+  summary: "Add a requirement to a feature. Add its acceptance criteria with create-acceptance-criterion.",
   options: [
     { name: "feature", value: "ID", description: "The feature the requirement belongs to, such as FEAT-001.", required: true },
     { name: "description", value: "TEXT", description: "The requirement's text.", required: true },
-    { name: "acceptance-criterion-text", value: "TEXT", description: "An acceptance criterion of the requirement. Give at least one.", repeatable: true },
     ...EVENT_WRITER_OPTIONS,
   ],
   run: main,

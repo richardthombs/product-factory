@@ -11,6 +11,7 @@ import { createTest } from "../src/commands/createTest.js";
 import { projectModel } from "../src/projection/projectModel.js";
 import { listFilesRecursive } from "../src/util/fs.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -28,7 +29,7 @@ async function storeWithAcceptanceCriterion(prefix: string): Promise<Store> {
 
   await createProduct({ name: "P", description: "Product.", occurredAt: "2026-05-31T09:00:00.000Z", eventsRoot, modelRoot });
   await createCapability({ name: "C", description: "Capability.", occurredAt: "2026-05-31T09:05:00.000Z", eventsRoot, modelRoot });
-  await createFeature({
+  await createFeatureWithRequirement({
     capabilityId: "CAP-001",
     name: "F",
     description: "Feature.",

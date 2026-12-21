@@ -27,7 +27,7 @@ features:
   - capability_id: CAP-001
     feature_id: FEAT-003
     status: implemented
-    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+    status_reason: create-feature adds a feature with no requirements, writing one FeatureAdded event (AC-314).
   - capability_id: CAP-002
     feature_id: FEAT-004
     status: implemented
@@ -47,7 +47,7 @@ features:
   - capability_id: CAP-001
     feature_id: FEAT-008
     status: implemented
-    status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+    status_reason: create-requirement adds a requirement with no acceptance criteria, writing one RequirementAdded event (AC-315).
   - capability_id: CAP-001
     feature_id: FEAT-009
     status: implemented

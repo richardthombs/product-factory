@@ -7,6 +7,7 @@ import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
 import { deprecateFeature } from "../src/commands/deprecateFeature.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -37,7 +38,7 @@ describe("deprecateFeature", () => {
       modelRoot,
     });
 
-    await createFeature({
+    await createFeatureWithRequirement({
       capabilityId: "CAP-001",
       name: "Feature to deprecate",
       description: "Will be retired.",

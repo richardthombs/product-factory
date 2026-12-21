@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-315
+last_event_id: EVT-20261221-0055
+requirement_id: REQ-008
+revision: 2
+tests:
+  - TEST-351
+text: Given an existing feature, when create-requirement is run with a description, then the system writes one RequirementAdded event, and the rebuilt model shows the requirement under the feature with no acceptance criteria.

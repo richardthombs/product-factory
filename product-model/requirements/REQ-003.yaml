@@ -4,8 +4,9 @@
 acceptance_criterion_ids:
   - AC-003
   - AC-004
-description: The system shall create a feature, a linked requirement, and one or more linked acceptance criteria for an existing capability.
+  - AC-314
+description: The system shall create a feature under an existing capability, with no requirements; requirements are added afterwards with create-requirement.
 feature_id: FEAT-003
 id: REQ-003
-last_event_id: EVT-20260531-0012
-revision: 3
+last_event_id: EVT-20261221-0052
+revision: 5

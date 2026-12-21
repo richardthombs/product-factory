@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0054
+type: TestCreated
+occurred_at: 2026-12-21T15:57:07.851Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-314
+        expected_revision: 1
+payload:
+  test_id: TEST-350
+  acceptance_criterion_id: AC-314
+  description: Run create-feature on a temporary store with only a capability, a
+    name and a description; exactly one FeatureAdded event is written, and the
+    projected feature sits under the capability with no requirements and a test
+    status of No tests.

@@ -229,28 +229,21 @@ Before using it:
 npm run create-feature -- \
   --capability CAP-001 \
   --name "Export requirements to Markdown" \
-  --description "Exports structured requirements as Markdown." \
-  --requirement-description "The system shall export generated requirements as Markdown." \
-  --acceptance-criterion-text "Given a generated requirement set, when the user exports to Markdown, then a Markdown document is returned." \
-  --acceptance-criterion-text "Given exported Markdown, when it is opened in a Markdown viewer, then headings and requirement content are preserved."
+  --description "Exports structured requirements as Markdown."
 ```
 
 What it does:
 
 - allocates the next `FEAT-*` id
-- allocates the next `REQ-*` id
-- allocates one new `AC-*` id per `--acceptance-criterion-text`
-- allocates the necessary `EVT-*` ids
-- writes:
-  - `FeatureAdded`
-  - `RequirementAdded`
-  - one `AcceptanceCriterionAdded` per acceptance criterion text
+- allocates the next `EVT-*` id
+- writes one `FeatureAdded` event
 - rebuilds `product-model/`
 
 Requirements:
 
 - `--capability` must reference an existing capability
-- at least one `--acceptance-criterion-text` must be provided
+
+The feature starts with no requirements. Add them with `create-requirement`, then add each requirement's acceptance criteria with `create-acceptance-criterion`.
 
 ---
 
@@ -259,20 +252,17 @@ Requirements:
 ```bash
 npm run create-requirement -- \
   --feature FEAT-001 \
-  --description "The system shall preserve heading structure when exporting requirements as Markdown." \
-  --acceptance-criterion-text "Given an exported Markdown document, when it is opened in a Markdown viewer, then headings are preserved." \
-  --acceptance-criterion-text "Given requirement content with lists, when it is exported to Markdown, then list structure is preserved."
+  --description "The system shall preserve heading structure when exporting requirements as Markdown."
 ```
 
 What it does:
 
 - verifies the feature exists
 - allocates the next `REQ-*` id
-- allocates one new `AC-*` id per `--acceptance-criterion-text`
-- writes one `RequirementAdded` event and one `AcceptanceCriterionAdded` event per acceptance criterion
+- writes one `RequirementAdded` event
 - rebuilds `product-model/`
 
-Use this when an existing feature needs more requirements without creating a new feature.
+The requirement starts with no acceptance criteria. Add them with `create-acceptance-criterion`, one command per criterion.
 
 ---
 

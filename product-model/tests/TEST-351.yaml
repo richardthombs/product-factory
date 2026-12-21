@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-315
+description: Run create-requirement on a temporary store with only a feature and a description; exactly one RequirementAdded event is written, and the projected requirement sits under the feature with no acceptance criteria.
+id: TEST-351
+last_event_id: EVT-20261221-0055
+revision: 1

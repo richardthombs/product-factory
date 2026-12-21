@@ -9,6 +9,7 @@ import { createProduct } from "../src/commands/createProduct.js";
 import { setFeatureStatus } from "../src/commands/setFeatureStatus.js";
 import { listFilesRecursive } from "../src/util/fs.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -39,7 +40,7 @@ describe("setFeatureStatus", () => {
       modelRoot,
     });
 
-    await createFeature({
+    await createFeatureWithRequirement({
       capabilityId: "CAP-001",
       name: "Feature with status",
       description: "Tracks readiness.",
@@ -91,7 +92,7 @@ describe("setFeatureStatus", () => {
       const modelRoot = path.join(tempRoot, "product-model");
       await createProduct({ name: "P", description: "Product.", occurredAt: "2026-05-31T09:00:00.000Z", eventsRoot, modelRoot });
       await createCapability({ name: "C", description: "Capability.", occurredAt: "2026-05-31T09:05:00.000Z", eventsRoot, modelRoot });
-      await createFeature({ capabilityId: "CAP-001", name: "F", description: "Feature.", requirementDescription: "R", acceptanceCriterionTexts: ["A"], occurredAt: "2026-05-31T09:10:00.000Z", eventsRoot, modelRoot });
+      await createFeatureWithRequirement({ capabilityId: "CAP-001", name: "F", description: "Feature.", requirementDescription: "R", acceptanceCriterionTexts: ["A"], occurredAt: "2026-05-31T09:10:00.000Z", eventsRoot, modelRoot });
       return { eventsRoot, modelRoot };
     }
 

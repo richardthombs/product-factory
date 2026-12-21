@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0047
+type: RequirementChanged
+occurred_at: 2026-12-21T15:56:42.735Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-008
+        expected_revision: 3
+payload:
+  requirement_id: REQ-008
+  description: The system shall create a requirement under an existing feature,
+    with no acceptance criteria; acceptance criteria are added afterwards with
+    create-acceptance-criterion.

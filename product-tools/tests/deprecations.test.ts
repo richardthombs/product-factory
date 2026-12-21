@@ -21,6 +21,7 @@ import { projectTestResults, type NodeTestStatus } from "../src/testResults/proj
 import { readTestEvents } from "../src/testResults/reader.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
 import { runCli, snapshotFiles } from "./helpers/cli.js";
+import { createFeatureWithRequirement, createRequirementWithCriteria } from "./helpers/specify.js";
 
 const execFileAsync = promisify(execFile);
 const tempDirs: string[] = [];
@@ -50,9 +51,9 @@ async function createStore(): Promise<Store> {
     await createCapability({ name, description: `${name}.`, ...common });
   }
   const feature = (capabilityId: string, name: string, criteria: string[]) =>
-    createFeature({ capabilityId, name, description: `${name}.`, requirementDescription: `${name} requirement.`, acceptanceCriterionTexts: criteria, ...common });
+    createFeatureWithRequirement({ capabilityId, name, description: `${name}.`, requirementDescription: `${name} requirement.`, acceptanceCriterionTexts: criteria, ...common });
   await feature("CAP-001", "F1", ["A1", "A2"]);
-  await createRequirement({ featureId: "FEAT-001", description: "F1 second requirement.", acceptanceCriterionTexts: ["A3"], ...common });
+  await createRequirementWithCriteria({ featureId: "FEAT-001", description: "F1 second requirement.", acceptanceCriterionTexts: ["A3"], ...common });
   await feature("CAP-002", "F2", ["A4"]);
   await feature("CAP-002", "F3", ["A5"]);
   await feature("CAP-003", "F4", ["A6"]);

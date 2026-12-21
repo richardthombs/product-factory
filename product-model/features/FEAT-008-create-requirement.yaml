@@ -2,12 +2,12 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-001
-description: Adds a requirement and one or more acceptance criteria to an existing feature.
+description: Adds a requirement to an existing feature.
 id: FEAT-008
-last_event_id: EVT-20261219-0453
+last_event_id: EVT-20261221-0058
 name: Create requirement
 requirement_ids:
   - REQ-008
-revision: 3
+revision: 6
 status: implemented
-status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+status_reason: create-requirement adds a requirement with no acceptance criteria, writing one RequirementAdded event (AC-315).

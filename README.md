@@ -88,13 +88,18 @@ git switch -c feature/export-markdown
 # 1. Look at existing capabilities to choose a parent
 cat product-model/indexes/capability-map.yaml
 
-# 2. Add the feature, its first requirement and acceptance criteria
+# 2. Add the feature, then a requirement, then an acceptance criterion,
+#    using the ids each command prints
 npm run create-feature -- \
   --capability CAP-001 \
   --name "Export requirements to Markdown" \
-  --description "Exports structured requirements as Markdown." \
-  --requirement-description "The system shall export generated requirements as Markdown." \
-  --acceptance-criterion-text "Given a generated requirement set, when the user exports to Markdown, then a Markdown document is returned."
+  --description "Exports structured requirements as Markdown."
+npm run create-requirement -- \
+  --feature FEAT-012 \
+  --description "The system shall export generated requirements as Markdown."
+npm run create-acceptance-criterion -- \
+  --requirement REQ-034 \
+  --text "Given a generated requirement set, when the user exports to Markdown, then a Markdown document is returned."
 
 # 3. See what your branch changes compared with main
 npm run branch-delta -- --base main
@@ -125,8 +130,8 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | --- | --- |
 | `npm run create-product` | Create the product (only when there are no events yet) |
 | `npm run create-capability` | Add a capability |
-| `npm run create-feature` | Add a feature with a first requirement and acceptance criteria |
-| `npm run create-requirement` | Add a requirement and acceptance criteria to an existing feature |
+| `npm run create-feature` | Add a feature to an existing capability |
+| `npm run create-requirement` | Add a requirement to an existing feature |
 | `npm run create-acceptance-criterion` | Add an acceptance criterion to an existing requirement |
 | `npm run create-test` | Record a test scenario for an acceptance criterion |
 

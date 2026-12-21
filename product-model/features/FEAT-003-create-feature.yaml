@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-001
+description: Adds a feature under an existing capability.
+id: FEAT-003
+last_event_id: EVT-20261221-0057
+name: Create feature
+requirement_ids:
+  - REQ-003
+revision: 6
+status: implemented
+status_reason: create-feature adds a feature with no requirements, writing one FeatureAdded event (AC-314).

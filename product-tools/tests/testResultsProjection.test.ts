@@ -22,6 +22,7 @@ import { TestRunWriter } from "../src/testResults/writer.js";
 import { readTestEvents } from "../src/testResults/reader.js";
 import { listFilesRecursive } from "../src/util/fs.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement, createRequirementWithCriteria } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -48,7 +49,7 @@ async function modelStore() {
 
   await createProduct({ name: "P", description: "Product.", occurredAt: "2026-06-01T09:00:00.000Z", ...common });
   await createCapability({ name: "C", description: "Capability.", occurredAt: "2026-06-01T09:01:00.000Z", ...common });
-  await createFeature({
+  await createFeatureWithRequirement({
     capabilityId: "CAP-001",
     name: "F",
     description: "Feature.",
@@ -57,7 +58,7 @@ async function modelStore() {
     occurredAt: "2026-06-01T09:02:00.000Z",
     ...common,
   });
-  await createRequirement({ featureId: "FEAT-001", description: "R2", acceptanceCriterionTexts: ["A4"], occurredAt: "2026-06-01T09:03:00.000Z", ...common });
+  await createRequirementWithCriteria({ featureId: "FEAT-001", description: "R2", acceptanceCriterionTexts: ["A4"], occurredAt: "2026-06-01T09:03:00.000Z", ...common });
   for (const [ac, description] of [["AC-001", "S1"], ["AC-001", "S2"], ["AC-002", "S3"], ["AC-004", "S4"]]) {
     await createTest({ acceptanceCriterionId: ac, description, occurredAt: "2026-06-01T09:04:00.000Z", ...common });
   }
@@ -470,7 +471,7 @@ describe("test results projection", () => {
   it("leaves deprecated features out of the test status of the capability and product above them [TEST-131]", async () => {
     const store = await modelStore();
     const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
-    await createFeature({ capabilityId: "CAP-001", name: "Old", description: "Old feature.", requirementDescription: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:05:00.000Z", ...common });
+    await createFeatureWithRequirement({ capabilityId: "CAP-001", name: "Old", description: "Old feature.", requirementDescription: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:05:00.000Z", ...common });
     await createTest({ acceptanceCriterionId: "AC-005", description: "S5", occurredAt: "2026-06-01T09:06:00.000Z", ...common });
     const all = ["TEST-001", "TEST-002", "TEST-003", "TEST-004"].map((id): [string, "passed"] => [id, "passed"]);
     // Give AC-003 a test too, so FEAT-001 can pass.
@@ -494,8 +495,8 @@ describe("test results projection", () => {
     const store = await modelStore();
     const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
     // REQ-003 under FEAT-001 has no tests at all; FEAT-002 has no tests anywhere.
-    await createRequirement({ featureId: "FEAT-001", description: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:05:00.000Z", ...common });
-    await createFeature({ capabilityId: "CAP-001", name: "Untested", description: "No tests yet.", requirementDescription: "R4", acceptanceCriterionTexts: ["A6"], occurredAt: "2026-06-01T09:06:00.000Z", ...common });
+    await createRequirementWithCriteria({ featureId: "FEAT-001", description: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:05:00.000Z", ...common });
+    await createFeatureWithRequirement({ capabilityId: "CAP-001", name: "Untested", description: "No tests yet.", requirementDescription: "R4", acceptanceCriterionTexts: ["A6"], occurredAt: "2026-06-01T09:06:00.000Z", ...common });
     await createTest({ acceptanceCriterionId: "AC-003", description: "S5", occurredAt: "2026-06-01T09:07:00.000Z", ...common });
     const current = await refreshedStore(store);
     writeRun(current.testEventsDir, "run-1", "2026-06-02T09:00:00Z", ["TEST-001", "TEST-002", "TEST-003", "TEST-004", "TEST-005"].map((id) => [id, "passed"]));
@@ -551,7 +552,7 @@ describe("test results projection", () => {
     it("counts implemented features by test status [TEST-124]", async () => {
       const store = await fullyTestedFeature("implemented");
       const common = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
-      await createFeature({ capabilityId: "CAP-001", name: "Second", description: "Second.", requirementDescription: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:07:00.000Z", ...common });
+      await createFeatureWithRequirement({ capabilityId: "CAP-001", name: "Second", description: "Second.", requirementDescription: "R3", acceptanceCriterionTexts: ["A5"], occurredAt: "2026-06-01T09:07:00.000Z", ...common });
       await createTest({ acceptanceCriterionId: "AC-005", description: "S6", occurredAt: "2026-06-01T09:08:00.000Z", ...common });
       await setFeatureStatus({ featureId: "FEAT-002", status: "implemented", occurredAt: "2026-06-01T09:09:00.000Z", ...common });
       writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [...allTests.map((id): [string, "passed"] => [id, "passed"]), ["TEST-006", "failed"]]);

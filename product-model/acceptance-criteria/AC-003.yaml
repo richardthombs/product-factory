@@ -1,10 +1,12 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: create-feature and create-requirement no longer create child entities.
 id: AC-003
-last_event_id: EVT-20260531-0029
+last_event_id: EVT-20261221-0048
 requirement_id: REQ-003
-revision: 2
+revision: 3
 tests:
   - TEST-003
 text: Given an existing capability, when the create-feature command is run with one acceptance criterion, then the system writes FeatureAdded, RequirementAdded, and AcceptanceCriterionAdded events and rebuilds the model.

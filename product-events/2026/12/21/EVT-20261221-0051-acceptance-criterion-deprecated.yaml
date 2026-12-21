@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261221-0051
+occurred_at: 2026-12-21T15:56:53.855Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-011
+        expected_revision: 2
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-011
+  reason: create-feature and create-requirement no longer create child entities.

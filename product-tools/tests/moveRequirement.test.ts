@@ -16,6 +16,7 @@ import { projectTestResults } from "../src/testResults/projectResults.js";
 import { readTestEvents } from "../src/testResults/reader.js";
 import { listFilesRecursive } from "../src/util/fs.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -33,7 +34,7 @@ async function twoFeatureStore(prefix: string) {
   const common = { eventsRoot: path.join(root, "product-events"), modelRoot: path.join(root, "product-model") };
   await createProduct({ ...common, name: "P", description: "Product.", occurredAt: "2026-06-01T09:00:00.000Z" });
   await createCapability({ ...common, name: "C", description: "Capability.", occurredAt: "2026-06-01T09:01:00.000Z" });
-  await createFeature({
+  await createFeatureWithRequirement({
     ...common,
     capabilityId: "CAP-001",
     name: "First",
@@ -42,7 +43,7 @@ async function twoFeatureStore(prefix: string) {
     acceptanceCriterionTexts: ["Given one, when it runs, then it works.", "Given two, when it runs, then it works."],
     occurredAt: "2026-06-01T09:02:00.000Z",
   });
-  await createFeature({
+  await createFeatureWithRequirement({
     ...common,
     capabilityId: "CAP-001",
     name: "Second",

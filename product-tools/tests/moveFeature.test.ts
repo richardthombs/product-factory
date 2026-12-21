@@ -7,6 +7,7 @@ import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
 import { moveFeature } from "../src/commands/moveFeature.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -45,7 +46,7 @@ describe("moveFeature", () => {
       modelRoot,
     });
 
-    await createFeature({
+    await createFeatureWithRequirement({
       capabilityId: "CAP-001",
       name: "Feature to move",
       description: "Moves between capabilities.",

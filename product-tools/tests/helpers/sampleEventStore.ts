@@ -20,6 +20,7 @@ import { moveRequirement } from "../../src/commands/moveRequirement.js";
 import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
 import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
 import { projectModel } from "../../src/projection/projectModel.js";
+import { createFeatureWithRequirement, createRequirementWithCriteria } from "./specify.js";
 
 export type SampleEventStore = {
   root: string;
@@ -81,7 +82,7 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await createProduct({ name: SAMPLE.productName, description: "A product used as test data.", occurredAt: at(0), ...common });
   await createCapability({ name: SAMPLE.capability1, description: "Planning.", occurredAt: at(1), ...common });
   await createCapability({ name: SAMPLE.capability2, description: "Shipping.", occurredAt: at(2), ...common });
-  await createFeature({
+  await createFeatureWithRequirement({
     capabilityId: "CAP-001",
     name: SAMPLE.feature1,
     description: "Lets users write plans.",
@@ -90,7 +91,7 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
     occurredAt: at(3),
     ...common,
   });
-  await createFeature({
+  await createFeatureWithRequirement({
     capabilityId: "CAP-001",
     name: SAMPLE.feature2,
     description: "Publishes releases.",
@@ -99,7 +100,7 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
     occurredAt: at(4),
     ...common,
   });
-  await createRequirement({
+  await createRequirementWithCriteria({
     featureId: "FEAT-001",
     description: "The system shall list plans.",
     acceptanceCriterionTexts: ["Given saved plans, when they are listed, then each appears once."],
@@ -110,7 +111,7 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await changeRequirement({ requirementId: "REQ-001", description: SAMPLE.requirement1, occurredAt: at(7), ...common });
   await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: SAMPLE.acceptanceCriterion1, occurredAt: at(8), ...common });
   await moveFeature({ featureId: "FEAT-002", capabilityId: "CAP-002", occurredAt: at(9), ...common });
-  await createFeature({
+  await createFeatureWithRequirement({
     capabilityId: "CAP-002",
     name: SAMPLE.feature3,
     description: "An idea that was dropped.",

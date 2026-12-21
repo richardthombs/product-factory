@@ -5,6 +5,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createCapability } from "../src/commands/createCapability.js";
 import { createFeature } from "../src/commands/createFeature.js";
 import { createProduct } from "../src/commands/createProduct.js";
+import { replayEvents } from "../src/projection/replay.js";
+import { projectTestResults } from "../src/testResults/projectResults.js";
+import { readTestEvents } from "../src/testResults/reader.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
 
 const tempDirs: string[] = [];
@@ -13,77 +16,50 @@ afterEach(async () => {
   await Promise.all(tempDirs.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
 });
 
+async function storeWithCapability(): Promise<{ tempRoot: string; eventsRoot: string; modelRoot: string }> {
+  const tempRoot = await mkdtemp(path.join(os.tmpdir(), "create-feature-"));
+  const eventsRoot = path.join(tempRoot, "product-events");
+  const modelRoot = path.join(tempRoot, "product-model");
+  tempDirs.push(tempRoot);
+  await createProduct({ name: "Product Factory", description: "Event-sourced product knowledge.", occurredAt: "2026-05-31T09:00:00.000Z", eventsRoot, modelRoot });
+  await createCapability({ name: "Manage product model structure", description: "Defines the product model's structure.", occurredAt: "2026-05-31T09:05:00.000Z", eventsRoot, modelRoot });
+  return { tempRoot, eventsRoot, modelRoot };
+}
+
 describe("createFeature", () => {
-  it("allocates ids automatically and creates multiple acceptance criteria [TEST-003] [TEST-004]", async () => {
-    const tempRoot = await mkdtemp(path.join(os.tmpdir(), "create-feature-"));
-    const eventsRoot = path.join(tempRoot, "product-events");
-    const modelRoot = path.join(tempRoot, "product-model");
-    tempDirs.push(tempRoot);
-
-    await createProduct({
-      name: "Product Factory",
-      description: "Event-sourced product knowledge system for agent-driven software delivery.",
-      actorId: "product_model_steward",
-      actorType: "agent",
-      occurredAt: "2026-05-31T09:00:00.000Z",
-      eventsRoot,
-      modelRoot,
-    });
-
-    await createCapability({
-      name: "Manage product model structure",
-      description: "Enables users to define and extend the core structure of the product model.",
-      actorId: "capability_modeller",
-      actorType: "agent",
-      occurredAt: "2026-05-31T09:05:00.000Z",
-      eventsRoot,
-      modelRoot,
-    });
+  it("writes one FeatureAdded event, and the feature has no requirements and no tests [TEST-350]", async () => {
+    const { tempRoot, eventsRoot, modelRoot } = await storeWithCapability();
 
     const result = await createFeature({
       capabilityId: "CAP-001",
       name: "Export requirements to Markdown",
       description: "Exports structured requirements as Markdown.",
-      requirementDescription: "The system shall export generated requirements as Markdown.",
-      acceptanceCriterionTexts: [
-        "Given a generated requirement set, when the user exports to Markdown, then a Markdown document is returned.",
-        "Given exported Markdown, when it is opened in a Markdown viewer, then headings and requirement content are preserved.",
-      ],
-      actorId: "feature_specifier",
-      actorType: "agent",
       changeProposalId: "CHG-002",
+      occurredAt: "2026-06-01T10:00:00.000Z",
       eventsRoot,
       modelRoot,
-      occurredAt: "2026-06-01T10:00:00.000Z",
     });
 
-    expect(result.featureId).toBe("FEAT-001");
-    expect(result.requirementId).toBe("REQ-001");
-    expect(result.acceptanceCriterionIds).toEqual(["AC-001", "AC-002"]);
-    expect(result.eventIds).toEqual([
-      "EVT-20260601-0001",
-      "EVT-20260601-0002",
-      "EVT-20260601-0003",
-      "EVT-20260601-0004",
-    ]);
+    expect(result).toEqual({
+      featureId: "FEAT-001",
+      eventId: "EVT-20260601-0001",
+      file: path.join(eventsRoot, "2026", "06", "01", "EVT-20260601-0001-feature-added.yaml"),
+    });
+    expect(await readdir(path.join(eventsRoot, "2026", "06", "01"))).toEqual(["EVT-20260601-0001-feature-added.yaml"]);
 
     const validation = await validateEvents(eventsRoot);
     expect(validation.errors).toEqual([]);
-    expect(validation.events).toHaveLength(6);
+    expect(validation.events.map(({ event }) => event.type)).toEqual(["ProductCreated", "CapabilityAdded", "FeatureAdded"]);
 
-    const datedEventFiles = await readdir(path.join(eventsRoot, "2026", "06", "01"));
-    expect(datedEventFiles).toEqual([
-      "EVT-20260601-0001-feature-added.yaml",
-      "EVT-20260601-0002-requirement-added.yaml",
-      "EVT-20260601-0003-acceptance-criterion-added.yaml",
-      "EVT-20260601-0004-acceptance-criterion-added.yaml",
-    ]);
+    const featureYaml = await readFile(path.join(modelRoot, "features", "FEAT-001-export-requirements-to-markdown.yaml"), "utf8");
+    expect(featureYaml).toContain("capability_id: CAP-001");
+    expect(featureYaml).toContain("requirement_ids: []");
+    const capabilityYaml = (await readdir(path.join(modelRoot, "capabilities"))).find((file) => file.startsWith("CAP-001"))!;
+    expect(await readFile(path.join(modelRoot, "capabilities", capabilityYaml), "utf8")).toContain("- FEAT-001");
 
-    const traceabilityMatrix = await readFile(path.join(modelRoot, "indexes", "traceability-matrix.yaml"), "utf8");
-    expect(traceabilityMatrix).toContain("feature_id: FEAT-001");
-    expect(traceabilityMatrix).toContain("requirement_id: REQ-001");
-    expect(traceabilityMatrix).toContain("acceptance_criterion_id: AC-001");
-    expect(traceabilityMatrix).toContain("acceptance_criterion_id: AC-002");
+    const state = replayEvents(validation.events);
+    expect(state.requirements.size).toBe(0);
+    const results = projectTestResults({ read: await readTestEvents(path.join(tempRoot, "test-events")), state, productEvents: validation.events, repoRoot: tempRoot });
+    expect(results.testStatuses.get("FEAT-001")).toMatchObject({ coverage: "no_tests", platforms: [] });
   });
 });
-

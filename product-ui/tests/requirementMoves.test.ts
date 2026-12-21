@@ -12,6 +12,7 @@ import { renderBranchDeltaDocument } from "../../product-tools/src/delta/renderB
 import { replayEvents } from "../../product-tools/src/projection/replay.js";
 import { validateEvents } from "../../product-tools/src/validation/validateEvents.js";
 import { buildProjectionViewModel } from "../src/server/buildProjectionViewModel.js";
+import { createFeatureWithRequirement } from "../../product-tools/tests/helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -25,7 +26,7 @@ describe("a requirement moved to another feature", () => {
     tempDirs.push(root);
     const common = { eventsRoot: path.join(root, "product-events"), modelRoot: path.join(root, "product-model") };
     const feature = (name: string, minute: number) =>
-      createFeature({
+      createFeatureWithRequirement({
         ...common,
         capabilityId: "CAP-001",
         name,

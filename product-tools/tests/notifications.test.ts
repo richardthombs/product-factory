@@ -110,8 +110,6 @@ describe("event notifications", () => {
       capabilityId: capability.capabilityId,
       name: "Export to Markdown",
       description: "Exports requirements as Markdown.",
-      requirementDescription: "The system shall export requirements as Markdown.",
-      acceptanceCriterionTexts: ["Given requirements, when exported, then Markdown is returned.", "Given Markdown, when opened, then headings show."],
       occurredAt: "2026-06-01T11:00:00.000Z",
     });
 
@@ -120,9 +118,8 @@ describe("event notifications", () => {
     expect(raw.lines).toHaveLength(2);
     expect(raw.lines.map((line) => JSON.parse(line))).toEqual([
       { schema_version: 1, type: "events_appended", repository_root: root, event_ids: [capability.eventId] },
-      { schema_version: 1, type: "events_appended", repository_root: root, event_ids: feature.eventIds },
+      { schema_version: 1, type: "events_appended", repository_root: root, event_ids: [feature.eventId] },
     ]);
-    expect(feature.eventIds).toHaveLength(4);
     expect(filesExistedOnArrival).toEqual([true, true]);
   });
 

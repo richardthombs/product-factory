@@ -13,6 +13,7 @@ import { runFetchTestResults } from "../../product-tools/src/commands/fetchTestR
 import type { ProjectionViewModel } from "../src/contract/projectionViewModel.js";
 import { ProductModelView } from "../src/renderer/index.js";
 import { loadProjection } from "../src/server/reviewServer.js";
+import { createFeatureWithRequirement } from "../../product-tools/tests/helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -29,7 +30,7 @@ async function repository(testCount = 1, config?: unknown) {
   const common = { eventsRoot, modelRoot: path.join(root, "product-model") };
   await createProduct({ ...common, name: "Example", description: "Example product.", occurredAt: "2026-06-01T09:00:00.000Z" });
   await createCapability({ ...common, name: "Export", description: "Export documents.", occurredAt: "2026-06-01T09:01:00.000Z" });
-  await createFeature({
+  await createFeatureWithRequirement({
     ...common,
     capabilityId: "CAP-001",
     name: "Export to Markdown",

@@ -3,7 +3,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import YAML from "yaml";
 import { replayEvents } from "../projection/replay.js";
-import { buildConcurrencyMetadata, currentEntityPrecondition, revisionPrecondition } from "./concurrency.js";
+import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { DEFAULT_MODEL_ROOT, projectModel } from "../projection/projectModel.js";
 import { notifyEventsAppended } from "../notifications/publish.js";
 import { nextEntityId, nextEventId } from "../util/ids.js";
@@ -17,7 +17,6 @@ import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
 export type CreateRequirementOptions = {
   featureId: string;
   description: string;
-  acceptanceCriterionTexts: string[];
   actorId?: string;
   actorType?: "agent" | "human" | "system";
   changeProposalId?: string;
@@ -29,10 +28,11 @@ export type CreateRequirementOptions = {
 
 export type CreateRequirementResult = {
   requirementId: string;
-  acceptanceCriterionIds: string[];
-  eventIds: string[];
-  files: string[];
+  eventId: string;
+  file: string;
 };
+
+/** Adds a requirement, with no acceptance criteria, to an existing feature. */
 
 export async function createRequirement(options: CreateRequirementOptions): Promise<CreateRequirementResult> {
   const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
@@ -52,10 +52,6 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
     throw new Error(`Feature '${options.featureId}' does not exist`);
   }
 
-  if (options.acceptanceCriterionTexts.length === 0) {
-    throw new Error("At least one acceptance criterion text is required");
-  }
-
   const requirementId = nextEntityId(
     "REQ",
     validation.events
@@ -63,30 +59,15 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
       .map(({ event }) => event.payload.requirement_id),
   );
 
-  const existingAcceptanceCriterionIds = validation.events
-    .filter((loaded): loaded is LoadedEvent & { event: Extract<ProductEvent, { type: "AcceptanceCriterionAdded" }> } => loaded.event.type === "AcceptanceCriterionAdded")
-    .map(({ event }) => event.payload.acceptance_criterion_id);
-
-  const acceptanceCriterionIds: string[] = [];
-  let reservedAcceptanceIds = [...existingAcceptanceCriterionIds];
-  for (let index = 0; index < options.acceptanceCriterionTexts.length; index += 1) {
-    const nextId = nextEntityId("AC", reservedAcceptanceIds);
-    acceptanceCriterionIds.push(nextId);
-    reservedAcceptanceIds = [...reservedAcceptanceIds, nextId];
-  }
-
-  // Every event from this command shares one timestamp; sequential ids give their order.
   const occurredAt = allocateOccurredAt(validation.events, options.occurredAt);
   const source = buildSource(options.changeProposalId, options.conversationId);
-  const reservedEventIds: string[] = [];
   const requirementAddedMetadata = buildConcurrencyMetadata([
     currentEntityPrecondition(state, "feature", feature.id),
   ]);
 
-  const events: ProductEvent[] = [
-    {
+  const event: ProductEvent = {
       format_version: EVENT_FORMAT_VERSION,
-      id: reserveEventId(validation.events, occurredAt, reservedEventIds),
+      id: nextEventId(validation.events, occurredAt),
       type: "RequirementAdded",
       occurred_at: occurredAt,
       actor: { type: actorType, id: actorId },
@@ -97,60 +78,27 @@ export async function createRequirement(options: CreateRequirementOptions): Prom
         feature_id: feature.id,
         description: options.description,
       },
-    },
-    ...acceptanceCriterionIds.map((acceptanceCriterionId, index) => {
-      const metadata = buildConcurrencyMetadata([
-        revisionPrecondition("requirement", requirementId, index + 1),
-      ]);
+  };
 
-      return {
-        format_version: EVENT_FORMAT_VERSION,
-        id: reserveEventId(validation.events, occurredAt, reservedEventIds),
-        type: "AcceptanceCriterionAdded" as const,
-        occurred_at: occurredAt,
-        actor: { type: actorType, id: actorId },
-        ...(source ? { source } : {}),
-        ...(metadata ? { metadata } : {}),
-        payload: {
-          acceptance_criterion_id: acceptanceCriterionId,
-          requirement_id: requirementId,
-          text: options.acceptanceCriterionTexts[index],
-        },
-      };
-    }),
-  ];
-
-  const files = buildEventFilePaths(eventsRoot, events);
-  const writtenFiles: string[] = [];
+  const file = buildEventFilePath(eventsRoot, event);
+  let written = false;
 
   try {
-    for (let index = 0; index < events.length; index += 1) {
-      const filePath = files[index];
-      await mkdir(path.dirname(filePath), { recursive: true });
-      await writeFile(filePath, YAML.stringify(events[index]), { encoding: "utf8", flag: "wx" });
-      writtenFiles.push(filePath);
-    }
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, YAML.stringify(event), { encoding: "utf8", flag: "wx" });
+    written = true;
 
     await projectModel(eventsRoot, modelRoot);
-    await notifyEventsAppended(eventsRoot, events.map((event) => event.id));
+    await notifyEventsAppended(eventsRoot, [event.id]);
 
-    return {
-      requirementId,
-      acceptanceCriterionIds,
-      eventIds: events.map((event) => event.id),
-      files,
-    };
+    return { requirementId, eventId: event.id, file };
   } catch (error) {
-    await Promise.all(writtenFiles.map((filePath) => rm(filePath, { force: true })));
-    await projectModel(eventsRoot, modelRoot).catch(() => undefined);
+    if (written) {
+      await rm(file, { force: true });
+      await projectModel(eventsRoot, modelRoot).catch(() => undefined);
+    }
     throw error;
   }
-}
-
-function reserveEventId(existingEvents: LoadedEvent[], occurredAt: string, reservedEventIds: string[]): string {
-  const nextId = nextEventId(existingEvents, occurredAt, reservedEventIds);
-  reservedEventIds.push(nextId);
-  return nextId;
 }
 
 function buildSource(changeProposalId?: string, conversationId?: string) {
@@ -162,10 +110,8 @@ function buildSource(changeProposalId?: string, conversationId?: string) {
   return Object.keys(source).length > 0 ? source : undefined;
 }
 
-function buildEventFilePaths(eventsRoot: string, events: ProductEvent[]): string[] {
-  return events.map((event) => {
-    const date = event.occurred_at.slice(0, 10).split("-");
-    const typeSlug = slugify(event.type.replace(/([a-z0-9])([A-Z])/g, "$1-$2"));
-    return path.join(eventsRoot, date[0], date[1], date[2], `${event.id}-${typeSlug}.yaml`);
-  });
+function buildEventFilePath(eventsRoot: string, event: ProductEvent): string {
+  const date = event.occurred_at.slice(0, 10).split("-");
+  const typeSlug = slugify(event.type.replace(/([a-z0-9])([A-Z])/g, "$1-$2"));
+  return path.join(eventsRoot, date[0], date[1], date[2], `${event.id}-${typeSlug}.yaml`);
 }

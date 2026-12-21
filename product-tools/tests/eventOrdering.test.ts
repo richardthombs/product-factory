@@ -18,6 +18,7 @@ import type { ProductEvent } from "../src/schemas/events.js";
 import { listFilesRecursive } from "../src/util/fs.js";
 import type { LoadedEvent } from "../src/validation/types.js";
 import { compareLoadedEvents, validateEvents } from "../src/validation/validateEvents.js";
+import { createFeatureWithRequirement, createRequirementWithCriteria } from "./helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -76,40 +77,6 @@ function loaded(id: string, occurredAt: string): LoadedEvent {
 }
 
 describe("event ordering", () => {
-  it("gives every event from one command a single timestamp and replays them in sequence order [TEST-062]", async () => {
-    const store = await newStore("ordering-single-timestamp-");
-    const { eventsRoot, modelRoot } = store;
-    await seedCapability(store);
-
-    const feature = await createFeature({
-      capabilityId: "CAP-001",
-      name: "F",
-      description: "Feature.",
-      requirementDescription: "R1",
-      acceptanceCriterionTexts: ["A1", "A2", "A3"],
-      eventsRoot,
-      modelRoot,
-    });
-    const requirement = await createRequirement({
-      featureId: feature.featureId,
-      description: "R2",
-      acceptanceCriterionTexts: ["A4", "A5"],
-      eventsRoot,
-      modelRoot,
-    });
-
-    const events = await eventsById(eventsRoot);
-    const order = await replayOrder(eventsRoot);
-    for (const eventIds of [feature.eventIds, requirement.eventIds]) {
-      expect(eventIds.length).toBeGreaterThan(1);
-      const timestamps = new Set(eventIds.map((id) => events.get(id)!.occurred_at));
-      expect(timestamps.size, eventIds.join(", ")).toBe(1);
-      expect([...timestamps][0]).toMatch(/Z$/);
-      // Replayed in the order the command wrote them.
-      expect(order.filter((id) => eventIds.includes(id))).toEqual(eventIds);
-    }
-  });
-
   it("never dates a new event before the latest event in the store [TEST-063]", async () => {
     const store = await newStore("ordering-future-latest-");
     const { eventsRoot, modelRoot } = store;
@@ -117,22 +84,14 @@ describe("event ordering", () => {
     await seedCapability(store, future);
 
     const status = await setCapabilityStatus({ capabilityId: "CAP-001", status: "shaping", eventsRoot, modelRoot });
-    const feature = await createFeature({
-      capabilityId: "CAP-001",
-      name: "F",
-      description: "Feature.",
-      requirementDescription: "R1",
-      acceptanceCriterionTexts: ["A1"],
-      eventsRoot,
-      modelRoot,
-    });
+    const feature = await createFeature({ capabilityId: "CAP-001", name: "F", description: "Feature.", eventsRoot, modelRoot });
 
     const events = await eventsById(eventsRoot);
-    for (const id of [status.eventId, ...feature.eventIds]) {
+    for (const id of [status.eventId, feature.eventId]) {
       expect(Date.parse(events.get(id)!.occurred_at), id).toBeGreaterThanOrEqual(Date.parse(future));
     }
     const order = await replayOrder(eventsRoot);
-    expect(order.slice(-4)).toEqual([status.eventId, ...feature.eventIds]);
+    expect(order.slice(-2)).toEqual([status.eventId, feature.eventId]);
   });
 
   it("allows an immediate change to entities that a command has just created or linked [TEST-064]", async () => {
@@ -141,7 +100,7 @@ describe("event ordering", () => {
     await seedCapability(store);
 
     // Previously the follow-up change was dated before the events it depended on and failed validation.
-    await createFeature({
+    await createFeatureWithRequirement({
       capabilityId: "CAP-001",
       name: "F",
       description: "Feature.",
@@ -152,7 +111,7 @@ describe("event ordering", () => {
     });
     await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-003", text: "A3 refined", eventsRoot, modelRoot });
 
-    const requirement = await createRequirement({
+    const requirement = await createRequirementWithCriteria({
       featureId: "FEAT-001",
       description: "R2",
       acceptanceCriterionTexts: ["A4", "A5"],
@@ -178,19 +137,11 @@ describe("event ordering", () => {
     await seedCapability(store);
 
     const occurredAt = "2026-06-01T10:00:00.000Z";
-    const feature = await createFeature({
-      capabilityId: "CAP-001",
-      name: "F",
-      description: "Feature.",
-      requirementDescription: "R1",
-      acceptanceCriterionTexts: ["A1", "A2"],
-      occurredAt,
-      eventsRoot,
-      modelRoot,
-    });
+    const feature = await createFeature({ capabilityId: "CAP-001", name: "F", description: "Feature.", occurredAt, eventsRoot, modelRoot });
+    const requirement = await createRequirement({ featureId: feature.featureId, description: "R1", occurredAt, eventsRoot, modelRoot });
 
     const events = await eventsById(eventsRoot);
-    expect(feature.eventIds.map((id) => events.get(id)!.occurred_at)).toEqual(feature.eventIds.map(() => occurredAt));
+    expect([feature.eventId, requirement.eventId].map((id) => events.get(id)!.occurred_at)).toEqual([occurredAt, occurredAt]);
   });
 
   it("orders sequence numbers numerically when timestamps are equal [TEST-066]", async () => {
@@ -268,7 +219,7 @@ describe("event ordering", () => {
     ).rejects.toThrow(/UTC timestamp ending in Z/);
 
     await seedCapability(store);
-    await createFeature({
+    await createFeatureWithRequirement({
       capabilityId: "CAP-001",
       name: "F",
       description: "Feature.",
@@ -282,8 +233,8 @@ describe("event ordering", () => {
 
     const attempts: Array<[string, () => Promise<unknown>]> = [
       ["create-capability", () => createCapability({ name: "C2", description: "C2", occurredAt: invalid, eventsRoot, modelRoot })],
-      ["create-feature", () => createFeature({ capabilityId: "CAP-001", name: "F2", description: "F2", requirementDescription: "R", acceptanceCriterionTexts: ["A"], occurredAt: invalid, eventsRoot, modelRoot })],
-      ["create-requirement", () => createRequirement({ featureId: "FEAT-001", description: "R", acceptanceCriterionTexts: ["A"], occurredAt: invalid, eventsRoot, modelRoot })],
+      ["create-feature", () => createFeature({ capabilityId: "CAP-001", name: "F2", description: "F2", occurredAt: invalid, eventsRoot, modelRoot })],
+      ["create-requirement", () => createRequirement({ featureId: "FEAT-001", description: "R", occurredAt: invalid, eventsRoot, modelRoot })],
       ["create-test", () => createTest({ acceptanceCriterionId: "AC-001", description: "Scenario", occurredAt: invalid, eventsRoot, modelRoot })],
       ["change-acceptance-criterion", () => changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 refined", occurredAt: invalid, eventsRoot, modelRoot })],
       ["set-feature-status", () => setFeatureStatus({ featureId: "FEAT-001", status: "defining", occurredAt: invalid, eventsRoot, modelRoot })],

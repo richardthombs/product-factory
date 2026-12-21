@@ -122,13 +122,13 @@ describe("folder configuration and the repository root", () => {
       git(root, "commit", "--quiet", "-m", "product");
       git(root, "checkout", "--quiet", "-b", "feature");
 
-      expectSuccess(
-        await runTool(
-          "create-feature",
-          ["--capability", "CAP-001", "--name", "Schedule", "--description", "Schedules things.", "--requirement-description", "The system shall schedule.", "--acceptance-criterion-text", "Given a plan, when scheduled, then it has a date."],
-          root,
-        ),
-      );
+      const feature = await runTool("create-feature", ["--capability", "CAP-001", "--name", "Schedule", "--description", "Schedules things."], root);
+      expectSuccess(feature);
+      const featureId = /- feature: (FEAT-\d+)/.exec(feature.stdout)![1];
+      const requirement = await runTool("create-requirement", ["--feature", featureId, "--description", "The system shall schedule."], root);
+      expectSuccess(requirement);
+      const requirementId = /- requirement: (REQ-\d+)/.exec(requirement.stdout)![1];
+      expectSuccess(await runTool("create-acceptance-criterion", ["--requirement", requirementId, "--text", "Given a plan, when scheduled, then it has a date."], root));
       expectSuccess(await runTool("branch-delta", ["--base", "main"], root));
       await writeReporterProject(root, PASSING_TEST);
       expect((await runReporterProject(root)).status).toBe(0);

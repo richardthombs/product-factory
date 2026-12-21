@@ -14,6 +14,7 @@ import { replayEvents } from "../../product-tools/src/projection/replay.js";
 import { validateEvents } from "../../product-tools/src/validation/validateEvents.js";
 import { ProductModelView } from "../src/renderer/index.js";
 import { buildProjectionViewModel } from "../src/server/buildProjectionViewModel.js";
+import { createFeatureWithRequirement, createRequirementWithCriteria } from "../../product-tools/tests/helpers/specify.js";
 
 const tempDirs: string[] = [];
 
@@ -28,8 +29,8 @@ it("still shows a deprecated requirement, acceptance criterion and test scenario
   const common = { eventsRoot: path.join(root, "product-events"), modelRoot: path.join(root, "product-model") };
   await createProduct({ name: "P", description: "Product.", ...common });
   await createCapability({ name: "C", description: "Capability.", ...common });
-  await createFeature({ capabilityId: "CAP-001", name: "F", description: "Feature.", requirementDescription: "R1.", acceptanceCriterionTexts: ["A1", "A2"], ...common });
-  await createRequirement({ featureId: "FEAT-001", description: "R2.", acceptanceCriterionTexts: ["A3"], ...common });
+  await createFeatureWithRequirement({ capabilityId: "CAP-001", name: "F", description: "Feature.", requirementDescription: "R1.", acceptanceCriterionTexts: ["A1", "A2"], ...common });
+  await createRequirementWithCriteria({ featureId: "FEAT-001", description: "R2.", acceptanceCriterionTexts: ["A3"], ...common });
   await createTest({ acceptanceCriterionId: "AC-001", description: "S1", ...common });
   await deprecateRequirement({ requirementId: "REQ-002", reason: "Requirement reason.", ...common });
   await deprecateAcceptanceCriterion({ acceptanceCriterionId: "AC-002", reason: "Criterion reason.", ...common });

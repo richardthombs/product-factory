@@ -4,8 +4,9 @@
 acceptance_criterion_ids:
   - AC-010
   - AC-011
-description: The system shall create a requirement under an existing feature and attach one or more acceptance criteria to it.
+  - AC-315
+description: The system shall create a requirement under an existing feature, with no acceptance criteria; acceptance criteria are added afterwards with create-acceptance-criterion.
 feature_id: FEAT-008
 id: REQ-008
-last_event_id: EVT-20260531-0039
-revision: 3
+last_event_id: EVT-20261221-0053
+revision: 5

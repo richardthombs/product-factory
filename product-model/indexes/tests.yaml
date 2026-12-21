@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 349
+test_count: 351
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -310,6 +310,8 @@ tests:
     id: TEST-061
     test_name: reveals a selected entity hidden in a collapsed part of the navigation tree
   - acceptance_criterion_id: AC-060
+    deprecated: true
+    deprecated_reason: No command writes more than one event since create-feature and create-requirement stopped creating child entities.
     description: Gives every event from one command a single timestamp and replays them in sequence order.
     file_path: product-tools/tests/eventOrdering.test.ts
     id: TEST-062
@@ -1193,3 +1195,9 @@ tests:
   - acceptance_criterion_id: AC-313
     description: After a release whose workflow failed, change the packaged code on main and run the release command again for the same version; the fixture is rewritten and committed and the tag moves to the new commit locally and on the remote; with the stand-in registry reporting the version as published, the command refuses and moves nothing.
     id: TEST-349
+  - acceptance_criterion_id: AC-314
+    description: Run create-feature on a temporary store with only a capability, a name and a description; exactly one FeatureAdded event is written, and the projected feature sits under the capability with no requirements and a test status of No tests.
+    id: TEST-350
+  - acceptance_criterion_id: AC-315
+    description: Run create-requirement on a temporary store with only a feature and a description; exactly one RequirementAdded event is written, and the projected requirement sits under the feature with no acceptance criteria.
+    id: TEST-351

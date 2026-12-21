@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 5
 - Features: 41
 - Requirements: 112
-- Acceptance Criteria: 313
-- Tests: 349
-- Projected from events: 1219
-- Last event: EVT-20261221-0041 @ 2026-12-21T13:02:01.177Z
+- Acceptance Criteria: 315
+- Tests: 351
+- Projected from events: 1236
+- Last event: EVT-20261221-0058 @ 2026-12-21T16:17:06.850Z
 
 # Capabilities
 
@@ -46,31 +46,33 @@ Requirements:
   - Acceptance criteria:
     - **AC-002**: Given an existing product model, when the create-capability command is run, then a CapabilityAdded event is written and the product model is rebuilt. `TEST-002`.
 
-### FEAT-003 — Create feature with requirements and acceptance criteria (implemented)
+### FEAT-003 — Create feature (implemented)
 
-Adds a feature, requirement, and one or more acceptance criteria under an existing capability.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+Adds a feature under an existing capability.
+Status reason: create-feature adds a feature with no requirements, writing one FeatureAdded event (AC-314).
 
 
 Requirements:
 
-- **REQ-003**: The system shall create a feature, a linked requirement, and one or more linked acceptance criteria for an existing capability.
+- **REQ-003**: The system shall create a feature under an existing capability, with no requirements; requirements are added afterwards with create-requirement.
   - Acceptance criteria:
-    - **AC-003**: Given an existing capability, when the create-feature command is run with one acceptance criterion, then the system writes FeatureAdded, RequirementAdded, and AcceptanceCriterionAdded events and rebuilds the model. `TEST-003`.
-    - **AC-004**: Given an existing capability, when the create-feature command is run with multiple acceptance criterion texts, then the system creates one acceptance criterion event for each text. `TEST-004`.
+    - **AC-003** *(deprecated: create-feature and create-requirement no longer create child entities.)*: Given an existing capability, when the create-feature command is run with one acceptance criterion, then the system writes FeatureAdded, RequirementAdded, and AcceptanceCriterionAdded events and rebuilds the model. `TEST-003`.
+    - **AC-004** *(deprecated: create-feature and create-requirement no longer create child entities.)*: Given an existing capability, when the create-feature command is run with multiple acceptance criterion texts, then the system creates one acceptance criterion event for each text. `TEST-004`.
+    - **AC-314**: Given an existing capability, when create-feature is run with a name and a description, then the system writes one FeatureAdded event, and the rebuilt model shows the feature under the capability with no requirements. `TEST-350`.
 
 ### FEAT-008 — Create requirement (implemented)
 
-Adds a requirement and one or more acceptance criteria to an existing feature.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+Adds a requirement to an existing feature.
+Status reason: create-requirement adds a requirement with no acceptance criteria, writing one RequirementAdded event (AC-315).
 
 
 Requirements:
 
-- **REQ-008**: The system shall create a requirement under an existing feature and attach one or more acceptance criteria to it.
+- **REQ-008**: The system shall create a requirement under an existing feature, with no acceptance criteria; acceptance criteria are added afterwards with create-acceptance-criterion.
   - Acceptance criteria:
-    - **AC-010**: Given an existing feature, when the create-requirement helper is run, then the system writes a RequirementAdded event and one AcceptanceCriterionAdded event per acceptance criterion and rebuilds the model. `TEST-010`.
-    - **AC-011**: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria. `TEST-011`.
+    - **AC-010** *(deprecated: create-feature and create-requirement no longer create child entities.)*: Given an existing feature, when the create-requirement helper is run, then the system writes a RequirementAdded event and one AcceptanceCriterionAdded event per acceptance criterion and rebuilds the model. `TEST-010`.
+    - **AC-011** *(deprecated: create-feature and create-requirement no longer create child entities.)*: Given an existing feature, when the create-requirement helper is run with multiple acceptance criteria, then the new requirement is projected under the feature with all created acceptance criteria. `TEST-011`.
+    - **AC-315**: Given an existing feature, when create-requirement is run with a description, then the system writes one RequirementAdded event, and the rebuilt model shows the requirement under the feature with no acceptance criteria. `TEST-351`.
 
 ### FEAT-009 — Change existing requirements and acceptance criteria (implemented)
 
@@ -358,7 +360,7 @@ Requirements:
 
 - **REQ-031**: The system shall timestamp events written by product-tools commands so that they are never ordered before existing history.
   - Acceptance criteria:
-    - **AC-060**: Given a command that writes several events, when it runs without an explicit occurred-at value, then all of its events share one UTC timestamp and replay in the order of their sequence numbers. `TEST-062`.
+    - **AC-060**: Given a command that writes several events, when it runs without an explicit occurred-at value, then all of its events share one UTC timestamp and replay in the order of their sequence numbers. `TEST-062` *(deprecated: No command writes more than one event since create-feature and create-requirement stopped creating child entities.)*.
     - **AC-061**: Given the latest event in the store is dated later than the current time, when a command writes an event without an explicit occurred-at value, then the new event is dated no earlier than that latest event. `TEST-063`.
     - **AC-062**: Given events just written by create-feature, create-requirement or create-test, when another command immediately changes an entity those events created or linked to, then the change succeeds. `TEST-064`.
     - **AC-063**: Given an explicit UTC occurred-at value, when a command writes events, then every event it writes uses that timestamp unchanged. `TEST-065`.

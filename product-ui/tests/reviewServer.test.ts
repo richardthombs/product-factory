@@ -9,6 +9,7 @@ import { createProduct } from "../../product-tools/src/commands/createProduct.js
 import { setFeatureStatus } from "../../product-tools/src/commands/setFeatureStatus.js";
 import type { ProjectionResponse, ProjectionViewModel } from "../src/contract/projectionViewModel.js";
 import { PROJECTION_API_PATH, startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
+import { createFeatureWithRequirement } from "../../product-tools/tests/helpers/specify.js";
 
 const tempDirs: string[] = [];
 const servers: ReviewServer[] = [];
@@ -27,7 +28,7 @@ async function seedEventStore(): Promise<{ eventsRoot: string; modelRoot: string
 
   await createProduct({ ...common, name: "Example", description: "Example product.", occurredAt: "2026-06-01T09:00:00.000Z" });
   await createCapability({ ...common, name: "Export", description: "Export documents.", occurredAt: "2026-06-01T10:00:00.000Z" });
-  await createFeature({
+  await createFeatureWithRequirement({
     ...common,
     capabilityId: "CAP-001",
     name: "Export to Markdown",
