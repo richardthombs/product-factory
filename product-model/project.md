@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 45
 - Requirements: 122
 - Acceptance Criteria: 349
-- Tests: 380
-- Projected from events: 1328
-- Last event: EVT-20261221-0150 @ 2026-12-21T20:04:53.539Z
+- Tests: 386
+- Projected from events: 1335
+- Last event: EVT-20261221-0157 @ 2026-12-21T20:32:11.498Z
 
 # Capabilities
 
@@ -1062,28 +1062,28 @@ Requirements:
     - **AC-326**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs. `TEST-363`.
     - **AC-327**: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event. `TEST-364`.
 
-### FEAT-043 — Change the product model through MCP (defining)
+### FEAT-043 — Change the product model through MCP (in_delivery)
 
 Offers one MCP tool for each command that creates, changes, moves or deprecates an entity or sets a status, with the same effect as the command.
-Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+Status reason: Being built in part 4 of docs/cap006_implementation_plan.md.
 
 
 Requirements:
 
 - **REQ-116**: The system shall offer one MCP tool for each create-*, change-*, move-*, deprecate-* and set-*-status command, named as the command with underscores in place of hyphens, taking the command's options as arguments, and writing the same events, with the same checks and refusals, and rebuilding product-model/, as the command does.
   - Acceptance criteria:
-    - **AC-328**: Given a running review server, when a client lists the tools, then there is one tool for each of these commands, named as the command with underscores, whose arguments are the command's options other than --events-root, --model-root and --actor-type.
-    - **AC-329**: Given two identical event stores, when a tool is called on one and the matching command is run on the other with the same arguments, then each writes the same event apart from its timestamp, each rebuilds product-model/ the same way, and the tool's result gives the new event id and any new entity id.
-    - **AC-330**: Given a call that the matching command would refuse, such as one naming a missing or deprecated entity, when the tool is called, then it returns an error with the command's message and writes no event.
-    - **AC-331**: Given a review page open on the same server, when a tool writes an event, then the page shows the change without being reloaded.
+    - **AC-328**: Given a running review server, when a client lists the tools, then there is one tool for each of these commands, named as the command with underscores, whose arguments are the command's options other than --events-root, --model-root and --actor-type. `TEST-381`.
+    - **AC-329**: Given two identical event stores, when a tool is called on one and the matching command is run on the other with the same arguments, then each writes the same event apart from its timestamp, each rebuilds product-model/ the same way, and the tool's result gives the new event id and any new entity id. `TEST-382`.
+    - **AC-330**: Given a call that the matching command would refuse, such as one naming a missing or deprecated entity, when the tool is called, then it returns an error with the command's message and writes no event. `TEST-383`.
+    - **AC-331**: Given a review page open on the same server, when a tool writes an event, then the page shows the change without being reloaded. `TEST-384`.
 
 - **REQ-117**: The system shall record every change made through MCP with the actor type agent and, as the actor id, the tool's actor_id argument when given, or otherwise the matching command's default actor id.
   - Acceptance criteria:
-    - **AC-332**: Given a tool called with an actor_id, when it writes an event, then the event's actor has type agent and that id; and given a tool called without one, then the event's actor id is the matching command's default.
+    - **AC-332**: Given a tool called with an actor_id, when it writes an event, then the event's actor has type agent and that id; and given a tool called without one, then the event's actor id is the matching command's default. `TEST-385`.
 
 - **REQ-118**: The system shall apply changes made through MCP one at a time, so that changes requested at the same moment never receive the same id.
   - Acceptance criteria:
-    - **AC-333**: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.
+    - **AC-333**: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid. `TEST-386`.
 
 ### FEAT-044 — Look up the product model through MCP (implemented)
 

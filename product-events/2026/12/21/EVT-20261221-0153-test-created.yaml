@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0153
+type: TestCreated
+occurred_at: 2026-12-21T20:31:55.266Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-329
+        expected_revision: 1
+payload:
+  test_id: TEST-382
+  acceptance_criterion_id: AC-329
+  description: On two identical event stores, call change tools on one and run the
+    matching commands with the same arguments on the other; the same events are
+    written, product-model/ is rebuilt the same way, and each tool's result
+    gives the new event id and any new entity id.

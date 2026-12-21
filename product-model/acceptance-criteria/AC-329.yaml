@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-329
-last_event_id: EVT-20261221-0089
+last_event_id: EVT-20261221-0153
 requirement_id: REQ-116
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-382
 text: Given two identical event stores, when a tool is called on one and the matching command is run on the other with the same arguments, then each writes the same event apart from its timestamp, each rebuilds product-model/ the same way, and the tool's result gives the new event id and any new entity id.

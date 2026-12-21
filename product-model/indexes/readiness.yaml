@@ -191,8 +191,8 @@ features:
     status_reason: The review server serves a stateless MCP server at /mcp, refusing other hosts and origins, and offering change tools only on loopback (part 2 of docs/cap006_implementation_plan.md).
   - capability_id: CAP-006
     feature_id: FEAT-043
-    status: defining
-    status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+    status: in_delivery
+    status_reason: Being built in part 4 of docs/cap006_implementation_plan.md.
   - capability_id: CAP-006
     feature_id: FEAT-044
     status: implemented

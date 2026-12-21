@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0152
+type: TestCreated
+occurred_at: 2026-12-21T20:31:51.293Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-328
+        expected_revision: 1
+payload:
+  test_id: TEST-381
+  acceptance_criterion_id: AC-328
+  description: List the tools and check that there is one for each create, change,
+    move, deprecate and set-status command, named as the command with
+    underscores, whose arguments are the command's options other than
+    --events-root, --model-root and --actor-type, required where the option is.

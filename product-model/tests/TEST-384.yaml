@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-331
+description: With a review page's live stream open, call a change tool; the stream delivers a projection that includes the change, without the page reloading.
+id: TEST-384
+last_event_id: EVT-20261221-0155
+revision: 1

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 380
+test_count: 386
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1288,3 +1288,21 @@ tests:
   - acceptance_criterion_id: AC-349
     description: Search with a limit smaller than the number of matches; it returns that many and says that more were left out.
     id: TEST-380
+  - acceptance_criterion_id: AC-328
+    description: List the tools and check that there is one for each create, change, move, deprecate and set-status command, named as the command with underscores, whose arguments are the command's options other than --events-root, --model-root and --actor-type, required where the option is.
+    id: TEST-381
+  - acceptance_criterion_id: AC-329
+    description: On two identical event stores, call change tools on one and run the matching commands with the same arguments on the other; the same events are written, product-model/ is rebuilt the same way, and each tool's result gives the new event id and any new entity id.
+    id: TEST-382
+  - acceptance_criterion_id: AC-330
+    description: Call change tools with arguments the matching commands refuse, such as a missing parent or a deprecated entity; each returns an error with the command's message and writes no event.
+    id: TEST-383
+  - acceptance_criterion_id: AC-331
+    description: With a review page's live stream open, call a change tool; the stream delivers a projection that includes the change, without the page reloading.
+    id: TEST-384
+  - acceptance_criterion_id: AC-332
+    description: Call a change tool with an actor_id and another without one; the first event's actor is that id with type agent, and the second's is the matching command's default actor id.
+    id: TEST-385
+  - acceptance_criterion_id: AC-333
+    description: Call several tools that create entities at the same moment; when all have finished, each wrote one event, every new id is different, and the event stream is valid.
+    id: TEST-386

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-333
+description: Call several tools that create entities at the same moment; when all have finished, each wrote one event, every new id is different, and the event stream is valid.
+id: TEST-386
+last_event_id: EVT-20261221-0157
+revision: 1

@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261221-0151
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T20:31:46.880Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-043
+        expected_revision: 5
+payload:
+  feature_id: FEAT-043
+  status: in_delivery
+  reason: Being built in part 4 of docs/cap006_implementation_plan.md.

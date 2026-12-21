@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-330
+description: Call change tools with arguments the matching commands refuse, such as a missing parent or a deprecated entity; each returns an error with the command's message and writes no event.
+id: TEST-383
+last_event_id: EVT-20261221-0154
+revision: 1

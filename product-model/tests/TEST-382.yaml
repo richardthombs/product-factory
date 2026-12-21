@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-329
+description: On two identical event stores, call change tools on one and run the matching commands with the same arguments on the other; the same events are written, product-model/ is rebuilt the same way, and each tool's result gives the new event id and any new entity id.
+id: TEST-382
+last_event_id: EVT-20261221-0153
+revision: 1

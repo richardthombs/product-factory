@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-330
-last_event_id: EVT-20261221-0090
+last_event_id: EVT-20261221-0154
 requirement_id: REQ-116
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-383
 text: Given a call that the matching command would refuse, such as one naming a missing or deprecated entity, when the tool is called, then it returns an error with the command's message and writes no event.

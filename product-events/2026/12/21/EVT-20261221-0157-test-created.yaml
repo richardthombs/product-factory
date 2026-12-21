@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0157
+type: TestCreated
+occurred_at: 2026-12-21T20:32:11.498Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-333
+        expected_revision: 1
+payload:
+  test_id: TEST-386
+  acceptance_criterion_id: AC-333
+  description: Call several tools that create entities at the same moment; when
+    all have finished, each wrote one event, every new id is different, and the
+    event stream is valid.

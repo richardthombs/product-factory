@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-331
-last_event_id: EVT-20261221-0091
+last_event_id: EVT-20261221-0155
 requirement_id: REQ-116
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-384
 text: Given a review page open on the same server, when a tool writes an event, then the page shows the change without being reloaded.
