@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-322
+last_event_id: EVT-20261221-0078
+requirement_id: REQ-114
+revision: 1
+tests: []
+text: Given review-ui is started, when it reports where it is listening, then its output also gives the MCP address, which is the UI's address followed by mcp.

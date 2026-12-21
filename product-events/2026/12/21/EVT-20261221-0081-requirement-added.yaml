@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0081
+type: RequirementAdded
+occurred_at: 2026-12-21T17:55:14.366Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-042
+        expected_revision: 2
+payload:
+  requirement_id: REQ-115
+  feature_id: FEAT-042
+  description: The system shall refuse any MCP request whose Host header, or
+    Origin header when present, names anything other than a loopback address or
+    the address the review server listens on, and shall offer no tools that
+    change the product model unless the review server listens only on a loopback
+    address.

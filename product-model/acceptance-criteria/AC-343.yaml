@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-343
+last_event_id: EVT-20261221-0110
+requirement_id: REQ-121
+revision: 1
+tests: []
+text: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds.

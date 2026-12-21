@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-324
+last_event_id: EVT-20261221-0080
+requirement_id: REQ-114
+revision: 1
+tests: []
+text: Given a running review server, when a GET request is made to /mcp, then it is refused with status 405.

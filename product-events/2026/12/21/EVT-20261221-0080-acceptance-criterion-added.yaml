@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0080
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:55:10.336Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-114
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-324
+  requirement_id: REQ-114
+  text: Given a running review server, when a GET request is made to /mcp, then it
+    is refused with status 405.

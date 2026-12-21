@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0093
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:55:57.820Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-117
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-332
+  requirement_id: REQ-117
+  text: Given a tool called with an actor_id, when it writes an event, then the
+    event's actor has type agent and that id; and given a tool called without
+    one, then the event's actor id is the matching command's default.

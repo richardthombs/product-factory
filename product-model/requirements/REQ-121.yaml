@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-341
+  - AC-342
+  - AC-343
+description: The system shall answer every query and search from a projection that the review server keeps in memory, brought up to date before each answer by re-reading only the event files and test result files that changed since it was last built.
+feature_id: FEAT-044
+id: REQ-121
+last_event_id: EVT-20261221-0110
+revision: 4

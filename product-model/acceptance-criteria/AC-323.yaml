@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-323
+last_event_id: EVT-20261221-0079
+requirement_id: REQ-114
+revision: 1
+tests: []
+text: Given a running review server, when an MCP client initialises and lists the tools at /mcp, then the server answers both without giving a session id.

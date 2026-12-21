@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-344
+last_event_id: EVT-20261221-0114
+requirement_id: REQ-122
+revision: 1
+tests: []
+text: Given text containing the query's words in a different order and case, when search is called, then the entity is found.

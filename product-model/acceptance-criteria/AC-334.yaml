@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-334
+last_event_id: EVT-20261221-0099
+requirement_id: REQ-119
+revision: 1
+tests: []
+text: Given an existing entity of any type, from product to test scenario, when get_entity is called with its id, then the result gives each of those details for it.

@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-325
+  - AC-326
+  - AC-327
+description: The system shall refuse any MCP request whose Host header, or Origin header when present, names anything other than a loopback address or the address the review server listens on, and shall offer no tools that change the product model unless the review server listens only on a loopback address.
+feature_id: FEAT-042
+id: REQ-115
+last_event_id: EVT-20261221-0084
+revision: 4

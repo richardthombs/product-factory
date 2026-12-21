@@ -1,0 +1,23 @@
+format_version: 1
+id: EVT-20261221-0113
+type: RequirementAdded
+occurred_at: 2026-12-21T17:57:11.815Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-045
+        expected_revision: 1
+payload:
+  requirement_id: REQ-122
+  feature_id: FEAT-045
+  description: The system shall offer search, which finds the entities whose name,
+    description or text contains every word of a query, in any order and
+    ignoring case, optionally only entities of given types, and returns for each
+    its id, its type, the ids of its parents and an extract showing where it
+    matched, listing entities matched by name before others, leaving out
+    deprecated entities unless asked, and returning at most a given number of
+    results.

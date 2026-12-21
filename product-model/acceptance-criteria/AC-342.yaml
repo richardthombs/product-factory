@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-342
+last_event_id: EVT-20261221-0109
+requirement_id: REQ-121
+revision: 1
+tests: []
+text: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt.

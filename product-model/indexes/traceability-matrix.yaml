@@ -1892,9 +1892,143 @@ capabilities:
             requirement_id: REQ-100
         status: implemented
         status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
+  - capability_id: CAP-006
+    capability_name: Work on the product model through MCP
+    features:
+      - feature_id: FEAT-042
+        feature_name: Serve MCP from the review server
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-322
+                tests: []
+                text: Given review-ui is started, when it reports where it is listening, then its output also gives the MCP address, which is the UI's address followed by mcp.
+              - acceptance_criterion_id: AC-323
+                tests: []
+                text: Given a running review server, when an MCP client initialises and lists the tools at /mcp, then the server answers both without giving a session id.
+              - acceptance_criterion_id: AC-324
+                tests: []
+                text: Given a running review server, when a GET request is made to /mcp, then it is refused with status 405.
+            description: The system shall serve a stateless MCP server, using Streamable HTTP, at /mcp on the same server and port as the review UI whenever review-ui runs, and shall show its address when the server starts.
+            requirement_id: REQ-114
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-325
+                tests: []
+                text: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Host header names another host, then it is refused with status 403 and no tool runs.
+              - acceptance_criterion_id: AC-326
+                tests: []
+                text: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs.
+              - acceptance_criterion_id: AC-327
+                tests: []
+                text: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event.
+            description: The system shall refuse any MCP request whose Host header, or Origin header when present, names anything other than a loopback address or the address the review server listens on, and shall offer no tools that change the product model unless the review server listens only on a loopback address.
+            requirement_id: REQ-115
+        status: defining
+        status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+      - feature_id: FEAT-043
+        feature_name: Change the product model through MCP
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-328
+                tests: []
+                text: Given a running review server, when a client lists the tools, then there is one tool for each of these commands, named as the command with underscores, whose arguments are the command's options other than --events-root, --model-root and --actor-type.
+              - acceptance_criterion_id: AC-329
+                tests: []
+                text: Given two identical event stores, when a tool is called on one and the matching command is run on the other with the same arguments, then each writes the same event apart from its timestamp, each rebuilds product-model/ the same way, and the tool's result gives the new event id and any new entity id.
+              - acceptance_criterion_id: AC-330
+                tests: []
+                text: Given a call that the matching command would refuse, such as one naming a missing or deprecated entity, when the tool is called, then it returns an error with the command's message and writes no event.
+              - acceptance_criterion_id: AC-331
+                tests: []
+                text: Given a review page open on the same server, when a tool writes an event, then the page shows the change without being reloaded.
+            description: The system shall offer one MCP tool for each create-*, change-*, move-*, deprecate-* and set-*-status command, named as the command with underscores in place of hyphens, taking the command's options as arguments, and writing the same events, with the same checks and refusals, and rebuilding product-model/, as the command does.
+            requirement_id: REQ-116
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-332
+                tests: []
+                text: Given a tool called with an actor_id, when it writes an event, then the event's actor has type agent and that id; and given a tool called without one, then the event's actor id is the matching command's default.
+            description: The system shall record every change made through MCP with the actor type agent and, as the actor id, the tool's actor_id argument when given, or otherwise the matching command's default actor id.
+            requirement_id: REQ-117
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-333
+                tests: []
+                text: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.
+            description: The system shall apply changes made through MCP one at a time, so that changes requested at the same moment never receive the same id.
+            requirement_id: REQ-118
+        status: defining
+        status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+      - feature_id: FEAT-044
+        feature_name: Look up the product model through MCP
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-334
+                tests: []
+                text: Given an existing entity of any type, from product to test scenario, when get_entity is called with its id, then the result gives each of those details for it.
+              - acceptance_criterion_id: AC-335
+                tests: []
+                text: Given an id that does not exist, when get_entity is called with it, then it returns an error saying the id does not exist.
+              - acceptance_criterion_id: AC-336
+                tests: []
+                text: Given a deprecated entity, when get_entity is called with its id, then it is returned, marked as deprecated with its reason.
+            description: The system shall offer get_entity, which returns one entity by its id with its name, description or text, the ids of its parents up to the product, its children's ids, its recorded status, its test status on each platform, whether and why it is deprecated, and its changes.
+            requirement_id: REQ-119
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-337
+                tests: []
+                text: Given a type and the id of an entity above that type, when list_entities is called, then it lists exactly the entities of that type beneath it, in id order.
+              - acceptance_criterion_id: AC-338
+                tests: []
+                text: Given a recorded status or a test status, when list_entities is called with it, then it lists only entities with that status.
+              - acceptance_criterion_id: AC-339
+                tests: []
+                text: Given deprecated and current entities of a type, when list_entities is called, then deprecated ones are left out unless include_deprecated is true.
+              - acceptance_criterion_id: AC-340
+                tests: []
+                text: Given more matches than one page holds, when list_entities is called and each returned cursor is followed, then every match is returned exactly once.
+            description: The system shall offer list_entities, which lists entities of one type, optionally only those beneath a given entity or with a given recorded status or test status, leaving out deprecated entities unless asked to include them, and returns them a page at a time in id order.
+            requirement_id: REQ-120
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-341
+                tests: []
+                text: Given event files changed without a notification, such as by switching branch, when a query is made, then the answer reflects the files on disk.
+              - acceptance_criterion_id: AC-342
+                tests: []
+                text: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt.
+              - acceptance_criterion_id: AC-343
+                tests: []
+                text: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds.
+            description: The system shall answer every query and search from a projection that the review server keeps in memory, brought up to date before each answer by re-reading only the event files and test result files that changed since it was last built.
+            requirement_id: REQ-121
+        status: defining
+        status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+      - feature_id: FEAT-045
+        feature_name: Search the product model through MCP
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-344
+                tests: []
+                text: Given text containing the query's words in a different order and case, when search is called, then the entity is found.
+              - acceptance_criterion_id: AC-345
+                tests: []
+                text: Given one entity containing every word of the query and another containing only some, when search is called, then only the first is found.
+              - acceptance_criterion_id: AC-346
+                tests: []
+                text: Given a list of types, when search is called with it, then only entities of those types are found.
+              - acceptance_criterion_id: AC-347
+                tests: []
+                text: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text.
+              - acceptance_criterion_id: AC-348
+                tests: []
+                text: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true.
+              - acceptance_criterion_id: AC-349
+                tests: []
+                text: Given more matches than the limit, when search is called, then it returns that many and says that more were left out.
+            description: The system shall offer search, which finds the entities whose name, description or text contains every word of a query, in any order and ignoring case, optionally only entities of given types, and returns for each its id, its type, the ids of its parents and an extract showing where it matched, listing entities matched by name before others, leaving out deprecated entities unless asked, and returning at most a given number of results.
+            requirement_id: REQ-122
+        status: defining
+        status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
 product_id: PROD-001
 projected_from:
-  event_count: 1252
-  last_event_id: EVT-20261221-0074
-  last_occurred_at: 2026-12-21T17:01:26.966Z
+  event_count: 1299
+  last_event_id: EVT-20261221-0121
+  last_occurred_at: 2026-12-21T17:57:41.046Z
   test_count: 358

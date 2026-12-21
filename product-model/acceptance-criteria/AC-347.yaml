@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-347
+last_event_id: EVT-20261221-0117
+requirement_id: REQ-122
+revision: 1
+tests: []
+text: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text.

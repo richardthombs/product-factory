@@ -66,4 +66,13 @@ capabilities:
       - FEAT-034
     status: delivered
     status_reason: Every feature is implemented, and version 0.1.0 is published to npm as @richardthombs/product-factory. Azure Pipelines test results (FEAT-039) remain deferred.
+  - capability_id: CAP-006
+    capability_name: Work on the product model through MCP
+    feature_ids:
+      - FEAT-042
+      - FEAT-043
+      - FEAT-044
+      - FEAT-045
+    status: scoped
+    status_reason: Its four features, their requirements and acceptance criteria are specified.
 product_id: PROD-001

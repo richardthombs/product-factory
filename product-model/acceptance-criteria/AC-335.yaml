@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-335
+last_event_id: EVT-20261221-0100
+requirement_id: REQ-119
+revision: 1
+tests: []
+text: Given an id that does not exist, when get_entity is called with it, then it returns an error saying the id does not exist.

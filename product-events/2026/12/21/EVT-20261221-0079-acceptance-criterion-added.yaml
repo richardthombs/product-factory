@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0079
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:55:06.777Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-114
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-323
+  requirement_id: REQ-114
+  text: Given a running review server, when an MCP client initialises and lists
+    the tools at /mcp, then the server answers both without giving a session id.

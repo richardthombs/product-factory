@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-334
+  - AC-335
+  - AC-336
+description: The system shall offer get_entity, which returns one entity by its id with its name, description or text, the ids of its parents up to the product, its children's ids, its recorded status, its test status on each platform, whether and why it is deprecated, and its changes.
+feature_id: FEAT-044
+id: REQ-119
+last_event_id: EVT-20261221-0101
+revision: 4

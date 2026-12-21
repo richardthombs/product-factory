@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0091
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:55:50.854Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-116
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-331
+  requirement_id: REQ-116
+  text: Given a review page open on the same server, when a tool writes an event,
+    then the page shows the change without being reloaded.

@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-344
+  - AC-345
+  - AC-346
+  - AC-347
+  - AC-348
+  - AC-349
+description: The system shall offer search, which finds the entities whose name, description or text contains every word of a query, in any order and ignoring case, optionally only entities of given types, and returns for each its id, its type, the ids of its parents and an extract showing where it matched, listing entities matched by name before others, leaving out deprecated entities unless asked, and returning at most a given number of results.
+feature_id: FEAT-045
+id: REQ-122
+last_event_id: EVT-20261221-0119
+revision: 7

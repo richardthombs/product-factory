@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0077
+type: RequirementAdded
+occurred_at: 2026-12-21T17:54:59.585Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-042
+        expected_revision: 1
+payload:
+  requirement_id: REQ-114
+  feature_id: FEAT-042
+  description: The system shall serve a stateless MCP server, using Streamable
+    HTTP, at /mcp on the same server and port as the review UI whenever
+    review-ui runs, and shall show its address when the server starts.

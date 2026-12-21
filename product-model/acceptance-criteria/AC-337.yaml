@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-337
+last_event_id: EVT-20261221-0103
+requirement_id: REQ-120
+revision: 1
+tests: []
+text: Given a type and the id of an entity above that type, when list_entities is called, then it lists exactly the entities of that type beneath it, in id order.

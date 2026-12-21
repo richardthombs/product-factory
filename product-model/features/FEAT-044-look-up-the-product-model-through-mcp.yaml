@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-006
+description: Offers MCP tools that return entities, with their context and test status, from a projection the review server keeps in memory.
+id: FEAT-044
+last_event_id: EVT-20261221-0111
+name: Look up the product model through MCP
+requirement_ids:
+  - REQ-119
+  - REQ-120
+  - REQ-121
+revision: 5
+status: defining
+status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.

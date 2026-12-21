@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-006
+description: Hosts a stateless MCP server, using Streamable HTTP, at /mcp on the review UI's server, accepting requests only from the server's own address or loopback.
+id: FEAT-042
+last_event_id: EVT-20261221-0085
+name: Serve MCP from the review server
+requirement_ids:
+  - REQ-114
+  - REQ-115
+revision: 4
+status: defining
+status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0099
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:56:19.882Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-119
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-334
+  requirement_id: REQ-119
+  text: Given an existing entity of any type, from product to test scenario, when
+    get_entity is called with its id, then the result gives each of those
+    details for it.

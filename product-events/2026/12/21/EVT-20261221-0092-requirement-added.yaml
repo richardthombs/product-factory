@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0092
+type: RequirementAdded
+occurred_at: 2026-12-21T17:55:54.201Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-043
+        expected_revision: 2
+payload:
+  requirement_id: REQ-117
+  feature_id: FEAT-043
+  description: The system shall record every change made through MCP with the
+    actor type agent and, as the actor id, the tool's actor_id argument when
+    given, or otherwise the matching command's default actor id.

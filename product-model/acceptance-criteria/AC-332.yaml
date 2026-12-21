@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-332
+last_event_id: EVT-20261221-0093
+requirement_id: REQ-117
+revision: 1
+tests: []
+text: Given a tool called with an actor_id, when it writes an event, then the event's actor has type agent and that id; and given a tool called without one, then the event's actor id is the matching command's default.

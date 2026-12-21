@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-341
+last_event_id: EVT-20261221-0108
+requirement_id: REQ-121
+revision: 1
+tests: []
+text: Given event files changed without a notification, such as by switching branch, when a query is made, then the answer reflects the files on disk.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-332
+description: The system shall record every change made through MCP with the actor type agent and, as the actor id, the tool's actor_id argument when given, or otherwise the matching command's default actor id.
+feature_id: FEAT-043
+id: REQ-117
+last_event_id: EVT-20261221-0093
+revision: 2

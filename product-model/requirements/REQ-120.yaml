@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-337
+  - AC-338
+  - AC-339
+  - AC-340
+description: The system shall offer list_entities, which lists entities of one type, optionally only those beneath a given entity or with a given recorded status or test status, leaving out deprecated entities unless asked to include them, and returns them a page at a time in id order.
+feature_id: FEAT-044
+id: REQ-120
+last_event_id: EVT-20261221-0106
+revision: 5

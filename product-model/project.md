@@ -8,13 +8,13 @@ Event-sourced product knowledge system for agent-driven software delivery.
 # Summary
 
 - Product ID: PROD-001
-- Capabilities: 5
-- Features: 41
-- Requirements: 113
-- Acceptance Criteria: 321
+- Capabilities: 6
+- Features: 45
+- Requirements: 122
+- Acceptance Criteria: 349
 - Tests: 358
-- Projected from events: 1252
-- Last event: EVT-20261221-0074 @ 2026-12-21T17:01:26.966Z
+- Projected from events: 1299
+- Last event: EVT-20261221-0121 @ 2026-12-21T17:57:41.046Z
 
 # Capabilities
 
@@ -1035,3 +1035,96 @@ Requirements:
 - **REQ-100**: This repository's .gitignore shall contain the Product Factory block that init writes, between the same delimiters, with this repository's own entries outside it.
   - Acceptance criteria:
     - **AC-271**: Given this repository's .gitignore, when it is compared with what init writes, then its Product Factory entries are the ones init writes, between the same delimiters, and the repository's own entries are outside them. `TEST-307`.
+
+## CAP-006 — Work on the product model through MCP (scoped)
+
+Enables agents to query, search and change the product model through an MCP server hosted by the review UI's server at /mcp.
+Status reason: Its four features, their requirements and acceptance criteria are specified.
+
+
+### FEAT-042 — Serve MCP from the review server (defining)
+
+Hosts a stateless MCP server, using Streamable HTTP, at /mcp on the review UI's server, accepting requests only from the server's own address or loopback.
+Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+
+
+Requirements:
+
+- **REQ-114**: The system shall serve a stateless MCP server, using Streamable HTTP, at /mcp on the same server and port as the review UI whenever review-ui runs, and shall show its address when the server starts.
+  - Acceptance criteria:
+    - **AC-322**: Given review-ui is started, when it reports where it is listening, then its output also gives the MCP address, which is the UI's address followed by mcp.
+    - **AC-323**: Given a running review server, when an MCP client initialises and lists the tools at /mcp, then the server answers both without giving a session id.
+    - **AC-324**: Given a running review server, when a GET request is made to /mcp, then it is refused with status 405.
+
+- **REQ-115**: The system shall refuse any MCP request whose Host header, or Origin header when present, names anything other than a loopback address or the address the review server listens on, and shall offer no tools that change the product model unless the review server listens only on a loopback address.
+  - Acceptance criteria:
+    - **AC-325**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Host header names another host, then it is refused with status 403 and no tool runs.
+    - **AC-326**: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs.
+    - **AC-327**: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event.
+
+### FEAT-043 — Change the product model through MCP (defining)
+
+Offers one MCP tool for each command that creates, changes, moves or deprecates an entity or sets a status, with the same effect as the command.
+Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+
+
+Requirements:
+
+- **REQ-116**: The system shall offer one MCP tool for each create-*, change-*, move-*, deprecate-* and set-*-status command, named as the command with underscores in place of hyphens, taking the command's options as arguments, and writing the same events, with the same checks and refusals, and rebuilding product-model/, as the command does.
+  - Acceptance criteria:
+    - **AC-328**: Given a running review server, when a client lists the tools, then there is one tool for each of these commands, named as the command with underscores, whose arguments are the command's options other than --events-root, --model-root and --actor-type.
+    - **AC-329**: Given two identical event stores, when a tool is called on one and the matching command is run on the other with the same arguments, then each writes the same event apart from its timestamp, each rebuilds product-model/ the same way, and the tool's result gives the new event id and any new entity id.
+    - **AC-330**: Given a call that the matching command would refuse, such as one naming a missing or deprecated entity, when the tool is called, then it returns an error with the command's message and writes no event.
+    - **AC-331**: Given a review page open on the same server, when a tool writes an event, then the page shows the change without being reloaded.
+
+- **REQ-117**: The system shall record every change made through MCP with the actor type agent and, as the actor id, the tool's actor_id argument when given, or otherwise the matching command's default actor id.
+  - Acceptance criteria:
+    - **AC-332**: Given a tool called with an actor_id, when it writes an event, then the event's actor has type agent and that id; and given a tool called without one, then the event's actor id is the matching command's default.
+
+- **REQ-118**: The system shall apply changes made through MCP one at a time, so that changes requested at the same moment never receive the same id.
+  - Acceptance criteria:
+    - **AC-333**: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.
+
+### FEAT-044 — Look up the product model through MCP (defining)
+
+Offers MCP tools that return entities, with their context and test status, from a projection the review server keeps in memory.
+Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+
+
+Requirements:
+
+- **REQ-119**: The system shall offer get_entity, which returns one entity by its id with its name, description or text, the ids of its parents up to the product, its children's ids, its recorded status, its test status on each platform, whether and why it is deprecated, and its changes.
+  - Acceptance criteria:
+    - **AC-334**: Given an existing entity of any type, from product to test scenario, when get_entity is called with its id, then the result gives each of those details for it.
+    - **AC-335**: Given an id that does not exist, when get_entity is called with it, then it returns an error saying the id does not exist.
+    - **AC-336**: Given a deprecated entity, when get_entity is called with its id, then it is returned, marked as deprecated with its reason.
+
+- **REQ-120**: The system shall offer list_entities, which lists entities of one type, optionally only those beneath a given entity or with a given recorded status or test status, leaving out deprecated entities unless asked to include them, and returns them a page at a time in id order.
+  - Acceptance criteria:
+    - **AC-337**: Given a type and the id of an entity above that type, when list_entities is called, then it lists exactly the entities of that type beneath it, in id order.
+    - **AC-338**: Given a recorded status or a test status, when list_entities is called with it, then it lists only entities with that status.
+    - **AC-339**: Given deprecated and current entities of a type, when list_entities is called, then deprecated ones are left out unless include_deprecated is true.
+    - **AC-340**: Given more matches than one page holds, when list_entities is called and each returned cursor is followed, then every match is returned exactly once.
+
+- **REQ-121**: The system shall answer every query and search from a projection that the review server keeps in memory, brought up to date before each answer by re-reading only the event files and test result files that changed since it was last built.
+  - Acceptance criteria:
+    - **AC-341**: Given event files changed without a notification, such as by switching branch, when a query is made, then the answer reflects the files on disk.
+    - **AC-342**: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt.
+    - **AC-343**: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds.
+
+### FEAT-045 — Search the product model through MCP (defining)
+
+Offers an MCP tool that finds entities whose text contains the given words.
+Status reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+
+
+Requirements:
+
+- **REQ-122**: The system shall offer search, which finds the entities whose name, description or text contains every word of a query, in any order and ignoring case, optionally only entities of given types, and returns for each its id, its type, the ids of its parents and an extract showing where it matched, listing entities matched by name before others, leaving out deprecated entities unless asked, and returning at most a given number of results.
+  - Acceptance criteria:
+    - **AC-344**: Given text containing the query's words in a different order and case, when search is called, then the entity is found.
+    - **AC-345**: Given one entity containing every word of the query and another containing only some, when search is called, then only the first is found.
+    - **AC-346**: Given a list of types, when search is called with it, then only entities of those types are found.
+    - **AC-347**: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text.
+    - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true.
+    - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out.

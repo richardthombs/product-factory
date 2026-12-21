@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0095
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:56:05.059Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-118
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-333
+  requirement_id: REQ-118
+  text: Given several tools that create entities called at the same moment, when
+    all have finished, then each wrote one event, every new id is different, and
+    the event stream is valid.

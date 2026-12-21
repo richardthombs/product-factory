@@ -15,6 +15,9 @@ capabilities:
   - capability_id: CAP-005
     status: delivered
     status_reason: Every feature is implemented, and version 0.1.0 is published to npm as @richardthombs/product-factory. Azure Pipelines test results (FEAT-039) remain deferred.
+  - capability_id: CAP-006
+    status: scoped
+    status_reason: Its four features, their requirements and acceptance criteria are specified.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -182,5 +185,21 @@ features:
     feature_id: FEAT-041
     status: implemented
     status_reason: deprecate-requirement, deprecate-acceptance-criterion and deprecate-test retire entities with a reason; deprecated entities no longer count, refuse changes, and are shown in the review UI, branch-delta and test-results.
+  - capability_id: CAP-006
+    feature_id: FEAT-042
+    status: defining
+    status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+  - capability_id: CAP-006
+    feature_id: FEAT-043
+    status: defining
+    status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+  - capability_id: CAP-006
+    feature_id: FEAT-044
+    status: defining
+    status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
+  - capability_id: CAP-006
+    feature_id: FEAT-045
+    status: defining
+    status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
 implementation_ready_features: []
 product_id: PROD-001

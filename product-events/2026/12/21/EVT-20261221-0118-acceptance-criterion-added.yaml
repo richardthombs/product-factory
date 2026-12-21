@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0118
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:57:30.348Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-122
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-348
+  requirement_id: REQ-122
+  text: Given a deprecated entity that matches, when search is called, then it is
+    left out unless include_deprecated is true.

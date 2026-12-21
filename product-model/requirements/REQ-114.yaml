@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-322
+  - AC-323
+  - AC-324
+description: The system shall serve a stateless MCP server, using Streamable HTTP, at /mcp on the same server and port as the review UI whenever review-ui runs, and shall show its address when the server starts.
+feature_id: FEAT-042
+id: REQ-114
+last_event_id: EVT-20261221-0080
+revision: 4

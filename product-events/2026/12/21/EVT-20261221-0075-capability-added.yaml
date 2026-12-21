@@ -1,0 +1,12 @@
+format_version: 1
+id: EVT-20261221-0075
+type: CapabilityAdded
+occurred_at: 2026-12-21T17:54:52.646Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  capability_id: CAP-006
+  name: Work on the product model through MCP
+  description: Enables agents to query, search and change the product model
+    through an MCP server hosted by the review UI's server at /mcp.

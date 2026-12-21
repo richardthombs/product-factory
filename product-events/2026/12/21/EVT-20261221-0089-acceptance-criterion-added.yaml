@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0089
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:55:43.352Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-116
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-329
+  requirement_id: REQ-116
+  text: Given two identical event stores, when a tool is called on one and the
+    matching command is run on the other with the same arguments, then each
+    writes the same event apart from its timestamp, each rebuilds product-model/
+    the same way, and the tool's result gives the new event id and any new
+    entity id.

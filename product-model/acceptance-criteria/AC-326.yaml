@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-326
+last_event_id: EVT-20261221-0083
+requirement_id: REQ-115
+revision: 1
+tests: []
+text: Given a review server listening on 127.0.0.1, when an MCP request arrives whose Origin header names another site, then it is refused with status 403 and no tool runs.

@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0087
+type: RequirementAdded
+occurred_at: 2026-12-21T17:55:36.279Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-043
+        expected_revision: 1
+payload:
+  requirement_id: REQ-116
+  feature_id: FEAT-043
+  description: The system shall offer one MCP tool for each create-*, change-*,
+    move-*, deprecate-* and set-*-status command, named as the command with
+    underscores in place of hyphens, taking the command's options as arguments,
+    and writing the same events, with the same checks and refusals, and
+    rebuilding product-model/, as the command does.

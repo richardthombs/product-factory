@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0098
+type: RequirementAdded
+occurred_at: 2026-12-21T17:56:16.307Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-044
+        expected_revision: 1
+payload:
+  requirement_id: REQ-119
+  feature_id: FEAT-044
+  description: The system shall offer get_entity, which returns one entity by its
+    id with its name, description or text, the ids of its parents up to the
+    product, its children's ids, its recorded status, its test status on each
+    platform, whether and why it is deprecated, and its changes.

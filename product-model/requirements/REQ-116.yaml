@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-328
+  - AC-329
+  - AC-330
+  - AC-331
+description: The system shall offer one MCP tool for each create-*, change-*, move-*, deprecate-* and set-*-status command, named as the command with underscores in place of hyphens, taking the command's options as arguments, and writing the same events, with the same checks and refusals, and rebuilding product-model/, as the command does.
+feature_id: FEAT-043
+id: REQ-116
+last_event_id: EVT-20261221-0091
+revision: 5

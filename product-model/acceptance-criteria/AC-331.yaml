@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-331
+last_event_id: EVT-20261221-0091
+requirement_id: REQ-116
+revision: 1
+tests: []
+text: Given a review page open on the same server, when a tool writes an event, then the page shows the change without being reloaded.

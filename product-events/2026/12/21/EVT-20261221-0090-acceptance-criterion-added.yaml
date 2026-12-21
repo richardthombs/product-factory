@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0090
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-21T17:55:46.984Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-116
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-330
+  requirement_id: REQ-116
+  text: Given a call that the matching command would refuse, such as one naming a
+    missing or deprecated entity, when the tool is called, then it returns an
+    error with the command's message and writes no event.

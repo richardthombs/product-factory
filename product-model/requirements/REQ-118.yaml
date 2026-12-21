@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-333
+description: The system shall apply changes made through MCP one at a time, so that changes requested at the same moment never receive the same id.
+feature_id: FEAT-043
+id: REQ-118
+last_event_id: EVT-20261221-0095
+revision: 2

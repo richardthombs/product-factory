@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-006
+description: Offers one MCP tool for each command that creates, changes, moves or deprecates an entity or sets a status, with the same effect as the command.
+id: FEAT-043
+last_event_id: EVT-20261221-0096
+name: Change the product model through MCP
+requirement_ids:
+  - REQ-116
+  - REQ-117
+  - REQ-118
+revision: 5
+status: defining
+status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.

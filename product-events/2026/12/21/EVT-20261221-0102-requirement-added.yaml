@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0102
+type: RequirementAdded
+occurred_at: 2026-12-21T17:56:31.024Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-044
+        expected_revision: 2
+payload:
+  requirement_id: REQ-120
+  feature_id: FEAT-044
+  description: The system shall offer list_entities, which lists entities of one
+    type, optionally only those beneath a given entity or with a given recorded
+    status or test status, leaving out deprecated entities unless asked to
+    include them, and returns them a page at a time in id order.

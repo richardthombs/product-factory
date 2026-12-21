@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-340
+last_event_id: EVT-20261221-0106
+requirement_id: REQ-120
+revision: 1
+tests: []
+text: Given more matches than one page holds, when list_entities is called and each returned cursor is followed, then every match is returned exactly once.

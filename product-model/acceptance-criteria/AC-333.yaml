@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-333
+last_event_id: EVT-20261221-0095
+requirement_id: REQ-118
+revision: 1
+tests: []
+text: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.

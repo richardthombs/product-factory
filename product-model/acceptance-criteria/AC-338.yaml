@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-338
+last_event_id: EVT-20261221-0104
+requirement_id: REQ-120
+revision: 1
+tests: []
+text: Given a recorded status or a test status, when list_entities is called with it, then it lists only entities with that status.

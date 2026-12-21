@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-349
+last_event_id: EVT-20261221-0119
+requirement_id: REQ-122
+revision: 1
+tests: []
+text: Given more matches than the limit, when search is called, then it returns that many and says that more were left out.

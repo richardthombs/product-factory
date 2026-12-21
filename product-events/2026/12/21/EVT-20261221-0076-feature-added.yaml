@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261221-0076
+type: FeatureAdded
+occurred_at: 2026-12-21T17:54:56.002Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-006
+        expected_revision: 1
+payload:
+  feature_id: FEAT-042
+  capability_id: CAP-006
+  name: Serve MCP from the review server
+  description: Hosts a stateless MCP server, using Streamable HTTP, at /mcp on the
+    review UI's server, accepting requests only from the server's own address or
+    loopback.

@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables agents to query, search and change the product model through an MCP server hosted by the review UI's server at /mcp.
+feature_ids:
+  - FEAT-042
+  - FEAT-043
+  - FEAT-044
+  - FEAT-045
+id: CAP-006
+last_event_id: EVT-20261221-0121
+name: Work on the product model through MCP
+revision: 6
+status: scoped
+status_reason: Its four features, their requirements and acceptance criteria are specified.
