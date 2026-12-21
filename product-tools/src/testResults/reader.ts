@@ -56,6 +56,8 @@ export function createTestEventFileCache(): TestEventFileCache {
 export type ReadTestEventsOptions = {
   /** Reuse what was read from unchanged run files on an earlier read with the same cache. */
   cache?: TestEventFileCache;
+  /** Called with the path of every run file actually read, for example to show that unchanged files are not. */
+  onFileRead?: (file: string) => void;
 };
 
 /**
@@ -74,7 +76,7 @@ export async function readTestEvents(eventsDir: string, options: ReadTestEventsO
     throw error;
   }
 
-  const { cache } = options;
+  const { cache, onFileRead } = options;
   // Files are read in parallel; the results are used in file order.
   const parsedFiles = await Promise.all(
     files.map(async ({ file }) => {
@@ -84,6 +86,7 @@ export async function readTestEvents(eventsDir: string, options: ReadTestEventsO
       if (cached && cached.signature === signature) {
         return cached.parsed;
       }
+      onFileRead?.(file);
       const parsed = parseRunFile(await readFile(file, "utf8"), info.mtime);
       cache?.set(file, { signature, parsed });
       return parsed;

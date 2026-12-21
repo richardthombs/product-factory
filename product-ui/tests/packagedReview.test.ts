@@ -6,6 +6,7 @@ import path from "node:path";
 import { chromium, type Browser } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { installPackedPackage, type InstalledPackage } from "../../product-tools/tests/helpers/installedPackage.js";
+import { connectClient } from "./helpers/mcpFixture.js";
 
 const SLOW = 300_000;
 let installed: InstalledPackage;
@@ -34,9 +35,14 @@ async function freePort(): Promise<number> {
 }
 
 async function startReview(args: string[]): Promise<string> {
+  return (await startReviewWithOutput(args)).url;
+}
+
+/** The review server's address and everything it printed on starting. */
+async function startReviewWithOutput(args: string[]): Promise<{ url: string; output: string }> {
   const review = await installed.startReview(args);
   cleanups.push(review.stop);
-  return review.url;
+  return review;
 }
 
 /** The page and the projection API, as a browser would first load them. */
@@ -94,6 +100,21 @@ describe("the packaged review UI", () => {
       const url = await startReview(["--port", String(port)]);
       expect(new URL(url).port).toBe(String(port));
       await expectServed(url);
+    },
+    SLOW,
+  );
+
+  it(
+    "names the MCP address, the UI's address followed by mcp, when it starts, and serves MCP from the package [TEST-359]",
+    async () => {
+      const { url, output } = await startReviewWithOutput(["--port", "0"]);
+      expect(output).toContain(`Product model review UI running at ${url}`);
+      expect(output).toContain(`MCP server running at ${url}mcp`);
+
+      // The package brings everything MCP needs: a client can list the tools.
+      const client = await connectClient(`${url}mcp`);
+      cleanups.push(() => client.close());
+      expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual(expect.arrayContaining(["get_entity", "list_entities"]));
     },
     SLOW,
   );

@@ -1,0 +1,263 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { McpServer } from "@modelcontextprotocol/server";
+import * as z from "zod";
+import type { ChangeView, EntityKind, NodeTestStatusView } from "../../contract/projectionViewModel.js";
+import type { ProjectionSnapshot, ProjectionStore } from "../projectionStore.js";
+import { compareIds, ENTITY_DEPTH, ENTITY_TYPES, type EntityIndex, type IndexedEntity } from "./entityIndex.js";
+
+/** A problem with what a tool was asked, reported to the caller as a tool error. */
+export class ToolInputError extends Error {}
+
+const entityTypeSchema = z.enum(ENTITY_TYPES as [EntityKind, ...EntityKind[]]);
+
+const testStatusSchema = z.object({
+  coverage: z.enum(["no_tests", "partial_coverage", "covered"]).describe("Whether the acceptance criteria beneath have tests."),
+  never_run: z.boolean().describe("Tests exist beneath, but none has a result on any platform. Only when no platforms are declared."),
+  platforms: z
+    .array(
+      z.object({
+        platform: z.string(),
+        status: z.enum(["all_passed", "some_passed", "none_passed", "not_applicable"]),
+        total: z.number(),
+        passed: z.number(),
+        failed: z.number(),
+        incomplete: z.number(),
+        skipped: z.number(),
+        never_run: z.number(),
+        not_applicable: z.number(),
+      }),
+    )
+    .describe("The tests beneath, counted by their latest outcome on each platform. Platforms are never combined."),
+});
+
+const changeSchema = z.object({
+  event_id: z.string(),
+  event_type: z.string(),
+  occurred_at: z.string(),
+  actor: z.object({ type: z.string(), id: z.string() }),
+  summary: z.string(),
+  detail: z.string().nullable(),
+});
+
+const summaryShape = {
+  id: z.string(),
+  type: entityTypeSchema,
+  name: z.string().nullable().describe("Products, capabilities and features have a name."),
+  description: z.string().nullable().describe("Products, capabilities, features, requirements and test scenarios have a description."),
+  text: z.string().nullable().describe("Acceptance criteria have text."),
+  parent_ids: z.array(z.string()).describe("The ids of the entities above this one, from the product down."),
+  status: z.string().nullable().describe("The recorded status of a capability or feature; null for other types."),
+  status_reason: z.string().nullable(),
+  test_status: testStatusSchema,
+  deprecated: z.boolean(),
+  deprecated_reason: z.string().nullable(),
+  deprecated_by: z.string().nullable().describe("The entity whose deprecation applies: this one, or the acceptance criterion or requirement above it."),
+};
+
+const entitySummarySchema = z.object(summaryShape);
+const entityDetailSchema = z.object({
+  ...summaryShape,
+  child_ids: z.array(z.string()).describe("The ids of the entities directly beneath this one."),
+  changes: z.array(changeSchema).describe("Every event that affected this entity, newest first."),
+});
+
+export type EntitySummary = z.infer<typeof entitySummarySchema>;
+export type EntityDetail = z.infer<typeof entityDetailSchema>;
+
+export const LIST_TEST_STATUSES = ["no_tests", "partial_coverage", "never_run", "all_passed", "some_passed", "none_passed"] as const;
+export type ListTestStatus = (typeof LIST_TEST_STATUSES)[number];
+export const DEFAULT_PAGE_SIZE = 50;
+export const MAX_PAGE_SIZE = 200;
+
+const listInputSchema = z.object({
+  type: entityTypeSchema.describe("The type of entity to list."),
+  beneath: z.string().optional().describe("Only entities beneath this one, such as FEAT-007. It must be of a type above the type listed."),
+  status: z.string().optional().describe("Only capabilities or features with this recorded status, such as in_delivery."),
+  test_status: z
+    .enum(LIST_TEST_STATUSES)
+    .optional()
+    .describe(
+      "Only entities with this test status. no_tests and partial_coverage describe coverage; never_run means tests exist but none has run; " +
+        "all_passed, some_passed and none_passed describe a platform, the one given by platform or else any.",
+    ),
+  platform: z.string().optional().describe("With test_status never_run, all_passed, some_passed or none_passed: the platform it must hold on, such as linux."),
+  include_deprecated: z.boolean().optional().describe("Include deprecated entities. They are left out by default."),
+  cursor: z.string().optional().describe("The next_cursor of the previous page, to continue from it."),
+  limit: z.number().int().min(1).max(MAX_PAGE_SIZE).optional().describe(`How many to return; ${DEFAULT_PAGE_SIZE} by default, at most ${MAX_PAGE_SIZE}.`),
+});
+export type ListEntitiesInput = z.infer<typeof listInputSchema>;
+
+const listOutputSchema = z.object({
+  entities: z.array(entitySummarySchema),
+  next_cursor: z.string().nullable().describe("Pass this as cursor to get the next page; null when there are no more."),
+});
+export type ListEntitiesOutput = z.infer<typeof listOutputSchema>;
+
+/** The index of a valid projection, or a ToolInputError saying why the product model cannot be read. */
+export function indexOf(snapshot: ProjectionSnapshot): EntityIndex {
+  if (snapshot.response.status === "ok" && snapshot.index) {
+    return snapshot.index;
+  }
+  const errors = snapshot.response.status === "invalid" ? snapshot.response.errors : [];
+  const first = errors[0];
+  const more = errors.length > 1 ? ` (and ${errors.length - 1} more)` : "";
+  throw new ToolInputError(`The product events are not valid, so the product model cannot be read: ${first ? `${first.path}: ${first.message}` : "unknown error"}${more}`);
+}
+
+function testStatusOf(status: NodeTestStatusView): EntitySummary["test_status"] {
+  return {
+    coverage: status.coverage,
+    never_run: status.neverRun,
+    platforms: status.platforms.map((entry) => ({
+      platform: entry.platform,
+      status: entry.status,
+      total: entry.total,
+      passed: entry.passed,
+      failed: entry.failed,
+      incomplete: entry.incomplete,
+      skipped: entry.skipped,
+      never_run: entry.neverRun,
+      not_applicable: entry.notApplicable,
+    })),
+  };
+}
+
+export function summarise(entity: IndexedEntity): EntitySummary {
+  const view = entity.view;
+  const named = view.kind === "product" || view.kind === "capability" || view.kind === "feature";
+  const withStatus = view.kind === "capability" || view.kind === "feature";
+  return {
+    id: entity.id,
+    type: entity.type,
+    name: named ? view.name : null,
+    description: view.kind === "acceptance_criterion" ? null : view.description,
+    text: view.kind === "acceptance_criterion" ? view.text : null,
+    parent_ids: entity.parentIds,
+    status: withStatus ? view.status : null,
+    status_reason: withStatus ? view.statusReason : null,
+    test_status: testStatusOf(view.testStatus),
+    deprecated: entity.deprecation !== null,
+    deprecated_reason: entity.deprecation?.reason ?? null,
+    deprecated_by: entity.deprecation?.byId ?? null,
+  };
+}
+
+function changeOf(change: ChangeView): EntityDetail["changes"][number] {
+  return {
+    event_id: change.eventId,
+    event_type: change.eventType,
+    occurred_at: change.occurredAt,
+    actor: change.actor,
+    summary: change.summary,
+    detail: change.detail,
+  };
+}
+
+export function getEntity(index: EntityIndex, id: string): EntityDetail {
+  const entity = index.byId.get(id.trim().toUpperCase());
+  if (!entity) {
+    throw new ToolInputError(`${id} does not exist.`);
+  }
+  return { ...summarise(entity), child_ids: entity.childIds, changes: entity.view.changes.map(changeOf) };
+}
+
+function matchesTestStatus(status: NodeTestStatusView, wanted: ListTestStatus, platform: string | undefined): boolean {
+  switch (wanted) {
+    case "no_tests":
+    case "partial_coverage":
+      return status.coverage === wanted;
+    case "never_run": {
+      if (status.coverage === "no_tests") {
+        return false;
+      }
+      const notRunOn = (entry: NodeTestStatusView["platforms"][number]) => entry.total > 0 && entry.neverRun === entry.total;
+      // When no test beneath has run anywhere, there is no entry for any platform, only the never-run mark.
+      const notRunAnywhere = status.neverRun || status.platforms.length === 0;
+      return platform
+        ? notRunAnywhere || status.platforms.some((entry) => entry.platform === platform && notRunOn(entry))
+        : notRunAnywhere || status.platforms.some(notRunOn);
+    }
+    default:
+      return status.platforms.some((entry) => (!platform || entry.platform === platform) && entry.status === wanted);
+  }
+}
+
+export function listEntities(index: EntityIndex, input: ListEntitiesInput): ListEntitiesOutput {
+  const limit = input.limit ?? DEFAULT_PAGE_SIZE;
+  let beneath: IndexedEntity | undefined;
+  if (input.beneath !== undefined) {
+    beneath = index.byId.get(input.beneath.trim().toUpperCase());
+    if (!beneath) {
+      throw new ToolInputError(`${input.beneath} does not exist.`);
+    }
+    if (ENTITY_DEPTH[beneath.type] >= ENTITY_DEPTH[input.type]) {
+      throw new ToolInputError(`There are no ${input.type} entities beneath ${beneath.id}, which is a ${beneath.type}.`);
+    }
+  }
+  if (input.status !== undefined && input.type !== "capability" && input.type !== "feature") {
+    throw new ToolInputError(`Only capabilities and features have a recorded status, so status cannot be used to list ${input.type} entities.`);
+  }
+  if (input.platform !== undefined && (input.test_status === undefined || input.test_status === "no_tests" || input.test_status === "partial_coverage")) {
+    throw new ToolInputError("platform can only be given with test_status never_run, all_passed, some_passed or none_passed.");
+  }
+  if (input.cursor !== undefined && !/\d+$/.test(input.cursor)) {
+    throw new ToolInputError(`${input.cursor} is not a cursor returned by list_entities.`);
+  }
+
+  const matches = index.byType.get(input.type)!.filter((entity) => {
+    if (beneath && !entity.parentIds.includes(beneath.id)) return false;
+    if (!input.include_deprecated && entity.deprecation) return false;
+    if (input.status !== undefined && (entity.view.kind === "capability" || entity.view.kind === "feature") && entity.view.status !== input.status) return false;
+    if (input.test_status && !matchesTestStatus(entity.view.testStatus, input.test_status, input.platform)) return false;
+    if (input.cursor !== undefined && compareIds(entity.id, input.cursor.trim().toUpperCase()) <= 0) return false;
+    return true;
+  });
+  const page = matches.slice(0, limit);
+  return { entities: page.map(summarise), next_cursor: matches.length > limit ? page.at(-1)!.id : null };
+}
+
+type ToolResult = { content: Array<{ type: "text"; text: string }>; structuredContent?: Record<string, unknown>; isError?: boolean };
+
+/** Runs a tool's work, turning its result into structured content and a problem into a tool error the caller can read. */
+export async function toolResult(work: () => Promise<Record<string, unknown>> | Record<string, unknown>): Promise<ToolResult> {
+  try {
+    const value = await work();
+    return { content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value };
+  } catch (error) {
+    if (error instanceof ToolInputError) {
+      return { content: [{ type: "text", text: error.message }], isError: true };
+    }
+    throw error;
+  }
+}
+
+/** The tools that read the product model. They answer from the store's projection, brought up to date first. */
+export function registerQueryTools(server: McpServer, store: ProjectionStore): void {
+  server.registerTool(
+    "get_entity",
+    {
+      title: "Get an entity",
+      description:
+        "Returns one entity of the product model by its id, such as CAP-002, FEAT-014, REQ-031, AC-120 or TEST-245: its name, description or text, " +
+        "the ids of its parents and children, its recorded status, its test status on each platform, whether and why it is deprecated, and every change to it.",
+      inputSchema: z.object({ id: z.string().describe("The entity's id, such as FEAT-014.") }),
+      outputSchema: entityDetailSchema,
+      annotations: { readOnlyHint: true },
+    },
+    async ({ id }) => toolResult(async () => getEntity(indexOf(await store.current()), id)),
+  );
+
+  server.registerTool(
+    "list_entities",
+    {
+      title: "List entities",
+      description:
+        "Lists the entities of one type in id order, a page at a time, optionally only those beneath a given entity or with a given recorded status or test status. " +
+        "Deprecated entities are left out unless include_deprecated is true.",
+      inputSchema: listInputSchema,
+      outputSchema: listOutputSchema,
+      annotations: { readOnlyHint: true },
+    },
+    async (input) => toolResult(async () => listEntities(indexOf(await store.current()), input)),
+  );
+}

@@ -1928,8 +1928,8 @@ capabilities:
                 text: Given a review server listening on an address other than loopback, when a client lists the tools, then only tools that query or search are listed, and calling a tool that changes the product model is refused without writing an event.
             description: The system shall refuse any MCP request whose Host header, or Origin header when present, names anything other than a loopback address or the address the review server listens on, and shall offer no tools that change the product model unless the review server listens only on a loopback address.
             requirement_id: REQ-115
-        status: in_delivery
-        status_reason: Being built in part 2 of docs/cap006_implementation_plan.md.
+        status: implemented
+        status_reason: The review server serves a stateless MCP server at /mcp, refusing other hosts and origins, and offering change tools only on loopback (part 2 of docs/cap006_implementation_plan.md).
       - feature_id: FEAT-043
         feature_name: Change the product model through MCP
         requirements:
@@ -2044,7 +2044,7 @@ capabilities:
         status_reason: Specified; delivery is planned in docs/cap006_implementation_plan.md.
 product_id: PROD-001
 projected_from:
-  event_count: 1317
-  last_event_id: EVT-20261221-0139
-  last_occurred_at: 2026-12-21T19:02:56.796Z
+  event_count: 1319
+  last_event_id: EVT-20261221-0141
+  last_occurred_at: 2026-12-21T19:22:54.662Z
   test_count: 374

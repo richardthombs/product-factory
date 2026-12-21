@@ -16,7 +16,8 @@ export type InstalledPackage = {
   /** Runs product-factory from the installed package in a folder. */
   run: (args: string[], cwd?: string, options?: { nodeOptions?: string[] }) => Promise<CliRun>;
   /** Starts product-factory review from the installed package; resolves once it prints its address. */
-  startReview: (args: string[], cwd?: string) => Promise<{ url: string; stop: () => Promise<void> }>;
+  /** Starts the review server and waits until it has printed everything it prints on starting. */
+  startReview: (args: string[], cwd?: string) => Promise<{ url: string; output: string; stop: () => Promise<void> }>;
   remove: () => Promise<void>;
 };
 
@@ -55,10 +56,10 @@ export async function installPackedPackage(): Promise<InstalledPackage> {
       let output = "";
       const onData = (chunk: Buffer) => {
         output += String(chunk);
-        const match = /running at (http:\/\/\S+)/.exec(output);
-        if (match) {
+        const match = /review UI running at (http:\/\/\S+)/.exec(output);
+        if (match && output.includes("Press Ctrl+C")) {
           child.stdout.off("data", onData);
-          resolve({ url: match[1], stop });
+          resolve({ url: match[1], output, stop });
         }
       };
       child.stdout.on("data", onData);

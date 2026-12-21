@@ -73,6 +73,6 @@ capabilities:
       - FEAT-043
       - FEAT-044
       - FEAT-045
-    status: scoped
-    status_reason: Its four features, their requirements and acceptance criteria are specified.
+    status: partially_delivered
+    status_reason: FEAT-042 is implemented, and FEAT-044 is built apart from timing search, which part 3 adds.
 product_id: PROD-001

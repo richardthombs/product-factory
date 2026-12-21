@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { EntityKind, EntityView, ProjectionViewModel } from "../../contract/projectionViewModel.js";
+
+/** Where an entity's deprecation comes from: the entity itself, or the requirement or acceptance criterion above it. */
+export type IndexedDeprecation = { byId: string; reason: string };
+
+export type IndexedEntity = {
+  id: string;
+  type: EntityKind;
+  view: EntityView;
+  /** From the product down to the entity's own parent. */
+  parentIds: string[];
+  childIds: string[];
+  deprecation: IndexedDeprecation | null;
+};
+
+export type EntityIndex = {
+  byId: Map<string, IndexedEntity>;
+  /** Every entity of each type, in id order. */
+  byType: Map<EntityKind, IndexedEntity[]>;
+};
+
+export const ENTITY_TYPES: readonly EntityKind[] = ["product", "capability", "feature", "requirement", "acceptance_criterion", "test"];
+
+/** How far down the model each type sits. */
+export const ENTITY_DEPTH: Record<EntityKind, number> = { product: 0, capability: 1, feature: 2, requirement: 3, acceptance_criterion: 4, test: 5 };
+
+/** Orders ids of one type by their number, so REQ-1000 comes after REQ-999. */
+export function compareIds(a: string, b: string): number {
+  const number = (id: string) => Number(/(\d+)$/.exec(id)?.[1] ?? Number.NaN);
+  const byNumber = number(a) - number(b);
+  return Number.isNaN(byNumber) || byNumber === 0 ? a.localeCompare(b) : byNumber;
+}
+
+/**
+ * Every entity in a projection by id, with its parents and children. An
+ * entity's deprecation follows the rule the commands use: its own, or else
+ * that of the acceptance criterion or requirement above it. A capability is
+ * deprecated when its status is.
+ */
+export function buildEntityIndex(model: ProjectionViewModel): EntityIndex {
+  const byId = new Map<string, IndexedEntity>();
+  const add = (view: EntityView, parentIds: string[], childIds: string[], deprecation: IndexedDeprecation | null): IndexedEntity => {
+    const entity = { id: view.id, type: view.kind, view, parentIds, childIds, deprecation };
+    byId.set(view.id, entity);
+    return entity;
+  };
+
+  const product = model.product;
+  add(product, [], model.capabilities.map((capability) => capability.id), null);
+  for (const capability of model.capabilities) {
+    const capabilityParents = [product.id];
+    const capabilityDeprecation = capability.status === "deprecated" ? { byId: capability.id, reason: capability.statusReason ?? "" } : null;
+    add(capability, capabilityParents, capability.features.map((feature) => feature.id), capabilityDeprecation);
+    for (const feature of capability.features) {
+      const featureParents = [...capabilityParents, capability.id];
+      const featureReason = feature.deprecatedReason ?? (feature.status === "deprecated" ? (feature.statusReason ?? "") : null);
+      add(feature, featureParents, feature.requirements.map((requirement) => requirement.id), featureReason === null ? null : { byId: feature.id, reason: featureReason });
+      for (const requirement of feature.requirements) {
+        const requirementParents = [...featureParents, feature.id];
+        const requirementDeprecation = requirement.deprecatedReason !== null ? { byId: requirement.id, reason: requirement.deprecatedReason } : null;
+        add(requirement, requirementParents, requirement.acceptanceCriteria.map((criterion) => criterion.id), requirementDeprecation);
+        for (const criterion of requirement.acceptanceCriteria) {
+          const criterionParents = [...requirementParents, requirement.id];
+          const criterionDeprecation = criterion.deprecatedReason !== null ? { byId: criterion.id, reason: criterion.deprecatedReason } : requirementDeprecation;
+          add(criterion, criterionParents, criterion.tests.map((test) => test.id), criterionDeprecation);
+          for (const test of criterion.tests) {
+            add(test, [...criterionParents, criterion.id], [], test.deprecatedReason !== null ? { byId: test.id, reason: test.deprecatedReason } : criterionDeprecation);
+          }
+        }
+      }
+    }
+  }
+
+  const byType = new Map<EntityKind, IndexedEntity[]>(ENTITY_TYPES.map((type) => [type, []]));
+  for (const entity of byId.values()) {
+    byType.get(entity.type)!.push(entity);
+  }
+  for (const entities of byType.values()) {
+    entities.sort((a, b) => compareIds(a.id, b.id));
+  }
+  return { byId, byType };
+}

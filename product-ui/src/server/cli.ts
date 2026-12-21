@@ -23,6 +23,7 @@ async function main(args: ParsedArgs): Promise<void> {
   });
 
   console.log(`Product model review UI running at ${server.url}`);
+  console.log(`MCP server running at ${server.mcpUrl}`);
   const role = server.notificationRole();
   console.log(
     role === "hub"

@@ -38,18 +38,21 @@ export function createEventFileCache(): EventFileCache {
 export type ValidateEventsOptions = {
   /** Reuse what was read from unchanged files on an earlier call with the same cache. */
   cache?: EventFileCache;
+  /** Called with the path of every event file actually read, for example to show that unchanged files are not. */
+  onFileRead?: (filePath: string) => void;
 };
 
 export async function validateEvents(eventsRoot = DEFAULT_EVENTS_ROOT, options: ValidateEventsOptions = {}): Promise<ValidationResult> {
   const files = await listEventFiles(eventsRoot);
   const parsed: LoadedEvent[] = [];
   const errors: ValidationError[] = [];
-  const { cache } = options;
+  const { cache, onFileRead } = options;
 
   // Files are read in parallel; the results are used in file order.
   const results = await Promise.all(
     files.map(async (filePath) => {
       if (!cache) {
+        onFileRead?.(filePath);
         return parseEventFile(filePath);
       }
       const info = await stat(filePath);
@@ -58,6 +61,7 @@ export async function validateEvents(eventsRoot = DEFAULT_EVENTS_ROOT, options: 
       if (cached && cached.signature === signature) {
         return cached.result;
       }
+      onFileRead?.(filePath);
       const result = await parseEventFile(filePath);
       cache.set(filePath, { signature, result });
       return result;

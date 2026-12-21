@@ -4,11 +4,11 @@
 capability_id: CAP-006
 description: Hosts a stateless MCP server, using Streamable HTTP, at /mcp on the review UI's server, accepting requests only from the server's own address or loopback.
 id: FEAT-042
-last_event_id: EVT-20261221-0122
+last_event_id: EVT-20261221-0140
 name: Serve MCP from the review server
 requirement_ids:
   - REQ-114
   - REQ-115
-revision: 5
-status: in_delivery
-status_reason: Being built in part 2 of docs/cap006_implementation_plan.md.
+revision: 6
+status: implemented
+status_reason: The review server serves a stateless MCP server at /mcp, refusing other hosts and origins, and offering change tools only on loopback (part 2 of docs/cap006_implementation_plan.md).

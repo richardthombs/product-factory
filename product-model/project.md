@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 122
 - Acceptance Criteria: 349
 - Tests: 374
-- Projected from events: 1317
-- Last event: EVT-20261221-0139 @ 2026-12-21T19:02:56.796Z
+- Projected from events: 1319
+- Last event: EVT-20261221-0141 @ 2026-12-21T19:22:54.662Z
 
 # Capabilities
 
@@ -1036,16 +1036,16 @@ Requirements:
   - Acceptance criteria:
     - **AC-271**: Given this repository's .gitignore, when it is compared with what init writes, then its Product Factory entries are the ones init writes, between the same delimiters, and the repository's own entries are outside them. `TEST-307`.
 
-## CAP-006 — Work on the product model through MCP (scoped)
+## CAP-006 — Work on the product model through MCP (partially_delivered)
 
 Enables agents to query, search and change the product model through an MCP server hosted by the review UI's server at /mcp.
-Status reason: Its four features, their requirements and acceptance criteria are specified.
+Status reason: FEAT-042 is implemented, and FEAT-044 is built apart from timing search, which part 3 adds.
 
 
-### FEAT-042 — Serve MCP from the review server (in_delivery)
+### FEAT-042 — Serve MCP from the review server (implemented)
 
 Hosts a stateless MCP server, using Streamable HTTP, at /mcp on the review UI's server, accepting requests only from the server's own address or loopback.
-Status reason: Being built in part 2 of docs/cap006_implementation_plan.md.
+Status reason: The review server serves a stateless MCP server at /mcp, refusing other hosts and origins, and offering change tools only on loopback (part 2 of docs/cap006_implementation_plan.md).
 
 
 Requirements:

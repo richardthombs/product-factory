@@ -78,6 +78,32 @@ The page updates by itself, without reloading, whenever a command adds product e
 
 Updates travel over a local channel for each repository folder: a named pipe on Windows, or a socket file in the temporary folder on macOS and Linux. The review server listens on it, and the commands, the test reporter and `fetch-test-results` send a one-line message after they finish. If no review server is running, they carry on without waiting more than 200 milliseconds. If you start a second review server for the same folder, it receives updates through the first.
 
+### Query the product model from an AI agent (MCP)
+
+The review server also serves an [MCP](https://modelcontextprotocol.io) server at `/mcp`, using Streamable HTTP, on the same port. It prints the address when it starts:
+
+```text
+Product model review UI running at http://127.0.0.1:5180/
+MCP server running at http://127.0.0.1:5180/mcp
+```
+
+Add that address to your agent as an HTTP MCP server. For example, in VS Code's `.vscode/mcp.json`:
+
+```json
+{ "servers": { "product-factory": { "type": "http", "url": "http://127.0.0.1:5180/mcp" } } }
+```
+
+or with Claude Code: `claude mcp add --transport http product-factory http://127.0.0.1:5180/mcp`.
+
+| Tool | What it does |
+|---|---|
+| `get_entity` | Returns one entity by id, such as `FEAT-014`: its name, description or text, the ids of its parents and children, its recorded status, its test status on each platform, whether and why it is deprecated, and every change to it. |
+| `list_entities` | Lists the entities of one type in id order, a page at a time, optionally only those beneath a given entity, or with a given recorded status or test status. Deprecated entities are left out unless `include_deprecated` is true. |
+
+The tools answer from one projection that the server keeps in memory and shares with the page. Before each answer it checks, in a few milliseconds, whether any event file, test result, the configuration or Git's checked-out branch has changed, and rebuilds only if something has, so answers always reflect the files on disk, including after a `git pull` or `git checkout`.
+
+The server keeps no sessions. It refuses, with status 403, any request whose `Host` header, or `Origin` header when there is one, names anything other than a loopback address or the address it listens on, so a web page cannot reach it through DNS rebinding.
+
 ## A worked example
 
 Propose a new feature on a branch, then check it before merging:
@@ -171,7 +197,7 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | `npm test` | Run the test suite; marked tests report their results to `test-events/` |
 | `npm run test-results` | Summarise the latest test results for every TEST, acceptance criterion and feature |
 | `npm run fetch-test-results` | Copy test runs from the sources in `product-factory.config.json`, such as CI artifacts, into `test-events/` |
-| `npm run review-ui` | Browse the product model and the latest test results in a web browser at `http://127.0.0.1:5180/` |
+| `npm run review-ui` | Browse the product model and the latest test results in a web browser at `http://127.0.0.1:5180/`, and query them from an AI agent through MCP at `http://127.0.0.1:5180/mcp` |
 
 Full options and examples for each command are in [`product-tools/README.md`](product-tools/README.md). Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` are written to the git-ignored `branch-delta/` folder.
 
