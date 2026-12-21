@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-321
+last_event_id: EVT-20261221-0072
+requirement_id: REQ-113
+revision: 2
+tests:
+  - TEST-357
+text: Given test results for a moved test scenario, or for the test scenarios of a moved acceptance criterion, when results are derived, then they count towards the target and the nodes above it, and no longer towards the original parent.

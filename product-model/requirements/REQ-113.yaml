@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-316
+  - AC-317
+  - AC-318
+  - AC-319
+  - AC-320
+  - AC-321
+description: The system shall provide move-acceptance-criterion, which moves an existing acceptance criterion, together with its test scenarios, to another existing requirement, and move-test, which moves an existing test scenario to another existing acceptance criterion, each writing one event and keeping every id unchanged.
+feature_id: FEAT-010
+id: REQ-113
+last_event_id: EVT-20261221-0071
+revision: 7

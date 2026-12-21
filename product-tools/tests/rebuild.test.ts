@@ -25,7 +25,7 @@ describe("rebuildModel", () => {
     expect(product).toMatchObject({ id: "PROD-001", name: SAMPLE.productName });
     const projectMarkdown = await readFile(path.join(modelRoot, "project.md"), "utf8");
     expect(projectMarkdown).toContain(`### FEAT-001 — ${SAMPLE.feature1}`);
-    expect(projectMarkdown).toContain(`**AC-001**: ${SAMPLE.acceptanceCriterion1} \`TEST-001\`.`);
+    expect(projectMarkdown).toContain(`**AC-001**: ${SAMPLE.acceptanceCriterion1} \`TEST-001\`, \`TEST-002\`.`);
     expect(await readFile(path.join(modelRoot, "indexes", "traceability-matrix.yaml"), "utf8")).toContain("- TEST-002");
   });
 

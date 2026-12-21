@@ -227,6 +227,20 @@ What the helper does:
 - writes a `RequirementMovedToFeature` event; every id stays the same
 - rebuilds `product-model/`
 
+To move an acceptance criterion, with its test scenarios, to another requirement, or a test scenario to another acceptance criterion:
+
+```bash
+npm run move-acceptance-criterion -- \
+  --acceptance-criterion AC-001 \
+  --requirement REQ-002
+
+npm run move-test -- \
+  --test TEST-001 \
+  --acceptance-criterion AC-002
+```
+
+Each verifies the entity and its target exist, that the entity is not already there, and that neither is deprecated, then writes one `AcceptanceCriterionMovedToRequirement` or `TestMovedToAcceptanceCriterion` event and rebuilds `product-model/`. Every id stays the same, so a moved test keeps its `[TEST-nnn]` marker and its results, which then count towards its new parent.
+
 To deprecate an existing feature:
 
 ```bash
@@ -377,6 +391,8 @@ Implemented event types:
 - `AcceptanceCriterionChanged`
 - `FeatureMovedToCapability`
 - `RequirementMovedToFeature`
+- `AcceptanceCriterionMovedToRequirement`
+- `TestMovedToAcceptanceCriterion`
 - `FeatureDeprecated`
 - `FeatureStatusChanged`
 - `CapabilityStatusChanged`

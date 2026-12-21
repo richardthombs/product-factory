@@ -55,7 +55,7 @@ features:
   - capability_id: CAP-001
     feature_id: FEAT-010
     status: implemented
-    status_reason: move-requirement and the RequirementMovedToFeature event are implemented and tested.
+    status_reason: move-acceptance-criterion and move-test move an acceptance criterion or a test scenario to another parent, keeping every id (REQ-113).
   - capability_id: CAP-001
     feature_id: FEAT-011
     status: implemented

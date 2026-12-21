@@ -95,6 +95,30 @@ payload:
   feature_id: FEAT-004
 ```
 
+### AcceptanceCriterionMovedToRequirement
+
+Use when an acceptance criterion belongs to a different requirement. It keeps its id and test scenarios.
+
+Example payload:
+
+```yaml
+payload:
+  acceptance_criterion_id: AC-031
+  requirement_id: REQ-012
+```
+
+### TestMovedToAcceptanceCriterion
+
+Use when a test scenario checks a different acceptance criterion. It keeps its id, so the test code's `[TEST-nnn]` marker and its results stay with it.
+
+Example payload:
+
+```yaml
+payload:
+  test_id: TEST-104
+  acceptance_criterion_id: AC-031
+```
+
 ### RequirementChanged
 
 Use when the expected behaviour of an existing requirement changes.
@@ -273,6 +297,8 @@ Examples:
 - `FeatureDeprecated` marks a feature as deprecated instead of silently removing it
 - `FeatureMovedToCapability` updates parent-child relationships and indexes
 - `RequirementMovedToFeature` moves a requirement and everything beneath it to another feature
+- `AcceptanceCriterionMovedToRequirement` moves an acceptance criterion and its test scenarios to another requirement
+- `TestMovedToAcceptanceCriterion` moves a test scenario to another acceptance criterion
 
 Projection should never erase history; it should represent current state while preserving the reviewable event history.
 

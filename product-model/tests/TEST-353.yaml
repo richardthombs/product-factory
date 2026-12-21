@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-317
+description: Run move-acceptance-criterion and move-test with an entity that does not exist, with a target that does not exist, and with the parent the entity is already in; each fails naming the problem and writes no event.
+id: TEST-353
+last_event_id: EVT-20261221-0064
+revision: 1

@@ -149,8 +149,35 @@ capabilities:
                 text: Given test results for the scenarios of a moved requirement, when results are derived, then they count towards the target feature and no longer towards the original feature.
             description: The system shall provide move-requirement, which moves an existing requirement, together with its acceptance criteria and their test scenarios, to another existing feature by writing a RequirementMovedToFeature event, keeping every id unchanged.
             requirement_id: REQ-091
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-316
+                tests:
+                  - TEST-352
+                text: Given an existing acceptance criterion and a different existing requirement, or an existing test scenario and a different existing acceptance criterion, when move-acceptance-criterion or move-test is run, then one AcceptanceCriterionMovedToRequirement or TestMovedToAcceptanceCriterion event is written and the projected model shows the moved entity, with any test scenarios beneath it, under the target and no longer under the original parent.
+              - acceptance_criterion_id: AC-317
+                tests:
+                  - TEST-353
+                text: Given an acceptance criterion, test scenario, requirement or target acceptance criterion that does not exist, or the parent the entity is already in, when move-acceptance-criterion or move-test runs, then it fails, names the problem and writes no event.
+              - acceptance_criterion_id: AC-318
+                tests:
+                  - TEST-354
+                text: Given an event stream with an AcceptanceCriterionMovedToRequirement or TestMovedToAcceptanceCriterion event naming a missing entity or target, or the parent the entity is already in, when the events are validated, then validation fails naming that event.
+              - acceptance_criterion_id: AC-319
+                tests:
+                  - TEST-355
+                text: Given a branch that moves an acceptance criterion or a test scenario, when branch-delta reports it and the review UI shows the changelog, then the change is described as the entity moving from one parent to the other.
+              - acceptance_criterion_id: AC-320
+                tests:
+                  - TEST-356
+                text: Given a branch that moves an acceptance criterion or a test scenario while the base branch has since changed that entity or its original or target parent, when reconcile-events runs, then it reports a conflict.
+              - acceptance_criterion_id: AC-321
+                tests:
+                  - TEST-357
+                text: Given test results for a moved test scenario, or for the test scenarios of a moved acceptance criterion, when results are derived, then they count towards the target and the nodes above it, and no longer towards the original parent.
+            description: The system shall provide move-acceptance-criterion, which moves an existing acceptance criterion, together with its test scenarios, to another existing requirement, and move-test, which moves an existing test scenario to another existing acceptance criterion, each writing one event and keeping every id unchanged.
+            requirement_id: REQ-113
         status: implemented
-        status_reason: move-requirement and the RequirementMovedToFeature event are implemented and tested.
+        status_reason: move-acceptance-criterion and move-test move an acceptance criterion or a test scenario to another parent, keeping every id (REQ-113).
       - feature_id: FEAT-011
         feature_name: Track capability and feature readiness
         requirements:
@@ -285,6 +312,7 @@ capabilities:
               - acceptance_criterion_id: AC-295
                 tests:
                   - TEST-331
+                  - TEST-358
                 text: Given a deprecated requirement, acceptance criterion or test scenario, when a command would add beneath it, change it or move it, then the command stops, saying it is deprecated, and writes nothing.
             description: The system shall refuse to add beneath, change or move a deprecated requirement, acceptance criterion or test scenario.
             requirement_id: REQ-108
@@ -1866,7 +1894,7 @@ capabilities:
         status_reason: This repository runs its own product model with the product-factory command built from the same commit, in its npm scripts, pre-push hook and CI, and its AGENTS.md, .gitattributes, .gitignore and pre-push hook hold the blocks init writes.
 product_id: PROD-001
 projected_from:
-  event_count: 1236
-  last_event_id: EVT-20261221-0058
-  last_occurred_at: 2026-12-21T16:17:06.850Z
-  test_count: 351
+  event_count: 1252
+  last_event_id: EVT-20261221-0074
+  last_occurred_at: 2026-12-21T17:01:26.966Z
+  test_count: 358

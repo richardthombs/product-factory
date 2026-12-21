@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 351
+test_count: 358
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1201,3 +1201,24 @@ tests:
   - acceptance_criterion_id: AC-315
     description: Run create-requirement on a temporary store with only a feature and a description; exactly one RequirementAdded event is written, and the projected requirement sits under the feature with no acceptance criteria.
     id: TEST-351
+  - acceptance_criterion_id: AC-316
+    description: Run move-acceptance-criterion on a temporary store to move an acceptance criterion with two test scenarios to another requirement, then run move-test to move one test scenario to another acceptance criterion; each writes one event, the moved entities keep their ids and sit under their targets, and the original parents no longer list them.
+    id: TEST-352
+  - acceptance_criterion_id: AC-317
+    description: Run move-acceptance-criterion and move-test with an entity that does not exist, with a target that does not exist, and with the parent the entity is already in; each fails naming the problem and writes no event.
+    id: TEST-353
+  - acceptance_criterion_id: AC-318
+    description: Validate event streams containing each move event for a missing entity, for a missing target, and for the parent the entity is already in; each is rejected with an error naming the event file.
+    id: TEST-354
+  - acceptance_criterion_id: AC-319
+    description: On a temporary branch that moves an acceptance criterion and a test scenario, run branch-delta and build the review UI changelog; both describe each entity as moved from its original parent to its target.
+    id: TEST-355
+  - acceptance_criterion_id: AC-320
+    description: Create a branch that moves an acceptance criterion and another that moves a test scenario, then change the moved entity on the base branch; reconcile-events reports a conflict for each move.
+    id: TEST-356
+  - acceptance_criterion_id: AC-321
+    description: Record passing results for the test scenarios of an acceptance criterion, move the criterion to a requirement in another feature and one of its scenarios to a criterion in a third feature, and derive results; each result counts towards its new parent's feature and not the original one.
+    id: TEST-357
+  - acceptance_criterion_id: AC-295
+    description: For a deprecated acceptance criterion and a deprecated test scenario, run move-acceptance-criterion and move-test, and move a live entity under a deprecated requirement or acceptance criterion; each command exits non-zero saying it is deprecated, and no event file is written.
+    id: TEST-358

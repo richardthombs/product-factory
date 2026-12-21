@@ -58,6 +58,8 @@ export const FIXTURE_COMMANDS = [
   ["change-test", "--test", "TEST-001", "--description", "Create a plan from a goal; it is saved, holding the goal."],
   ["move-feature", "--feature", "FEAT-002", "--capability", "CAP-002"],
   ["move-requirement", "--requirement", "REQ-003", "--feature", "FEAT-002"],
+  ["move-acceptance-criterion", "--acceptance-criterion", "AC-002", "--requirement", "REQ-001"],
+  ["move-test", "--test", "TEST-003", "--acceptance-criterion", "AC-001"],
   ["deprecate-test", "--test", "TEST-002", "--reason", "Covered by the criterion's own deprecation."],
   ["deprecate-acceptance-criterion", "--acceptance-criterion", "AC-004", "--reason", "Plans no longer need a title."],
   ["deprecate-requirement", "--requirement", "REQ-003", "--reason", "Names are now optional."],

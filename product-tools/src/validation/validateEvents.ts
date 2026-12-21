@@ -182,6 +182,8 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   const eventHistory = createEntityEventHistory();
   const currentFeatureCapabilities = new Map<string, string>();
   const currentRequirementFeatures = new Map<string, string>();
+  const currentAcceptanceCriterionRequirements = new Map<string, string>();
+  const currentTestAcceptanceCriteria = new Map<string, string>();
   const testSignatures = new Set<string>();
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
@@ -291,6 +293,8 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
             path: loaded.path,
             message: `AcceptanceCriterionAdded references missing requirement '${loaded.event.payload.requirement_id}'`,
           });
+        } else {
+          currentAcceptanceCriterionRequirements.set(loaded.event.payload.acceptance_criterion_id, loaded.event.payload.requirement_id);
         }
         recordEventImpact(eventHistory, "acceptance_criterion", loaded.event.payload.acceptance_criterion_id, loaded.event.id);
         if (entityIds.requirement.has(loaded.event.payload.requirement_id)) {
@@ -415,6 +419,62 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         }
         if (entityIds.feature.has(featureId)) {
           recordEventImpact(eventHistory, "feature", featureId, loaded.event.id);
+        }
+        break;
+      }
+      case "AcceptanceCriterionMovedToRequirement": {
+        const { acceptance_criterion_id: acceptanceCriterionId, requirement_id: requirementId } = loaded.event.payload;
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "AcceptanceCriterionMovedToRequirement requires ProductCreated to exist first" });
+        }
+        if (!entityIds.acceptance_criterion.has(acceptanceCriterionId)) {
+          errors.push({ path: loaded.path, message: `AcceptanceCriterionMovedToRequirement references missing acceptance criterion '${acceptanceCriterionId}'` });
+        }
+        if (!entityIds.requirement.has(requirementId)) {
+          errors.push({ path: loaded.path, message: `AcceptanceCriterionMovedToRequirement references missing requirement '${requirementId}'` });
+        }
+        const currentRequirementId = currentAcceptanceCriterionRequirements.get(acceptanceCriterionId);
+        if (currentRequirementId === requirementId) {
+          errors.push({ path: loaded.path, message: `AcceptanceCriterionMovedToRequirement would not change the requirement for acceptance criterion '${acceptanceCriterionId}'` });
+        } else if (currentRequirementId && entityIds.requirement.has(requirementId)) {
+          currentAcceptanceCriterionRequirements.set(acceptanceCriterionId, requirementId);
+        }
+        if (entityIds.acceptance_criterion.has(acceptanceCriterionId)) {
+          recordEventImpact(eventHistory, "acceptance_criterion", acceptanceCriterionId, loaded.event.id);
+        }
+        if (currentRequirementId && entityIds.requirement.has(currentRequirementId)) {
+          recordEventImpact(eventHistory, "requirement", currentRequirementId, loaded.event.id);
+        }
+        if (entityIds.requirement.has(requirementId)) {
+          recordEventImpact(eventHistory, "requirement", requirementId, loaded.event.id);
+        }
+        break;
+      }
+      case "TestMovedToAcceptanceCriterion": {
+        const { test_id: testId, acceptance_criterion_id: acceptanceCriterionId } = loaded.event.payload;
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "TestMovedToAcceptanceCriterion requires ProductCreated to exist first" });
+        }
+        if (!entityIds.test.has(testId)) {
+          errors.push({ path: loaded.path, message: `TestMovedToAcceptanceCriterion references missing test '${testId}'` });
+        }
+        if (!entityIds.acceptance_criterion.has(acceptanceCriterionId)) {
+          errors.push({ path: loaded.path, message: `TestMovedToAcceptanceCriterion references missing acceptance criterion '${acceptanceCriterionId}'` });
+        }
+        const currentAcceptanceCriterionId = currentTestAcceptanceCriteria.get(testId);
+        if (currentAcceptanceCriterionId === acceptanceCriterionId) {
+          errors.push({ path: loaded.path, message: `TestMovedToAcceptanceCriterion would not change the acceptance criterion for test '${testId}'` });
+        } else if (currentAcceptanceCriterionId && entityIds.acceptance_criterion.has(acceptanceCriterionId)) {
+          currentTestAcceptanceCriteria.set(testId, acceptanceCriterionId);
+        }
+        if (entityIds.test.has(testId)) {
+          recordEventImpact(eventHistory, "test", testId, loaded.event.id);
+        }
+        if (currentAcceptanceCriterionId && entityIds.acceptance_criterion.has(currentAcceptanceCriterionId)) {
+          recordEventImpact(eventHistory, "acceptance_criterion", currentAcceptanceCriterionId, loaded.event.id);
+        }
+        if (entityIds.acceptance_criterion.has(acceptanceCriterionId)) {
+          recordEventImpact(eventHistory, "acceptance_criterion", acceptanceCriterionId, loaded.event.id);
         }
         break;
       }
@@ -575,6 +635,8 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
             path: loaded.path,
             message: `TestCreated references missing acceptance criterion '${loaded.event.payload.acceptance_criterion_id}'`,
           });
+        } else {
+          currentTestAcceptanceCriteria.set(loaded.event.payload.test_id, loaded.event.payload.acceptance_criterion_id);
         }
 
         // Legacy tests are identified by where they were; scenarios by what they check.
@@ -741,6 +803,8 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       RequirementDeprecated: 0,
       AcceptanceCriterionDeprecated: 0,
       TestDeprecated: 0,
+      AcceptanceCriterionMovedToRequirement: 0,
+      TestMovedToAcceptanceCriterion: 0,
     },
   );
 }

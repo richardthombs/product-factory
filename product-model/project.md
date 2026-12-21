@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 5
 - Features: 41
-- Requirements: 112
-- Acceptance Criteria: 315
-- Tests: 351
-- Projected from events: 1236
-- Last event: EVT-20261221-0058 @ 2026-12-21T16:17:06.850Z
+- Requirements: 113
+- Acceptance Criteria: 321
+- Tests: 358
+- Projected from events: 1252
+- Last event: EVT-20261221-0074 @ 2026-12-21T17:01:26.966Z
 
 # Capabilities
 
@@ -96,7 +96,7 @@ Requirements:
 ### FEAT-010 — Reshape feature structure (implemented)
 
 Moves and deprecates existing features while preserving append-only product history.
-Status reason: move-requirement and the RequirementMovedToFeature event are implemented and tested.
+Status reason: move-acceptance-criterion and move-test move an acceptance criterion or a test scenario to another parent, keeping every id (REQ-113).
 
 
 Requirements:
@@ -114,6 +114,15 @@ Requirements:
     - **AC-233**: Given a branch that moves a requirement, when branch-delta reports it and the review UI shows the changelog, then the change is described as the requirement moving from one feature to the other. `TEST-262`.
     - **AC-234**: Given a branch that moves a requirement while the base branch has since changed that requirement or either feature, when reconcile-events runs, then it reports a conflict. `TEST-263`.
     - **AC-235**: Given test results for the scenarios of a moved requirement, when results are derived, then they count towards the target feature and no longer towards the original feature. `TEST-264`.
+
+- **REQ-113**: The system shall provide move-acceptance-criterion, which moves an existing acceptance criterion, together with its test scenarios, to another existing requirement, and move-test, which moves an existing test scenario to another existing acceptance criterion, each writing one event and keeping every id unchanged.
+  - Acceptance criteria:
+    - **AC-316**: Given an existing acceptance criterion and a different existing requirement, or an existing test scenario and a different existing acceptance criterion, when move-acceptance-criterion or move-test is run, then one AcceptanceCriterionMovedToRequirement or TestMovedToAcceptanceCriterion event is written and the projected model shows the moved entity, with any test scenarios beneath it, under the target and no longer under the original parent. `TEST-352`.
+    - **AC-317**: Given an acceptance criterion, test scenario, requirement or target acceptance criterion that does not exist, or the parent the entity is already in, when move-acceptance-criterion or move-test runs, then it fails, names the problem and writes no event. `TEST-353`.
+    - **AC-318**: Given an event stream with an AcceptanceCriterionMovedToRequirement or TestMovedToAcceptanceCriterion event naming a missing entity or target, or the parent the entity is already in, when the events are validated, then validation fails naming that event. `TEST-354`.
+    - **AC-319**: Given a branch that moves an acceptance criterion or a test scenario, when branch-delta reports it and the review UI shows the changelog, then the change is described as the entity moving from one parent to the other. `TEST-355`.
+    - **AC-320**: Given a branch that moves an acceptance criterion or a test scenario while the base branch has since changed that entity or its original or target parent, when reconcile-events runs, then it reports a conflict. `TEST-356`.
+    - **AC-321**: Given test results for a moved test scenario, or for the test scenarios of a moved acceptance criterion, when results are derived, then they count towards the target and the nodes above it, and no longer towards the original parent. `TEST-357`.
 
 ### FEAT-011 — Track capability and feature readiness (implemented)
 
@@ -195,7 +204,7 @@ Requirements:
 
 - **REQ-108**: The system shall refuse to add beneath, change or move a deprecated requirement, acceptance criterion or test scenario.
   - Acceptance criteria:
-    - **AC-295**: Given a deprecated requirement, acceptance criterion or test scenario, when a command would add beneath it, change it or move it, then the command stops, saying it is deprecated, and writes nothing. `TEST-331`.
+    - **AC-295**: Given a deprecated requirement, acceptance criterion or test scenario, when a command would add beneath it, change it or move it, then the command stops, saying it is deprecated, and writes nothing. `TEST-331`, `TEST-358`.
 
 - **REQ-109**: The review UI and branch-delta shall show these deprecations.
   - Acceptance criteria:

@@ -22,7 +22,7 @@ Run `npx product-factory <command> --help` for each command's options.
 
 - Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
 - Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
-- Move: `move-feature`, `move-requirement`
+- Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`

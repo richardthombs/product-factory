@@ -58,9 +58,11 @@ summary:
   requirements_deprecated: number
   acceptance_criteria_added: number
   acceptance_criteria_changed: number
+  acceptance_criteria_moved: number
   acceptance_criteria_deprecated: number
   tests_added: number
   tests_changed: number
+  tests_moved: number
   tests_deprecated: number
 
 change_categories:
@@ -133,6 +135,10 @@ changed_entities:
       - acceptance_criterion_id: string
     changed:
       - acceptance_criterion_id: string
+    moved:
+      - acceptance_criterion_id: string
+        from_requirement_id: string
+        to_requirement_id: string
     deprecated:
       - acceptance_criterion_id: string
         reason: string
@@ -141,6 +147,10 @@ changed_entities:
       - test_id: string
     changed:
       - test_id: string
+    moved:
+      - test_id: string
+        from_acceptance_criterion_id: string
+        to_acceptance_criterion_id: string
     deprecated:
       - test_id: string
         reason: string
@@ -217,7 +227,7 @@ Suggested mapping:
 
 - `CapabilityAdded`, `FeatureAdded`, `RequirementAdded`, `AcceptanceCriterionAdded`, `TestCreated` -> `extend` or `verify`
 - `ProductChanged`, `CapabilityChanged`, `FeatureChanged`, `RequirementChanged`, `AcceptanceCriterionChanged`, `TestChanged` -> `refine`
-- `FeatureMovedToCapability`, `RequirementMovedToFeature` -> `reshape`
+- `FeatureMovedToCapability`, `RequirementMovedToFeature`, `AcceptanceCriterionMovedToRequirement`, `TestMovedToAcceptanceCriterion` -> `reshape`
 - `FeatureDeprecated`, `RequirementDeprecated`, `AcceptanceCriterionDeprecated`, `TestDeprecated` -> `deprecate`
 - `FeatureStatusChanged`, `CapabilityStatusChanged` -> `readiness`
 

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-320
+description: Create a branch that moves an acceptance criterion and another that moves a test scenario, then change the moved entity on the base branch; reconcile-events reports a conflict for each move.
+id: TEST-356
+last_event_id: EVT-20261221-0070
+revision: 1

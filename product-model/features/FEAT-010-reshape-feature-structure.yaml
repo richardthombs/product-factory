@@ -4,11 +4,12 @@
 capability_id: CAP-001
 description: Moves and deprecates existing features while preserving append-only product history.
 id: FEAT-010
-last_event_id: EVT-20261220-0104
+last_event_id: EVT-20261221-0074
 name: Reshape feature structure
 requirement_ids:
   - REQ-010
   - REQ-091
-revision: 6
+  - REQ-113
+revision: 9
 status: implemented
-status_reason: move-requirement and the RequirementMovedToFeature event are implemented and tested.
+status_reason: move-acceptance-criterion and move-test move an acceptance criterion or a test scenario to another parent, keeping every id (REQ-113).

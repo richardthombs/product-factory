@@ -193,6 +193,20 @@ export const requirementMovedToFeaturePayloadSchema = z
   })
   .strict();
 
+export const acceptanceCriterionMovedToRequirementPayloadSchema = z
+  .object({
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+    requirement_id: requirementIdSchema,
+  })
+  .strict();
+
+export const testMovedToAcceptanceCriterionPayloadSchema = z
+  .object({
+    test_id: testIdSchema,
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+  })
+  .strict();
+
 export const featureDeprecatedPayloadSchema = z
   .object({
     feature_id: featureIdSchema,
@@ -296,6 +310,8 @@ export const EVENT_TYPES = [
   "RequirementDeprecated",
   "AcceptanceCriterionDeprecated",
   "TestDeprecated",
+  "AcceptanceCriterionMovedToRequirement",
+  "TestMovedToAcceptanceCriterion",
 ] as const;
 
 const baseEventSchema = z
@@ -351,6 +367,14 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("RequirementMovedToFeature"),
     payload: requirementMovedToFeaturePayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("AcceptanceCriterionMovedToRequirement"),
+    payload: acceptanceCriterionMovedToRequirementPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("TestMovedToAcceptanceCriterion"),
+    payload: testMovedToAcceptanceCriterionPayloadSchema,
   }),
   baseEventSchema.extend({
     type: z.literal("FeatureDeprecated"),

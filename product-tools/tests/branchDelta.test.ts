@@ -90,9 +90,11 @@ describe("branchDelta", () => {
         requirements_deprecated: 0,
         acceptance_criteria_added: 0,
         acceptance_criteria_changed: 0,
+        acceptance_criteria_moved: 0,
         acceptance_criteria_deprecated: 0,
         tests_added: 0,
         tests_changed: 0,
+        tests_moved: 0,
         tests_deprecated: 0,
       },
       change_categories: ["extend"],
@@ -134,11 +136,13 @@ describe("branchDelta", () => {
         acceptance_criteria: {
           added: [],
           changed: [],
+          moved: [],
           deprecated: [],
         },
         tests: {
           added: [],
           changed: [],
+          moved: [],
           deprecated: [],
         },
       },
@@ -305,9 +309,11 @@ describe("branchDelta", () => {
       requirements_deprecated: 0,
       acceptance_criteria_added: 0,
       acceptance_criteria_changed: 1,
+      acceptance_criteria_moved: 0,
       acceptance_criteria_deprecated: 0,
       tests_added: 0,
       tests_changed: 0,
+      tests_moved: 0,
       tests_deprecated: 0,
     });
     expect(report.changed_entities).toEqual({
@@ -337,11 +343,13 @@ describe("branchDelta", () => {
       acceptance_criteria: {
         added: [],
         changed: [{ acceptance_criterion_id: "AC-001" }],
+        moved: [],
         deprecated: [],
       },
       tests: {
         added: [],
         changed: [],
+        moved: [],
         deprecated: [],
       },
     });
@@ -472,9 +480,11 @@ describe("branchDelta", () => {
       requirements_deprecated: 0,
       acceptance_criteria_added: 1,
       acceptance_criteria_changed: 0,
+      acceptance_criteria_moved: 0,
       acceptance_criteria_deprecated: 0,
       tests_added: 0,
       tests_changed: 0,
+      tests_moved: 0,
       tests_deprecated: 0,
     });
     expect(report.change_categories).toEqual(["extend"]);
@@ -487,6 +497,7 @@ describe("branchDelta", () => {
     expect(report.changed_entities.acceptance_criteria).toEqual({
       added: [{ acceptance_criterion_id: "AC-001" }],
       changed: [],
+      moved: [],
       deprecated: [],
     });
     expect(report.contextual_changes.capabilities[0].features[0].requirements[0].change_notes).toEqual(["added"]);
@@ -629,9 +640,11 @@ describe("branchDelta", () => {
       requirements_deprecated: 0,
       acceptance_criteria_added: 0,
       acceptance_criteria_changed: 0,
+      acceptance_criteria_moved: 0,
       acceptance_criteria_deprecated: 0,
       tests_added: 0,
       tests_changed: 0,
+      tests_moved: 0,
       tests_deprecated: 0,
     });
     expect(report.change_categories).toEqual(["extend"]);

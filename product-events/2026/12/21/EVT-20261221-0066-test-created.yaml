@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0066
+type: TestCreated
+occurred_at: 2026-12-21T16:42:26.521Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-318
+        expected_revision: 1
+payload:
+  test_id: TEST-354
+  acceptance_criterion_id: AC-318
+  description: Validate event streams containing each move event for a missing
+    entity, for a missing target, and for the parent the entity is already in;
+    each is rejected with an error naming the event file.

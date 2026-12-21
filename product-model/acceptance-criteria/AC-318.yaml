@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-318
+last_event_id: EVT-20261221-0066
+requirement_id: REQ-113
+revision: 2
+tests:
+  - TEST-354
+text: Given an event stream with an AcceptanceCriterionMovedToRequirement or TestMovedToAcceptanceCriterion event naming a missing entity or target, or the parent the entity is already in, when the events are validated, then validation fails naming that event.

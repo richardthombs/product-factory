@@ -259,13 +259,29 @@ describe("deprecated entities refuse changes", () => {
     await expectRefused(store, "create-acceptance-criterion", ["--requirement", "REQ-002", "--text", "Given more, then more."], "is deprecated");
     await expectRefused(store, "change-requirement", ["--requirement", "REQ-002", "--description", "Changed."], "is deprecated");
     await expectRefused(store, "move-requirement", ["--requirement", "REQ-002", "--feature", "FEAT-002"], "is deprecated");
-    // The acceptance criterion: add a test scenario beneath it, change it. No command moves one.
+    // The acceptance criterion: add a test scenario beneath it, change it. TEST-358 covers moving one.
     await expectRefused(store, "create-test", ["--acceptance-criterion", "AC-002", "--description", "More."], "is deprecated");
     await expectRefused(store, "change-acceptance-criterion", ["--acceptance-criterion", "AC-002", "--text", "Changed."], "is deprecated");
-    // The test scenario: change it. Nothing is added beneath one, and no command moves one.
+    // The test scenario: change it. Nothing is added beneath one; TEST-358 covers moving one.
     await expectRefused(store, "change-test", ["--test", "TEST-001", "--description", "Changed."], "is deprecated");
     // Beneath the deprecated requirement, its criterion is deprecated too.
     await expectRefused(store, "change-acceptance-criterion", ["--acceptance-criterion", "AC-003", "--text", "Changed."], "requirement REQ-002 above it is deprecated");
+  });
+});
+
+describe("moving deprecated entities", () => {
+  it("stops move-acceptance-criterion and move-test for a deprecated entity, or a deprecated target [TEST-358]", async () => {
+    const store = await createStore();
+    await deprecateRequirement({ requirementId: "REQ-002", reason: "Covered elsewhere.", ...folders(store) });
+    await deprecateAcceptanceCriterion({ acceptanceCriterionId: "AC-002", reason: "No longer wanted.", ...folders(store) });
+    await deprecateTest({ testId: "TEST-001", reason: "Checked by hand now.", ...folders(store) });
+
+    // A deprecated acceptance criterion and a deprecated test scenario cannot be moved.
+    await expectRefused(store, "move-acceptance-criterion", ["--acceptance-criterion", "AC-002", "--requirement", "REQ-003"], "Acceptance criterion AC-002 is deprecated");
+    await expectRefused(store, "move-test", ["--test", "TEST-001", "--acceptance-criterion", "AC-004"], "Test scenario TEST-001 is deprecated");
+    // Nothing can be moved beneath a deprecated requirement or acceptance criterion.
+    await expectRefused(store, "move-acceptance-criterion", ["--acceptance-criterion", "AC-004", "--requirement", "REQ-002"], "Requirement REQ-002 is deprecated");
+    await expectRefused(store, "move-test", ["--test", "TEST-003", "--acceptance-criterion", "AC-002"], "Acceptance criterion AC-002 is deprecated");
   });
 });
 

@@ -123,13 +123,21 @@ function renderRequirement(requirement: BranchDeltaRequirementContext): string[]
 function renderAcceptanceCriterion(acceptanceCriterion: BranchDeltaAcceptanceCriterionContext): string[] {
   const notes = normalizeChangeNotes(acceptanceCriterion.change_notes);
   const testsSuffix = acceptanceCriterion.tests.length > 0
-    ? ` ${acceptanceCriterion.tests.map((test) => `\`${test.test_id}\`${test.deprecated_reason !== undefined ? ` *(deprecated: ${test.deprecated_reason})*` : ""}`).join(", ")}.`
+    ? ` ${acceptanceCriterion.tests.map(renderTest).join(", ")}.`
     : "";
 
   return [
     `    - **${acceptanceCriterion.acceptance_criterion_id}**${formatInlineNotes(notes.labels)}: ${acceptanceCriterion.text}${testsSuffix}`,
     ...(notes.details.length > 0 ? [`      - Change details: ${notes.details.join("; ")}`] : []),
   ];
+}
+
+function renderTest(test: BranchDeltaAcceptanceCriterionContext["tests"][number]): string {
+  const notes = [
+    ...(test.moved_from_acceptance_criterion_id !== undefined ? [`moved from ${test.moved_from_acceptance_criterion_id}`] : []),
+    ...(test.deprecated_reason !== undefined ? [`deprecated: ${test.deprecated_reason}`] : []),
+  ];
+  return `\`${test.test_id}\`${formatInlineNotes(notes)}`;
 }
 
 function normalizeChangeNotes(notes: string[]): { labels: string[]; details: string[] } {
@@ -154,8 +162,9 @@ function normalizeChangeNotes(notes: string[]): { labels: string[]; details: str
       continue;
     }
 
-    if (note.startsWith("requirement ") && note.includes(" moved to ")) {
-      labels.push("requirement moved out");
+    const movedOut = /^(requirement|acceptance criterion|test) \S+ moved to /.exec(note);
+    if (movedOut) {
+      labels.push(`${movedOut[1]} moved out`);
       details.push(note);
       continue;
     }

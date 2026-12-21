@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:85e77c629f013367 -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:b86dac7cac90314e -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -24,7 +24,7 @@ Run `npx product-factory <command> --help` for each command's options.
 
 - Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
 - Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
-- Move: `move-feature`, `move-requirement`
+- Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
@@ -367,7 +367,7 @@ Use this when product-model clarification shows a feature belongs under a differ
 
 ---
 
-## 10. Move an existing requirement to another feature
+## 10. Move an existing requirement, acceptance criterion or test scenario
 
 ```bash
 npm run move-requirement -- \
@@ -383,6 +383,20 @@ What it does:
 - rebuilds `product-model/`
 
 Use this when a requirement belongs to a different feature, for example when splitting a feature in two. Reword the requirement afterwards with `change-requirement` if its wording assumed the old feature.
+
+To move an acceptance criterion, with its test scenarios, to another requirement, or a test scenario to another acceptance criterion:
+
+```bash
+npm run move-acceptance-criterion -- \
+  --acceptance-criterion AC-001 \
+  --requirement REQ-002
+
+npm run move-test -- \
+  --test TEST-001 \
+  --acceptance-criterion AC-002
+```
+
+Each verifies the entity and its target exist, that the entity is not already there, and that neither is deprecated, then writes one `AcceptanceCriterionMovedToRequirement` or `TestMovedToAcceptanceCriterion` event and rebuilds `product-model/`. Every id stays the same, so a moved test keeps its `[TEST-nnn]` marker and its results, which then count towards its new parent.
 
 ---
 
@@ -529,6 +543,8 @@ Use:
 - `change-acceptance-criterion`
 - `move-feature`
 - `move-requirement`
+- `move-acceptance-criterion`
+- `move-test`
 - `deprecate-feature`
 - `deprecate-requirement`
 - `deprecate-acceptance-criterion`
@@ -610,6 +626,8 @@ The current vertical slice supports:
 - `AcceptanceCriterionChanged`
 - `FeatureMovedToCapability`
 - `RequirementMovedToFeature`
+- `AcceptanceCriterionMovedToRequirement`
+- `TestMovedToAcceptanceCriterion`
 - `FeatureDeprecated`
 - `FeatureStatusChanged`
 - `CapabilityStatusChanged`
@@ -698,6 +716,12 @@ Use `move-feature`.
 
 ### If asked to move a requirement to a different feature
 Use `move-requirement`.
+
+### If asked to move an acceptance criterion to a different requirement
+Use `move-acceptance-criterion`.
+
+### If asked to move a test scenario to a different acceptance criterion
+Use `move-test`.
 
 ### If asked to deprecate an existing feature
 Use `deprecate-feature`.

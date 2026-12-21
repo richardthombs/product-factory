@@ -98,11 +98,13 @@ function buildChangedEntities(
     acceptance_criteria: {
       added: [],
       changed: [],
+      moved: [],
       deprecated: [],
     },
     tests: {
       added: [],
       changed: [],
+      moved: [],
       deprecated: [],
     },
   };
@@ -113,6 +115,14 @@ function buildChangedEntities(
 
   const currentRequirementFeatures = new Map(
     [...baseState.requirements.values()].map((requirement) => [requirement.id, requirement.featureId]),
+  );
+
+  const currentAcceptanceCriterionRequirements = new Map(
+    [...baseState.acceptanceCriteria.values()].map((acceptanceCriterion) => [acceptanceCriterion.id, acceptanceCriterion.requirementId]),
+  );
+
+  const currentTestAcceptanceCriteria = new Map(
+    [...baseState.tests.values()].map((test) => [test.id, test.acceptanceCriterionId]),
   );
 
   for (const { event } of branchOnlyEvents) {
@@ -140,6 +150,23 @@ function buildChangedEntities(
         break;
       case "AcceptanceCriterionAdded":
         changedEntities.acceptance_criteria.added.push({ acceptance_criterion_id: event.payload.acceptance_criterion_id });
+        currentAcceptanceCriterionRequirements.set(event.payload.acceptance_criterion_id, event.payload.requirement_id);
+        break;
+      case "AcceptanceCriterionMovedToRequirement":
+        changedEntities.acceptance_criteria.moved.push({
+          acceptance_criterion_id: event.payload.acceptance_criterion_id,
+          from_requirement_id: currentAcceptanceCriterionRequirements.get(event.payload.acceptance_criterion_id) ?? null,
+          to_requirement_id: event.payload.requirement_id,
+        });
+        currentAcceptanceCriterionRequirements.set(event.payload.acceptance_criterion_id, event.payload.requirement_id);
+        break;
+      case "TestMovedToAcceptanceCriterion":
+        changedEntities.tests.moved.push({
+          test_id: event.payload.test_id,
+          from_acceptance_criterion_id: currentTestAcceptanceCriteria.get(event.payload.test_id) ?? null,
+          to_acceptance_criterion_id: event.payload.acceptance_criterion_id,
+        });
+        currentTestAcceptanceCriteria.set(event.payload.test_id, event.payload.acceptance_criterion_id);
         break;
       case "FeatureChanged":
         changedEntities.features.changed.push({ feature_id: event.payload.feature_id, ...newValues(event.payload) });
@@ -186,6 +213,7 @@ function buildChangedEntities(
         break;
       case "TestCreated":
         changedEntities.tests.added.push({ test_id: event.payload.test_id });
+        currentTestAcceptanceCriteria.set(event.payload.test_id, event.payload.acceptance_criterion_id);
         break;
       case "TestChanged":
         changedEntities.tests.changed.push({ test_id: event.payload.test_id });
@@ -244,9 +272,14 @@ function buildChangedEntities(
   changedEntities.acceptance_criteria.changed = changedEntities.acceptance_criteria.changed.filter(
     (item) => !addedAcceptanceCriterionIds.has(item.acceptance_criterion_id),
   );
+  // Like requirements, an acceptance criterion or test added on this branch is reported where it ends up, not as a move.
+  changedEntities.acceptance_criteria.moved = changedEntities.acceptance_criteria.moved.filter(
+    (item) => !addedAcceptanceCriterionIds.has(item.acceptance_criterion_id),
+  );
 
   const addedTestIds = new Set(changedEntities.tests.added.map((item) => item.test_id));
   changedEntities.tests.changed = changedEntities.tests.changed.filter((item) => !addedTestIds.has(item.test_id));
+  changedEntities.tests.moved = changedEntities.tests.moved.filter((item) => !addedTestIds.has(item.test_id));
 
   return changedEntities;
 }
@@ -394,6 +427,13 @@ function buildImpactedEntities(
   for (const acceptanceCriterion of changedEntities.acceptance_criteria.changed) {
     addAcceptanceCriterionImpact(acceptanceCriterion.acceptance_criterion_id);
   }
+  for (const acceptanceCriterion of changedEntities.acceptance_criteria.moved) {
+    addAcceptanceCriterionImpact(acceptanceCriterion.acceptance_criterion_id);
+    if (acceptanceCriterion.from_requirement_id) {
+      addRequirementImpact(acceptanceCriterion.from_requirement_id);
+    }
+    addRequirementImpact(acceptanceCriterion.to_requirement_id);
+  }
   for (const acceptanceCriterion of changedEntities.acceptance_criteria.deprecated) {
     addAcceptanceCriterionImpact(acceptanceCriterion.acceptance_criterion_id);
   }
@@ -406,6 +446,13 @@ function buildImpactedEntities(
   }
   for (const test of changedEntities.tests.changed) {
     addTestImpact(test.test_id);
+  }
+  for (const test of changedEntities.tests.moved) {
+    addTestImpact(test.test_id);
+    if (test.from_acceptance_criterion_id) {
+      addAcceptanceCriterionImpact(test.from_acceptance_criterion_id);
+    }
+    addAcceptanceCriterionImpact(test.to_acceptance_criterion_id);
   }
   for (const test of changedEntities.tests.deprecated) {
     addTestImpact(test.test_id);
@@ -442,15 +489,19 @@ function buildContextualChanges(
     ...changedEntities.requirements.changed.map((item) => item.requirement_id),
     ...changedEntities.requirements.moved.map((item) => item.requirement_id),
     ...changedEntities.requirements.deprecated.map((item) => item.requirement_id),
+    ...changedEntities.acceptance_criteria.moved.flatMap((item) => (item.from_requirement_id ? [item.from_requirement_id] : [])),
   ]);
   const changedAcceptanceCriterionIds = new Set([
     ...changedEntities.acceptance_criteria.added.map((item) => item.acceptance_criterion_id),
     ...changedEntities.acceptance_criteria.changed.map((item) => item.acceptance_criterion_id),
+    ...changedEntities.acceptance_criteria.moved.map((item) => item.acceptance_criterion_id),
     ...changedEntities.acceptance_criteria.deprecated.map((item) => item.acceptance_criterion_id),
+    ...changedEntities.tests.moved.flatMap((item) => (item.from_acceptance_criterion_id ? [item.from_acceptance_criterion_id] : [])),
   ]);
   const changedTestIds = new Set([
     ...changedEntities.tests.added.map((item) => item.test_id),
     ...changedEntities.tests.changed.map((item) => item.test_id),
+    ...changedEntities.tests.moved.map((item) => item.test_id),
     ...changedEntities.tests.deprecated.map((item) => item.test_id),
   ]);
 
@@ -563,6 +614,9 @@ function buildContextualChanges(
     if (requirementMove) {
       notes.push(`moved from ${requirementMove.from_feature_id ?? "unknown"} to ${requirementMove.to_feature_id}`);
     }
+    for (const move of changedEntities.acceptance_criteria.moved.filter((item) => item.from_requirement_id === requirementId)) {
+      notes.push(`acceptance criterion ${move.acceptance_criterion_id} moved to ${move.to_requirement_id}`);
+    }
     const requirementDeprecation = changedEntities.requirements.deprecated.find((item) => item.requirement_id === requirementId);
     if (requirementDeprecation) {
       notes.push(`deprecated: ${requirementDeprecation.reason}`);
@@ -597,6 +651,13 @@ function buildContextualChanges(
     if (changedEntities.acceptance_criteria.changed.some((item) => item.acceptance_criterion_id === acceptanceCriterionId)) {
       notes.push("changed");
     }
+    const acceptanceCriterionMove = changedEntities.acceptance_criteria.moved.find((item) => item.acceptance_criterion_id === acceptanceCriterionId);
+    if (acceptanceCriterionMove) {
+      notes.push(`moved from ${acceptanceCriterionMove.from_requirement_id ?? "unknown"} to ${acceptanceCriterionMove.to_requirement_id}`);
+    }
+    for (const move of changedEntities.tests.moved.filter((item) => item.from_acceptance_criterion_id === acceptanceCriterionId)) {
+      notes.push(`test ${move.test_id} moved to ${move.to_acceptance_criterion_id}`);
+    }
     const acceptanceCriterionDeprecation = changedEntities.acceptance_criteria.deprecated.find(
       (item) => item.acceptance_criterion_id === acceptanceCriterionId,
     );
@@ -623,7 +684,12 @@ function buildContextualChanges(
     const acceptanceCriterionContext = ensureAcceptanceCriterion(test.acceptanceCriterionId);
     if (!acceptanceCriterionContext.tests.some((item) => item.test_id === testId)) {
       const deprecation = changedEntities.tests.deprecated.find((item) => item.test_id === testId);
-      acceptanceCriterionContext.tests.push({ test_id: test.id, ...(deprecation ? { deprecated_reason: deprecation.reason } : {}) });
+      const move = changedEntities.tests.moved.find((item) => item.test_id === testId);
+      acceptanceCriterionContext.tests.push({
+        test_id: test.id,
+        ...(move ? { moved_from_acceptance_criterion_id: move.from_acceptance_criterion_id ?? "unknown" } : {}),
+        ...(deprecation ? { deprecated_reason: deprecation.reason } : {}),
+      });
     }
   };
 
@@ -712,9 +778,11 @@ function summarizeChangedEntities(changedEntities: BranchDeltaChangedEntities): 
     requirements_deprecated: changedEntities.requirements.deprecated.length,
     acceptance_criteria_added: changedEntities.acceptance_criteria.added.length,
     acceptance_criteria_changed: changedEntities.acceptance_criteria.changed.length,
+    acceptance_criteria_moved: changedEntities.acceptance_criteria.moved.length,
     acceptance_criteria_deprecated: changedEntities.acceptance_criteria.deprecated.length,
     tests_added: changedEntities.tests.added.length,
     tests_changed: changedEntities.tests.changed.length,
+    tests_moved: changedEntities.tests.moved.length,
     tests_deprecated: changedEntities.tests.deprecated.length,
   };
 }
@@ -749,6 +817,8 @@ function inferChangeCategories(
         break;
       case "FeatureMovedToCapability":
       case "RequirementMovedToFeature":
+      case "AcceptanceCriterionMovedToRequirement":
+      case "TestMovedToAcceptanceCriterion":
         break;
       case "FeatureDeprecated":
       case "RequirementDeprecated":
@@ -781,7 +851,12 @@ function inferChangeCategories(
   ) {
     categories.add("refine");
   }
-  if (changedEntities.features.moved.length > 0 || changedEntities.requirements.moved.length > 0) {
+  if (
+    changedEntities.features.moved.length > 0
+    || changedEntities.requirements.moved.length > 0
+    || changedEntities.acceptance_criteria.moved.length > 0
+    || changedEntities.tests.moved.length > 0
+  ) {
     categories.add("reshape");
   }
   if (
@@ -860,6 +935,18 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
         ...emptyEntityRefs(),
         feature_ids: [event.payload.feature_id],
         requirement_ids: [event.payload.requirement_id],
+      };
+    case "AcceptanceCriterionMovedToRequirement":
+      return {
+        ...emptyEntityRefs(),
+        requirement_ids: [event.payload.requirement_id],
+        acceptance_criterion_ids: [event.payload.acceptance_criterion_id],
+      };
+    case "TestMovedToAcceptanceCriterion":
+      return {
+        ...emptyEntityRefs(),
+        acceptance_criterion_ids: [event.payload.acceptance_criterion_id],
+        test_ids: [event.payload.test_id],
       };
     case "FeatureDeprecated":
     case "FeatureStatusChanged":

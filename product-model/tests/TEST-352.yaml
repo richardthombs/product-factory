@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-316
+description: Run move-acceptance-criterion on a temporary store to move an acceptance criterion with two test scenarios to another requirement, then run move-test to move one test scenario to another acceptance criterion; each writes one event, the moved entities keep their ids and sit under their targets, and the original parents no longer list them.
+id: TEST-352
+last_event_id: EVT-20261221-0062
+revision: 1

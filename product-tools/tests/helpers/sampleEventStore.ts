@@ -17,6 +17,8 @@ import { deprecateAcceptanceCriterion, deprecateRequirement, deprecateTest } fro
 import { deprecateFeature } from "../../src/commands/deprecateFeature.js";
 import { moveFeature } from "../../src/commands/moveFeature.js";
 import { moveRequirement } from "../../src/commands/moveRequirement.js";
+import { moveAcceptanceCriterion } from "../../src/commands/moveAcceptanceCriterion.js";
+import { moveTest } from "../../src/commands/moveTest.js";
 import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
 import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
 import { projectModel } from "../../src/projection/projectModel.js";
@@ -70,6 +72,8 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  * - EVT-0027 ProductChanged PROD-001; EVT-0028 CapabilityChanged CAP-002 (descriptions only)
  * - EVT-0029 TestCreated TEST-003 for AC-005; EVT-0030 TestDeprecated TEST-003;
  *   EVT-0031 AcceptanceCriterionDeprecated AC-005; EVT-0032 RequirementDeprecated REQ-004 (all under deprecated FEAT-003)
+ * - EVT-0033 AcceptanceCriterionMovedToRequirement AC-004 from REQ-003 to REQ-002 (both in FEAT-002)
+ * - EVT-0034 TestMovedToAcceptanceCriterion TEST-002 from AC-002 to AC-001 (both in FEAT-001)
  *
  * The product model is projected into modelRoot.
  */
@@ -147,6 +151,8 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await deprecateTest({ testId: "TEST-003", reason: "Replaced by a manual check.", occurredAt: at(21), ...common });
   await deprecateAcceptanceCriterion({ acceptanceCriterionId: "AC-005", reason: "No longer applies.", occurredAt: at(22), ...common });
   await deprecateRequirement({ requirementId: "REQ-004", reason: "The idea was dropped.", occurredAt: at(23), ...common });
+  await moveAcceptanceCriterion({ acceptanceCriterionId: "AC-004", requirementId: "REQ-002", occurredAt: at(24), ...common });
+  await moveTest({ testId: "TEST-002", acceptanceCriterionId: "AC-001", occurredAt: at(25), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -154,12 +160,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 32,
+  eventCount: 34,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 3,
-  lastEventId: "EVT-20260601-0032",
-  lastOccurredAt: at(23),
+  lastEventId: "EVT-20260601-0034",
+  lastOccurredAt: at(25),
 } as const;

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261221-0074
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T17:01:26.966Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-010
+        expected_revision: 8
+payload:
+  feature_id: FEAT-010
+  status: implemented
+  reason: move-acceptance-criterion and move-test move an acceptance criterion or
+    a test scenario to another parent, keeping every id (REQ-113).

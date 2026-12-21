@@ -51,6 +51,8 @@
     "change-acceptance-criterion": "node product-tools/scripts/run-built.mjs change-acceptance-criterion",
     "move-feature": "node product-tools/scripts/run-built.mjs move-feature",
     "move-requirement": "node product-tools/scripts/run-built.mjs move-requirement",
+    "move-acceptance-criterion": "node product-tools/scripts/run-built.mjs move-acceptance-criterion",
+    "move-test": "node product-tools/scripts/run-built.mjs move-test",
     "deprecate-feature": "node product-tools/scripts/run-built.mjs deprecate-feature",
     "deprecate-requirement": "node product-tools/scripts/run-built.mjs deprecate-requirement",
     "deprecate-acceptance-criterion": "node product-tools/scripts/run-built.mjs deprecate-acceptance-criterion",

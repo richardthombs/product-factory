@@ -39,8 +39,8 @@ describe("projectModel", () => {
     expect(projectMarkdown).toContain(`## CAP-002 — ${SAMPLE.capability2}`);
     expect(projectMarkdown).toContain(`### FEAT-001 — ${SAMPLE.feature1}`);
     expect(projectMarkdown).toContain(SAMPLE.feature1Description);
-    expect(projectMarkdown).toContain(`**AC-001**: ${SAMPLE.acceptanceCriterion1} \`TEST-001\`.`);
-    expect(projectMarkdown).toContain(`**AC-002**: ${SAMPLE.acceptanceCriterion2} \`TEST-002\`.`);
+    expect(projectMarkdown).toContain(`**AC-001**: ${SAMPLE.acceptanceCriterion1} \`TEST-001\`, \`TEST-002\`.`);
+    expect(projectMarkdown).toContain(`**AC-002**: ${SAMPLE.acceptanceCriterion2}\n`);
     // A feature appears under the capability it was moved to.
     expect(projectMarkdown.indexOf(`### FEAT-002 — ${SAMPLE.feature2}`)).toBeGreaterThan(projectMarkdown.indexOf("## CAP-002"));
 
@@ -68,10 +68,10 @@ describe("projectModel", () => {
     expect(scenario).toMatchObject({ acceptance_criterion_id: "AC-001", description: SAMPLE.test1, revision: 2, last_event_id: "EVT-20260601-0024" });
     expect(scenario).not.toHaveProperty("file_path");
     const legacy = YAML.parse(await readFile(path.join(modelRoot, "tests", "TEST-002.yaml"), "utf8"));
-    expect(legacy).toMatchObject({ acceptance_criterion_id: "AC-002", file_path: SAMPLE.legacyTestFile, test_name: SAMPLE.legacyTestName });
+    expect(legacy).toMatchObject({ acceptance_criterion_id: "AC-001", file_path: SAMPLE.legacyTestFile, test_name: SAMPLE.legacyTestName });
     expect(legacy).not.toHaveProperty("description");
     const acceptanceCriterion = YAML.parse(await readFile(path.join(modelRoot, "acceptance-criteria", "AC-001.yaml"), "utf8"));
-    expect(acceptanceCriterion.tests).toEqual(["TEST-001"]);
+    expect(acceptanceCriterion.tests).toEqual(["TEST-001", "TEST-002"]);
 
     // Revisions count every event that affected an entity.
     const feature = YAML.parse(await readFile(path.join(modelRoot, "features", "FEAT-001-write-plans.yaml"), "utf8"));

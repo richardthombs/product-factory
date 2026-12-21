@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261221-0062
+type: TestCreated
+occurred_at: 2026-12-21T16:42:15.192Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-316
+        expected_revision: 1
+payload:
+  test_id: TEST-352
+  acceptance_criterion_id: AC-316
+  description: Run move-acceptance-criterion on a temporary store to move an
+    acceptance criterion with two test scenarios to another requirement, then
+    run move-test to move one test scenario to another acceptance criterion;
+    each writes one event, the moved entities keep their ids and sit under their
+    targets, and the original parents no longer list them.

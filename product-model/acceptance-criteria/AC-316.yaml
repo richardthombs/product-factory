@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-316
+last_event_id: EVT-20261221-0062
+requirement_id: REQ-113
+revision: 2
+tests:
+  - TEST-352
+text: Given an existing acceptance criterion and a different existing requirement, or an existing test scenario and a different existing acceptance criterion, when move-acceptance-criterion or move-test is run, then one AcceptanceCriterionMovedToRequirement or TestMovedToAcceptanceCriterion event is written and the projected model shows the moved entity, with any test scenarios beneath it, under the target and no longer under the original parent.

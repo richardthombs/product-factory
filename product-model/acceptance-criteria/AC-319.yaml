@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-319
+last_event_id: EVT-20261221-0068
+requirement_id: REQ-113
+revision: 2
+tests:
+  - TEST-355
+text: Given a branch that moves an acceptance criterion or a test scenario, when branch-delta reports it and the review UI shows the changelog, then the change is described as the entity moving from one parent to the other.

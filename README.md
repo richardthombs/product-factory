@@ -147,6 +147,8 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | `npm run change-test` | Change a test scenario's description |
 | `npm run move-feature` | Move a feature to a different capability |
 | `npm run move-requirement` | Move a requirement, with its acceptance criteria and test scenarios, to a different feature |
+| `npm run move-acceptance-criterion` | Move an acceptance criterion, with its test scenarios, to a different requirement |
+| `npm run move-test` | Move a test scenario to a different acceptance criterion |
 | `npm run deprecate-feature` | Mark a feature as deprecated, keeping its history |
 | `npm run deprecate-requirement` | Mark a requirement as deprecated, keeping its history |
 | `npm run deprecate-acceptance-criterion` | Mark an acceptance criterion as deprecated, keeping its history |

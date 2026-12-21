@@ -267,6 +267,50 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       touchEntity(state.entityRevisions, "feature", targetFeature.id, event.id);
       break;
     }
+    case "AcceptanceCriterionMovedToRequirement": {
+      const acceptanceCriterion = state.acceptanceCriteria.get(event.payload.acceptance_criterion_id);
+      if (!acceptanceCriterion) {
+        throw new Error(`Cannot replay AcceptanceCriterionMovedToRequirement from ${path}: missing acceptance criterion '${event.payload.acceptance_criterion_id}'`);
+      }
+      const targetRequirement = state.requirements.get(event.payload.requirement_id);
+      if (!targetRequirement) {
+        throw new Error(`Cannot replay AcceptanceCriterionMovedToRequirement from ${path}: missing requirement '${event.payload.requirement_id}'`);
+      }
+      const currentRequirement = state.requirements.get(acceptanceCriterion.requirementId);
+      if (!currentRequirement) {
+        throw new Error(`Cannot replay AcceptanceCriterionMovedToRequirement from ${path}: missing current requirement '${acceptanceCriterion.requirementId}'`);
+      }
+
+      // The acceptance criterion keeps its id and test scenarios; only its requirement changes.
+      currentRequirement.acceptanceCriterionIds = currentRequirement.acceptanceCriterionIds.filter((id) => id !== acceptanceCriterion.id);
+      targetRequirement.acceptanceCriterionIds = [...targetRequirement.acceptanceCriterionIds, acceptanceCriterion.id].sort();
+      acceptanceCriterion.requirementId = targetRequirement.id;
+      touchEntity(state.entityRevisions, "acceptance_criterion", acceptanceCriterion.id, event.id);
+      touchEntity(state.entityRevisions, "requirement", currentRequirement.id, event.id);
+      touchEntity(state.entityRevisions, "requirement", targetRequirement.id, event.id);
+      break;
+    }
+    case "TestMovedToAcceptanceCriterion": {
+      const test = state.tests.get(event.payload.test_id);
+      if (!test) {
+        throw new Error(`Cannot replay TestMovedToAcceptanceCriterion from ${path}: missing test '${event.payload.test_id}'`);
+      }
+      const targetAcceptanceCriterion = state.acceptanceCriteria.get(event.payload.acceptance_criterion_id);
+      if (!targetAcceptanceCriterion) {
+        throw new Error(`Cannot replay TestMovedToAcceptanceCriterion from ${path}: missing acceptance criterion '${event.payload.acceptance_criterion_id}'`);
+      }
+      const currentAcceptanceCriterionId = test.acceptanceCriterionId;
+      if (!state.acceptanceCriteria.has(currentAcceptanceCriterionId)) {
+        throw new Error(`Cannot replay TestMovedToAcceptanceCriterion from ${path}: missing current acceptance criterion '${currentAcceptanceCriterionId}'`);
+      }
+
+      // The test scenario keeps its id, so its results move with it.
+      test.acceptanceCriterionId = targetAcceptanceCriterion.id;
+      touchEntity(state.entityRevisions, "test", test.id, event.id);
+      touchEntity(state.entityRevisions, "acceptance_criterion", currentAcceptanceCriterionId, event.id);
+      touchEntity(state.entityRevisions, "acceptance_criterion", targetAcceptanceCriterion.id, event.id);
+      break;
+    }
     case "FeatureDeprecated": {
       const feature = state.features.get(event.payload.feature_id);
       if (!feature) {

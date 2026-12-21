@@ -24,6 +24,8 @@ const SUB_COMMANDS: Record<string, () => Promise<CommandModule>> = {
   "change-test": () => import("./change-test.js"),
   "move-feature": () => import("./move-feature.js"),
   "move-requirement": () => import("./move-requirement.js"),
+  "move-acceptance-criterion": () => import("./move-acceptance-criterion.js"),
+  "move-test": () => import("./move-test.js"),
   "deprecate-feature": () => import("./deprecate-feature.js"),
   "deprecate-requirement": () => import("./deprecate-requirement.js"),
   "deprecate-acceptance-criterion": () => import("./deprecate-acceptance-criterion.js"),

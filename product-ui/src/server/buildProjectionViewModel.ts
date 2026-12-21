@@ -285,6 +285,20 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return entityId === event.payload.feature_id
         ? [`Requirement ${event.payload.requirement_id} moved in`, null]
         : [`Requirement ${event.payload.requirement_id} moved out`, null];
+    case "AcceptanceCriterionMovedToRequirement":
+      if (entityId === event.payload.acceptance_criterion_id) {
+        return [`Moved to ${event.payload.requirement_id}`, null];
+      }
+      return entityId === event.payload.requirement_id
+        ? [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved in`, null]
+        : [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved out`, null];
+    case "TestMovedToAcceptanceCriterion":
+      if (entityId === event.payload.test_id) {
+        return [`Moved to ${event.payload.acceptance_criterion_id}`, null];
+      }
+      return entityId === event.payload.acceptance_criterion_id
+        ? [`Test ${event.payload.test_id} moved in`, null]
+        : [`Test ${event.payload.test_id} moved out`, null];
     case "FeatureDeprecated":
     case "RequirementDeprecated":
     case "AcceptanceCriterionDeprecated":

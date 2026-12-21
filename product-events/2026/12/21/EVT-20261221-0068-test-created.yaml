@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0068
+type: TestCreated
+occurred_at: 2026-12-21T16:42:32.466Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-319
+        expected_revision: 1
+payload:
+  test_id: TEST-355
+  acceptance_criterion_id: AC-319
+  description: On a temporary branch that moves an acceptance criterion and a test
+    scenario, run branch-delta and build the review UI changelog; both describe
+    each entity as moved from its original parent to its target.

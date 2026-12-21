@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-318
+description: Validate event streams containing each move event for a missing entity, for a missing target, and for the parent the entity is already in; each is rejected with an error naming the event file.
+id: TEST-354
+last_event_id: EVT-20261221-0066
+revision: 1

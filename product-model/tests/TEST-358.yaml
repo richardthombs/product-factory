@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-295
+description: For a deprecated acceptance criterion and a deprecated test scenario, run move-acceptance-criterion and move-test, and move a live entity under a deprecated requirement or acceptance criterion; each command exits non-zero saying it is deprecated, and no event file is written.
+id: TEST-358
+last_event_id: EVT-20261221-0073
+revision: 1

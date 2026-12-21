@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-321
+description: Record passing results for the test scenarios of an acceptance criterion, move the criterion to a requirement in another feature and one of its scenarios to a criterion in a third feature, and derive results; each result counts towards its new parent's feature and not the original one.
+id: TEST-357
+last_event_id: EVT-20261221-0072
+revision: 1

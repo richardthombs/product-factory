@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-319
+description: On a temporary branch that moves an acceptance criterion and a test scenario, run branch-delta and build the review UI changelog; both describe each entity as moved from its original parent to its target.
+id: TEST-355
+last_event_id: EVT-20261221-0068
+revision: 1
