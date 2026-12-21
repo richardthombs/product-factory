@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 111
 - Acceptance Criteria: 308
 - Tests: 344
-- Projected from events: 1205
-- Last event: EVT-20261221-0027 @ 2026-12-21T11:52:08.158Z
+- Projected from events: 1206
+- Last event: EVT-20261221-0028 @ 2026-12-21T12:10:43.495Z
 
 # Capabilities
 
@@ -798,10 +798,10 @@ Requirements:
     - **AC-244**: Given an azure-pipelines source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting Azure DevOps. `TEST-273`.
     - **AC-245**: Given an azure-pipelines source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-274`.
 
-## CAP-005 — Use Product Factory in other repositories (partially_delivered)
+## CAP-005 — Use Product Factory in other repositories (delivered)
 
 Enables teams to install Product Factory into an existing repository as an npm package and use its commands, review UI and test reporting there.
-Status reason: Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder.
+Status reason: Every feature is implemented, and version 0.1.0 is published to npm as @richardthombs/product-factory. Azure Pipelines test results (FEAT-039) remain deferred.
 
 
 ### FEAT-029 — Package the tooling as an npm package (implemented)

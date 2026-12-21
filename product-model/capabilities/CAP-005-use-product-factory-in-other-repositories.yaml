@@ -10,8 +10,8 @@ feature_ids:
   - FEAT-033
   - FEAT-034
 id: CAP-005
-last_event_id: EVT-20261220-0236
+last_event_id: EVT-20261221-0028
 name: Use Product Factory in other repositories
-revision: 10
-status: partially_delivered
-status_reason: "Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder."
+revision: 11
+status: delivered
+status_reason: Every feature is implemented, and version 0.1.0 is published to npm as @richardthombs/product-factory. Azure Pipelines test results (FEAT-039) remain deferred.

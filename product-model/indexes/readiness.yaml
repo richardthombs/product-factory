@@ -13,8 +13,8 @@ capabilities:
     status: partially_delivered
     status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
   - capability_id: CAP-005
-    status: partially_delivered
-    status_reason: "Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder."
+    status: delivered
+    status_reason: Every feature is implemented, and version 0.1.0 is published to npm as @richardthombs/product-factory. Azure Pipelines test results (FEAT-039) remain deferred.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001

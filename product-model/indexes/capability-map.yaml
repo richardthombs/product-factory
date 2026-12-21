@@ -64,6 +64,6 @@ capabilities:
       - FEAT-032
       - FEAT-033
       - FEAT-034
-    status: partially_delivered
-    status_reason: "Part 1 of the plan is delivered: FEAT-030, folder locations and running from any folder."
+    status: delivered
+    status_reason: Every feature is implemented, and version 0.1.0 is published to npm as @richardthombs/product-factory. Azure Pipelines test results (FEAT-039) remain deferred.
 product_id: PROD-001
