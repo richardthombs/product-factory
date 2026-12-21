@@ -193,8 +193,11 @@ describe("the release command", () => {
     "runs the checks, tests, build, pack and smoke test in order, then says what it would publish, with --dry-run [TEST-340]",
     async () => {
       const root = await packageRepository({ failingTests: false });
-      const run = await runScript(RELEASE, ["run", "--tag", TAG, "--dry-run"], root);
+      // Keeping the package in a folder that does not exist yet, as the release workflow does on a fresh checkout.
+      const kept = path.join(root, "release");
+      const run = await runScript(RELEASE, ["run", "--tag", TAG, "--dry-run", "--keep-package", kept], root);
       expect(run.code, `${run.stdout}\n${run.stderr}`).toBe(0);
+      expect(await readdir(kept)).toEqual([`richardthombs-product-factory-${VERSION}.tgz`]);
       const positions = RELEASE_STEPS.map((step) => run.stdout.indexOf(`release: ${step}\n`));
       expect(positions.every((position) => position >= 0), run.stdout).toBe(true);
       expect([...positions].sort((a, b) => a - b)).toEqual(positions);

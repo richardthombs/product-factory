@@ -16,7 +16,7 @@
 //
 // Each exits non-zero, publishing nothing, if anything fails. Run from the repository.
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -211,6 +211,8 @@ export async function runRelease(root, tag, options) {
     ["building", () => npm(["run", "build"], root, "inherit")],
     ["packing", () => {
       const folder = options.keepPackage ? path.resolve(options.keepPackage) : mkdtempSync(path.join(os.tmpdir(), "release-package-"));
+      // npm pack fails when the folder it packs into does not exist yet, as on a fresh checkout.
+      mkdirSync(folder, { recursive: true });
       const [packed] = JSON.parse(npm(["pack", "--ignore-scripts", "--json", "--pack-destination", folder], root));
       tarball = path.join(folder, packed.filename);
       console.log(`release: packed ${tarball}`);
@@ -224,7 +226,8 @@ export async function runRelease(root, tag, options) {
     try {
       await action();
     } catch (error) {
-      const reason = error instanceof ReleaseError ? error.message : error.status !== undefined ? `it exited with code ${error.status}` : String(error);
+      const output = typeof error.stderr === "string" ? error.stderr.trim().split(/\r?\n/).slice(-10).join("\n") : "";
+      const reason = error instanceof ReleaseError ? error.message : error.status !== undefined ? `it exited with code ${error.status}${output ? `:\n${output}` : ""}` : String(error);
       throw new ReleaseError(`release: stopped while ${name}, so nothing was published: ${reason}`);
     }
   }
