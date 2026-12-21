@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 122
 - Acceptance Criteria: 349
 - Tests: 380
-- Projected from events: 1326
-- Last event: EVT-20261221-0148 @ 2026-12-21T19:57:03.988Z
+- Projected from events: 1328
+- Last event: EVT-20261221-0150 @ 2026-12-21T20:04:53.539Z
 
 # Capabilities
 
@@ -1085,10 +1085,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-333**: Given several tools that create entities called at the same moment, when all have finished, then each wrote one event, every new id is different, and the event stream is valid.
 
-### FEAT-044 — Look up the product model through MCP (in_delivery)
+### FEAT-044 — Look up the product model through MCP (implemented)
 
 Offers MCP tools that return entities, with their context and test status, from a projection the review server keeps in memory.
-Status reason: Being built in part 2 of docs/cap006_implementation_plan.md.
+Status reason: Its timing test now covers search too, which part 3 added.
 
 
 Requirements:
@@ -1112,10 +1112,10 @@ Requirements:
     - **AC-342**: Given nothing changed since the last query, when another query is made, then no event file or test result file is read again and the projection is not rebuilt. `TEST-373`.
     - **AC-343**: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds. `TEST-374`.
 
-### FEAT-045 — Search the product model through MCP (in_delivery)
+### FEAT-045 — Search the product model through MCP (implemented)
 
 Offers an MCP tool that finds entities whose text contains the given words.
-Status reason: Being built in part 3 of docs/cap006_implementation_plan.md.
+Status reason: The search tool finds entities containing every word of a query (part 3 of docs/cap006_implementation_plan.md).
 
 
 Requirements:

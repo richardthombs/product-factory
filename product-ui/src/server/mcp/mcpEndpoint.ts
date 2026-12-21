@@ -5,6 +5,7 @@ import { createMcpHandler, hostHeaderValidationResponse, localhostAllowedHostnam
 import { packageInfo } from "../../../../product-tools/src/util/packageInfo.js";
 import type { ProjectionStore } from "../projectionStore.js";
 import { registerQueryTools } from "./queryTools.js";
+import { registerSearchTool } from "./searchTool.js";
 
 /** Where the review server serves MCP. */
 export const MCP_PATH = "/mcp";
@@ -47,6 +48,7 @@ export function createMcpEndpoint(options: McpEndpointOptions): McpEndpoint {
     () => {
       const server = new McpServer({ name: "product-factory", version });
       registerQueryTools(server, options.store);
+      registerSearchTool(server, options.store);
       return server;
     },
     // The default response mode: JSON or a short event stream, as the client accepts. Choosing JSON only prints a warning.

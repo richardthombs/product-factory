@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261221-0150
+type: FeatureStatusChanged
+occurred_at: 2026-12-21T20:04:53.539Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-044
+        expected_revision: 6
+payload:
+  feature_id: FEAT-044
+  status: implemented
+  reason: Its timing test now covers search too, which part 3 added.

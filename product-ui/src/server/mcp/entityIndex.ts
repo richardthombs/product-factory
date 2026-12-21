@@ -12,6 +12,15 @@ export type IndexedEntity = {
   parentIds: string[];
   childIds: string[];
   deprecation: IndexedDeprecation | null;
+  /** The entity's name, or null for types without one. */
+  name: string | null;
+  /** Its description, or for an acceptance criterion its text; null when it has none. */
+  body: string | null;
+  /** Which field body is. */
+  bodyField: "description" | "text";
+  /** name and body in lower case, for searching. */
+  nameLower: string;
+  bodyLower: string;
 };
 
 export type EntityIndex = {
@@ -41,7 +50,21 @@ export function compareIds(a: string, b: string): number {
 export function buildEntityIndex(model: ProjectionViewModel): EntityIndex {
   const byId = new Map<string, IndexedEntity>();
   const add = (view: EntityView, parentIds: string[], childIds: string[], deprecation: IndexedDeprecation | null): IndexedEntity => {
-    const entity = { id: view.id, type: view.kind, view, parentIds, childIds, deprecation };
+    const name = view.kind === "product" || view.kind === "capability" || view.kind === "feature" ? view.name : null;
+    const body = view.kind === "acceptance_criterion" ? view.text : view.description;
+    const entity: IndexedEntity = {
+      id: view.id,
+      type: view.kind,
+      view,
+      parentIds,
+      childIds,
+      deprecation,
+      name,
+      body,
+      bodyField: view.kind === "acceptance_criterion" ? "text" : "description",
+      nameLower: (name ?? "").toLowerCase(),
+      bodyLower: (body ?? "").toLowerCase(),
+    };
     byId.set(view.id, entity);
     return entity;
   };

@@ -166,7 +166,7 @@ This is the default command to run after proposing a change.
 npm run review-ui   # http://127.0.0.1:5180/  (options: --port, --events-root)
 ```
 
-Serves a local review UI from a projection of `product-events/` kept in memory and rebuilt whenever the files it was built from change, so it reflects events that have not yet been rebuilt. The page is for people. The same server also serves MCP at `/mcp` (see "Query the product model from an AI agent" in `README.md`); its `get_entity` and `list_entities` tools are a quick way for an agent to look things up. Otherwise agents should keep reading `product-model/` or call `GET /api/projection` for JSON. The renderer in `product-ui/src/renderer/` may import only React and `product-ui/src/contract/`; a test enforces this.
+Serves a local review UI from a projection of `product-events/` kept in memory and rebuilt whenever the files it was built from change, so it reflects events that have not yet been rebuilt. The page is for people. The same server also serves MCP at `/mcp` (see "Query the product model from an AI agent" in `README.md`); its `get_entity`, `list_entities` and `search` tools are a quick way for an agent to look things up. Otherwise agents should keep reading `product-model/` or call `GET /api/projection` for JSON. The renderer in `product-ui/src/renderer/` may import only React and `product-ui/src/contract/`; a test enforces this.
 
 ### Run tests
 

@@ -99,6 +99,7 @@ or with Claude Code: `claude mcp add --transport http product-factory http://127
 |---|---|
 | `get_entity` | Returns one entity by id, such as `FEAT-014`: its name, description or text, the ids of its parents and children, its recorded status, its test status on each platform, whether and why it is deprecated, and every change to it. |
 | `list_entities` | Lists the entities of one type in id order, a page at a time, optionally only those beneath a given entity, or with a given recorded status or test status. Deprecated entities are left out unless `include_deprecated` is true. |
+| `search` | Finds entities whose name, description or text contains every word of a query, in any order and ignoring case; a word may be part of a longer word, so `move` finds "moved". Entities whose name contains every word come first. Each result gives the id, type, parent ids and an extract with the matching words marked. Optionally only some types; deprecated entities only when asked. |
 
 The tools answer from one projection that the server keeps in memory and shares with the page. Before each answer it checks, in a few milliseconds, whether any event file, test result, the configuration or Git's checked-out branch has changed, and rebuilds only if something has, so answers always reflect the files on disk, including after a `git pull` or `git checkout`.
 

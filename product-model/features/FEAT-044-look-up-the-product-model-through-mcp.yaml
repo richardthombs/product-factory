@@ -4,12 +4,12 @@
 capability_id: CAP-006
 description: Offers MCP tools that return entities, with their context and test status, from a projection the review server keeps in memory.
 id: FEAT-044
-last_event_id: EVT-20261221-0123
+last_event_id: EVT-20261221-0150
 name: Look up the product model through MCP
 requirement_ids:
   - REQ-119
   - REQ-120
   - REQ-121
-revision: 6
-status: in_delivery
-status_reason: Being built in part 2 of docs/cap006_implementation_plan.md.
+revision: 7
+status: implemented
+status_reason: Its timing test now covers search too, which part 3 added.

@@ -6,6 +6,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createCapability } from "../../product-tools/src/commands/createCapability.js";
 import { listFilesRecursive } from "../../product-tools/src/util/fs.js";
 import { createMcpEndpoint } from "../src/server/mcp/mcpEndpoint.js";
+import { extractOf } from "../src/server/mcp/searchTool.js";
 import { createProjectionStore } from "../src/server/projectionStore.js";
 import { startReviewServer, type ReviewServer, type ReviewServerOptions } from "../src/server/reviewServer.js";
 import { callTool, connectClient, createMcpFixture, toolError, type McpFixture } from "./helpers/mcpFixture.js";
@@ -119,7 +120,7 @@ describe("the MCP endpoint", () => {
     const client = await connectClient({ url: "http://192.0.2.10/mcp", fetch: endpoint.fetch });
     cleanups.push(() => client.close());
     const names = (await client.listTools()).tools.map((tool) => tool.name).sort();
-    expect(names).toEqual(["get_entity", "list_entities"]);
+    expect(names).toEqual(["get_entity", "list_entities", "search"]);
     // Depending on the protocol version, an unknown tool is a protocol error or an error result; either way it is refused.
     const refusal = await client.callTool({ name: "create_feature", arguments: { capability: "CAP-001", name: "Sneaky", description: "Added remotely." } }).then(
       (result) => (result.isError ? JSON.stringify(result.content) : "not refused"),
@@ -359,6 +360,7 @@ describe("the projection the review server keeps in memory", () => {
 
     expect(await timed(() => callTool(client, "get_entity", { id: "REQ-250" }))).toBeLessThan(200);
     expect(await timed(() => callTool(client, "list_entities", { type: "requirement", beneath: "CAP-002", limit: 100 }))).toBeLessThan(200);
+    expect(await timed(() => callTool(client, "search", { query: "thing 25", limit: 100 }))).toBeLessThan(200);
 
     const id = "EVT-20260602-0001";
     await writeFile(
@@ -370,4 +372,74 @@ describe("the projection the review server keeps in memory", () => {
     expect(await timed(async () => (found = await callTool<{ id: string }>(client, "get_entity", { id: "CAP-004" })))).toBeLessThan(2000);
     expect(found?.id).toBe("CAP-004");
   }, 120_000);
+});
+
+type SearchResult = { id: string; type: string; parent_ids: string[]; name: string | null; matched_in: string; extract: string };
+type SearchOutput = { results: SearchResult[]; total_matches: number; more: boolean };
+
+describe("search", () => {
+  let fixture: McpFixture;
+  let url: string;
+  beforeAll(async () => {
+    fixture = await createMcpFixture();
+    const server = await startReviewServer({ eventsRoot: fixture.eventsRoot, testEventsDir: fixture.testEventsDir, port: 0, serveUi: false, liveUpdates: false });
+    url = server.mcpUrl;
+    return async () => {
+      await server.close();
+      await fixture.remove();
+    };
+  });
+
+  async function search(args: Record<string, unknown>): Promise<SearchOutput> {
+    const client = await connectClient(url);
+    cleanups.push(() => client.close());
+    return callTool<SearchOutput>(client, "search", args);
+  }
+  const ids = async (args: Record<string, unknown>) => (await search(args)).results.map((result) => result.id);
+
+  it("finds an entity whose text has the query's words in another order and case [TEST-375]", async () => {
+    // AC-001: "Given a report, when exported, then a file is written."
+    expect(await ids({ query: "WRITTEN File given" })).toEqual(["AC-001"]);
+  });
+
+  it("finds only entities that contain every word of the query [TEST-376]", async () => {
+    // AC-006 says "broken file"; AC-003 says "file" but not "broken".
+    expect(await ids({ query: "broken file" })).toEqual(["AC-006"]);
+    expect(await ids({ query: "file" })).toEqual(expect.arrayContaining(["AC-001", "AC-003", "AC-006"]));
+  });
+
+  it("finds only entities of the types given [TEST-377]", async () => {
+    expect(await ids({ query: "export", types: ["requirement", "test"] })).toEqual(["REQ-001", "TEST-001", "TEST-002"]);
+    expect(await ids({ query: "export" })).toEqual(["FEAT-001", "REQ-001", "AC-001", "AC-002", "TEST-001", "TEST-002"]);
+  });
+
+  it("lists entities matched by name first, with an extract showing the matching text [TEST-378]", async () => {
+    const found = await search({ query: "import" });
+    expect(found.results.map((result) => result.id)).toEqual(["FEAT-002", "REQ-002", "AC-003", "AC-006", "TEST-003"]);
+    expect(found.results[0]).toMatchObject({ type: "feature", name: "Import reports", matched_in: "name", extract: "**Import** reports", parent_ids: ["PROD-001", "CAP-001"] });
+    expect(found.results[1]).toMatchObject({ matched_in: "description", extract: "The system shall **import** reports." });
+    expect(found.results[2]).toMatchObject({ matched_in: "text", extract: "Given a file, when **import**ed, then a report is created." });
+    // A long text is shortened around the first match.
+    const long = `${"lead ".repeat(40)}the needle is here${" tail".repeat(40)}`;
+    const extract = extractOf(long, ["needle"]);
+    expect(extract).toContain("**needle**");
+    expect(extract.startsWith("…") && extract.endsWith("…")).toBe(true);
+    expect(extract.length).toBeLessThan(160);
+  });
+
+  it("leaves out deprecated entities unless include_deprecated is true [TEST-379]", async () => {
+    // REQ-004, about printing, is deprecated, and so is AC-005 beneath it.
+    expect(await ids({ query: "print" })).toEqual([]);
+    expect(await ids({ query: "print", include_deprecated: true })).toEqual(["REQ-004", "AC-005"]);
+  });
+
+  it("returns at most the number of results asked for, saying when more were left out [TEST-380]", async () => {
+    const all = await search({ query: "report" });
+    expect(all.more).toBe(false);
+    expect(all.total_matches).toBe(all.results.length);
+    expect(all.total_matches).toBeGreaterThan(3);
+    const limited = await search({ query: "report", limit: 3 });
+    expect(limited.results.map((result) => result.id)).toEqual(all.results.slice(0, 3).map((result) => result.id));
+    expect(limited).toMatchObject({ total_matches: all.total_matches, more: true });
+  });
 });

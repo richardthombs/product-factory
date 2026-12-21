@@ -2014,8 +2014,8 @@ capabilities:
                 text: Given a repository of 2,000 events whose projection is already built, when get_entity, list_entities and search are each called with no files changed, then each answers within 200 ms; and after one new event file, within 2 seconds.
             description: The system shall answer every query and search from a projection that the review server keeps in memory, brought up to date before each answer by re-reading only the event files and test result files that changed since it was last built.
             requirement_id: REQ-121
-        status: in_delivery
-        status_reason: Being built in part 2 of docs/cap006_implementation_plan.md.
+        status: implemented
+        status_reason: Its timing test now covers search too, which part 3 added.
       - feature_id: FEAT-045
         feature_name: Search the product model through MCP
         requirements:
@@ -2046,11 +2046,11 @@ capabilities:
                 text: Given more matches than the limit, when search is called, then it returns that many and says that more were left out.
             description: The system shall offer search, which finds the entities whose name, description or text contains every word of a query, in any order and ignoring case, optionally only entities of given types, and returns for each its id, its type, the ids of its parents and an extract showing where it matched, listing entities matched by name before others, leaving out deprecated entities unless asked, and returning at most a given number of results.
             requirement_id: REQ-122
-        status: in_delivery
-        status_reason: Being built in part 3 of docs/cap006_implementation_plan.md.
+        status: implemented
+        status_reason: The search tool finds entities containing every word of a query (part 3 of docs/cap006_implementation_plan.md).
 product_id: PROD-001
 projected_from:
-  event_count: 1326
-  last_event_id: EVT-20261221-0148
-  last_occurred_at: 2026-12-21T19:57:03.988Z
+  event_count: 1328
+  last_event_id: EVT-20261221-0150
+  last_occurred_at: 2026-12-21T20:04:53.539Z
   test_count: 380
