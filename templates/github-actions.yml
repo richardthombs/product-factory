@@ -1,0 +1,56 @@
+product-factory-template-version: 1
+# SPDX-License-Identifier: MIT-0
+# Runs the tests on each platform the repository expects, keeping each
+# platform's test results as an artifact for product-factory fetch-test-results,
+# and runs product-factory check on pull requests and on pushes to the default
+# branch. Written by product-factory init.
+name: product-factory
+
+on:
+  push:
+    branches:
+      - {{defaultBranch}}
+  pull_request:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      # Finish every platform even if one fails, so each keeps its results.
+      fail-fast: false
+      matrix:
+        # The platforms product-factory.config.json expects, or Linux alone if it lists none.
+        os: [{{runners}}]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+{{testSteps}}
+      # product-factory fetch-test-results downloads these into the local test-events folder.
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-events-${{ runner.os }}
+          path: {{testEvents}}/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+{{checkSteps}}
+      - name: Check the product events and model
+        shell: bash
+        env:
+          # The pull request's base branch, or the default branch as it was before this push.
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          base="$BASE"
+          # A branch's first push has nothing before it to reconcile against.
+          git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base=HEAD
+          {{checkCommand}} --base "$base"

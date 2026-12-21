@@ -996,7 +996,7 @@ tests:
     description: Run init with --ci github-actions --no-test-results-source; the workflow is written and the configuration lists no test result sources.
     id: TEST-283
   - acceptance_criterion_id: AC-249
-    description: Run init without --ci and commit, then run init with --ci azure-pipelines; only the pipeline file and the configuration's new source change. Run it again with --ci azure-pipelines; git status is clean.
+    description: Run init without --ci and commit, in a temporary repository whose origin remote is a GitHub repository, then run init with --ci github-actions; only the workflow file and the configuration's new source change. Run it again with --ci github-actions; git status is clean.
     id: TEST-284
   - acceptance_criterion_id: AC-250
     description: Run init with --ci github-actions in a temporary repository whose origin remote is not on GitHub, and in one with no remote; the workflow is written, no source is added, and the output names the settings to add to the configuration.

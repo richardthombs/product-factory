@@ -1,0 +1,52 @@
+product-factory-template-version: 1
+# SPDX-License-Identifier: MIT-0
+# Runs the tests on each platform the repository expects, keeping each
+# platform's test results as a pipeline artifact, and runs product-factory
+# check on pull requests and on pushes to the default branch. Written by
+# product-factory init. With Azure Repos, pull requests run this pipeline only
+# through a build validation branch policy.
+trigger:
+  branches:
+    include:
+      - {{defaultBranch}}
+pr:
+  branches:
+    include:
+      - '*'
+
+jobs:
+  - job: test
+    strategy:
+      # The platforms product-factory.config.json expects, or Linux alone if it lists none.
+      matrix:
+{{matrix}}
+    pool:
+      vmImage: $(imageName)
+    steps:
+      - checkout: self
+{{testSteps}}
+      - bash: mkdir -p "{{testEvents}}"
+        displayName: Make sure the test results folder exists
+        condition: succeededOrFailed()
+      - task: PublishPipelineArtifact@1
+        displayName: Keep test results
+        condition: succeededOrFailed()
+        inputs:
+          targetPath: {{testEvents}}
+          artifact: test-events-$(Agent.OS)
+
+  - job: check
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - checkout: self
+        fetchDepth: 0
+{{checkSteps}}
+      - bash: |
+          # A pull request's target branch; other runs have nothing to reconcile against.
+          base=HEAD
+          if [ -n "${SYSTEM_PULLREQUEST_TARGETBRANCH:-}" ]; then
+            base="origin/${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}"
+          fi
+          {{checkCommand}} --base "$base"
+        displayName: Check the product events and model

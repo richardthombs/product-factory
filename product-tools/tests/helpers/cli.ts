@@ -32,6 +32,43 @@ export function runCli(script: string, args: string[], cwd: string, env: NodeJS.
   });
 }
 
+/**
+ * Runs one of this repository's CLI scripts with standard input: the given text,
+ * after which input ends, or, with keepInputOpen, an input that stays open and is
+ * never written to. Fails if the command has not finished within timeoutMs.
+ */
+export function runCliWithInput(
+  script: string,
+  args: string[],
+  cwd: string,
+  options: { input?: string; keepInputOpen?: boolean; timeoutMs?: number } = {},
+): Promise<CliRun> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ["--import", TSX_LOADER, path.join(REPO_ROOT, script), ...args], { cwd, env: cleanEnv(), stdio: ["pipe", "pipe", "pipe"] });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8").on("data", (chunk: string) => (stdout += chunk));
+    child.stderr.setEncoding("utf8").on("data", (chunk: string) => (stderr += chunk));
+    child.stdin.on("error", () => undefined);
+    const timer = setTimeout(() => {
+      child.kill();
+      reject(new Error(`${script} did not finish within ${options.timeoutMs ?? 60_000} ms\n${stdout}\n${stderr}`));
+    }, options.timeoutMs ?? 60_000);
+    child.on("error", reject);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      child.stdin.destroy();
+      resolve({ code: code ?? 1, stdout, stderr });
+    });
+    if (options.input !== undefined) {
+      child.stdin.write(options.input);
+    }
+    if (!options.keepInputOpen) {
+      child.stdin.end();
+    }
+  });
+}
+
 /** Runs a product-tools command by name, such as "create-capability". */
 export function runTool(command: string, args: string[], cwd: string, env?: NodeJS.ProcessEnv): Promise<CliRun> {
   return runCli(`product-tools/src/cli/${command}.ts`, args, cwd, env);

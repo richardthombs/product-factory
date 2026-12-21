@@ -1670,8 +1670,8 @@ capabilities:
                 text: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders.
             description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
             requirement_id: REQ-099
-        status: in_delivery
-        status_reason: "Part 4a of the CAP-005 plan: product-factory check, delimited blocks and the core of init."
+        status: implemented
+        status_reason: "Parts 4 and 5 of the CAP-005 plan: check, init with its blocks, hook, pinned version, expected platforms, GitHub Actions and Azure Pipelines pipelines, the GitHub test result source and --interactive. TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1)."
       - feature_id: FEAT-032
         feature_name: Serve the review UI from the package
         requirements:
@@ -1800,7 +1800,7 @@ capabilities:
         status_reason: Specified for packaging Product Factory; not yet reviewed.
 product_id: PROD-001
 projected_from:
-  event_count: 1179
-  last_event_id: EVT-20261221-0001
-  last_occurred_at: 2026-12-21T05:34:28.253Z
+  event_count: 1181
+  last_event_id: EVT-20261221-0003
+  last_occurred_at: 2026-12-21T06:10:09.547Z
   test_count: 338

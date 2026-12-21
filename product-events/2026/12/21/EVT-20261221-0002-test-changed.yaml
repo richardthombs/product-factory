@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261221-0002
+type: TestChanged
+occurred_at: 2026-12-21T05:58:26.905Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-284
+        expected_revision: 1
+payload:
+  test_id: TEST-284
+  description: Run init without --ci and commit, in a temporary repository whose
+    origin remote is a GitHub repository, then run init with --ci
+    github-actions; only the workflow file and the configuration's new source
+    change. Run it again with --ci github-actions; git status is clean.

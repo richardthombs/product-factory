@@ -283,6 +283,8 @@ describe("the package's contents and licences", () => {
       "templates/gitattributes.txt",
       "templates/gitignore.txt",
       "templates/pre-push.sh",
+      "templates/github-actions.yml",
+      "templates/azure-pipelines.yml",
       "LICENSE",
       "COPYING.LESSER",
       "LICENSE-MIT-0",

@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 110
 - Acceptance Criteria: 302
 - Tests: 338
-- Projected from events: 1179
-- Last event: EVT-20261221-0001 @ 2026-12-21T05:34:28.253Z
+- Projected from events: 1181
+- Last event: EVT-20261221-0003 @ 2026-12-21T06:10:09.547Z
 
 # Capabilities
 
@@ -850,10 +850,10 @@ Requirements:
     - **AC-192**: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured. `TEST-219`.
     - **AC-193**: Given the published configuration schema, when each configuration example in the documentation is checked against it, then it is valid; and when a configuration with an unknown setting or a value of the wrong type is checked, then it is invalid. `TEST-220`, `TEST-221`.
 
-### FEAT-031 — Set up an existing repository (in_delivery)
+### FEAT-031 — Set up an existing repository (implemented)
 
 Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
-Status reason: Part 4a of the CAP-005 plan: product-factory check, delimited blocks and the core of init.
+Status reason: Parts 4 and 5 of the CAP-005 plan: check, init with its blocks, hook, pinned version, expected platforms, GitHub Actions and Azure Pipelines pipelines, the GitHub test result source and --interactive. TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
 
 
 Requirements:

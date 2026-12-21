@@ -37,6 +37,7 @@ export function planPackageJson(existing: string, packageName: string, version: 
         ? `Pinned ${packageName} at ${version} in package.json devDependencies, in place of ${previous}.`
         : `Added ${packageName} ${version} to package.json devDependencies, pinned at this exact version.`,
     );
+    notes.push("Run npm install, so the pinned version is installed and recorded in the lock file, then commit package.json and the lock file together.");
   }
 
   if (options.prepare) {

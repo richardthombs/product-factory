@@ -4,11 +4,14 @@ import { existsSync } from "node:fs";
 import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { CONFIG_FILE_NAME, PLATFORMS, type GitHubActionsSourceConfig, type Platform } from "../config/config.js";
 import { workspaceAt } from "../config/workspace.js";
 import { createProduct } from "../commands/createProduct.js";
 import { listFilesRecursive } from "../util/fs.js";
 import { packageInfo } from "../util/packageInfo.js";
 import { planBlock, type BlockSpec, type BlockStyle } from "./blocks.js";
+import { CI, CI_SYSTEMS, defaultBranch, existingPipelineNote, GITHUB_SOURCE_SETTINGS, githubSource, pipelineValues, planPipeline, type CiSystem } from "./ci.js";
+import { planConfig } from "./config.js";
 import { HOOK_FILE, HOOKS_FOLDER, planHook } from "./hook.js";
 import { planPackageJson } from "./packageJson.js";
 
@@ -20,6 +23,12 @@ export type InitOptions = {
   description?: string;
   /** Replace blocks whose text was edited by hand. */
   replaceEditedBlocks?: boolean;
+  /** The CI system to write a pipeline for, as given: github-actions or azure-pipelines. */
+  ci?: string;
+  /** The platforms test results are expected from, as given, in order. */
+  platforms?: string[];
+  /** Whether to add a test result source for the pipeline. Defaults to true. */
+  testResultsSource?: boolean;
   actorType?: "agent" | "human" | "system";
   actorId?: string;
   occurredAt?: string;
@@ -59,6 +68,8 @@ const BLOCK_FILES: BlockFile[] = [
  * first, so it either completes or changes nothing. Running it again changes nothing.
  */
 export async function init(options: InitOptions = {}): Promise<InitResult> {
+  const ci = ciChoice(options.ci);
+  const platforms = platformChoice(options.platforms);
   const root = gitRoot(options.cwd ?? process.cwd());
   const workspace = workspaceAt(root);
   const folders = {
@@ -115,10 +126,74 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
       problems.push(`${(error as Error).message}.`);
     }
   }
+
+  // The pipeline for the chosen CI system, and the test result source that finds what it keeps.
+  const notes: string[] = [];
+  let pipeline: { plan: Awaited<ReturnType<typeof planPipeline>> } | undefined;
+  let source: GitHubActionsSourceConfig | undefined;
+  if (ci !== undefined) {
+    const values = pipelineValues({
+      ci,
+      platforms: platforms ?? workspace.config.testResults.platforms,
+      defaultBranch: defaultBranch(root),
+      testEvents: folders.testEvents,
+      checkCommand,
+      hasPackageJson,
+      hasPackageLock: existsSync(path.join(root, "package-lock.json")),
+    });
+    const spec = await blockSpec({ template: CI[ci].template, name: CI[ci].block, style: "hash" }, values);
+    const plan = await planPipeline(root, ci, spec, { replaceEdited: options.replaceEditedBlocks, newFileEol });
+    pipeline = { plan };
+    if (plan.block?.action === "invalid") {
+      problems.push(...plan.block.problems.map((problem) => `${CI[ci].file}: ${problem}.`));
+    }
+    if (!plan.ours) {
+      notes.push(existingPipelineNote(ci, checkCommand));
+    }
+    const created = plan.block?.action === "create";
+    if (options.testResultsSource !== false) {
+      if (ci === "github-actions") {
+        const found = githubSource(root);
+        const configured = workspace.config.testResults.sources.some((existing) => existing.type === "github-actions" && existing.workflow === GITHUB_SOURCE_SETTINGS.workflow);
+        if ("source" in found) {
+          source = found.source;
+        } else if (!configured) {
+          notes.push(
+            `init added no test result source, because ${found.reason}. To fetch the workflow's test results, add this to testResults.sources in ${CONFIG_FILE_NAME}, ` +
+              `with the GitHub repository in place of OWNER/NAME: ${JSON.stringify({ name: GITHUB_SOURCE_SETTINGS.name, type: GITHUB_SOURCE_SETTINGS.type, repository: "OWNER/NAME", workflow: GITHUB_SOURCE_SETTINGS.workflow, artifact: GITHUB_SOURCE_SETTINGS.artifact, tokenVariable: GITHUB_SOURCE_SETTINGS.tokenVariable })}`,
+          );
+        }
+      } else if (created) {
+        notes.push(
+          "init added no test result source, because Product Factory cannot fetch test results from Azure Pipelines yet. " +
+            "The pipeline already keeps each platform's results as a test-events-<platform> artifact, ready for when it can.",
+        );
+      }
+    }
+    if (created) {
+      if (ci === "azure-pipelines") {
+        notes.push(
+          `With Azure Repos, a pipeline runs on pull requests only through a branch policy: in Azure DevOps, create a pipeline from ${CI[ci].file}, ` +
+            `then add it as a build validation policy on the ${defaultBranch(root)} branch.`,
+        );
+      }
+      if (!hasPackageJson) {
+        notes.push(`Replace the Run tests step in ${CI[ci].file} with the command that runs your tests; until then the pipeline's test jobs fail on purpose.`);
+      }
+      notes.push(
+        `The pipeline keeps the test results your tests write to ${folders.testEvents}/. With vitest, Product Factory's reporter writes them: in your vitest configuration, ` +
+          `import { ProductTestReporter } from "${own.name}/vitest" and set reporters: ["default", new ProductTestReporter()].`,
+      );
+    }
+  }
+  const configPath = path.join(root, CONFIG_FILE_NAME);
+  const configPlan = planConfig(existsSync(configPath) ? await readFile(configPath, "utf8") : null, { platforms, source }, { newFileEol });
+  if (configPlan.problem !== undefined) {
+    problems.push(configPlan.problem);
+  }
+
   if (problems.length > 0) {
-    throw new InitError(
-      `init changed nothing, because the Product Factory delimiters in these files need fixing by hand first:\n${problems.map((problem) => `- ${problem}`).join("\n")}`,
-    );
+    throw new InitError(`init changed nothing, because these need fixing by hand first:\n${problems.map((problem) => `- ${problem}`).join("\n")}`);
   }
 
   const changes: string[] = [];
@@ -175,7 +250,24 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
     await writeFile(packageJsonPath, packageJson.text, "utf8");
   }
   changes.push(...(packageJson?.changes ?? []));
-  const notes = [...hook.notes, ...(packageJson?.notes ?? [])];
+
+  if (ci !== undefined && pipeline?.plan.block) {
+    const file = CI[ci].file;
+    const block = pipeline.plan.block;
+    if (block.action === "create" || block.action === "replace") {
+      const filePath = path.join(root, file);
+      await mkdir(path.dirname(filePath), { recursive: true });
+      await writeFile(filePath, block.text, "utf8");
+      changes.push(block.action === "create" ? `Created ${file}, the ${CI[ci].label}, which runs the tests and product-factory check.` : `Updated the ${CI[ci].label} in ${file}.`);
+    } else if (block.action === "edited") {
+      warnings.push(`The ${CI[ci].label} in ${file} was edited by hand, so it was left as it is. Run init with --replace-edited-blocks to replace it with the current version.`);
+    }
+  }
+  if (configPlan.text !== undefined) {
+    await writeFile(configPath, configPlan.text, "utf8");
+  }
+  changes.push(...configPlan.changes);
+  notes.unshift(...hook.notes, ...(packageJson?.notes ?? []));
 
   if (name !== undefined && description !== undefined) {
     const result = await createProduct({
@@ -193,8 +285,36 @@ export async function init(options: InitOptions = {}): Promise<InitResult> {
   return { root, changes, warnings, notes };
 }
 
+/** The CI system chosen, checked before anything changes. */
+export function ciChoice(value: string | undefined): CiSystem | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (!(CI_SYSTEMS as readonly string[]).includes(value)) {
+    throw new InitError(`Unknown CI system '${value}'. Choose one of: ${CI_SYSTEMS.join(", ")}. init changed nothing.`);
+  }
+  return value as CiSystem;
+}
+
+/** The platforms chosen, checked before anything changes. */
+export function platformChoice(values: string[] | undefined): Platform[] | undefined {
+  if (values === undefined || values.length === 0) {
+    return undefined;
+  }
+  for (const value of values) {
+    if (!(PLATFORMS as readonly string[]).includes(value)) {
+      throw new InitError(`Unknown platform '${value}'. Choose from: ${PLATFORMS.join(", ")}. init changed nothing.`);
+    }
+  }
+  const repeated = values.find((value, index) => values.indexOf(value) !== index);
+  if (repeated !== undefined) {
+    throw new InitError(`The platform '${repeated}' is given more than once. init changed nothing.`);
+  }
+  return values as Platform[];
+}
+
 /** The top folder of the Git repository holding a folder. */
-function gitRoot(cwd: string): string {
+export function gitRoot(cwd: string): string {
   try {
     return path.resolve(execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim());
   } catch {

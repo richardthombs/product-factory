@@ -123,7 +123,7 @@ Design choices the owner accepted:
 
 ## Part 5: CI pipelines and interactive `init`
 
-**Features:** FEAT-031 (the pipeline half of REQ-066, REQ-082, REQ-095, REQ-096). **Size:** medium. **Scenarios:** TEST-172, TEST-176, TEST-186, TEST-194, TEST-233 to TEST-235, TEST-275 to TEST-292. TEST-282 waits for FEAT-039 (D1). TEST-176, TEST-186 and TEST-194 moved here from part 4, because they run `init --ci`.
+**Features:** FEAT-031 (the pipeline half of REQ-066, REQ-082, REQ-095, REQ-096). **Size:** medium. **Scenarios:** TEST-172, TEST-174, TEST-176, TEST-186, TEST-194, TEST-233 to TEST-235, TEST-275 to TEST-292. TEST-282 waits for FEAT-039 (D1). TEST-176, TEST-186 and TEST-194 moved here from part 4, because they run `init --ci`.
 
 - **`--ci github-actions`** writes `.github/workflows/product-factory.yml`. It has a test matrix for each expected platform (Linux only if none are configured), keeps the `test-events-<OS>` artifact, and has a job that runs `product-factory check`. It adds a `github-actions` source, taking the repository's location from the `origin` remote.
 - **`--ci azure-pipelines`** writes `azure-pipelines.yml` in the same shape, then follows D1.
@@ -131,6 +131,7 @@ Design choices the owner accepted:
 - If the remote is not hosted by the chosen CI system, `init` still writes the pipeline, adds no source, and explains which settings to add (AC-250). An existing pipeline file is left as it is; the source is still added, and `init` explains how to keep the results (AC-251).
 - **`--interactive`** uses `node:readline` and asks only about choices not given as options. Tests drive it through stdin. Without `--interactive`, `init` never reads stdin (TEST-292 checks this by giving it an open stdin that never ends).
 - **Pipeline tests** check the generated YAML (jobs, matrix, artifact names, the `check` step) instead of running real CI. TEST-172 and TEST-275 check that the pipeline runs `product-factory check` on pull requests.
+- **Decisions from the part 5 review:** TEST-284 was reworded to use GitHub Actions, because D1 adds no Azure Pipelines source; TEST-279 waits for FEAT-039 with TEST-282, for the same reason. Interactive mode still asks whether to fetch Azure Pipelines results, and explains that no source can be added yet. Without a `package.json`, the Run tests step fails until replaced, rather than passing without running anything. The pipeline is one block, like the hook. `check` also runs on pushes to the default branch: on GitHub against the commit before the push, on Azure Pipelines against nothing, since it has no such commit. `init` explains the Azure Repos build validation policy. `--platform` never replaces platforms already configured. The GitHub source is `github`, `product-factory.yml`, `test-events`, `GITHUB_TOKEN`. `init` explains how to add the vitest reporter, and, when it pins the version in `package.json`, to run `npm install` so the lock file matches.
 
 ## Part 6: This repository uses its own package
 
