@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20260101-0022
+type: TestCreated
+occurred_at: 2026-01-01T00:16:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-002
+        expected_revision: 1
+payload:
+  test_id: TEST-003
+  acceptance_criterion_id: AC-002
+  description: Share a plan; another user can read it.
+  excluded_platforms:
+    - windows

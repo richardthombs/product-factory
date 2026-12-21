@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0029
+type: FeatureDeprecated
+occurred_at: 2026-01-01T00:23:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-002
+        expected_revision: 4
+payload:
+  feature_id: FEAT-002
+  reason: Sharing moved to another product.

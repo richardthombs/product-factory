@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0019
+type: AcceptanceCriterionChanged
+occurred_at: 2026-01-01T00:13:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-001
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-001
+  text: Given a goal, when a plan is created, then it is saved with the goal.

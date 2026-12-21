@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20260101-0025
+type: RequirementMovedToFeature
+occurred_at: 2026-01-01T00:19:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-003
+        expected_revision: 2
+      - entity_type: feature
+        entity_id: FEAT-001
+        expected_revision: 5
+      - entity_type: feature
+        entity_id: FEAT-002
+        expected_revision: 3
+payload:
+  requirement_id: REQ-003
+  feature_id: FEAT-002
