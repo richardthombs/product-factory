@@ -301,6 +301,11 @@ export type WorkPackageView = {
   name: string;
   /** Markdown. */
   brief: string;
+  /**
+   * The brief as HTML, made on the server with raw HTML switched off, so it is
+   * safe to put into the page as it is.
+   */
+  briefHtml: string;
   size: string | null;
   dependsOn: string[];
   context: string[];

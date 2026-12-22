@@ -38,7 +38,7 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect }: Work
         <span> — {workPackage.name}</span>
       </h2>
 
-      <p className="pf-details__description pf-work-package__brief">{workPackage.brief}</p>
+      <div className="pf-details__description pf-markdown pf-work-package__brief" dangerouslySetInnerHTML={{ __html: workPackage.briefHtml }} />
 
       <dl className="pf-details__facts">
         <Fact label="Size">{workPackage.size ?? "Not given"}</Fact>

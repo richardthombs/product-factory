@@ -35,6 +35,7 @@ import {
 } from "../contract/projectionViewModel.js";
 import { criterionChange, isCriterionOutOfDate } from "../../../product-tools/src/domain/deliverables.js";
 import type { CriterionSnapshot } from "../../../product-tools/src/projection/types.js";
+import { markdownToHtml } from "./markdown.js";
 
 /** A recorded criterion as the view model shows it, or null when there is none. */
 function snapshotView(snapshot: CriterionSnapshot | undefined): CriterionSnapshotView | null {
@@ -261,6 +262,7 @@ export function buildProjectionViewModel(
         id: workPackage.id,
         name: workPackage.name,
         brief: workPackage.brief,
+        briefHtml: markdownToHtml(workPackage.brief),
         size: workPackage.size ?? null,
         dependsOn: workPackage.dependsOn,
         context: workPackage.context,

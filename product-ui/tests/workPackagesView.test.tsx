@@ -1,11 +1,10 @@
 // @vitest-environment jsdom
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ReviewApp, type ProjectionSource, type ProjectionStreamHandlers } from "../src/client/ReviewApp.js";
 import type { DeliverableView, ProjectionResponse, ProjectionViewModel, WorkPackageView } from "../src/contract/projectionViewModel.js";
 import { ProductModelView } from "../src/renderer/index.js";
+import { markdownToHtml } from "../src/server/markdown.js";
 import { createProjectionFixture } from "./fixtures/projectionFixture.js";
 
 afterEach(() => {
@@ -34,11 +33,13 @@ function workPackage(
   options: { size?: string; deliverables?: Array<string | DeliverableView> } & Partial<Omit<WorkPackageView, "size" | "deliverables">> = {},
 ): WorkPackageView {
   const { size, deliverables, ...overrides } = options;
+  const brief = overrides.brief ?? `Build ${name.toLowerCase()}.`;
   return {
     kind: "work_package",
     id,
     name,
-    brief: `Build ${name.toLowerCase()}.`,
+    brief,
+    briefHtml: markdownToHtml(brief),
     size: size ?? null,
     dependsOn: [],
     context: [],
@@ -145,18 +146,20 @@ describe("work package details", () => {
     return screen.getByRole("region", { name: "Work package details" });
   }
 
-  it("shows the brief as written, with its line breaks kept, and the size [TEST-420]", async () => {
-    const brief = "Build the view.\n\n## Design\n\n- one\n- two";
+  it("shows the brief formatted as Markdown, with its size [TEST-423]", () => {
+    const brief = "Build the view.\n\n## Design\n\n- one, *in time*\n- two\n\nUse `briefHtml`, as [the docs](https://example.com/docs) say:\n\n```ts\nconst x = 1;\n```";
     render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "View", { size: "large", brief })])} />);
     openWorkPackages();
 
     const details = select("WP-001");
 
     const shown = details.querySelector<HTMLElement>(".pf-work-package__brief")!;
-    expect(shown.textContent).toBe(brief);
-    // jsdom does not apply the style sheet, so check the rule that keeps line breaks on screen.
-    const styles = await readFile(path.join(import.meta.dirname, "../src/client/styles.css"), "utf8");
-    expect(styles.replace(/\r\n/g, "\n")).toMatch(/\.pf-work-package__brief \{\n  white-space: pre-wrap;/);
+    expect(within(shown).getByRole("heading", { name: "Design" }).tagName).toBe("H2");
+    expect(within(shown).getAllByRole("listitem").map((item) => item.textContent)).toEqual(["one, in time", "two"]);
+    expect(shown.querySelector("em")!.textContent).toBe("in time");
+    expect(within(shown).getByRole("link", { name: "the docs" }).getAttribute("href")).toBe("https://example.com/docs");
+    expect([...shown.querySelectorAll("code")].map((code) => code.textContent)).toEqual(["briefHtml", "const x = 1;\n"]);
+    expect(shown.textContent).not.toMatch(/##|\*in time\*|`|\]\(/);
     const facts = within(details).getByText("Size").closest("dl")!;
     expect(within(facts).getByText("large")).toBeTruthy();
   });

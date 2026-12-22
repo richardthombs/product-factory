@@ -838,8 +838,97 @@ code {
 }
 /* A work package's details. */
 .pf-work-package__brief {
-  white-space: pre-wrap;
   font-size: 0.95rem;
+}
+
+/* Markdown turned into HTML on the server, such as a work package's brief. */
+.pf-markdown > :first-child {
+  margin-top: 0;
+}
+
+.pf-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.pf-markdown p,
+.pf-markdown ul,
+.pf-markdown ol,
+.pf-markdown pre,
+.pf-markdown table,
+.pf-markdown blockquote {
+  margin: 0.6rem 0;
+}
+
+.pf-markdown h1,
+.pf-markdown h2,
+.pf-markdown h3,
+.pf-markdown h4 {
+  margin: 1.1rem 0 0.4rem;
+  line-height: 1.3;
+}
+
+.pf-markdown h1 {
+  font-size: 1.2rem;
+}
+
+.pf-markdown h2 {
+  font-size: 1.1rem;
+}
+
+.pf-markdown h3,
+.pf-markdown h4 {
+  font-size: 1rem;
+}
+
+.pf-markdown ul,
+.pf-markdown ol {
+  padding-left: 1.4rem;
+}
+
+.pf-markdown li + li {
+  margin-top: 0.2rem;
+}
+
+.pf-markdown code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: var(--pf-selected);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.pf-markdown pre {
+  overflow-x: auto;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+  background: var(--pf-panel);
+}
+
+.pf-markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.pf-markdown a {
+  color: var(--pf-accent);
+}
+
+.pf-markdown blockquote {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-markdown table {
+  border-collapse: collapse;
+}
+
+.pf-markdown th,
+.pf-markdown td {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--pf-border);
+  text-align: left;
 }
 
 .pf-work-package__none {
