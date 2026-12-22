@@ -18,7 +18,7 @@ This repository records how its product is meant to behave with [Product Factory
 
 ### Commands
 
-Run `npx product-factory <command> --help` for each command's options.
+Run `npx product-factory <command> --help` for each command's options. Give a work package brief of more than one line with `--brief-file`: on Windows, `npx` cuts an argument off at its first line break.
 
 - Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
 - Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`

@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 48
 - Requirements: 140
-- Acceptance Criteria: 409
-- Tests: 414
-- Projected from events: 1504
-- Last event: EVT-20261222-0165 @ 2026-12-22T14:20:46.991Z
+- Acceptance Criteria: 411
+- Tests: 416
+- Projected from events: 1510
+- Last event: EVT-20261222-0171 @ 2026-12-22T14:34:59.025Z
 
 # Capabilities
 
@@ -1142,7 +1142,7 @@ Requirements:
 ### FEAT-046 — Record work packages (implemented)
 
 Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
-Status reason: WP-1 to WP-5 of docs/feat046_implementation_plan.md are delivered. AC-363 waits for the work package status feature, so the feature shows partial coverage until then.
+Status reason: --brief-file added for multi-line briefs (AC-410, AC-411). AC-363 still waits for the work package status feature.
 
 
 Requirements:
@@ -1152,6 +1152,8 @@ Requirements:
     - **AC-350**: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model. `TEST-387`.
     - **AC-351**: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes. `TEST-388`.
     - **AC-352**: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change. `TEST-389`.
+    - **AC-410**: Given a brief written in a file, when create-work-package or change-work-package is run with --brief-file naming that file, then the work package's brief is the file's contents, with its line breaks kept. `TEST-415`.
+    - **AC-411**: Given both --brief and --brief-file, when create-work-package or change-work-package is run, then it refuses and says to give only one. `TEST-416`.
 
 - **REQ-124**: The system shall let a work package depend on other work packages, and refer to other work packages for context.
   - Acceptance criteria:

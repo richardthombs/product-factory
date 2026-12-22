@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
+import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requiredArg, singleArg, UsageError } from "./args.js";
+import { briefArg, briefOptions } from "./briefArg.js";
 import { commandFolders } from "./folders.js";
 import { createWorkPackage } from "../commands/workPackages.js";
 
 /** Makes the change and returns what the command reports, without printing; MCP calls this too. */
 async function execute(args: ParsedArgs) {
+  const brief = await briefArg(args);
+  if (brief === undefined) {
+    throw new UsageError("Missing required argument --brief, or --brief-file");
+  }
   return createWorkPackage({
     name: requiredArg(args, "name"),
-    brief: requiredArg(args, "brief"),
+    brief,
     size: singleArg(args, "size"),
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
@@ -31,10 +36,10 @@ async function main(args: ParsedArgs): Promise<void> {
 export const command = defineCommand({
   name: "create-work-package",
   summary: "Add a work package: a brief for one piece of delivery work.",
-  details: "Link it to other work packages with add-work-package-dependency and add-work-package-context.",
+  details: "Give the brief with --brief, or with --brief-file when it has more than one line. Link it to other work packages with add-work-package-dependency and add-work-package-context.",
   options: [
     { name: "name", value: "TEXT", description: "The work package's name.", required: true },
-    { name: "brief", value: "MARKDOWN", description: "What the work is, for the person or agent who will do it.", required: true },
+    ...briefOptions("What the work is, for the person or agent who will do it. Required unless --brief-file is given."),
     { name: "size", value: "small|medium|large", description: "How big the work is." },
     ...EVENT_WRITER_OPTIONS,
   ],

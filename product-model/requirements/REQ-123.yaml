@@ -5,8 +5,10 @@ acceptance_criterion_ids:
   - AC-350
   - AC-351
   - AC-352
+  - AC-410
+  - AC-411
 description: The system shall let a work package be created and changed, with a WP-nnn id, a name, a brief in Markdown, and an optional size of small, medium or large.
 feature_id: FEAT-046
 id: REQ-123
-last_event_id: EVT-20261222-0010
-revision: 4
+last_event_id: EVT-20261222-0167
+revision: 6

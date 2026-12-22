@@ -225,3 +225,45 @@ describe("work packages", () => {
     ]);
   });
 });
+
+describe("briefs read from a file", () => {
+  const optionsFor = (store: Store) => ["--events-root", store.eventsRoot, "--model-root", store.modelRoot];
+
+  it("records a brief of several paragraphs read with --brief-file, keeping its line breaks [TEST-415]", async () => {
+    const store = await newStore();
+    const file = path.join(path.dirname(store.eventsRoot), "brief.md");
+    await writeFile(file, "Build A.\r\n\r\n## Design\r\n\r\n- one\r\n- two\r\n");
+
+    const created = await run(createWorkPackageCommand, ["--name", "A", "--brief-file", file, ...optionsFor(store)]);
+    expect(created.err).toBe("");
+    expect(created.code).toBe(0);
+    expect((await workPackageFile(store, "WP-001")).brief).toBe("Build A.\n\n## Design\n\n- one\n- two");
+
+    await writeFile(file, "Build A again.\n\nWith a second paragraph.");
+    const changed = await run(changeWorkPackageCommand, ["--work-package", "WP-001", "--brief-file", file, ...optionsFor(store)]);
+    expect(changed.code).toBe(0);
+    expect((await workPackageFile(store, "WP-001")).brief).toBe("Build A again.\n\nWith a second paragraph.");
+  });
+
+  it("refuses both --brief and --brief-file, and writes no event [TEST-416]", async () => {
+    const store = await newStore();
+    await workPackages(store, 1);
+    const file = path.join(path.dirname(store.eventsRoot), "brief.md");
+    await writeFile(file, "From the file.");
+    const before = await eventFiles(store);
+
+    const created = await run(createWorkPackageCommand, ["--name", "B", "--brief", "Build B.", "--brief-file", file, ...optionsFor(store)]);
+    expect(created.code).toBe(1);
+    expect(created.err).toContain("Give only one of --brief and --brief-file.");
+
+    const changed = await run(changeWorkPackageCommand, ["--work-package", "WP-001", "--brief", "New.", "--brief-file", file, ...optionsFor(store)]);
+    expect(changed.code).toBe(1);
+    expect(changed.err).toContain("Give only one of --brief and --brief-file.");
+
+    const neither = await run(createWorkPackageCommand, ["--name", "B", ...optionsFor(store)]);
+    expect(neither.code).toBe(1);
+    expect(neither.err).toContain("Missing required argument --brief, or --brief-file");
+
+    expect(await eventFiles(store)).toEqual(before);
+  });
+});

@@ -2073,6 +2073,14 @@ capabilities:
                 tests:
                   - TEST-389
                 text: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change.
+              - acceptance_criterion_id: AC-410
+                tests:
+                  - TEST-415
+                text: Given a brief written in a file, when create-work-package or change-work-package is run with --brief-file naming that file, then the work package's brief is the file's contents, with its line breaks kept.
+              - acceptance_criterion_id: AC-411
+                tests:
+                  - TEST-416
+                text: Given both --brief and --brief-file, when create-work-package or change-work-package is run, then it refuses and says to give only one.
             description: The system shall let a work package be created and changed, with a WP-nnn id, a name, a brief in Markdown, and an optional size of small, medium or large.
             requirement_id: REQ-123
           - acceptance_criteria:
@@ -2200,7 +2208,7 @@ capabilities:
             description: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
             requirement_id: REQ-130
         status: implemented
-        status_reason: WP-1 to WP-5 of docs/feat046_implementation_plan.md are delivered. AC-363 waits for the work package status feature, so the feature shows partial coverage until then.
+        status_reason: --brief-file added for multi-line briefs (AC-410, AC-411). AC-363 still waits for the work package status feature.
       - feature_id: FEAT-047
         feature_name: Review work packages
         requirements:
@@ -2336,7 +2344,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1504
-  last_event_id: EVT-20261222-0165
-  last_occurred_at: 2026-12-22T14:20:46.991Z
-  test_count: 414
+  event_count: 1510
+  last_event_id: EVT-20261222-0171
+  last_occurred_at: 2026-12-22T14:34:59.025Z
+  test_count: 416

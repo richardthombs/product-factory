@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { defineCommand, EVENT_WRITER_OPTIONS, runIfMain, type ParsedArgs, requiredArg, singleArg } from "./args.js";
+import { briefArg, briefOptions } from "./briefArg.js";
 import { commandFolders } from "./folders.js";
 import { changeWorkPackage } from "../commands/workPackages.js";
 
@@ -9,7 +10,7 @@ async function execute(args: ParsedArgs) {
   return changeWorkPackage({
     workPackageId: requiredArg(args, "work-package"),
     name: singleArg(args, "name"),
-    brief: singleArg(args, "brief"),
+    brief: await briefArg(args),
     size: singleArg(args, "size"),
     actorId: singleArg(args, "actor-id"),
     actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
@@ -32,11 +33,11 @@ async function main(args: ParsedArgs): Promise<void> {
 export const command = defineCommand({
   name: "change-work-package",
   summary: "Change a work package's name, brief or size.",
-  details: "Give at least one of --name, --brief and --size. Only values that differ from the current ones are recorded.",
+  details: "Give at least one of --name, --brief (or --brief-file) and --size. Only values that differ from the current ones are recorded.",
   options: [
     { name: "work-package", value: "ID", description: "The work package to change, such as WP-001.", required: true },
     { name: "name", value: "TEXT", description: "The new name." },
-    { name: "brief", value: "MARKDOWN", description: "The new brief." },
+    ...briefOptions("The new brief."),
     { name: "size", value: "small|medium|large", description: "The new size." },
     ...EVENT_WRITER_OPTIONS,
   ],

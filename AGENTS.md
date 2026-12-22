@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:b71f6fc58e2a480d -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:3e94b1221ddd57bd -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -20,7 +20,7 @@ This repository records how its product is meant to behave with [Product Factory
 
 ### Commands
 
-Run `npx product-factory <command> --help` for each command's options.
+Run `npx product-factory <command> --help` for each command's options. Give a work package brief of more than one line with `--brief-file`: on Windows, `npx` cuts an argument off at its first line break.
 
 - Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
 - Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
@@ -519,6 +519,8 @@ npm run add-work-package-context -- --work-package WP-002 --context WP-001
 ```
 
 `remove-work-package-dependency` and `remove-work-package-context` undo a link. Sizes are `small`, `medium` and `large`. The commands refuse links to itself and dependency loops.
+
+A brief is Markdown and usually has more than one line. Write it to a file and pass `--brief-file brief.md` instead of `--brief`, or use the MCP `create_work_package` and `change_work_package` tools: on Windows, `npx` and `npm run` go through a batch file that cuts an argument off at its first line break.
 
 A work package holds deliverables: `criteria` (acceptance criteria to implement), `task` or `owner-action` (both need `--done-when`).
 

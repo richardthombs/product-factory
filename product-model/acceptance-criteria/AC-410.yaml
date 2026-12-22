@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-410
+last_event_id: EVT-20261222-0168
+requirement_id: REQ-123
+revision: 2
+tests:
+  - TEST-415
+text: Given a brief written in a file, when create-work-package or change-work-package is run with --brief-file naming that file, then the work package's brief is the file's contents, with its line breaks kept.

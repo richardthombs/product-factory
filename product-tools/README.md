@@ -367,7 +367,7 @@ npm run create-work-package -- \
 npm run change-work-package -- --work-package WP-001 --size large
 ```
 
-`create-work-package` allocates the next `WP-*` id and writes a `WorkPackageAdded` event. `--size` is optional and must be `small`, `medium` or `large`. `change-work-package` takes `--name`, `--brief`, `--size` or more than one, records only the values that differ, and writes a `WorkPackageChanged` event; it stops, explaining that nothing would change, when they all match.
+`create-work-package` allocates the next `WP-*` id and writes a `WorkPackageAdded` event. `--size` is optional and must be `small`, `medium` or `large`. `change-work-package` takes `--name`, `--brief`, `--size` or more than one, records only the values that differ, and writes a `WorkPackageChanged` event; it stops, explaining that nothing would change, when they all match. Both commands take `--brief-file FILE` in place of `--brief`, for a brief of more than one line: on Windows, `npx` cuts an argument off at its first line break. Windows line endings in the file become plain line breaks.
 
 One work package can depend on another, which must be finished first, or refer to another for context, such as a design they share, without depending on it:
 

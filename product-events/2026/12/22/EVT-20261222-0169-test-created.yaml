@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0169
+type: TestCreated
+occurred_at: 2026-12-22T14:25:48.628Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-411
+        expected_revision: 1
+payload:
+  test_id: TEST-416
+  acceptance_criterion_id: AC-411
+  description: Run create-work-package and change-work-package with both --brief
+    and --brief-file; each refuses, saying to give only one, and writes no
+    event.
