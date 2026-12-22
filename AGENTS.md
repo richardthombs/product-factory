@@ -521,10 +521,10 @@ A work package holds deliverables: `criteria` (acceptance criteria to implement)
 
 ```bash
 npm run create-deliverable -- --work-package WP-001 --kind criteria --name "REQ-123 Work packages" --description "Creating and changing work packages."
-npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterion AC-350
+npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterion AC-350 --base main
 ```
 
-`change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
+`--base` records where the work starts from: the criterion at the merge-base with that branch. `change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. When a planned criterion's text or deprecation changes, it shows `out_of_date: true`; `update-deliverable-criterion --acceptance-criterion AC-350 --reason "..."` brings it up to date. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
 
 ---
 
@@ -581,7 +581,7 @@ Use:
 - `add-work-package-dependency`, `remove-work-package-dependency`
 - `add-work-package-context`, `remove-work-package-context`
 - `create-deliverable`, `change-deliverable`, `move-deliverable`
-- `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`
+- `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`
 
 Always use these. Never write, edit or delete event files by hand.
 
@@ -679,6 +679,7 @@ The current vertical slice supports:
 - `DeliverableCriterionAdded`
 - `DeliverableCriterionRemoved`
 - `DeliverableCriterionMoved`
+- `DeliverableCriterionUpdated`
 
 The current model depth is:
 

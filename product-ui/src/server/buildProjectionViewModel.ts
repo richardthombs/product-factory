@@ -353,6 +353,8 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return entityId === event.payload.to_deliverable_id
         ? [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved in`, null]
         : [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved out`, null];
+    case "DeliverableCriterionUpdated":
+      return [`Acceptance criterion ${event.payload.acceptance_criterion_id} updated`, event.payload.reason];
   }
 }
 

@@ -10,10 +10,10 @@ import { toGeneratedYaml } from "../util/yaml.js";
 import { replayEvents, requireEntityRevision } from "./replay.js";
 import { renderProjectDocument } from "./projectDocument.js";
 import type {
-  DeliverableCriterionState,
   ProductModelState,
   ProjectionSummary,
 } from "./types.js";
+import { criterionChange, isCriterionOutOfDate, snapshotToPayload, startingToPayload } from "../domain/deliverables.js";
 
 export const DEFAULT_MODEL_ROOT = path.resolve(process.cwd(), "product-model");
 
@@ -303,7 +303,7 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
         depends_on: workPackage.dependsOn,
         context: workPackage.context,
         brief: workPackage.brief,
-        deliverables: workPackage.deliverableIds.map((deliverableId) => deliverableDocument(state, deliverableId)),
+        ...deliverablesAndOutOfDate(state, workPackage.deliverableIds),
       };
 
       await writeGeneratedYaml(
@@ -314,13 +314,20 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
   );
 }
 
-/** One deliverable as its work package's file shows it, with its criteria and what each is to become. */
+/** One deliverable as its work package's file shows it, with its criteria, what each is to become, and whether any is out of date. */
 function deliverableDocument(state: ProductModelState, deliverableId: string) {
   const deliverable = state.deliverables.get(deliverableId);
   if (!deliverable) {
     throw new Error(`Missing deliverable '${deliverableId}' while writing work packages`);
   }
   const revision = requireEntityRevision(state, "deliverable", deliverable.id);
+  const criteria = deliverable.criteria.map((criterion) => ({
+    acceptance_criterion_id: criterion.acceptanceCriterionId,
+    change: criterionChange(criterion),
+    out_of_date: isCriterionOutOfDate(state, criterion),
+    starting: startingToPayload(criterion.starting),
+    target: snapshotToPayload(criterion.target),
+  }));
   return {
     id: deliverable.id,
     kind: deliverable.kind,
@@ -329,26 +336,15 @@ function deliverableDocument(state: ProductModelState, deliverableId: string) {
     ...(deliverable.doneWhen !== undefined ? { done_when: deliverable.doneWhen } : {}),
     revision: revision.revision,
     last_event_id: revision.lastEventId,
-    ...(deliverable.kind === "criteria"
-      ? {
-        criteria: deliverable.criteria.map((criterion) => ({
-          acceptance_criterion_id: criterion.acceptanceCriterionId,
-          change: criterionChange(criterion),
-          starting: criterion.starting,
-          target: {
-            revision: criterion.target.revision,
-            text: criterion.target.text,
-            ...(criterion.target.deprecatedReason !== undefined ? { deprecated_reason: criterion.target.deprecatedReason } : {}),
-          },
-        })),
-      }
-      : {}),
+    out_of_date: criteria.some((criterion) => criterion.out_of_date),
+    ...(deliverable.kind === "criteria" ? { criteria } : {}),
   };
 }
 
-/** What is to happen to a criterion's behaviour: removed when its target is deprecated; otherwise unknown until starting points are known. */
-function criterionChange(criterion: DeliverableCriterionState): "remove" | "unknown" {
-  return criterion.target.deprecatedReason !== undefined ? "remove" : "unknown";
+/** A work package's deliverables, and whether any of them is out of date. */
+function deliverablesAndOutOfDate(state: ProductModelState, deliverableIds: string[]) {
+  const deliverables = deliverableIds.map((deliverableId) => deliverableDocument(state, deliverableId));
+  return { out_of_date: deliverables.some((deliverable) => deliverable.out_of_date), deliverables };
 }
 
 function buildFeatureTraceability(state: ProductModelState, featureId: string) {

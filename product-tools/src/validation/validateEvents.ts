@@ -843,6 +843,18 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         recordEventImpact(eventHistory, "deliverable", toId, loaded.event.id);
         break;
       }
+      case "DeliverableCriterionUpdated": {
+        const { deliverable_id: id, acceptance_criterion_id: criterionId } = loaded.event.payload;
+        if (!deliverables.has(id)) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionUpdated references missing deliverable '${id}'` });
+          break;
+        }
+        if (criterionDeliverables.get(criterionId) !== id) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionUpdated: deliverable '${id}' does not contain acceptance criterion '${criterionId}'` });
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
       default: {
         assertNever(loaded.event);
       }
@@ -1012,6 +1024,7 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       DeliverableCriterionAdded: 0,
       DeliverableCriterionRemoved: 0,
       DeliverableCriterionMoved: 0,
+      DeliverableCriterionUpdated: 0,
     },
   );
 }

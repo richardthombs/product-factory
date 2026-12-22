@@ -8,6 +8,7 @@ import {
   moveDeliverable,
   moveDeliverableCriterion,
   removeDeliverableCriterion,
+  updateDeliverableCriterion,
 } from "../commands/deliverables.js";
 
 /** The options every deliverable command passes on unchanged. */
@@ -102,10 +103,24 @@ export const moveDeliverableCommand = deliverableCommand({
 export const addDeliverableCriterionCommand = deliverableCommand({
   name: "add-deliverable-criterion",
   summary: "Add an acceptance criterion to a criteria deliverable, recording its current revision and text as the target.",
-  details: "A criterion can be in only one unfinished deliverable at a time.",
-  options: [DELIVERABLE, CRITERION],
-  execute: (args) => addDeliverableCriterion({ deliverableId: requiredArg(args, "deliverable"), acceptanceCriterionId: requiredArg(args, "acceptance-criterion"), ...writerOptions(args) }),
+  details: "With --base, where the work starts from is the criterion as it was when the current branch left that branch, or nothing if it did not exist then; without it, where the work starts from is unknown. A criterion can be in only one unfinished deliverable at a time.",
+  options: [DELIVERABLE, CRITERION, { name: "base", value: "BRANCH", description: "The branch the current branch left, such as main." }],
+  execute: (args) => addDeliverableCriterion({
+    deliverableId: requiredArg(args, "deliverable"),
+    acceptanceCriterionId: requiredArg(args, "acceptance-criterion"),
+    baseBranch: singleArg(args, "base"),
+    ...writerOptions(args),
+  }),
   report: (result) => ["Added acceptance criterion to deliverable.", `- deliverable: ${result.deliverableId}`, `- acceptance criterion: ${result.acceptanceCriterionId}`],
+});
+
+export const updateDeliverableCriterionCommand = deliverableCommand({
+  name: "update-deliverable-criterion",
+  summary: "Bring an acceptance criterion in a deliverable up to date: its target becomes the criterion as it is now.",
+  details: "Use it when the criterion's text, or whether it is deprecated, has changed since it was planned. Where the work starts from is kept.",
+  options: [CRITERION, { name: "reason", value: "TEXT", description: "Why the deliverable should now deliver the criterion as it is.", required: true }],
+  execute: (args) => updateDeliverableCriterion({ acceptanceCriterionId: requiredArg(args, "acceptance-criterion"), reason: requiredArg(args, "reason"), ...writerOptions(args) }),
+  report: (result) => ["Updated acceptance criterion in deliverable.", `- deliverable: ${result.deliverableId}`, `- acceptance criterion: ${result.acceptanceCriterionId}`],
 });
 
 export const removeDeliverableCriterionCommand = deliverableCommand({

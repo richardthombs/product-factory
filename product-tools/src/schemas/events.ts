@@ -392,8 +392,22 @@ export const criterionSnapshotSchema = z
   })
   .strict();
 
-/** Where the work on a criterion starts from: not yet known. Later releases may record more. */
-export const criterionStartingPointSchema = z.object({ source: z.literal("unknown") }).strict();
+/**
+ * Where the work on a criterion starts from: not known, or the criterion as it
+ * was at the merge-base of the current branch and a base branch, with no
+ * criterion when it did not exist there.
+ */
+export const criterionStartingPointSchema = z.discriminatedUnion("source", [
+  z.object({ source: z.literal("unknown") }).strict(),
+  z
+    .object({
+      source: z.literal("merge_base"),
+      base_branch: z.string().min(1),
+      commit: z.string().regex(/^[0-9a-f]{40,64}$/, "must be a full commit id"),
+      criterion: criterionSnapshotSchema.optional(),
+    })
+    .strict(),
+]);
 
 export const deliverableCriterionAddedPayloadSchema = z
   .object({
@@ -401,6 +415,16 @@ export const deliverableCriterionAddedPayloadSchema = z
     acceptance_criterion_id: acceptanceCriterionIdSchema,
     starting: criterionStartingPointSchema,
     target: criterionSnapshotSchema,
+  })
+  .strict();
+
+/** A criterion in a deliverable brought up to date: its target becomes the criterion as it is now. */
+export const deliverableCriterionUpdatedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+    target: criterionSnapshotSchema,
+    reason: z.string().min(1),
   })
   .strict();
 
@@ -455,6 +479,7 @@ export const EVENT_TYPES = [
   "DeliverableCriterionAdded",
   "DeliverableCriterionRemoved",
   "DeliverableCriterionMoved",
+  "DeliverableCriterionUpdated",
 ] as const;
 
 const baseEventSchema = z
@@ -606,6 +631,10 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("DeliverableCriterionMoved"),
     payload: deliverableCriterionMovedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableCriterionUpdated"),
+    payload: deliverableCriterionUpdatedPayloadSchema,
   }),
 ]);
 

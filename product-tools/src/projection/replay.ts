@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { DEFAULT_CAPABILITY_STATUS, DEFAULT_FEATURE_STATUS } from "../domain/status.js";
+import { snapshotFromPayload, startingFromPayload } from "../domain/deliverables.js";
 import type { EntityType } from "../schemas/events.js";
 import type { LoadedEvent } from "../validation/types.js";
 import type {
@@ -512,13 +513,20 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       }
       deliverable.criteria = withCriterion(deliverable.criteria, {
         acceptanceCriterionId: event.payload.acceptance_criterion_id,
-        starting: { source: event.payload.starting.source },
-        target: {
-          revision: event.payload.target.revision,
-          text: event.payload.target.text,
-          ...(event.payload.target.deprecated_reason !== undefined ? { deprecatedReason: event.payload.target.deprecated_reason } : {}),
-        },
+        starting: startingFromPayload(event.payload.starting),
+        target: snapshotFromPayload(event.payload.target),
       });
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
+      break;
+    }
+    case "DeliverableCriterionUpdated": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      const criterion = deliverable.criteria.find((candidate) => candidate.acceptanceCriterionId === event.payload.acceptance_criterion_id);
+      if (!criterion) {
+        throw new Error(`Cannot replay ${event.type} from ${path}: deliverable '${deliverable.id}' does not contain '${event.payload.acceptance_criterion_id}'`);
+      }
+      // Only the target moves on; where the work starts from stays as recorded.
+      criterion.target = snapshotFromPayload(event.payload.target);
       touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
       break;
     }

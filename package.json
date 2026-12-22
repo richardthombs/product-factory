@@ -73,6 +73,7 @@
     "add-deliverable-criterion": "node product-tools/scripts/run-built.mjs add-deliverable-criterion",
     "remove-deliverable-criterion": "node product-tools/scripts/run-built.mjs remove-deliverable-criterion",
     "move-deliverable-criterion": "node product-tools/scripts/run-built.mjs move-deliverable-criterion",
+    "update-deliverable-criterion": "node product-tools/scripts/run-built.mjs update-deliverable-criterion",
     "test-results": "node product-tools/scripts/run-built.mjs test-results",
     "fetch-test-results": "node product-tools/scripts/run-built.mjs fetch-test-results",
     "review-ui": "tsx product-ui/src/server/cli.ts",

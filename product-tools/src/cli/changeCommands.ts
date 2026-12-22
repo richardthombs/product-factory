@@ -35,6 +35,7 @@ import {
   moveDeliverableCommand,
   moveDeliverableCriterionCommand,
   removeDeliverableCriterionCommand,
+  updateDeliverableCriterionCommand,
 } from "./deliverableCommands.js";
 
 /** A command that changes the product model: it can make its change without printing. */
@@ -42,7 +43,8 @@ export type ChangeCommandSpec = CommandSpec & { execute: NonNullable<CommandSpec
 
 /**
  * Every command that creates, changes, moves or deprecates an entity, sets a
- * status, or adds or removes a link. The MCP server offers a tool for each.
+ * status, adds or removes a link, or updates a planned criterion. The MCP
+ * server offers a tool for each.
  */
 export const CHANGE_COMMANDS: readonly ChangeCommandSpec[] = [
   createProduct,
@@ -79,6 +81,7 @@ export const CHANGE_COMMANDS: readonly ChangeCommandSpec[] = [
   addDeliverableCriterionCommand,
   removeDeliverableCriterionCommand,
   moveDeliverableCriterionCommand,
+  updateDeliverableCriterionCommand,
 ].map((spec) => {
   if (!spec.execute) {
     throw new Error(`${spec.name} cannot make its change without printing`);

@@ -85,7 +85,7 @@ describe("deliverables", () => {
     });
     const workPackage = await modelFile(store, "work-packages", "WP-001");
     expect(workPackage.deliverables).toEqual([
-      { id: "DEL-001", kind: "criteria", name: "Plans", description: "Criteria for Plans.", revision: 1, last_event_id: result.eventId, criteria: [] },
+      { id: "DEL-001", kind: "criteria", name: "Plans", description: "Criteria for Plans.", revision: 1, last_event_id: result.eventId, out_of_date: false, criteria: [] },
     ]);
     // Adding a deliverable leaves the work package's own revision alone.
     expect(workPackage.revision).toBe(1);
@@ -150,6 +150,7 @@ describe("deliverables", () => {
     expect(deliverable.criteria[0]).toEqual({
       acceptance_criterion_id: "AC-002",
       change: "unknown",
+      out_of_date: false,
       starting: { source: "unknown" },
       target: { revision: 1, text: CRITERION_2 },
     });
@@ -203,7 +204,8 @@ describe("deliverables", () => {
 
     expect(result.fromDeliverableId).toBe("DEL-001");
     expect((await deliverablesOf(store, "WP-001"))[0].criteria).toEqual([]);
-    expect((await deliverablesOf(store, "WP-002"))[0].criteria).toEqual([recorded]);
+    // It keeps what was recorded, and is now out of date because the criterion has changed since.
+    expect((await deliverablesOf(store, "WP-002"))[0].criteria).toEqual([{ ...recorded, out_of_date: true }]);
     expect(recorded.target).toEqual({ revision: 1, text: CRITERION_1 });
   });
 

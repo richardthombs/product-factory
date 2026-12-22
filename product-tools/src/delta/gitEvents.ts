@@ -171,6 +171,35 @@ function isEventFile(filePath: string): boolean {
   return filePath.endsWith(".yaml") || filePath.endsWith(".yml");
 }
 
+/**
+ * The events as they were when the current branch left a base branch: those
+ * among the working tree's events whose files existed at the merge-base.
+ * Accepted events never change, so no event needs reading from Git; only the
+ * merge-base and its list of event files do.
+ */
+export async function loadMergeBaseEvents(
+  baseBranch: string,
+  eventsRoot: string,
+  cwd: string,
+  workingTreeEvents: LoadedEvent[],
+): Promise<{ commit: string; events: LoadedEvent[] }> {
+  const git = (args: string[]) => execGit(args, cwd);
+  const repoRoot = path.resolve((await git(["rev-parse", "--show-toplevel"])).stdout.trim());
+  const eventsRootRelative = normalizeGitPath(path.relative(realPath(repoRoot), realPath(eventsRoot)));
+  if (eventsRootRelative.startsWith("..")) {
+    throw new Error(`Events root '${eventsRoot}' must be inside the Git repository '${repoRoot}'`);
+  }
+  const commit = await findMergeBase(baseBranch, git);
+  if (commit === null) {
+    throw new Error(`The current branch has no history in common with '${baseBranch}'`);
+  }
+  const atMergeBase = new Set(await listEventFiles(commit, eventsRootRelative, git));
+  const resolvedRoot = path.resolve(eventsRoot);
+  const events = workingTreeEvents.filter((loaded) =>
+    atMergeBase.has(path.posix.join(eventsRootRelative, normalizeGitPath(path.relative(resolvedRoot, loaded.path)))));
+  return { commit, events };
+}
+
 export async function getCurrentBranchName(cwd: string): Promise<string> {
   const { stdout } = await execGit(["rev-parse", "--abbrev-ref", "HEAD"], cwd);
   return stdout.trim();

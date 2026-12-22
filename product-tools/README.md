@@ -392,9 +392,17 @@ npm run move-deliverable-criterion -- --deliverable DEL-003 --acceptance-criteri
 npm run remove-deliverable-criterion -- --deliverable DEL-003 --acceptance-criterion AC-350
 ```
 
-`add-deliverable-criterion` records the criterion's current revision and text, and why it was deprecated if it was, as its **target**, and where the work starts from as its **starting point**, which is `unknown` for now. A criterion can be in only one deliverable at a time; moving it keeps what was recorded. Deliverable events change only the deliverable's revision: never the work package's, and never the criterion's.
+`add-deliverable-criterion` records the criterion's current revision and text, and why it was deprecated if it was, as its **target**. With `--base main`, it records where the work starts from as the criterion was at the **merge-base** of the current branch and `main`, the version this branch's code is built on, or no criterion if it did not exist then; it reads only the list of event files at the merge-base from Git. Without `--base`, the starting point is `unknown`. A criterion can be in only one deliverable at a time; moving it keeps what was recorded. Deliverable events change only the deliverable's revision: never the work package's, and never the criterion's.
 
-`product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context`, brief and deliverables. Each criterion in a deliverable shows `change`: `remove` when its target is deprecated, otherwise `unknown`. MCP offers each of these commands as a tool.
+When a planned criterion's text, or whether it is deprecated, changes, the criterion, its deliverable and its work package show `out_of_date: true`. Revisions are not compared, because creating or moving a test scenario, or moving the criterion, changes its revision without changing what it asks for. Bring it up to date with:
+
+```bash
+npm run update-deliverable-criterion -- --acceptance-criterion AC-350 --reason "The wording was clarified."
+```
+
+This records the criterion as it is now as the target, with the reason, and keeps the starting point. It stops when the text and deprecation still match.
+
+`product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context`, brief, `out_of_date` and deliverables. Each criterion in a deliverable shows `change`: `add` (not at the merge-base), `change` (its text differs), `remove` (its target is deprecated), `none` (start and target ask for the same) or `unknown` (no starting point). MCP offers each of these commands as a tool.
 
 ## Setting up another repository, and checking before a push
 

@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { deprecationOf } from "../domain/deprecation.js";
+import path from "node:path";
+import { currentCriterionSnapshot, sameBehaviour, snapshotFromPayload, type CriterionStartingPointPayload } from "../domain/deliverables.js";
+import { loadMergeBaseEvents } from "../delta/gitEvents.js";
 import type { DeliverableState, ProductModelState } from "../projection/types.js";
-import { requireEntityRevision } from "../projection/replay.js";
+import { replayEvents } from "../projection/replay.js";
 import { nextEntityId } from "../util/ids.js";
 import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
+import type { LoadedEvent } from "../validation/types.js";
 import { DELIVERABLE_KINDS, type DeliverableKind } from "../schemas/events.js";
 import { currentState, nonEmpty, requireWorkPackage, writeEvent, type WorkPackageWriterOptions } from "./workPackages.js";
 
@@ -138,6 +141,11 @@ export type DeliverableCriterionOptions = WorkPackageWriterOptions & {
   acceptanceCriterionId: string;
 };
 
+export type AddDeliverableCriterionOptions = DeliverableCriterionOptions & {
+  /** A branch whose merge-base with the current branch gives where the work starts from. */
+  baseBranch?: string;
+};
+
 export type DeliverableCriterionResult = { deliverableId: string; acceptanceCriterionId: string; eventId: string; file: string };
 
 /** Refuses a deliverable that cannot hold acceptance criteria. */
@@ -149,11 +157,13 @@ function requireCriteriaDeliverable(deliverable: DeliverableState, action: strin
 
 /**
  * Adds an acceptance criterion to a criteria deliverable, recording its current
- * revision and text as the target. Without a base branch, where the work starts
- * from is unknown.
+ * revision and text as the target. With a base branch, where the work starts
+ * from is the criterion at the merge-base, or nothing if it was not there;
+ * without one, it is unknown.
  */
-export async function addDeliverableCriterion(options: DeliverableCriterionOptions): Promise<DeliverableCriterionResult> {
-  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "add deliverable criterion");
+export async function addDeliverableCriterion(options: AddDeliverableCriterionOptions): Promise<DeliverableCriterionResult> {
+  const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
+  const { validation, state } = await currentState(eventsRoot, "add deliverable criterion");
   const deliverable = requireDeliverable(state, options.deliverableId);
   requireCriteriaDeliverable(deliverable, "acceptance criteria cannot be added to it");
   const criterion = state.acceptanceCriteria.get(options.acceptanceCriterionId);
@@ -168,17 +178,42 @@ export async function addDeliverableCriterion(options: DeliverableCriterionOptio
     throw new Error(`Acceptance criterion ${criterion.id} is already in deliverable ${existing.id}, in ${existing.workPackageId}. Move it with move-deliverable-criterion, or remove it from there first.`);
   }
 
-  const deprecation = deprecationOf(state, "acceptance_criterion", criterion.id);
-  const target = {
-    revision: requireEntityRevision(state, "acceptance_criterion", criterion.id).revision,
-    text: criterion.text,
-    ...(deprecation ? { deprecated_reason: deprecation.reason } : {}),
-  };
+  const starting = options.baseBranch === undefined
+    ? { source: "unknown" as const }
+    : await startingPointAtMergeBase(options.baseBranch, eventsRoot, validation.events, criterion.id);
   const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
     type: "DeliverableCriterionAdded",
-    payload: { deliverable_id: deliverable.id, acceptance_criterion_id: criterion.id, starting: { source: "unknown" }, target },
+    payload: { deliverable_id: deliverable.id, acceptance_criterion_id: criterion.id, starting, target: currentCriterionSnapshot(state, criterion.id)! },
   });
   return { deliverableId: deliverable.id, acceptanceCriterionId: criterion.id, ...written };
+}
+
+/** The criterion as it was when the current branch left the base branch, or no criterion if it did not exist then. */
+async function startingPointAtMergeBase(baseBranch: string, eventsRoot: string, events: LoadedEvent[], acceptanceCriterionId: string): Promise<CriterionStartingPointPayload> {
+  const { commit, events: atMergeBase } = await loadMergeBaseEvents(baseBranch, eventsRoot, path.dirname(path.resolve(eventsRoot)), events);
+  const hasProduct = atMergeBase.some(({ event }) => event.type === "ProductCreated");
+  const snapshot = hasProduct ? currentCriterionSnapshot(replayEvents(atMergeBase), acceptanceCriterionId) : undefined;
+  return { source: "merge_base", base_branch: baseBranch, commit, ...(snapshot ? { criterion: snapshot } : {}) };
+}
+
+/** Brings a criterion in a deliverable up to date: its target becomes the criterion as it is now, for the reason given. */
+export async function updateDeliverableCriterion(options: WorkPackageWriterOptions & { acceptanceCriterionId: string; reason: string }): Promise<DeliverableCriterionResult> {
+  const reason = nonEmpty(options.reason, "reason")!;
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "update deliverable criterion");
+  const deliverable = deliverableContaining(state, options.acceptanceCriterionId);
+  if (!deliverable) {
+    throw new Error(`Acceptance criterion ${options.acceptanceCriterionId} is not in a deliverable; add it with add-deliverable-criterion.`);
+  }
+  const recorded = deliverable.criteria.find((criterion) => criterion.acceptanceCriterionId === options.acceptanceCriterionId)!;
+  const current = currentCriterionSnapshot(state, options.acceptanceCriterionId)!;
+  if (sameBehaviour(snapshotFromPayload(current), recorded.target)) {
+    throw new Error(`Nothing would change: the text and deprecation of ${options.acceptanceCriterionId} still match its target in ${deliverable.id}.`);
+  }
+  const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
+    type: "DeliverableCriterionUpdated",
+    payload: { deliverable_id: deliverable.id, acceptance_criterion_id: options.acceptanceCriterionId, target: current, reason },
+  });
+  return { deliverableId: deliverable.id, acceptanceCriterionId: options.acceptanceCriterionId, ...written };
 }
 
 /** Removes an acceptance criterion from a deliverable, so it can be planned elsewhere. */

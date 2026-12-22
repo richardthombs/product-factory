@@ -242,6 +242,7 @@ function buildChangedEntities(
       case "DeliverableCriterionAdded":
       case "DeliverableCriterionRemoved":
       case "DeliverableCriterionMoved":
+      case "DeliverableCriterionUpdated":
         // Work packages plan the delivery of product changes; they change no product entity.
         break;
       default:
@@ -859,6 +860,7 @@ function inferChangeCategories(
       case "DeliverableCriterionAdded":
       case "DeliverableCriterionRemoved":
       case "DeliverableCriterionMoved":
+      case "DeliverableCriterionUpdated":
         break;
       case "ProductCreated":
         categories.add("extend");
@@ -1005,6 +1007,7 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
     case "DeliverableCriterionAdded":
     case "DeliverableCriterionRemoved":
     case "DeliverableCriterionMoved":
+    case "DeliverableCriterionUpdated":
       return emptyEntityRefs();
     default:
       return assertNever(event);

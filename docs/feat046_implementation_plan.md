@@ -9,7 +9,7 @@ This plan delivers FEAT-046 in five work packages. It is written in the shape ag
 
 Once WP-1 and WP-2 are built, this plan can be recorded with the commands they add.
 
-**Progress:** WP-1 is delivered (TEST-387 to TEST-393). WP-2 is delivered (TEST-394 to TEST-403). WP-3, WP-4 and WP-5 remain.
+**Progress:** WP-1 is delivered (TEST-387 to TEST-393). WP-2 is delivered (TEST-394 to TEST-403). WP-3 is delivered (TEST-404 to TEST-409). WP-4 and WP-5 remain.
 
 ## Scope
 
