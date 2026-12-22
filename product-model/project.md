@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 48
 - Requirements: 140
 - Acceptance Criteria: 413
-- Tests: 424
-- Projected from events: 1527
-- Last event: EVT-20261222-0188 @ 2026-12-22T17:19:39.160Z
+- Tests: 428
+- Projected from events: 1531
+- Last event: EVT-20261222-0192 @ 2026-12-22T17:33:02.738Z
 
 # Capabilities
 
@@ -1226,10 +1226,10 @@ Requirements:
 
 - **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
   - Acceptance criteria:
-    - **AC-402**: Given a criterion whose change is change, when its work package is selected, then it shows the starting and target text with the differences marked.
-    - **AC-403**: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated.
-    - **AC-404**: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown.
-    - **AC-405**: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected.
+    - **AC-402**: Given a criterion whose change is change, when its work package is selected, then it shows the starting and target text with the differences marked. `TEST-425`.
+    - **AC-403**: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated. `TEST-426`.
+    - **AC-404**: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown. `TEST-427`.
+    - **AC-405**: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected. `TEST-428`.
 
 - **REQ-139**: The review UI shall show which work packages, deliverables and criteria are out of date, and, for an out-of-date criterion, how its current text differs from its target.
   - Acceptance criteria:

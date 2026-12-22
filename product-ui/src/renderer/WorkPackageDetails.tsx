@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { DeliverableView, WorkPackageView } from "../contract/projectionViewModel.js";
+import type { DeliverableView, PlannedCriterionView, WorkPackageView } from "../contract/projectionViewModel.js";
 import { Changelog, Fact } from "./EntityDetails.js";
+import { TextDifference } from "./TextDifference.js";
 
 export const DELIVERABLE_KIND_LABELS: Record<string, string> = {
   criteria: "Criteria",
@@ -8,11 +9,21 @@ export const DELIVERABLE_KIND_LABELS: Record<string, string> = {
   owner_action: "Owner action",
 };
 
+export const CRITERION_CHANGE_LABELS: Record<string, string> = {
+  add: "Add",
+  change: "Change",
+  remove: "Remove",
+  none: "No change",
+  unknown: "Change unknown",
+};
+
 export type WorkPackageDetailsProps = {
   workPackage: WorkPackageView;
   /** Every work package, to name linked ones and find those that depend on this one. */
   workPackages: WorkPackageView[];
   onSelect: (id: string) => void;
+  /** Opens an acceptance criterion in the product model view. */
+  onOpenCriterion?: (id: string) => void;
 };
 
 /** The work packages that depend on the given one, in the order given. */
@@ -21,7 +32,7 @@ export function workPackagesNeeding(id: string, workPackages: WorkPackageView[])
 }
 
 /** A work package's brief, size, links to other work packages, deliverables and changes. */
-export function WorkPackageDetails({ workPackage, workPackages, onSelect }: WorkPackageDetailsProps) {
+export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpenCriterion }: WorkPackageDetailsProps) {
   const names = new Map(workPackages.map((candidate) => [candidate.id, candidate.name]));
   const links: Array<{ label: string; ids: string[] }> = [
     { label: "Depends on", ids: workPackage.dependsOn },
@@ -74,7 +85,7 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect }: Work
         {workPackage.deliverables.length === 0 ? (
           <p className="pf-work-package__none">No deliverables yet. Add one with <code>create-deliverable</code>.</p>
         ) : (
-          workPackage.deliverables.map((deliverable) => <Deliverable key={deliverable.id} deliverable={deliverable} />)
+          workPackage.deliverables.map((deliverable) => <Deliverable key={deliverable.id} deliverable={deliverable} onOpenCriterion={onOpenCriterion} />)
         )}
       </section>
 
@@ -86,7 +97,7 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect }: Work
   );
 }
 
-function Deliverable({ deliverable }: { deliverable: DeliverableView }) {
+function Deliverable({ deliverable, onOpenCriterion }: { deliverable: DeliverableView; onOpenCriterion?: (id: string) => void }) {
   return (
     <section className={`pf-deliverable pf-deliverable--${deliverable.deliverableKind}`} data-deliverable-id={deliverable.id}>
       <h4 className="pf-deliverable__heading">
@@ -100,6 +111,61 @@ function Deliverable({ deliverable }: { deliverable: DeliverableView }) {
           <strong>Done when:</strong> {deliverable.doneWhen}
         </p>
       ) : null}
+      {deliverable.deliverableKind === "criteria" ? (
+        deliverable.criteria.length === 0 ? (
+          <p className="pf-work-package__none">No acceptance criteria yet. Add them with <code>add-deliverable-criterion</code>.</p>
+        ) : (
+          <ul className="pf-criteria">
+            {deliverable.criteria.map((criterion) => (
+              <PlannedCriterion key={criterion.acceptanceCriterionId} criterion={criterion} onOpen={onOpenCriterion} />
+            ))}
+          </ul>
+        )
+      ) : null}
     </section>
+  );
+}
+
+/**
+ * An acceptance criterion in a deliverable: how it is to change, its text with
+ * the differences from its starting point marked, and where it starts from.
+ */
+function PlannedCriterion({ criterion, onOpen }: { criterion: PlannedCriterionView; onOpen?: (id: string) => void }) {
+  const { acceptanceCriterionId: id, change, starting, target } = criterion;
+  const before = starting.criterion;
+  return (
+    <li className={`pf-criterion pf-criterion--${change}`} data-criterion-id={id}>
+      <p className="pf-criterion__heading">
+        {onOpen ? (
+          <button type="button" className="pf-link pf-criterion__id" onClick={() => onOpen(id)}>
+            {id}
+          </button>
+        ) : (
+          <span className="pf-criterion__id">{id}</span>
+        )}{" "}
+        <span className={`pf-badge pf-badge--change pf-badge--change-${change}`}>{CRITERION_CHANGE_LABELS[change] ?? change}</span>
+      </p>
+      <p className="pf-criterion__text">{change === "change" && before ? <TextDifference before={before.text} after={target.text} /> : target.text}</p>
+      {target.deprecatedReason ? (
+        <p className="pf-criterion__note">
+          <strong>Deprecated:</strong> {target.deprecatedReason}
+        </p>
+      ) : null}
+      <p className="pf-criterion__starting">
+        {starting.source === "unknown" || !starting.baseBranch
+          ? "The starting point is unknown, so the differences cannot be shown."
+          : (
+            <>
+              Compared with <code>{starting.baseBranch}</code>
+              {starting.commit ? (
+                <>
+                  {" "}at <code>{starting.commit.slice(0, 7)}</code>
+                </>
+              ) : null}
+              {before ? null : ", where it did not exist yet"}
+            </>
+          )}
+      </p>
+    </li>
   );
 }

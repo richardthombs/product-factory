@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0191
+type: TestCreated
+occurred_at: 2026-12-22T17:32:58.734Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-404
+        expected_revision: 1
+payload:
+  test_id: TEST-427
+  acceptance_criterion_id: AC-404
+  description: Select a work package with a criterion whose starting point is
+    unknown; it says the starting point is unknown, and shows the target text
+    without marking any differences.

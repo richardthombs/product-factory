@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ReviewApp, type ProjectionSource, type ProjectionStreamHandlers } from "../src/client/ReviewApp.js";
-import type { DeliverableView, ProjectionResponse, ProjectionViewModel, WorkPackageView } from "../src/contract/projectionViewModel.js";
+import type { DeliverableView, PlannedCriterionView, ProjectionResponse, ProjectionViewModel, WorkPackageView } from "../src/contract/projectionViewModel.js";
 import { ProductModelView } from "../src/renderer/index.js";
 import { markdownToHtml } from "../src/server/markdown.js";
 import { createProjectionFixture } from "./fixtures/projectionFixture.js";
@@ -211,5 +211,85 @@ describe("work package details", () => {
       ["DEL-002 Task Docs", "Describe the view.", "Done when: The README describes it."],
       ["DEL-003 Owner action Review", "Look at it.", "Done when: The owner says it is fine."],
     ]);
+  });
+});
+
+describe("criteria in deliverables", () => {
+  function criterion(id: string, change: string, target: string, options: { before?: string | null; deprecatedReason?: string; unknown?: boolean } = {}): PlannedCriterionView {
+    return {
+      acceptanceCriterionId: id,
+      change,
+      outOfDate: false,
+      starting: options.unknown
+        ? { source: "unknown", baseBranch: null, commit: null, criterion: null }
+        : {
+          source: "merge_base",
+          baseBranch: "origin/main",
+          commit: "0123456789abcdef",
+          criterion: options.before ? { revision: 1, text: options.before, deprecatedReason: null } : null,
+        },
+      target: { revision: 2, text: target, deprecatedReason: options.deprecatedReason ?? null },
+    };
+  }
+
+  function showCriteria(criteria: PlannedCriterionView[]): void {
+    const criteriaDeliverable: DeliverableView = { ...deliverable("DEL-001", "WP-001"), deliverableKind: "criteria", doneWhen: null, criteria };
+    render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "Plan", { deliverables: [criteriaDeliverable] })])} />);
+    openWorkPackages();
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: /^WP-001/ }));
+  }
+
+  function shownCriterion(id: string): HTMLElement {
+    return document.querySelector<HTMLElement>(`[data-criterion-id="${id}"]`)!;
+  }
+
+  it("shows a reworded criterion's text with the removed and added words marked [TEST-425]", () => {
+    showCriteria([criterion("AC-001", "change", "Given a plan, when saved, then it can be read back.", { before: "Given a plan, when saved, then it is kept." })]);
+
+    const shown = shownCriterion("AC-001");
+    expect(shown.querySelector(".pf-badge--change")!.textContent).toBe("Change");
+    const text = shown.querySelector(".pf-criterion__text")!;
+    expect([...text.querySelectorAll("del")].map((part) => part.textContent)).toEqual(["is kept."]);
+    expect([...text.querySelectorAll("ins")].map((part) => part.textContent)).toEqual(["can be read back."]);
+    expect(text.textContent).toBe("Given a plan, when saved, then it is kept.can be read back.");
+    expect(shown.querySelector(".pf-criterion__starting")!.textContent).toBe("Compared with origin/main at 0123456");
+  });
+
+  it("shows only the target text of a criterion to be added, and the reason one to be removed was deprecated [TEST-426]", () => {
+    showCriteria([
+      criterion("AC-001", "add", "Given a plan, when saved, then it is kept."),
+      criterion("AC-002", "remove", "Given a plan, when printed, then it fits a page.", { before: "Given a plan, when printed, then it fits a page.", deprecatedReason: "Printing is out of scope." }),
+    ]);
+
+    const added = shownCriterion("AC-001");
+    expect(added.querySelector(".pf-badge--change")!.textContent).toBe("Add");
+    expect(added.querySelector(".pf-criterion__text")!.textContent).toBe("Given a plan, when saved, then it is kept.");
+    expect(added.querySelector("del, ins")).toBeNull();
+    expect(added.querySelector(".pf-criterion__starting")!.textContent).toBe("Compared with origin/main at 0123456, where it did not exist yet");
+
+    const removed = shownCriterion("AC-002");
+    expect(removed.querySelector(".pf-badge--change")!.textContent).toBe("Remove");
+    expect(removed.querySelector(".pf-criterion__note")!.textContent).toBe("Deprecated: Printing is out of scope.");
+  });
+
+  it("says when a criterion's starting point is unknown, marking no differences [TEST-427]", () => {
+    showCriteria([criterion("AC-001", "unknown", "Given a plan, when saved, then it is kept.", { unknown: true })]);
+
+    const shown = shownCriterion("AC-001");
+    expect(shown.querySelector(".pf-badge--change")!.textContent).toBe("Change unknown");
+    expect(shown.querySelector(".pf-criterion__text")!.textContent).toBe("Given a plan, when saved, then it is kept.");
+    expect(shown.querySelector("del, ins")).toBeNull();
+    expect(shown.querySelector(".pf-criterion__starting")!.textContent).toBe("The starting point is unknown, so the differences cannot be shown.");
+  });
+
+  it("opens a criterion in the product model view when its id is chosen [TEST-428]", () => {
+    showCriteria([criterion("AC-001", "add", "Given a plan, when saved, then it is kept.")]);
+
+    fireEvent.click(within(shownCriterion("AC-001")).getByRole("button", { name: "AC-001" }));
+
+    expect(screen.getByRole("button", { name: "Product model" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("region", { name: "Entity details" }).querySelector(".pf-details__title")!.textContent).toContain("AC-001");
+    const row = document.querySelector(`.pf-review__tree [data-entity-id="AC-001"] .pf-tree__label`)!;
+    expect(row.getAttribute("aria-current")).toBe("true");
   });
 });

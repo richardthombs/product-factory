@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0192
+type: TestCreated
+occurred_at: 2026-12-22T17:33:02.738Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-405
+        expected_revision: 1
+payload:
+  test_id: TEST-428
+  acceptance_criterion_id: AC-405
+  description: In the work packages view, choose a criterion's id; the product
+    model view opens with that acceptance criterion selected and shown in the
+    tree.

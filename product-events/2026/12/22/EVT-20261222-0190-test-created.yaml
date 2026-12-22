@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0190
+type: TestCreated
+occurred_at: 2026-12-22T17:32:55.733Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-403
+        expected_revision: 1
+payload:
+  test_id: TEST-426
+  acceptance_criterion_id: AC-403
+  description: Select a work package with a criterion to be added and one to be
+    removed; the added one shows only its target text, with nothing marked as
+    deleted, and the removed one shows the reason it was deprecated.

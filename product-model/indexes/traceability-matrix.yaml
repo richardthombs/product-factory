@@ -2254,16 +2254,20 @@ capabilities:
             requirement_id: REQ-137
           - acceptance_criteria:
               - acceptance_criterion_id: AC-402
-                tests: []
+                tests:
+                  - TEST-425
                 text: Given a criterion whose change is change, when its work package is selected, then it shows the starting and target text with the differences marked.
               - acceptance_criterion_id: AC-403
-                tests: []
+                tests:
+                  - TEST-426
                 text: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated.
               - acceptance_criterion_id: AC-404
-                tests: []
+                tests:
+                  - TEST-427
                 text: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown.
               - acceptance_criterion_id: AC-405
-                tests: []
+                tests:
+                  - TEST-428
                 text: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected.
             description: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
             requirement_id: REQ-138
@@ -2360,7 +2364,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1527
-  last_event_id: EVT-20261222-0188
-  last_occurred_at: 2026-12-22T17:19:39.160Z
-  test_count: 424
+  event_count: 1531
+  last_event_id: EVT-20261222-0192
+  last_occurred_at: 2026-12-22T17:33:02.738Z
+  test_count: 428

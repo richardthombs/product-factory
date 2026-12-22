@@ -7,6 +7,8 @@ export type WorkPackagesViewProps = {
   /** The selected work package, if any. */
   selectedId?: string;
   onSelect: (id: string) => void;
+  /** Opens an acceptance criterion in the product model view. */
+  onOpenCriterion?: (id: string) => void;
 };
 
 /** Work packages in id order, comparing the numbers in their ids, so WP-010 comes after WP-009. */
@@ -24,7 +26,7 @@ export function deliverableCount(workPackage: WorkPackageView): string {
  * The work packages view: every work package in a list beside the details of
  * the selected one. Like the product model view, it reads only the projection.
  */
-export function WorkPackagesView({ projection, selectedId, onSelect }: WorkPackagesViewProps) {
+export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCriterion }: WorkPackagesViewProps) {
   const workPackages = workPackagesInOrder(projection);
   if (workPackages.length === 0) {
     return (
@@ -60,7 +62,7 @@ export function WorkPackagesView({ projection, selectedId, onSelect }: WorkPacka
       </nav>
       <section className="pf-review__details" aria-label="Work package details">
         {selected ? (
-          <WorkPackageDetails workPackage={selected} workPackages={workPackages} onSelect={onSelect} />
+          <WorkPackageDetails workPackage={selected} workPackages={workPackages} onSelect={onSelect} onOpenCriterion={onOpenCriterion} />
         ) : (
           <p className="pf-message">Choose a work package to see its details.</p>
         )}

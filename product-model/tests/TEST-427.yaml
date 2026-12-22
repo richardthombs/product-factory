@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-404
+description: Select a work package with a criterion whose starting point is unknown; it says the starting point is unknown, and shows the target text without marking any differences.
+id: TEST-427
+last_event_id: EVT-20261222-0191
+revision: 1

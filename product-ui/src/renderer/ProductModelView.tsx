@@ -75,7 +75,15 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
         </div>
       </header>
       {view === "work_packages" ? (
-        <WorkPackagesView projection={projection} selectedId={selectedWorkPackageId} onSelect={setSelectedWorkPackageId} />
+        <WorkPackagesView
+          projection={projection}
+          selectedId={selectedWorkPackageId}
+          onSelect={setSelectedWorkPackageId}
+          onOpenCriterion={(id) => {
+            setView("product_model");
+            select(id);
+          }}
+        />
       ) : (
         <>
           <TestResultsNotice projection={projection} now={now} />

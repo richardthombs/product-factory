@@ -7,7 +7,9 @@ export { EntityDetails, type EntityDetailsProps } from "./EntityDetails.js";
 export { ModelTree, type ModelTreeProps } from "./ModelTree.js";
 export { ProductModelView, type ProductModelViewProps, type ReviewView } from "./ProductModelView.js";
 export { deliverableCount, WorkPackagesView, workPackagesInOrder, type WorkPackagesViewProps } from "./WorkPackagesView.js";
-export { DELIVERABLE_KIND_LABELS, WorkPackageDetails, workPackagesNeeding, type WorkPackageDetailsProps } from "./WorkPackageDetails.js";
+export { CRITERION_CHANGE_LABELS, DELIVERABLE_KIND_LABELS, WorkPackageDetails, workPackagesNeeding, type WorkPackageDetailsProps } from "./WorkPackageDetails.js";
+export { compareWords, type TextPart } from "./compareWords.js";
+export { TextDifference, type TextDifferenceProps } from "./TextDifference.js";
 export {
   childrenOf,
   ENTITY_KIND_LABELS,

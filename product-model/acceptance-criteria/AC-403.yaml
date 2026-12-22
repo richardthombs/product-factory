@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-403
-last_event_id: EVT-20261222-0116
+last_event_id: EVT-20261222-0190
 requirement_id: REQ-138
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-426
 text: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated.

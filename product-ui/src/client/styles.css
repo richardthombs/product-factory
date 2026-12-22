@@ -978,3 +978,80 @@ code {
   border-color: var(--pf-border);
   color: var(--pf-muted);
 }
+/* Acceptance criteria in a deliverable. */
+.pf-criteria {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-criterion {
+  padding: 0.5rem 0 0;
+  border-top: 1px solid var(--pf-border);
+}
+
+.pf-criterion + .pf-criterion {
+  margin-top: 0.5rem;
+}
+
+.pf-criterion__heading,
+.pf-criterion__text,
+.pf-criterion__note,
+.pf-criterion__starting {
+  margin: 0.25rem 0 0;
+}
+
+.pf-criterion__heading {
+  margin-top: 0;
+}
+
+.pf-criterion__id {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.pf-criterion__starting {
+  color: var(--pf-muted);
+  font-size: 0.8rem;
+}
+
+.pf-badge--change {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-badge--change-add {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #116329;
+}
+
+.pf-badge--change-change {
+  background: #ddf4ff;
+  border-color: #b6e3ff;
+  color: #0550ae;
+}
+
+.pf-badge--change-remove {
+  background: #ffebe9;
+  border-color: #ffcecb;
+  color: #a40e26;
+}
+
+.pf-badge--change-unknown {
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+/* Text with the differences between two versions marked. */
+.pf-difference__removed {
+  background: #ffebe9;
+  color: #a40e26;
+  text-decoration: line-through;
+}
+
+.pf-difference__added {
+  background: #dafbe1;
+  color: #116329;
+  text-decoration: underline;
+}

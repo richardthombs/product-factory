@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 424
+test_count: 428
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1420,3 +1420,15 @@ tests:
   - acceptance_criterion_id: AC-413
     description: "Build the view model for a brief holding a script element, an image with an onerror handler and a javascript: link; the HTML shows the elements as text and has no script, event handler or javascript: link."
     id: TEST-424
+  - acceptance_criterion_id: AC-402
+    description: Select a work package whose criteria deliverable holds a criterion reworded since the merge-base; it shows the criterion's text with the removed words marked as deleted and the added words marked as inserted, and the unchanged words unmarked.
+    id: TEST-425
+  - acceptance_criterion_id: AC-403
+    description: Select a work package with a criterion to be added and one to be removed; the added one shows only its target text, with nothing marked as deleted, and the removed one shows the reason it was deprecated.
+    id: TEST-426
+  - acceptance_criterion_id: AC-404
+    description: Select a work package with a criterion whose starting point is unknown; it says the starting point is unknown, and shows the target text without marking any differences.
+    id: TEST-427
+  - acceptance_criterion_id: AC-405
+    description: In the work packages view, choose a criterion's id; the product model view opens with that acceptance criterion selected and shown in the tree.
+    id: TEST-428

@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0189
+type: TestCreated
+occurred_at: 2026-12-22T17:32:53.332Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-402
+        expected_revision: 1
+payload:
+  test_id: TEST-425
+  acceptance_criterion_id: AC-402
+  description: Select a work package whose criteria deliverable holds a criterion
+    reworded since the merge-base; it shows the criterion's text with the
+    removed words marked as deleted and the added words marked as inserted, and
+    the unchanged words unmarked.
