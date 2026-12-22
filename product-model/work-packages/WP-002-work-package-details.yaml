@@ -1,0 +1,53 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: "Show the selected work package's details: its brief as plain text with line breaks kept, its size, the work packages it depends on, those that depend on it (worked out in the renderer from the others' dependencies), those it refers to for context, and its deliverables with their kind, name, description and, for tasks and owner actions, what done means. Choosing a linked work package selects it. The criteria inside deliverables come in the next work package."
+context:
+  - WP-001
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-399
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept.
+      - acceptance_criterion_id: AC-400
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it.
+      - acceptance_criterion_id: AC-401
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means.
+    description: A selected work package's brief, links and deliverables.
+    id: DEL-002
+    kind: criteria
+    last_event_id: EVT-20261222-0147
+    name: Work package details
+    out_of_date: false
+    revision: 4
+depends_on:
+  - WP-001
+id: WP-002
+last_event_id: EVT-20261222-0136
+name: Work package details
+out_of_date: false
+revision: 3
+size: small

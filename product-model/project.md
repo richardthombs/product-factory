@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 140
 - Acceptance Criteria: 409
 - Tests: 414
-- Projected from events: 1464
-- Last event: EVT-20261222-0125 @ 2026-12-22T14:16:49.117Z
+- Projected from events: 1504
+- Last event: EVT-20261222-0165 @ 2026-12-22T14:20:46.991Z
 
 # Capabilities
 
@@ -1200,10 +1200,10 @@ Requirements:
     - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables. `TEST-413`.
     - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities. `TEST-414`.
 
-### FEAT-047 — Review work packages (defining)
+### FEAT-047 — Review work packages (implementation_ready)
 
 Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
-Status reason: Requirements drafted: the work packages view, work package details, criteria with their changes, out-of-date marking, and planning shown on acceptance criteria.
+Status reason: Planned as work packages WP-001 to WP-005.
 
 
 Requirements:

@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261222-0165
+type: WorkPackageChanged
+occurred_at: 2026-12-22T14:20:46.991Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-004
+        expected_revision: 3
+payload:
+  work_package_id: WP-004
+  brief: Mark out-of-date criteria, deliverables and work packages, both in the
+    list and in the details. For an out-of-date criterion, compare its target
+    text with the acceptance criterion's current text, found in the projection's
+    acceptance criteria, using the comparison from WP-003. If the criterion has
+    been deprecated since, say so instead. Name `update-deliverable-criterion`
+    as the way to bring it up to date.

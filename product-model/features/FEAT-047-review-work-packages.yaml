@@ -4,7 +4,7 @@
 capability_id: CAP-007
 description: Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
 id: FEAT-047
-last_event_id: EVT-20261222-0125
+last_event_id: EVT-20261222-0161
 name: Review work packages
 requirement_ids:
   - REQ-136
@@ -12,6 +12,6 @@ requirement_ids:
   - REQ-138
   - REQ-139
   - REQ-140
-revision: 8
-status: defining
-status_reason: "Requirements drafted: the work packages view, work package details, criteria with their changes, out-of-date marking, and planning shown on acceptance criteria."
+revision: 9
+status: implementation_ready
+status_reason: Planned as work packages WP-001 to WP-005.

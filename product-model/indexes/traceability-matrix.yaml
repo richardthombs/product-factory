@@ -2261,8 +2261,8 @@ capabilities:
                 text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
             description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
             requirement_id: REQ-140
-        status: defining
-        status_reason: "Requirements drafted: the work packages view, work package details, criteria with their changes, out-of-date marking, and planning shown on acceptance criteria."
+        status: implementation_ready
+        status_reason: Planned as work packages WP-001 to WP-005.
       - feature_id: FEAT-048
         feature_name: Review branch delta
         requirements:
@@ -2336,7 +2336,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1464
-  last_event_id: EVT-20261222-0125
-  last_occurred_at: 2026-12-22T14:16:49.117Z
+  event_count: 1504
+  last_event_id: EVT-20261222-0165
+  last_occurred_at: 2026-12-22T14:20:46.991Z
   test_count: 414

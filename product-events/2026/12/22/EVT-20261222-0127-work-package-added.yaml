@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0127
+type: WorkPackageAdded
+occurred_at: 2026-12-22T14:17:30.796Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-002
+  name: Work package details
+  brief: "Show the selected work package's details: its brief as plain text with
+    line breaks kept, its size, the work packages it depends on, those that
+    depend on it (worked out in the renderer from the others' dependencies),
+    those it refers to for context, and its deliverables with their kind, name,
+    description and, for tasks and owner actions, what done means. Choosing a
+    linked work package selects it. The criteria inside deliverables come in the
+    next work package."
+  size: small

@@ -1,0 +1,63 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  In the product model view, show on an acceptance criterion's details the deliverable and work package it is in, or that it is in none. Choosing either opens the work packages view with that work package selected.
+
+  Then describe the work packages view in README.md's review UI section (DEL-006), ask the product owner to review it in a browser (DEL-007), and set FEAT-047 to implemented.
+context:
+  - WP-001
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-408
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected.
+      - acceptance_criterion_id: AC-409
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
+    description: An acceptance criterion's deliverable and work package in the product model view.
+    id: DEL-005
+    kind: criteria
+    last_event_id: EVT-20261222-0158
+    name: Planning on acceptance criteria
+    out_of_date: false
+    revision: 3
+  - description: Describe the work packages view in README.md's review UI section.
+    done_when: README.md's review UI section describes the work packages view, and how to open it from an acceptance criterion.
+    id: DEL-006
+    kind: task
+    last_event_id: EVT-20261222-0159
+    name: Document the work packages view
+    out_of_date: false
+    revision: 1
+  - description: The product owner looks through this branch's own work packages in the review UI.
+    done_when: The product owner has looked through the work packages for FEAT-047 in the review UI and has said the view is fine, or what to change.
+    id: DEL-007
+    kind: owner_action
+    last_event_id: EVT-20261222-0160
+    name: Review the work packages view
+    out_of_date: false
+    revision: 1
+depends_on:
+  - WP-001
+  - WP-004
+id: WP-005
+last_event_id: EVT-20261222-0164
+name: Planning in the product model view
+out_of_date: false
+revision: 5
+size: small

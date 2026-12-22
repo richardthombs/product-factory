@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261222-0158
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-22T14:20:00.075Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-005
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-005
+  acceptance_criterion_id: AC-409
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+  target:
+    revision: 1
+    text: Given an acceptance criterion in no deliverable, when it is selected in
+      the product model view, then it says it is not in any deliverable.

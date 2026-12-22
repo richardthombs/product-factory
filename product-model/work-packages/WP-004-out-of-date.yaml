@@ -1,0 +1,43 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: Mark out-of-date criteria, deliverables and work packages, both in the list and in the details. For an out-of-date criterion, compare its target text with the acceptance criterion's current text, found in the projection's acceptance criteria, using the comparison from WP-003. If the criterion has been deprecated since, say so instead. Name `update-deliverable-criterion` as the way to bring it up to date.
+context:
+  - WP-001
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-406
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages.
+      - acceptance_criterion_id: AC-407
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command.
+    description: Out-of-date criteria, deliverables and work packages, and how a criterion has changed since its target.
+    id: DEL-004
+    kind: criteria
+    last_event_id: EVT-20261222-0155
+    name: Out-of-date marking
+    out_of_date: false
+    revision: 3
+depends_on:
+  - WP-003
+id: WP-004
+last_event_id: EVT-20261222-0165
+name: Out of date
+out_of_date: false
+revision: 4
+size: small

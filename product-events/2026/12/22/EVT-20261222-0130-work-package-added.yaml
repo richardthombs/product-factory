@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261222-0130
+type: WorkPackageAdded
+occurred_at: 2026-12-22T14:17:44.020Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  work_package_id: WP-005
+  name: Planning in the product model view
+  brief: In the product model view, show on an acceptance criterion's details the
+    deliverable and work package it is in, or that it is in none. Choosing
+    either opens the work packages view with that work package selected.
+  size: small

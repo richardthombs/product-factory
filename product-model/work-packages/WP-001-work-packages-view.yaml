@@ -1,0 +1,66 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Add a work packages view to the review UI, beside the product model view, listing every work package.
+
+  ## Shared design for FEAT-047
+
+  - The page's data is the projection view model. `projection.workPackages`, added by FEAT-046, already holds work packages, deliverables and criteria, with each criterion's change and whether it is out of date. Extend the view model only when a view needs something it lacks.
+  - Display code in `product-ui/src/renderer/` may import only React and `product-ui/src/contract/`, so there is no Markdown or diff library. Briefs are shown as plain text with line breaks kept. Text differences are marked by a small word-by-word comparison written in WP-003, which FEAT-048 can reuse.
+  - Views switch within the page, as selection does now. There are no links that can be bookmarked.
+  - Live updates come for free: the server already pushes a new projection after every product event.
+  - Tests are renderer tests in `product-ui/tests/` that use view models built by hand.
+
+  ## This work package
+
+  - A control in the header to switch between the product model view and the work packages view.
+  - The list: id, name, size and number of deliverables, in id order. The out-of-date mark comes in WP-004.
+  - When there are no work packages, say so and name `create-work-package`.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-396
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.
+      - acceptance_criterion_id: AC-397
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command.
+      - acceptance_criterion_id: AC-398
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded.
+    description: The work packages view, its list of work packages and what it shows when there are none.
+    id: DEL-001
+    kind: criteria
+    last_event_id: EVT-20261222-0143
+    name: Work packages list
+    out_of_date: false
+    revision: 4
+depends_on: []
+id: WP-001
+last_event_id: EVT-20261222-0162
+name: Work packages view
+out_of_date: false
+revision: 2
+size: medium

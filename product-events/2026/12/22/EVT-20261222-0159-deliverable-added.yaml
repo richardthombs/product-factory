@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261222-0159
+type: DeliverableAdded
+occurred_at: 2026-12-22T14:20:04.168Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-006
+  work_package_id: WP-005
+  kind: task
+  name: Document the work packages view
+  description: Describe the work packages view in README.md's review UI section.
+  done_when: README.md's review UI section describes the work packages view, and
+    how to open it from an acceptance criterion.

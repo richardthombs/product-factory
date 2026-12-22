@@ -1,0 +1,54 @@
+format_version: 1
+id: EVT-20261222-0162
+type: WorkPackageChanged
+occurred_at: 2026-12-22T14:20:37.683Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-001
+        expected_revision: 1
+payload:
+  work_package_id: WP-001
+  brief: >-
+    Add a work packages view to the review UI, beside the product model view,
+    listing every work package.
+
+
+    ## Shared design for FEAT-047
+
+
+    - The page's data is the projection view model. `projection.workPackages`,
+    added by FEAT-046, already holds work packages, deliverables and criteria,
+    with each criterion's change and whether it is out of date. Extend the view
+    model only when a view needs something it lacks.
+
+    - Display code in `product-ui/src/renderer/` may import only React and
+    `product-ui/src/contract/`, so there is no Markdown or diff library. Briefs
+    are shown as plain text with line breaks kept. Text differences are marked
+    by a small word-by-word comparison written in WP-003, which FEAT-048 can
+    reuse.
+
+    - Views switch within the page, as selection does now. There are no links
+    that can be bookmarked.
+
+    - Live updates come for free: the server already pushes a new projection
+    after every product event.
+
+    - Tests are renderer tests in `product-ui/tests/` that use view models built
+    by hand.
+
+
+    ## This work package
+
+
+    - A control in the header to switch between the product model view and the
+    work packages view.
+
+    - The list: id, name, size and number of deliverables, in id order. The
+    out-of-date mark comes in WP-004.
+
+    - When there are no work packages, say so and name `create-work-package`.

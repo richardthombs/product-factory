@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261222-0160
+type: DeliverableAdded
+occurred_at: 2026-12-22T14:20:08.919Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-007
+  work_package_id: WP-005
+  kind: owner_action
+  name: Review the work packages view
+  description: The product owner looks through this branch's own work packages in
+    the review UI.
+  done_when: The product owner has looked through the work packages for FEAT-047
+    in the review UI and has said the view is fine, or what to change.
