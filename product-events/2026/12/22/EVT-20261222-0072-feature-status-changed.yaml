@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0072
+type: FeatureStatusChanged
+occurred_at: 2026-12-22T12:23:08.195Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-046
+        expected_revision: 10
+payload:
+  feature_id: FEAT-046
+  status: in_delivery
+  reason: "Delivering WP-1 of docs/feat046_implementation_plan.md: work packages
+    and links."

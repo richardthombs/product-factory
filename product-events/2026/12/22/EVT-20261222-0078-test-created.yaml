@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0078
+type: TestCreated
+occurred_at: 2026-12-22T12:23:32.762Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-355
+        expected_revision: 1
+payload:
+  test_id: TEST-392
+  acceptance_criterion_id: AC-355
+  description: Make a work package depend on itself, and refer to itself for
+    context; both commands stop and write no event.

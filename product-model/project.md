@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 48
 - Requirements: 135
 - Acceptance Criteria: 395
-- Tests: 386
-- Projected from events: 1410
-- Last event: EVT-20261222-0071 @ 2026-12-22T12:11:03.738Z
+- Tests: 393
+- Projected from events: 1418
+- Last event: EVT-20261222-0079 @ 2026-12-22T12:23:36.537Z
 
 # Capabilities
 
@@ -1139,26 +1139,26 @@ Requirements:
   - Acceptance criteria:
     - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
 
-### FEAT-046 — Record work packages (defining)
+### FEAT-046 — Record work packages (in_delivery)
 
 Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
-Status reason: Requirements drafted; agreed in discussion of how CAP-007 records work packages.
+Status reason: Delivering WP-1 of docs/feat046_implementation_plan.md: work packages and links.
 
 
 Requirements:
 
 - **REQ-123**: The system shall let a work package be created and changed, with a WP-nnn id, a name, a brief in Markdown, and an optional size of small, medium or large.
   - Acceptance criteria:
-    - **AC-350**: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model.
-    - **AC-351**: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes.
-    - **AC-352**: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change.
+    - **AC-350**: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model. `TEST-387`.
+    - **AC-351**: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes. `TEST-388`.
+    - **AC-352**: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change. `TEST-389`.
 
 - **REQ-124**: The system shall let a work package depend on other work packages, and refer to other work packages for context.
   - Acceptance criteria:
-    - **AC-353**: Given two work packages, when a dependency of one on the other is added, then the model shows the dependency on the work package that depends.
-    - **AC-354**: Given a dependency that would create a loop, when it is added, then the command stops and names the work packages in the loop.
-    - **AC-355**: Given a work package, when it is made to depend on itself or to refer to itself for context, then the command stops.
-    - **AC-356**: Given an existing dependency or context reference, when it is removed, then the model no longer shows it.
+    - **AC-353**: Given two work packages, when a dependency of one on the other is added, then the model shows the dependency on the work package that depends. `TEST-390`.
+    - **AC-354**: Given a dependency that would create a loop, when it is added, then the command stops and names the work packages in the loop. `TEST-391`.
+    - **AC-355**: Given a work package, when it is made to depend on itself or to refer to itself for context, then the command stops. `TEST-392`.
+    - **AC-356**: Given an existing dependency or context reference, when it is removed, then the model no longer shows it. `TEST-393`.
 
 - **REQ-125**: The system shall let deliverables be added to a work package, changed, and moved to another work package. Each deliverable has a DEL-nnn id, a kind of criteria, task or owner action, a name and a description; tasks and owner actions also state what done means.
   - Acceptance criteria:

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0077
+type: TestCreated
+occurred_at: 2026-12-22T12:23:28.927Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-354
+        expected_revision: 1
+payload:
+  test_id: TEST-391
+  acceptance_criterion_id: AC-354
+  description: Add a dependency that closes a loop of three work packages; the
+    command stops, names the three in loop order, and writes no event.

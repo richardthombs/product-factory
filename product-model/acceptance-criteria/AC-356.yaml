@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-356
-last_event_id: EVT-20261222-0015
+last_event_id: EVT-20261222-0079
 requirement_id: REQ-124
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-393
 text: Given an existing dependency or context reference, when it is removed, then the model no longer shows it.

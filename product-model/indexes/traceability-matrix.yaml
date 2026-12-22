@@ -2062,28 +2062,35 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-350
-                tests: []
+                tests:
+                  - TEST-387
                 text: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model.
               - acceptance_criterion_id: AC-351
-                tests: []
+                tests:
+                  - TEST-388
                 text: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes.
               - acceptance_criterion_id: AC-352
-                tests: []
+                tests:
+                  - TEST-389
                 text: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change.
             description: The system shall let a work package be created and changed, with a WP-nnn id, a name, a brief in Markdown, and an optional size of small, medium or large.
             requirement_id: REQ-123
           - acceptance_criteria:
               - acceptance_criterion_id: AC-353
-                tests: []
+                tests:
+                  - TEST-390
                 text: Given two work packages, when a dependency of one on the other is added, then the model shows the dependency on the work package that depends.
               - acceptance_criterion_id: AC-354
-                tests: []
+                tests:
+                  - TEST-391
                 text: Given a dependency that would create a loop, when it is added, then the command stops and names the work packages in the loop.
               - acceptance_criterion_id: AC-355
-                tests: []
+                tests:
+                  - TEST-392
                 text: Given a work package, when it is made to depend on itself or to refer to itself for context, then the command stops.
               - acceptance_criterion_id: AC-356
-                tests: []
+                tests:
+                  - TEST-393
                 text: Given an existing dependency or context reference, when it is removed, then the model no longer shows it.
             description: The system shall let a work package depend on other work packages, and refer to other work packages for context.
             requirement_id: REQ-124
@@ -2171,8 +2178,8 @@ capabilities:
                 text: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities.
             description: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
             requirement_id: REQ-130
-        status: defining
-        status_reason: Requirements drafted; agreed in discussion of how CAP-007 records work packages.
+        status: in_delivery
+        status_reason: "Delivering WP-1 of docs/feat046_implementation_plan.md: work packages and links."
       - feature_id: FEAT-047
         feature_name: Review work packages
         requirements: []
@@ -2251,7 +2258,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1410
-  last_event_id: EVT-20261222-0071
-  last_occurred_at: 2026-12-22T12:11:03.738Z
-  test_count: 386
+  event_count: 1418
+  last_event_id: EVT-20261222-0079
+  last_occurred_at: 2026-12-22T12:23:36.537Z
+  test_count: 393

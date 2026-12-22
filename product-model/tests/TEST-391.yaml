@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-354
+description: Add a dependency that closes a loop of three work packages; the command stops, names the three in loop order, and writes no event.
+id: TEST-391
+last_event_id: EVT-20261222-0077
+revision: 1

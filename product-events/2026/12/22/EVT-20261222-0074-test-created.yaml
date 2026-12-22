@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0074
+type: TestCreated
+occurred_at: 2026-12-22T12:23:16.901Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-351
+        expected_revision: 1
+payload:
+  test_id: TEST-388
+  acceptance_criterion_id: AC-351
+  description: Create or change a work package with the size huge; each command
+    stops, lists small, medium and large, and writes no event.

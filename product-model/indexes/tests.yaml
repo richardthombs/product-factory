@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 386
+test_count: 393
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1306,3 +1306,24 @@ tests:
   - acceptance_criterion_id: AC-333
     description: Call several tools that create entities at the same moment; when all have finished, each wrote one event, every new id is different, and the event stream is valid.
     id: TEST-386
+  - acceptance_criterion_id: AC-350
+    description: Create a work package with a name, a brief and a size; it gets WP-001, one WorkPackageAdded event is written and the model has its file.
+    id: TEST-387
+  - acceptance_criterion_id: AC-351
+    description: Create or change a work package with the size huge; each command stops, lists small, medium and large, and writes no event.
+    id: TEST-388
+  - acceptance_criterion_id: AC-352
+    description: Change a work package to the name, brief and size it already has; the command stops, explains that nothing would change, and writes no event.
+    id: TEST-389
+  - acceptance_criterion_id: AC-353
+    description: Make one work package depend on another; the model file of the one that depends lists the dependency, and the other's does not.
+    id: TEST-390
+  - acceptance_criterion_id: AC-354
+    description: Add a dependency that closes a loop of three work packages; the command stops, names the three in loop order, and writes no event.
+    id: TEST-391
+  - acceptance_criterion_id: AC-355
+    description: Make a work package depend on itself, and refer to itself for context; both commands stop and write no event.
+    id: TEST-392
+  - acceptance_criterion_id: AC-356
+    description: Remove a dependency and a context reference; the model file no longer lists either.
+    id: TEST-393

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0073
+type: TestCreated
+occurred_at: 2026-12-22T12:23:12.045Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-350
+        expected_revision: 1
+payload:
+  test_id: TEST-387
+  acceptance_criterion_id: AC-350
+  description: Create a work package with a name, a brief and a size; it gets
+    WP-001, one WorkPackageAdded event is written and the model has its file.

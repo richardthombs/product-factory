@@ -208,8 +208,8 @@ features:
     status_reason: The search tool finds entities containing every word of a query (part 3 of docs/cap006_implementation_plan.md).
   - capability_id: CAP-007
     feature_id: FEAT-046
-    status: defining
-    status_reason: Requirements drafted; agreed in discussion of how CAP-007 records work packages.
+    status: in_delivery
+    status_reason: "Delivering WP-1 of docs/feat046_implementation_plan.md: work packages and links."
   - capability_id: CAP-007
     feature_id: FEAT-047
     status: proposed

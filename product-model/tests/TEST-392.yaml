@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-355
+description: Make a work package depend on itself, and refer to itself for context; both commands stop and write no event.
+id: TEST-392
+last_event_id: EVT-20261222-0078
+revision: 1

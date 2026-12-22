@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-351
+description: Create or change a work package with the size huge; each command stops, lists small, medium and large, and writes no event.
+id: TEST-388
+last_event_id: EVT-20261222-0074
+revision: 1

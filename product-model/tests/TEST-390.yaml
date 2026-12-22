@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-353
+description: Make one work package depend on another; the model file of the one that depends lists the dependency, and the other's does not.
+id: TEST-390
+last_event_id: EVT-20261222-0076
+revision: 1
