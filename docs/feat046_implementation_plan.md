@@ -13,7 +13,7 @@ Once WP-1 and WP-2 are built, this plan can be recorded with the commands they a
 
 ## Scope
 
-FEAT-046 has 8 requirements (REQ-123 to REQ-130) and 29 acceptance criteria (AC-350 to AC-378). Every criterion is new on this branch: it does not exist on `main`, so its starting revision is **none**, and its target is **revision 1**.
+FEAT-046 has 8 requirements (REQ-123 to REQ-130) and 29 acceptance criteria (AC-350 to AC-378). Every criterion is new on this branch: it does not exist on `main`, so its starting revision is **none**, and its target is **revision 1**, except AC-371, reworded at **revision 2**.
 
 **Not planned:** AC-363 (take the starting revision from the most recently delivered deliverable). Nothing can be delivered until the status feature exists, so it cannot be built or tested yet. It waits for that feature.
 
@@ -24,16 +24,13 @@ As in `docs/cap006_implementation_plan.md`, "How every part is delivered", with 
 - work continues on the spec branch, `plan-delivery-of-product-changes`, one commit per work package;
 - no pull request is opened.
 
-## Specification issue: revisions are not a measure of change to a criterion
+## Specification change: out of date means the text or deprecation changed
 
-REQ-128 says a criterion is out of date when "the criterion's current revision differs from its recorded target", and AC-371 says updating stops when "its recorded target is its current revision".
+A criterion's revision also goes up when a test scenario is created under it or moved to or from it, and when it moves to another requirement. Tests are written during delivery, so comparing revisions would mark every criterion out of date as soon as delivery started.
 
-A criterion's revision also goes up when a test scenario is **created under it or moved to or from it** (`TestCreated` and `TestMovedToAcceptanceCriterion` touch the criterion). Tests are written during delivery, so every criterion would become out of date as soon as delivery started.
+**Decided:** FEAT-046 compares what the code implements, the criterion's **text and whether it is deprecated**, not its revision number. The revision is still recorded, for tracing. REQ-128 and AC-371 were reworded to say so.
 
-**Proposed:** compare what the code implements, the criterion's **text and whether it is deprecated**, not its revision number. The revision is still recorded, for tracing. The rewording needs the owner's approval before WP-3 starts:
-
-- REQ-128: "…whether the criterion's text, or whether it is deprecated, differs from its recorded target."
-- AC-371: "Given a criterion whose text and deprecation match its recorded target, when it is updated, then the command stops and explains that nothing would change."
+**Open question, not decided:** whether a revision should count only changes to an entity's own content, so that moving it, or adding or moving anything beneath it, leaves it unchanged. That would touch REQ-019, REQ-020 and REQ-029 and every revision in the model, and needs a precondition on an entity's parent so that concurrent moves still conflict. FEAT-046 does not depend on the answer.
 
 ## Work packages
 
@@ -76,6 +73,10 @@ WP-3, WP-4 and WP-5 depend only on WP-2, so they can be delivered in any order a
 
 **Brief.** Add deliverables to work packages, and acceptance criteria to criteria deliverables. A criterion is recorded with its target (its current revision and text, and whether it is deprecated) and its starting point. Without a base branch, the starting point is unknown (AC-364); WP-3 adds the base branch. A criterion may be in only one unfinished deliverable; until the status feature exists, every deliverable is unfinished. Moving a criterion keeps what was recorded.
 
+- **Commands:** `create-deliverable`, `change-deliverable` and `move-deliverable`; `add-deliverable-criterion`, `remove-deliverable-criterion` and `move-deliverable-criterion`. One event each.
+- **Revisions:** deliverable events change the deliverable's revision, never the work package's or the criterion's, so two branches adding deliverables to one work package, or planning different criteria, do not conflict.
+- **Change shown:** to be removed when the target is deprecated; otherwise unknown until WP-3 records starting points.
+
 **Deliverables**
 
 1. **Criteria: REQ-125 Deliverables** — AC-357, AC-358, AC-359.
@@ -90,10 +91,9 @@ WP-3, WP-4 and WP-5 depend only on WP-2, so they can be delivered in any order a
 
 **Deliverables**
 
-1. **Owner action: approve the rewording of REQ-128 and AC-371** described above. Done when: the owner has approved or replaced the wording, and it is recorded.
-2. **Criteria: REQ-126 Starting point from a base branch** — AC-361, AC-362.
-3. **Criteria: REQ-127 Updating to a newer revision** — AC-370, AC-371.
-4. **Criteria: REQ-128 Out of date** — AC-372, AC-373.
+1. **Criteria: REQ-126 Starting point from a base branch** — AC-361, AC-362.
+2. **Criteria: REQ-127 Updating to a newer revision** — AC-370, AC-371 (AC-371 none → revision 2).
+3. **Criteria: REQ-128 Out of date** — AC-372, AC-373.
 
 ### WP-4 Reading work packages
 

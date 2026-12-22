@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-364
+description: Add a criterion with no base branch named and no delivered deliverable; its starting point is recorded as unknown.
+id: TEST-398
+last_event_id: EVT-20261222-0086
+revision: 1

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0087
+type: TestCreated
+occurred_at: 2026-12-22T12:53:13.400Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-365
+        expected_revision: 1
+payload:
+  test_id: TEST-399
+  acceptance_criterion_id: AC-365
+  description: Add a deprecated criterion to a criteria deliverable; it is shown
+    as to be removed.

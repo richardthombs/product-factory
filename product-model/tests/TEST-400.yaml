@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-366
+description: Add a criterion to a task deliverable and to an owner action deliverable; both refusals write no event.
+id: TEST-400
+last_event_id: EVT-20261222-0088
+revision: 1

@@ -2096,19 +2096,23 @@ capabilities:
             requirement_id: REQ-124
           - acceptance_criteria:
               - acceptance_criterion_id: AC-357
-                tests: []
+                tests:
+                  - TEST-394
                 text: Given a work package, when create-deliverable runs with a kind, a name and a description, then it allocates the next DEL- id and adds the deliverable to that work package.
               - acceptance_criterion_id: AC-358
-                tests: []
+                tests:
+                  - TEST-395
                 text: Given a task or owner action without a statement of what done means, when it is created, then the command stops.
               - acceptance_criterion_id: AC-359
-                tests: []
+                tests:
+                  - TEST-396
                 text: Given a deliverable, when it is moved to another work package, then it keeps its id and contents.
             description: The system shall let deliverables be added to a work package, changed, and moved to another work package. Each deliverable has a DEL-nnn id, a kind of criteria, task or owner action, a name and a description; tasks and owner actions also state what done means.
             requirement_id: REQ-125
           - acceptance_criteria:
               - acceptance_criterion_id: AC-360
-                tests: []
+                tests:
+                  - TEST-397
                 text: Given a criteria deliverable, when an acceptance criterion is added to it, then the criterion's current revision and text are recorded as its target.
               - acceptance_criterion_id: AC-361
                 tests: []
@@ -2120,22 +2124,28 @@ capabilities:
                 tests: []
                 text: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
               - acceptance_criterion_id: AC-364
-                tests: []
+                tests:
+                  - TEST-398
                 text: Given no base branch named and no delivered deliverable that contained the criterion, when the criterion is added, then its starting revision is recorded as unknown.
               - acceptance_criterion_id: AC-365
-                tests: []
+                tests:
+                  - TEST-399
                 text: Given a deprecated acceptance criterion, when it is added to a criteria deliverable, then it is shown as to be removed, meaning its behaviour and tests are to be taken out.
               - acceptance_criterion_id: AC-366
-                tests: []
+                tests:
+                  - TEST-400
                 text: Given a task or owner action deliverable, when an acceptance criterion is added to it, then the command stops.
               - acceptance_criterion_id: AC-367
-                tests: []
+                tests:
+                  - TEST-401
                 text: Given a criterion already in another unfinished deliverable, when it is added, then the command stops and names that deliverable.
               - acceptance_criterion_id: AC-368
-                tests: []
+                tests:
+                  - TEST-402
                 text: Given a criterion in one deliverable, when it is moved to another criteria deliverable, then it keeps its recorded revisions and text.
               - acceptance_criterion_id: AC-369
-                tests: []
+                tests:
+                  - TEST-403
                 text: Given a criterion in a deliverable, when it is removed, then the deliverable no longer contains it and the criterion can be added to another deliverable.
             description: The system shall let acceptance criteria be added to, removed from and moved between criteria deliverables, recording for each criterion its starting revision and target revision with a copy of its text at each, and showing whether it is to be added, changed or removed.
             requirement_id: REQ-126
@@ -2145,7 +2155,7 @@ capabilities:
                 text: Given a criterion that has changed since it was added to a deliverable, when it is updated with a reason, then its target revision and text become the current ones and the event records the reason.
               - acceptance_criterion_id: AC-371
                 tests: []
-                text: Given a criterion whose recorded target is its current revision, when it is updated, then the command stops and explains that nothing would change.
+                text: Given a criterion whose text and deprecation match its recorded target, when it is updated, then the command stops and explains that nothing would change.
             description: The system shall let a criterion in a deliverable be updated to the criterion's current revision, with a reason.
             requirement_id: REQ-127
           - acceptance_criteria:
@@ -2155,7 +2165,7 @@ capabilities:
               - acceptance_criterion_id: AC-373
                 tests: []
                 text: Given a criterion deprecated after it was added to a deliverable as to be added or changed, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date.
-            description: The system shall show, for each criterion in a deliverable, and for the deliverable and work package containing it, whether the criterion's current revision differs from its recorded target.
+            description: The system shall show, for each criterion in a deliverable, and for the deliverable and work package containing it, whether the criterion's text, or whether it is deprecated, differs from its recorded target.
             requirement_id: REQ-128
           - acceptance_criteria:
               - acceptance_criterion_id: AC-374
@@ -2258,7 +2268,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1418
-  last_event_id: EVT-20261222-0079
-  last_occurred_at: 2026-12-22T12:23:36.537Z
-  test_count: 393
+  event_count: 1430
+  last_event_id: EVT-20261222-0091
+  last_occurred_at: 2026-12-22T12:53:28.837Z
+  test_count: 403

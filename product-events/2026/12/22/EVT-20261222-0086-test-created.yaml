@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0086
+type: TestCreated
+occurred_at: 2026-12-22T12:53:09.709Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-364
+        expected_revision: 1
+payload:
+  test_id: TEST-398
+  acceptance_criterion_id: AC-364
+  description: Add a criterion with no base branch named and no delivered
+    deliverable; its starting point is recorded as unknown.

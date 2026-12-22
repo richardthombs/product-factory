@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-365
+description: Add a deprecated criterion to a criteria deliverable; it is shown as to be removed.
+id: TEST-399
+last_event_id: EVT-20261222-0087
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-369
+description: Remove a criterion from a deliverable; the deliverable no longer lists it and it can then be added to another deliverable.
+id: TEST-403
+last_event_id: EVT-20261222-0091
+revision: 1

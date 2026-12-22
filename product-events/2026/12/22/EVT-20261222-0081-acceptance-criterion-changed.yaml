@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0081
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-22T12:52:20.139Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-371
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-371
+  text: Given a criterion whose text and deprecation match its recorded target,
+    when it is updated, then the command stops and explains that nothing would
+    change.

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 393
+test_count: 403
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1327,3 +1327,33 @@ tests:
   - acceptance_criterion_id: AC-356
     description: Remove a dependency and a context reference; the model file no longer lists either.
     id: TEST-393
+  - acceptance_criterion_id: AC-357
+    description: Create a criteria deliverable in a work package; it gets DEL-001, one DeliverableAdded event is written and the work package's model file lists it.
+    id: TEST-394
+  - acceptance_criterion_id: AC-358
+    description: Create a task, and an owner action, without saying what done means; both commands stop and write no event.
+    id: TEST-395
+  - acceptance_criterion_id: AC-359
+    description: Move a deliverable holding a criterion to another work package; it keeps its id, name, description and criterion, and only the new work package lists it.
+    id: TEST-396
+  - acceptance_criterion_id: AC-360
+    description: Add an acceptance criterion to a criteria deliverable; the criterion's current revision and text are recorded as its target, and the criterion's own revision does not change.
+    id: TEST-397
+  - acceptance_criterion_id: AC-364
+    description: Add a criterion with no base branch named and no delivered deliverable; its starting point is recorded as unknown.
+    id: TEST-398
+  - acceptance_criterion_id: AC-365
+    description: Add a deprecated criterion to a criteria deliverable; it is shown as to be removed.
+    id: TEST-399
+  - acceptance_criterion_id: AC-366
+    description: Add a criterion to a task deliverable and to an owner action deliverable; both refusals write no event.
+    id: TEST-400
+  - acceptance_criterion_id: AC-367
+    description: Add a criterion that is already in another deliverable; the command stops, names that deliverable, and writes no event.
+    id: TEST-401
+  - acceptance_criterion_id: AC-368
+    description: Move a criterion to another criteria deliverable after its text has changed; it keeps the revision and text recorded when it was added.
+    id: TEST-402
+  - acceptance_criterion_id: AC-369
+    description: Remove a criterion from a deliverable; the deliverable no longer lists it and it can then be added to another deliverable.
+    id: TEST-403

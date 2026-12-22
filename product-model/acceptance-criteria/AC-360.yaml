@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-360
-last_event_id: EVT-20261222-0021
+last_event_id: EVT-20261222-0085
 requirement_id: REQ-126
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-397
 text: Given a criteria deliverable, when an acceptance criterion is added to it, then the criterion's current revision and text are recorded as its target.

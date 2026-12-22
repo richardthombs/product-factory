@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-358
-last_event_id: EVT-20261222-0018
+last_event_id: EVT-20261222-0083
 requirement_id: REQ-125
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-395
 text: Given a task or owner action without a statement of what done means, when it is created, then the command stops.
