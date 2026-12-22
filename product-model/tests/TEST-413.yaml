@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-377
+description: Add a criterion to a deliverable on a branch while main adds it to another deliverable after the branch left; reconcile-events reports a conflict naming both deliverables and fails.
+id: TEST-413
+last_event_id: EVT-20261222-0103
+revision: 1

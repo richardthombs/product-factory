@@ -2190,10 +2190,12 @@ capabilities:
             requirement_id: REQ-129
           - acceptance_criteria:
               - acceptance_criterion_id: AC-377
-                tests: []
+                tests:
+                  - TEST-413
                 text: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables.
               - acceptance_criterion_id: AC-378
-                tests: []
+                tests:
+                  - TEST-414
                 text: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities.
             description: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
             requirement_id: REQ-130
@@ -2277,7 +2279,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1441
-  last_event_id: EVT-20261222-0102
-  last_occurred_at: 2026-12-22T13:38:56.731Z
-  test_count: 412
+  event_count: 1443
+  last_event_id: EVT-20261222-0104
+  last_occurred_at: 2026-12-22T13:54:47.546Z
+  test_count: 414
