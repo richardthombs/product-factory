@@ -12,6 +12,7 @@ import type {
   ProductState,
   RequirementState,
   TestState,
+  WorkPackageState,
 } from "./types.js";
 
 type ReplayAccumulator = Omit<ProductModelState, "product"> & {
@@ -26,6 +27,7 @@ export function replayEvents(events: LoadedEvent[]): ProductModelState {
     requirements: new Map<string, RequirementState>(),
     acceptanceCriteria: new Map<string, AcceptanceCriterionState>(),
     tests: new Map<string, TestState>(),
+    workPackages: new Map<string, WorkPackageState>(),
     entityRevisions: createEntityRevisionMap(),
   };
 
@@ -44,6 +46,7 @@ export function replayEvents(events: LoadedEvent[]): ProductModelState {
     requirements: state.requirements,
     acceptanceCriteria: state.acceptanceCriteria,
     tests: state.tests,
+    workPackages: state.workPackages,
     entityRevisions: state.entityRevisions,
   };
 }
@@ -422,10 +425,62 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       touchEntity(state.entityRevisions, "test", test.id, event.id);
       break;
     }
+    case "WorkPackageAdded": {
+      state.workPackages.set(event.payload.work_package_id, {
+        id: event.payload.work_package_id,
+        name: event.payload.name,
+        brief: event.payload.brief,
+        ...(event.payload.size !== undefined ? { size: event.payload.size } : {}),
+        dependsOn: [],
+        context: [],
+      });
+      touchEntity(state.entityRevisions, "work_package", event.payload.work_package_id, event.id);
+      break;
+    }
+    case "WorkPackageChanged": {
+      const workPackage = requireWorkPackage(state, event.payload.work_package_id, event.type, path);
+      workPackage.name = event.payload.name ?? workPackage.name;
+      workPackage.brief = event.payload.brief ?? workPackage.brief;
+      if (event.payload.size !== undefined) {
+        workPackage.size = event.payload.size;
+      }
+      touchEntity(state.entityRevisions, "work_package", workPackage.id, event.id);
+      break;
+    }
+    case "WorkPackageDependencyAdded":
+    case "WorkPackageDependencyRemoved": {
+      const workPackage = requireWorkPackage(state, event.payload.work_package_id, event.type, path);
+      requireWorkPackage(state, event.payload.depends_on_work_package_id, event.type, path);
+      workPackage.dependsOn = withLink(workPackage.dependsOn, event.payload.depends_on_work_package_id, event.type === "WorkPackageDependencyAdded");
+      // Only the work package that depends changes; the one it depends on does not.
+      touchEntity(state.entityRevisions, "work_package", workPackage.id, event.id);
+      break;
+    }
+    case "WorkPackageContextAdded":
+    case "WorkPackageContextRemoved": {
+      const workPackage = requireWorkPackage(state, event.payload.work_package_id, event.type, path);
+      requireWorkPackage(state, event.payload.context_work_package_id, event.type, path);
+      workPackage.context = withLink(workPackage.context, event.payload.context_work_package_id, event.type === "WorkPackageContextAdded");
+      touchEntity(state.entityRevisions, "work_package", workPackage.id, event.id);
+      break;
+    }
     default: {
       assertNever(event);
     }
   }
+}
+
+function requireWorkPackage(state: ReplayAccumulator, id: string, eventType: string, path: string): WorkPackageState {
+  const workPackage = state.workPackages.get(id);
+  if (!workPackage) {
+    throw new Error(`Cannot replay ${eventType} from ${path}: missing work package '${id}'`);
+  }
+  return workPackage;
+}
+
+/** A list of linked ids with one added or removed, kept in id order. */
+function withLink(ids: string[], id: string, add: boolean): string[] {
+  return add ? [...new Set([...ids, id])].sort() : ids.filter((existing) => existing !== id);
 }
 
 function createEntityRevisionMap(): EntityRevisionMap {
@@ -436,6 +491,7 @@ function createEntityRevisionMap(): EntityRevisionMap {
     requirement: new Map<string, EntityRevisionState>(),
     acceptance_criterion: new Map<string, EntityRevisionState>(),
     test: new Map<string, EntityRevisionState>(),
+    work_package: new Map<string, EntityRevisionState>(),
   };
 }
 

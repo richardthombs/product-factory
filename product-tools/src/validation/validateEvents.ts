@@ -8,6 +8,7 @@ import { parseProductEvent, type EntityType, type ProductEvent } from "../schema
 import { listFilesRecursive } from "../util/fs.js";
 import type { LoadedEvent, ValidationError, ValidationResult } from "./types.js";
 import { compareTimestamps } from "../util/eventTime.js";
+import { dependencyLoop, describeLoop } from "../domain/workPackages.js";
 
 export const DEFAULT_EVENTS_ROOT = path.resolve(process.cwd(), "product-events");
 
@@ -18,6 +19,7 @@ type EntityIdMaps = {
   requirement: Map<string, string>;
   acceptance_criterion: Map<string, string>;
   test: Map<string, string>;
+  work_package: Map<string, string>;
 };
 
 type EntityEventHistory = {
@@ -182,6 +184,7 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
     requirement: new Map<string, string>(),
     acceptance_criterion: new Map<string, string>(),
     test: new Map<string, string>(),
+    work_package: new Map<string, string>(),
   };
   const eventHistory = createEntityEventHistory();
   const currentFeatureCapabilities = new Map<string, string>();
@@ -189,6 +192,9 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   const currentAcceptanceCriterionRequirements = new Map<string, string>();
   const currentTestAcceptanceCriteria = new Map<string, string>();
   const testSignatures = new Set<string>();
+  // For each work package, the ones it depends on and the ones it refers to for context.
+  const workPackageDependencies = new Map<string, Set<string>>();
+  const workPackageContext = new Map<string, Set<string>>();
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
   // Requirements, acceptance criteria and tests deprecated so far, as entity_type:id.
@@ -680,6 +686,65 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         }
         break;
       }
+      case "WorkPackageAdded": {
+        if (!productCreated) {
+          errors.push({ path: loaded.path, message: "WorkPackageAdded requires ProductCreated to exist first" });
+        }
+        const id = loaded.event.payload.work_package_id;
+        recordUniqueEntity(entityIds.work_package, id, loaded.path, "work package", errors);
+        workPackageDependencies.set(id, new Set());
+        workPackageContext.set(id, new Set());
+        recordEventImpact(eventHistory, "work_package", id, loaded.event.id);
+        break;
+      }
+      case "WorkPackageChanged": {
+        const id = loaded.event.payload.work_package_id;
+        if (!entityIds.work_package.has(id)) {
+          errors.push({ path: loaded.path, message: `WorkPackageChanged references missing work package '${id}'` });
+        } else {
+          recordEventImpact(eventHistory, "work_package", id, loaded.event.id);
+        }
+        break;
+      }
+      case "WorkPackageDependencyAdded":
+      case "WorkPackageDependencyRemoved": {
+        const { work_package_id: id, depends_on_work_package_id: linkedId } = loaded.event.payload;
+        if (validateWorkPackageLink(loaded, id, linkedId, "depend on", entityIds, errors)) {
+          const links = workPackageDependencies.get(id)!;
+          if (loaded.event.type === "WorkPackageDependencyAdded") {
+            const loop = dependencyLoop((workPackageId) => workPackageDependencies.get(workPackageId) ?? [], id, linkedId);
+            if (links.has(linkedId)) {
+              errors.push({ path: loaded.path, message: `WorkPackageDependencyAdded: work package '${id}' already depends on '${linkedId}'` });
+            } else if (loop) {
+              errors.push({ path: loaded.path, message: `WorkPackageDependencyAdded would make a loop of dependencies: ${describeLoop(loop)}` });
+            } else {
+              links.add(linkedId);
+            }
+          } else if (!links.delete(linkedId)) {
+            errors.push({ path: loaded.path, message: `WorkPackageDependencyRemoved: work package '${id}' does not depend on '${linkedId}'` });
+          }
+          recordEventImpact(eventHistory, "work_package", id, loaded.event.id);
+        }
+        break;
+      }
+      case "WorkPackageContextAdded":
+      case "WorkPackageContextRemoved": {
+        const { work_package_id: id, context_work_package_id: linkedId } = loaded.event.payload;
+        if (validateWorkPackageLink(loaded, id, linkedId, "refer to", entityIds, errors)) {
+          const links = workPackageContext.get(id)!;
+          if (loaded.event.type === "WorkPackageContextAdded") {
+            if (links.has(linkedId)) {
+              errors.push({ path: loaded.path, message: `WorkPackageContextAdded: work package '${id}' already refers to '${linkedId}' for context` });
+            } else {
+              links.add(linkedId);
+            }
+          } else if (!links.delete(linkedId)) {
+            errors.push({ path: loaded.path, message: `WorkPackageContextRemoved: work package '${id}' does not refer to '${linkedId}' for context` });
+          }
+          recordEventImpact(eventHistory, "work_package", id, loaded.event.id);
+        }
+        break;
+      }
       default: {
         assertNever(loaded.event);
       }
@@ -744,7 +809,34 @@ function createEntityEventHistory(): EntityEventHistory {
     requirement: new Map<string, string[]>(),
     acceptance_criterion: new Map<string, string[]>(),
     test: new Map<string, string[]>(),
+    work_package: new Map<string, string[]>(),
   };
+}
+
+/**
+ * Checks that a link between two work packages names two different work
+ * packages that exist. Returns whether the link can be applied.
+ */
+function validateWorkPackageLink(
+  loaded: LoadedEvent,
+  workPackageId: string,
+  linkedId: string,
+  verb: "depend on" | "refer to",
+  entityIds: EntityIdMaps,
+  errors: ValidationError[],
+): boolean {
+  let valid = true;
+  for (const id of [workPackageId, linkedId]) {
+    if (!entityIds.work_package.has(id)) {
+      errors.push({ path: loaded.path, message: `${loaded.event.type} references missing work package '${id}'` });
+      valid = false;
+    }
+  }
+  if (valid && workPackageId === linkedId) {
+    errors.push({ path: loaded.path, message: `${loaded.event.type}: work package '${workPackageId}' cannot ${verb} itself` });
+    valid = false;
+  }
+  return valid;
 }
 
 function recordEventImpact(
@@ -809,6 +901,12 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       TestDeprecated: 0,
       AcceptanceCriterionMovedToRequirement: 0,
       TestMovedToAcceptanceCriterion: 0,
+      WorkPackageAdded: 0,
+      WorkPackageChanged: 0,
+      WorkPackageDependencyAdded: 0,
+      WorkPackageDependencyRemoved: 0,
+      WorkPackageContextAdded: 0,
+      WorkPackageContextRemoved: 0,
     },
   );
 }

@@ -49,13 +49,13 @@ function asOptions(args: Record<string, string | string[] | boolean>): string[] 
 }
 
 describe("MCP tools that change the product model", () => {
-  it("are one for each create, change, move, deprecate and set-status command, taking its options [TEST-381]", async () => {
+  it("are one for each create, change, move, deprecate, set-status, add and remove command, taking its options [TEST-381]", async () => {
     const store = await fixture();
     const server = await serve(store);
     const tools = new Map((await (await client(server)).listTools()).tools.map((tool) => [tool.name, tool]));
 
-    const commands = SUB_COMMAND_NAMES.filter((name) => /^(create|change|move|deprecate)-|^set-.+-status$/.test(name));
-    expect(commands).toHaveLength(22);
+    const commands = SUB_COMMAND_NAMES.filter((name) => /^(create|change|move|deprecate|add|remove)-|^set-.+-status$/.test(name));
+    expect(commands).toHaveLength(28);
     expect(CHANGE_COMMANDS.map((spec) => spec.name).sort()).toEqual([...commands].sort());
     for (const command of commands) {
       const tool = tools.get(command.replaceAll("-", "_"));

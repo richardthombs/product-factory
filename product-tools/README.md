@@ -353,6 +353,34 @@ Runs are copied unchanged into `test-events/imported/<source name>/`, once each.
 
 Each run is labelled with the branch it ran on. A pull request's CI run is labelled with the pull request's branch, even though it tests that branch merged into `main`. After merging, wait for the CI run that the push to `main` starts, then fetch again so that `main` has its own results.
 
+### Work packages
+
+A work package is a brief for one piece of delivery work, handed to one person or agent. Work packages are recorded by events in the same folder as the product model's, but they sit outside its tree: their events never change a product entity or its revision.
+
+```bash
+npm run create-work-package -- \
+  --name "Work packages and links" \
+  --brief "Introduce work packages as a new kind of entity." \
+  --size medium
+
+npm run change-work-package -- --work-package WP-001 --size large
+```
+
+`create-work-package` allocates the next `WP-*` id and writes a `WorkPackageAdded` event. `--size` is optional and must be `small`, `medium` or `large`. `change-work-package` takes `--name`, `--brief`, `--size` or more than one, records only the values that differ, and writes a `WorkPackageChanged` event; it stops, explaining that nothing would change, when they all match.
+
+One work package can depend on another, which must be finished first, or refer to another for context, such as a design they share, without depending on it:
+
+```bash
+npm run add-work-package-dependency -- --work-package WP-002 --depends-on WP-001
+npm run add-work-package-context -- --work-package WP-002 --context WP-001
+npm run remove-work-package-dependency -- --work-package WP-002 --depends-on WP-001
+npm run remove-work-package-context -- --work-package WP-002 --context WP-001
+```
+
+Each writes one `WorkPackageDependencyAdded`, `WorkPackageContextAdded`, `WorkPackageDependencyRemoved` or `WorkPackageContextRemoved` event, recorded against the work package that depends or refers. They refuse a link from a work package to itself, a link it already has or does not have, and a dependency that would make a loop, naming the work packages in it. `validate-events` checks the same rules, however the events were written.
+
+`product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context` and brief. MCP offers each of these commands as a tool.
+
 ## Setting up another repository, and checking before a push
 
 `product-factory init` adds Product Factory to an existing Git repository without disturbing its files:

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { CapabilityStatus, FeatureStatus } from "../domain/status.js";
-import type { EntityType } from "../schemas/events.js";
+import type { EntityType, WorkPackageSize } from "../schemas/events.js";
 
 export type ProductState = {
   id: string;
@@ -75,6 +75,20 @@ export type EntityRevisionMap = {
   requirement: Map<string, EntityRevisionState>;
   acceptance_criterion: Map<string, EntityRevisionState>;
   test: Map<string, EntityRevisionState>;
+  work_package: Map<string, EntityRevisionState>;
+};
+
+/** A brief for one piece of delivery work. It sits outside the product model's tree. */
+export type WorkPackageState = {
+  id: string;
+  name: string;
+  /** Markdown. */
+  brief: string;
+  size?: WorkPackageSize;
+  /** Work packages this one depends on, in id order. */
+  dependsOn: string[];
+  /** Work packages this one refers to for context, in id order. */
+  context: string[];
 };
 
 export type ProductModelState = {
@@ -84,6 +98,7 @@ export type ProductModelState = {
   requirements: Map<string, RequirementState>;
   acceptanceCriteria: Map<string, AcceptanceCriterionState>;
   tests: Map<string, TestState>;
+  workPackages: Map<string, WorkPackageState>;
   entityRevisions: EntityRevisionMap;
 };
 

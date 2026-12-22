@@ -27,6 +27,11 @@ const featureIdSchema = z.string().regex(/^FEAT-[A-Z0-9-]+$/);
 const requirementIdSchema = z.string().regex(/^REQ-[A-Z0-9-]+$/);
 const acceptanceCriterionIdSchema = z.string().regex(/^AC-[A-Z0-9-]+$/);
 const testIdSchema = z.string().regex(/^TEST-[A-Z0-9-]+$/);
+const workPackageIdSchema = z.string().regex(/^WP-[A-Z0-9-]+$/);
+
+/** How big a piece of delivery work is, as its planner judges it. */
+export const WORK_PACKAGE_SIZES = ["small", "medium", "large"] as const;
+export type WorkPackageSize = (typeof WORK_PACKAGE_SIZES)[number];
 
 export const ENTITY_TYPES = [
   "product",
@@ -35,6 +40,7 @@ export const ENTITY_TYPES = [
   "requirement",
   "acceptance_criterion",
   "test",
+  "work_package",
 ] as const;
 
 export const entityTypeSchema = z.enum(ENTITY_TYPES);
@@ -288,6 +294,45 @@ export const testChangedPayloadSchema = z
  */
 export const EVENT_FORMAT_VERSION = 1;
 
+// Work packages: briefs for pieces of delivery work, kept apart from the product model's tree.
+
+export const workPackageAddedPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    name: z.string().min(1),
+    brief: z.string().min(1),
+    size: z.enum(WORK_PACKAGE_SIZES).optional(),
+  })
+  .strict();
+
+export const workPackageChangedPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    name: z.string().min(1).optional(),
+    brief: z.string().min(1).optional(),
+    size: z.enum(WORK_PACKAGE_SIZES).optional(),
+  })
+  .strict()
+  .refine((value) => value.name !== undefined || value.brief !== undefined || value.size !== undefined, {
+    message: "a WorkPackageChanged event must change the name, the brief, the size or more than one of them",
+  });
+
+/** A dependency of one work package on another: the first cannot be finished before the second. */
+export const workPackageDependencyPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    depends_on_work_package_id: workPackageIdSchema,
+  })
+  .strict();
+
+/** A work package referred to for context, such as a shared design, without depending on it. */
+export const workPackageContextPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    context_work_package_id: workPackageIdSchema,
+  })
+  .strict();
+
 /** Every event type this release knows. */
 export const EVENT_TYPES = [
   "ProductCreated",
@@ -312,6 +357,12 @@ export const EVENT_TYPES = [
   "TestDeprecated",
   "AcceptanceCriterionMovedToRequirement",
   "TestMovedToAcceptanceCriterion",
+  "WorkPackageAdded",
+  "WorkPackageChanged",
+  "WorkPackageDependencyAdded",
+  "WorkPackageDependencyRemoved",
+  "WorkPackageContextAdded",
+  "WorkPackageContextRemoved",
 ] as const;
 
 const baseEventSchema = z
@@ -416,6 +467,30 @@ export const eventSchema = z.discriminatedUnion("type", [
     type: z.literal("TestDeprecated"),
     payload: testDeprecatedPayloadSchema,
   }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageAdded"),
+    payload: workPackageAddedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageChanged"),
+    payload: workPackageChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageDependencyAdded"),
+    payload: workPackageDependencyPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageDependencyRemoved"),
+    payload: workPackageDependencyPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageContextAdded"),
+    payload: workPackageContextPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageContextRemoved"),
+    payload: workPackageContextPayloadSchema,
+  }),
 ]);
 
 function entityIdSchemaForType(entityType: EntityType) {
@@ -432,6 +507,8 @@ function entityIdSchemaForType(entityType: EntityType) {
       return acceptanceCriterionIdSchema;
     case "test":
       return testIdSchema;
+    case "work_package":
+      return workPackageIdSchema;
     default:
       return assertNever(entityType);
   }

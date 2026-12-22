@@ -323,6 +323,22 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       }
       return ["Excluded platforms changed", exclusionText];
     }
+    case "WorkPackageAdded":
+      return ["Work package added", event.payload.name];
+    case "WorkPackageChanged": {
+      const fields = [event.payload.name !== undefined ? "name" : null, event.payload.brief !== undefined ? "brief" : null, event.payload.size !== undefined ? "size" : null]
+        .filter((field): field is string => field !== null);
+      const label = fields.length === 1 ? fields[0] : `${fields.slice(0, -1).join(", ")} and ${fields.at(-1)}`;
+      return [`${label.charAt(0).toUpperCase()}${label.slice(1)} changed`, event.payload.name ?? event.payload.size ?? null];
+    }
+    case "WorkPackageDependencyAdded":
+      return [`Now depends on ${event.payload.depends_on_work_package_id}`, null];
+    case "WorkPackageDependencyRemoved":
+      return [`No longer depends on ${event.payload.depends_on_work_package_id}`, null];
+    case "WorkPackageContextAdded":
+      return [`Refers to ${event.payload.context_work_package_id} for context`, null];
+    case "WorkPackageContextRemoved":
+      return [`No longer refers to ${event.payload.context_work_package_id} for context`, null];
   }
 }
 

@@ -64,6 +64,13 @@ export const FIXTURE_COMMANDS = [
   ["deprecate-acceptance-criterion", "--acceptance-criterion", "AC-004", "--reason", "Plans no longer need a title."],
   ["deprecate-requirement", "--requirement", "REQ-003", "--reason", "Names are now optional."],
   ["deprecate-feature", "--feature", "FEAT-002", "--reason", "Sharing moved to another product."],
+  ["create-work-package", "--name", "Plan creation", "--brief", "Build plan creation.", "--size", "small"],
+  ["create-work-package", "--name", "Plan naming", "--brief", "Build plan naming."],
+  ["change-work-package", "--work-package", "WP-002", "--size", "medium"],
+  ["add-work-package-dependency", "--work-package", "WP-002", "--depends-on", "WP-001"],
+  ["add-work-package-context", "--work-package", "WP-002", "--context", "WP-001"],
+  ["remove-work-package-dependency", "--work-package", "WP-002", "--depends-on", "WP-001"],
+  ["remove-work-package-context", "--work-package", "WP-002", "--context", "WP-001"],
 ];
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

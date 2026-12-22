@@ -22,13 +22,19 @@ import { command as moveRequirement } from "./move-requirement.js";
 import { command as moveTest } from "./move-test.js";
 import { command as setCapabilityStatus } from "./set-capability-status.js";
 import { command as setFeatureStatus } from "./set-feature-status.js";
+import { command as createWorkPackage } from "./create-work-package.js";
+import { command as changeWorkPackage } from "./change-work-package.js";
+import { command as addWorkPackageDependency } from "./add-work-package-dependency.js";
+import { command as removeWorkPackageDependency } from "./remove-work-package-dependency.js";
+import { command as addWorkPackageContext } from "./add-work-package-context.js";
+import { command as removeWorkPackageContext } from "./remove-work-package-context.js";
 
 /** A command that changes the product model: it can make its change without printing. */
 export type ChangeCommandSpec = CommandSpec & { execute: NonNullable<CommandSpec["execute"]> };
 
 /**
- * Every command that creates, changes, moves or deprecates an entity, or sets a
- * status. The MCP server offers a tool for each.
+ * Every command that creates, changes, moves or deprecates an entity, sets a
+ * status, or adds or removes a link. The MCP server offers a tool for each.
  */
 export const CHANGE_COMMANDS: readonly ChangeCommandSpec[] = [
   createProduct,
@@ -53,6 +59,12 @@ export const CHANGE_COMMANDS: readonly ChangeCommandSpec[] = [
   deprecateTest,
   setFeatureStatus,
   setCapabilityStatus,
+  createWorkPackage,
+  changeWorkPackage,
+  addWorkPackageDependency,
+  removeWorkPackageDependency,
+  addWorkPackageContext,
+  removeWorkPackageContext,
 ].map((spec) => {
   if (!spec.execute) {
     throw new Error(`${spec.name} cannot make its change without printing`);

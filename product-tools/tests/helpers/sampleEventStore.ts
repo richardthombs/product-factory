@@ -21,6 +21,7 @@ import { moveAcceptanceCriterion } from "../../src/commands/moveAcceptanceCriter
 import { moveTest } from "../../src/commands/moveTest.js";
 import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
 import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
+import { addWorkPackageLink, changeWorkPackage, createWorkPackage, removeWorkPackageLink } from "../../src/commands/workPackages.js";
 import { projectModel } from "../../src/projection/projectModel.js";
 import { createFeatureWithRequirement, createRequirementWithCriteria } from "./specify.js";
 
@@ -74,6 +75,9 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  *   EVT-0031 AcceptanceCriterionDeprecated AC-005; EVT-0032 RequirementDeprecated REQ-004 (all under deprecated FEAT-003)
  * - EVT-0033 AcceptanceCriterionMovedToRequirement AC-004 from REQ-003 to REQ-002 (both in FEAT-002)
  * - EVT-0034 TestMovedToAcceptanceCriterion TEST-002 from AC-002 to AC-001 (both in FEAT-001)
+ * - EVT-0035/0036 WorkPackageAdded WP-001, WP-002; EVT-0037 WorkPackageChanged WP-002 (size)
+ * - EVT-0038 WorkPackageDependencyAdded and EVT-0039 WorkPackageContextAdded, WP-002 on WP-001;
+ *   EVT-0040 WorkPackageDependencyRemoved and EVT-0041 WorkPackageContextRemoved, the same links
  *
  * The product model is projected into modelRoot.
  */
@@ -153,6 +157,14 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await deprecateRequirement({ requirementId: "REQ-004", reason: "The idea was dropped.", occurredAt: at(23), ...common });
   await moveAcceptanceCriterion({ acceptanceCriterionId: "AC-004", requirementId: "REQ-002", occurredAt: at(24), ...common });
   await moveTest({ testId: "TEST-002", acceptanceCriterionId: "AC-001", occurredAt: at(25), ...common });
+  await createWorkPackage({ name: "Plan writing", brief: "Build plan writing.", size: "small", occurredAt: at(26), ...common });
+  await createWorkPackage({ name: "Release publishing", brief: "Build release publishing.", occurredAt: at(27), ...common });
+  await changeWorkPackage({ workPackageId: "WP-002", size: "large", occurredAt: at(28), ...common });
+  const link = { workPackageId: "WP-002", linkedWorkPackageId: "WP-001", ...common };
+  await addWorkPackageLink("dependency", { ...link, occurredAt: at(29) });
+  await addWorkPackageLink("context", { ...link, occurredAt: at(30) });
+  await removeWorkPackageLink("dependency", { ...link, occurredAt: at(31) });
+  await removeWorkPackageLink("context", { ...link, occurredAt: at(32) });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -160,12 +172,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 34,
+  eventCount: 41,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 3,
-  lastEventId: "EVT-20260601-0034",
-  lastOccurredAt: at(25),
+  lastEventId: "EVT-20260601-0041",
+  lastOccurredAt: at(32),
 } as const;

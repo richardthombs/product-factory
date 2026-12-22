@@ -504,6 +504,21 @@ If a scenario cannot apply to a platform, for example because it tests something
 
 ---
 
+## 15. Record work packages
+
+A work package is a brief for one piece of delivery work. It sits outside the product tree, and its events never change a product entity.
+
+```bash
+npm run create-work-package -- --name "Work packages and links" --brief "What to build, for whoever builds it." --size medium
+npm run change-work-package -- --work-package WP-001 --brief "A clearer brief."
+npm run add-work-package-dependency -- --work-package WP-002 --depends-on WP-001
+npm run add-work-package-context -- --work-package WP-002 --context WP-001
+```
+
+`remove-work-package-dependency` and `remove-work-package-context` undo a link. Sizes are `small`, `medium` and `large`. The commands refuse links to itself and dependency loops. Each work package has a file in `product-model/work-packages/`. See `docs/feat046_implementation_plan.md` for what is still to come: deliverables, criteria and reconciliation.
+
+---
+
 ## Agent Workflow Expectations
 
 When asked to create or change product structure, follow this sequence.
@@ -553,6 +568,9 @@ Use:
 - `set-capability-status`
 - `create-test`
 - `change-test`
+- `create-work-package`, `change-work-package`
+- `add-work-package-dependency`, `remove-work-package-dependency`
+- `add-work-package-context`, `remove-work-package-context`
 
 Always use these. Never write, edit or delete event files by hand.
 
@@ -638,6 +656,12 @@ The current vertical slice supports:
 - `RequirementDeprecated`
 - `AcceptanceCriterionDeprecated`
 - `TestDeprecated`
+- `WorkPackageAdded`
+- `WorkPackageChanged`
+- `WorkPackageDependencyAdded`
+- `WorkPackageDependencyRemoved`
+- `WorkPackageContextAdded`
+- `WorkPackageContextRemoved`
 
 The current model depth is:
 

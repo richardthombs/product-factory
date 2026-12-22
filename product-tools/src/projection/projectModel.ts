@@ -44,6 +44,7 @@ export async function projectValidatedModel(events: LoadedEvent[], modelRoot = D
     writeRequirementFiles(modelRoot, state),
     writeAcceptanceCriterionFiles(modelRoot, state),
     writeTestFiles(modelRoot, state),
+    writeWorkPackageFiles(modelRoot, state),
     writeIndexes(modelRoot, state, summary),
   ]);
 
@@ -285,6 +286,30 @@ async function writeIndexes(modelRoot: string, state: ProductModelState, summary
     writeGeneratedYaml(path.join(modelRoot, "indexes", "tests.yaml"), testCatalog),
     writeGeneratedYaml(path.join(modelRoot, "indexes", "readiness.yaml"), readiness),
   ]);
+}
+
+/** One file for each work package, with its links and brief. */
+async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState): Promise<void> {
+  await Promise.all(
+    sortById([...state.workPackages.values()]).map(async (workPackage) => {
+      const revision = requireEntityRevision(state, "work_package", workPackage.id);
+      const document = {
+        id: workPackage.id,
+        name: workPackage.name,
+        ...(workPackage.size !== undefined ? { size: workPackage.size } : {}),
+        revision: revision.revision,
+        last_event_id: revision.lastEventId,
+        depends_on: workPackage.dependsOn,
+        context: workPackage.context,
+        brief: workPackage.brief,
+      };
+
+      await writeGeneratedYaml(
+        path.join(modelRoot, "work-packages", `${workPackage.id}-${slugify(workPackage.name)}.yaml`),
+        document,
+      );
+    }),
+  );
 }
 
 function buildFeatureTraceability(state: ProductModelState, featureId: string) {

@@ -9,6 +9,8 @@ This plan delivers FEAT-046 in five work packages. It is written in the shape ag
 
 Once WP-1 and WP-2 are built, this plan can be recorded with the commands they add.
 
+**Progress:** WP-1 is delivered (TEST-387 to TEST-393). WP-2 is next.
+
 ## Scope
 
 FEAT-046 has 8 requirements (REQ-123 to REQ-130) and 29 acceptance criteria (AC-350 to AC-378). Every criterion is new on this branch: it does not exist on `main`, so its starting revision is **none**, and its target is **revision 1**.
