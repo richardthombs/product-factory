@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-371
-last_event_id: EVT-20261222-0081
+last_event_id: EVT-20261222-0097
 requirement_id: REQ-127
-revision: 2
-tests: []
+revision: 3
+tests:
+  - TEST-407
 text: Given a criterion whose text and deprecation match its recorded target, when it is updated, then the command stops and explains that nothing would change.

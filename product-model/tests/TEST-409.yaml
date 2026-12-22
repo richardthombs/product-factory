@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-373
+description: Deprecate a criterion after adding it to a deliverable as to be changed; the criterion, its deliverable and its work package are shown as out of date.
+id: TEST-409
+last_event_id: EVT-20261222-0099
+revision: 1

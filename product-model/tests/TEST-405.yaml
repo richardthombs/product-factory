@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-362
+description: On a branch that adds a criterion after leaving main, and after main gained other criteria, add it to a deliverable naming main; it is recorded with no starting revision and shown as to be added.
+id: TEST-405
+last_event_id: EVT-20261222-0095
+revision: 1

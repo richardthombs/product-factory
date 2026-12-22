@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0095
+type: TestCreated
+occurred_at: 2026-12-22T13:22:55.330Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-362
+        expected_revision: 2
+payload:
+  test_id: TEST-405
+  acceptance_criterion_id: AC-362
+  description: On a branch that adds a criterion after leaving main, and after
+    main gained other criteria, add it to a deliverable naming main; it is
+    recorded with no starting revision and shown as to be added.

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0096
+type: TestCreated
+occurred_at: 2026-12-22T13:22:59.296Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-370
+        expected_revision: 1
+payload:
+  test_id: TEST-406
+  acceptance_criterion_id: AC-370
+  description: Reword a criterion after adding it to a deliverable, then update it
+    with a reason; its target becomes the current revision and text, the event
+    records the reason, and its starting point is kept.

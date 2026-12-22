@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 48
 - Requirements: 135
 - Acceptance Criteria: 395
-- Tests: 403
-- Projected from events: 1432
-- Last event: EVT-20261222-0093 @ 2026-12-22T13:19:37.546Z
+- Tests: 409
+- Projected from events: 1438
+- Last event: EVT-20261222-0099 @ 2026-12-22T13:23:11.951Z
 
 # Capabilities
 
@@ -1169,8 +1169,8 @@ Requirements:
 - **REQ-126**: The system shall let acceptance criteria be added to, removed from and moved between criteria deliverables, recording for each criterion its starting revision and target revision with a copy of its text at each, and showing whether it is to be added, changed or removed.
   - Acceptance criteria:
     - **AC-360**: Given a criteria deliverable, when an acceptance criterion is added to it, then the criterion's current revision and text are recorded as its target. `TEST-397`.
-    - **AC-361**: Given a base branch on which the criterion existed when the current branch left it, when the criterion is added with that base branch named, then its revision and text at the merge-base of the current branch and the base branch are recorded as its starting revision.
-    - **AC-362**: Given a base branch on which the criterion did not exist when the current branch left it, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added.
+    - **AC-361**: Given a base branch on which the criterion existed when the current branch left it, when the criterion is added with that base branch named, then its revision and text at the merge-base of the current branch and the base branch are recorded as its starting revision. `TEST-404`.
+    - **AC-362**: Given a base branch on which the criterion did not exist when the current branch left it, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added. `TEST-405`.
     - **AC-363**: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
     - **AC-364**: Given no base branch named and no delivered deliverable that contained the criterion, when the criterion is added, then its starting revision is recorded as unknown. `TEST-398`.
     - **AC-365**: Given a deprecated acceptance criterion, when it is added to a criteria deliverable, then it is shown as to be removed, meaning its behaviour and tests are to be taken out. `TEST-399`.
@@ -1181,13 +1181,13 @@ Requirements:
 
 - **REQ-127**: The system shall let a criterion in a deliverable be updated to the criterion's current revision, with a reason.
   - Acceptance criteria:
-    - **AC-370**: Given a criterion that has changed since it was added to a deliverable, when it is updated with a reason, then its target revision and text become the current ones and the event records the reason.
-    - **AC-371**: Given a criterion whose text and deprecation match its recorded target, when it is updated, then the command stops and explains that nothing would change.
+    - **AC-370**: Given a criterion that has changed since it was added to a deliverable, when it is updated with a reason, then its target revision and text become the current ones and the event records the reason. `TEST-406`.
+    - **AC-371**: Given a criterion whose text and deprecation match its recorded target, when it is updated, then the command stops and explains that nothing would change. `TEST-407`.
 
 - **REQ-128**: The system shall show, for each criterion in a deliverable, and for the deliverable and work package containing it, whether the criterion's text, or whether it is deprecated, differs from its recorded target.
   - Acceptance criteria:
-    - **AC-372**: Given a criterion changed after it was added to a deliverable, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date.
-    - **AC-373**: Given a criterion deprecated after it was added to a deliverable as to be added or changed, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date.
+    - **AC-372**: Given a criterion changed after it was added to a deliverable, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date. `TEST-408`.
+    - **AC-373**: Given a criterion deprecated after it was added to a deliverable as to be added or changed, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date. `TEST-409`.
 
 - **REQ-129**: The system shall write work packages and deliverables to the generated model and make them available through the MCP get_entity and list_entities tools.
   - Acceptance criteria:

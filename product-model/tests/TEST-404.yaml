@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-361
+description: On a branch that rewords a criterion after leaving main, add it to a deliverable naming main; its revision and text at the merge-base are recorded as its starting point, with the base branch and merge-base commit, and it is shown as to be changed.
+id: TEST-404
+last_event_id: EVT-20261222-0094
+revision: 1

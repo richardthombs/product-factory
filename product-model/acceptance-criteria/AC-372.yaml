@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-372
-last_event_id: EVT-20261222-0035
+last_event_id: EVT-20261222-0098
 requirement_id: REQ-128
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-408
 text: Given a criterion changed after it was added to a deliverable, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date.

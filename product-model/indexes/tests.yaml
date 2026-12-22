@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 403
+test_count: 409
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1357,3 +1357,21 @@ tests:
   - acceptance_criterion_id: AC-369
     description: Remove a criterion from a deliverable; the deliverable no longer lists it and it can then be added to another deliverable.
     id: TEST-403
+  - acceptance_criterion_id: AC-361
+    description: On a branch that rewords a criterion after leaving main, add it to a deliverable naming main; its revision and text at the merge-base are recorded as its starting point, with the base branch and merge-base commit, and it is shown as to be changed.
+    id: TEST-404
+  - acceptance_criterion_id: AC-362
+    description: On a branch that adds a criterion after leaving main, and after main gained other criteria, add it to a deliverable naming main; it is recorded with no starting revision and shown as to be added.
+    id: TEST-405
+  - acceptance_criterion_id: AC-370
+    description: Reword a criterion after adding it to a deliverable, then update it with a reason; its target becomes the current revision and text, the event records the reason, and its starting point is kept.
+    id: TEST-406
+  - acceptance_criterion_id: AC-371
+    description: Update a criterion whose text and deprecation still match its target, even though a test scenario has since raised its revision; the command stops, explains that nothing would change, and writes no event.
+    id: TEST-407
+  - acceptance_criterion_id: AC-372
+    description: Reword a criterion after adding it to a deliverable; the criterion, its deliverable and its work package are shown as out of date, and adding a test scenario under another criterion does not mark anything out of date.
+    id: TEST-408
+  - acceptance_criterion_id: AC-373
+    description: Deprecate a criterion after adding it to a deliverable as to be changed; the criterion, its deliverable and its work package are shown as out of date.
+    id: TEST-409

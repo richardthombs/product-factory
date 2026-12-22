@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-371
+description: Update a criterion whose text and deprecation still match its target, even though a test scenario has since raised its revision; the command stops, explains that nothing would change, and writes no event.
+id: TEST-407
+last_event_id: EVT-20261222-0097
+revision: 1

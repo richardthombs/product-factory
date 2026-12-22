@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0097
+type: TestCreated
+occurred_at: 2026-12-22T13:23:03.457Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-371
+        expected_revision: 2
+payload:
+  test_id: TEST-407
+  acceptance_criterion_id: AC-371
+  description: Update a criterion whose text and deprecation still match its
+    target, even though a test scenario has since raised its revision; the
+    command stops, explains that nothing would change, and writes no event.

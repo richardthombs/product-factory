@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0094
+type: TestCreated
+occurred_at: 2026-12-22T13:22:50.502Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-361
+        expected_revision: 2
+payload:
+  test_id: TEST-404
+  acceptance_criterion_id: AC-361
+  description: On a branch that rewords a criterion after leaving main, add it to
+    a deliverable naming main; its revision and text at the merge-base are
+    recorded as its starting point, with the base branch and merge-base commit,
+    and it is shown as to be changed.
