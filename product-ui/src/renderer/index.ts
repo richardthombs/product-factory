@@ -20,6 +20,7 @@ export { compareWords, type TextPart } from "./compareWords.js";
 export { TextDifference, type TextDifferenceProps } from "./TextDifference.js";
 export {
   childrenOf,
+  deliverablesHolding,
   ENTITY_KIND_LABELS,
   entityStatus,
   entitySummary,

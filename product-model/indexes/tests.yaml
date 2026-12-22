@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 431
+test_count: 433
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1441,3 +1441,9 @@ tests:
   - acceptance_criterion_id: AC-407
     description: Select work packages holding a criterion reworded since its target and one deprecated since; the first shows the target text and current text with the differences marked, the second says it has been deprecated since with the reason, and both name update-deliverable-criterion.
     id: TEST-431
+  - acceptance_criterion_id: AC-408
+    description: Select in the product model view an acceptance criterion held by a deliverable; its details name the deliverable and its work package, and choosing either opens the work packages view with that work package selected.
+    id: TEST-432
+  - acceptance_criterion_id: AC-409
+    description: Select in the product model view an acceptance criterion held by no deliverable; its details say it is not in any deliverable.
+    id: TEST-433

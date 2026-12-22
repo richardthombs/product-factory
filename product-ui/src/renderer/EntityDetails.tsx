@@ -6,6 +6,7 @@ import { NodeStatus } from "./NodeStatus.js";
 import { TestResultSummary, TestStatusPills, formatAge } from "./TestResults.js";
 import {
   childrenOf,
+  deliverablesHolding,
   ENTITY_KIND_LABELS,
   entityStatus,
   isUntested,
@@ -19,10 +20,12 @@ export type EntityDetailsProps = {
   onSelect: (id: string) => void;
   /** Reference time for result ages. Defaults to when the projection was generated. */
   now?: string;
+  /** Opens a work package in the work packages view. */
+  onOpenWorkPackage?: (id: string) => void;
 };
 
 /** The selected entity, everything below it written as a document, and its changelog. */
-export function EntityDetails({ projection, entry, onSelect, now = projection.generatedAt }: EntityDetailsProps) {
+export function EntityDetails({ projection, entry, onSelect, now = projection.generatedAt, onOpenWorkPackage }: EntityDetailsProps) {
   const { entity, ancestors } = entry;
   const children = childrenOf(entity, projection);
   const branch = projection.source.branch;
@@ -122,6 +125,13 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         <p className="pf-details__notice pf-details__notice--untested">
           No tests are linked to this acceptance criterion.
         </p>
+      ) : null}
+
+      {entity.kind === "acceptance_criterion" ? (
+        <section className="pf-details__section" aria-label="Planning">
+          <h3 className="pf-details__section-title">Planning</h3>
+          <Planning projection={projection} criterionId={entity.id} onOpenWorkPackage={onOpenWorkPackage} />
+        </section>
       ) : null}
 
       {children.length > 0 ? (
@@ -271,6 +281,31 @@ function EntityBody({ entity }: { entity: EntityView }) {
     case "test":
       return null;
   }
+}
+
+/** The deliverables that hold an acceptance criterion, each with its work package, or that none does. */
+function Planning({ projection, criterionId, onOpenWorkPackage }: { projection: ProjectionViewModel; criterionId: string; onOpenWorkPackage?: (id: string) => void }) {
+  const holders = deliverablesHolding(projection, criterionId);
+  if (holders.length === 0) {
+    return <p className="pf-planning__none">Not in any deliverable.</p>;
+  }
+  const open = (id: string, label: string) =>
+    onOpenWorkPackage ? (
+      <button type="button" className="pf-link" onClick={() => onOpenWorkPackage(id)}>
+        {label}
+      </button>
+    ) : (
+      <span>{label}</span>
+    );
+  return (
+    <ul className="pf-planning">
+      {holders.map(({ deliverable, workPackage }) => (
+        <li key={deliverable.id} className="pf-planning__holder" data-deliverable-id={deliverable.id}>
+          In deliverable {open(workPackage.id, deliverable.id)} {deliverable.name}, of work package {open(workPackage.id, workPackage.id)} {workPackage.name}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function Fact({ label, children }: { label: string; children: ReactNode }) {

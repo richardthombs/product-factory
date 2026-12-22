@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-408
+description: Select in the product model view an acceptance criterion held by a deliverable; its details name the deliverable and its work package, and choosing either opens the work packages view with that work package selected.
+id: TEST-432
+last_event_id: EVT-20261222-0291
+revision: 1

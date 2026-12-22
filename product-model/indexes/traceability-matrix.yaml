@@ -2288,10 +2288,12 @@ capabilities:
             requirement_id: REQ-139
           - acceptance_criteria:
               - acceptance_criterion_id: AC-408
-                tests: []
+                tests:
+                  - TEST-432
                 text: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected.
               - acceptance_criterion_id: AC-409
-                tests: []
+                tests:
+                  - TEST-433
                 text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
             description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
             requirement_id: REQ-140
@@ -2474,7 +2476,7 @@ capabilities:
         status_reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
 product_id: PROD-001
 projected_from:
-  event_count: 1629
-  last_event_id: EVT-20261222-0290
-  last_occurred_at: 2026-12-22T19:35:33.975Z
-  test_count: 431
+  event_count: 1631
+  last_event_id: EVT-20261222-0292
+  last_occurred_at: 2026-12-22T19:49:18.081Z
+  test_count: 433

@@ -1093,3 +1093,13 @@ code {
 .pf-criterion__out-of-date p:first-child {
   margin-top: 0;
 }
+/* The deliverables that hold an acceptance criterion. */
+.pf-planning {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.pf-planning__none {
+  margin: 0.5rem 0 0;
+  color: var(--pf-muted);
+}

@@ -376,3 +376,49 @@ describe("out-of-date work", () => {
     expect(deprecated.querySelector(".pf-criterion__out-of-date-how")!.textContent).toBe("Bring it up to date with update-deliverable-criterion.");
   });
 });
+
+describe("planning shown on acceptance criteria", () => {
+  function plannedProjection(): ProjectionViewModel {
+    const holder: DeliverableView = {
+      ...deliverable("DEL-002", "WP-003"),
+      deliverableKind: "criteria",
+      name: "Export criteria",
+      doneWhen: null,
+      criteria: [
+        {
+          acceptanceCriterionId: "AC-001",
+          change: "add",
+          outOfDate: false,
+          starting: { source: "unknown", baseBranch: null, commit: null, criterion: null },
+          target: { revision: 2, text: "Given requirements, when exported, then Markdown is returned.", deprecatedReason: null },
+        },
+      ],
+    };
+    return withWorkPackages([workPackage("WP-001", "Other", { deliverables: ["DEL-001"] }), workPackage("WP-003", "Exporting", { deliverables: [holder] })]);
+  }
+
+  function planning(): HTMLElement {
+    return within(screen.getByRole("region", { name: "Entity details" })).getByRole("region", { name: "Planning" });
+  }
+
+  it("names the deliverable and work package holding a criterion, and opens the work package from either [TEST-432]", () => {
+    for (const choose of ["DEL-002", "WP-003"]) {
+      render(<ProductModelView projection={plannedProjection()} defaultSelectedId="AC-001" />);
+
+      const holder = planning().querySelector("[data-deliverable-id='DEL-002']")!;
+      expect(holder.textContent).toBe("In deliverable DEL-002 Export criteria, of work package WP-003 Exporting");
+
+      fireEvent.click(within(holder as HTMLElement).getByRole("button", { name: choose }));
+
+      expect(screen.getByRole("button", { name: /^Work packages/ }).getAttribute("aria-pressed")).toBe("true");
+      expect(screen.getByRole("region", { name: "Work package details" }).querySelector(".pf-details__title")!.textContent).toBe("WP-003 — Exporting");
+      cleanup();
+    }
+  });
+
+  it("says when a criterion is not in any deliverable [TEST-433]", () => {
+    render(<ProductModelView projection={plannedProjection()} defaultSelectedId="AC-002" />);
+
+    expect(planning().textContent).toBe("PlanningNot in any deliverable.");
+  });
+});

@@ -97,7 +97,16 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
               />
             </nav>
             <section className="pf-review__details" aria-label="Entity details">
-              <EntityDetails projection={projection} entry={entry} onSelect={select} now={now} />
+              <EntityDetails
+                projection={projection}
+                entry={entry}
+                onSelect={select}
+                now={now}
+                onOpenWorkPackage={(id) => {
+                  setSelectedWorkPackageId(id);
+                  setView("work_packages");
+                }}
+              />
             </section>
           </div>
         </>
