@@ -129,8 +129,8 @@ describe("deliverable statuses", () => {
     expect(task.evidence).toEqual({ commit: head });
     expect(ownerAction.evidence).toEqual({ commit: head });
     expect(await deliverableInModel(store, "WP-001", "DEL-003")).toMatchObject({ status: "done", evidence: { commit: head } });
-    // Criteria deliverables wait for the test check.
-    await expect(setDeliverableStatus({ deliverableId: "DEL-001", status: "done", ...folders(store) })).rejects.toThrow("cannot be set to done yet");
+    // A criteria deliverable needs its tests to pass first; AC-001 has none.
+    await expect(setDeliverableStatus({ deliverableId: "DEL-001", status: "done", ...folders(store) })).rejects.toThrow("- AC-001 has no test scenario");
   });
 });
 

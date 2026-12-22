@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import path from "node:path";
-import { DELIVERABLE_STATUSES, type DeliverableStatus, type DeliveryEvidence } from "../schemas/events.js";
+import { checkCriteriaTests, describeTestCheckProblems, repositoryOf } from "../delivery/testCheck.js";
+import { DELIVERABLE_STATUSES, type DeliverableStatus, type DeliveryEvidence, type EvidenceRun } from "../schemas/events.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
 import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
 import { requireDeliverable, type DeliverableResult } from "./deliverables.js";
@@ -28,14 +28,18 @@ export type SetDeliverableStatusOptions = WorkPackageWriterOptions & {
   reason?: string;
   /** The commit to record as evidence for done. Defaults to the current commit of the repository holding the events, or none when it is unknown. */
   commit?: string | null;
+  /** The test-events folder the done check reads. Defaults to the configured one. */
+  testEventsDir?: string;
+  /** The platforms the done check expects results from. Default to the configured ones. */
+  platforms?: string[];
 };
 
 export type SetDeliverableStatusResult = DeliverableResult & { status: DeliverableStatus; evidence?: DeliveryEvidence };
 
 /**
  * Sets a deliverable's status, in either direction. Done records the commit as
- * evidence. A criteria deliverable cannot be set to done until the test check
- * that proves its criteria are met is built.
+ * evidence; for a criteria deliverable it also needs the test results to show
+ * every scenario under its criteria passing, and records the runs used.
  */
 export async function setDeliverableStatus(options: SetDeliverableStatusOptions): Promise<SetDeliverableStatusResult> {
   const status = parseDeliverableStatus(options.status);
@@ -46,14 +50,27 @@ export async function setDeliverableStatus(options: SetDeliverableStatusOptions)
   if (deliverable.status === status) {
     throw new Error(`Nothing would change: ${deliverable.id} is already ${DELIVERABLE_STATUS_NAMES[status].label}.`);
   }
-  if (status === "done" && deliverable.kind === "criteria") {
-    throw new Error(`${deliverable.id} is a criteria deliverable, which cannot be set to done yet: the check that its criteria's tests all pass is not built.`);
-  }
 
   let evidence: DeliveryEvidence | undefined;
   if (status === "done") {
-    const commit = options.commit !== undefined ? options.commit : createGitFacts(path.resolve(eventsRoot, "..")).headCommit();
-    evidence = commit ? { commit } : {};
+    let runs: EvidenceRun[] = [];
+    if (deliverable.kind === "criteria") {
+      if (deliverable.criteria.length === 0) {
+        throw new Error(`${deliverable.id} cannot be done: it has no acceptance criteria. Add them with add-deliverable-criterion.`);
+      }
+      const check = await checkCriteriaTests(
+        deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId),
+        { state, events: validation.events, eventsRoot, testEventsDir: options.testEventsDir, platforms: options.platforms },
+      );
+      if (check.problems.length > 0) {
+        throw new Error(
+          `${deliverable.id} cannot be done until the test results show every test scenario under its criteria passing:\n${describeTestCheckProblems(check.problems).map((line) => `- ${line}`).join("\n")}`,
+        );
+      }
+      runs = check.runs;
+    }
+    const commit = options.commit !== undefined ? options.commit : createGitFacts(repositoryOf(eventsRoot)).headCommit();
+    evidence = { ...(commit ? { commit } : {}), ...(runs.length > 0 ? { runs } : {}) };
   }
   const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
     type: "DeliverableStatusChanged",

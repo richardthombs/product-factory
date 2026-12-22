@@ -531,7 +531,7 @@ npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterio
 
 `--base` records where the work starts from: the criterion at the merge-base with that branch. `change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. When a planned criterion's text or deprecation changes, it shows `out_of_date: true`; `update-deliverable-criterion --acceptance-criterion AC-350 --reason "..."` brings it up to date. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
 
-`set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit. A work package's status is worked out from its deliverables: not started, in progress, or done when all are. Criteria deliverables cannot be set to done until the test check of FEAT-049 is built.
+`set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit, so commit the work first. A criteria deliverable can be done only when the test results show every test scenario under its criteria passing, not stale, on every platform it counts on (the declared platforms when any are declared); the runs used are recorded as evidence. A work package's status is worked out from its deliverables: not started, in progress, or done when all are.
 
 ---
 

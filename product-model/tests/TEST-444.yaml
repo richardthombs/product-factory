@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-421
+description: With Linux and Windows declared as platforms, set to done a criteria deliverable whose scenarios passed only on Windows; the command refuses, naming Linux, and accepts once they have passed on Linux too.
+id: TEST-444
+last_event_id: EVT-20261222-0307
+revision: 1

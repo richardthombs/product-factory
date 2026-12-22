@@ -2390,19 +2390,24 @@ capabilities:
             requirement_id: REQ-141
           - acceptance_criteria:
               - acceptance_criterion_id: AC-418
-                tests: []
+                tests:
+                  - TEST-441
                 text: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion.
               - acceptance_criterion_id: AC-419
-                tests: []
+                tests:
+                  - TEST-442
                 text: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result.
               - acceptance_criterion_id: AC-420
-                tests: []
+                tests:
+                  - TEST-443
                 text: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done.
               - acceptance_criterion_id: AC-421
-                tests: []
+                tests:
+                  - TEST-444
                 text: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.
               - acceptance_criterion_id: AC-422
-                tests: []
+                tests:
+                  - TEST-445
                 text: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes.
               - acceptance_criterion_id: AC-423
                 tests:
@@ -2483,7 +2488,7 @@ capabilities:
         status_reason: Building WP-006 Deliverable statuses.
 product_id: PROD-001
 projected_from:
-  event_count: 1642
-  last_event_id: EVT-20261222-0303
-  last_occurred_at: 2026-12-22T20:25:28.420Z
-  test_count: 440
+  event_count: 1647
+  last_event_id: EVT-20261222-0308
+  last_occurred_at: 2026-12-22T20:30:04.764Z
+  test_count: 445

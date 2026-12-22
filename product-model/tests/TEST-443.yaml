@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-420
+description: Set to done a criteria deliverable whose every scenario passed in a local run, with no CI results; it is done.
+id: TEST-443
+last_event_id: EVT-20261222-0306
+revision: 1

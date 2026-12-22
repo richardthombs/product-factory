@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-418
-last_event_id: EVT-20261222-0202
+last_event_id: EVT-20261222-0304
 requirement_id: REQ-142
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-441
 text: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion.
