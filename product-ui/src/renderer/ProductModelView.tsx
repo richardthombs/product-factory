@@ -5,6 +5,10 @@ import { EntityDetails } from "./EntityDetails.js";
 import { ModelTree } from "./ModelTree.js";
 import { indexProjection } from "./projectionIndex.js";
 import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
+import { WorkPackagesView } from "./WorkPackagesView.js";
+
+/** The two views of the review page. */
+export type ReviewView = "product_model" | "work_packages";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -27,6 +31,8 @@ export type ProductModelViewProps = {
 export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt, headerActions }: ProductModelViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
+  const [view, setView] = useState<ReviewView>("product_model");
+  const [selectedWorkPackageId, setSelectedWorkPackageId] = useState<string | undefined>();
 
   const requestedId = selectedId ?? internalSelectedId;
   const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
@@ -63,22 +69,40 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
         <p className="pf-review__source">
           Last event <code>{source.lastEventId}</code> at {source.lastOccurredAt}
         </p>
+        <div className="pf-review__views" role="group" aria-label="Views">
+          <ViewButton view="product_model" current={view} onChoose={setView} label="Product model" />
+          <ViewButton view="work_packages" current={view} onChoose={setView} label={`Work packages (${projection.workPackages?.length ?? 0})`} />
+        </div>
       </header>
-      <TestResultsNotice projection={projection} now={now} />
-      <div className="pf-review__body">
-        <nav className="pf-review__tree" aria-label="Product model">
-          <ModelTree
-            projection={projection}
-            selectedId={entry.entity.id}
-            onSelect={select}
-            revealIds={entry.ancestors.map((ancestor) => ancestor.id)}
-          />
-        </nav>
-        <section className="pf-review__details" aria-label="Entity details">
-          <EntityDetails projection={projection} entry={entry} onSelect={select} now={now} />
-        </section>
-      </div>
+      {view === "work_packages" ? (
+        <WorkPackagesView projection={projection} selectedId={selectedWorkPackageId} onSelect={setSelectedWorkPackageId} />
+      ) : (
+        <>
+          <TestResultsNotice projection={projection} now={now} />
+          <div className="pf-review__body">
+            <nav className="pf-review__tree" aria-label="Product model">
+              <ModelTree
+                projection={projection}
+                selectedId={entry.entity.id}
+                onSelect={select}
+                revealIds={entry.ancestors.map((ancestor) => ancestor.id)}
+              />
+            </nav>
+            <section className="pf-review__details" aria-label="Entity details">
+              <EntityDetails projection={projection} entry={entry} onSelect={select} now={now} />
+            </section>
+          </div>
+        </>
+      )}
     </div>
+  );
+}
+
+function ViewButton({ view, current, onChoose, label }: { view: ReviewView; current: ReviewView; onChoose: (view: ReviewView) => void; label: string }) {
+  return (
+    <button type="button" className="pf-review__view" aria-pressed={view === current} onClick={() => onChoose(view)}>
+      {label}
+    </button>
   );
 }
 

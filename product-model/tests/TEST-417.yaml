@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-396
+description: Render the review page with three work packages given out of id order, one with a size and two deliverables, and switch to the work packages view; it lists them in id order, each with its id, name, size and number of deliverables.
+id: TEST-417
+last_event_id: EVT-20261222-0173
+revision: 1

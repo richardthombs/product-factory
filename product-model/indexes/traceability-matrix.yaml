@@ -2214,13 +2214,16 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-396
-                tests: []
+                tests:
+                  - TEST-417
                 text: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.
               - acceptance_criterion_id: AC-397
-                tests: []
+                tests:
+                  - TEST-418
                 text: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command.
               - acceptance_criterion_id: AC-398
-                tests: []
+                tests:
+                  - TEST-419
                 text: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded.
             description: The review UI shall have a work packages view, alongside the product model view, that lists every work package with its id, name, size and whether it is out of date.
             requirement_id: REQ-136
@@ -2269,8 +2272,8 @@ capabilities:
                 text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
             description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
             requirement_id: REQ-140
-        status: implementation_ready
-        status_reason: Planned as work packages WP-001 to WP-005.
+        status: in_delivery
+        status_reason: Building WP-001 Work packages view.
       - feature_id: FEAT-048
         feature_name: Review branch delta
         requirements:
@@ -2344,7 +2347,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1510
-  last_event_id: EVT-20261222-0171
-  last_occurred_at: 2026-12-22T14:34:59.025Z
-  test_count: 416
+  event_count: 1514
+  last_event_id: EVT-20261222-0175
+  last_occurred_at: 2026-12-22T14:35:32.643Z
+  test_count: 419

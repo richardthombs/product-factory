@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 48
 - Requirements: 140
 - Acceptance Criteria: 411
-- Tests: 416
-- Projected from events: 1510
-- Last event: EVT-20261222-0171 @ 2026-12-22T14:34:59.025Z
+- Tests: 419
+- Projected from events: 1514
+- Last event: EVT-20261222-0175 @ 2026-12-22T14:35:32.643Z
 
 # Capabilities
 
@@ -1202,19 +1202,19 @@ Requirements:
     - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables. `TEST-413`.
     - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities. `TEST-414`.
 
-### FEAT-047 — Review work packages (implementation_ready)
+### FEAT-047 — Review work packages (in_delivery)
 
 Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
-Status reason: Planned as work packages WP-001 to WP-005.
+Status reason: Building WP-001 Work packages view.
 
 
 Requirements:
 
 - **REQ-136**: The review UI shall have a work packages view, alongside the product model view, that lists every work package with its id, name, size and whether it is out of date.
   - Acceptance criteria:
-    - **AC-396**: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.
-    - **AC-397**: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command.
-    - **AC-398**: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded.
+    - **AC-396**: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables. `TEST-417`.
+    - **AC-397**: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command. `TEST-418`.
+    - **AC-398**: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded. `TEST-419`.
 
 - **REQ-137**: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
   - Acceptance criteria:

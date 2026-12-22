@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-397
+description: Render the review page with no work packages and switch to the work packages view; it says there are none and names create-work-package.
+id: TEST-418
+last_event_id: EVT-20261222-0174
+revision: 1

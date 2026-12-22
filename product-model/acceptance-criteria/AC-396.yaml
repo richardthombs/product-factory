@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-396
-last_event_id: EVT-20261222-0107
+last_event_id: EVT-20261222-0173
 requirement_id: REQ-136
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-417
 text: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.

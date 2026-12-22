@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-397
-last_event_id: EVT-20261222-0108
+last_event_id: EVT-20261222-0174
 requirement_id: REQ-136
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-418
 text: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command.

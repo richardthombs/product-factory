@@ -775,3 +775,64 @@ code {
   right: 0;
 }
 
+
+/* Switching between the product model and work packages views. */
+.pf-review__views {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.75rem 0 -1rem;
+}
+
+.pf-review__view {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pf-review__view:hover {
+  color: var(--pf-text);
+}
+
+.pf-review__view[aria-pressed="true"] {
+  border-color: var(--pf-border);
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-weight: 600;
+}
+
+/* The list of work packages. */
+.pf-work-packages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-work-packages__item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.pf-work-packages__facts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--pf-muted);
+  font-size: 0.8rem;
+}
+
+.pf-badge--size {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-work-packages__empty {
+  margin: 1.5rem;
+}
