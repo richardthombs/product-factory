@@ -379,7 +379,22 @@ npm run remove-work-package-context -- --work-package WP-002 --context WP-001
 
 Each writes one `WorkPackageDependencyAdded`, `WorkPackageContextAdded`, `WorkPackageDependencyRemoved` or `WorkPackageContextRemoved` event, recorded against the work package that depends or refers. They refuse a link from a work package to itself, a link it already has or does not have, and a dependency that would make a loop, naming the work packages in it. `validate-events` checks the same rules, however the events were written.
 
-`product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context` and brief. MCP offers each of these commands as a tool.
+A work package holds deliverables of three kinds: `criteria`, a group of acceptance criteria to implement; `task`, work with no specification behind it; and `owner-action`, something only a person can do. A task or an owner action says what done means; a criteria deliverable is done when its criteria are.
+
+```bash
+npm run create-deliverable -- --work-package WP-001 --kind criteria --name "REQ-123 Work packages" --description "Creating and changing work packages."
+npm run create-deliverable -- --work-package WP-001 --kind task --name "Docs" --description "Describe the commands." --done-when "The README describes them."
+npm run change-deliverable -- --deliverable DEL-002 --done-when "The README and AGENTS.md describe them."
+npm run move-deliverable -- --deliverable DEL-002 --work-package WP-002
+
+npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterion AC-350
+npm run move-deliverable-criterion -- --deliverable DEL-003 --acceptance-criterion AC-350
+npm run remove-deliverable-criterion -- --deliverable DEL-003 --acceptance-criterion AC-350
+```
+
+`add-deliverable-criterion` records the criterion's current revision and text, and why it was deprecated if it was, as its **target**, and where the work starts from as its **starting point**, which is `unknown` for now. A criterion can be in only one deliverable at a time; moving it keeps what was recorded. Deliverable events change only the deliverable's revision: never the work package's, and never the criterion's.
+
+`product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context`, brief and deliverables. Each criterion in a deliverable shows `change`: `remove` when its target is deprecated, otherwise `unknown`. MCP offers each of these commands as a tool.
 
 ## Setting up another repository, and checking before a push
 

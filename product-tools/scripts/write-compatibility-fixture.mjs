@@ -71,6 +71,15 @@ export const FIXTURE_COMMANDS = [
   ["add-work-package-context", "--work-package", "WP-002", "--context", "WP-001"],
   ["remove-work-package-dependency", "--work-package", "WP-002", "--depends-on", "WP-001"],
   ["remove-work-package-context", "--work-package", "WP-002", "--context", "WP-001"],
+  ["create-deliverable", "--work-package", "WP-001", "--kind", "criteria", "--name", "Plan criteria", "--description", "The criteria for plans."],
+  ["create-deliverable", "--work-package", "WP-001", "--kind", "task", "--name", "Docs", "--description", "Update the docs.", "--done-when", "The README describes plans."],
+  ["change-deliverable", "--deliverable", "DEL-002", "--description", "Update the user docs."],
+  ["move-deliverable", "--deliverable", "DEL-002", "--work-package", "WP-002"],
+  ["create-deliverable", "--work-package", "WP-002", "--kind", "criteria", "--name", "Naming criteria", "--description", "The criteria for naming."],
+  ["add-deliverable-criterion", "--deliverable", "DEL-001", "--acceptance-criterion", "AC-001"],
+  ["add-deliverable-criterion", "--deliverable", "DEL-001", "--acceptance-criterion", "AC-004"],
+  ["move-deliverable-criterion", "--deliverable", "DEL-003", "--acceptance-criterion", "AC-001"],
+  ["remove-deliverable-criterion", "--deliverable", "DEL-001", "--acceptance-criterion", "AC-004"],
 ];
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

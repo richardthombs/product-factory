@@ -236,6 +236,12 @@ function buildChangedEntities(
       case "WorkPackageDependencyRemoved":
       case "WorkPackageContextAdded":
       case "WorkPackageContextRemoved":
+      case "DeliverableAdded":
+      case "DeliverableChanged":
+      case "DeliverableMovedToWorkPackage":
+      case "DeliverableCriterionAdded":
+      case "DeliverableCriterionRemoved":
+      case "DeliverableCriterionMoved":
         // Work packages plan the delivery of product changes; they change no product entity.
         break;
       default:
@@ -847,6 +853,12 @@ function inferChangeCategories(
       case "WorkPackageDependencyRemoved":
       case "WorkPackageContextAdded":
       case "WorkPackageContextRemoved":
+      case "DeliverableAdded":
+      case "DeliverableChanged":
+      case "DeliverableMovedToWorkPackage":
+      case "DeliverableCriterionAdded":
+      case "DeliverableCriterionRemoved":
+      case "DeliverableCriterionMoved":
         break;
       case "ProductCreated":
         categories.add("extend");
@@ -987,6 +999,12 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
     case "WorkPackageDependencyRemoved":
     case "WorkPackageContextAdded":
     case "WorkPackageContextRemoved":
+    case "DeliverableAdded":
+    case "DeliverableChanged":
+    case "DeliverableMovedToWorkPackage":
+    case "DeliverableCriterionAdded":
+    case "DeliverableCriterionRemoved":
+    case "DeliverableCriterionMoved":
       return emptyEntityRefs();
     default:
       return assertNever(event);

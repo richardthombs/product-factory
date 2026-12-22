@@ -28,6 +28,14 @@ import { command as addWorkPackageDependency } from "./add-work-package-dependen
 import { command as removeWorkPackageDependency } from "./remove-work-package-dependency.js";
 import { command as addWorkPackageContext } from "./add-work-package-context.js";
 import { command as removeWorkPackageContext } from "./remove-work-package-context.js";
+import {
+  addDeliverableCriterionCommand,
+  changeDeliverableCommand,
+  createDeliverableCommand,
+  moveDeliverableCommand,
+  moveDeliverableCriterionCommand,
+  removeDeliverableCriterionCommand,
+} from "./deliverableCommands.js";
 
 /** A command that changes the product model: it can make its change without printing. */
 export type ChangeCommandSpec = CommandSpec & { execute: NonNullable<CommandSpec["execute"]> };
@@ -65,6 +73,12 @@ export const CHANGE_COMMANDS: readonly ChangeCommandSpec[] = [
   removeWorkPackageDependency,
   addWorkPackageContext,
   removeWorkPackageContext,
+  createDeliverableCommand,
+  changeDeliverableCommand,
+  moveDeliverableCommand,
+  addDeliverableCriterionCommand,
+  removeDeliverableCriterionCommand,
+  moveDeliverableCriterionCommand,
 ].map((spec) => {
   if (!spec.execute) {
     throw new Error(`${spec.name} cannot make its change without printing`);

@@ -339,6 +339,20 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return [`Refers to ${event.payload.context_work_package_id} for context`, null];
     case "WorkPackageContextRemoved":
       return [`No longer refers to ${event.payload.context_work_package_id} for context`, null];
+    case "DeliverableAdded":
+      return ["Deliverable added", event.payload.name];
+    case "DeliverableChanged":
+      return ["Deliverable changed", event.payload.name ?? null];
+    case "DeliverableMovedToWorkPackage":
+      return [`Moved to ${event.payload.work_package_id}`, null];
+    case "DeliverableCriterionAdded":
+      return [`Acceptance criterion ${event.payload.acceptance_criterion_id} added`, event.payload.target.text];
+    case "DeliverableCriterionRemoved":
+      return [`Acceptance criterion ${event.payload.acceptance_criterion_id} removed`, null];
+    case "DeliverableCriterionMoved":
+      return entityId === event.payload.to_deliverable_id
+        ? [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved in`, null]
+        : [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved out`, null];
   }
 }
 

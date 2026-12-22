@@ -10,6 +10,7 @@ import { toGeneratedYaml } from "../util/yaml.js";
 import { replayEvents, requireEntityRevision } from "./replay.js";
 import { renderProjectDocument } from "./projectDocument.js";
 import type {
+  DeliverableCriterionState,
   ProductModelState,
   ProjectionSummary,
 } from "./types.js";
@@ -302,6 +303,7 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
         depends_on: workPackage.dependsOn,
         context: workPackage.context,
         brief: workPackage.brief,
+        deliverables: workPackage.deliverableIds.map((deliverableId) => deliverableDocument(state, deliverableId)),
       };
 
       await writeGeneratedYaml(
@@ -310,6 +312,43 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
       );
     }),
   );
+}
+
+/** One deliverable as its work package's file shows it, with its criteria and what each is to become. */
+function deliverableDocument(state: ProductModelState, deliverableId: string) {
+  const deliverable = state.deliverables.get(deliverableId);
+  if (!deliverable) {
+    throw new Error(`Missing deliverable '${deliverableId}' while writing work packages`);
+  }
+  const revision = requireEntityRevision(state, "deliverable", deliverable.id);
+  return {
+    id: deliverable.id,
+    kind: deliverable.kind,
+    name: deliverable.name,
+    description: deliverable.description,
+    ...(deliverable.doneWhen !== undefined ? { done_when: deliverable.doneWhen } : {}),
+    revision: revision.revision,
+    last_event_id: revision.lastEventId,
+    ...(deliverable.kind === "criteria"
+      ? {
+        criteria: deliverable.criteria.map((criterion) => ({
+          acceptance_criterion_id: criterion.acceptanceCriterionId,
+          change: criterionChange(criterion),
+          starting: criterion.starting,
+          target: {
+            revision: criterion.target.revision,
+            text: criterion.target.text,
+            ...(criterion.target.deprecatedReason !== undefined ? { deprecated_reason: criterion.target.deprecatedReason } : {}),
+          },
+        })),
+      }
+      : {}),
+  };
+}
+
+/** What is to happen to a criterion's behaviour: removed when its target is deprecated; otherwise unknown until starting points are known. */
+function criterionChange(criterion: DeliverableCriterionState): "remove" | "unknown" {
+  return criterion.target.deprecatedReason !== undefined ? "remove" : "unknown";
 }
 
 function buildFeatureTraceability(state: ProductModelState, featureId: string) {

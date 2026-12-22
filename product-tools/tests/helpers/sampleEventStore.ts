@@ -22,6 +22,14 @@ import { moveTest } from "../../src/commands/moveTest.js";
 import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
 import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
 import { addWorkPackageLink, changeWorkPackage, createWorkPackage, removeWorkPackageLink } from "../../src/commands/workPackages.js";
+import {
+  addDeliverableCriterion,
+  changeDeliverable,
+  createDeliverable,
+  moveDeliverable,
+  moveDeliverableCriterion,
+  removeDeliverableCriterion,
+} from "../../src/commands/deliverables.js";
 import { projectModel } from "../../src/projection/projectModel.js";
 import { createFeatureWithRequirement, createRequirementWithCriteria } from "./specify.js";
 
@@ -78,6 +86,10 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  * - EVT-0035/0036 WorkPackageAdded WP-001, WP-002; EVT-0037 WorkPackageChanged WP-002 (size)
  * - EVT-0038 WorkPackageDependencyAdded and EVT-0039 WorkPackageContextAdded, WP-002 on WP-001;
  *   EVT-0040 WorkPackageDependencyRemoved and EVT-0041 WorkPackageContextRemoved, the same links
+ * - EVT-0042 DeliverableAdded DEL-001 (criteria) and EVT-0043 DEL-002 (task) in WP-001; EVT-0044 DeliverableChanged DEL-002;
+ *   EVT-0045 DeliverableMovedToWorkPackage DEL-002 to WP-002; EVT-0046 DeliverableAdded DEL-003 (criteria) in WP-002
+ * - EVT-0047/0048 DeliverableCriterionAdded AC-001 and AC-005 (deprecated) to DEL-001;
+ *   EVT-0049 DeliverableCriterionMoved AC-001 to DEL-003; EVT-0050 DeliverableCriterionRemoved AC-005 from DEL-001
  *
  * The product model is projected into modelRoot.
  */
@@ -165,6 +177,15 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await addWorkPackageLink("context", { ...link, occurredAt: at(30) });
   await removeWorkPackageLink("dependency", { ...link, occurredAt: at(31) });
   await removeWorkPackageLink("context", { ...link, occurredAt: at(32) });
+  await createDeliverable({ workPackageId: "WP-001", kind: "criteria", name: "Plan criteria", description: "The criteria for plans.", occurredAt: at(33), ...common });
+  await createDeliverable({ workPackageId: "WP-001", kind: "task", name: "Docs", description: "Update the docs.", doneWhen: "The README describes plans.", occurredAt: at(34), ...common });
+  await changeDeliverable({ deliverableId: "DEL-002", description: "Update the user docs.", occurredAt: at(35), ...common });
+  await moveDeliverable({ deliverableId: "DEL-002", workPackageId: "WP-002", occurredAt: at(36), ...common });
+  await createDeliverable({ workPackageId: "WP-002", kind: "criteria", name: "Release criteria", description: "The criteria for releases.", occurredAt: at(37), ...common });
+  await addDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-001", occurredAt: at(38), ...common });
+  await addDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-005", occurredAt: at(39), ...common });
+  await moveDeliverableCriterion({ deliverableId: "DEL-003", acceptanceCriterionId: "AC-001", occurredAt: at(40), ...common });
+  await removeDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-005", occurredAt: at(41), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -172,12 +193,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 41,
+  eventCount: 50,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 3,
-  lastEventId: "EVT-20260601-0041",
-  lastOccurredAt: at(32),
+  lastEventId: "EVT-20260601-0050",
+  lastOccurredAt: at(41),
 } as const;

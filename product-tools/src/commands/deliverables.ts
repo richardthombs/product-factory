@@ -1,0 +1,221 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { deprecationOf } from "../domain/deprecation.js";
+import type { DeliverableState, ProductModelState } from "../projection/types.js";
+import { requireEntityRevision } from "../projection/replay.js";
+import { nextEntityId } from "../util/ids.js";
+import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
+import { DELIVERABLE_KINDS, type DeliverableKind } from "../schemas/events.js";
+import { currentState, nonEmpty, requireWorkPackage, writeEvent, type WorkPackageWriterOptions } from "./workPackages.js";
+
+/** How each kind of deliverable is named to people, and on the command line. */
+const KIND_LABELS: Record<DeliverableKind, { label: string; option: string }> = {
+  criteria: { label: "criteria deliverable", option: "criteria" },
+  task: { label: "task", option: "task" },
+  owner_action: { label: "owner action", option: "owner-action" },
+};
+
+/** A kind as given on the command line: criteria, task or owner-action. */
+export function parseDeliverableKind(kind: string): DeliverableKind {
+  const normalised = kind.trim().replaceAll("-", "_");
+  if (!(DELIVERABLE_KINDS as readonly string[]).includes(normalised)) {
+    throw new Error(`Kind '${kind}' is not allowed. Use one of: ${DELIVERABLE_KINDS.map((value) => KIND_LABELS[value].option).join(", ")}.`);
+  }
+  return normalised as DeliverableKind;
+}
+
+function requireDeliverable(state: ProductModelState, id: string): DeliverableState {
+  const deliverable = state.deliverables.get(id);
+  if (!deliverable) {
+    throw new Error(`Deliverable '${id}' does not exist`);
+  }
+  return deliverable;
+}
+
+/** The deliverable an acceptance criterion is in, if any. Until deliverables can be finished, every one is unfinished. */
+function deliverableContaining(state: ProductModelState, acceptanceCriterionId: string): DeliverableState | undefined {
+  return [...state.deliverables.values()].find((deliverable) => deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
+}
+
+/** "a task" or "an owner action". */
+function withArticle(kind: DeliverableKind): string {
+  const label = KIND_LABELS[kind].label;
+  return /^[aeiou]/.test(label) ? `an ${label}` : `a ${label}`;
+}
+
+export type CreateDeliverableOptions = WorkPackageWriterOptions & {
+  workPackageId: string;
+  kind: string;
+  name: string;
+  description: string;
+  doneWhen?: string;
+};
+
+export type DeliverableResult = { deliverableId: string; workPackageId: string; eventId: string; file: string };
+
+/** Adds a deliverable to a work package: a criteria deliverable, a task or an owner action. */
+export async function createDeliverable(options: CreateDeliverableOptions): Promise<DeliverableResult> {
+  const kind = parseDeliverableKind(options.kind);
+  const name = nonEmpty(options.name, "name")!;
+  const description = nonEmpty(options.description, "description")!;
+  const doneWhen = nonEmpty(options.doneWhen, "statement of what done means");
+  if (kind === "criteria" && doneWhen !== undefined) {
+    throw new Error("A criteria deliverable is done when its criteria are, so it takes no --done-when.");
+  }
+  if (kind !== "criteria" && doneWhen === undefined) {
+    throw new Error(`${capitalise(withArticle(kind))} must say what done means: give --done-when.`);
+  }
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "create deliverable");
+  const workPackage = requireWorkPackage(state, options.workPackageId);
+
+  const deliverableId = nextEntityId(
+    "DEL",
+    validation.events.flatMap(({ event }) => (event.type === "DeliverableAdded" ? [event.payload.deliverable_id] : [])),
+  );
+  const written = await writeEvent(options, validation.events, state, [], {
+    type: "DeliverableAdded",
+    payload: { deliverable_id: deliverableId, work_package_id: workPackage.id, kind, name, description, ...(doneWhen !== undefined ? { done_when: doneWhen } : {}) },
+  });
+  return { deliverableId, workPackageId: workPackage.id, ...written };
+}
+
+export type ChangeDeliverableOptions = WorkPackageWriterOptions & {
+  deliverableId: string;
+  name?: string;
+  description?: string;
+  doneWhen?: string;
+};
+
+/** Changes a deliverable's name, description or statement of what done means, recording only the values that differ. */
+export async function changeDeliverable(options: ChangeDeliverableOptions): Promise<DeliverableResult> {
+  const name = nonEmpty(options.name, "name");
+  const description = nonEmpty(options.description, "description");
+  const doneWhen = nonEmpty(options.doneWhen, "statement of what done means");
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "change deliverable");
+  const deliverable = requireDeliverable(state, options.deliverableId);
+  if (deliverable.kind === "criteria" && doneWhen !== undefined) {
+    throw new Error(`${deliverable.id} is a criteria deliverable, which is done when its criteria are, so it takes no --done-when.`);
+  }
+  if (name === undefined && description === undefined && doneWhen === undefined) {
+    throw new Error(`Nothing would change: give ${deliverable.id} a new name with --name, a new description with --description${deliverable.kind === "criteria" ? "" : ", a new --done-when"}, or more than one of them.`);
+  }
+  const changed = {
+    ...(name !== undefined && name !== deliverable.name ? { name } : {}),
+    ...(description !== undefined && description !== deliverable.description ? { description } : {}),
+    ...(doneWhen !== undefined && doneWhen !== deliverable.doneWhen ? { done_when: doneWhen } : {}),
+  };
+  if (Object.keys(changed).length === 0) {
+    throw new Error(`Nothing would change: ${deliverable.id} already has the values given.`);
+  }
+  const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
+    type: "DeliverableChanged",
+    payload: { deliverable_id: deliverable.id, ...changed },
+  });
+  return { deliverableId: deliverable.id, workPackageId: deliverable.workPackageId, ...written };
+}
+
+export type MoveDeliverableOptions = WorkPackageWriterOptions & {
+  deliverableId: string;
+  workPackageId: string;
+};
+
+/** Moves a deliverable, with everything in it, to another work package. */
+export async function moveDeliverable(options: MoveDeliverableOptions): Promise<DeliverableResult> {
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "move deliverable");
+  const deliverable = requireDeliverable(state, options.deliverableId);
+  const target = requireWorkPackage(state, options.workPackageId);
+  if (deliverable.workPackageId === target.id) {
+    throw new Error(`Nothing would change: ${deliverable.id} is already in ${target.id}`);
+  }
+  const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
+    type: "DeliverableMovedToWorkPackage",
+    payload: { deliverable_id: deliverable.id, work_package_id: target.id },
+  });
+  return { deliverableId: deliverable.id, workPackageId: target.id, ...written };
+}
+
+export type DeliverableCriterionOptions = WorkPackageWriterOptions & {
+  deliverableId: string;
+  acceptanceCriterionId: string;
+};
+
+export type DeliverableCriterionResult = { deliverableId: string; acceptanceCriterionId: string; eventId: string; file: string };
+
+/** Refuses a deliverable that cannot hold acceptance criteria. */
+function requireCriteriaDeliverable(deliverable: DeliverableState, action: string): void {
+  if (deliverable.kind !== "criteria") {
+    throw new Error(`${deliverable.id} is ${withArticle(deliverable.kind)}, not a criteria deliverable, so ${action}.`);
+  }
+}
+
+/**
+ * Adds an acceptance criterion to a criteria deliverable, recording its current
+ * revision and text as the target. Without a base branch, where the work starts
+ * from is unknown.
+ */
+export async function addDeliverableCriterion(options: DeliverableCriterionOptions): Promise<DeliverableCriterionResult> {
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "add deliverable criterion");
+  const deliverable = requireDeliverable(state, options.deliverableId);
+  requireCriteriaDeliverable(deliverable, "acceptance criteria cannot be added to it");
+  const criterion = state.acceptanceCriteria.get(options.acceptanceCriterionId);
+  if (!criterion) {
+    throw new Error(`Acceptance criterion '${options.acceptanceCriterionId}' does not exist`);
+  }
+  const existing = deliverableContaining(state, criterion.id);
+  if (existing?.id === deliverable.id) {
+    throw new Error(`Nothing would change: ${criterion.id} is already in ${deliverable.id}`);
+  }
+  if (existing) {
+    throw new Error(`Acceptance criterion ${criterion.id} is already in deliverable ${existing.id}, in ${existing.workPackageId}. Move it with move-deliverable-criterion, or remove it from there first.`);
+  }
+
+  const deprecation = deprecationOf(state, "acceptance_criterion", criterion.id);
+  const target = {
+    revision: requireEntityRevision(state, "acceptance_criterion", criterion.id).revision,
+    text: criterion.text,
+    ...(deprecation ? { deprecated_reason: deprecation.reason } : {}),
+  };
+  const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
+    type: "DeliverableCriterionAdded",
+    payload: { deliverable_id: deliverable.id, acceptance_criterion_id: criterion.id, starting: { source: "unknown" }, target },
+  });
+  return { deliverableId: deliverable.id, acceptanceCriterionId: criterion.id, ...written };
+}
+
+/** Removes an acceptance criterion from a deliverable, so it can be planned elsewhere. */
+export async function removeDeliverableCriterion(options: DeliverableCriterionOptions): Promise<DeliverableCriterionResult> {
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "remove deliverable criterion");
+  const deliverable = requireDeliverable(state, options.deliverableId);
+  if (!deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === options.acceptanceCriterionId)) {
+    throw new Error(`Nothing would change: ${deliverable.id} does not contain ${options.acceptanceCriterionId}`);
+  }
+  const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
+    type: "DeliverableCriterionRemoved",
+    payload: { deliverable_id: deliverable.id, acceptance_criterion_id: options.acceptanceCriterionId },
+  });
+  return { deliverableId: deliverable.id, acceptanceCriterionId: options.acceptanceCriterionId, ...written };
+}
+
+export type MoveDeliverableCriterionResult = DeliverableCriterionResult & { fromDeliverableId: string };
+
+/** Moves an acceptance criterion to another criteria deliverable, keeping what was recorded when it was added. */
+export async function moveDeliverableCriterion(options: DeliverableCriterionOptions): Promise<MoveDeliverableCriterionResult> {
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "move deliverable criterion");
+  const target = requireDeliverable(state, options.deliverableId);
+  requireCriteriaDeliverable(target, "acceptance criteria cannot be moved to it");
+  const from = deliverableContaining(state, options.acceptanceCriterionId);
+  if (!from) {
+    throw new Error(`Acceptance criterion ${options.acceptanceCriterionId} is not in a deliverable; add it with add-deliverable-criterion.`);
+  }
+  if (from.id === target.id) {
+    throw new Error(`Nothing would change: ${options.acceptanceCriterionId} is already in ${target.id}`);
+  }
+  const written = await writeEvent(options, validation.events, state, [["deliverable", from.id], ["deliverable", target.id]], {
+    type: "DeliverableCriterionMoved",
+    payload: { acceptance_criterion_id: options.acceptanceCriterionId, from_deliverable_id: from.id, to_deliverable_id: target.id },
+  });
+  return { deliverableId: target.id, fromDeliverableId: from.id, acceptanceCriterionId: options.acceptanceCriterionId, ...written };
+}
+
+function capitalise(text: string): string {
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+}

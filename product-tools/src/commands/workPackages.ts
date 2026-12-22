@@ -6,7 +6,7 @@ import { nextEntityId, nextEventId } from "../util/ids.js";
 import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { LoadedEvent } from "../validation/types.js";
-import { EVENT_FORMAT_VERSION, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
+import { EVENT_FORMAT_VERSION, type EntityType, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
 import { dependencyLoop, describeLoop, isWorkPackageSize, sizeNotAllowedMessage } from "../domain/workPackages.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { appendEvent, eventSource } from "./nameAndDescription.js";
@@ -24,7 +24,7 @@ export type WorkPackageWriterOptions = {
 
 const DEFAULT_ACTOR_ID = "work_package_planner";
 
-async function currentState(eventsRoot: string, action: string) {
+export async function currentState(eventsRoot: string, action: string) {
   const validation = await validateEvents(eventsRoot);
   if (validation.errors.length > 0) {
     const details = validation.errors.map((error) => `- ${error.path}: ${error.message}`).join("\n");
@@ -33,7 +33,7 @@ async function currentState(eventsRoot: string, action: string) {
   return { validation, state: replayEvents(validation.events) };
 }
 
-function requireWorkPackage(state: ProductModelState, id: string): WorkPackageState {
+export function requireWorkPackage(state: ProductModelState, id: string): WorkPackageState {
   const workPackage = state.workPackages.get(id);
   if (!workPackage) {
     throw new Error(`Work package '${id}' does not exist`);
@@ -54,7 +54,7 @@ function checkedSize(size: string | undefined): WorkPackageSize | undefined {
 }
 
 /** Text that must not be empty, with surrounding white space removed. */
-function nonEmpty(value: string | undefined, label: string): string | undefined {
+export function nonEmpty(value: string | undefined, label: string): string | undefined {
   if (value === undefined) {
     return undefined;
   }
@@ -66,11 +66,12 @@ function nonEmpty(value: string | undefined, label: string): string | undefined 
 }
 
 /** Builds the event's common fields, writes it, rebuilds the model and returns the file written. */
-async function writeEvent(
+export async function writeEvent(
   options: WorkPackageWriterOptions,
   events: LoadedEvent[],
   state: ProductModelState,
-  preconditionWorkPackageId: string | null,
+  /** The entities whose current revisions the event expects, such as the work package it changes. */
+  expected: Array<[EntityType, string]>,
   typeAndPayload: Pick<ProductEvent, "type" | "payload">,
 ): Promise<{ eventId: string; file: string }> {
   const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
@@ -78,7 +79,7 @@ async function writeEvent(
   const occurredAt = allocateOccurredAt(events, options.occurredAt);
   const source = eventSource(options.changeProposalId, options.conversationId);
   const metadata = buildConcurrencyMetadata(
-    preconditionWorkPackageId ? [currentEntityPrecondition(state, "work_package", preconditionWorkPackageId)] : [],
+    expected.map(([entityType, id]) => currentEntityPrecondition(state, entityType, id)),
   );
   const event = {
     format_version: EVENT_FORMAT_VERSION,
@@ -114,7 +115,7 @@ export async function createWorkPackage(options: CreateWorkPackageOptions): Prom
     "WP",
     validation.events.flatMap(({ event }) => (event.type === "WorkPackageAdded" ? [event.payload.work_package_id] : [])),
   );
-  const written = await writeEvent(options, validation.events, state, null, {
+  const written = await writeEvent(options, validation.events, state, [], {
     type: "WorkPackageAdded",
     payload: { work_package_id: workPackageId, name, brief, ...(size !== undefined ? { size } : {}) },
   });
@@ -151,7 +152,7 @@ export async function changeWorkPackage(options: ChangeWorkPackageOptions): Prom
     throw new Error(`Nothing would change: ${workPackage.id} already has the ${listInWords(given as string[])} given.`);
   }
 
-  const written = await writeEvent(options, validation.events, state, workPackage.id, {
+  const written = await writeEvent(options, validation.events, state, [["work_package", workPackage.id]], {
     type: "WorkPackageChanged",
     payload: { work_package_id: workPackage.id, ...changed },
   });
@@ -215,7 +216,7 @@ async function changeWorkPackageLink(kind: WorkPackageLinkKind, action: "add" | 
   const payload = kind === "dependency"
     ? { work_package_id: workPackage.id, depends_on_work_package_id: linked.id }
     : { work_package_id: workPackage.id, context_work_package_id: linked.id };
-  const written = await writeEvent(options, validation.events, state, workPackage.id, { type, payload } as Pick<ProductEvent, "type" | "payload">);
+  const written = await writeEvent(options, validation.events, state, [["work_package", workPackage.id]], { type, payload } as Pick<ProductEvent, "type" | "payload">);
   return { workPackageId: workPackage.id, linkedWorkPackageId: linked.id, ...written };
 }
 

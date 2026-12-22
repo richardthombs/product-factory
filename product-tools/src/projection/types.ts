@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { CapabilityStatus, FeatureStatus } from "../domain/status.js";
-import type { EntityType, WorkPackageSize } from "../schemas/events.js";
+import type { DeliverableKind, EntityType, WorkPackageSize } from "../schemas/events.js";
 
 export type ProductState = {
   id: string;
@@ -76,6 +76,7 @@ export type EntityRevisionMap = {
   acceptance_criterion: Map<string, EntityRevisionState>;
   test: Map<string, EntityRevisionState>;
   work_package: Map<string, EntityRevisionState>;
+  deliverable: Map<string, EntityRevisionState>;
 };
 
 /** A brief for one piece of delivery work. It sits outside the product model's tree. */
@@ -89,6 +90,35 @@ export type WorkPackageState = {
   dependsOn: string[];
   /** Work packages this one refers to for context, in id order. */
   context: string[];
+  /** Its deliverables, in id order. */
+  deliverableIds: string[];
+};
+
+/** An acceptance criterion as recorded at one revision. */
+export type CriterionSnapshot = {
+  revision: number;
+  text: string;
+  deprecatedReason?: string;
+};
+
+/** An acceptance criterion in a criteria deliverable: where the work starts from and what it must reach. */
+export type DeliverableCriterionState = {
+  acceptanceCriterionId: string;
+  starting: { source: "unknown" };
+  target: CriterionSnapshot;
+};
+
+/** One deliverable of a work package. */
+export type DeliverableState = {
+  id: string;
+  workPackageId: string;
+  kind: DeliverableKind;
+  name: string;
+  description: string;
+  /** What done means, for a task or an owner action. */
+  doneWhen?: string;
+  /** For a criteria deliverable, its criteria in id order; empty for other kinds. */
+  criteria: DeliverableCriterionState[];
 };
 
 export type ProductModelState = {
@@ -99,6 +129,7 @@ export type ProductModelState = {
   acceptanceCriteria: Map<string, AcceptanceCriterionState>;
   tests: Map<string, TestState>;
   workPackages: Map<string, WorkPackageState>;
+  deliverables: Map<string, DeliverableState>;
   entityRevisions: EntityRevisionMap;
 };
 

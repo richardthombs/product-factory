@@ -86,6 +86,7 @@ describe("work packages", () => {
       depends_on: [],
       context: [],
       brief: "Introduce work packages.\n\n- one\n- two",
+      deliverables: [],
     });
     expect((await readdir(path.join(store.modelRoot, "work-packages")))).toEqual(["WP-001-work-packages-and-links.yaml"]);
 

@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineCommand, EVENT_WRITER_OPTIONS, type CommandSpec, type OptionSpec, type ParsedArgs, requiredArg, singleArg } from "./args.js";
+import { commandFolders } from "./folders.js";
+import {
+  addDeliverableCriterion,
+  changeDeliverable,
+  createDeliverable,
+  moveDeliverable,
+  moveDeliverableCriterion,
+  removeDeliverableCriterion,
+} from "../commands/deliverables.js";
+
+/** The options every deliverable command passes on unchanged. */
+function writerOptions(args: ParsedArgs) {
+  return {
+    actorId: singleArg(args, "actor-id"),
+    actorType: singleArg(args, "actor-type") as "agent" | "human" | "system" | undefined,
+    changeProposalId: singleArg(args, "change-proposal-id"),
+    conversationId: singleArg(args, "conversation-id"),
+    occurredAt: singleArg(args, "occurred-at"),
+    ...commandFolders(singleArg(args, "events-root"), singleArg(args, "model-root")),
+  };
+}
+
+/** A deliverable command: what it does, its own options, how it runs, and the lines it prints. */
+function deliverableCommand<T extends { eventId: string; file: string }>(spec: {
+  name: string;
+  summary: string;
+  details?: string;
+  options: OptionSpec[];
+  execute: (args: ParsedArgs) => Promise<T>;
+  report: (result: T) => string[];
+}): CommandSpec {
+  return defineCommand({
+    name: spec.name,
+    summary: spec.summary,
+    ...(spec.details ? { details: spec.details } : {}),
+    options: [...spec.options, ...EVENT_WRITER_OPTIONS],
+    execute: spec.execute,
+    run: async (args) => {
+      const result = await spec.execute(args);
+      for (const line of [...spec.report(result), `- event: ${result.eventId}`, `- wrote: ${result.file}`]) {
+        console.log(line);
+      }
+    },
+  });
+}
+
+const DELIVERABLE: OptionSpec = { name: "deliverable", value: "ID", description: "The deliverable, such as DEL-001.", required: true };
+const CRITERION: OptionSpec = { name: "acceptance-criterion", value: "ID", description: "The acceptance criterion, such as AC-001.", required: true };
+
+export const createDeliverableCommand = deliverableCommand({
+  name: "create-deliverable",
+  summary: "Add a deliverable to a work package: a group of acceptance criteria, a task, or an owner action.",
+  details: "Add acceptance criteria to a criteria deliverable with add-deliverable-criterion. A task or an owner action says what done means with --done-when.",
+  options: [
+    { name: "work-package", value: "ID", description: "The work package it belongs to, such as WP-001.", required: true },
+    { name: "kind", value: "criteria|task|owner-action", description: "What it is.", required: true },
+    { name: "name", value: "TEXT", description: "The deliverable's name.", required: true },
+    { name: "description", value: "TEXT", description: "What it delivers.", required: true },
+    { name: "done-when", value: "TEXT", description: "For a task or an owner action, what done means." },
+  ],
+  execute: (args) => createDeliverable({
+    workPackageId: requiredArg(args, "work-package"),
+    kind: requiredArg(args, "kind"),
+    name: requiredArg(args, "name"),
+    description: requiredArg(args, "description"),
+    doneWhen: singleArg(args, "done-when"),
+    ...writerOptions(args),
+  }),
+  report: (result) => ["Created deliverable.", `- deliverable: ${result.deliverableId}`, `- work package: ${result.workPackageId}`],
+});
+
+export const changeDeliverableCommand = deliverableCommand({
+  name: "change-deliverable",
+  summary: "Change a deliverable's name, description or what done means.",
+  details: "Give at least one of --name, --description and --done-when. Only values that differ from the current ones are recorded.",
+  options: [
+    DELIVERABLE,
+    { name: "name", value: "TEXT", description: "The new name." },
+    { name: "description", value: "TEXT", description: "The new description." },
+    { name: "done-when", value: "TEXT", description: "For a task or an owner action, the new statement of what done means." },
+  ],
+  execute: (args) => changeDeliverable({
+    deliverableId: requiredArg(args, "deliverable"),
+    name: singleArg(args, "name"),
+    description: singleArg(args, "description"),
+    doneWhen: singleArg(args, "done-when"),
+    ...writerOptions(args),
+  }),
+  report: (result) => ["Changed deliverable.", `- deliverable: ${result.deliverableId}`],
+});
+
+export const moveDeliverableCommand = deliverableCommand({
+  name: "move-deliverable",
+  summary: "Move a deliverable, with everything in it, to another work package.",
+  options: [DELIVERABLE, { name: "work-package", value: "ID", description: "The work package to move it to.", required: true }],
+  execute: (args) => moveDeliverable({ deliverableId: requiredArg(args, "deliverable"), workPackageId: requiredArg(args, "work-package"), ...writerOptions(args) }),
+  report: (result) => ["Moved deliverable.", `- deliverable: ${result.deliverableId}`, `- work package: ${result.workPackageId}`],
+});
+
+export const addDeliverableCriterionCommand = deliverableCommand({
+  name: "add-deliverable-criterion",
+  summary: "Add an acceptance criterion to a criteria deliverable, recording its current revision and text as the target.",
+  details: "A criterion can be in only one unfinished deliverable at a time.",
+  options: [DELIVERABLE, CRITERION],
+  execute: (args) => addDeliverableCriterion({ deliverableId: requiredArg(args, "deliverable"), acceptanceCriterionId: requiredArg(args, "acceptance-criterion"), ...writerOptions(args) }),
+  report: (result) => ["Added acceptance criterion to deliverable.", `- deliverable: ${result.deliverableId}`, `- acceptance criterion: ${result.acceptanceCriterionId}`],
+});
+
+export const removeDeliverableCriterionCommand = deliverableCommand({
+  name: "remove-deliverable-criterion",
+  summary: "Remove an acceptance criterion from a deliverable.",
+  options: [DELIVERABLE, CRITERION],
+  execute: (args) => removeDeliverableCriterion({ deliverableId: requiredArg(args, "deliverable"), acceptanceCriterionId: requiredArg(args, "acceptance-criterion"), ...writerOptions(args) }),
+  report: (result) => ["Removed acceptance criterion from deliverable.", `- deliverable: ${result.deliverableId}`, `- acceptance criterion: ${result.acceptanceCriterionId}`],
+});
+
+export const moveDeliverableCriterionCommand = deliverableCommand({
+  name: "move-deliverable-criterion",
+  summary: "Move an acceptance criterion to another criteria deliverable, keeping what was recorded when it was added.",
+  options: [{ ...DELIVERABLE, description: "The criteria deliverable to move it to." }, CRITERION],
+  execute: (args) => moveDeliverableCriterion({ deliverableId: requiredArg(args, "deliverable"), acceptanceCriterionId: requiredArg(args, "acceptance-criterion"), ...writerOptions(args) }),
+  report: (result) => ["Moved acceptance criterion.", `- acceptance criterion: ${result.acceptanceCriterionId}`, `- from: ${result.fromDeliverableId}`, `- to: ${result.deliverableId}`],
+});

@@ -13,6 +13,8 @@ import type {
   RequirementState,
   TestState,
   WorkPackageState,
+  DeliverableState,
+  DeliverableCriterionState,
 } from "./types.js";
 
 type ReplayAccumulator = Omit<ProductModelState, "product"> & {
@@ -28,6 +30,7 @@ export function replayEvents(events: LoadedEvent[]): ProductModelState {
     acceptanceCriteria: new Map<string, AcceptanceCriterionState>(),
     tests: new Map<string, TestState>(),
     workPackages: new Map<string, WorkPackageState>(),
+    deliverables: new Map<string, DeliverableState>(),
     entityRevisions: createEntityRevisionMap(),
   };
 
@@ -47,6 +50,7 @@ export function replayEvents(events: LoadedEvent[]): ProductModelState {
     acceptanceCriteria: state.acceptanceCriteria,
     tests: state.tests,
     workPackages: state.workPackages,
+    deliverables: state.deliverables,
     entityRevisions: state.entityRevisions,
   };
 }
@@ -433,6 +437,7 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
         ...(event.payload.size !== undefined ? { size: event.payload.size } : {}),
         dependsOn: [],
         context: [],
+        deliverableIds: [],
       });
       touchEntity(state.entityRevisions, "work_package", event.payload.work_package_id, event.id);
       break;
@@ -464,6 +469,79 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       touchEntity(state.entityRevisions, "work_package", workPackage.id, event.id);
       break;
     }
+    // Deliverable events change the deliverable's revision only: never the work
+    // package's, and never an acceptance criterion's, so planning does not make
+    // the specification look changed.
+    case "DeliverableAdded": {
+      const workPackage = requireWorkPackage(state, event.payload.work_package_id, event.type, path);
+      state.deliverables.set(event.payload.deliverable_id, {
+        id: event.payload.deliverable_id,
+        workPackageId: workPackage.id,
+        kind: event.payload.kind,
+        name: event.payload.name,
+        description: event.payload.description,
+        ...(event.payload.done_when !== undefined ? { doneWhen: event.payload.done_when } : {}),
+        criteria: [],
+      });
+      workPackage.deliverableIds = withLink(workPackage.deliverableIds, event.payload.deliverable_id, true);
+      touchEntity(state.entityRevisions, "deliverable", event.payload.deliverable_id, event.id);
+      break;
+    }
+    case "DeliverableChanged": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      deliverable.name = event.payload.name ?? deliverable.name;
+      deliverable.description = event.payload.description ?? deliverable.description;
+      deliverable.doneWhen = event.payload.done_when ?? deliverable.doneWhen;
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
+      break;
+    }
+    case "DeliverableMovedToWorkPackage": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      const target = requireWorkPackage(state, event.payload.work_package_id, event.type, path);
+      const current = requireWorkPackage(state, deliverable.workPackageId, event.type, path);
+      current.deliverableIds = withLink(current.deliverableIds, deliverable.id, false);
+      target.deliverableIds = withLink(target.deliverableIds, deliverable.id, true);
+      deliverable.workPackageId = target.id;
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
+      break;
+    }
+    case "DeliverableCriterionAdded": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      if (!state.acceptanceCriteria.has(event.payload.acceptance_criterion_id)) {
+        throw new Error(`Cannot replay ${event.type} from ${path}: missing acceptance criterion '${event.payload.acceptance_criterion_id}'`);
+      }
+      deliverable.criteria = withCriterion(deliverable.criteria, {
+        acceptanceCriterionId: event.payload.acceptance_criterion_id,
+        starting: { source: event.payload.starting.source },
+        target: {
+          revision: event.payload.target.revision,
+          text: event.payload.target.text,
+          ...(event.payload.target.deprecated_reason !== undefined ? { deprecatedReason: event.payload.target.deprecated_reason } : {}),
+        },
+      });
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
+      break;
+    }
+    case "DeliverableCriterionRemoved": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      deliverable.criteria = deliverable.criteria.filter((criterion) => criterion.acceptanceCriterionId !== event.payload.acceptance_criterion_id);
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
+      break;
+    }
+    case "DeliverableCriterionMoved": {
+      const from = requireDeliverable(state, event.payload.from_deliverable_id, event.type, path);
+      const to = requireDeliverable(state, event.payload.to_deliverable_id, event.type, path);
+      const moved = from.criteria.find((criterion) => criterion.acceptanceCriterionId === event.payload.acceptance_criterion_id);
+      if (!moved) {
+        throw new Error(`Cannot replay ${event.type} from ${path}: deliverable '${from.id}' does not contain '${event.payload.acceptance_criterion_id}'`);
+      }
+      // What was recorded when the criterion was added moves with it.
+      from.criteria = from.criteria.filter((criterion) => criterion !== moved);
+      to.criteria = withCriterion(to.criteria, moved);
+      touchEntity(state.entityRevisions, "deliverable", from.id, event.id);
+      touchEntity(state.entityRevisions, "deliverable", to.id, event.id);
+      break;
+    }
     default: {
       assertNever(event);
     }
@@ -483,6 +561,20 @@ function withLink(ids: string[], id: string, add: boolean): string[] {
   return add ? [...new Set([...ids, id])].sort() : ids.filter((existing) => existing !== id);
 }
 
+function requireDeliverable(state: ReplayAccumulator, id: string, eventType: string, path: string): DeliverableState {
+  const deliverable = state.deliverables.get(id);
+  if (!deliverable) {
+    throw new Error(`Cannot replay ${eventType} from ${path}: missing deliverable '${id}'`);
+  }
+  return deliverable;
+}
+
+/** A deliverable's criteria with one added, kept in id order. */
+function withCriterion(criteria: DeliverableCriterionState[], added: DeliverableCriterionState): DeliverableCriterionState[] {
+  return [...criteria.filter((criterion) => criterion.acceptanceCriterionId !== added.acceptanceCriterionId), added]
+    .sort((a, b) => a.acceptanceCriterionId.localeCompare(b.acceptanceCriterionId));
+}
+
 function createEntityRevisionMap(): EntityRevisionMap {
   return {
     product: new Map<string, EntityRevisionState>(),
@@ -492,6 +584,7 @@ function createEntityRevisionMap(): EntityRevisionMap {
     acceptance_criterion: new Map<string, EntityRevisionState>(),
     test: new Map<string, EntityRevisionState>(),
     work_package: new Map<string, EntityRevisionState>(),
+    deliverable: new Map<string, EntityRevisionState>(),
   };
 }
 

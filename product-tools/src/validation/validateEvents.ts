@@ -20,6 +20,7 @@ type EntityIdMaps = {
   acceptance_criterion: Map<string, string>;
   test: Map<string, string>;
   work_package: Map<string, string>;
+  deliverable: Map<string, string>;
 };
 
 type EntityEventHistory = {
@@ -185,6 +186,7 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
     acceptance_criterion: new Map<string, string>(),
     test: new Map<string, string>(),
     work_package: new Map<string, string>(),
+    deliverable: new Map<string, string>(),
   };
   const eventHistory = createEntityEventHistory();
   const currentFeatureCapabilities = new Map<string, string>();
@@ -195,6 +197,9 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   // For each work package, the ones it depends on and the ones it refers to for context.
   const workPackageDependencies = new Map<string, Set<string>>();
   const workPackageContext = new Map<string, Set<string>>();
+  // Each deliverable's kind and work package, and the deliverable each acceptance criterion is in.
+  const deliverables = new Map<string, { kind: string; workPackageId: string }>();
+  const criterionDeliverables = new Map<string, string>();
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
   // Requirements, acceptance criteria and tests deprecated so far, as entity_type:id.
@@ -745,6 +750,99 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         }
         break;
       }
+      case "DeliverableAdded": {
+        const { deliverable_id: id, work_package_id: workPackageId, kind } = loaded.event.payload;
+        recordUniqueEntity(entityIds.deliverable, id, loaded.path, "deliverable", errors);
+        if (!entityIds.work_package.has(workPackageId)) {
+          errors.push({ path: loaded.path, message: `DeliverableAdded references missing work package '${workPackageId}'` });
+        }
+        deliverables.set(id, { kind, workPackageId });
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
+      case "DeliverableChanged": {
+        const id = loaded.event.payload.deliverable_id;
+        const deliverable = deliverables.get(id);
+        if (!deliverable) {
+          errors.push({ path: loaded.path, message: `DeliverableChanged references missing deliverable '${id}'` });
+          break;
+        }
+        if (deliverable.kind === "criteria" && loaded.event.payload.done_when !== undefined) {
+          errors.push({ path: loaded.path, message: `DeliverableChanged gives criteria deliverable '${id}' a done_when; it is done when its criteria are` });
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
+      case "DeliverableMovedToWorkPackage": {
+        const { deliverable_id: id, work_package_id: workPackageId } = loaded.event.payload;
+        const deliverable = deliverables.get(id);
+        if (!deliverable) {
+          errors.push({ path: loaded.path, message: `DeliverableMovedToWorkPackage references missing deliverable '${id}'` });
+          break;
+        }
+        if (!entityIds.work_package.has(workPackageId)) {
+          errors.push({ path: loaded.path, message: `DeliverableMovedToWorkPackage references missing work package '${workPackageId}'` });
+        } else if (deliverable.workPackageId === workPackageId) {
+          errors.push({ path: loaded.path, message: `DeliverableMovedToWorkPackage would not change the work package for deliverable '${id}'` });
+        } else {
+          deliverable.workPackageId = workPackageId;
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
+      case "DeliverableCriterionAdded": {
+        const { deliverable_id: id, acceptance_criterion_id: criterionId } = loaded.event.payload;
+        const deliverable = deliverables.get(id);
+        if (!deliverable) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionAdded references missing deliverable '${id}'` });
+          break;
+        }
+        if (deliverable.kind !== "criteria") {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionAdded adds a criterion to deliverable '${id}', which is not a criteria deliverable` });
+        } else if (!entityIds.acceptance_criterion.has(criterionId)) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionAdded references missing acceptance criterion '${criterionId}'` });
+        } else if (criterionDeliverables.has(criterionId)) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionAdded adds acceptance criterion '${criterionId}', which is already in deliverable '${criterionDeliverables.get(criterionId)}'` });
+        } else {
+          criterionDeliverables.set(criterionId, id);
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
+      case "DeliverableCriterionRemoved": {
+        const { deliverable_id: id, acceptance_criterion_id: criterionId } = loaded.event.payload;
+        if (!deliverables.has(id)) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionRemoved references missing deliverable '${id}'` });
+          break;
+        }
+        if (criterionDeliverables.get(criterionId) !== id) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionRemoved: deliverable '${id}' does not contain acceptance criterion '${criterionId}'` });
+        } else {
+          criterionDeliverables.delete(criterionId);
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
+      case "DeliverableCriterionMoved": {
+        const { acceptance_criterion_id: criterionId, from_deliverable_id: fromId, to_deliverable_id: toId } = loaded.event.payload;
+        const to = deliverables.get(toId);
+        if (!deliverables.has(fromId) || !to) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionMoved references missing deliverable '${deliverables.has(fromId) ? toId : fromId}'` });
+          break;
+        }
+        if (criterionDeliverables.get(criterionId) !== fromId) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionMoved: deliverable '${fromId}' does not contain acceptance criterion '${criterionId}'` });
+        } else if (to.kind !== "criteria") {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionMoved moves a criterion to deliverable '${toId}', which is not a criteria deliverable` });
+        } else if (fromId === toId) {
+          errors.push({ path: loaded.path, message: `DeliverableCriterionMoved would not change the deliverable for acceptance criterion '${criterionId}'` });
+        } else {
+          criterionDeliverables.set(criterionId, toId);
+        }
+        recordEventImpact(eventHistory, "deliverable", fromId, loaded.event.id);
+        recordEventImpact(eventHistory, "deliverable", toId, loaded.event.id);
+        break;
+      }
       default: {
         assertNever(loaded.event);
       }
@@ -810,6 +908,7 @@ function createEntityEventHistory(): EntityEventHistory {
     acceptance_criterion: new Map<string, string[]>(),
     test: new Map<string, string[]>(),
     work_package: new Map<string, string[]>(),
+    deliverable: new Map<string, string[]>(),
   };
 }
 
@@ -907,6 +1006,12 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       WorkPackageDependencyRemoved: 0,
       WorkPackageContextAdded: 0,
       WorkPackageContextRemoved: 0,
+      DeliverableAdded: 0,
+      DeliverableChanged: 0,
+      DeliverableMovedToWorkPackage: 0,
+      DeliverableCriterionAdded: 0,
+      DeliverableCriterionRemoved: 0,
+      DeliverableCriterionMoved: 0,
     },
   );
 }

@@ -515,7 +515,16 @@ npm run add-work-package-dependency -- --work-package WP-002 --depends-on WP-001
 npm run add-work-package-context -- --work-package WP-002 --context WP-001
 ```
 
-`remove-work-package-dependency` and `remove-work-package-context` undo a link. Sizes are `small`, `medium` and `large`. The commands refuse links to itself and dependency loops. Each work package has a file in `product-model/work-packages/`. See `docs/feat046_implementation_plan.md` for what is still to come: deliverables, criteria and reconciliation.
+`remove-work-package-dependency` and `remove-work-package-context` undo a link. Sizes are `small`, `medium` and `large`. The commands refuse links to itself and dependency loops.
+
+A work package holds deliverables: `criteria` (acceptance criteria to implement), `task` or `owner-action` (both need `--done-when`).
+
+```bash
+npm run create-deliverable -- --work-package WP-001 --kind criteria --name "REQ-123 Work packages" --description "Creating and changing work packages."
+npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterion AC-350
+```
+
+`change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
 
 ---
 
@@ -571,6 +580,8 @@ Use:
 - `create-work-package`, `change-work-package`
 - `add-work-package-dependency`, `remove-work-package-dependency`
 - `add-work-package-context`, `remove-work-package-context`
+- `create-deliverable`, `change-deliverable`, `move-deliverable`
+- `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`
 
 Always use these. Never write, edit or delete event files by hand.
 
@@ -662,6 +673,12 @@ The current vertical slice supports:
 - `WorkPackageDependencyRemoved`
 - `WorkPackageContextAdded`
 - `WorkPackageContextRemoved`
+- `DeliverableAdded`
+- `DeliverableChanged`
+- `DeliverableMovedToWorkPackage`
+- `DeliverableCriterionAdded`
+- `DeliverableCriterionRemoved`
+- `DeliverableCriterionMoved`
 
 The current model depth is:
 
