@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0180
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T17:18:54.112Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-137
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-412
+  requirement_id: REQ-137
+  text: Given a work package whose brief is Markdown with headings, lists,
+    emphasis, code and links, when it is selected, then its brief is shown
+    formatted as Markdown.

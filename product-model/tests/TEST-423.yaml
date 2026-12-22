@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-412
+description: Select a work package whose brief has headings, a list, emphasis, inline code, a code block and a link; its details show them as a heading, a list, emphasis, code and a link, not as Markdown symbols.
+id: TEST-423
+last_event_id: EVT-20261222-0182
+revision: 1

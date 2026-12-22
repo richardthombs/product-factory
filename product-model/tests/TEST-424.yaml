@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-413
+description: "Build the view model for a brief holding a script element, an image with an onerror handler and a javascript: link; the HTML shows the elements as text and has no script, event handler or javascript: link."
+id: TEST-424
+last_event_id: EVT-20261222-0183
+revision: 1

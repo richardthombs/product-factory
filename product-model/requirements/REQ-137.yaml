@@ -5,8 +5,10 @@ acceptance_criterion_ids:
   - AC-399
   - AC-400
   - AC-401
+  - AC-412
+  - AC-413
 description: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
 feature_id: FEAT-047
 id: REQ-137
-last_event_id: EVT-20261222-0113
-revision: 4
+last_event_id: EVT-20261222-0181
+revision: 6

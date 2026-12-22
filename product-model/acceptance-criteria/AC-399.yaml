@@ -1,10 +1,12 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Replaced by AC-412 and AC-413: briefs are Markdown, so they are shown formatted, not as plain text."
 id: AC-399
-last_event_id: EVT-20261222-0176
+last_event_id: EVT-20261222-0179
 requirement_id: REQ-137
-revision: 2
+revision: 3
 tests:
   - TEST-420
 text: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept.

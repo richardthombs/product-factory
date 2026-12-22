@@ -7,7 +7,7 @@ brief: |-
   ## Shared design for FEAT-047
 
   - The page's data is the projection view model. `projection.workPackages`, added by FEAT-046, already holds work packages, deliverables and criteria, with each criterion's change and whether it is out of date. Extend the view model only when a view needs something it lacks.
-  - Display code in `product-ui/src/renderer/` may import only React and `product-ui/src/contract/`, so there is no Markdown or diff library. Briefs are shown as plain text with line breaks kept. Text differences are marked by a small word-by-word comparison written in WP-003, which FEAT-048 can reuse.
+  - Display code in `product-ui/src/renderer/` may import only React and `product-ui/src/contract/`. So briefs, which are Markdown, are turned into HTML on the server with `markdown-it`, raw HTML switched off, and carried in the view model as `briefHtml`. Text differences are marked by a small word-by-word comparison written in WP-003, which FEAT-048 can reuse.
   - Views switch within the page, as selection does now. There are no links that can be bookmarked.
   - Live updates come for free: the server already pushes a new projection after every product event.
   - Tests are renderer tests in `product-ui/tests/` that use view models built by hand.
@@ -59,8 +59,8 @@ deliverables:
     revision: 4
 depends_on: []
 id: WP-001
-last_event_id: EVT-20261222-0162
+last_event_id: EVT-20261222-0187
 name: Work packages view
 out_of_date: false
-revision: 2
+revision: 3
 size: medium

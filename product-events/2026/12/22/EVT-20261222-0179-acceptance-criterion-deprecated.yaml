@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261222-0179
+occurred_at: 2026-12-22T17:18:51.543Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-399
+        expected_revision: 2
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-399
+  reason: "Replaced by AC-412 and AC-413: briefs are Markdown, so they are shown
+    formatted, not as plain text."

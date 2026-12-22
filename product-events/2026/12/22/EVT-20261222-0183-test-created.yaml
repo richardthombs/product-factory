@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0183
+type: TestCreated
+occurred_at: 2026-12-22T17:19:03.765Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-413
+        expected_revision: 1
+payload:
+  test_id: TEST-424
+  acceptance_criterion_id: AC-413
+  description: "Build the view model for a brief holding a script element, an
+    image with an onerror handler and a javascript: link; the HTML shows the
+    elements as text and has no script, event handler or javascript: link."

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 422
+test_count: 424
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1414,3 +1414,9 @@ tests:
   - acceptance_criterion_id: AC-401
     description: Select a work package with a criteria deliverable, a task and an owner action; each deliverable shows its id, kind, name and description, and the task and the owner action also show what done means.
     id: TEST-422
+  - acceptance_criterion_id: AC-412
+    description: Select a work package whose brief has headings, a list, emphasis, inline code, a code block and a link; its details show them as a heading, a list, emphasis, code and a link, not as Markdown symbols.
+    id: TEST-423
+  - acceptance_criterion_id: AC-413
+    description: "Build the view model for a brief holding a script element, an image with an onerror handler and a javascript: link; the HTML shows the elements as text and has no script, event handler or javascript: link."
+    id: TEST-424

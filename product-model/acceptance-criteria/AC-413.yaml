@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-413
+last_event_id: EVT-20261222-0183
+requirement_id: REQ-137
+revision: 2
+tests:
+  - TEST-424
+text: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run.

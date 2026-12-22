@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 48
 - Requirements: 140
-- Acceptance Criteria: 411
-- Tests: 422
-- Projected from events: 1517
-- Last event: EVT-20261222-0178 @ 2026-12-22T16:54:40.657Z
+- Acceptance Criteria: 413
+- Tests: 424
+- Projected from events: 1527
+- Last event: EVT-20261222-0188 @ 2026-12-22T17:19:39.160Z
 
 # Capabilities
 
@@ -1218,9 +1218,11 @@ Requirements:
 
 - **REQ-137**: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
   - Acceptance criteria:
-    - **AC-399**: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept. `TEST-420`.
+    - **AC-399** *(deprecated: Replaced by AC-412 and AC-413: briefs are Markdown, so they are shown formatted, not as plain text.)*: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept. `TEST-420`.
     - **AC-400**: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it. `TEST-421`.
     - **AC-401**: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means. `TEST-422`.
+    - **AC-412**: Given a work package whose brief is Markdown with headings, lists, emphasis, code and links, when it is selected, then its brief is shown formatted as Markdown. `TEST-423`.
+    - **AC-413**: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run. `TEST-424`.
 
 - **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
   - Acceptance criteria:
