@@ -4,7 +4,7 @@
 capability_id: CAP-007
 description: Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
 id: FEAT-046
-last_event_id: EVT-20261222-0072
+last_event_id: EVT-20261222-0105
 name: Record work packages
 requirement_ids:
   - REQ-123
@@ -15,6 +15,6 @@ requirement_ids:
   - REQ-128
   - REQ-129
   - REQ-130
-revision: 11
-status: in_delivery
-status_reason: "Delivering WP-1 of docs/feat046_implementation_plan.md: work packages and links."
+revision: 12
+status: implemented
+status_reason: WP-1 to WP-5 of docs/feat046_implementation_plan.md are delivered. AC-363 waits for the work package status feature, so the feature shows partial coverage until then.

@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 135
 - Acceptance Criteria: 395
 - Tests: 414
-- Projected from events: 1443
-- Last event: EVT-20261222-0104 @ 2026-12-22T13:54:47.546Z
+- Projected from events: 1444
+- Last event: EVT-20261222-0105 @ 2026-12-22T14:06:36.159Z
 
 # Capabilities
 
@@ -1139,10 +1139,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
 
-### FEAT-046 — Record work packages (in_delivery)
+### FEAT-046 — Record work packages (implemented)
 
 Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
-Status reason: Delivering WP-1 of docs/feat046_implementation_plan.md: work packages and links.
+Status reason: WP-1 to WP-5 of docs/feat046_implementation_plan.md are delivered. AC-363 waits for the work package status feature, so the feature shows partial coverage until then.
 
 
 Requirements:

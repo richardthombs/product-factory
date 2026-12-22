@@ -2199,8 +2199,8 @@ capabilities:
                 text: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities.
             description: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
             requirement_id: REQ-130
-        status: in_delivery
-        status_reason: "Delivering WP-1 of docs/feat046_implementation_plan.md: work packages and links."
+        status: implemented
+        status_reason: WP-1 to WP-5 of docs/feat046_implementation_plan.md are delivered. AC-363 waits for the work package status feature, so the feature shows partial coverage until then.
       - feature_id: FEAT-047
         feature_name: Review work packages
         requirements: []
@@ -2279,7 +2279,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1443
-  last_event_id: EVT-20261222-0104
-  last_occurred_at: 2026-12-22T13:54:47.546Z
+  event_count: 1444
+  last_event_id: EVT-20261222-0105
+  last_occurred_at: 2026-12-22T14:06:36.159Z
   test_count: 414

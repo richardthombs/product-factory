@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { WORK_PACKAGE_SIZES, type WorkPackageSize } from "../schemas/events.js";
+import type { ProductModelState } from "../projection/types.js";
+import { WORK_PACKAGE_SIZES, type EntityType, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
 
 /** Whether a value is one of the sizes a work package may have. */
 export function isWorkPackageSize(value: string): value is WorkPackageSize {
@@ -50,4 +51,37 @@ export function dependencyLoop(
 /** A loop of work packages as people read it: WP-001 → WP-002 → WP-001. */
 export function describeLoop(loop: string[]): string {
   return loop.join(" → ");
+}
+
+/**
+ * Why a work package or deliverable event cannot be applied to a state, or null
+ * when it can. These are the rules that hold across entities, so a branch event
+ * can break them even when every entity it expected is unchanged: a criterion
+ * in two unfinished deliverables, or a loop of dependencies.
+ */
+export function planningRuleBroken(event: ProductEvent, state: ProductModelState): { entityType: EntityType; entityId: string; rule: string } | null {
+  if (event.type === "DeliverableCriterionAdded") {
+    const { acceptance_criterion_id: criterionId, deliverable_id: deliverableId } = event.payload;
+    const holder = [...state.deliverables.values()].find((deliverable) =>
+      deliverable.id !== deliverableId && deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === criterionId));
+    if (holder) {
+      return {
+        entityType: "acceptance_criterion",
+        entityId: criterionId,
+        rule: `Acceptance criterion ${criterionId} is already in deliverable ${holder.id}, so it cannot also be added to deliverable ${deliverableId}: a criterion can be in only one unfinished deliverable.`,
+      };
+    }
+  }
+  if (event.type === "WorkPackageDependencyAdded") {
+    const { work_package_id: workPackageId, depends_on_work_package_id: dependsOnId } = event.payload;
+    const loop = dependencyLoop((id) => state.workPackages.get(id)?.dependsOn ?? [], workPackageId, dependsOnId);
+    if (loop) {
+      return {
+        entityType: "work_package",
+        entityId: workPackageId,
+        rule: `Making ${workPackageId} depend on ${dependsOnId} would make a loop of dependencies: ${describeLoop(loop)}.`,
+      };
+    }
+  }
+  return null;
 }

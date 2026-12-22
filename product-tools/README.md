@@ -70,6 +70,7 @@ What the helper does in its current version:
 - derives entity-specific revisions and last accepted entity event ids by deterministic replay
 - replays branch-only events against the latest base state
 - fails when any branch event precondition no longer matches the relevant entity state on the base branch
+- fails when a branch event would break a rule once applied on top of the base branch, such as an acceptance criterion in two deliverables or a loop of work package dependencies, naming the rule
 - writes gitignored reconciliation artifacts under `branch-delta/` by default
 
 Important concurrency semantics:

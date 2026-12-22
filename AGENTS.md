@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:b86dac7cac90314e -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:b71f6fc58e2a480d -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -27,6 +27,7 @@ Run `npx product-factory <command> --help` for each command's options.
 - Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
+- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
@@ -143,6 +144,8 @@ Use this before merging to check that branch events are not stale. It replays br
 - Conflicts: exits non-zero and writes `branch-delta/reconciliation.yaml` and `branch-delta/reconciliation.md`.
 
 `expected_last_entity_event_id` means the most recent accepted event that affected that specific entity, not the most recent event in the whole stream.
+
+It also reports a branch event that would break a rule once applied on top of the base branch, even when every entity it expected is unchanged: an acceptance criterion added to a deliverable when the base branch has put it in another, or a work package dependency that makes a loop with one added on the base branch. Such a conflict names the rule broken instead of revisions.
 
 ### Derive work packages from the branch delta
 
