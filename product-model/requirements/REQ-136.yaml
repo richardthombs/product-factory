@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-396
+  - AC-397
+  - AC-398
+description: The review UI shall have a work packages view, alongside the product model view, that lists every work package with its id, name, size and whether it is out of date.
+feature_id: FEAT-047
+id: REQ-136
+last_event_id: EVT-20261222-0109
+revision: 4

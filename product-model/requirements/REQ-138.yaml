@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-402
+  - AC-403
+  - AC-404
+  - AC-405
+description: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
+feature_id: FEAT-047
+id: REQ-138
+last_event_id: EVT-20261222-0118
+revision: 5

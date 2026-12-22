@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-408
+  - AC-409
+description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
+feature_id: FEAT-047
+id: REQ-140
+last_event_id: EVT-20261222-0124
+revision: 3

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-401
+last_event_id: EVT-20261222-0113
+requirement_id: REQ-137
+revision: 1
+tests: []
+text: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means.

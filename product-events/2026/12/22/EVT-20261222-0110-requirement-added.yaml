@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0110
+type: RequirementAdded
+occurred_at: 2026-12-22T14:15:43.634Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-047
+        expected_revision: 3
+payload:
+  requirement_id: REQ-137
+  feature_id: FEAT-047
+  description: For a selected work package, the review UI shall show its brief,
+    its size, the work packages it depends on, the work packages that depend on
+    it, the work packages it refers to for context, and its deliverables.

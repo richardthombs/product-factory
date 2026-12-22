@@ -212,8 +212,8 @@ features:
     status_reason: WP-1 to WP-5 of docs/feat046_implementation_plan.md are delivered. AC-363 waits for the work package status feature, so the feature shows partial coverage until then.
   - capability_id: CAP-007
     feature_id: FEAT-047
-    status: proposed
-    status_reason: Agreed as a later feature; requirements not yet drafted.
+    status: defining
+    status_reason: "Requirements drafted: the work packages view, work package details, criteria with their changes, out-of-date marking, and planning shown on acceptance criteria."
   - capability_id: CAP-007
     feature_id: FEAT-048
     status: defining

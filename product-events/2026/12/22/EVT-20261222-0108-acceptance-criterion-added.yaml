@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0108
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T14:15:35.484Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-136
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-397
+  requirement_id: REQ-136
+  text: Given no work packages exist, when the work packages view is opened, then
+    it says there are none and names the create-work-package command.

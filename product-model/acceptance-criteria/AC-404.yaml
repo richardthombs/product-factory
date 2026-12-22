@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-404
+last_event_id: EVT-20261222-0117
+requirement_id: REQ-138
+revision: 1
+tests: []
+text: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown.

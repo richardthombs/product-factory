@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-399
+last_event_id: EVT-20261222-0111
+requirement_id: REQ-137
+revision: 1
+tests: []
+text: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept.

@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 7
 - Features: 48
-- Requirements: 135
-- Acceptance Criteria: 395
+- Requirements: 140
+- Acceptance Criteria: 409
 - Tests: 414
-- Projected from events: 1444
-- Last event: EVT-20261222-0105 @ 2026-12-22T14:06:36.159Z
+- Projected from events: 1464
+- Last event: EVT-20261222-0125 @ 2026-12-22T14:16:49.117Z
 
 # Capabilities
 
@@ -1200,13 +1200,42 @@ Requirements:
     - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables. `TEST-413`.
     - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities. `TEST-414`.
 
-### FEAT-047 — Review work packages (proposed)
+### FEAT-047 — Review work packages (defining)
 
 Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
-Status reason: Agreed as a later feature; requirements not yet drafted.
+Status reason: Requirements drafted: the work packages view, work package details, criteria with their changes, out-of-date marking, and planning shown on acceptance criteria.
 
 
-- No requirements defined.
+Requirements:
+
+- **REQ-136**: The review UI shall have a work packages view, alongside the product model view, that lists every work package with its id, name, size and whether it is out of date.
+  - Acceptance criteria:
+    - **AC-396**: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.
+    - **AC-397**: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command.
+    - **AC-398**: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded.
+
+- **REQ-137**: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
+  - Acceptance criteria:
+    - **AC-399**: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept.
+    - **AC-400**: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it.
+    - **AC-401**: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means.
+
+- **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
+  - Acceptance criteria:
+    - **AC-402**: Given a criterion whose change is change, when its work package is selected, then it shows the starting and target text with the differences marked.
+    - **AC-403**: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated.
+    - **AC-404**: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown.
+    - **AC-405**: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected.
+
+- **REQ-139**: The review UI shall show which work packages, deliverables and criteria are out of date, and, for an out-of-date criterion, how its current text differs from its target.
+  - Acceptance criteria:
+    - **AC-406**: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages.
+    - **AC-407**: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command.
+
+- **REQ-140**: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
+  - Acceptance criteria:
+    - **AC-408**: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected.
+    - **AC-409**: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
 
 ### FEAT-048 — Review branch delta (defining)
 
