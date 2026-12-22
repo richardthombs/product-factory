@@ -2483,7 +2483,7 @@ capabilities:
         status_reason: Building WP-006 Deliverable statuses.
 product_id: PROD-001
 projected_from:
-  event_count: 1641
-  last_event_id: EVT-20261222-0302
-  last_occurred_at: 2026-12-22T20:25:24.037Z
+  event_count: 1642
+  last_event_id: EVT-20261222-0303
+  last_occurred_at: 2026-12-22T20:25:28.420Z
   test_count: 440

@@ -50,13 +50,16 @@ deliverables:
     status: done
   - description: The product owner looks through this branch's own work packages in the review UI.
     done_when: The product owner has looked through the work packages for FEAT-047 in the review UI and has said the view is fine, or what to change.
+    evidence:
+      commit: d0f541436f1bda0e0eb6469d95c56cf3b8a1b860
     id: DEL-007
     kind: owner_action
-    last_event_id: EVT-20261222-0160
+    last_event_id: EVT-20261222-0303
     name: Review the work packages view
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
+    status_reason: The product owner reviewed the work packages view in a browser and said it is fine.
 depends_on:
   - WP-001
   - WP-004
