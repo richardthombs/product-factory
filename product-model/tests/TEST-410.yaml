@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-374
+description: Rebuild a model with two work packages, one depending on and referring to the other, holding a criteria deliverable with a criterion and a task; each work package has one file listing its links, deliverables and criteria.
+id: TEST-410
+last_event_id: EVT-20261222-0100
+revision: 1

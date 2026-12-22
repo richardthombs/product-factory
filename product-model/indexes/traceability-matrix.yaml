@@ -2175,13 +2175,16 @@ capabilities:
             requirement_id: REQ-128
           - acceptance_criteria:
               - acceptance_criterion_id: AC-374
-                tests: []
+                tests:
+                  - TEST-410
                 text: Given work package events, when the model is rebuilt, then each work package has its own file in product-model/work-packages/ listing its deliverables, links and criteria.
               - acceptance_criterion_id: AC-375
-                tests: []
+                tests:
+                  - TEST-411
                 text: Given a WP- or DEL- id, when MCP get_entity is called with it, then it returns the entity with its contents and every change to it.
               - acceptance_criterion_id: AC-376
-                tests: []
+                tests:
+                  - TEST-412
                 text: Given work packages and deliverables, when MCP list_entities is called for either type, then it lists them in id order, a page at a time.
             description: The system shall write work packages and deliverables to the generated model and make them available through the MCP get_entity and list_entities tools.
             requirement_id: REQ-129
@@ -2274,7 +2277,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1438
-  last_event_id: EVT-20261222-0099
-  last_occurred_at: 2026-12-22T13:23:11.951Z
-  test_count: 409
+  event_count: 1441
+  last_event_id: EVT-20261222-0102
+  last_occurred_at: 2026-12-22T13:38:56.731Z
+  test_count: 412

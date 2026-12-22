@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 48
 - Requirements: 135
 - Acceptance Criteria: 395
-- Tests: 409
-- Projected from events: 1438
-- Last event: EVT-20261222-0099 @ 2026-12-22T13:23:11.951Z
+- Tests: 412
+- Projected from events: 1441
+- Last event: EVT-20261222-0102 @ 2026-12-22T13:38:56.731Z
 
 # Capabilities
 
@@ -1191,9 +1191,9 @@ Requirements:
 
 - **REQ-129**: The system shall write work packages and deliverables to the generated model and make them available through the MCP get_entity and list_entities tools.
   - Acceptance criteria:
-    - **AC-374**: Given work package events, when the model is rebuilt, then each work package has its own file in product-model/work-packages/ listing its deliverables, links and criteria.
-    - **AC-375**: Given a WP- or DEL- id, when MCP get_entity is called with it, then it returns the entity with its contents and every change to it.
-    - **AC-376**: Given work packages and deliverables, when MCP list_entities is called for either type, then it lists them in id order, a page at a time.
+    - **AC-374**: Given work package events, when the model is rebuilt, then each work package has its own file in product-model/work-packages/ listing its deliverables, links and criteria. `TEST-410`.
+    - **AC-375**: Given a WP- or DEL- id, when MCP get_entity is called with it, then it returns the entity with its contents and every change to it. `TEST-411`.
+    - **AC-376**: Given work packages and deliverables, when MCP list_entities is called for either type, then it lists them in id order, a page at a time. `TEST-412`.
 
 - **REQ-130**: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
   - Acceptance criteria:

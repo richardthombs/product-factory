@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0102
+type: TestCreated
+occurred_at: 2026-12-22T13:38:56.731Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-376
+        expected_revision: 1
+payload:
+  test_id: TEST-412
+  acceptance_criterion_id: AC-376
+  description: Call MCP list_entities for work packages and for deliverables with
+    a page size of one; following the cursors lists each once, in id order.

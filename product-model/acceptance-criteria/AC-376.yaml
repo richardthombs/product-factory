@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-376
-last_event_id: EVT-20261222-0040
+last_event_id: EVT-20261222-0102
 requirement_id: REQ-129
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-412
 text: Given work packages and deliverables, when MCP list_entities is called for either type, then it lists them in id order, a page at a time.

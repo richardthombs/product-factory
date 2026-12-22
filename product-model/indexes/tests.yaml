@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 409
+test_count: 412
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1375,3 +1375,12 @@ tests:
   - acceptance_criterion_id: AC-373
     description: Deprecate a criterion after adding it to a deliverable as to be changed; the criterion, its deliverable and its work package are shown as out of date.
     id: TEST-409
+  - acceptance_criterion_id: AC-374
+    description: Rebuild a model with two work packages, one depending on and referring to the other, holding a criteria deliverable with a criterion and a task; each work package has one file listing its links, deliverables and criteria.
+    id: TEST-410
+  - acceptance_criterion_id: AC-375
+    description: Call MCP get_entity with a work package id and a deliverable id; each returns the entity with its contents and every change to it, newest first.
+    id: TEST-411
+  - acceptance_criterion_id: AC-376
+    description: Call MCP list_entities for work packages and for deliverables with a page size of one; following the cursors lists each once, in id order.
+    id: TEST-412
