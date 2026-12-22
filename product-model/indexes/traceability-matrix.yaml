@@ -2366,9 +2366,113 @@ capabilities:
             requirement_id: REQ-135
         status: defining
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
+      - feature_id: FEAT-049
+        feature_name: Track delivery of work packages
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-415
+                tests: []
+                text: Given a new deliverable, when the model is rebuilt, then its status is not started.
+              - acceptance_criterion_id: AC-416
+                tests: []
+                text: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them.
+              - acceptance_criterion_id: AC-417
+                tests: []
+                text: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change.
+            description: The system shall record each deliverable's status as not started, in progress or done, set with set-deliverable-status.
+            requirement_id: REQ-141
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-418
+                tests: []
+                text: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion.
+              - acceptance_criterion_id: AC-419
+                tests: []
+                text: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result.
+              - acceptance_criterion_id: AC-420
+                tests: []
+                text: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done.
+              - acceptance_criterion_id: AC-421
+                tests: []
+                text: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.
+              - acceptance_criterion_id: AC-422
+                tests: []
+                text: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes.
+              - acceptance_criterion_id: AC-423
+                tests: []
+                text: Given a task or an owner action, when it is set to done, then it is done without needing any test results.
+            description: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
+            requirement_id: REQ-142
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-424
+                tests: []
+                text: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started.
+              - acceptance_criterion_id: AC-425
+                tests: []
+                text: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress.
+              - acceptance_criterion_id: AC-426
+                tests: []
+                text: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done.
+            description: The system shall work out each work package's status from its deliverables that are not deprecated.
+            requirement_id: REQ-143
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-427
+                tests: []
+                text: Given a work package whose deliverables are all done or deprecated, and whose tests all pass on the same terms as for done, when deliver-work-package is run on any branch, then one event records it as delivered, with the commit and the runs used.
+              - acceptance_criterion_id: AC-428
+                tests: []
+                text: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable.
+              - acceptance_criterion_id: AC-429
+                tests: []
+                text: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing.
+              - acceptance_criterion_id: AC-430
+                tests: []
+                text: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered.
+              - acceptance_criterion_id: AC-431
+                tests: []
+                text: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added.
+            description: The system shall let deliver-work-package record that a work package is delivered, which locks it and its deliverables.
+            requirement_id: REQ-144
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-432
+                tests: []
+                text: Given a criterion in a deliverable of a delivered work package, when it is added to a new deliverable, then it is added.
+            description: A criterion shall be in only one unfinished deliverable, where unfinished means neither deprecated nor in a delivered work package.
+            requirement_id: REQ-145
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-433
+                tests: []
+                text: Given a deliverable, when deprecate-deliverable is run with a reason, then the deliverable is marked deprecated with that reason, and it stays in its work package, in the model and in its history.
+              - acceptance_criterion_id: AC-434
+                tests: []
+                text: Given a deprecated deliverable, when it is changed, moved, given a status, deprecated again, or has criteria added, removed, moved or updated, then the command refuses and says the deliverable is deprecated.
+              - acceptance_criterion_id: AC-435
+                tests: []
+                text: Given a criterion in a deprecated deliverable, when it is added to another deliverable, then it is added.
+              - acceptance_criterion_id: AC-436
+                tests: []
+                text: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out.
+            description: The system shall let a deliverable that is no longer wanted be deprecated, with a reason.
+            requirement_id: REQ-146
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-437
+                tests: []
+                text: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side.
+              - acceptance_criterion_id: AC-438
+                tests: []
+                text: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence.
+              - acceptance_criterion_id: AC-439
+                tests: []
+                text: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
+              - acceptance_criterion_id: AC-440
+                tests: []
+                text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
+            description: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
+            requirement_id: REQ-147
+        status: defining
+        status_reason: "Requirements drafted: deliverable statuses, the done gate and its evidence, work package status, delivering and locking, unfinished deliverables, deprecating deliverables, and showing it all."
 product_id: PROD-001
 projected_from:
-  event_count: 1534
-  last_event_id: EVT-20261222-0195
-  last_occurred_at: 2026-12-22T18:03:57.939Z
+  event_count: 1569
+  last_event_id: EVT-20261222-0230
+  last_occurred_at: 2026-12-22T19:25:04.033Z
   test_count: 429

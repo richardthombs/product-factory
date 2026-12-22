@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-424
+last_event_id: EVT-20261222-0209
+requirement_id: REQ-143
+revision: 1
+tests: []
+text: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started.

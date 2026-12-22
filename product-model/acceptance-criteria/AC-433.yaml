@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-433
+last_event_id: EVT-20261222-0221
+requirement_id: REQ-146
+revision: 1
+tests: []
+text: Given a deliverable, when deprecate-deliverable is run with a reason, then the deliverable is marked deprecated with that reason, and it stays in its work package, in the model and in its history.

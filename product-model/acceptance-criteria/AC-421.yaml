@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-421
+last_event_id: EVT-20261222-0205
+requirement_id: REQ-142
+revision: 1
+tests: []
+text: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-431
+last_event_id: EVT-20261222-0217
+requirement_id: REQ-144
+revision: 1
+tests: []
+text: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added.

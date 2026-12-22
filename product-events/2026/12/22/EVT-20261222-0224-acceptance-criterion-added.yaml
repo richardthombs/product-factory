@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0224
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T19:24:44.993Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-146
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-436
+  requirement_id: REQ-146
+  text: Given a deprecated deliverable, when its work package's status and
+    out-of-date state are worked out, then the deprecated deliverable is left
+    out.

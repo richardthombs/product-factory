@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-438
+last_event_id: EVT-20261222-0227
+requirement_id: REQ-147
+revision: 1
+tests: []
+text: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence.

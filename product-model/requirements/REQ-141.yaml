@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-415
+  - AC-416
+  - AC-417
+description: The system shall record each deliverable's status as not started, in progress or done, set with set-deliverable-status.
+feature_id: FEAT-049
+id: REQ-141
+last_event_id: EVT-20261222-0200
+revision: 4

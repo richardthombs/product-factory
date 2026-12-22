@@ -1,0 +1,19 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-007
+description: Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
+id: FEAT-049
+last_event_id: EVT-20261222-0230
+name: Track delivery of work packages
+requirement_ids:
+  - REQ-141
+  - REQ-142
+  - REQ-143
+  - REQ-144
+  - REQ-145
+  - REQ-146
+  - REQ-147
+revision: 9
+status: defining
+status_reason: "Requirements drafted: deliverable statuses, the done gate and its evidence, work package status, delivering and locking, unfinished deliverables, deprecating deliverables, and showing it all."

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0227
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T19:24:54.578Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-147
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-438
+  requirement_id: REQ-147
+  text: Given work packages and deliverables in each status, when the model is
+    rebuilt, then each file shows the statuses and the evidence.

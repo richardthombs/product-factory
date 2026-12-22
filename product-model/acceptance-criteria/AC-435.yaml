@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-435
+last_event_id: EVT-20261222-0223
+requirement_id: REQ-146
+revision: 1
+tests: []
+text: Given a criterion in a deprecated deliverable, when it is added to another deliverable, then it is added.
