@@ -24,7 +24,20 @@ export type WorkPackageDetailsProps = {
   onSelect: (id: string) => void;
   /** Opens an acceptance criterion in the product model view. */
   onOpenCriterion?: (id: string) => void;
+  /** An acceptance criterion as it is now, to show how an out-of-date criterion has changed since it was planned. */
+  currentCriterion?: (id: string) => CurrentCriterion | undefined;
 };
+
+/** An acceptance criterion's text, and whether it is deprecated, as they are now. */
+export type CurrentCriterion = { text: string; deprecatedReason: string | null };
+
+export function OutOfDateBadge() {
+  return (
+    <span className="pf-badge pf-badge--out-of-date" title="An acceptance criterion has changed since it was planned.">
+      Out of date
+    </span>
+  );
+}
 
 /** The work packages that depend on the given one, in the order given. */
 export function workPackagesNeeding(id: string, workPackages: WorkPackageView[]): string[] {
@@ -32,7 +45,7 @@ export function workPackagesNeeding(id: string, workPackages: WorkPackageView[])
 }
 
 /** A work package's brief, size, links to other work packages, deliverables and changes. */
-export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpenCriterion }: WorkPackageDetailsProps) {
+export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpenCriterion, currentCriterion }: WorkPackageDetailsProps) {
   const names = new Map(workPackages.map((candidate) => [candidate.id, candidate.name]));
   const links: Array<{ label: string; ids: string[] }> = [
     { label: "Depends on", ids: workPackage.dependsOn },
@@ -48,6 +61,11 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
         <span className="pf-details__id">{workPackage.id}</span>
         <span> — {workPackage.name}</span>
       </h2>
+      {workPackage.outOfDate ? (
+        <p className="pf-details__notice pf-work-package__out-of-date">
+          <OutOfDateBadge /> Some of its acceptance criteria have changed since they were planned.
+        </p>
+      ) : null}
 
       <div className="pf-details__description pf-markdown pf-work-package__brief" dangerouslySetInnerHTML={{ __html: workPackage.briefHtml }} />
 
@@ -85,7 +103,9 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
         {workPackage.deliverables.length === 0 ? (
           <p className="pf-work-package__none">No deliverables yet. Add one with <code>create-deliverable</code>.</p>
         ) : (
-          workPackage.deliverables.map((deliverable) => <Deliverable key={deliverable.id} deliverable={deliverable} onOpenCriterion={onOpenCriterion} />)
+          workPackage.deliverables.map((deliverable) => (
+            <Deliverable key={deliverable.id} deliverable={deliverable} onOpenCriterion={onOpenCriterion} currentCriterion={currentCriterion} />
+          ))
         )}
       </section>
 
@@ -97,13 +117,27 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
   );
 }
 
-function Deliverable({ deliverable, onOpenCriterion }: { deliverable: DeliverableView; onOpenCriterion?: (id: string) => void }) {
+function Deliverable({
+  deliverable,
+  onOpenCriterion,
+  currentCriterion,
+}: {
+  deliverable: DeliverableView;
+  onOpenCriterion?: (id: string) => void;
+  currentCriterion?: (id: string) => CurrentCriterion | undefined;
+}) {
   return (
     <section className={`pf-deliverable pf-deliverable--${deliverable.deliverableKind}`} data-deliverable-id={deliverable.id}>
       <h4 className="pf-deliverable__heading">
         <span className="pf-details__id">{deliverable.id}</span>{" "}
         <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>{" "}
         <span className="pf-deliverable__name">{deliverable.name}</span>
+        {deliverable.outOfDate ? (
+          <>
+            {" "}
+            <OutOfDateBadge />
+          </>
+        ) : null}
       </h4>
       <p className="pf-deliverable__description">{deliverable.description}</p>
       {deliverable.doneWhen ? (
@@ -117,7 +151,12 @@ function Deliverable({ deliverable, onOpenCriterion }: { deliverable: Deliverabl
         ) : (
           <ul className="pf-criteria">
             {deliverable.criteria.map((criterion) => (
-              <PlannedCriterion key={criterion.acceptanceCriterionId} criterion={criterion} onOpen={onOpenCriterion} />
+              <PlannedCriterion
+                key={criterion.acceptanceCriterionId}
+                criterion={criterion}
+                onOpen={onOpenCriterion}
+                current={currentCriterion?.(criterion.acceptanceCriterionId)}
+              />
             ))}
           </ul>
         )
@@ -136,7 +175,7 @@ function Deliverable({ deliverable, onOpenCriterion }: { deliverable: Deliverabl
  * An acceptance criterion in a deliverable: how it is to change, its text with
  * the differences from its starting point marked, and where it starts from.
  */
-function PlannedCriterion({ criterion, onOpen }: { criterion: PlannedCriterionView; onOpen?: (id: string) => void }) {
+function PlannedCriterion({ criterion, onOpen, current }: { criterion: PlannedCriterionView; onOpen?: (id: string) => void; current?: CurrentCriterion }) {
   const { acceptanceCriterionId: id, change, starting, target } = criterion;
   const before = starting.criterion;
   return (
@@ -150,6 +189,12 @@ function PlannedCriterion({ criterion, onOpen }: { criterion: PlannedCriterionVi
           <span className="pf-criterion__id">{id}</span>
         )}{" "}
         <span className={`pf-badge pf-badge--change pf-badge--change-${change}`}>{CRITERION_CHANGE_LABELS[change] ?? change}</span>
+        {criterion.outOfDate ? (
+          <>
+            {" "}
+            <OutOfDateBadge />
+          </>
+        ) : null}
       </p>
       <p className="pf-criterion__text">{change === "change" && before ? <TextDifference before={before.text} after={target.text} /> : target.text}</p>
       {target.deprecatedReason ? (
@@ -172,6 +217,36 @@ function PlannedCriterion({ criterion, onOpen }: { criterion: PlannedCriterionVi
             </>
           )}
       </p>
+      {criterion.outOfDate ? <OutOfDate target={target.text} current={current} /> : null}
     </li>
+  );
+}
+
+/** How an out-of-date criterion has changed since it was planned, and how to bring it up to date. */
+function OutOfDate({ target, current }: { target: string; current?: CurrentCriterion }) {
+  return (
+    <div className="pf-criterion__out-of-date">
+      {current?.deprecatedReason ? (
+        <p className="pf-criterion__out-of-date-what">
+          <strong>Deprecated since it was planned:</strong> {current.deprecatedReason}
+        </p>
+      ) : current ? (
+        <>
+          <p className="pf-criterion__out-of-date-what">
+            <strong>Changed since it was planned.</strong> From the planned text to the text now:
+          </p>
+          <p className="pf-criterion__text">
+            <TextDifference before={target} after={current.text} />
+          </p>
+        </>
+      ) : (
+        <p className="pf-criterion__out-of-date-what">
+          <strong>Changed since it was planned.</strong>
+        </p>
+      )}
+      <p className="pf-criterion__out-of-date-how">
+        Bring it up to date with <code>update-deliverable-criterion</code>.
+      </p>
+    </div>
   );
 }

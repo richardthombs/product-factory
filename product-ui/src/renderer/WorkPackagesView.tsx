@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { useMemo } from "react";
 import type { ProjectionViewModel, WorkPackageView } from "../contract/projectionViewModel.js";
-import { WorkPackageDetails } from "./WorkPackageDetails.js";
+import { indexProjection } from "./projectionIndex.js";
+import { OutOfDateBadge, WorkPackageDetails } from "./WorkPackageDetails.js";
 
 export type WorkPackagesViewProps = {
   projection: ProjectionViewModel;
@@ -27,6 +29,7 @@ export function deliverableCount(workPackage: WorkPackageView): string {
  * the selected one. Like the product model view, it reads only the projection.
  */
 export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCriterion }: WorkPackagesViewProps) {
+  const index = useMemo(() => indexProjection(projection), [projection]);
   const workPackages = workPackagesInOrder(projection);
   if (workPackages.length === 0) {
     return (
@@ -53,6 +56,7 @@ export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCrite
                 <span className="pf-tree__summary">{workPackage.name}</span>
               </button>
               <span className="pf-work-packages__facts">
+                {workPackage.outOfDate ? <OutOfDateBadge /> : null}
                 {workPackage.size ? <span className="pf-badge pf-badge--size">{workPackage.size}</span> : null}
                 <span className="pf-work-packages__count">{deliverableCount(workPackage)}</span>
               </span>
@@ -62,7 +66,16 @@ export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCrite
       </nav>
       <section className="pf-review__details" aria-label="Work package details">
         {selected ? (
-          <WorkPackageDetails workPackage={selected} workPackages={workPackages} onSelect={onSelect} onOpenCriterion={onOpenCriterion} />
+          <WorkPackageDetails
+            workPackage={selected}
+            workPackages={workPackages}
+            onSelect={onSelect}
+            onOpenCriterion={onOpenCriterion}
+            currentCriterion={(id) => {
+              const entity = index.entries.get(id)?.entity;
+              return entity?.kind === "acceptance_criterion" ? { text: entity.text, deprecatedReason: entity.deprecatedReason } : undefined;
+            }}
+          />
         ) : (
           <p className="pf-message">Choose a work package to see its details.</p>
         )}

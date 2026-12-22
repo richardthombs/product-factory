@@ -293,3 +293,86 @@ describe("criteria in deliverables", () => {
     expect(row.getAttribute("aria-current")).toBe("true");
   });
 });
+
+describe("out-of-date work", () => {
+  /** The projection fixture, with AC-002 deprecated, and two work packages: WP-001 plans AC-001 and AC-002 out of date; WP-002 is current. */
+  function outOfDateProjection(): ProjectionViewModel {
+    const projection = structuredClone(createProjectionFixture());
+    const deprecate = (node: unknown): void => {
+      if (node && typeof node === "object") {
+        const record = node as Record<string, unknown>;
+        if (record.id === "AC-002" && record.kind === "acceptance_criterion") {
+          record.deprecatedReason = "Headings are left to the viewer.";
+        }
+        Object.values(record).forEach(deprecate);
+      }
+    };
+    deprecate(projection.capabilities);
+    const planned = (id: string, text: string, outOfDate: boolean): PlannedCriterionView => ({
+      acceptanceCriterionId: id,
+      change: "add",
+      outOfDate,
+      starting: { source: "merge_base", baseBranch: "origin/main", commit: "0123456", criterion: null },
+      target: { revision: 1, text, deprecatedReason: null },
+    });
+    const stale: DeliverableView = {
+      ...deliverable("DEL-001", "WP-001"),
+      deliverableKind: "criteria",
+      doneWhen: null,
+      outOfDate: true,
+      criteria: [
+        planned("AC-001", "Given requirements, when exported, then a file is returned.", true),
+        planned("AC-002", "Given exported Markdown, when viewed, then headings are preserved.", true),
+      ],
+    };
+    const current: DeliverableView = { ...deliverable("DEL-002", "WP-001"), name: "Docs" };
+    return {
+      ...projection,
+      workPackages: [
+        workPackage("WP-001", "Export", { outOfDate: true, deliverables: [stale, current] }),
+        workPackage("WP-002", "Import", { deliverables: ["DEL-003"] }),
+      ],
+    };
+  }
+
+  function selectWorkPackage(id: string): HTMLElement {
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: new RegExp(`^${id}`) }));
+    return screen.getByRole("region", { name: "Work package details" });
+  }
+
+  const marked = (element: Element | null) => element?.querySelector(".pf-badge--out-of-date") !== null && element?.querySelector(".pf-badge--out-of-date") !== undefined;
+
+  it("marks an out-of-date criterion, its deliverable and its work package, in the details and the list [TEST-430]", () => {
+    render(<ProductModelView projection={outOfDateProjection()} />);
+    openWorkPackages();
+
+    const list = screen.getByRole("navigation", { name: "Work packages" });
+    expect(marked(list.querySelector("[data-work-package-id='WP-001']"))).toBe(true);
+    expect(marked(list.querySelector("[data-work-package-id='WP-002']"))).toBe(false);
+
+    const details = selectWorkPackage("WP-001");
+    expect(details.querySelector(".pf-work-package__out-of-date")!.textContent).toContain("Some of its acceptance criteria have changed since they were planned.");
+    expect(marked(details.querySelector("[data-deliverable-id='DEL-001'] .pf-deliverable__heading"))).toBe(true);
+    expect(marked(details.querySelector("[data-deliverable-id='DEL-002'] .pf-deliverable__heading"))).toBe(false);
+    expect(marked(details.querySelector("[data-criterion-id='AC-001'] .pf-criterion__heading"))).toBe(true);
+
+    expect(selectWorkPackage("WP-002").querySelector(".pf-badge--out-of-date")).toBeNull();
+  });
+
+  it("shows how an out-of-date criterion changed, or that it was deprecated, and names update-deliverable-criterion [TEST-431]", () => {
+    render(<ProductModelView projection={outOfDateProjection()} />);
+    openWorkPackages();
+    const details = selectWorkPackage("WP-001");
+
+    const reworded = details.querySelector("[data-criterion-id='AC-001'] .pf-criterion__out-of-date")!;
+    expect(reworded.querySelector(".pf-criterion__out-of-date-what")!.textContent).toBe("Changed since it was planned. From the planned text to the text now:");
+    expect([...reworded.querySelectorAll("del")].map((part) => part.textContent)).toEqual(["a file "]);
+    expect([...reworded.querySelectorAll("ins")].map((part) => part.textContent)).toEqual(["Markdown "]);
+    expect(reworded.querySelector(".pf-criterion__out-of-date-how")!.textContent).toBe("Bring it up to date with update-deliverable-criterion.");
+
+    const deprecated = details.querySelector("[data-criterion-id='AC-002'] .pf-criterion__out-of-date")!;
+    expect(deprecated.querySelector(".pf-criterion__out-of-date-what")!.textContent).toBe("Deprecated since it was planned: Headings are left to the viewer.");
+    expect(deprecated.querySelector("del, ins")).toBeNull();
+    expect(deprecated.querySelector(".pf-criterion__out-of-date-how")!.textContent).toBe("Bring it up to date with update-deliverable-criterion.");
+  });
+});

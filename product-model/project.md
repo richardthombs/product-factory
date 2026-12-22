@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 147
 - Acceptance Criteria: 440
-- Tests: 429
-- Projected from events: 1627
-- Last event: EVT-20261222-0288 @ 2026-12-22T19:35:16.508Z
+- Tests: 431
+- Projected from events: 1629
+- Last event: EVT-20261222-0290 @ 2026-12-22T19:35:33.975Z
 
 # Capabilities
 
@@ -1234,8 +1234,8 @@ Requirements:
 
 - **REQ-139**: The review UI shall show which work packages, deliverables and criteria are out of date, and, for an out-of-date criterion, how its current text differs from its target.
   - Acceptance criteria:
-    - **AC-406**: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages.
-    - **AC-407**: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command.
+    - **AC-406**: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages. `TEST-430`.
+    - **AC-407**: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command. `TEST-431`.
 
 - **REQ-140**: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
   - Acceptance criteria:

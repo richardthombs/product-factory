@@ -1064,3 +1064,32 @@ code {
   color: var(--pf-muted);
   cursor: pointer;
 }
+/* Out-of-date work packages, deliverables and criteria. */
+.pf-badge--out-of-date {
+  background: var(--pf-warning-bg);
+  border-color: #eac54f;
+  color: var(--pf-warning-text);
+}
+
+.pf-work-package__out-of-date {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+.pf-criterion__out-of-date {
+  margin: 0.4rem 0 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid #eac54f;
+  background: var(--pf-warning-bg);
+}
+
+.pf-criterion__out-of-date p {
+  margin: 0.2rem 0 0;
+}
+
+.pf-criterion__out-of-date p:first-child {
+  margin-top: 0;
+}

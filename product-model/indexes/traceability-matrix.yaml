@@ -2277,10 +2277,12 @@ capabilities:
             requirement_id: REQ-138
           - acceptance_criteria:
               - acceptance_criterion_id: AC-406
-                tests: []
+                tests:
+                  - TEST-430
                 text: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages.
               - acceptance_criterion_id: AC-407
-                tests: []
+                tests:
+                  - TEST-431
                 text: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command.
             description: The review UI shall show which work packages, deliverables and criteria are out of date, and, for an out-of-date criterion, how its current text differs from its target.
             requirement_id: REQ-139
@@ -2472,7 +2474,7 @@ capabilities:
         status_reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
 product_id: PROD-001
 projected_from:
-  event_count: 1627
-  last_event_id: EVT-20261222-0288
-  last_occurred_at: 2026-12-22T19:35:16.508Z
-  test_count: 429
+  event_count: 1629
+  last_event_id: EVT-20261222-0290
+  last_occurred_at: 2026-12-22T19:35:33.975Z
+  test_count: 431

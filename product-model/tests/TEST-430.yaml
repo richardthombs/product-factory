@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-406
+description: Show the work packages view with a criterion out of date in one deliverable of one work package; the criterion, its deliverable and its work package are each marked out of date, in the details and in the list, and the other work package and deliverable are not.
+id: TEST-430
+last_event_id: EVT-20261222-0289
+revision: 1
