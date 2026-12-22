@@ -87,11 +87,11 @@ WP-3, WP-4 and WP-5 depend only on WP-2, so they can be delivered in any order a
 
 **Size:** medium. **Depends on:** WP-2. **Context:** WP-1, WP-2.
 
-**Brief.** Record the starting point from a base branch, when one is named, by reading that branch's events the way `reconcile-events` does. Show a criterion, its deliverable and its work package as out of date when the criterion's text or deprecation no longer matches the recorded target, and let a criterion be updated to its current state with a reason.
+**Brief.** Record the starting point from a base branch, when one is named, as the criterion was at the **merge-base** of the current branch and the base branch: the version this branch's code is built on. The events at the merge-base are the working tree's events whose files exist at that commit, so no events need reading from Git, as for the branch delta page (FEAT-048). The starting point also records the base branch and merge-base commit, for tracing only. The change shown becomes `add` (not at the merge-base), `change` (text differs), `remove` (target deprecated), `none` (start and target match) or `unknown` (no starting point). Show a criterion, its deliverable and its work package as out of date when the criterion's text or deprecation no longer matches the recorded target, and let a criterion be updated to its current state with a reason.
 
 **Deliverables**
 
-1. **Criteria: REQ-126 Starting point from a base branch** — AC-361, AC-362.
+1. **Criteria: REQ-126 Starting point from a base branch** — AC-361, AC-362 (each none → revision 2, reworded to name the merge-base).
 2. **Criteria: REQ-127 Updating to a newer revision** — AC-370, AC-371 (AC-371 none → revision 2).
 3. **Criteria: REQ-128 Out of date** — AC-372, AC-373.
 

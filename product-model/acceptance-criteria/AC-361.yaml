@@ -2,8 +2,8 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-361
-last_event_id: EVT-20261222-0022
+last_event_id: EVT-20261222-0092
 requirement_id: REQ-126
-revision: 1
+revision: 2
 tests: []
-text: Given a base branch on which the criterion exists, when the criterion is added with that base branch named, then its revision and text on the base branch are recorded as its starting revision.
+text: Given a base branch on which the criterion existed when the current branch left it, when the criterion is added with that base branch named, then its revision and text at the merge-base of the current branch and the base branch are recorded as its starting revision.
