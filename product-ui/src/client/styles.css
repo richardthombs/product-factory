@@ -1055,3 +1055,12 @@ code {
   color: #116329;
   text-decoration: underline;
 }
+.pf-deliverable__changes {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+.pf-deliverable__changes > summary {
+  color: var(--pf-muted);
+  cursor: pointer;
+}

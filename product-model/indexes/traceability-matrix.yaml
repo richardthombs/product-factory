@@ -2250,6 +2250,10 @@ capabilities:
                 tests:
                   - TEST-424
                 text: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run.
+              - acceptance_criterion_id: AC-414
+                tests:
+                  - TEST-429
+                text: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown.
             description: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
             requirement_id: REQ-137
           - acceptance_criteria:
@@ -2364,7 +2368,7 @@ capabilities:
         status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 product_id: PROD-001
 projected_from:
-  event_count: 1531
-  last_event_id: EVT-20261222-0192
-  last_occurred_at: 2026-12-22T17:33:02.738Z
-  test_count: 428
+  event_count: 1534
+  last_event_id: EVT-20261222-0195
+  last_occurred_at: 2026-12-22T18:03:57.939Z
+  test_count: 429

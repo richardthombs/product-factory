@@ -70,6 +70,7 @@ export function buildProjectionViewModel(
   }
 
   const eventsById = new Map(events.map(({ event }) => [event.id, event]));
+  const deliverableChanges = deliverableChangesByWorkPackage(events);
   const revisionOf = (entityType: EntityType, entityId: string): RevisionView | null => {
     const revision = getEntityRevision(state, entityType, entityId);
     return revision ? { revision: revision.revision, lastEventId: revision.lastEventId } : null;
@@ -268,7 +269,7 @@ export function buildProjectionViewModel(
         context: workPackage.context,
         outOfDate: deliverables.some((deliverable) => deliverable.outOfDate),
         revision: revisionOf("work_package", workPackage.id),
-        changes: changesOf("work_package", workPackage.id),
+        changes: withDeliverableChanges(changesOf("work_package", workPackage.id), deliverableChanges.get(workPackage.id) ?? [], events),
         deliverables,
       };
     }),
@@ -286,6 +287,42 @@ export function buildProjectionViewModel(
 }
 
 /** Describes an event from the point of view of one entity it affected. */
+/**
+ * For each work package, the deliverables added to it and moved into or out of
+ * it, oldest first. These events count towards the deliverable's revision, not
+ * the work package's, but belong in the work package's changelog.
+ */
+function deliverableChangesByWorkPackage(events: LoadedEvent[]): Map<string, ChangeView[]> {
+  const changes = new Map<string, ChangeView[]>();
+  const add = (workPackageId: string, event: ProductEvent, summary: string, detail: string | null) => {
+    const list = changes.get(workPackageId) ?? [];
+    list.push({ eventId: event.id, eventType: event.type, occurredAt: event.occurred_at, actor: { type: event.actor.type, id: event.actor.id }, summary, detail });
+    changes.set(workPackageId, list);
+  };
+  const holder = new Map<string, string>();
+  for (const { event } of events) {
+    if (event.type === "DeliverableAdded") {
+      holder.set(event.payload.deliverable_id, event.payload.work_package_id);
+      add(event.payload.work_package_id, event, `Deliverable ${event.payload.deliverable_id} added`, event.payload.name);
+    } else if (event.type === "DeliverableMovedToWorkPackage") {
+      const { deliverable_id: deliverableId, work_package_id: to } = event.payload;
+      const from = holder.get(deliverableId);
+      holder.set(deliverableId, to);
+      if (from) {
+        add(from, event, `Deliverable ${deliverableId} moved to ${to}`, null);
+      }
+      add(to, event, from ? `Deliverable ${deliverableId} moved here from ${from}` : `Deliverable ${deliverableId} moved here`, null);
+    }
+  }
+  return changes;
+}
+
+/** A work package's own changes and those of its deliverables, newest first, in the order the events were replayed. */
+function withDeliverableChanges(own: ChangeView[], deliverables: ChangeView[], events: LoadedEvent[]): ChangeView[] {
+  const position = new Map(events.map(({ event }, index) => [event.id, index]));
+  return [...own, ...deliverables].sort((a, b) => (position.get(b.eventId) ?? 0) - (position.get(a.eventId) ?? 0));
+}
+
 export function describeChange(event: ProductEvent, entityId: string): ChangeView {
   const [summary, detail] = summarise(event, entityId);
   return {

@@ -82,8 +82,8 @@ describe("work packages and deliverables through MCP", () => {
       work_package: { size: null, depends_on: ["WP-001"], context: ["WP-001"], out_of_date: false },
       deliverable: null,
     });
-    expect(workPackage.changes.map((change) => change.event_type)).toEqual(["WorkPackageContextAdded", "WorkPackageDependencyAdded", "WorkPackageAdded"]);
-    expect(workPackage.changes[0].summary).toBe("Refers to WP-001 for context");
+    expect(workPackage.changes.map((change) => change.event_type)).toEqual(["DeliverableAdded", "DeliverableAdded", "WorkPackageContextAdded", "WorkPackageDependencyAdded", "WorkPackageAdded"]);
+    expect(workPackage.changes.map((change) => change.summary).slice(0, 3)).toEqual(["Deliverable DEL-003 added", "Deliverable DEL-002 added", "Refers to WP-001 for context"]);
 
     const deliverable = await callTool<Detail>(mcp, "get_entity", { id: "del-003" });
     expect(deliverable).toMatchObject({

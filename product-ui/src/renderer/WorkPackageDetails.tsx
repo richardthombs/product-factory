@@ -122,6 +122,12 @@ function Deliverable({ deliverable, onOpenCriterion }: { deliverable: Deliverabl
           </ul>
         )
       ) : null}
+      <details className="pf-deliverable__changes">
+        <summary>
+          Changes to {deliverable.id} ({deliverable.changes.length})
+        </summary>
+        <Changelog changes={deliverable.changes} />
+      </details>
     </section>
   );
 }

@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 48
 - Requirements: 140
-- Acceptance Criteria: 413
-- Tests: 428
-- Projected from events: 1531
-- Last event: EVT-20261222-0192 @ 2026-12-22T17:33:02.738Z
+- Acceptance Criteria: 414
+- Tests: 429
+- Projected from events: 1534
+- Last event: EVT-20261222-0195 @ 2026-12-22T18:03:57.939Z
 
 # Capabilities
 
@@ -1223,6 +1223,7 @@ Requirements:
     - **AC-401**: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means. `TEST-422`.
     - **AC-412**: Given a work package whose brief is Markdown with headings, lists, emphasis, code and links, when it is selected, then its brief is shown formatted as Markdown. `TEST-423`.
     - **AC-413**: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run. `TEST-424`.
+    - **AC-414**: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown. `TEST-429`.
 
 - **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
   - Acceptance criteria:

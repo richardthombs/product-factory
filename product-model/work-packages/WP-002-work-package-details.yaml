@@ -46,13 +46,23 @@ deliverables:
         target:
           revision: 2
           text: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run.
+      - acceptance_criterion_id: AC-414
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown.
     description: A selected work package's brief, links and deliverables.
     id: DEL-002
     kind: criteria
-    last_event_id: EVT-20261222-0186
+    last_event_id: EVT-20261222-0194
     name: Work package details
     out_of_date: false
-    revision: 7
+    revision: 8
 depends_on:
   - WP-001
 id: WP-002

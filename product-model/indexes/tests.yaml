@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 428
+test_count: 429
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1432,3 +1432,6 @@ tests:
   - acceptance_criterion_id: AC-405
     description: In the work packages view, choose a criterion's id; the product model view opens with that acceptance criterion selected and shown in the tree.
     id: TEST-428
+  - acceptance_criterion_id: AC-414
+    description: Build the view model from events that add two deliverables to one work package, move one to another work package and add a criterion to the other, then select each work package; the first's changelog shows both added and one moved to the second, the second's shows it moved in from the first, and opening a deliverable's changes shows its criterion being added.
+    id: TEST-429
