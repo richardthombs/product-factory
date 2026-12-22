@@ -16,7 +16,8 @@ import {
   removeDeliverableCriterion,
 } from "../src/commands/deliverables.js";
 import { deprecateAcceptanceCriterion } from "../src/commands/deprecateEntity.js";
-import { createWorkPackage } from "../src/commands/workPackages.js";
+import { createWorkPackage, addWorkPackageLink } from "../src/commands/workPackages.js";
+import { projectModel } from "../src/projection/projectModel.js";
 import { validateEvents } from "../src/validation/validateEvents.js";
 import { createFeatureWithRequirement } from "./helpers/specify.js";
 
@@ -223,6 +224,29 @@ describe("deliverables", () => {
     await expect(removeDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-001", ...store }))
       .rejects.toThrow("Nothing would change: DEL-001 does not contain AC-001");
     expect((await validateEvents(store.eventsRoot)).errors).toEqual([]);
+  });
+
+  it("writes one file for each work package, with its links, deliverables and their criteria [TEST-410]", async () => {
+    const store = await newStore();
+    await addWorkPackageLink("dependency", { workPackageId: "WP-002", linkedWorkPackageId: "WP-001", ...store });
+    await addWorkPackageLink("context", { workPackageId: "WP-002", linkedWorkPackageId: "WP-001", ...store });
+    await criteriaDeliverable(store, "WP-002", "Second criteria");
+    await createDeliverable({ workPackageId: "WP-002", kind: "task", name: "Docs", description: "Update the docs.", doneWhen: "The README is updated.", ...store });
+    await addDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-002", ...store });
+
+    // Rebuilding from the events alone gives the same files.
+    await rm(store.modelRoot, { recursive: true, force: true });
+    await projectModel(store.eventsRoot, store.modelRoot);
+
+    expect((await readdir(path.join(store.modelRoot, "work-packages"))).sort()).toEqual(["WP-001-first.yaml", "WP-002-second.yaml"]);
+    expect(await modelFile(store, "work-packages", "WP-001")).toMatchObject({ depends_on: [], context: [], deliverables: [] });
+    const second = await modelFile(store, "work-packages", "WP-002");
+    expect(second).toMatchObject({ id: "WP-002", name: "Second", brief: "Build the second part.", depends_on: ["WP-001"], context: ["WP-001"], out_of_date: false });
+    expect(second.deliverables.map((deliverable: { id: string; kind: string }) => [deliverable.id, deliverable.kind])).toEqual([["DEL-001", "criteria"], ["DEL-002", "task"]]);
+    expect(second.deliverables[0].criteria).toEqual([
+      { acceptance_criterion_id: "AC-002", change: "unknown", out_of_date: false, starting: { source: "unknown" }, target: { revision: 1, text: CRITERION_2 } },
+    ]);
+    expect(second.deliverables[1]).toMatchObject({ done_when: "The README is updated." });
   });
 
   it("refuses a kind that is not allowed, and done-when on a criteria deliverable", async () => {

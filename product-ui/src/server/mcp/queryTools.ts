@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod";
-import type { ChangeView, EntityKind, NodeTestStatusView } from "../../contract/projectionViewModel.js";
+import type { ChangeView, NodeTestStatusView } from "../../contract/projectionViewModel.js";
 import type { ProjectionSnapshot, ProjectionStore } from "../projectionStore.js";
-import { compareIds, ENTITY_DEPTH, ENTITY_TYPES, type EntityIndex, type IndexedEntity } from "./entityIndex.js";
+import { compareIds, ENTITY_DEPTH, INDEXED_TYPES, type EntityIndex, type IndexedEntity, type IndexedKind } from "./entityIndex.js";
 
 /** A problem with what a tool was asked, reported to the caller as a tool error. */
 export class ToolInputError extends Error {}
 
-const entityTypeSchema = z.enum(ENTITY_TYPES as [EntityKind, ...EntityKind[]]);
+const entityTypeSchema = z.enum(INDEXED_TYPES as [IndexedKind, ...IndexedKind[]]);
 
 const testStatusSchema = z.object({
   coverage: z.enum(["no_tests", "partial_coverage", "covered"]).describe("Whether the acceptance criteria beneath have tests."),
@@ -42,23 +42,51 @@ const changeSchema = z.object({
 const summaryShape = {
   id: z.string(),
   type: entityTypeSchema,
-  name: z.string().nullable().describe("Products, capabilities and features have a name."),
-  description: z.string().nullable().describe("Products, capabilities, features, requirements and test scenarios have a description."),
+  name: z.string().nullable().describe("Products, capabilities, features, work packages and deliverables have a name."),
+  description: z.string().nullable().describe("Products, capabilities, features, requirements, test scenarios and deliverables have a description; a work package's is its brief, in Markdown."),
   text: z.string().nullable().describe("Acceptance criteria have text."),
-  parent_ids: z.array(z.string()).describe("The ids of the entities above this one, from the product down."),
+  parent_ids: z.array(z.string()).describe("The ids of the entities above this one, from the product down; for a deliverable, its work package."),
   status: z.string().nullable().describe("The recorded status of a capability or feature; null for other types."),
   status_reason: z.string().nullable(),
-  test_status: testStatusSchema,
+  test_status: testStatusSchema.nullable().describe("Null for work packages and deliverables."),
   deprecated: z.boolean(),
   deprecated_reason: z.string().nullable(),
   deprecated_by: z.string().nullable().describe("The entity whose deprecation applies: this one, or the acceptance criterion or requirement above it."),
 };
 
+const snapshotSchema = z.object({ revision: z.number(), text: z.string(), deprecated_reason: z.string().nullable() });
+
+const workPackageDetailSchema = z.object({
+  size: z.string().nullable().describe("small, medium or large."),
+  depends_on: z.array(z.string()).describe("Work packages this one depends on."),
+  context: z.array(z.string()).describe("Work packages this one refers to for context."),
+  out_of_date: z.boolean().describe("A criterion in one of its deliverables has changed since it was planned."),
+});
+
+const deliverableDetailSchema = z.object({
+  kind: z.string().describe("criteria, task or owner_action."),
+  done_when: z.string().nullable().describe("What done means, for a task or an owner action."),
+  out_of_date: z.boolean().describe("One of its criteria has changed since it was planned."),
+  criteria: z
+    .array(
+      z.object({
+        acceptance_criterion_id: z.string(),
+        change: z.string().describe("add, change, remove, none or unknown."),
+        out_of_date: z.boolean(),
+        starting: z.object({ source: z.string(), base_branch: z.string().nullable(), commit: z.string().nullable(), criterion: snapshotSchema.nullable() }),
+        target: snapshotSchema,
+      }),
+    )
+    .describe("For a criteria deliverable, the acceptance criteria it delivers."),
+});
+
 const entitySummarySchema = z.object(summaryShape);
 const entityDetailSchema = z.object({
   ...summaryShape,
-  child_ids: z.array(z.string()).describe("The ids of the entities directly beneath this one."),
+  child_ids: z.array(z.string()).describe("The ids of the entities directly beneath this one; for a work package, its deliverables."),
   changes: z.array(changeSchema).describe("Every event that affected this entity, newest first."),
+  work_package: workPackageDetailSchema.nullable().describe("For a work package, its size, links and whether it is out of date; null otherwise."),
+  deliverable: deliverableDetailSchema.nullable().describe("For a deliverable, its kind, what done means and its criteria; null otherwise."),
 });
 
 export type EntitySummary = z.infer<typeof entitySummarySchema>;
@@ -104,7 +132,7 @@ export function indexOf(snapshot: ProjectionSnapshot): EntityIndex {
   throw new ToolInputError(`The product events are not valid, so the product model cannot be read: ${first ? `${first.path}: ${first.message}` : "unknown error"}${more}`);
 }
 
-function testStatusOf(status: NodeTestStatusView): EntitySummary["test_status"] {
+function testStatusOf(status: NodeTestStatusView): NonNullable<EntitySummary["test_status"]> {
   return {
     coverage: status.coverage,
     never_run: status.neverRun,
@@ -124,6 +152,22 @@ function testStatusOf(status: NodeTestStatusView): EntitySummary["test_status"] 
 
 export function summarise(entity: IndexedEntity): EntitySummary {
   const view = entity.view;
+  if (view.kind === "work_package" || view.kind === "deliverable") {
+    return {
+      id: entity.id,
+      type: entity.type,
+      name: view.name,
+      description: view.kind === "work_package" ? view.brief : view.description,
+      text: null,
+      parent_ids: entity.parentIds,
+      status: null,
+      status_reason: null,
+      test_status: null,
+      deprecated: false,
+      deprecated_reason: null,
+      deprecated_by: null,
+    };
+  }
   const named = view.kind === "product" || view.kind === "capability" || view.kind === "feature";
   const withStatus = view.kind === "capability" || view.kind === "feature";
   return {
@@ -158,7 +202,38 @@ export function getEntity(index: EntityIndex, id: string): EntityDetail {
   if (!entity) {
     throw new ToolInputError(`${id} does not exist.`);
   }
-  return { ...summarise(entity), child_ids: entity.childIds, changes: entity.view.changes.map(changeOf) };
+  const view = entity.view;
+  return {
+    ...summarise(entity),
+    child_ids: entity.childIds,
+    changes: view.changes.map(changeOf),
+    work_package: view.kind === "work_package"
+      ? { size: view.size, depends_on: view.dependsOn, context: view.context, out_of_date: view.outOfDate }
+      : null,
+    deliverable: view.kind === "deliverable"
+      ? {
+        kind: view.deliverableKind,
+        done_when: view.doneWhen,
+        out_of_date: view.outOfDate,
+        criteria: view.criteria.map((criterion) => ({
+          acceptance_criterion_id: criterion.acceptanceCriterionId,
+          change: criterion.change,
+          out_of_date: criterion.outOfDate,
+          starting: {
+            source: criterion.starting.source,
+            base_branch: criterion.starting.baseBranch,
+            commit: criterion.starting.commit,
+            criterion: criterion.starting.criterion ? snapshotOf(criterion.starting.criterion) : null,
+          },
+          target: snapshotOf(criterion.target),
+        })),
+      }
+      : null,
+  };
+}
+
+function snapshotOf(snapshot: { revision: number; text: string; deprecatedReason: string | null }) {
+  return { revision: snapshot.revision, text: snapshot.text, deprecated_reason: snapshot.deprecatedReason };
 }
 
 function matchesTestStatus(status: NodeTestStatusView, wanted: ListTestStatus, platform: string | undefined): boolean {
@@ -208,7 +283,7 @@ export function listEntities(index: EntityIndex, input: ListEntitiesInput): List
     if (beneath && !entity.parentIds.includes(beneath.id)) return false;
     if (!input.include_deprecated && entity.deprecation) return false;
     if (input.status !== undefined && (entity.view.kind === "capability" || entity.view.kind === "feature") && entity.view.status !== input.status) return false;
-    if (input.test_status && !matchesTestStatus(entity.view.testStatus, input.test_status, input.platform)) return false;
+    if (input.test_status && !("testStatus" in entity.view && matchesTestStatus(entity.view.testStatus, input.test_status, input.platform))) return false;
     if (input.cursor !== undefined && compareIds(entity.id, input.cursor.trim().toUpperCase()) <= 0) return false;
     return true;
   });
@@ -238,8 +313,9 @@ export function registerQueryTools(server: McpServer, store: ProjectionStore): v
     {
       title: "Get an entity",
       description:
-        "Returns one entity of the product model by its id, such as CAP-002, FEAT-014, REQ-031, AC-120 or TEST-245: its name, description or text, " +
-        "the ids of its parents and children, its recorded status, its test status on each platform, whether and why it is deprecated, and every change to it.",
+        "Returns one entity by its id: an entity of the product model, such as CAP-002, FEAT-014, REQ-031, AC-120 or TEST-245, or a work package or deliverable, such as WP-003 or DEL-012. " +
+        "It gives its name, description or text, the ids of its parents and children, its recorded status, its test status on each platform, whether and why it is deprecated, and every change to it; " +
+        "for a work package, also its size, links and whether it is out of date; for a deliverable, its kind, what done means and the acceptance criteria it delivers.",
       inputSchema: z.object({ id: z.string().describe("The entity's id, such as FEAT-014.") }),
       outputSchema: entityDetailSchema,
       annotations: { readOnlyHint: true },

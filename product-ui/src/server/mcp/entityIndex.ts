@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { EntityKind, EntityView, ProjectionViewModel } from "../../contract/projectionViewModel.js";
+import type { DeliverableView, EntityKind, EntityView, ProjectionViewModel, WorkPackageView } from "../../contract/projectionViewModel.js";
 
 /** Where an entity's deprecation comes from: the entity itself, or the requirement or acceptance criterion above it. */
 export type IndexedDeprecation = { byId: string; reason: string };
 
+/** The product model's entity types, and the work packages and deliverables that plan their delivery. */
+export type IndexedKind = EntityKind | "work_package" | "deliverable";
+
 export type IndexedEntity = {
   id: string;
-  type: EntityKind;
-  view: EntityView;
+  type: IndexedKind;
+  view: EntityView | WorkPackageView | DeliverableView;
   /** From the product down to the entity's own parent. */
   parentIds: string[];
   childIds: string[];
@@ -26,13 +29,17 @@ export type IndexedEntity = {
 export type EntityIndex = {
   byId: Map<string, IndexedEntity>;
   /** Every entity of each type, in id order. */
-  byType: Map<EntityKind, IndexedEntity[]>;
+  byType: Map<IndexedKind, IndexedEntity[]>;
 };
 
+/** The product model's entity types, from the top of the tree down. */
 export const ENTITY_TYPES: readonly EntityKind[] = ["product", "capability", "feature", "requirement", "acceptance_criterion", "test"];
 
-/** How far down the model each type sits. */
-export const ENTITY_DEPTH: Record<EntityKind, number> = { product: 0, capability: 1, feature: 2, requirement: 3, acceptance_criterion: 4, test: 5 };
+/** Every type an entity can be looked up or listed as: the product model's, then work packages and deliverables. */
+export const INDEXED_TYPES: readonly IndexedKind[] = [...ENTITY_TYPES, "work_package", "deliverable"];
+
+/** How far down its tree each type sits. Work packages head a tree of their own, with deliverables beneath them. */
+export const ENTITY_DEPTH: Record<IndexedKind, number> = { product: 0, capability: 1, feature: 2, requirement: 3, acceptance_criterion: 4, test: 5, work_package: 0, deliverable: 1 };
 
 /** Orders ids of one type by their number, so REQ-1000 comes after REQ-999. */
 export function compareIds(a: string, b: string): number {
@@ -70,6 +77,22 @@ export function buildEntityIndex(model: ProjectionViewModel): EntityIndex {
   };
 
   const product = model.product;
+  /** Work packages and deliverables: named, with a brief or description, and never deprecated. */
+  const addPlanning = (view: WorkPackageView | DeliverableView, parentIds: string[], childIds: string[], name: string, body: string): void => {
+    byId.set(view.id, {
+      id: view.id,
+      type: view.kind,
+      view,
+      parentIds,
+      childIds,
+      deprecation: null,
+      name,
+      body,
+      bodyField: "description",
+      nameLower: name.toLowerCase(),
+      bodyLower: body.toLowerCase(),
+    });
+  };
   add(product, [], model.capabilities.map((capability) => capability.id), null);
   for (const capability of model.capabilities) {
     const capabilityParents = [product.id];
@@ -95,7 +118,14 @@ export function buildEntityIndex(model: ProjectionViewModel): EntityIndex {
     }
   }
 
-  const byType = new Map<EntityKind, IndexedEntity[]>(ENTITY_TYPES.map((type) => [type, []]));
+  for (const workPackage of model.workPackages ?? []) {
+    addPlanning(workPackage, [], workPackage.deliverables.map((deliverable) => deliverable.id), workPackage.name, workPackage.brief);
+    for (const deliverable of workPackage.deliverables) {
+      addPlanning(deliverable, [workPackage.id], [], deliverable.name, deliverable.description);
+    }
+  }
+
+  const byType = new Map<IndexedKind, IndexedEntity[]>(INDEXED_TYPES.map((type) => [type, []]));
   for (const entity of byId.values()) {
     byType.get(entity.type)!.push(entity);
   }

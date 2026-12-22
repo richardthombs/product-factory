@@ -255,6 +255,59 @@ export type ProjectionViewModel = {
   product: ProductView;
   capabilities: CapabilityView[];
   testResults: TestResultsSourceView;
+  /** Briefs for pieces of delivery work, outside the product tree, in id order. Absent from documents that predate them. */
+  workPackages?: WorkPackageView[];
+};
+
+/** An acceptance criterion as recorded at one revision. */
+export type CriterionSnapshotView = {
+  revision: number;
+  text: string;
+  deprecatedReason: string | null;
+};
+
+/** An acceptance criterion in a criteria deliverable. */
+export type PlannedCriterionView = {
+  acceptanceCriterionId: string;
+  /** What is to happen to its behaviour: add, change, remove, none or unknown. */
+  change: string;
+  /** Its text, or whether it is deprecated, now differs from the target. */
+  outOfDate: boolean;
+  /** Where the work starts from. baseBranch and commit are null when the source is unknown; criterion is null when unknown or when it did not exist. */
+  starting: { source: string; baseBranch: string | null; commit: string | null; criterion: CriterionSnapshotView | null };
+  target: CriterionSnapshotView;
+};
+
+export type DeliverableView = {
+  kind: "deliverable";
+  id: string;
+  workPackageId: string;
+  /** criteria, task or owner_action. */
+  deliverableKind: string;
+  name: string;
+  description: string;
+  /** What done means, for a task or an owner action. */
+  doneWhen: string | null;
+  outOfDate: boolean;
+  revision: RevisionView | null;
+  changes: ChangeView[];
+  /** Empty unless it is a criteria deliverable. */
+  criteria: PlannedCriterionView[];
+};
+
+export type WorkPackageView = {
+  kind: "work_package";
+  id: string;
+  name: string;
+  /** Markdown. */
+  brief: string;
+  size: string | null;
+  dependsOn: string[];
+  context: string[];
+  outOfDate: boolean;
+  revision: RevisionView | null;
+  changes: ChangeView[];
+  deliverables: DeliverableView[];
 };
 
 export type EntityView =

@@ -28,7 +28,18 @@ import {
   type NodeTestStatusView,
   type PlatformResultsView,
   type TestView,
+  type CriterionSnapshotView,
+  type DeliverableView,
+  type PlannedCriterionView,
+  type WorkPackageView,
 } from "../contract/projectionViewModel.js";
+import { criterionChange, isCriterionOutOfDate } from "../../../product-tools/src/domain/deliverables.js";
+import type { CriterionSnapshot } from "../../../product-tools/src/projection/types.js";
+
+/** A recorded criterion as the view model shows it, or null when there is none. */
+function snapshotView(snapshot: CriterionSnapshot | undefined): CriterionSnapshotView | null {
+  return snapshot ? { revision: snapshot.revision, text: snapshot.text, deprecatedReason: snapshot.deprecatedReason ?? null } : null;
+}
 
 export type BuildProjectionViewModelOptions = {
   branch?: string | null;
@@ -219,6 +230,46 @@ export function buildProjectionViewModel(
       testStatus: testStatusOf(state.product.id),
     },
     capabilities,
+    workPackages: [...state.workPackages.values()].sort(byId).map((workPackage): WorkPackageView => {
+      const deliverables = workPackage.deliverableIds.map((deliverableId): DeliverableView => {
+        const deliverable = required(state.deliverables.get(deliverableId), "deliverable", deliverableId);
+        const criteria = deliverable.criteria.map((criterion): PlannedCriterionView => ({
+          acceptanceCriterionId: criterion.acceptanceCriterionId,
+          change: criterionChange(criterion),
+          outOfDate: isCriterionOutOfDate(state, criterion),
+          starting: criterion.starting.source === "unknown"
+            ? { source: "unknown", baseBranch: null, commit: null, criterion: null }
+            : { source: criterion.starting.source, baseBranch: criterion.starting.baseBranch, commit: criterion.starting.commit, criterion: snapshotView(criterion.starting.criterion) },
+          target: snapshotView(criterion.target)!,
+        }));
+        return {
+          kind: "deliverable",
+          id: deliverable.id,
+          workPackageId: deliverable.workPackageId,
+          deliverableKind: deliverable.kind,
+          name: deliverable.name,
+          description: deliverable.description,
+          doneWhen: deliverable.doneWhen ?? null,
+          outOfDate: criteria.some((criterion) => criterion.outOfDate),
+          revision: revisionOf("deliverable", deliverable.id),
+          changes: changesOf("deliverable", deliverable.id),
+          criteria,
+        };
+      });
+      return {
+        kind: "work_package",
+        id: workPackage.id,
+        name: workPackage.name,
+        brief: workPackage.brief,
+        size: workPackage.size ?? null,
+        dependsOn: workPackage.dependsOn,
+        context: workPackage.context,
+        outOfDate: deliverables.some((deliverable) => deliverable.outOfDate),
+        revision: revisionOf("work_package", workPackage.id),
+        changes: changesOf("work_package", workPackage.id),
+        deliverables,
+      };
+    }),
     testResults: {
       received: testResults.runCount > 0,
       runCount: testResults.runCount,

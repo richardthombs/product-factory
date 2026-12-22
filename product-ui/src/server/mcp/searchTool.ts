@@ -12,6 +12,11 @@ export const MAX_SEARCH_LIMIT = 100;
 const EXTRACT_LENGTH = 120;
 
 const entityTypeSchema = z.enum(ENTITY_TYPES as [EntityKind, ...EntityKind[]]);
+const SEARCHED_TYPES = new Set<string>(ENTITY_TYPES);
+
+function isSearched(entity: IndexedEntity): entity is IndexedEntity & { type: EntityKind } {
+  return SEARCHED_TYPES.has(entity.type);
+}
 
 const searchInputSchema = z.object({
   query: z.string().describe("Words to find, separated by spaces. An entity matches when its name, description or text contains every word, in any order, ignoring case; a word may be part of a longer word."),
@@ -48,8 +53,12 @@ export function search(index: EntityIndex, input: SearchInput): SearchOutput {
     throw new ToolInputError("The query must contain at least one word.");
   }
   const types = input.types ? new Set(input.types) : undefined;
-  const matches: Array<{ entity: IndexedEntity; byName: boolean }> = [];
+  const matches: Array<{ entity: IndexedEntity & { type: EntityKind }; byName: boolean }> = [];
   for (const entity of index.byId.values()) {
+    // Search covers the product model; work packages and deliverables are looked up with get_entity and list_entities.
+    if (!isSearched(entity)) {
+      continue;
+    }
     if ((types && !types.has(entity.type)) || (!input.include_deprecated && entity.deprecation)) {
       continue;
     }
