@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 48
 - Requirements: 140
 - Acceptance Criteria: 411
-- Tests: 419
-- Projected from events: 1514
-- Last event: EVT-20261222-0175 @ 2026-12-22T14:35:32.643Z
+- Tests: 422
+- Projected from events: 1517
+- Last event: EVT-20261222-0178 @ 2026-12-22T16:54:40.657Z
 
 # Capabilities
 
@@ -1218,9 +1218,9 @@ Requirements:
 
 - **REQ-137**: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
   - Acceptance criteria:
-    - **AC-399**: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept.
-    - **AC-400**: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it.
-    - **AC-401**: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means.
+    - **AC-399**: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept. `TEST-420`.
+    - **AC-400**: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it. `TEST-421`.
+    - **AC-401**: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means. `TEST-422`.
 
 - **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
   - Acceptance criteria:

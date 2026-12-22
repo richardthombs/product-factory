@@ -224,7 +224,7 @@ function Heading({ depth, className, children }: { depth: number; className: str
   return <Tag className={className}>{children}</Tag>;
 }
 
-function Changelog({ changes }: { changes: ChangeView[] }) {
+export function Changelog({ changes }: { changes: ChangeView[] }) {
   if (changes.length === 0) {
     return <p className="pf-changelog__empty">No recorded changes.</p>;
   }
@@ -273,7 +273,7 @@ function EntityBody({ entity }: { entity: EntityView }) {
   }
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+export function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="pf-details__fact">
       <dt>{label}</dt>

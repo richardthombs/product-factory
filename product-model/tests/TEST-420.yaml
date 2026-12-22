@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-399
+description: Select a work package whose brief has several paragraphs and a list; its details show the brief as written, with each line break kept, and its size.
+id: TEST-420
+last_event_id: EVT-20261222-0176
+revision: 1

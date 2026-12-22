@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0176
+type: TestCreated
+occurred_at: 2026-12-22T16:54:35.231Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-399
+        expected_revision: 1
+payload:
+  test_id: TEST-420
+  acceptance_criterion_id: AC-399
+  description: Select a work package whose brief has several paragraphs and a
+    list; its details show the brief as written, with each line break kept, and
+    its size.

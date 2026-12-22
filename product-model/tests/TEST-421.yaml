@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-400
+description: Select a work package that depends on one work package, is depended on by another and refers to a third for context; its details list each by id and name under depends on, needed by and context, and choosing one selects that work package.
+id: TEST-421
+last_event_id: EVT-20261222-0177
+revision: 1

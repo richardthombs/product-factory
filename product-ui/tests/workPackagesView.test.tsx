@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ReviewApp, type ProjectionSource, type ProjectionStreamHandlers } from "../src/client/ReviewApp.js";
@@ -26,19 +28,25 @@ function deliverable(id: string, workPackageId: string): DeliverableView {
   };
 }
 
-function workPackage(id: string, name: string, options: { size?: string; deliverables?: string[] } = {}): WorkPackageView {
+function workPackage(
+  id: string,
+  name: string,
+  options: { size?: string; deliverables?: Array<string | DeliverableView> } & Partial<Omit<WorkPackageView, "size" | "deliverables">> = {},
+): WorkPackageView {
+  const { size, deliverables, ...overrides } = options;
   return {
     kind: "work_package",
     id,
     name,
     brief: `Build ${name.toLowerCase()}.`,
-    size: options.size ?? null,
+    size: size ?? null,
     dependsOn: [],
     context: [],
     outOfDate: false,
     revision: null,
     changes: [],
-    deliverables: (options.deliverables ?? []).map((deliverableId) => deliverable(deliverableId, id)),
+    deliverables: (deliverables ?? []).map((item) => (typeof item === "string" ? deliverable(item, id) : item)),
+    ...overrides,
   };
 }
 
@@ -128,5 +136,77 @@ describe("work packages view", () => {
     expect(listed()).toEqual(["WP-001 | First | - | 1 deliverable", "WP-002 | Second | - | 0 deliverables"]);
     expect(screen.getByRole("navigation", { name: "Work packages" })).toBe(list);
     expect(screen.getByRole("button", { name: /^Work packages/ }).getAttribute("aria-pressed")).toBe("true");
+  });
+});
+
+describe("work package details", () => {
+  function select(id: string): HTMLElement {
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: new RegExp(`^${id}`) }));
+    return screen.getByRole("region", { name: "Work package details" });
+  }
+
+  it("shows the brief as written, with its line breaks kept, and the size [TEST-420]", async () => {
+    const brief = "Build the view.\n\n## Design\n\n- one\n- two";
+    render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "View", { size: "large", brief })])} />);
+    openWorkPackages();
+
+    const details = select("WP-001");
+
+    const shown = details.querySelector<HTMLElement>(".pf-work-package__brief")!;
+    expect(shown.textContent).toBe(brief);
+    // jsdom does not apply the style sheet, so check the rule that keeps line breaks on screen.
+    const styles = await readFile(path.join(import.meta.dirname, "../src/client/styles.css"), "utf8");
+    expect(styles.replace(/\r\n/g, "\n")).toMatch(/\.pf-work-package__brief \{\n  white-space: pre-wrap;/);
+    const facts = within(details).getByText("Size").closest("dl")!;
+    expect(within(facts).getByText("large")).toBeTruthy();
+  });
+
+  it("lists the work packages it depends on, those needing it and those it refers to, and selects one when chosen [TEST-421]", () => {
+    render(
+      <ProductModelView
+        projection={withWorkPackages([
+          workPackage("WP-001", "Base"),
+          workPackage("WP-002", "Middle", { dependsOn: ["WP-001"], context: ["WP-004"] }),
+          workPackage("WP-003", "Top", { dependsOn: ["WP-002"] }),
+          workPackage("WP-004", "Design"),
+        ])}
+      />,
+    );
+    openWorkPackages();
+
+    const links = within(select("WP-002")).getByRole("region", { name: "Links" });
+    const groups = [...links.querySelectorAll(".pf-work-package__link-group")].map((group) =>
+      [...group.children].map((child) => child.textContent).join(" | "),
+    );
+    expect(groups).toEqual(["Depends on | WP-001 Base", "Needed by | WP-003 Top", "Refers to for context | WP-004 Design"]);
+
+    fireEvent.click(within(links).getByRole("button", { name: "WP-003" }));
+    const details = screen.getByRole("region", { name: "Work package details" });
+    expect(details.querySelector(".pf-details__title")!.textContent).toBe("WP-003 — Top");
+    expect(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: /^WP-003/ }).getAttribute("aria-current")).toBe("true");
+
+    const base = within(select("WP-001")).getByRole("region", { name: "Links" });
+    expect([...base.querySelectorAll(".pf-work-package__link-group")].map((group) => group.textContent)).toEqual(["Needed byWP-002 Middle"]);
+  });
+
+  it("shows each deliverable's id, kind, name and description, and what done means for tasks and owner actions [TEST-422]", () => {
+    const deliverables: DeliverableView[] = [
+      { ...deliverable("DEL-001", "WP-001"), deliverableKind: "criteria", name: "Behaviour", description: "The view's criteria.", doneWhen: null },
+      { ...deliverable("DEL-002", "WP-001"), deliverableKind: "task", name: "Docs", description: "Describe the view.", doneWhen: "The README describes it." },
+      { ...deliverable("DEL-003", "WP-001"), deliverableKind: "owner_action", name: "Review", description: "Look at it.", doneWhen: "The owner says it is fine." },
+    ];
+    render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "View", { deliverables })])} />);
+    openWorkPackages();
+
+    const shown = [...select("WP-001").querySelectorAll<HTMLElement>("[data-deliverable-id]")].map((item) => [
+      item.querySelector(".pf-deliverable__heading")!.textContent,
+      item.querySelector(".pf-deliverable__description")!.textContent,
+      item.querySelector(".pf-deliverable__done-when")?.textContent ?? null,
+    ]);
+    expect(shown).toEqual([
+      ["DEL-001 Criteria Behaviour", "The view's criteria.", null],
+      ["DEL-002 Task Docs", "Describe the view.", "Done when: The README describes it."],
+      ["DEL-003 Owner action Review", "Look at it.", "Done when: The owner says it is fine."],
+    ]);
   });
 });

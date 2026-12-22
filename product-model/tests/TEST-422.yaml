@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-401
+description: Select a work package with a criteria deliverable, a task and an owner action; each deliverable shows its id, kind, name and description, and the task and the owner action also show what done means.
+id: TEST-422
+last_event_id: EVT-20261222-0178
+revision: 1

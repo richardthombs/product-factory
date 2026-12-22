@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { ProjectionViewModel, WorkPackageView } from "../contract/projectionViewModel.js";
+import { WorkPackageDetails } from "./WorkPackageDetails.js";
 
 export type WorkPackagesViewProps = {
   projection: ProjectionViewModel;
@@ -59,9 +60,7 @@ export function WorkPackagesView({ projection, selectedId, onSelect }: WorkPacka
       </nav>
       <section className="pf-review__details" aria-label="Work package details">
         {selected ? (
-          <h2 className="pf-details__title">
-            <span className="pf-details__id">{selected.id}</span> {selected.name}
-          </h2>
+          <WorkPackageDetails workPackage={selected} workPackages={workPackages} onSelect={onSelect} />
         ) : (
           <p className="pf-message">Choose a work package to see its details.</p>
         )}

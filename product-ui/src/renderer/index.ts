@@ -7,6 +7,7 @@ export { EntityDetails, type EntityDetailsProps } from "./EntityDetails.js";
 export { ModelTree, type ModelTreeProps } from "./ModelTree.js";
 export { ProductModelView, type ProductModelViewProps, type ReviewView } from "./ProductModelView.js";
 export { deliverableCount, WorkPackagesView, workPackagesInOrder, type WorkPackagesViewProps } from "./WorkPackagesView.js";
+export { DELIVERABLE_KIND_LABELS, WorkPackageDetails, workPackagesNeeding, type WorkPackageDetailsProps } from "./WorkPackageDetails.js";
 export {
   childrenOf,
   ENTITY_KIND_LABELS,

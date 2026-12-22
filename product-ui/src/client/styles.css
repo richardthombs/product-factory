@@ -836,3 +836,56 @@ code {
 .pf-work-packages__empty {
   margin: 1.5rem;
 }
+/* A work package's details. */
+.pf-work-package__brief {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+.pf-work-package__none {
+  margin: 0.5rem 0 0;
+  color: var(--pf-muted);
+}
+
+.pf-work-package__links {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+.pf-work-package__link-group {
+  display: contents;
+}
+
+.pf-work-package__link-group dt {
+  color: var(--pf-muted);
+}
+
+.pf-work-package__link-group dd {
+  grid-column: 2;
+  margin: 0;
+}
+
+.pf-deliverable {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+  background: var(--pf-panel);
+}
+
+.pf-deliverable__heading {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.pf-deliverable__description,
+.pf-deliverable__done-when {
+  margin: 0.35rem 0 0;
+}
+
+.pf-badge--deliverable-kind {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}

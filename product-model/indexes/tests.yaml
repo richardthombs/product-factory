@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 419
+test_count: 422
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1405,3 +1405,12 @@ tests:
   - acceptance_criterion_id: AC-398
     description: Render the review page on the work packages view, then give it a new projection with a work package added and another's deliverable added; the view lists the new work package and the new count without being reloaded, and stays on the work packages view.
     id: TEST-419
+  - acceptance_criterion_id: AC-399
+    description: Select a work package whose brief has several paragraphs and a list; its details show the brief as written, with each line break kept, and its size.
+    id: TEST-420
+  - acceptance_criterion_id: AC-400
+    description: Select a work package that depends on one work package, is depended on by another and refers to a third for context; its details list each by id and name under depends on, needed by and context, and choosing one selects that work package.
+    id: TEST-421
+  - acceptance_criterion_id: AC-401
+    description: Select a work package with a criteria deliverable, a task and an owner action; each deliverable shows its id, kind, name and description, and the task and the owner action also show what done means.
+    id: TEST-422
