@@ -1,0 +1,33 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: "Build AC-363 of FEAT-046: when a criterion is added to a deliverable and its most recent deliverable is in a delivered work package, record the starting point from that deliverable's target, in preference to the merge-base."
+context:
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-363
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
+    description: A criterion's starting point taken from its delivered deliverable.
+    id: DEL-012
+    kind: criteria
+    last_event_id: EVT-20261222-0279
+    name: Starting point from delivered work
+    out_of_date: false
+    revision: 2
+depends_on:
+  - WP-008
+id: WP-010
+last_event_id: EVT-20261222-0248
+name: Starting point from delivered work
+out_of_date: false
+revision: 3
+size: small

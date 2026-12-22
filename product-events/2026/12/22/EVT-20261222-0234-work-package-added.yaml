@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261222-0234
+type: WorkPackageAdded
+occurred_at: 2026-12-22T19:31:41.533Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-009
+  name: Deprecate deliverables
+  brief: Add `deprecate-deliverable --deliverable DEL-001 --reason TEXT`. A
+    deprecated deliverable stays in its work package, the model and its history;
+    every command that would change it, give it a status or change its criteria
+    refuses; its criteria are free to be added elsewhere; and it is left out of
+    its work package's status and out-of-date state.
+  size: small

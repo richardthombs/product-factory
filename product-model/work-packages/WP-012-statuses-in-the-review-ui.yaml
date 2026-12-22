@@ -1,0 +1,63 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Show statuses in the work packages view: in the list and the details, each work package's and deliverable's status, with the test status alongside so that Done or Delivered next to Failed stands out; a delivered work package marked as locked; the evidence of a done deliverable; and deprecated deliverables with their reason, left out of the count.
+
+  Then describe the lifecycle in AGENTS.md, the README and the agent instructions `init` writes, and ask the product owner to try it by delivering FEAT-047's work packages with the new commands.
+context:
+  - WP-001
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-437
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side.
+      - acceptance_criterion_id: AC-440
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
+    description: Statuses, test status alongside, locking and deprecated deliverables in the work packages view.
+    id: DEL-014
+    kind: criteria
+    last_event_id: EVT-20261222-0285
+    name: Statuses in the review UI
+    out_of_date: false
+    revision: 3
+  - description: Describe the delivery lifecycle and its commands in AGENTS.md, the README and the agent instructions init writes.
+    done_when: AGENTS.md, the README and the init template describe set-deliverable-status, deliver-work-package and deprecate-deliverable, and the lifecycle from not started to delivered.
+    id: DEL-015
+    kind: task
+    last_event_id: EVT-20261222-0286
+    name: Document delivery tracking
+    out_of_date: false
+    revision: 1
+  - description: The product owner delivers FEAT-047's work packages with the new commands.
+    done_when: FEAT-047's work packages are delivered with the new commands, and the product owner has said the lifecycle works, or what to change.
+    id: DEL-016
+    kind: owner_action
+    last_event_id: EVT-20261222-0287
+    name: Try the delivery lifecycle
+    out_of_date: false
+    revision: 1
+depends_on:
+  - WP-011
+id: WP-012
+last_event_id: EVT-20261222-0251
+name: Statuses in the review UI
+out_of_date: false
+revision: 4
+size: medium

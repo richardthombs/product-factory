@@ -1,0 +1,73 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: Let a criteria deliverable be set to done only when the test results show every test scenario under its criteria passing, as described in the shared design in WP "Deliverable statuses". Build the test check as its own module, read `test-events/` and the configured platforms as the review UI does, refuse with each missing scenario, failing or stale result and missing platform named, and record the runs used as evidence.
+context:
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-418
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion.
+      - acceptance_criterion_id: AC-419
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result.
+      - acceptance_criterion_id: AC-420
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done.
+      - acceptance_criterion_id: AC-421
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.
+      - acceptance_criterion_id: AC-422
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes.
+    description: Done for criteria deliverables only with every test passing, and the evidence recorded.
+    id: DEL-009
+    kind: criteria
+    last_event_id: EVT-20261222-0265
+    name: The done gate
+    out_of_date: false
+    revision: 6
+depends_on:
+  - WP-006
+id: WP-007
+last_event_id: EVT-20261222-0245
+name: The done gate
+out_of_date: false
+revision: 3
+size: medium

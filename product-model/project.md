@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 147
 - Acceptance Criteria: 440
 - Tests: 429
-- Projected from events: 1569
-- Last event: EVT-20261222-0230 @ 2026-12-22T19:25:04.033Z
+- Projected from events: 1627
+- Last event: EVT-20261222-0288 @ 2026-12-22T19:35:16.508Z
 
 # Capabilities
 
@@ -1282,10 +1282,10 @@ Requirements:
     - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
     - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
 
-### FEAT-049 — Track delivery of work packages (defining)
+### FEAT-049 — Track delivery of work packages (implementation_ready)
 
 Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
-Status reason: Requirements drafted: deliverable statuses, the done gate and its evidence, work package status, delivering and locking, unfinished deliverables, deprecating deliverables, and showing it all.
+Status reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
 
 
 Requirements:

@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261222-0286
+type: DeliverableAdded
+occurred_at: 2026-12-22T19:35:02.751Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-015
+  work_package_id: WP-012
+  kind: task
+  name: Document delivery tracking
+  description: Describe the delivery lifecycle and its commands in AGENTS.md, the
+    README and the agent instructions init writes.
+  done_when: AGENTS.md, the README and the init template describe
+    set-deliverable-status, deliver-work-package and deprecate-deliverable, and
+    the lifecycle from not started to delivered.

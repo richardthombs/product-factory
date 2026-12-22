@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0233
+type: WorkPackageAdded
+occurred_at: 2026-12-22T19:31:38.667Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-008
+  name: Deliver and lock
+  brief: Add `deliver-work-package`, which records a work package as delivered, on
+    any branch, when its deliverables are all done or deprecated and the test
+    check still passes, recording the commit and runs. Then make every work
+    package and deliverable command refuse changes to a delivered work package
+    or its deliverables, while still letting other work packages depend on it or
+    refer to it. Change "unfinished" to mean neither deprecated nor in a
+    delivered work package, in the commands and in reconcile's rule check.
+  size: medium

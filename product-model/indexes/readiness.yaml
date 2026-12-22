@@ -220,7 +220,8 @@ features:
     status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
   - capability_id: CAP-007
     feature_id: FEAT-049
-    status: defining
-    status_reason: "Requirements drafted: deliverable statuses, the done gate and its evidence, work package status, delivering and locking, unfinished deliverables, deprecating deliverables, and showing it all."
-implementation_ready_features: []
+    status: implementation_ready
+    status_reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
+implementation_ready_features:
+  - FEAT-049
 product_id: PROD-001

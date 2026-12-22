@@ -1,0 +1,108 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Record each deliverable's status, and work out each work package's status from its deliverables. Tasks and owner actions can be set to done; criteria deliverables are refused done until WP "The done gate" adds the test check.
+
+  ## Shared design for FEAT-049
+
+  - **Events.** `DeliverableStatusChanged` (deliverable id, status, optional reason, and for done the evidence), `WorkPackageDelivered` (work package id, commit, runs) and `DeliverableDeprecated` (deliverable id, reason). Each counts towards the revision of the entity it names, and follows the usual checklist: schema, replay, validation, model output, branch delta, review UI change summaries, compatibility fixture, sample store and docs.
+  - **Statuses.** A deliverable is `not_started`, `in_progress` or `done`. A work package's status is worked out, not recorded, from its deliverables that are not deprecated: not started, in progress, done, or delivered once `WorkPackageDelivered` is recorded.
+  - **The test check** lives in one place, used by `set-deliverable-status` and `deliver-work-package`. It uses the same projection of `test-events/` the review UI shows: every criterion has a test scenario, and every scenario's latest result passed and is not stale on every platform it counts on (the declared platforms when the configuration declares any). It returns what failed, for the refusal, or the runs used, for the evidence.
+  - **Evidence** is the commit (`git rev-parse HEAD`, or none when it is unknown) and, for each run used, its id, source, platform, commit and whether it had uncommitted changes.
+  - **Locking.** Once a work package is delivered, every command that would change it or its deliverables refuses, except links from other work packages to it.
+  - **Unfinished** means neither deprecated nor in a delivered work package. The one-unfinished-deliverable rule, reconcile's rule check and FEAT-048 use this meaning.
+  - **The model stays independent of Git.** Everything shown comes from recorded events; nothing is worked out from branches.
+
+  ## This work package
+
+  - `set-deliverable-status --deliverable DEL-001 --status not_started|in_progress|done [--reason TEXT]`, in either direction, refusing the status it already has.
+  - Done for tasks and owner actions, recording the commit when it is known; done for criteria deliverables refused for now.
+  - The work package's worked-out status in the model file.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-415
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a new deliverable, when the model is rebuilt, then its status is not started.
+      - acceptance_criterion_id: AC-416
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them.
+      - acceptance_criterion_id: AC-417
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change.
+      - acceptance_criterion_id: AC-423
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a task or an owner action, when it is set to done, then it is done without needing any test results.
+      - acceptance_criterion_id: AC-424
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started.
+      - acceptance_criterion_id: AC-425
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress.
+      - acceptance_criterion_id: AC-426
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done.
+    description: Deliverable statuses set in either direction, done for tasks and owner actions, and work package statuses worked out.
+    id: DEL-008
+    kind: criteria
+    last_event_id: EVT-20261222-0259
+    name: Deliverable and work package statuses
+    out_of_date: false
+    revision: 8
+depends_on: []
+id: WP-006
+last_event_id: EVT-20261222-0231
+name: Deliverable statuses
+out_of_date: false
+revision: 1
+size: medium

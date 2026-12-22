@@ -1,0 +1,44 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: "Show deliverable and work package statuses and evidence in the model files, and through MCP: `get_entity` returns status, evidence and a test status worked out from current results, and `list_entities` filters work packages and deliverables by status."
+context:
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-438
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence.
+      - acceptance_criterion_id: AC-439
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
+    description: Statuses and evidence in the model files and through MCP.
+    id: DEL-013
+    kind: criteria
+    last_event_id: EVT-20261222-0282
+    name: Statuses in the model and MCP
+    out_of_date: false
+    revision: 3
+depends_on:
+  - WP-008
+  - WP-009
+id: WP-011
+last_event_id: EVT-20261222-0249
+name: Statuses in the model and MCP
+out_of_date: false
+revision: 4
+size: small
