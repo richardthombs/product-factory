@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0016
+type: RequirementAdded
+occurred_at: 2026-12-22T11:30:50.228Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-046
+        expected_revision: 3
+payload:
+  requirement_id: REQ-125
+  feature_id: FEAT-046
+  description: The system shall let deliverables be added to a work package,
+    changed, and moved to another work package. Each deliverable has a DEL-nnn
+    id, a kind of criteria, task or owner action, a name and a description;
+    tasks and owner actions also state what done means.

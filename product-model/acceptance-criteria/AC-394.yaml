@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-394
+last_event_id: EVT-20261222-0069
+requirement_id: REQ-135
+revision: 1
+tests: []
+text: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.

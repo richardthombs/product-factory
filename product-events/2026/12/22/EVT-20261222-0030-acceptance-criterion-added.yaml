@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0030
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T11:31:47.816Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-126
+        expected_revision: 10
+payload:
+  acceptance_criterion_id: AC-369
+  requirement_id: REQ-126
+  text: Given a criterion in a deliverable, when it is removed, then the
+    deliverable no longer contains it and the criterion can be added to another
+    deliverable.

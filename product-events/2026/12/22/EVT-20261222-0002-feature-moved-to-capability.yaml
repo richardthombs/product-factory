@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20261222-0002
+type: FeatureMovedToCapability
+occurred_at: 2026-12-22T08:52:32.294Z
+actor:
+  type: agent
+  id: product_model_steward
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-012
+        expected_revision: 9
+      - entity_type: capability
+        entity_id: CAP-002
+        expected_revision: 10
+      - entity_type: capability
+        entity_id: CAP-007
+        expected_revision: 1
+payload:
+  feature_id: FEAT-012
+  capability_id: CAP-007

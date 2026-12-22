@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-367
+last_event_id: EVT-20261222-0028
+requirement_id: REQ-126
+revision: 1
+tests: []
+text: Given a criterion already in another unfinished deliverable, when it is added, then the command stops and names that deliverable.

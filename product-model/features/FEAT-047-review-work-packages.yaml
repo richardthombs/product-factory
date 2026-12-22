@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-007
+description: Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
+id: FEAT-047
+last_event_id: EVT-20261222-0046
+name: Review work packages
+requirement_ids: []
+revision: 2
+status: proposed
+status_reason: Agreed as a later feature; requirements not yet drafted.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-350
+last_event_id: EVT-20261222-0008
+requirement_id: REQ-123
+revision: 1
+tests: []
+text: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model.

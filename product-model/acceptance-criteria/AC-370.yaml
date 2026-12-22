@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-370
+last_event_id: EVT-20261222-0032
+requirement_id: REQ-127
+revision: 1
+tests: []
+text: Given a criterion that has changed since it was added to a deliverable, when it is updated with a reason, then its target revision and text become the current ones and the event records the reason.

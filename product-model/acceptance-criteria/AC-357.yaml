@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-357
+last_event_id: EVT-20261222-0017
+requirement_id: REQ-125
+revision: 1
+tests: []
+text: Given a work package, when create-deliverable runs with a kind, a name and a description, then it allocates the next DEL- id and adds the deliverable to that work package.

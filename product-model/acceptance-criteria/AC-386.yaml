@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-386
+last_event_id: EVT-20261222-0058
+requirement_id: REQ-132
+revision: 1
+tests: []
+text: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.

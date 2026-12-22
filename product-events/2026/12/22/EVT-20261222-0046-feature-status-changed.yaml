@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261222-0046
+type: FeatureStatusChanged
+occurred_at: 2026-12-22T11:33:01.812Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-047
+        expected_revision: 1
+payload:
+  feature_id: FEAT-047
+  status: proposed
+  reason: Agreed as a later feature; requirements not yet drafted.

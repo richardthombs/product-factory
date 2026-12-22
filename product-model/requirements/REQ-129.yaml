@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-374
+  - AC-375
+  - AC-376
+description: The system shall write work packages and deliverables to the generated model and make them available through the MCP get_entity and list_entities tools.
+feature_id: FEAT-046
+id: REQ-129
+last_event_id: EVT-20261222-0040
+revision: 4

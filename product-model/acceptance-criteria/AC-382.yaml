@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-382
+last_event_id: EVT-20261222-0053
+requirement_id: REQ-131
+revision: 1
+tests: []
+text: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.

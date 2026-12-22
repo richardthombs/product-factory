@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0056
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T12:10:03.500Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-132
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-384
+  requirement_id: REQ-132
+  text: Given an acceptance criterion reworded on the branch, when the delta page
+    is opened, then it shows the text at the merge-base and on the branch, with
+    the differences marked.

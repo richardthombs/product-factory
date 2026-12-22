@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-364
+last_event_id: EVT-20261222-0025
+requirement_id: REQ-126
+revision: 1
+tests: []
+text: Given no base branch named and no delivered deliverable that contained the criterion, when the criterion is added, then its starting revision is recorded as unknown.

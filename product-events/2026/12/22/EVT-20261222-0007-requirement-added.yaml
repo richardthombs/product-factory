@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0007
+type: RequirementAdded
+occurred_at: 2026-12-22T11:30:11.478Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-046
+        expected_revision: 1
+payload:
+  requirement_id: REQ-123
+  feature_id: FEAT-046
+  description: The system shall let a work package be created and changed, with a
+    WP-nnn id, a name, a brief in Markdown, and an optional size of small,
+    medium or large.

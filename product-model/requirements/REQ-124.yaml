@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-353
+  - AC-354
+  - AC-355
+  - AC-356
+description: The system shall let a work package depend on other work packages, and refer to other work packages for context.
+feature_id: FEAT-046
+id: REQ-124
+last_event_id: EVT-20261222-0015
+revision: 5

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-388
+  - AC-389
+description: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
+feature_id: FEAT-048
+id: REQ-133
+last_event_id: EVT-20261222-0062
+revision: 3

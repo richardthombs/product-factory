@@ -20,6 +20,9 @@ capabilities:
   - capability_id: CAP-006
     status: delivered
     status_reason: "All four features are implemented: /mcp on the review server, looking up, searching and changing the product model."
+  - capability_id: CAP-007
+    status: shaping
+    status_reason: Branch delta and reconcile are delivered; recorded delivery plans and work packages are being shaped.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -65,11 +68,11 @@ features:
     feature_id: FEAT-011
     status: implemented
     status_reason: Verified is derived from test results instead of being recorded.
-  - capability_id: CAP-002
+  - capability_id: CAP-007
     feature_id: FEAT-012
     status: implemented
     status_reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
-  - capability_id: CAP-002
+  - capability_id: CAP-007
     feature_id: FEAT-013
     status: implemented
     status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
@@ -77,7 +80,7 @@ features:
     feature_id: FEAT-014
     status: implemented
     status_reason: change-feature now also changes a feature's name, and refuses when nothing would change.
-  - capability_id: CAP-002
+  - capability_id: CAP-007
     feature_id: FEAT-015
     status: implemented
     status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
@@ -203,5 +206,17 @@ features:
     feature_id: FEAT-045
     status: implemented
     status_reason: The search tool finds entities containing every word of a query (part 3 of docs/cap006_implementation_plan.md).
+  - capability_id: CAP-007
+    feature_id: FEAT-046
+    status: defining
+    status_reason: Requirements drafted; agreed in discussion of how CAP-007 records work packages.
+  - capability_id: CAP-007
+    feature_id: FEAT-047
+    status: proposed
+    status_reason: Agreed as a later feature; requirements not yet drafted.
+  - capability_id: CAP-007
+    feature_id: FEAT-048
+    status: defining
+    status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
 implementation_ready_features: []
 product_id: PROD-001

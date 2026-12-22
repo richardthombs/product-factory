@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261222-0001
+type: CapabilityAdded
+occurred_at: 2026-12-22T08:52:25.927Z
+actor:
+  type: agent
+  id: capability_modeller
+payload:
+  capability_id: CAP-007
+  name: Plan delivery of product changes
+  description: Enables users to turn the product changes proposed on a branch into
+    a plan for delivering them, starting from a branch that reconciles cleanly
+    with the base branch, without prescribing how the changes are implemented.

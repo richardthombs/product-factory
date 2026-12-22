@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-388
+last_event_id: EVT-20261222-0061
+requirement_id: REQ-133
+revision: 1
+tests: []
+text: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.

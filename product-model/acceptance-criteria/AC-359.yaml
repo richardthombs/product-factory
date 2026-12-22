@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-359
+last_event_id: EVT-20261222-0019
+requirement_id: REQ-125
+revision: 1
+tests: []
+text: Given a deliverable, when it is moved to another work package, then it keeps its id and contents.

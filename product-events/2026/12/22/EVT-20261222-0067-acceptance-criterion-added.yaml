@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0067
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T12:10:47.660Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-135
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-392
+  requirement_id: REQ-135
+  text: Given the delta page is open, when a product event is added on the branch,
+    then the page shows the new delta.

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0052
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T12:09:48.143Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-381
+  requirement_id: REQ-131
+  text: Given that neither origin/main nor main can be found, when the delta page
+    is opened, then it says so and names the branches it looked for, instead of
+    showing an empty delta.

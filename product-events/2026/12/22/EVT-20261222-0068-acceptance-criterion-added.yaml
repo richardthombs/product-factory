@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0068
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T12:10:51.669Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-135
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-393
+  requirement_id: REQ-135
+  text: Given the delta page is open, when the merge-base moves, for example after
+    a rebase onto main, then the page shows the delta since the new merge-base.

@@ -1,0 +1,20 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-007
+description: Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
+id: FEAT-046
+last_event_id: EVT-20261222-0044
+name: Record work packages
+requirement_ids:
+  - REQ-123
+  - REQ-124
+  - REQ-125
+  - REQ-126
+  - REQ-127
+  - REQ-128
+  - REQ-129
+  - REQ-130
+revision: 10
+status: defining
+status_reason: Requirements drafted; agreed in discussion of how CAP-007 records work packages.

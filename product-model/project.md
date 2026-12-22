@@ -8,13 +8,13 @@ Event-sourced product knowledge system for agent-driven software delivery.
 # Summary
 
 - Product ID: PROD-001
-- Capabilities: 6
-- Features: 45
-- Requirements: 122
-- Acceptance Criteria: 349
+- Capabilities: 7
+- Features: 48
+- Requirements: 135
+- Acceptance Criteria: 395
 - Tests: 386
-- Projected from events: 1339
-- Last event: EVT-20261221-0161 @ 2026-12-21T21:13:37.139Z
+- Projected from events: 1410
+- Last event: EVT-20261222-0071 @ 2026-12-22T12:11:03.738Z
 
 # Capabilities
 
@@ -297,71 +297,6 @@ Requirements:
     - **AC-219**: Given create-test run with --exclude-platform windows, when the scenario is created, then its TestCreated event and the projected test record that it is excluded from windows. `TEST-248`.
     - **AC-220**: Given an existing scenario, when change-test is run with --exclude-platform, then its excluded platforms are replaced; when run with --no-excluded-platforms, then it applies to every platform again; and its description is unchanged unless one is also given. `TEST-249`.
     - **AC-221**: Given an excluded platform that is not a valid platform name, when create-test or change-test runs, then it fails, names the problem and writes no event. `TEST-250`.
-
-### FEAT-012 — Report branch delta (implemented)
-
-Reports the net product delta between a working branch and a base branch.
-Status reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
-
-
-Requirements:
-
-- **REQ-012**: The system shall compare the current branch against a base branch and report the product events unique to the current branch.
-  - Acceptance criteria:
-    - **AC-018**: Given a working branch with product events not contained in the base branch, when the branch-delta helper is run, then it reports the branch-only product events relative to the base branch. `TEST-019`.
-    - **AC-019**: Given a base branch that cannot be resolved, when the branch-delta helper is run, then it fails instead of emitting a trusted branch-delta report. `TEST-020`.
-
-- **REQ-013**: The system shall summarize net changed product entities and inferred change categories in the branch-delta report relative to the base branch.
-  - Acceptance criteria:
-    - **AC-020**: Given branch-only product events affecting capabilities, features, requirements, acceptance criteria, or tests, when the branch-delta helper is run, then it reports changed entities grouped by entity type and change kind based on their net difference from the base branch. `TEST-021`.
-    - **AC-021**: Given entities that are added and then further refined only on the working branch, when the branch-delta helper is run, then it reports them as added and infers change categories from the net branch delta rather than intermediate branch-only churn. `TEST-022`.
-
-- **REQ-014**: The system shall report impacted product entities and write standard branch-delta artifacts for the current branch based on the net branch delta.
-  - Acceptance criteria:
-    - **AC-022**: Given net changed entities in the branch delta, when the branch-delta helper is run, then it reports the impacted capabilities, features, requirements, acceptance criteria, and tests related to those changes. `TEST-023`, `TEST-024`.
-    - **AC-023**: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels. `TEST-025`, `TEST-026`.
-
-- **REQ-090**: branch-delta and reconcile-events shall take the base branch's events from the working tree wherever they are unchanged since the current branch left the base branch, reading from Git only the events the base branch gained or changed since then, so that the number of Git commands they run does not grow with the number of events. They shall stop with an error naming any event file that existed when the current branch left the base branch and has since been changed or removed on it.
-  - Acceptance criteria:
-    - **AC-227**: Given a base branch with many events and a current branch that adds a few, when the base branch's events are loaded, then the same number of Git commands is run whether the base branch has 20 events or 200, and the events loaded are exactly those on the base branch. `TEST-256`.
-    - **AC-228**: Given a base branch that gained or changed events after the current branch left it, when its events are loaded, then those events are read from the base branch, even where the working tree has a file of the same name. `TEST-257`.
-    - **AC-229**: Given an event file that existed when the current branch left the base branch, when it has been changed or deleted on the current branch or in the working tree, then branch-delta and reconcile-events stop with an error naming the file and saying that accepted events must not be changed. `TEST-258`.
-
-### FEAT-013 — Derive work packages from branch delta (implemented)
-
-Derives deterministic implementation work packages from the net branch-delta report.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
-
-
-Requirements:
-
-- **REQ-015**: The system shall derive deterministic work-package proposals from the net branch delta by grouping net changed scope into coherent implementation slices.
-  - Acceptance criteria:
-    - **AC-024**: Given a net branch delta with changed entities under one feature, when the derive-work-packages helper is run, then it emits a work-package proposal that groups that net changed scope under that feature. `TEST-027`.
-    - **AC-025**: Given a net branch delta with changed entities, when the derive-work-packages helper is run, then each derived work package includes its scoped capability, feature, requirement, acceptance-criterion, and test ids together with rationale and dependency information for that net changed scope. `TEST-028`.
-
-### FEAT-015 — Reconcile branch-only events (implemented)
-
-Replays branch-only product events against the latest accepted entity state and reports stale or conflicting proposals before merge.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
-
-
-Requirements:
-
-- **REQ-017**: The system shall reconcile branch-only product events against the latest accepted entity revisions on a chosen base branch.
-  - Acceptance criteria:
-    - **AC-027**: Given branch-only events whose concurrency preconditions match the latest accepted state, when the reconcile-events helper is run against a base branch, then it exits successfully without writing reconciliation artifacts and without producing stdout or stderr. `TEST-031`, `TEST-038`.
-    - **AC-028**: Given a branch-only event whose expected entity revision or expected last entity event id no longer matches the latest accepted state for that same entity, when reconcile-events is run, then it reports a reconciliation conflict and fails. `TEST-032`.
-    - **AC-029**: Given an unrelated accepted event for another entity, when reconcile-events compares expected_last_entity_event_id for a branch event, then it compares only against the most recent accepted event that affected the referenced entity. `TEST-033`.
-
-- **REQ-018**: The system shall write standard reconciliation artifacts and support merge-gate enforcement for stale branch proposals.
-  - Acceptance criteria:
-    - **AC-030**: Given reconcile-events finds reconciliation conflicts and is run without a custom output path, when it completes, then it writes branch-delta/reconciliation.yaml and branch-delta/reconciliation.md as gitignored branch-local artifacts. `TEST-034`, `TEST-039`.
-    - **AC-031**: Given reconciliation against the latest target branch fails, when reconcile-events is run in local workflow or CI, then it exits non-zero so merge gating can block acceptance. `TEST-035`.
-
-- **REQ-034**: The system shall reconcile a branch by replaying every accepted base-branch event first and then applying the branch-only events, in replay order, on top of that state.
-  - Acceptance criteria:
-    - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
 
 ### FEAT-019 — Order product events deterministically (implemented)
 
@@ -1132,3 +1067,183 @@ Requirements:
     - **AC-347**: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text. `TEST-378`.
     - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true. `TEST-379`.
     - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out. `TEST-380`.
+
+## CAP-007 — Plan delivery of product changes (shaping)
+
+Enables users to turn the product changes proposed on a branch into a plan for delivering them, starting from a branch that reconciles cleanly with the base branch, without prescribing how the changes are implemented.
+Status reason: Branch delta and reconcile are delivered; recorded delivery plans and work packages are being shaped.
+
+
+### FEAT-012 — Report branch delta (implemented)
+
+Reports the net product delta between a working branch and a base branch.
+Status reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
+
+
+Requirements:
+
+- **REQ-012**: The system shall compare the current branch against a base branch and report the product events unique to the current branch.
+  - Acceptance criteria:
+    - **AC-018**: Given a working branch with product events not contained in the base branch, when the branch-delta helper is run, then it reports the branch-only product events relative to the base branch. `TEST-019`.
+    - **AC-019**: Given a base branch that cannot be resolved, when the branch-delta helper is run, then it fails instead of emitting a trusted branch-delta report. `TEST-020`.
+
+- **REQ-013**: The system shall summarize net changed product entities and inferred change categories in the branch-delta report relative to the base branch.
+  - Acceptance criteria:
+    - **AC-020**: Given branch-only product events affecting capabilities, features, requirements, acceptance criteria, or tests, when the branch-delta helper is run, then it reports changed entities grouped by entity type and change kind based on their net difference from the base branch. `TEST-021`.
+    - **AC-021**: Given entities that are added and then further refined only on the working branch, when the branch-delta helper is run, then it reports them as added and infers change categories from the net branch delta rather than intermediate branch-only churn. `TEST-022`.
+
+- **REQ-014**: The system shall report impacted product entities and write standard branch-delta artifacts for the current branch based on the net branch delta.
+  - Acceptance criteria:
+    - **AC-022**: Given net changed entities in the branch delta, when the branch-delta helper is run, then it reports the impacted capabilities, features, requirements, acceptance criteria, and tests related to those changes. `TEST-023`, `TEST-024`.
+    - **AC-023**: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels. `TEST-025`, `TEST-026`.
+
+- **REQ-090**: branch-delta and reconcile-events shall take the base branch's events from the working tree wherever they are unchanged since the current branch left the base branch, reading from Git only the events the base branch gained or changed since then, so that the number of Git commands they run does not grow with the number of events. They shall stop with an error naming any event file that existed when the current branch left the base branch and has since been changed or removed on it.
+  - Acceptance criteria:
+    - **AC-227**: Given a base branch with many events and a current branch that adds a few, when the base branch's events are loaded, then the same number of Git commands is run whether the base branch has 20 events or 200, and the events loaded are exactly those on the base branch. `TEST-256`.
+    - **AC-228**: Given a base branch that gained or changed events after the current branch left it, when its events are loaded, then those events are read from the base branch, even where the working tree has a file of the same name. `TEST-257`.
+    - **AC-229**: Given an event file that existed when the current branch left the base branch, when it has been changed or deleted on the current branch or in the working tree, then branch-delta and reconcile-events stop with an error naming the file and saying that accepted events must not be changed. `TEST-258`.
+
+### FEAT-013 — Derive work packages from branch delta (implemented)
+
+Derives deterministic implementation work packages from the net branch-delta report.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
+
+Requirements:
+
+- **REQ-015**: The system shall derive deterministic work-package proposals from the net branch delta by grouping net changed scope into coherent implementation slices.
+  - Acceptance criteria:
+    - **AC-024**: Given a net branch delta with changed entities under one feature, when the derive-work-packages helper is run, then it emits a work-package proposal that groups that net changed scope under that feature. `TEST-027`.
+    - **AC-025**: Given a net branch delta with changed entities, when the derive-work-packages helper is run, then each derived work package includes its scoped capability, feature, requirement, acceptance-criterion, and test ids together with rationale and dependency information for that net changed scope. `TEST-028`.
+
+### FEAT-015 — Reconcile branch-only events (implemented)
+
+Replays branch-only product events against the latest accepted entity state and reports stale or conflicting proposals before merge.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
+
+Requirements:
+
+- **REQ-017**: The system shall reconcile branch-only product events against the latest accepted entity revisions on a chosen base branch.
+  - Acceptance criteria:
+    - **AC-027**: Given branch-only events whose concurrency preconditions match the latest accepted state, when the reconcile-events helper is run against a base branch, then it exits successfully without writing reconciliation artifacts and without producing stdout or stderr. `TEST-031`, `TEST-038`.
+    - **AC-028**: Given a branch-only event whose expected entity revision or expected last entity event id no longer matches the latest accepted state for that same entity, when reconcile-events is run, then it reports a reconciliation conflict and fails. `TEST-032`.
+    - **AC-029**: Given an unrelated accepted event for another entity, when reconcile-events compares expected_last_entity_event_id for a branch event, then it compares only against the most recent accepted event that affected the referenced entity. `TEST-033`.
+
+- **REQ-018**: The system shall write standard reconciliation artifacts and support merge-gate enforcement for stale branch proposals.
+  - Acceptance criteria:
+    - **AC-030**: Given reconcile-events finds reconciliation conflicts and is run without a custom output path, when it completes, then it writes branch-delta/reconciliation.yaml and branch-delta/reconciliation.md as gitignored branch-local artifacts. `TEST-034`, `TEST-039`.
+    - **AC-031**: Given reconciliation against the latest target branch fails, when reconcile-events is run in local workflow or CI, then it exits non-zero so merge gating can block acceptance. `TEST-035`.
+
+- **REQ-034**: The system shall reconcile a branch by replaying every accepted base-branch event first and then applying the branch-only events, in replay order, on top of that state.
+  - Acceptance criteria:
+    - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
+
+### FEAT-046 — Record work packages (defining)
+
+Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
+Status reason: Requirements drafted; agreed in discussion of how CAP-007 records work packages.
+
+
+Requirements:
+
+- **REQ-123**: The system shall let a work package be created and changed, with a WP-nnn id, a name, a brief in Markdown, and an optional size of small, medium or large.
+  - Acceptance criteria:
+    - **AC-350**: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model.
+    - **AC-351**: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes.
+    - **AC-352**: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change.
+
+- **REQ-124**: The system shall let a work package depend on other work packages, and refer to other work packages for context.
+  - Acceptance criteria:
+    - **AC-353**: Given two work packages, when a dependency of one on the other is added, then the model shows the dependency on the work package that depends.
+    - **AC-354**: Given a dependency that would create a loop, when it is added, then the command stops and names the work packages in the loop.
+    - **AC-355**: Given a work package, when it is made to depend on itself or to refer to itself for context, then the command stops.
+    - **AC-356**: Given an existing dependency or context reference, when it is removed, then the model no longer shows it.
+
+- **REQ-125**: The system shall let deliverables be added to a work package, changed, and moved to another work package. Each deliverable has a DEL-nnn id, a kind of criteria, task or owner action, a name and a description; tasks and owner actions also state what done means.
+  - Acceptance criteria:
+    - **AC-357**: Given a work package, when create-deliverable runs with a kind, a name and a description, then it allocates the next DEL- id and adds the deliverable to that work package.
+    - **AC-358**: Given a task or owner action without a statement of what done means, when it is created, then the command stops.
+    - **AC-359**: Given a deliverable, when it is moved to another work package, then it keeps its id and contents.
+
+- **REQ-126**: The system shall let acceptance criteria be added to, removed from and moved between criteria deliverables, recording for each criterion its starting revision and target revision with a copy of its text at each, and showing whether it is to be added, changed or removed.
+  - Acceptance criteria:
+    - **AC-360**: Given a criteria deliverable, when an acceptance criterion is added to it, then the criterion's current revision and text are recorded as its target.
+    - **AC-361**: Given a base branch on which the criterion exists, when the criterion is added with that base branch named, then its revision and text on the base branch are recorded as its starting revision.
+    - **AC-362**: Given a base branch on which the criterion does not exist, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added.
+    - **AC-363**: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
+    - **AC-364**: Given no base branch named and no delivered deliverable that contained the criterion, when the criterion is added, then its starting revision is recorded as unknown.
+    - **AC-365**: Given a deprecated acceptance criterion, when it is added to a criteria deliverable, then it is shown as to be removed, meaning its behaviour and tests are to be taken out.
+    - **AC-366**: Given a task or owner action deliverable, when an acceptance criterion is added to it, then the command stops.
+    - **AC-367**: Given a criterion already in another unfinished deliverable, when it is added, then the command stops and names that deliverable.
+    - **AC-368**: Given a criterion in one deliverable, when it is moved to another criteria deliverable, then it keeps its recorded revisions and text.
+    - **AC-369**: Given a criterion in a deliverable, when it is removed, then the deliverable no longer contains it and the criterion can be added to another deliverable.
+
+- **REQ-127**: The system shall let a criterion in a deliverable be updated to the criterion's current revision, with a reason.
+  - Acceptance criteria:
+    - **AC-370**: Given a criterion that has changed since it was added to a deliverable, when it is updated with a reason, then its target revision and text become the current ones and the event records the reason.
+    - **AC-371**: Given a criterion whose recorded target is its current revision, when it is updated, then the command stops and explains that nothing would change.
+
+- **REQ-128**: The system shall show, for each criterion in a deliverable, and for the deliverable and work package containing it, whether the criterion's current revision differs from its recorded target.
+  - Acceptance criteria:
+    - **AC-372**: Given a criterion changed after it was added to a deliverable, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date.
+    - **AC-373**: Given a criterion deprecated after it was added to a deliverable as to be added or changed, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date.
+
+- **REQ-129**: The system shall write work packages and deliverables to the generated model and make them available through the MCP get_entity and list_entities tools.
+  - Acceptance criteria:
+    - **AC-374**: Given work package events, when the model is rebuilt, then each work package has its own file in product-model/work-packages/ listing its deliverables, links and criteria.
+    - **AC-375**: Given a WP- or DEL- id, when MCP get_entity is called with it, then it returns the entity with its contents and every change to it.
+    - **AC-376**: Given work packages and deliverables, when MCP list_entities is called for either type, then it lists them in id order, a page at a time.
+
+- **REQ-130**: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
+  - Acceptance criteria:
+    - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables.
+    - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities.
+
+### FEAT-047 — Review work packages (proposed)
+
+Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
+Status reason: Agreed as a later feature; requirements not yet drafted.
+
+
+- No requirements defined.
+
+### FEAT-048 — Review branch delta (defining)
+
+Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
+Status reason: Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates.
+
+
+Requirements:
+
+- **REQ-131**: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
+  - Acceptance criteria:
+    - **AC-379**: Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed.
+    - **AC-380**: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
+    - **AC-381**: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
+    - **AC-382**: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
+    - **AC-383**: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+
+- **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
+  - Acceptance criteria:
+    - **AC-384**: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
+    - **AC-385**: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
+    - **AC-386**: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
+    - **AC-387**: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
+
+- **REQ-133**: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
+  - Acceptance criteria:
+    - **AC-388**: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
+    - **AC-389**: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
+
+- **REQ-134**: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
+  - Acceptance criteria:
+    - **AC-390**: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
+    - **AC-391**: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+
+- **REQ-135**: The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves.
+  - Acceptance criteria:
+    - **AC-392**: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
+    - **AC-393**: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
+    - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
+    - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-355
+last_event_id: EVT-20261222-0014
+requirement_id: REQ-124
+revision: 1
+tests: []
+text: Given a work package, when it is made to depend on itself or to refer to itself for context, then the command stops.

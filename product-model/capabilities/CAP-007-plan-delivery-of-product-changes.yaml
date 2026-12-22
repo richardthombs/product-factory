@@ -1,0 +1,17 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables users to turn the product changes proposed on a branch into a plan for delivering them, starting from a branch that reconciles cleanly with the base branch, without prescribing how the changes are implemented.
+feature_ids:
+  - FEAT-012
+  - FEAT-013
+  - FEAT-015
+  - FEAT-046
+  - FEAT-047
+  - FEAT-048
+id: CAP-007
+last_event_id: EVT-20261222-0047
+name: Plan delivery of product changes
+revision: 8
+status: shaping
+status_reason: Branch delta and reconcile are delivered; recorded delivery plans and work packages are being shaped.

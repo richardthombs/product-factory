@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-375
+last_event_id: EVT-20261222-0039
+requirement_id: REQ-129
+revision: 1
+tests: []
+text: Given a WP- or DEL- id, when MCP get_entity is called with it, then it returns the entity with its contents and every change to it.

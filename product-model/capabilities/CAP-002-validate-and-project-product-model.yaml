@@ -7,13 +7,10 @@ feature_ids:
   - FEAT-005
   - FEAT-006
   - FEAT-007
-  - FEAT-012
-  - FEAT-013
-  - FEAT-015
   - FEAT-019
 id: CAP-002
-last_event_id: EVT-20261221-0161
+last_event_id: EVT-20261222-0004
 name: Validate and project product model
-revision: 10
+revision: 13
 status: delivered
 status_reason: All 8 of its features are implemented.

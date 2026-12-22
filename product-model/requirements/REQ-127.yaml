@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-370
+  - AC-371
+description: The system shall let a criterion in a deliverable be updated to the criterion's current revision, with a reason.
+feature_id: FEAT-046
+id: REQ-127
+last_event_id: EVT-20261222-0033
+revision: 3

@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-357
+  - AC-358
+  - AC-359
+description: The system shall let deliverables be added to a work package, changed, and moved to another work package. Each deliverable has a DEL-nnn id, a kind of criteria, task or owner action, a name and a description; tasks and owner actions also state what done means.
+feature_id: FEAT-046
+id: REQ-125
+last_event_id: EVT-20261222-0019
+revision: 4

@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0054
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T12:09:55.303Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-383
+  requirement_id: REQ-131
+  text: Given a branch event whose recorded time is earlier than events already on
+    main at the merge-base, when the delta page is opened, then that event is
+    still counted as a branch change, because branch changes are identified by
+    the event files present at the merge-base and not by time.

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0022
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T11:31:15.038Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-126
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-361
+  requirement_id: REQ-126
+  text: Given a base branch on which the criterion exists, when the criterion is
+    added with that base branch named, then its revision and text on the base
+    branch are recorded as its starting revision.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-380
+last_event_id: EVT-20261222-0051
+requirement_id: REQ-131
+revision: 1
+tests: []
+text: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.

@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-372
+  - AC-373
+description: The system shall show, for each criterion in a deliverable, and for the deliverable and work package containing it, whether the criterion's current revision differs from its recorded target.
+feature_id: FEAT-046
+id: REQ-128
+last_event_id: EVT-20261222-0036
+revision: 3
