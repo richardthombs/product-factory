@@ -855,6 +855,15 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
         break;
       }
+      case "DeliverableStatusChanged": {
+        const { deliverable_id: id } = loaded.event.payload;
+        if (!deliverables.has(id)) {
+          errors.push({ path: loaded.path, message: `DeliverableStatusChanged references missing deliverable '${id}'` });
+          break;
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
       default: {
         assertNever(loaded.event);
       }
@@ -1025,6 +1034,7 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       DeliverableCriterionRemoved: 0,
       DeliverableCriterionMoved: 0,
       DeliverableCriterionUpdated: 0,
+      DeliverableStatusChanged: 0,
     },
   );
 }

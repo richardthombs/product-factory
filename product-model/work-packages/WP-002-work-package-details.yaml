@@ -63,6 +63,7 @@ deliverables:
     name: Work package details
     out_of_date: false
     revision: 8
+    status: not_started
 depends_on:
   - WP-001
 id: WP-002
@@ -71,3 +72,4 @@ name: Work package details
 out_of_date: false
 revision: 4
 size: small
+status: not_started

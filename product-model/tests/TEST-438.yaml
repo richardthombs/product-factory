@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-424
+description: Work out the status of a work package with no deliverables and of one whose deliverables are all not started; both are not started.
+id: TEST-438
+last_event_id: EVT-20261222-0299
+revision: 1

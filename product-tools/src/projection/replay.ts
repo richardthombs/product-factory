@@ -483,9 +483,18 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
         description: event.payload.description,
         ...(event.payload.done_when !== undefined ? { doneWhen: event.payload.done_when } : {}),
         criteria: [],
+        status: "not_started",
       });
       workPackage.deliverableIds = withLink(workPackage.deliverableIds, event.payload.deliverable_id, true);
       touchEntity(state.entityRevisions, "deliverable", event.payload.deliverable_id, event.id);
+      break;
+    }
+    case "DeliverableStatusChanged": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      deliverable.status = event.payload.status;
+      deliverable.statusReason = event.payload.reason;
+      deliverable.evidence = event.payload.evidence;
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
       break;
     }
     case "DeliverableChanged": {

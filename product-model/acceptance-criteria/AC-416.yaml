@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-416
-last_event_id: EVT-20261222-0199
+last_event_id: EVT-20261222-0296
 requirement_id: REQ-141
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-435
 text: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them.

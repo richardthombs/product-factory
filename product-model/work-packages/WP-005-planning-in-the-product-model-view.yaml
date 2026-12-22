@@ -36,14 +36,18 @@ deliverables:
     name: Planning on acceptance criteria
     out_of_date: false
     revision: 3
+    status: not_started
   - description: Describe the work packages view in README.md's review UI section.
     done_when: README.md's review UI section describes the work packages view, and how to open it from an acceptance criterion.
+    evidence:
+      commit: d0f541436f1bda0e0eb6469d95c56cf3b8a1b860
     id: DEL-006
     kind: task
-    last_event_id: EVT-20261222-0159
+    last_event_id: EVT-20261222-0302
     name: Document the work packages view
     out_of_date: false
-    revision: 1
+    revision: 2
+    status: done
   - description: The product owner looks through this branch's own work packages in the review UI.
     done_when: The product owner has looked through the work packages for FEAT-047 in the review UI and has said the view is fine, or what to change.
     id: DEL-007
@@ -52,6 +56,7 @@ deliverables:
     name: Review the work packages view
     out_of_date: false
     revision: 1
+    status: not_started
 depends_on:
   - WP-001
   - WP-004
@@ -61,3 +66,4 @@ name: Planning in the product model view
 out_of_date: false
 revision: 5
 size: small
+status: in_progress

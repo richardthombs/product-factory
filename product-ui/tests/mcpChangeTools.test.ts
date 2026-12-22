@@ -55,7 +55,7 @@ describe("MCP tools that change the product model", () => {
     const tools = new Map((await (await client(server)).listTools()).tools.map((tool) => [tool.name, tool]));
 
     const commands = SUB_COMMAND_NAMES.filter((name) => /^(create|change|move|deprecate|add|remove|update)-|^set-.+-status$/.test(name));
-    expect(commands).toHaveLength(35);
+    expect(commands).toHaveLength(36);
     expect(CHANGE_COMMANDS.map((spec) => spec.name).sort()).toEqual([...commands].sort());
     for (const command of commands) {
       const tool = tools.get(command.replaceAll("-", "_"));

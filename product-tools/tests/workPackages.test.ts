@@ -86,6 +86,7 @@ describe("work packages", () => {
       depends_on: [],
       context: [],
       brief: "Introduce work packages.\n\n- one\n- two",
+      status: "not_started",
       out_of_date: false,
       deliverables: [],
     });

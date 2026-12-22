@@ -5,7 +5,7 @@ import {
 } from "../../../product-tools/src/domain/status.js";
 import { getEntityRevision } from "../../../product-tools/src/projection/replay.js";
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
-import type { EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
+import type { DeliverableStatus, EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
 import type { LoadedEvent } from "../../../product-tools/src/validation/types.js";
 import type { GitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
 import {
@@ -323,6 +323,9 @@ function withDeliverableChanges(own: ChangeView[], deliverables: ChangeView[], e
   return [...own, ...deliverables].sort((a, b) => (position.get(b.eventId) ?? 0) - (position.get(a.eventId) ?? 0));
 }
 
+/** How deliverable statuses read in a changelog. */
+const DELIVERABLE_STATUS_LABELS: Record<DeliverableStatus, string> = { not_started: "Not started", in_progress: "In progress", done: "Done" };
+
 export function describeChange(event: ProductEvent, entityId: string): ChangeView {
   const [summary, detail] = summarise(event, entityId);
   return {
@@ -445,6 +448,8 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
         : [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved out`, null];
     case "DeliverableCriterionUpdated":
       return [`Acceptance criterion ${event.payload.acceptance_criterion_id} updated`, event.payload.reason];
+    case "DeliverableStatusChanged":
+      return [`Status set to ${DELIVERABLE_STATUS_LABELS[event.payload.status]}`, event.payload.reason ?? (event.payload.evidence?.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null)];
   }
 }
 

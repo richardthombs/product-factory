@@ -63,6 +63,7 @@ deliverables:
     name: The done gate
     out_of_date: false
     revision: 6
+    status: not_started
 depends_on:
   - WP-006
 id: WP-007
@@ -71,3 +72,4 @@ name: The done gate
 out_of_date: false
 revision: 3
 size: medium
+status: not_started

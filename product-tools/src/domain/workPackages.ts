@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { ProductModelState } from "../projection/types.js";
-import { WORK_PACKAGE_SIZES, type EntityType, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
+import { WORK_PACKAGE_SIZES, type DeliverableStatus, type EntityType, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
 
 /** Whether a value is one of the sizes a work package may have. */
 export function isWorkPackageSize(value: string): value is WorkPackageSize {
@@ -51,6 +51,20 @@ export function dependencyLoop(
 /** A loop of work packages as people read it: WP-001 → WP-002 → WP-001. */
 export function describeLoop(loop: string[]): string {
   return loop.join(" → ");
+}
+
+/** A work package's status, worked out from its deliverables rather than recorded. */
+export type WorkPackageStatus = "not_started" | "in_progress" | "done";
+
+/**
+ * Not started while every deliverable is, or when there are none; done when
+ * every deliverable is; in progress otherwise.
+ */
+export function workPackageStatus(deliverables: Array<{ status: DeliverableStatus }>): WorkPackageStatus {
+  if (deliverables.every((deliverable) => deliverable.status === "not_started")) {
+    return "not_started";
+  }
+  return deliverables.every((deliverable) => deliverable.status === "done") ? "done" : "in_progress";
 }
 
 /**

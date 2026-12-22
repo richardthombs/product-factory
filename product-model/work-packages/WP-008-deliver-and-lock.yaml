@@ -73,6 +73,7 @@ deliverables:
     name: Delivering and locking
     out_of_date: false
     revision: 7
+    status: not_started
 depends_on:
   - WP-007
 id: WP-008
@@ -81,3 +82,4 @@ name: Deliver and lock
 out_of_date: false
 revision: 3
 size: medium
+status: not_started

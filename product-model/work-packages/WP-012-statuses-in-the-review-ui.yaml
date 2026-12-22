@@ -37,6 +37,7 @@ deliverables:
     name: Statuses in the review UI
     out_of_date: false
     revision: 3
+    status: not_started
   - description: Describe the delivery lifecycle and its commands in AGENTS.md, the README and the agent instructions init writes.
     done_when: AGENTS.md, the README and the init template describe set-deliverable-status, deliver-work-package and deprecate-deliverable, and the lifecycle from not started to delivered.
     id: DEL-015
@@ -45,6 +46,7 @@ deliverables:
     name: Document delivery tracking
     out_of_date: false
     revision: 1
+    status: not_started
   - description: The product owner delivers FEAT-047's work packages with the new commands.
     done_when: FEAT-047's work packages are delivered with the new commands, and the product owner has said the lifecycle works, or what to change.
     id: DEL-016
@@ -53,6 +55,7 @@ deliverables:
     name: Try the delivery lifecycle
     out_of_date: false
     revision: 1
+    status: not_started
 depends_on:
   - WP-011
 id: WP-012
@@ -61,3 +64,4 @@ name: Statuses in the review UI
 out_of_date: false
 revision: 4
 size: medium
+status: not_started

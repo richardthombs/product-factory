@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { CapabilityStatus, FeatureStatus } from "../domain/status.js";
-import type { DeliverableKind, EntityType, WorkPackageSize } from "../schemas/events.js";
+import type { DeliverableKind, DeliverableStatus, DeliveryEvidence, EntityType, WorkPackageSize } from "../schemas/events.js";
 
 export type ProductState = {
   id: string;
@@ -124,6 +124,12 @@ export type DeliverableState = {
   doneWhen?: string;
   /** For a criteria deliverable, its criteria in id order; empty for other kinds. */
   criteria: DeliverableCriterionState[];
+  /** How far it has got; not started until set otherwise. */
+  status: DeliverableStatus;
+  /** Why its status was last set, when a reason was given. */
+  statusReason?: string;
+  /** What showed it was done, while it is done. */
+  evidence?: DeliveryEvidence;
 };
 
 export type ProductModelState = {

@@ -57,6 +57,7 @@ deliverables:
     name: Work packages list
     out_of_date: false
     revision: 4
+    status: not_started
 depends_on: []
 id: WP-001
 last_event_id: EVT-20261222-0187
@@ -64,3 +65,4 @@ name: Work packages view
 out_of_date: false
 revision: 3
 size: medium
+status: not_started

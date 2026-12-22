@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-415
+description: Create a deliverable and rebuild the model; its status is not started.
+id: TEST-434
+last_event_id: EVT-20261222-0295
+revision: 1

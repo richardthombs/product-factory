@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-426
+description: Work out the status of a work package whose deliverables are all done; it is done.
+id: TEST-440
+last_event_id: EVT-20261222-0301
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-425
+description: Work out the status of a work package with one deliverable in progress and one not started, and of one with one done and one not started; both are in progress.
+id: TEST-439
+last_event_id: EVT-20261222-0300
+revision: 1

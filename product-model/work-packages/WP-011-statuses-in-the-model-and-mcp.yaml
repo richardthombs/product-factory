@@ -33,6 +33,7 @@ deliverables:
     name: Statuses in the model and MCP
     out_of_date: false
     revision: 3
+    status: not_started
 depends_on:
   - WP-008
   - WP-009
@@ -42,3 +43,4 @@ name: Statuses in the model and MCP
 out_of_date: false
 revision: 4
 size: small
+status: not_started

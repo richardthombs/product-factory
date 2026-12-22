@@ -53,6 +53,7 @@ deliverables:
     name: Deprecated deliverables
     out_of_date: false
     revision: 5
+    status: not_started
 depends_on:
   - WP-006
 id: WP-009
@@ -61,3 +62,4 @@ name: Deprecate deliverables
 out_of_date: false
 revision: 3
 size: small
+status: not_started

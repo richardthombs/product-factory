@@ -14,6 +14,7 @@ import type {
   ProjectionSummary,
 } from "./types.js";
 import { criterionChange, isCriterionOutOfDate, snapshotToPayload, startingToPayload } from "../domain/deliverables.js";
+import { workPackageStatus } from "../domain/workPackages.js";
 
 export const DEFAULT_MODEL_ROOT = path.resolve(process.cwd(), "product-model");
 
@@ -303,6 +304,7 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
         depends_on: workPackage.dependsOn,
         context: workPackage.context,
         brief: workPackage.brief,
+        status: workPackageStatus(workPackage.deliverableIds.map((deliverableId) => ({ status: state.deliverables.get(deliverableId)?.status ?? "not_started" }))),
         ...deliverablesAndOutOfDate(state, workPackage.deliverableIds),
       };
 
@@ -334,6 +336,9 @@ function deliverableDocument(state: ProductModelState, deliverableId: string) {
     name: deliverable.name,
     description: deliverable.description,
     ...(deliverable.doneWhen !== undefined ? { done_when: deliverable.doneWhen } : {}),
+    status: deliverable.status,
+    ...(deliverable.statusReason !== undefined ? { status_reason: deliverable.statusReason } : {}),
+    ...(deliverable.evidence !== undefined ? { evidence: deliverable.evidence } : {}),
     revision: revision.revision,
     last_event_id: revision.lastEventId,
     out_of_date: criteria.some((criterion) => criterion.out_of_date),

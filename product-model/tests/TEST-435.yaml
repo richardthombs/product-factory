@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-416
+description: Set a task deliverable to in progress, then done, then back to in progress with a reason; each writes one DeliverableStatusChanged event with the status and reason, and the model shows the latest.
+id: TEST-435
+last_event_id: EVT-20261222-0296
+revision: 1

@@ -86,7 +86,7 @@ describe("deliverables", () => {
     });
     const workPackage = await modelFile(store, "work-packages", "WP-001");
     expect(workPackage.deliverables).toEqual([
-      { id: "DEL-001", kind: "criteria", name: "Plans", description: "Criteria for Plans.", revision: 1, last_event_id: result.eventId, out_of_date: false, criteria: [] },
+      { id: "DEL-001", kind: "criteria", name: "Plans", description: "Criteria for Plans.", status: "not_started", revision: 1, last_event_id: result.eventId, out_of_date: false, criteria: [] },
     ]);
     // Adding a deliverable leaves the work package's own revision alone.
     expect(workPackage.revision).toBe(1);

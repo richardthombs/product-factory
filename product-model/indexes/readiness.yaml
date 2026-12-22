@@ -212,16 +212,15 @@ features:
     status_reason: --brief-file added for multi-line briefs (AC-410, AC-411). AC-363 still waits for the work package status feature.
   - capability_id: CAP-007
     feature_id: FEAT-047
-    status: in_delivery
-    status_reason: Building WP-001 Work packages view.
+    status: implemented
+    status_reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
   - capability_id: CAP-007
     feature_id: FEAT-048
     status: defining
     status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
   - capability_id: CAP-007
     feature_id: FEAT-049
-    status: implementation_ready
-    status_reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
-implementation_ready_features:
-  - FEAT-049
+    status: in_delivery
+    status_reason: Building WP-006 Deliverable statuses.
+implementation_ready_features: []
 product_id: PROD-001

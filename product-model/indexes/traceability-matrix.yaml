@@ -2297,8 +2297,8 @@ capabilities:
                 text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
             description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
             requirement_id: REQ-140
-        status: in_delivery
-        status_reason: Building WP-001 Work packages view.
+        status: implemented
+        status_reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
       - feature_id: FEAT-048
         feature_name: Review branch delta
         requirements:
@@ -2375,13 +2375,16 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-415
-                tests: []
+                tests:
+                  - TEST-434
                 text: Given a new deliverable, when the model is rebuilt, then its status is not started.
               - acceptance_criterion_id: AC-416
-                tests: []
+                tests:
+                  - TEST-435
                 text: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them.
               - acceptance_criterion_id: AC-417
-                tests: []
+                tests:
+                  - TEST-436
                 text: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change.
             description: The system shall record each deliverable's status as not started, in progress or done, set with set-deliverable-status.
             requirement_id: REQ-141
@@ -2402,19 +2405,23 @@ capabilities:
                 tests: []
                 text: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes.
               - acceptance_criterion_id: AC-423
-                tests: []
+                tests:
+                  - TEST-437
                 text: Given a task or an owner action, when it is set to done, then it is done without needing any test results.
             description: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
             requirement_id: REQ-142
           - acceptance_criteria:
               - acceptance_criterion_id: AC-424
-                tests: []
+                tests:
+                  - TEST-438
                 text: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started.
               - acceptance_criterion_id: AC-425
-                tests: []
+                tests:
+                  - TEST-439
                 text: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress.
               - acceptance_criterion_id: AC-426
-                tests: []
+                tests:
+                  - TEST-440
                 text: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done.
             description: The system shall work out each work package's status from its deliverables that are not deprecated.
             requirement_id: REQ-143
@@ -2472,11 +2479,11 @@ capabilities:
                 text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
             description: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
             requirement_id: REQ-147
-        status: implementation_ready
-        status_reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
+        status: in_delivery
+        status_reason: Building WP-006 Deliverable statuses.
 product_id: PROD-001
 projected_from:
-  event_count: 1631
-  last_event_id: EVT-20261222-0292
-  last_occurred_at: 2026-12-22T19:49:18.081Z
-  test_count: 433
+  event_count: 1641
+  last_event_id: EVT-20261222-0302
+  last_occurred_at: 2026-12-22T20:25:24.037Z
+  test_count: 440

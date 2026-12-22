@@ -26,7 +26,7 @@ export function parseDeliverableKind(kind: string): DeliverableKind {
   return normalised as DeliverableKind;
 }
 
-function requireDeliverable(state: ProductModelState, id: string): DeliverableState {
+export function requireDeliverable(state: ProductModelState, id: string): DeliverableState {
   const deliverable = state.deliverables.get(id);
   if (!deliverable) {
     throw new Error(`Deliverable '${id}' does not exist`);

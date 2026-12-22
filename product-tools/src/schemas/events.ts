@@ -41,6 +41,10 @@ export type WorkPackageSize = (typeof WORK_PACKAGE_SIZES)[number];
 export const DELIVERABLE_KINDS = ["criteria", "task", "owner_action"] as const;
 export type DeliverableKind = (typeof DELIVERABLE_KINDS)[number];
 
+/** How far a deliverable has got. Moving back is allowed until its work package is delivered. */
+export const DELIVERABLE_STATUSES = ["not_started", "in_progress", "done"] as const;
+export type DeliverableStatus = (typeof DELIVERABLE_STATUSES)[number];
+
 export const ENTITY_TYPES = [
   "product",
   "capability",
@@ -443,6 +447,42 @@ export const deliverableCriterionMovedPayloadSchema = z
   })
   .strict();
 
+/** A test run used as evidence: where it ran, at which commit, and whether it had uncommitted changes. */
+export const evidenceRunSchema = z
+  .object({
+    run_id: z.string().min(1),
+    /** "local", or the name of the configured source it was imported from. */
+    source: z.string().min(1),
+    platform: z.string().min(1).optional(),
+    commit: z.string().min(1).optional(),
+    dirty: z.boolean(),
+  })
+  .strict();
+
+/** What shows a deliverable is done: the commit, when known, and the test runs whose results were used. */
+export const deliveryEvidenceSchema = z
+  .object({
+    commit: z.string().min(1).optional(),
+    runs: z.array(evidenceRunSchema).optional(),
+  })
+  .strict();
+
+export const deliverableStatusChangedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    status: z.enum(DELIVERABLE_STATUSES),
+    reason: z.string().min(1).optional(),
+    evidence: deliveryEvidenceSchema.optional(),
+  })
+  .strict()
+  .refine((value) => value.evidence === undefined || value.status === "done", {
+    message: "only a DeliverableStatusChanged event that sets done records evidence",
+    path: ["evidence"],
+  });
+
+export type EvidenceRun = z.infer<typeof evidenceRunSchema>;
+export type DeliveryEvidence = z.infer<typeof deliveryEvidenceSchema>;
+
 /** Every event type this release knows. */
 export const EVENT_TYPES = [
   "ProductCreated",
@@ -480,6 +520,7 @@ export const EVENT_TYPES = [
   "DeliverableCriterionRemoved",
   "DeliverableCriterionMoved",
   "DeliverableCriterionUpdated",
+  "DeliverableStatusChanged",
 ] as const;
 
 const baseEventSchema = z
@@ -635,6 +676,10 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("DeliverableCriterionUpdated"),
     payload: deliverableCriterionUpdatedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableStatusChanged"),
+    payload: deliverableStatusChangedPayloadSchema,
   }),
 ]);
 

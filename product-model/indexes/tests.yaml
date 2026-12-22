@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 433
+test_count: 440
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1447,3 +1447,24 @@ tests:
   - acceptance_criterion_id: AC-409
     description: Select in the product model view an acceptance criterion held by no deliverable; its details say it is not in any deliverable.
     id: TEST-433
+  - acceptance_criterion_id: AC-415
+    description: Create a deliverable and rebuild the model; its status is not started.
+    id: TEST-434
+  - acceptance_criterion_id: AC-416
+    description: Set a task deliverable to in progress, then done, then back to in progress with a reason; each writes one DeliverableStatusChanged event with the status and reason, and the model shows the latest.
+    id: TEST-435
+  - acceptance_criterion_id: AC-417
+    description: Set a deliverable to the status it already has, including not started for a new one; the command refuses, saying nothing would change, and writes no event.
+    id: TEST-436
+  - acceptance_criterion_id: AC-423
+    description: Set a task and an owner action to done with no test results anywhere; both are done, and the event records the current commit when there is one.
+    id: TEST-437
+  - acceptance_criterion_id: AC-424
+    description: Work out the status of a work package with no deliverables and of one whose deliverables are all not started; both are not started.
+    id: TEST-438
+  - acceptance_criterion_id: AC-425
+    description: Work out the status of a work package with one deliverable in progress and one not started, and of one with one done and one not started; both are in progress.
+    id: TEST-439
+  - acceptance_criterion_id: AC-426
+    description: Work out the status of a work package whose deliverables are all done; it is done.
+    id: TEST-440

@@ -403,6 +403,15 @@ npm run update-deliverable-criterion -- --acceptance-criterion AC-350 --reason "
 
 This records the criterion as it is now as the target, with the reason, and keeps the starting point. It stops when the text and deprecation still match.
 
+To record how far a deliverable has got:
+
+```bash
+npm run set-deliverable-status -- --deliverable DEL-002 --status in-progress
+npm run set-deliverable-status -- --deliverable DEL-002 --status done
+```
+
+The status is `not-started`, `in-progress` or `done`, and can move in either direction; `--reason` is recorded with it. It writes a `DeliverableStatusChanged` event and stops when the deliverable already has that status. Done records the current commit as evidence. Criteria deliverables cannot be set to done until the check that their tests pass is built (FEAT-049). A work package's `status` is worked out from its deliverables: `not_started` while all are, or when it has none; `done` when all are; `in_progress` otherwise.
+
 `product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context`, brief, `out_of_date` and deliverables. Each criterion in a deliverable shows `change`: `add` (not at the merge-base), `change` (its text differs), `remove` (its target is deprecated), `none` (start and target ask for the same) or `unknown` (no starting point). MCP offers each of these commands as a tool.
 
 ## Setting up another repository, and checking before a push

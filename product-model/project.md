@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 147
 - Acceptance Criteria: 440
-- Tests: 433
-- Projected from events: 1631
-- Last event: EVT-20261222-0292 @ 2026-12-22T19:49:18.081Z
+- Tests: 440
+- Projected from events: 1641
+- Last event: EVT-20261222-0302 @ 2026-12-22T20:25:24.037Z
 
 # Capabilities
 
@@ -1202,10 +1202,10 @@ Requirements:
     - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables. `TEST-413`.
     - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities. `TEST-414`.
 
-### FEAT-047 — Review work packages (in_delivery)
+### FEAT-047 — Review work packages (implemented)
 
 Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
-Status reason: Building WP-001 Work packages view.
+Status reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
 
 
 Requirements:
@@ -1282,19 +1282,19 @@ Requirements:
     - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
     - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
 
-### FEAT-049 — Track delivery of work packages (implementation_ready)
+### FEAT-049 — Track delivery of work packages (in_delivery)
 
 Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
-Status reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
+Status reason: Building WP-006 Deliverable statuses.
 
 
 Requirements:
 
 - **REQ-141**: The system shall record each deliverable's status as not started, in progress or done, set with set-deliverable-status.
   - Acceptance criteria:
-    - **AC-415**: Given a new deliverable, when the model is rebuilt, then its status is not started.
-    - **AC-416**: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them.
-    - **AC-417**: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change.
+    - **AC-415**: Given a new deliverable, when the model is rebuilt, then its status is not started. `TEST-434`.
+    - **AC-416**: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them. `TEST-435`.
+    - **AC-417**: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change. `TEST-436`.
 
 - **REQ-142**: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
   - Acceptance criteria:
@@ -1303,13 +1303,13 @@ Requirements:
     - **AC-420**: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done.
     - **AC-421**: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.
     - **AC-422**: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes.
-    - **AC-423**: Given a task or an owner action, when it is set to done, then it is done without needing any test results.
+    - **AC-423**: Given a task or an owner action, when it is set to done, then it is done without needing any test results. `TEST-437`.
 
 - **REQ-143**: The system shall work out each work package's status from its deliverables that are not deprecated.
   - Acceptance criteria:
-    - **AC-424**: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started.
-    - **AC-425**: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress.
-    - **AC-426**: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done.
+    - **AC-424**: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started. `TEST-438`.
+    - **AC-425**: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress. `TEST-439`.
+    - **AC-426**: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done. `TEST-440`.
 
 - **REQ-144**: The system shall let deliver-work-package record that a work package is delivered, which locks it and its deliverables.
   - Acceptance criteria:

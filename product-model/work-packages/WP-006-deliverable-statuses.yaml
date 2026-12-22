@@ -99,6 +99,7 @@ deliverables:
     name: Deliverable and work package statuses
     out_of_date: false
     revision: 8
+    status: not_started
 depends_on: []
 id: WP-006
 last_event_id: EVT-20261222-0231
@@ -106,3 +107,4 @@ name: Deliverable statuses
 out_of_date: false
 revision: 1
 size: medium
+status: not_started

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-417
-last_event_id: EVT-20261222-0200
+last_event_id: EVT-20261222-0297
 requirement_id: REQ-141
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-436
 text: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change.

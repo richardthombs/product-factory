@@ -10,6 +10,7 @@ import {
   removeDeliverableCriterion,
   updateDeliverableCriterion,
 } from "../commands/deliverables.js";
+import { DELIVERABLE_STATUS_NAMES, setDeliverableStatus } from "../commands/deliverableStatus.js";
 
 /** The options every deliverable command passes on unchanged. */
 function writerOptions(args: ParsedArgs) {
@@ -137,4 +138,22 @@ export const moveDeliverableCriterionCommand = deliverableCommand({
   options: [{ ...DELIVERABLE, description: "The criteria deliverable to move it to." }, CRITERION],
   execute: (args) => moveDeliverableCriterion({ deliverableId: requiredArg(args, "deliverable"), acceptanceCriterionId: requiredArg(args, "acceptance-criterion"), ...writerOptions(args) }),
   report: (result) => ["Moved acceptance criterion.", `- acceptance criterion: ${result.acceptanceCriterionId}`, `- from: ${result.fromDeliverableId}`, `- to: ${result.deliverableId}`],
+});
+
+export const setDeliverableStatusCommand = deliverableCommand({
+  name: "set-deliverable-status",
+  summary: "Set a deliverable's status: not started, in progress or done.",
+  details: "A status can move in either direction. Done records the current commit as evidence. Criteria deliverables cannot be set to done until the test check is built.",
+  options: [
+    DELIVERABLE,
+    { name: "status", value: "not-started|in-progress|done", description: "The new status.", required: true },
+    { name: "reason", value: "TEXT", description: "Why, for the history; worth giving when moving back." },
+  ],
+  execute: (args) => setDeliverableStatus({ deliverableId: requiredArg(args, "deliverable"), status: requiredArg(args, "status"), reason: singleArg(args, "reason"), ...writerOptions(args) }),
+  report: (result) => [
+    "Set deliverable status.",
+    `- deliverable: ${result.deliverableId}`,
+    `- status: ${DELIVERABLE_STATUS_NAMES[result.status].label}`,
+    ...(result.evidence?.commit ? [`- commit: ${result.evidence.commit}`] : []),
+  ],
 });

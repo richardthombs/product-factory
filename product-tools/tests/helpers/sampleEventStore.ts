@@ -32,6 +32,7 @@ import {
   updateDeliverableCriterion,
 } from "../../src/commands/deliverables.js";
 import { projectModel } from "../../src/projection/projectModel.js";
+import { setDeliverableStatus } from "../../src/commands/deliverableStatus.js";
 import { createFeatureWithRequirement, createRequirementWithCriteria } from "./specify.js";
 
 export type SampleEventStore = {
@@ -92,7 +93,7 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  * - EVT-0047/0048 DeliverableCriterionAdded AC-001 and AC-005 (deprecated) to DEL-001;
  *   EVT-0049 DeliverableCriterionMoved AC-001 to DEL-003; EVT-0050 DeliverableCriterionRemoved AC-005 from DEL-001
  * - EVT-0051 DeliverableCriterionAdded AC-004 to DEL-003; EVT-0052 AcceptanceCriterionChanged AC-004;
- *   EVT-0053 DeliverableCriterionUpdated AC-004 in DEL-003
+ *   EVT-0053 DeliverableCriterionUpdated AC-004 in DEL-003; EVT-0054 DeliverableStatusChanged DEL-002 to in progress
  *
  * The product model is projected into modelRoot.
  */
@@ -192,6 +193,7 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await addDeliverableCriterion({ deliverableId: "DEL-003", acceptanceCriterionId: "AC-004", occurredAt: at(42), ...common });
   await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-004", text: "Given saved plans, when they are listed, then each appears once, newest first.", occurredAt: at(43), ...common });
   await updateDeliverableCriterion({ acceptanceCriterionId: "AC-004", reason: "Listing order was agreed.", occurredAt: at(44), ...common });
+  await setDeliverableStatus({ deliverableId: "DEL-002", status: "in-progress", occurredAt: at(45), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -199,12 +201,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 53,
+  eventCount: 54,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 3,
-  lastEventId: "EVT-20260601-0053",
-  lastOccurredAt: at(44),
+  lastEventId: "EVT-20260601-0054",
+  lastOccurredAt: at(45),
 } as const;

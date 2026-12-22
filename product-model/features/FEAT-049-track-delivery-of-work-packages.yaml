@@ -4,7 +4,7 @@
 capability_id: CAP-007
 description: Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
 id: FEAT-049
-last_event_id: EVT-20261222-0288
+last_event_id: EVT-20261222-0294
 name: Track delivery of work packages
 requirement_ids:
   - REQ-141
@@ -14,6 +14,6 @@ requirement_ids:
   - REQ-145
   - REQ-146
   - REQ-147
-revision: 10
-status: implementation_ready
-status_reason: Planned as work packages WP-006 to WP-012; FEAT-047's WP-004 and WP-005 come first.
+revision: 11
+status: in_delivery
+status_reason: Building WP-006 Deliverable statuses.

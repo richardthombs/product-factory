@@ -33,6 +33,7 @@ deliverables:
     name: Out-of-date marking
     out_of_date: false
     revision: 3
+    status: not_started
 depends_on:
   - WP-003
 id: WP-004
@@ -41,3 +42,4 @@ name: Out of date
 out_of_date: false
 revision: 4
 size: small
+status: not_started

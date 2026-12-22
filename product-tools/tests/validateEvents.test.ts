@@ -19,7 +19,7 @@ describe("validateEvents", () => {
     const result = await validateEvents(store.eventsRoot);
 
     expect(result.errors).toEqual([]);
-    expect(result.events).toHaveLength(53);
+    expect(result.events).toHaveLength(54);
     const counts = summarizeEvents(result.events);
     for (const [type, count] of Object.entries(counts)) {
       expect(count, type).toBeGreaterThan(0);

@@ -23,6 +23,7 @@ deliverables:
     name: Starting point from delivered work
     out_of_date: false
     revision: 2
+    status: not_started
 depends_on:
   - WP-008
 id: WP-010
@@ -31,3 +32,4 @@ name: Starting point from delivered work
 out_of_date: false
 revision: 3
 size: small
+status: not_started

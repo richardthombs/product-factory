@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:3e94b1221ddd57bd -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:05b93baa93013e9f -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -27,7 +27,7 @@ Run `npx product-factory <command> --help` for each command's options. Give a wo
 - Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
-- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`
+- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`, `set-deliverable-status`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
@@ -531,6 +531,8 @@ npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterio
 
 `--base` records where the work starts from: the criterion at the merge-base with that branch. `change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. When a planned criterion's text or deprecation changes, it shows `out_of_date: true`; `update-deliverable-criterion --acceptance-criterion AC-350 --reason "..."` brings it up to date. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
 
+`set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit. A work package's status is worked out from its deliverables: not started, in progress, or done when all are. Criteria deliverables cannot be set to done until the test check of FEAT-049 is built.
+
 ---
 
 ## Agent Workflow Expectations
@@ -587,6 +589,7 @@ Use:
 - `add-work-package-context`, `remove-work-package-context`
 - `create-deliverable`, `change-deliverable`, `move-deliverable`
 - `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`
+- `set-deliverable-status`
 
 Always use these. Never write, edit or delete event files by hand.
 
@@ -685,6 +688,7 @@ The current vertical slice supports:
 - `DeliverableCriterionRemoved`
 - `DeliverableCriterionMoved`
 - `DeliverableCriterionUpdated`
+- `DeliverableStatusChanged`
 
 The current model depth is:
 
