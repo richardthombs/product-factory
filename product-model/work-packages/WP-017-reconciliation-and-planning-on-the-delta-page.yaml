@@ -108,10 +108,18 @@ deliverables:
 depends_on:
   - WP-015
   - WP-021
+evidence:
+  commit: 8d032cc73fbf8eb7220b38e7d26ece52eca6f51e
+  runs:
+    - commit: 42049550f501e5f37a579bb54a086a41ec056eb8
+      dirty: true
+      platform: windows
+      run_id: 20261223T152530783Z-2ac908
+      source: local
 id: WP-017
-last_event_id: EVT-20261223-0196
+last_event_id: EVT-20261223-0258
 name: Reconciliation and planning on the delta page
 out_of_date: false
-revision: 4
+revision: 5
 size: medium
-status: done
+status: delivered
