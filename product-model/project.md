@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 149
-- Acceptance Criteria: 459
-- Tests: 485
-- Projected from events: 1853
-- Last event: EVT-20261223-0206 @ 2026-12-23T13:38:55.231Z
+- Acceptance Criteria: 461
+- Tests: 487
+- Projected from events: 1863
+- Last event: EVT-20261223-0216 @ 2026-12-23T13:51:56.915Z
 
 # Capabilities
 
@@ -329,10 +329,10 @@ Enables users to browse and review the current product model in a web-based UI t
 Status reason: Browsing, test results, event notifications and live updates of the review UI are implemented and tested.
 
 
-### FEAT-016 — Browse product model in a web UI (implemented)
+### FEAT-016 — Browse product model in a web UI (in_delivery)
 
 Serves a React web UI that presents the product model projected from the current branch's product events.
-Status reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+Status reason: Adding AC-460: the details panel scrolls back to the top when another entity is selected.
 
 
 Requirements:
@@ -352,6 +352,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-051**: Given a selected entity that has descendants, when the details panel is shown, then it presents the entity followed by all of its descendants as a document with their complete text, without indentation, using headings and spacing to show each level. `TEST-050`, `TEST-059`.
     - **AC-052**: Given the details panel shows the tree below the selected entity, when the user selects a descendant in it, then that descendant becomes the selected entity. `TEST-051`.
+    - **AC-460**: Given the details panel has been scrolled down, when another entity is selected, then the panel is scrolled back to the top so the start of the selected entity is visible. `TEST-486`.
 
 - **REQ-028**: The system shall explain status and test-coverage labels in the review UI with tooltips, and display all labels in sentence case.
   - Acceptance criteria:
@@ -1268,6 +1269,7 @@ Requirements:
     - **AC-457**: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree. `TEST-483`.
     - **AC-458**: Given the delta page has just opened, when its tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden, as in the product model tree. `TEST-484`.
     - **AC-459**: Given an entity hidden inside a collapsed part of the delta page's tree, when it is selected, for example from the details panel, then the tree expands its ancestors so the selected entity is visible. `TEST-485`.
+    - **AC-461**: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable. `TEST-487`.
 
 - **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
   - Acceptance criteria:

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-461
+last_event_id: EVT-20261223-0213
+requirement_id: REQ-131
+revision: 2
+tests:
+  - TEST-487
+text: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable.

@@ -545,6 +545,10 @@ capabilities:
                 tests:
                   - TEST-051
                 text: Given the details panel shows the tree below the selected entity, when the user selects a descendant in it, then that descendant becomes the selected entity.
+              - acceptance_criterion_id: AC-460
+                tests:
+                  - TEST-486
+                text: Given the details panel has been scrolled down, when another entity is selected, then the panel is scrolled back to the top so the start of the selected entity is visible.
             description: The system shall show the selected entity in the review UI details panel together with all of its descendants, down to tests.
             requirement_id: REQ-027
           - acceptance_criteria:
@@ -586,8 +590,8 @@ capabilities:
                 text: Given an entity hidden inside a collapsed part of the navigation tree, when the user selects it, for example from the details panel, then the tree expands its ancestors so the selected entity is visible.
             description: The system shall open the review UI navigation tree with capabilities expanded and features collapsed, and reveal the selected entity in the tree.
             requirement_id: REQ-030
-        status: implemented
-        status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+        status: in_delivery
+        status_reason: "Adding AC-460: the details panel scrolls back to the top when another entity is selected."
       - feature_id: FEAT-017
         feature_name: Publish event notifications
         requirements:
@@ -2361,6 +2365,10 @@ capabilities:
                 tests:
                   - TEST-485
                 text: Given an entity hidden inside a collapsed part of the delta page's tree, when it is selected, for example from the details panel, then the tree expands its ancestors so the selected entity is visible.
+              - acceptance_criterion_id: AC-461
+                tests:
+                  - TEST-487
+                text: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
           - acceptance_criteria:
@@ -2599,7 +2607,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1853
-  last_event_id: EVT-20261223-0206
-  last_occurred_at: 2026-12-23T13:38:55.231Z
-  test_count: 485
+  event_count: 1863
+  last_event_id: EVT-20261223-0216
+  last_occurred_at: 2026-12-23T13:51:56.915Z
+  test_count: 487

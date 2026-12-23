@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 485
+test_count: 487
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1603,3 +1603,9 @@ tests:
   - acceptance_criterion_id: AC-459
     description: On the delta page with the feature collapsed, select a changed criterion from the feature's details; the feature and requirement expand and the criterion is shown selected in the tree.
     id: TEST-485
+  - acceptance_criterion_id: AC-460
+    description: In the product model view, scroll the details panel down, then select another entity in the tree; the details panel is scrolled back to the top.
+    id: TEST-486
+  - acceptance_criterion_id: AC-461
+    description: On the delta page, scroll the details panel down, then select an entity, a work package and a deliverable in turn; the panel is scrolled to the top for the entity and the work package, and to the start of the deliverable for the deliverable.
+    id: TEST-487

@@ -4,7 +4,7 @@
 capability_id: CAP-003
 description: Serves a React web UI that presents the product model projected from the current branch's product events.
 id: FEAT-016
-last_event_id: EVT-20261219-0080
+last_event_id: EVT-20261223-0209
 name: Browse product model in a web UI
 requirement_ids:
   - REQ-021
@@ -13,6 +13,6 @@ requirement_ids:
   - REQ-028
   - REQ-029
   - REQ-030
-revision: 17
-status: implemented
-status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+revision: 18
+status: in_delivery
+status_reason: "Adding AC-460: the details panel scrolls back to the top when another entity is selected."

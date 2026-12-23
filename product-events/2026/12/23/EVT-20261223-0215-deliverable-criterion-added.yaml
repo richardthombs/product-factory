@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261223-0215
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T13:51:53.410Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-028
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-028
+  acceptance_criterion_id: AC-461
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+  target:
+    revision: 2
+    text: Given the delta page's details panel has been scrolled down, when another
+      entity or work package is selected, then the panel is scrolled back to the
+      top so the start of the selected item is visible, and for a deliverable it
+      is scrolled to the start of that deliverable.

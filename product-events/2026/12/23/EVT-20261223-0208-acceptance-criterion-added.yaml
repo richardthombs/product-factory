@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0208
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T13:51:06.810Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-027
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-460
+  requirement_id: REQ-027
+  text: Given the details panel has been scrolled down, when another entity is
+    selected, then the panel is scrolled back to the top so the start of the
+    selected entity is visible.

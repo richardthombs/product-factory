@@ -86,8 +86,8 @@ features:
     status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-003
     feature_id: FEAT-016
-    status: implemented
-    status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+    status: in_delivery
+    status_reason: "Adding AC-460: the details panel scrolls back to the top when another entity is selected."
   - capability_id: CAP-003
     feature_id: FEAT-017
     status: implemented
