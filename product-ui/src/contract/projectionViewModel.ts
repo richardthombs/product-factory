@@ -265,8 +265,38 @@ export type ProjectionViewModel = {
   branchDelta?: BranchDeltaView;
 };
 
-/** How an entity changed on the branch. */
-export type BranchDeltaChangeView = "added" | "changed" | "moved" | "deprecated" | "status_changed";
+/** How an entity, work package or deliverable changed on the branch. Only a work package can be delivered. */
+export type BranchDeltaChangeView = "added" | "changed" | "moved" | "deprecated" | "status_changed" | "delivered";
+
+/** A deliverable the branch changed. */
+export type BranchDeltaDeliverableView = {
+  id: string;
+  name: string;
+  deliverableKind: string;
+  /** How the branch changed it, in this order: added, changed, moved, deprecated, status changed. */
+  changes: BranchDeltaChangeView[];
+  /** The status the branch gave it, when its status changed. */
+  status: string | null;
+  /** Which of its name, description and done-when changed: "name", "description", "done_when". */
+  changedParts: string[];
+  /** Criteria the branch added to it, removed from it, or brought up to date in it, in id order. */
+  criteriaAdded: string[];
+  criteriaRemoved: string[];
+  criteriaUpdated: string[];
+  /** The work package it was in at the merge-base, when the branch moved it. */
+  movedFrom: string | null;
+};
+
+/** A work package the branch changed, or one shown because a deliverable in it changed. */
+export type BranchDeltaWorkPackageView = {
+  id: string;
+  name: string;
+  /** How the branch changed it, in this order: added, changed, delivered. Empty when it is shown only for its deliverables. */
+  changes: BranchDeltaChangeView[];
+  /** Which of its name, brief, size, dependencies and context changed: "name", "brief", "size", "dependencies", "context". */
+  changedParts: string[];
+  deliverables: BranchDeltaDeliverableView[];
+};
 
 /** An entity the branch changed, or a parent shown so its changed children have context. */
 export type BranchDeltaEntityView = {
@@ -293,6 +323,8 @@ export type BranchDeltaView =
       eventCount: number;
       /** The changed entities under their parents, from the product or capabilities down. Empty when the branch changed nothing in the product. */
       entities: BranchDeltaEntityView[];
+      /** The work packages the branch changed, or changed deliverables in, in id order. Absent from documents that predate them. */
+      workPackages?: BranchDeltaWorkPackageView[];
     }
   /** None of the branches looked for exists. */
   | { status: "no_base"; lookedFor: string[] }

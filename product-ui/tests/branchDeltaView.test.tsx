@@ -13,6 +13,17 @@ import { createTest } from "../../product-tools/src/commands/createTest.js";
 import { deprecateFeature } from "../../product-tools/src/commands/deprecateFeature.js";
 import { moveTest } from "../../product-tools/src/commands/moveTest.js";
 import { setCapabilityStatus } from "../../product-tools/src/commands/setCapabilityStatus.js";
+import { deliverWorkPackage } from "../../product-tools/src/commands/deliverWorkPackage.js";
+import { setDeliverableStatus } from "../../product-tools/src/commands/deliverableStatus.js";
+import {
+  addDeliverableCriterion,
+  changeDeliverable,
+  createDeliverable,
+  deprecateDeliverable,
+  moveDeliverable,
+  removeDeliverableCriterion,
+} from "../../product-tools/src/commands/deliverables.js";
+import { addWorkPackageLink, changeWorkPackage, createWorkPackage } from "../../product-tools/src/commands/workPackages.js";
 import { createFeatureWithRequirement, createRequirementWithCriteria } from "../../product-tools/tests/helpers/specify.js";
 import type { ProjectionViewModel } from "../src/contract/projectionViewModel.js";
 import { ProductModelView } from "../src/renderer/index.js";
@@ -120,7 +131,7 @@ describe("the branch delta view", () => {
 
     const page = openDelta(await repo.project());
     expect(screen.getByRole("button", { name: /^Branch delta/ }).textContent).toBe("Branch delta (0)");
-    expect(page.querySelector("[data-delta-status='empty']")!.textContent).toBe("There are no changes to the product since this branch left main.");
+    expect(page.querySelector("[data-delta-status='empty']")!.textContent).toBe("There are no changes since this branch left main.");
     expect(page.querySelectorAll(".pf-delta__entity")).toHaveLength(0);
   });
 
@@ -169,5 +180,124 @@ describe("the branch delta view", () => {
     const page = openDelta(await repo.project());
     expect(outline(page)).toEqual(["CAP-002 Added"]);
     expect(page.querySelector('[data-entity-id="CAP-002"] .pf-delta__title')!.textContent).toBe("Backdated");
+  });
+});
+
+describe("work packages in the branch delta view", () => {
+  /**
+   * A repository whose main has three criteria, WP-001 with a criteria
+   * deliverable holding AC-001 and AC-002 (DEL-001) and two tasks (DEL-002,
+   * DEL-003), and WP-002 with one task (DEL-004); checked out on a new branch.
+   */
+  async function planned() {
+    const repo = await repository();
+    const { common } = repo;
+    await createFeatureWithRequirement({
+      ...common, capabilityId: "CAP-001", name: "Plans", description: "Plans.", requirementDescription: "Plans are kept.",
+      acceptanceCriterionTexts: ["Given a plan, when it is saved, then it is kept.", "Given a plan, when it is opened, then it is shown.", "Given a plan, when it is shared, then others see it."],
+    });
+    await createWorkPackage({ ...common, name: "Keep plans", brief: "Keep them.", size: "small" });
+    await createDeliverable({ ...common, workPackageId: "WP-001", kind: "criteria", name: "Keeping", description: "Plans are kept." });
+    await addDeliverableCriterion({ ...common, deliverableId: "DEL-001", acceptanceCriterionId: "AC-001" });
+    await addDeliverableCriterion({ ...common, deliverableId: "DEL-001", acceptanceCriterionId: "AC-002" });
+    await createDeliverable({ ...common, workPackageId: "WP-001", kind: "task", name: "Write it up", description: "Docs.", doneWhen: "The docs say so." });
+    await createDeliverable({ ...common, workPackageId: "WP-001", kind: "task", name: "Tidy up", description: "Tidy.", doneWhen: "It is tidy." });
+    await createWorkPackage({ ...common, name: "Share plans", brief: "Share them." });
+    await createDeliverable({ ...common, workPackageId: "WP-002", kind: "task", name: "Try sharing", description: "Try it.", doneWhen: "It was tried." });
+    repo.commit("planned");
+    repo.git("checkout", "--quiet", "-b", "feature");
+    return repo;
+  }
+
+  /** The work packages section, indented by depth: each id with its labels, then any details. */
+  function workPackageOutline(page: HTMLElement): string[] {
+    const section = page.querySelector<HTMLElement>("[aria-label='Work package changes']");
+    if (!section) return [];
+    return [...section.querySelectorAll<HTMLElement>(".pf-delta__entity")].flatMap((item) => {
+      const indent = item.dataset.deliverableId ? "  " : "";
+      const labels = [...item.querySelector(":scope > .pf-delta__row .pf-delta__changes")!.children].map((badge) => badge.textContent);
+      const details = [...item.querySelectorAll(":scope > .pf-delta__detail")].map((detail) => `${indent}  ${detail.textContent}`);
+      return [`${indent}${item.dataset.workPackageId ?? item.dataset.deliverableId}${labels.length > 0 ? ` ${labels.join(", ")}` : ""}`, ...details];
+    });
+  }
+
+  it("shows a work package the branch added, with its deliverables, each labelled added [TEST-476]", async () => {
+    const repo = await planned();
+    await createWorkPackage({ ...repo.common, name: "Show plans", brief: "Show them." });
+    await createDeliverable({ ...repo.common, workPackageId: "WP-003", kind: "criteria", name: "Showing", description: "Plans are shown." });
+    await addDeliverableCriterion({ ...repo.common, deliverableId: "DEL-005", acceptanceCriterionId: "AC-003" });
+    await createDeliverable({ ...repo.common, workPackageId: "WP-003", kind: "task", name: "Document showing", description: "Docs.", doneWhen: "Documented." });
+
+    const page = openDelta(await repo.project());
+    expect(workPackageOutline(page)).toEqual(["WP-003 Added", "  DEL-005 Added", "  DEL-006 Added"]);
+    expect(page.querySelector('[data-work-package-id="WP-003"] .pf-delta__title')!.textContent).toBe("Show plans");
+    expect(page.querySelector('[data-deliverable-id="DEL-006"] .pf-badge--deliverable-kind')!.textContent).toBe("Task");
+
+    // A work package opens in the work packages view.
+    fireEvent.click(screen.getByRole("button", { name: "WP-003" }));
+    expect(screen.getByRole("region", { name: "Work package details" }).textContent).toContain("Show plans");
+  });
+
+  it("shows a work package whose brief, size and dependencies changed, saying which [TEST-477]", async () => {
+    const repo = await planned();
+    await changeWorkPackage({ ...repo.common, workPackageId: "WP-001", brief: "Keep them safe.", size: "medium" });
+    await addWorkPackageLink("dependency", { ...repo.common, workPackageId: "WP-001", linkedWorkPackageId: "WP-002" });
+
+    const page = openDelta(await repo.project());
+    expect(workPackageOutline(page)).toEqual(["WP-001 Changed", "  Changed its brief, size and dependencies."]);
+  });
+
+  it("shows a changed deliverable under its work package, naming the criteria added and removed [TEST-478]", async () => {
+    const repo = await planned();
+    await changeDeliverable({ ...repo.common, deliverableId: "DEL-001", name: "Keeping and sharing" });
+    await addDeliverableCriterion({ ...repo.common, deliverableId: "DEL-001", acceptanceCriterionId: "AC-003" });
+    await removeDeliverableCriterion({ ...repo.common, deliverableId: "DEL-001", acceptanceCriterionId: "AC-002" });
+
+    const page = openDelta(await repo.project());
+    expect(workPackageOutline(page)).toEqual([
+      "WP-001",
+      "  DEL-001 Changed",
+      "    Changed its name.",
+      "    Criteria added: AC-003.",
+      "    Criteria removed: AC-002.",
+    ]);
+    expect(page.querySelector('[data-work-package-id="WP-001"]')!.classList.contains("pf-delta__entity--context")).toBe(true);
+  });
+
+  it("labels a deliverable given a new status, one moved and one deprecated [TEST-479]", async () => {
+    const repo = await planned();
+    await setDeliverableStatus({ ...repo.common, deliverableId: "DEL-002", status: "in-progress" });
+    await moveDeliverable({ ...repo.common, deliverableId: "DEL-003", workPackageId: "WP-002" });
+    await deprecateDeliverable({ ...repo.common, deliverableId: "DEL-004", reason: "Not needed." });
+
+    const page = openDelta(await repo.project());
+    expect(workPackageOutline(page)).toEqual([
+      "WP-001",
+      "  DEL-002 Status changed, In progress",
+      "WP-002",
+      "  DEL-003 Moved",
+      "    Moved here from WP-001.",
+      "  DEL-004 Deprecated",
+    ]);
+  });
+
+  it("labels a work package the branch delivered [TEST-480]", async () => {
+    const repo = await planned();
+    await setDeliverableStatus({ ...repo.common, deliverableId: "DEL-004", status: "done", commit: null, testEventsDir: repo.testEventsDir });
+    await deliverWorkPackage({ ...repo.common, workPackageId: "WP-002", commit: null, testEventsDir: repo.testEventsDir });
+
+    const page = openDelta(await repo.project());
+    expect(workPackageOutline(page)).toEqual(["WP-002 Delivered", "  DEL-004 Status changed, Done"]);
+  });
+
+  it("says the product itself has not changed when only work packages did, and still shows them [TEST-481]", async () => {
+    const repo = await planned();
+    await deprecateDeliverable({ ...repo.common, deliverableId: "DEL-004", reason: "Not needed." });
+
+    const page = openDelta(await repo.project());
+    expect(screen.getByRole("button", { name: /^Branch delta/ }).textContent).toBe("Branch delta (1)");
+    expect(page.querySelector("[data-delta-status='product_unchanged']")!.textContent).toBe("The product itself has not changed since this branch left main.");
+    expect(page.querySelector("[data-delta-status='empty']")).toBeNull();
+    expect(workPackageOutline(page)).toEqual(["WP-002", "  DEL-004 Deprecated"]);
   });
 });

@@ -2,7 +2,14 @@
 import type { BranchDeltaChangedEntities } from "../../../product-tools/src/delta/types.js";
 import type { MergeBaseDelta } from "../../../product-tools/src/delta/mergeBaseDelta.js";
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
-import type { BranchDeltaChangeView, BranchDeltaEntityView, BranchDeltaView } from "../contract/projectionViewModel.js";
+import type { DeliverableChange, WorkPackageChange } from "../../../product-tools/src/delta/workPackageDelta.js";
+import type {
+  BranchDeltaChangeView,
+  BranchDeltaDeliverableView,
+  BranchDeltaEntityView,
+  BranchDeltaView,
+  BranchDeltaWorkPackageView,
+} from "../contract/projectionViewModel.js";
 
 /** Turns the merge-base delta into what the delta page shows: each changed entity under its parents, labelled with how it changed. */
 export function buildBranchDeltaView(delta: MergeBaseDelta, state: ProductModelState): BranchDeltaView {
@@ -36,6 +43,44 @@ export function buildBranchDeltaView(delta: MergeBaseDelta, state: ProductModelS
     mergeBase: delta.mergeBase,
     eventCount: delta.branchOnlyEvents.length,
     entities,
+    workPackages: delta.workPackageChanges.map((change) => workPackageView(change, state)),
+  };
+}
+
+function workPackageView(change: WorkPackageChange, state: ProductModelState): BranchDeltaWorkPackageView {
+  return {
+    id: change.work_package_id,
+    name: state.workPackages.get(change.work_package_id)?.name ?? change.work_package_id,
+    changes: [
+      ...(change.added ? ["added" as const] : []),
+      ...(change.changed_parts.length > 0 ? ["changed" as const] : []),
+      ...(change.delivered ? ["delivered" as const] : []),
+    ],
+    changedParts: change.changed_parts,
+    deliverables: change.deliverables.map((deliverable) => deliverableView(deliverable, state)),
+  };
+}
+
+function deliverableView(change: DeliverableChange, state: ProductModelState): BranchDeltaDeliverableView {
+  const current = state.deliverables.get(change.deliverable_id);
+  const changed = change.changed_parts.length > 0 || change.criteria_added.length > 0 || change.criteria_removed.length > 0 || change.criteria_updated.length > 0;
+  return {
+    id: change.deliverable_id,
+    name: current?.name ?? change.deliverable_id,
+    deliverableKind: current?.kind ?? "criteria",
+    changes: [
+      ...(change.added ? ["added" as const] : []),
+      ...(changed ? ["changed" as const] : []),
+      ...(change.moved_from_work_package_id !== null ? ["moved" as const] : []),
+      ...(change.deprecated ? ["deprecated" as const] : []),
+      ...(change.status !== null ? ["status_changed" as const] : []),
+    ],
+    status: change.status,
+    changedParts: change.changed_parts,
+    criteriaAdded: change.criteria_added,
+    criteriaRemoved: change.criteria_removed,
+    criteriaUpdated: change.criteria_updated,
+    movedFrom: change.moved_from_work_package_id,
   };
 }
 

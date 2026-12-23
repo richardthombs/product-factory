@@ -83,6 +83,10 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
             setView("product_model");
             select(id);
           }}
+          onOpenWorkPackage={(id) => {
+            setSelectedWorkPackageId(id);
+            setView("work_packages");
+          }}
         />
       ) : view === "work_packages" ? (
         <WorkPackagesView

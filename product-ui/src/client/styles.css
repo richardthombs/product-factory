@@ -1261,3 +1261,27 @@ code {
   border-color: #ffcecb;
   color: #a40e26;
 }
+.pf-delta__heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf-delta__detail {
+  margin: 0 0 0.25rem 0;
+  padding-left: 0.2rem;
+  color: var(--pf-muted);
+  font-size: 0.9rem;
+}
+
+.pf-delta__entity--work_package > .pf-delta__row {
+  font-weight: 600;
+}
+
+.pf-badge--delta-delivered {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #116329;
+}

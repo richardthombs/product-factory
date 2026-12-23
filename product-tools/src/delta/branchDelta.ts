@@ -4,6 +4,7 @@ import { compareLoadedEvents, validateEvents, validateLoadedEvents } from "../va
 import { replayEvents } from "../projection/replay.js";
 import type { ProductModelState } from "../projection/types.js";
 import type { LoadedEvent } from "../validation/types.js";
+import { workPackageChanges, type WorkPackageChange } from "./workPackageDelta.js";
 import { getCurrentBranchName, loadGitBranchEvents } from "./gitEvents.js";
 import type {
   BranchDeltaCapabilityContext,
@@ -71,6 +72,8 @@ export type ProductChanges = {
   changedEntities: BranchDeltaChangedEntities;
   /** Each changed entity under its parents, as they are in the current set. */
   contextualChanges: BranchDeltaContext;
+  /** What the events did to work packages and deliverables, which are outside the product tree. */
+  workPackageChanges: WorkPackageChange[];
 };
 
 /**
@@ -86,16 +89,24 @@ export function productChanges(
 ): ProductChanges {
   const baseEventIds = new Set(baseEvents.map(({ event }) => event.id));
   const branchOnlyEvents = currentEvents.filter(({ event }) => !baseEventIds.has(event.id)).sort(compareLoadedEvents);
-  const changedEntities = buildChangedEntities(branchOnlyEvents, baseEvents.length === 0 ? EMPTY_STATE : replayEvents(baseEvents));
-  return { branchOnlyEvents, changedEntities, contextualChanges: buildContextualChanges(changedEntities, currentState) };
+  const baseState = baseEvents.length === 0 ? EMPTY_STATE : replayEvents(baseEvents);
+  const changedEntities = buildChangedEntities(branchOnlyEvents, baseState);
+  return {
+    branchOnlyEvents,
+    changedEntities,
+    contextualChanges: buildContextualChanges(changedEntities, currentState),
+    workPackageChanges: workPackageChanges(branchOnlyEvents, baseState, currentState),
+  };
 }
 
 /** Where entities were before any event, for a base with no events yet. */
-const EMPTY_STATE: Pick<ProductModelState, "features" | "requirements" | "acceptanceCriteria" | "tests"> = {
+const EMPTY_STATE: Pick<ProductModelState, "features" | "requirements" | "acceptanceCriteria" | "tests" | "workPackages" | "deliverables"> = {
   features: new Map(),
   requirements: new Map(),
   acceptanceCriteria: new Map(),
   tests: new Map(),
+  workPackages: new Map(),
+  deliverables: new Map(),
 };
 
 function buildChangedEntities(
