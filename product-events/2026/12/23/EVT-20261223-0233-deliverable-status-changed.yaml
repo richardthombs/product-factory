@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0233
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T14:33:05.048Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-029
+        expected_revision: 4
+payload:
+  deliverable_id: DEL-029
+  status: in_progress
+  reason: Marked done at 677df9f by mistake, before its code was committed
+    (7df6701); setting it back so it can be marked done at the right commit.
