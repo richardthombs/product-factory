@@ -86,8 +86,8 @@ features:
     status_reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
   - capability_id: CAP-003
     feature_id: FEAT-016
-    status: in_delivery
-    status_reason: "Adding AC-460: the details panel scrolls back to the top when another entity is selected."
+    status: implemented
+    status_reason: "AC-460 built: the details panel scrolls back to the top when another entity is selected (DEL-028 done at fb5115c)."
   - capability_id: CAP-003
     feature_id: FEAT-017
     status: implemented

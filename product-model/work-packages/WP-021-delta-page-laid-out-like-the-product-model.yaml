@@ -90,13 +90,21 @@ deliverables:
           revision: 2
           text: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable.
     description: Selecting an item scrolls the details panel back to its start, in the product model and delta views.
+    evidence:
+      commit: fb5115c254bb978fa5434e29b27ead6722c9c1d5
+      runs:
+        - commit: ac586d508f5302f052e15bc7b2cf19d6e5afdfb6
+          dirty: true
+          platform: windows
+          run_id: 20261223T135433671Z-20b0ff
+          source: local
     id: DEL-028
     kind: criteria
-    last_event_id: EVT-20261223-0216
+    last_event_id: EVT-20261223-0217
     name: Details from the top
     out_of_date: false
-    revision: 4
-    status: in_progress
+    revision: 5
+    status: done
 depends_on:
   - WP-015
   - WP-020
@@ -106,4 +114,4 @@ name: Delta page laid out like the product model
 out_of_date: false
 revision: 3
 size: medium
-status: in_progress
+status: done

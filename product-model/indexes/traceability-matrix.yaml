@@ -590,8 +590,8 @@ capabilities:
                 text: Given an entity hidden inside a collapsed part of the navigation tree, when the user selects it, for example from the details panel, then the tree expands its ancestors so the selected entity is visible.
             description: The system shall open the review UI navigation tree with capabilities expanded and features collapsed, and reveal the selected entity in the tree.
             requirement_id: REQ-030
-        status: in_delivery
-        status_reason: "Adding AC-460: the details panel scrolls back to the top when another entity is selected."
+        status: implemented
+        status_reason: "AC-460 built: the details panel scrolls back to the top when another entity is selected (DEL-028 done at fb5115c)."
       - feature_id: FEAT-017
         feature_name: Publish event notifications
         requirements:
@@ -2607,7 +2607,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1863
-  last_event_id: EVT-20261223-0216
-  last_occurred_at: 2026-12-23T13:51:56.915Z
+  event_count: 1865
+  last_event_id: EVT-20261223-0218
+  last_occurred_at: 2026-12-23T14:02:09.261Z
   test_count: 487

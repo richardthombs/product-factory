@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 149
 - Acceptance Criteria: 461
 - Tests: 487
-- Projected from events: 1863
-- Last event: EVT-20261223-0216 @ 2026-12-23T13:51:56.915Z
+- Projected from events: 1865
+- Last event: EVT-20261223-0218 @ 2026-12-23T14:02:09.261Z
 
 # Capabilities
 
@@ -329,10 +329,10 @@ Enables users to browse and review the current product model in a web-based UI t
 Status reason: Browsing, test results, event notifications and live updates of the review UI are implemented and tested.
 
 
-### FEAT-016 — Browse product model in a web UI (in_delivery)
+### FEAT-016 — Browse product model in a web UI (implemented)
 
 Serves a React web UI that presents the product model projected from the current branch's product events.
-Status reason: Adding AC-460: the details panel scrolls back to the top when another entity is selected.
+Status reason: AC-460 built: the details panel scrolls back to the top when another entity is selected (DEL-028 done at fb5115c).
 
 
 Requirements:
