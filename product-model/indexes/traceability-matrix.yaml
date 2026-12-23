@@ -2377,6 +2377,10 @@ capabilities:
                 tests:
                   - TEST-489
                 text: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed.
+              - acceptance_criterion_id: AC-465
+                tests:
+                  - TEST-503
+                text: Given the delta page has just opened, when its tree shows work packages, then each work package is collapsed so its deliverables are hidden, and selecting a deliverable, for example from the details panel, expands its work package.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
           - acceptance_criteria:
@@ -2470,8 +2474,8 @@ capabilities:
                 text: Given a branch whose only changes are to work packages, when the delta page is opened, then it shows those changes and says the product itself has not changed, rather than that nothing changed.
             description: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
             requirement_id: REQ-149
-        status: implemented
-        status_reason: "WP-015 to WP-021 are delivered: the Branch delta tab shows the change since the merge-base, before and after, reconciliation, planning and live updates."
+        status: in_delivery
+        status_reason: "AC-465: work packages start collapsed in the delta page's tree."
       - feature_id: FEAT-049
         feature_name: Track delivery of work packages
         requirements:
@@ -2631,7 +2635,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1916
-  last_event_id: EVT-20261223-0269
-  last_occurred_at: 2026-12-23T18:22:17.598Z
-  test_count: 502
+  event_count: 1928
+  last_event_id: EVT-20261223-0281
+  last_occurred_at: 2026-12-23T18:52:58.937Z
+  test_count: 503

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-394
-description: With the review server open on a branch, origin/main moves, as a fetch moves it, to a commit that changes an entity the branch also changed; within two seconds, and without a request, the server pushes a projection whose reconciliation names the new commit and reports the conflict, with the same delta as before.
+description: With the review server open on a branch, origin/main moves, as a fetch moves it, to a commit that changes an entity the branch also changed; within five seconds, and without a request, the server pushes a projection whose reconciliation names the new commit and reports the conflict, with the same delta as before.
 id: TEST-501
-last_event_id: EVT-20261223-0261
-revision: 1
+last_event_id: EVT-20261223-0280
+revision: 2

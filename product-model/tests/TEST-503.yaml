@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-465
+description: "Open the delta page on a branch that changed a work package's deliverable: the work package's row is collapsed and its deliverable hidden; selecting the deliverable expands the work package and shows it."
+id: TEST-503
+last_event_id: EVT-20261223-0271
+revision: 1

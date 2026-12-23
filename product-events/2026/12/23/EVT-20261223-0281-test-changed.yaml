@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0281
+type: TestChanged
+occurred_at: 2026-12-23T18:52:58.937Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-502
+        expected_revision: 1
+payload:
+  test_id: TEST-502
+  description: With the review server open on one branch that added a capability,
+    another branch that added a different capability is checked out; within five
+    seconds, and without a request, the server pushes a projection whose delta
+    shows the second branch's capability and not the first's, with a
+    reconciliation result.

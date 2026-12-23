@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 149
-- Acceptance Criteria: 464
-- Tests: 502
-- Projected from events: 1916
-- Last event: EVT-20261223-0269 @ 2026-12-23T18:22:17.598Z
+- Acceptance Criteria: 465
+- Tests: 503
+- Projected from events: 1928
+- Last event: EVT-20261223-0281 @ 2026-12-23T18:52:58.937Z
 
 # Capabilities
 
@@ -1251,10 +1251,10 @@ Requirements:
     - **AC-408**: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected. `TEST-432`.
     - **AC-409**: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable. `TEST-433`.
 
-### FEAT-048 — Review branch delta (implemented)
+### FEAT-048 — Review branch delta (in_delivery)
 
 Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
-Status reason: WP-015 to WP-021 are delivered: the Branch delta tab shows the change since the merge-base, before and after, reconciliation, planning and live updates.
+Status reason: AC-465: work packages start collapsed in the delta page's tree.
 
 
 Requirements:
@@ -1272,6 +1272,7 @@ Requirements:
     - **AC-459**: Given an entity hidden inside a collapsed part of the delta page's tree, when it is selected, for example from the details panel, then the tree expands its ancestors so the selected entity is visible. `TEST-485`.
     - **AC-461**: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable. `TEST-487`.
     - **AC-463**: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed. `TEST-489`.
+    - **AC-465**: Given the delta page has just opened, when its tree shows work packages, then each work package is collapsed so its deliverables are hidden, and selecting a deliverable, for example from the details panel, expands its work package. `TEST-503`.
 
 - **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
   - Acceptance criteria:

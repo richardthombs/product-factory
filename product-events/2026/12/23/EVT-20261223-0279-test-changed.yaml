@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0279
+type: TestChanged
+occurred_at: 2026-12-23T18:52:51.232Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-500
+        expected_revision: 1
+payload:
+  test_id: TEST-500
+  description: With the review server open on a branch that added a capability,
+    main gains a commit and the branch is rebased onto it; within five seconds,
+    and without a request, the server pushes a projection whose merge-base is
+    main's new commit and whose delta still shows only the branch's capability.

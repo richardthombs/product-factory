@@ -338,9 +338,12 @@ function RowFlags({ id, kind, changed, tree }: { id: string; kind: TreeKind; cha
 /** What a row of the delta tree holds. */
 type TreeKind = BranchDeltaEntityView["kind"] | "work_package" | "deliverable";
 
-/** As in the product model tree, capabilities start expanded and features collapsed; requirements and below are expanded once reached, and so are work packages. */
+/**
+ * As in the product model tree, capabilities start expanded and features collapsed; requirements and below are
+ * expanded once reached. Work packages start collapsed, so the work package list stays short until one is opened.
+ */
 function expandedByDefault(kind: TreeKind): boolean {
-  return kind !== "feature";
+  return kind !== "feature" && kind !== "work_package";
 }
 
 /** The ids of the rows above an item in the delta tree, outermost first, or none when it is not in the tree. */

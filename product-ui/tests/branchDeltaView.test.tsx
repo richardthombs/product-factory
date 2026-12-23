@@ -450,6 +450,21 @@ describe("work packages in the branch delta view", () => {
       expect(tree().querySelector('[data-entity-id="AC-002"] .pf-tree__label')!.getAttribute("aria-current")).toBe("true");
     });
 
+    it("starts with work packages collapsed, and expands one when a deliverable in it is selected from the details [TEST-503]", async () => {
+      const repo = await changed();
+      openDelta(await repo.project(), { expand: false });
+      const deliverableShown = () => tree().querySelector('[data-deliverable-id="DEL-001"]') !== null;
+      expect(screen.getByRole("button", { name: "Expand WP-001" }).getAttribute("aria-expanded")).toBe("false");
+      expect(deliverableShown()).toBe(false);
+
+      fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
+      choose("AC-002");
+      // The note naming the deliverable the changed criterion is planned in.
+      fireEvent.click(within(details().querySelector<HTMLElement>('[data-planned-in="DEL-001"]')!).getByRole("button", { name: "DEL-001" }));
+      expect(screen.getByRole("button", { name: "Collapse WP-001" }).getAttribute("aria-expanded")).toBe("true");
+      expect(deliverableShown()).toBe(true);
+    });
+
     it("scrolls the details back to the top for an entity or work package, and to the start of a deliverable [TEST-487]", async () => {
       const repo = await changed();
       openDelta(await repo.project());
