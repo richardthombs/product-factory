@@ -47,7 +47,7 @@ deliverables:
           text: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes.
     description: Statuses, progress, evidence and test status in the work packages view.
     evidence:
-      commit: c074883e03e3f26cd01c91e5b11280e1b51e95f4
+      commit: 886d26e08161348d9000af80471bc77014e4201e
       runs:
         - commit: c074883e03e3f26cd01c91e5b11280e1b51e95f4
           dirty: true
@@ -56,10 +56,10 @@ deliverables:
           source: local
     id: DEL-017
     kind: criteria
-    last_event_id: EVT-20261223-0036
+    last_event_id: EVT-20261223-0038
     name: Status and progress
     out_of_date: false
-    revision: 6
+    revision: 8
     status: done
 depends_on:
   - WP-007

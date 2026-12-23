@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0037
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T07:17:30.701Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-017
+        expected_revision: 6
+payload:
+  deliverable_id: DEL-017
+  status: in_progress
+  reason: Marked done at c074883 by mistake, while the commit holding WP-013's
+    code was still being written; marking it done again at that commit.
