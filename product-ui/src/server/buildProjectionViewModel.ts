@@ -125,6 +125,8 @@ export function buildProjectionViewModel(
       skippedSince: result.skippedSince,
       runningSince: result.running?.startedAt ?? null,
       stale: result.stale,
+      // Only an invalidation after a result matters: without one, the test is simply never run.
+      invalidated: result.lastResult && result.invalidated ? { ...result.invalidated } : null,
     }));
   const testStatusOf = (id: string): NodeTestStatusView => {
     const status = testResults.testStatuses.get(id);

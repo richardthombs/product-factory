@@ -31,6 +31,9 @@ async function main(args: ParsedArgs): Promise<void> {
   console.log(`- test: ${result.testId}`);
   console.log(`- event: ${result.eventId}`);
   console.log(`- wrote: ${result.file}`);
+  if (result.invalidatedTestIds.length > 0) {
+    console.log(`- needs re-run: ${result.invalidatedTestIds.join(", ")}, whose earlier results no longer count`);
+  }
 }
 
 export const command = defineCommand({

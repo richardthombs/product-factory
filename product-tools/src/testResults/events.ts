@@ -86,7 +86,19 @@ export type RunFinishedEvent = Envelope & {
   duration_ms?: number;
 };
 
-export type TestResultEvent = RunStartedEvent | TestStartedEvent | TestFinishedEvent | RunFinishedEvent;
+/**
+ * Written, in a file of its own, when a product change rewords what test
+ * scenarios prove: their earlier results stop counting, on every platform,
+ * until each scenario has a new result there. Not part of any test run.
+ */
+export type ResultsInvalidatedEvent = Envelope & {
+  type: "results_invalidated";
+  test_ids: string[];
+  /** The product event that reworded the scenarios or their acceptance criterion. */
+  product_event_id: string;
+};
+
+export type TestResultEvent = RunStartedEvent | TestStartedEvent | TestFinishedEvent | RunFinishedEvent | ResultsInvalidatedEvent;
 
 /** Longest failure message an emitter writes; longer messages are cut short. */
 export const MAX_MESSAGE_LENGTH = 2000;

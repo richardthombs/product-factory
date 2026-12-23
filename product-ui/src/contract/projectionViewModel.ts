@@ -100,6 +100,8 @@ export type TestResultsView = {
   runningSince: string | null;
   /** The acceptance criterion changed after the commit the last result came from. */
   stale: boolean;
+  /** Set when the scenario or its acceptance criterion was reworded after the last result, which then needs a re-run to count. */
+  invalidated: { at: string; productEventId: string } | null;
 };
 
 /**
@@ -118,7 +120,7 @@ export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_te
 export type TestStatus = (typeof TEST_STATUSES)[number];
 
 /** A single test's latest outcome on one platform. Only passed counts as a pass; not applicable does not count. */
-export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "never_run" | "not_applicable";
+export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "needs_rerun" | "never_run" | "not_applicable";
 
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type CoverageView = "no_tests" | "partial_coverage" | "covered";
@@ -140,6 +142,8 @@ export type PlatformTestStatusView = {
   failed: number;
   incomplete: number;
   skipped: number;
+  /** Tests whose last result no longer counts, because they or their acceptance criterion were reworded since. */
+  needsRerun: number;
   neverRun: number;
   /** Tests beneath the node excluded from this platform. They are not in the total. */
   notApplicable: number;

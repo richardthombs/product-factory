@@ -1145,3 +1145,13 @@ code {
   margin: 0.2rem 0 0;
   padding-left: 1.2rem;
 }
+/* A result that no longer counts because its test or acceptance criterion was reworded. */
+.pf-badge--result-needs_rerun {
+  border-color: #d4a72c66;
+  background: #fff8c5;
+  color: var(--pf-warning-text);
+}
+
+.pf-platform-status--needs_rerun {
+  color: #bf8700;
+}

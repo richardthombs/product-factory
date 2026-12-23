@@ -50,6 +50,15 @@ export type TestResultState = {
   running: { runId: string; startedAt: string } | null;
   /** True when the acceptance criterion changed after the commit the last result came from. */
   stale: boolean;
+  /** Set when the scenario was invalidated after its last result, which then no longer counts until a new result arrives. */
+  invalidated: Invalidation | null;
+};
+
+/** When a product change reworded a scenario or its acceptance criterion, making its earlier results stop counting. */
+export type Invalidation = {
+  at: string;
+  /** The product event that made the change. */
+  productEventId: string;
 };
 
 /**
@@ -73,8 +82,11 @@ export type PlatformResultState = TestResultState & {
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type Coverage = "no_tests" | "partial_coverage" | "covered";
 
-/** A test's latest outcome on one platform. Only passed counts as a pass; not applicable does not count at all. */
-export type TestOutcome = "passed" | "failed" | "incomplete" | "skipped" | "never_run" | "not_applicable";
+/**
+ * A test's latest outcome on one platform. Only passed counts as a pass; not applicable does not count at all.
+ * Needs re-run is a result that was invalidated after it happened.
+ */
+export type TestOutcome = "passed" | "failed" | "incomplete" | "skipped" | "needs_rerun" | "never_run" | "not_applicable";
 
 /** All, some or none of the tests beneath a node passed on a platform, or none of them applies to it. */
 export type PlatformStatus = "all_passed" | "some_passed" | "none_passed" | "not_applicable";
@@ -89,6 +101,8 @@ export type PlatformTestStatus = {
   failed: number;
   incomplete: number;
   skipped: number;
+  /** Tests whose last result was invalidated, because they or their acceptance criterion were reworded since. */
+  needsRerun: number;
   neverRun: number;
   /** Tests beneath the node excluded from this platform. They are not in the total. */
   notApplicable: number;
@@ -182,9 +196,18 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   const incompleteAfterMs = options.incompleteAfterMs ?? DEFAULT_INCOMPLETE_AFTER_MS;
   const declared = [...new Set(options.platforms ?? [])];
 
-  // 1. Gather each run's events by TEST id.
+  // 1. Gather each run's events by TEST id, and each scenario's invalidations.
   const runs = new Map<string, RunInfo>();
+  const invalidations = new Map<string, InvalidationAt[]>();
+  const invalidationFiles = new Set<string>();
   read.events.forEach(({ event }, order) => {
+    if (event.type === "results_invalidated") {
+      invalidationFiles.add(event.run_id);
+      for (const testId of event.test_ids) {
+        invalidations.set(testId, [...(invalidations.get(testId) ?? []), { order, at: event.occurred_at, productEventId: event.product_event_id }]);
+      }
+      return;
+    }
     const run = runs.get(event.run_id) ?? { started: null, finished: false, tests: new Map<string, TestInRun>() };
     runs.set(event.run_id, run);
 
@@ -267,11 +290,13 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
 
   const platformStates = (testId: string, outcomes: RunOutcome[], excludedPlatforms: string[] = []): PlatformResultState[] => {
     const sorted = [...outcomes].sort((a, b) => a.order - b.order);
+    // An invalidation applies on every platform, whichever runs the results came from.
+    const invalidated = invalidations.get(testId) ?? [];
     // A platform the scenario is excluded from has no result there: anything reported there is ignored.
     const stateOn = (platform: string, own: RunOutcome[]): PlatformResultState =>
       excludedPlatforms.includes(platform)
         ? { ...emptyState(testId), platform, excluded: true }
-        : { ...foldOutcomes(testId, own), platform, excluded: false };
+        : { ...foldOutcomes(testId, own, invalidated), platform, excluded: false };
     if (declared.length > 0) {
       // Runs that recorded no platform count on every declared platform; runs on others count nowhere.
       return declared.map((platform) => stateOn(platform, sorted.filter((outcome) => outcome.platform === null || outcome.platform === platform)));
@@ -371,7 +396,7 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
 
   return {
     folderExists: read.folderExists,
-    runCount: read.runs.size,
+    runCount: [...read.runs.keys()].filter((runId) => !invalidationFiles.has(runId)).length,
     problems: read.problems,
     tests,
     orphans,
@@ -393,6 +418,9 @@ export function latestOutcome(result: TestResultState): TestOutcome {
   if (result.skippedSince !== null) {
     return "skipped";
   }
+  if (result.lastResult !== null && result.invalidated !== null) {
+    return "needs_rerun";
+  }
   return result.lastResult?.status ?? "never_run";
 }
 
@@ -409,22 +437,35 @@ function countOn(platform: string, outcomes: TestOutcome[]): PlatformTestStatus 
     failed: count("failed"),
     incomplete: count("incomplete"),
     skipped: count("skipped"),
+    needsRerun: count("needs_rerun"),
     neverRun: count("never_run"),
     notApplicable,
   };
 }
 
 function emptyState(testId: string): TestResultState {
-  return { testId, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, running: null, stale: false };
+  return { testId, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, running: null, stale: false, invalidated: null };
 }
+
+type InvalidationAt = Invalidation & { order: number };
 
 export function hasAnyOutcome(result: TestResultState): boolean {
   return result.lastResult !== null || result.skippedSince !== null || result.running !== null;
 }
 
-function foldOutcomes(testId: string, outcomes: RunOutcome[]): TestResultState {
+function foldOutcomes(testId: string, outcomes: RunOutcome[], invalidations: InvalidationAt[] = []): TestResultState {
   const state = emptyState(testId);
-  for (const { order: _order, ...outcome } of outcomes) {
+  const events: Array<RunOutcome | (InvalidationAt & { status: "invalidated" })> = [
+    ...outcomes,
+    ...invalidations.map((invalidation) => ({ ...invalidation, status: "invalidated" as const })),
+  ].sort((a, b) => a.order - b.order);
+  for (const item of events) {
+    if (item.status === "invalidated") {
+      // Earlier results stop counting until the next pass, failure or incomplete result.
+      state.invalidated = { at: item.at, productEventId: item.productEventId };
+      continue;
+    }
+    const { order: _order, ...outcome } = item;
     switch (outcome.status) {
       case "skipped":
         // A skip never replaces a pass or failure; it is shown alongside it.
@@ -440,6 +481,7 @@ function foldOutcomes(testId: string, outcomes: RunOutcome[]): TestResultState {
         state.lastResult = result;
         state.skippedSince = null;
         state.running = null;
+        state.invalidated = null;
         if (result.status === "passed") {
           state.lastPassed = result;
           state.failingSince = null;

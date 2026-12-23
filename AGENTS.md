@@ -501,7 +501,7 @@ Then mark the test code that implements the scenario with its TEST id (see "Test
 npm run change-test -- --test TEST-071 --description "A clearer description of the scenario."
 ```
 
-This writes a `TestChanged` event. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
+This writes a `TestChanged` event. Rewording a scenario, or its acceptance criterion with `change-acceptance-criterion`, also writes a `results_invalidated` record to `test-events/`: the scenarios' earlier results show as Needs re-run and count as not passed until the tests run again. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
 
 If a scenario cannot apply to a platform, for example because it tests something only Linux and macOS have, exclude that platform with `--exclude-platform windows` on `create-test`, or on `change-test` for an existing scenario (`--no-excluded-platforms` removes exclusions). Do not leave such a test simply skipped: a skip counts as not passed, while an excluded platform is not counted at all. Keep the test code's own skip in line with the exclusion.
 
@@ -531,7 +531,7 @@ npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterio
 
 `--base` records where the work starts from: the criterion at the merge-base with that branch. `change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. When a planned criterion's text or deprecation changes, it shows `out_of_date: true`; `update-deliverable-criterion --acceptance-criterion AC-350 --reason "..."` brings it up to date. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
 
-`set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit, so commit the work first. A criteria deliverable can be done only when local test runs show every test scenario under its criteria passing: each scenario's latest local result must be a pass that is not stale. Declared platforms and runs imported from CI do not block it; the local runs used are recorded as evidence. A work package's status is worked out from its deliverables: not started, in progress, or done when all are.
+`set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit, so commit the work first. A criteria deliverable can be done only when local test runs show every test scenario under its criteria passing: each scenario's latest local result must be a pass, not invalidated since by rewording the scenario or its criterion. Declared platforms and runs imported from CI do not block it; the local runs used are recorded as evidence. A work package's status is worked out from its deliverables: not started, in progress, or done when all are.
 
 ---
 

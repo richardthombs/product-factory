@@ -6,7 +6,7 @@ import { resolveWorkspace, workspaceAt } from "../config/workspace.js";
 import { replayEvents } from "../projection/replay.js";
 import { deprecationOf } from "../domain/deprecation.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
-import { hasAnyOutcome, projectTestResults } from "../testResults/projectResults.js";
+import { hasAnyOutcome, latestOutcome, projectTestResults } from "../testResults/projectResults.js";
 import { readTestEvents } from "../testResults/reader.js";
 import { repositoryRootForEvents } from "../util/repositoryRoot.js";
 import { validateEvents } from "../validation/validateEvents.js";
@@ -78,7 +78,8 @@ async function main(args: ParsedArgs): Promise<void> {
     console.log(`${entry.platform}:`);
     console.log(
       `- tests: ${entry.passed} of ${entry.total} passed; ${entry.failed} failed, ${entry.incomplete} incomplete, ` +
-        `${entry.skipped} skipped, ${entry.neverRun} never run${entry.notApplicable > 0 ? `; ${entry.notApplicable} not applicable` : ""}` +
+        `${entry.skipped} skipped, ${entry.neverRun} never run${entry.needsRerun > 0 ? `, ${entry.needsRerun} needing a re-run` : ""}` +
+        `${entry.notApplicable > 0 ? `; ${entry.notApplicable} not applicable` : ""}` +
         `${stale > 0 ? `; ${stale} with stale results` : ""}`,
     );
 
@@ -96,7 +97,9 @@ async function main(args: ParsedArgs): Promise<void> {
     }
     for (const [testId, entries] of liveResults) {
       const result = entries.find((candidate) => candidate.platform === entry.platform);
-      if (result?.lastResult && (result.lastResult.status === "failed" || result.lastResult.status === "incomplete") && result.skippedSince === null) {
+      if (result && latestOutcome(result) === "needs_rerun") {
+        console.log(`- needs re-run: ${testId}, reworded by ${result.invalidated!.productEventId} after its last result`);
+      } else if (result?.lastResult && (result.lastResult.status === "failed" || result.lastResult.status === "incomplete") && result.skippedSince === null) {
         console.log(`- ${result.lastResult.status}: ${testId} since ${result.failingSince}: ${result.lastResult.message ?? ""}`);
       }
     }

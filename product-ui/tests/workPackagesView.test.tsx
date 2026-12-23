@@ -86,7 +86,7 @@ function testStatusOn(platform: string, status: "all_passed" | "none_passed"): N
   return {
     coverage: "covered",
     neverRun: false,
-    platforms: [{ platform, status, total: 1, passed, failed: 1 - passed, incomplete: 0, skipped: 0, neverRun: 0, notApplicable: 0 }],
+    platforms: [{ platform, status, total: 1, passed, failed: 1 - passed, incomplete: 0, skipped: 0, needsRerun: 0, neverRun: 0, notApplicable: 0 }],
   };
 }
 

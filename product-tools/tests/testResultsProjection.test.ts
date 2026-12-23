@@ -398,8 +398,8 @@ describe("test results projection", () => {
     const resultCommit = git("rev-parse", "HEAD");
     writeRun(store.testEventsDir, "run-1", "2026-06-02T09:00:00Z", [["TEST-001", "passed"], ["TEST-002", "passed"], ["TEST-003", "passed"]], { commit: resultCommit });
 
-    // AC-001's text changes in the next commit, after the tests ran.
-    await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 changed", occurredAt: "2026-06-03T09:00:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
+    // AC-001's text changes in the next commit, after the tests ran, in another clone: its invalidation stays there.
+    await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "A1 changed", occurredAt: "2026-06-03T09:00:00.000Z", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot, testEventsDir: path.join(store.root, "other-clone-test-events") });
     git("add", "product-events");
     git("commit", "--quiet", "-m", "change AC-001");
 

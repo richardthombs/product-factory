@@ -51,13 +51,14 @@ async function newStore(criteria: string[] = ["AC-001"]): Promise<Store> {
   return store;
 }
 
-type Run = { runId: string; os?: string; commit?: string; dirty?: boolean; minute?: number; importedFrom?: string; outcomes: Record<string, "passed" | "failed"> };
+type Run = { runId: string; os?: string; commit?: string; dirty?: boolean; minute?: number; at?: number; importedFrom?: string; outcomes: Record<string, "passed" | "failed"> };
 
 /** Writes a finished run in which each listed test has the outcome given: local, or imported from CI into imported/<source>/. */
 async function writeRun(store: Store, run: Run): Promise<void> {
   let sequence = 0;
+  const start = run.at ?? Date.UTC(2026, 5, 1, 10, run.minute ?? 0);
   const line = (body: Record<string, unknown>) =>
-    JSON.stringify({ schema_version: 1, run_id: run.runId, sequence: ++sequence, occurred_at: new Date(Date.UTC(2026, 5, 1, 10, run.minute ?? 0, sequence)).toISOString(), ...body });
+    JSON.stringify({ schema_version: 1, run_id: run.runId, sequence: ++sequence, occurred_at: new Date(start + sequence * 1000).toISOString(), ...body });
   const lines = [
     line({ type: "run_started", commit: run.commit ?? null, branch: "main", dirty: run.dirty ?? false, source: run.importedFrom ? "ci" : "local", platform: { os: run.os ?? "linux", arch: "x64", runtime: "node", runtime_version: "24.0.0" } }),
   ];
@@ -105,33 +106,32 @@ describe("the done gate", () => {
     expect(await statusEvents(store)).toEqual([]);
   });
 
-  it("refuses a scenario whose latest local result failed, is missing or is stale, and ignores CI failures [TEST-446]", async () => {
+  it("refuses a failed, missing or invalidated latest local result, and accepts a pass after the invalidation despite a later CI failure [TEST-455]", async () => {
     const store = await newStore();
-    const git = await gitRepo(store);
-    const specified = await git("rev-parse", "HEAD");
 
-    await writeRun(store, { runId: "run-1", commit: specified, outcomes: { "TEST-001": "failed" } });
+    await writeRun(store, { runId: "run-1", outcomes: { "TEST-001": "failed" } });
     await expect(setDone(store)).rejects.toThrow("- TEST-001 (AC-001) on linux: failed");
 
     await createTest({ acceptanceCriterionId: "AC-001", description: "List a saved plan.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
-    await writeRun(store, { runId: "run-2", commit: specified, minute: 1, outcomes: { "TEST-001": "passed" } });
+    await writeRun(store, { runId: "run-2", minute: 1, outcomes: { "TEST-001": "passed" } });
     await expect(setDone(store)).rejects.toThrow(/- TEST-002 \(AC-001\): never run$/);
 
     // A run imported from CI does not count as local.
-    await writeRun(store, { runId: "run-ci", importedFrom: "github", commit: specified, minute: 2, outcomes: { "TEST-002": "passed" } });
+    await writeRun(store, { runId: "run-ci", importedFrom: "github", minute: 2, outcomes: { "TEST-002": "passed" } });
     await expect(setDone(store)).rejects.toThrow(/- TEST-002 \(AC-001\): never run$/);
 
-    await writeRun(store, { runId: "run-3", commit: specified, minute: 3, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
-    await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "Given a plan, when saved, then it is kept with its date.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
-    await git("add", "product-events");
-    await git("commit", "--quiet", "-m", "Reworded");
-    const reworded = await git("rev-parse", "HEAD");
-    await expect(setDone(store)).rejects.toThrow("- TEST-001 (AC-001) on linux: stale, because it passed before its criterion last changed");
+    // Rewording the criterion invalidates both passes; no commit is involved.
+    await writeRun(store, { runId: "run-3", minute: 3, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
+    await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "Given a plan, when saved, then it is kept with its date.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot, testEventsDir: store.testEventsDir });
+    await expect(setDone(store)).rejects.toThrow(
+      "- TEST-001 (AC-001) on linux: needs a re-run, because it or its criterion was reworded after it last ran\n- TEST-002 (AC-001) on linux: needs a re-run",
+    );
     expect(await statusEvents(store)).toEqual([]);
 
     // Passing locally after the change is enough, even with a later failure imported from CI on another platform.
-    await writeRun(store, { runId: "run-4", commit: reworded, minute: 4, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
-    await writeRun(store, { runId: "run-ci-2", importedFrom: "github", os: "macos", commit: reworded, minute: 5, outcomes: { "TEST-001": "failed", "TEST-002": "passed" } });
+    const later = Date.now() + 60_000;
+    await writeRun(store, { runId: "run-4", at: later, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
+    await writeRun(store, { runId: "run-ci-2", importedFrom: "github", os: "macos", at: later + 60_000, outcomes: { "TEST-001": "failed", "TEST-002": "passed" } });
     expect((await setDone(store)).evidence?.runs?.map((run) => run.run_id)).toEqual(["run-4"]);
   });
 

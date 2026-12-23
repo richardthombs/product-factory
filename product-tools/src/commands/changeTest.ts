@@ -14,6 +14,7 @@ import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { normaliseExcludedPlatforms } from "./excludedPlatforms.js";
 import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
+import { invalidateResults } from "./invalidateResults.js";
 
 export type ChangeTestOptions = {
   testId: string;
@@ -27,6 +28,8 @@ export type ChangeTestOptions = {
   conversationId?: string;
   eventsRoot?: string;
   modelRoot?: string;
+  /** Where to record that a reworded scenario's results no longer count. Defaults to the repository's configured test-events folder. */
+  testEventsDir?: string;
   occurredAt?: string;
 };
 
@@ -34,6 +37,8 @@ export type ChangeTestResult = {
   testId: string;
   eventId: string;
   file: string;
+  /** The scenario, when it was reworded: its results no longer count until it runs again. Empty when only its platforms changed. */
+  invalidatedTestIds: string[];
 };
 
 /**
@@ -98,8 +103,16 @@ export async function changeTest(options: ChangeTestOptions): Promise<ChangeTest
     await writeFile(file, YAML.stringify(event), { encoding: "utf8", flag: "wx" });
     await projectModel(eventsRoot, modelRoot);
     await notifyEventsAppended(eventsRoot, [event.id]);
+    // A reworded scenario's results proved the old wording, so they stop counting until it runs again.
+    const invalidatedTestIds = invalidateResults({
+      eventsRoot,
+      testEventsDir: options.testEventsDir,
+      testIds: "description" in event.payload ? [test.id] : [],
+      productEventId: event.id,
+      at: event.occurred_at,
+    });
 
-    return { testId: test.id, eventId: event.id, file };
+    return { testId: test.id, eventId: event.id, file, invalidatedTestIds };
   } catch (error) {
     await rm(file, { force: true });
     await projectModel(eventsRoot, modelRoot).catch(() => undefined);

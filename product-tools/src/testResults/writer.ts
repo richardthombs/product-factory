@@ -177,3 +177,39 @@ export class TestRunWriter {
 }
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+
+export type InvalidateResultsOptions = {
+  /** The test-events folder to write to. */
+  eventsDir: string;
+  testIds: string[];
+  /** The product event that reworded the scenarios or their acceptance criterion. */
+  productEventId: string;
+  now?: () => Date;
+};
+
+/**
+ * Writes one results_invalidated event, in a file of its own, so that earlier
+ * results of the scenarios stop counting until each has a new result. Writes
+ * nothing, and returns null, when there are no scenarios. Returns the file.
+ */
+export function writeResultsInvalidated(options: InvalidateResultsOptions): string | null {
+  const testIds = [...new Set(options.testIds)].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  if (testIds.length === 0) {
+    return null;
+  }
+  const now = (options.now ?? (() => new Date()))();
+  const runId = createRunId(now);
+  const event: TestResultEvent = {
+    schema_version: TEST_RESULT_SCHEMA_VERSION,
+    run_id: runId,
+    sequence: 1,
+    occurred_at: now.toISOString(),
+    type: "results_invalidated",
+    test_ids: testIds,
+    product_event_id: options.productEventId,
+  };
+  mkdirSync(options.eventsDir, { recursive: true });
+  const file = path.join(options.eventsDir, `${runId}.jsonl`);
+  appendFileSync(file, `${JSON.stringify(event)}\n`, "utf8");
+  return file;
+}

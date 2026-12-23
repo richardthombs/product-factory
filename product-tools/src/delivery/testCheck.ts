@@ -4,7 +4,6 @@ import { workspaceAt } from "../config/workspace.js";
 import { deprecationOf } from "../domain/deprecation.js";
 import type { ProductModelState } from "../projection/types.js";
 import type { EvidenceRun } from "../schemas/events.js";
-import { createGitFacts } from "../testResults/gitFacts.js";
 import { latestOutcome, projectTestResults, type PlatformResultState, type TestOutcome, type TestResult } from "../testResults/projectResults.js";
 import { operatingSystemName } from "../testResults/events.js";
 import { readTestEvents } from "../testResults/reader.js";
@@ -14,10 +13,10 @@ import type { LoadedEvent } from "../validation/types.js";
 /** Something that stops a set of acceptance criteria counting as tested and passing. */
 export type TestCheckProblem =
   | { kind: "no_tests"; acceptanceCriterionId: string }
-  | { kind: "not_passing"; acceptanceCriterionId: string; testId: string; platform: string | null; result: Exclude<TestOutcome, "passed" | "not_applicable"> | "stale" };
+  | { kind: "not_passing"; acceptanceCriterionId: string; testId: string; platform: string | null; result: Exclude<TestOutcome, "passed" | "not_applicable"> };
 
 export type TestCheckResult = {
-  /** Empty when every criterion has test scenarios and every one passed, not stale, on every platform it counts on. */
+  /** Empty when every criterion has test scenarios and every one's latest local result is a pass. */
   problems: TestCheckProblem[];
   /** The runs whose passing results were used, in the order first used. */
   runs: EvidenceRun[];
@@ -25,7 +24,7 @@ export type TestCheckResult = {
 
 export type TestCheckOptions = {
   state: ProductModelState;
-  /** The validated product events the state was replayed from, to find when each criterion last changed. */
+  /** The validated product events the state was replayed from. */
   events: LoadedEvent[];
   eventsRoot: string;
   /** The test-events folder. Defaults to the configured one of the repository holding the events. */
@@ -38,7 +37,8 @@ export type TestCheckOptions = {
  * Checks that local test runs show every test scenario under the given
  * acceptance criteria passing: every criterion that is not deprecated has at
  * least one scenario that is not deprecated, and every such scenario's latest
- * local result is a pass that is not stale. Only runs recorded in this
+ * local result is a pass, not invalidated since by a change to its wording or
+ * its criterion's. Only runs recorded in this
  * test-events folder count; runs imported from CI never block, whatever
  * platforms are declared. A scenario excluded from this machine's platform is
  * left out, since it cannot run here.
@@ -53,7 +53,6 @@ export async function checkCriteriaTests(acceptanceCriterionIds: string[], optio
     state: options.state,
     productEvents: options.events,
     repoRoot,
-    git: createGitFacts(repoRoot),
     // Each platform that ran a scenario locally keeps its own result; the latest of them counts.
     platforms: [],
   });
@@ -85,8 +84,6 @@ export async function checkCriteriaTests(acceptanceCriterionIds: string[], optio
       const outcome = latestOutcome(latest);
       if (outcome !== "passed") {
         problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId: test.id, platform: latest.platform, result: outcome === "not_applicable" ? "never_run" : outcome });
-      } else if (latest.stale) {
-        problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId: test.id, platform: latest.platform, result: "stale" });
       } else if (latest.lastResult && !runs.has(latest.lastResult.runId)) {
         runs.set(latest.lastResult.runId, evidenceRun(latest.lastResult));
       }
@@ -115,8 +112,8 @@ const RESULT_WORDS: Record<Extract<TestCheckProblem, { kind: "not_passing" }>["r
   failed: "failed",
   incomplete: "did not finish",
   skipped: "skipped",
+  needs_rerun: "needs a re-run, because it or its criterion was reworded after it last ran",
   never_run: "never run",
-  stale: "stale, because it passed before its criterion last changed",
 };
 
 /** The problems as lines people can act on, such as "TEST-012 (AC-003) on linux: failed". */
