@@ -36,6 +36,8 @@ import {
 import { criterionChange, isCriterionOutOfDate } from "../../../product-tools/src/domain/deliverables.js";
 import type { CriterionSnapshot } from "../../../product-tools/src/projection/types.js";
 import { markdownToHtml } from "./markdown.js";
+import { workPackageStatus } from "../../../product-tools/src/domain/workPackages.js";
+import type { NodeTestStatus } from "../../../product-tools/src/testResults/projectResults.js";
 
 /** A recorded criterion as the view model shows it, or null when there is none. */
 function snapshotView(snapshot: CriterionSnapshot | undefined): CriterionSnapshotView | null {
@@ -126,9 +128,7 @@ export function buildProjectionViewModel(
     }));
   const testStatusOf = (id: string): NodeTestStatusView => {
     const status = testResults.testStatuses.get(id);
-    return status
-      ? { coverage: status.coverage, neverRun: status.neverRun, platforms: status.platforms.map((platform) => ({ ...platform })) }
-      : { coverage: "no_tests", neverRun: false, platforms: [] };
+    return status ? nodeTestStatusView(status) : { coverage: "no_tests", neverRun: false, platforms: [] };
   };
 
   const testsByAcceptanceCriterion = new Map<string, TestView[]>();
@@ -252,6 +252,15 @@ export function buildProjectionViewModel(
           name: deliverable.name,
           description: deliverable.description,
           doneWhen: deliverable.doneWhen ?? null,
+          status: deliverable.status,
+          statusReason: deliverable.statusReason ?? null,
+          evidence: deliverable.evidence
+            ? {
+              commit: deliverable.evidence.commit ?? null,
+              runs: (deliverable.evidence.runs ?? []).map((run) => ({ runId: run.run_id, source: run.source, platform: run.platform ?? null, commit: run.commit ?? null, dirty: run.dirty })),
+            }
+            : null,
+          testStatus: nodeTestStatusView(testResults.testStatusOfAcceptanceCriteria(deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
           outOfDate: criteria.some((criterion) => criterion.outOfDate),
           revision: revisionOf("deliverable", deliverable.id),
           changes: changesOf("deliverable", deliverable.id),
@@ -265,6 +274,10 @@ export function buildProjectionViewModel(
         brief: workPackage.brief,
         briefHtml: markdownToHtml(workPackage.brief),
         size: workPackage.size ?? null,
+        status: workPackageStatus(workPackage.deliverableIds.map((deliverableId) => required(state.deliverables.get(deliverableId), "deliverable", deliverableId))),
+        testStatus: nodeTestStatusView(
+          testResults.testStatusOfAcceptanceCriteria(deliverables.flatMap((deliverable) => deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
+        ),
         dependsOn: workPackage.dependsOn,
         context: workPackage.context,
         outOfDate: deliverables.some((deliverable) => deliverable.outOfDate),
@@ -287,6 +300,11 @@ export function buildProjectionViewModel(
 }
 
 /** Describes an event from the point of view of one entity it affected. */
+/** A test status as the view model carries it. */
+function nodeTestStatusView(status: NodeTestStatus): NodeTestStatusView {
+  return { coverage: status.coverage, neverRun: status.neverRun, platforms: status.platforms.map((platform) => ({ ...platform })) };
+}
+
 /**
  * For each work package, the deliverables added to it and moved into or out of
  * it, oldest first. These events count towards the deliverable's revision, not

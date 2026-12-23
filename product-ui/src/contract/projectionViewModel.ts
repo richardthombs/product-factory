@@ -266,6 +266,22 @@ export type CriterionSnapshotView = {
   deprecatedReason: string | null;
 };
 
+/** A test run used as evidence that a deliverable is done. */
+export type EvidenceRunView = {
+  runId: string;
+  /** "local", or the name of the source it was imported from. */
+  source: string;
+  platform: string | null;
+  commit: string | null;
+  /** True when the run had uncommitted changes. */
+  dirty: boolean;
+};
+
+export type DeliveryEvidenceView = {
+  commit: string | null;
+  runs: EvidenceRunView[];
+};
+
 /** An acceptance criterion in a criteria deliverable. */
 export type PlannedCriterionView = {
   acceptanceCriterionId: string;
@@ -288,6 +304,14 @@ export type DeliverableView = {
   description: string;
   /** What done means, for a task or an owner action. */
   doneWhen: string | null;
+  /** not_started, in_progress or done. */
+  status: string;
+  /** Why its status was last set, when a reason was given. */
+  statusReason: string | null;
+  /** What showed it was done, while it is done. */
+  evidence: DeliveryEvidenceView | null;
+  /** Worked out from the current results of the tests under its criteria; no tests for a task or an owner action. */
+  testStatus: NodeTestStatusView;
   outOfDate: boolean;
   revision: RevisionView | null;
   changes: ChangeView[];
@@ -307,6 +331,10 @@ export type WorkPackageView = {
    */
   briefHtml: string;
   size: string | null;
+  /** Worked out from its deliverables: not_started, in_progress or done. */
+  status: string;
+  /** Worked out from the current results of the tests under all its deliverables' criteria. */
+  testStatus: NodeTestStatusView;
   dependsOn: string[];
   context: string[];
   outOfDate: boolean;

@@ -298,6 +298,7 @@ code {
 .pf-badge--status-implementation_ready,
 .pf-badge--status-scoped,
 .pf-badge--status-in_delivery,
+.pf-badge--status-in_progress,
 .pf-badge--status-partially_delivered,
 .pf-badge--status-evolving {
   border-color: #c297ff66;
@@ -307,6 +308,7 @@ code {
 
 /* Done. */
 .pf-badge--status-implemented,
+.pf-badge--status-done,
 .pf-badge--status-delivered {
   border-color: #4ac26b66;
   background: #dafbe1;
@@ -1102,4 +1104,44 @@ code {
 .pf-planning__none {
   margin: 0.5rem 0 0;
   color: var(--pf-muted);
+}
+/* Delivery status of work packages and deliverables. */
+.pf-badge--status-not_started {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-work-packages__progress {
+  white-space: nowrap;
+}
+
+.pf-work-package__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  color: var(--pf-muted);
+}
+
+.pf-deliverable__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: normal;
+}
+
+.pf-deliverable__status-reason,
+.pf-deliverable__evidence p {
+  margin: 0.35rem 0 0;
+}
+
+.pf-deliverable__evidence {
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+
+.pf-deliverable__runs {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
 }

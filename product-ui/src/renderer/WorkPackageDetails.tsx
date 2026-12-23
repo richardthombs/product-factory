@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { DeliverableView, PlannedCriterionView, WorkPackageView } from "../contract/projectionViewModel.js";
+import type { DeliverableView, DeliveryEvidenceView, NodeTestStatusView, PlannedCriterionView, WorkPackageView } from "../contract/projectionViewModel.js";
+import { StatusBadge } from "./Badges.js";
 import { Changelog, Fact } from "./EntityDetails.js";
+import { TestStatusPills } from "./TestResults.js";
 import { TextDifference } from "./TextDifference.js";
 
 export const DELIVERABLE_KIND_LABELS: Record<string, string> = {
@@ -28,8 +30,8 @@ export type WorkPackageDetailsProps = {
   currentCriterion?: (id: string) => CurrentCriterion | undefined;
 };
 
-/** An acceptance criterion's text, and whether it is deprecated, as they are now. */
-export type CurrentCriterion = { text: string; deprecatedReason: string | null };
+/** An acceptance criterion's text, whether it is deprecated, and its test status, as they are now. */
+export type CurrentCriterion = { text: string; deprecatedReason: string | null; testStatus?: NodeTestStatusView };
 
 export function OutOfDateBadge() {
   return (
@@ -37,6 +39,12 @@ export function OutOfDateBadge() {
       Out of date
     </span>
   );
+}
+
+/** "2 of 3 done": how many of a work package's deliverables are done, out of how many. */
+export function deliverableProgress(workPackage: WorkPackageView): string {
+  const done = workPackage.deliverables.filter((deliverable) => deliverable.status === "done").length;
+  return `${done} of ${workPackage.deliverables.length} done`;
 }
 
 /** The work packages that depend on the given one, in the order given. */
@@ -61,6 +69,10 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
         <span className="pf-details__id">{workPackage.id}</span>
         <span> — {workPackage.name}</span>
       </h2>
+      <p className="pf-work-package__status">
+        <StatusBadge status={workPackage.status} /> <span className="pf-work-packages__progress">{deliverableProgress(workPackage)}</span>{" "}
+        <TestStatusPills testStatus={workPackage.testStatus} kind="feature" />
+      </p>
       {workPackage.outOfDate ? (
         <p className="pf-details__notice pf-work-package__out-of-date">
           <OutOfDateBadge /> Some of its acceptance criteria have changed since they were planned.
@@ -131,7 +143,16 @@ function Deliverable({
       <h4 className="pf-deliverable__heading">
         <span className="pf-details__id">{deliverable.id}</span>{" "}
         <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>{" "}
-        <span className="pf-deliverable__name">{deliverable.name}</span>
+        <span className="pf-deliverable__name">{deliverable.name}</span>{" "}
+        <span className="pf-deliverable__status">
+          <StatusBadge status={deliverable.status} />
+          {deliverable.deliverableKind === "criteria" ? (
+            <>
+              {" "}
+              <TestStatusPills testStatus={deliverable.testStatus} kind="requirement" />
+            </>
+          ) : null}
+        </span>
         {deliverable.outOfDate ? (
           <>
             {" "}
@@ -145,6 +166,12 @@ function Deliverable({
           <strong>Done when:</strong> {deliverable.doneWhen}
         </p>
       ) : null}
+      {deliverable.statusReason ? (
+        <p className="pf-deliverable__status-reason">
+          <strong>Status reason:</strong> {deliverable.statusReason}
+        </p>
+      ) : null}
+      {deliverable.status === "done" && deliverable.evidence ? <Evidence evidence={deliverable.evidence} /> : null}
       {deliverable.deliverableKind === "criteria" ? (
         deliverable.criteria.length === 0 ? (
           <p className="pf-work-package__none">No acceptance criteria yet. Add them with <code>add-deliverable-criterion</code>.</p>
@@ -172,6 +199,36 @@ function Deliverable({
 }
 
 /**
+ * What showed a deliverable was done: the commit, and each test run used, with
+ * its platform, whether it ran here or was imported, and whether it had
+ * uncommitted changes.
+ */
+function Evidence({ evidence }: { evidence: DeliveryEvidenceView }) {
+  return (
+    <div className="pf-deliverable__evidence">
+      <p>
+        <strong>Done at:</strong> {evidence.commit ? <code title={evidence.commit}>{evidence.commit.slice(0, 7)}</code> : "an unknown commit"}
+      </p>
+      {evidence.runs.length > 0 ? (
+        <ul className="pf-deliverable__runs">
+          {evidence.runs.map((run) => (
+            <li key={run.runId} data-run-id={run.runId}>
+              <code>{run.runId}</code>: {run.platform ?? "unknown platform"}, {run.source === "local" ? "local" : `imported from ${run.source}`}
+              {run.commit ? (
+                <>
+                  , at <code title={run.commit}>{run.commit.slice(0, 7)}</code>
+                </>
+              ) : null}
+              {run.dirty ? ", with uncommitted changes" : ""}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+/**
  * An acceptance criterion in a deliverable: how it is to change, its text with
  * the differences from its starting point marked, and where it starts from.
  */
@@ -189,6 +246,12 @@ function PlannedCriterion({ criterion, onOpen, current }: { criterion: PlannedCr
           <span className="pf-criterion__id">{id}</span>
         )}{" "}
         <span className={`pf-badge pf-badge--change pf-badge--change-${change}`}>{CRITERION_CHANGE_LABELS[change] ?? change}</span>
+        {current?.testStatus ? (
+          <>
+            {" "}
+            <TestStatusPills testStatus={current.testStatus} kind="acceptance_criterion" />
+          </>
+        ) : null}
         {criterion.outOfDate ? (
           <>
             {" "}

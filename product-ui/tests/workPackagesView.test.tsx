@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ReviewApp, type ProjectionSource, type ProjectionStreamHandlers } from "../src/client/ReviewApp.js";
-import type { DeliverableView, PlannedCriterionView, ProjectionResponse, ProjectionViewModel, WorkPackageView } from "../src/contract/projectionViewModel.js";
+import type { DeliverableView, NodeTestStatusView, PlannedCriterionView, ProjectionResponse, ProjectionViewModel, WorkPackageView } from "../src/contract/projectionViewModel.js";
 import { ProductModelView } from "../src/renderer/index.js";
 import { markdownToHtml } from "../src/server/markdown.js";
 import { createProjectionFixture } from "./fixtures/projectionFixture.js";
@@ -20,6 +20,10 @@ function deliverable(id: string, workPackageId: string): DeliverableView {
     name: `Deliverable ${id}`,
     description: "Something to do.",
     doneWhen: "It is done.",
+    status: "not_started",
+    statusReason: null,
+    evidence: null,
+    testStatus: { coverage: "no_tests", neverRun: false, platforms: [] },
     outOfDate: false,
     revision: null,
     changes: [],
@@ -41,6 +45,8 @@ function workPackage(
     brief,
     briefHtml: markdownToHtml(brief),
     size: size ?? null,
+    status: "not_started",
+    testStatus: { coverage: "no_tests", neverRun: false, platforms: [] },
     dependsOn: [],
     context: [],
     outOfDate: false,
@@ -60,26 +66,48 @@ function openWorkPackages(): void {
 }
 
 /** Each listed work package as "id | name | size | count", in the order shown. */
+/** Each listed work package as "id | name | status | progress | test status by platform", in the order shown. */
 function listed(): string[] {
   const list = screen.getByRole("navigation", { name: "Work packages" });
   return [...list.querySelectorAll<HTMLElement>("[data-work-package-id]")].map((item) =>
     [
       item.querySelector(".pf-tree__id")!.textContent,
       item.querySelector(".pf-tree__summary")!.textContent,
-      item.querySelector(".pf-badge--size")?.textContent ?? "-",
-      item.querySelector(".pf-work-packages__count")!.textContent,
+      item.querySelector(".pf-badge--status")!.textContent,
+      item.querySelector(".pf-work-packages__progress")!.textContent,
+      [...item.querySelectorAll<HTMLElement>("[data-platform]")].map((icon) => `${icon.dataset.platform}:${icon.dataset.status}`).join(",") || "-",
     ].join(" | "),
   );
 }
 
+/** A test status with one platform: all passed, or none passed with one failure. */
+function testStatusOn(platform: string, status: "all_passed" | "none_passed"): NodeTestStatusView {
+  const passed = status === "all_passed" ? 1 : 0;
+  return {
+    coverage: "covered",
+    neverRun: false,
+    platforms: [{ platform, status, total: 1, passed, failed: 1 - passed, incomplete: 0, skipped: 0, neverRun: 0, notApplicable: 0 }],
+  };
+}
+
+/** A deliverable with a status. */
+function withStatus(id: string, workPackageId: string, status: string): DeliverableView {
+  return { ...deliverable(id, workPackageId), status };
+}
+
 describe("work packages view", () => {
-  it("lists every work package in id order with its id, name, size and number of deliverables [TEST-417]", () => {
+  it("lists every work package in id order with its status, deliverables done out of all, and test status, not its size [TEST-448]", () => {
     render(
       <ProductModelView
         projection={withWorkPackages([
-          workPackage("WP-010", "Tenth"),
-          workPackage("WP-002", "Second", { size: "medium", deliverables: ["DEL-001", "DEL-002"] }),
-          workPackage("WP-009", "Ninth", { size: "small", deliverables: ["DEL-003"] }),
+          workPackage("WP-010", "Tenth", { size: "large" }),
+          workPackage("WP-002", "Second", {
+            size: "medium",
+            status: "in_progress",
+            deliverables: [withStatus("DEL-001", "WP-002", "done"), withStatus("DEL-002", "WP-002", "in_progress")],
+            testStatus: testStatusOn("windows", "none_passed"),
+          }),
+          workPackage("WP-009", "Ninth", { size: "small", status: "done", deliverables: [withStatus("DEL-003", "WP-009", "done")], testStatus: testStatusOn("windows", "all_passed") }),
         ])}
       />,
     );
@@ -88,15 +116,19 @@ describe("work packages view", () => {
     openWorkPackages();
 
     expect(listed()).toEqual([
-      "WP-002 | Second | medium | 2 deliverables",
-      "WP-009 | Ninth | small | 1 deliverable",
-      "WP-010 | Tenth | - | 0 deliverables",
+      "WP-002 | Second | In progress | 1 of 2 done | windows:none_passed",
+      "WP-009 | Ninth | Done | 1 of 1 done | windows:all_passed",
+      "WP-010 | Tenth | Not started | 0 of 0 done | -",
     ]);
+    const list = screen.getByRole("navigation", { name: "Work packages" });
+    expect(list.textContent).not.toMatch(/medium|small|large/);
     expect(screen.queryByRole("navigation", { name: "Product model" })).toBeNull();
 
-    // Choosing one selects it, and the product model view is one click away.
-    fireEvent.click(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: /WP-009/ }));
-    expect(screen.getByRole("region", { name: "Work package details" }).textContent).toContain("Ninth");
+    // Choosing one selects it, with its size in the details, and the product model view is one click away.
+    fireEvent.click(within(list).getByRole("button", { name: /WP-009/ }));
+    const details = screen.getByRole("region", { name: "Work package details" });
+    expect(details.textContent).toContain("Ninth");
+    expect(within(within(details).getByText("Size").closest("dl")!).getByText("small")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Product model" }));
     expect(screen.getByRole("navigation", { name: "Product model" })).toBeTruthy();
   });
@@ -129,12 +161,12 @@ describe("work packages view", () => {
     render(<ReviewApp source={source} />);
     push(withWorkPackages([workPackage("WP-001", "First")]));
     openWorkPackages();
-    expect(listed()).toEqual(["WP-001 | First | - | 0 deliverables"]);
+    expect(listed()).toEqual(["WP-001 | First | Not started | 0 of 0 done | -"]);
     const list = screen.getByRole("navigation", { name: "Work packages" });
 
     push(withWorkPackages([workPackage("WP-001", "First", { deliverables: ["DEL-001"] }), workPackage("WP-002", "Second")]));
 
-    expect(listed()).toEqual(["WP-001 | First | - | 1 deliverable", "WP-002 | Second | - | 0 deliverables"]);
+    expect(listed()).toEqual(["WP-001 | First | Not started | 0 of 1 done | -", "WP-002 | Second | Not started | 0 of 0 done | -"]);
     expect(screen.getByRole("navigation", { name: "Work packages" })).toBe(list);
     expect(screen.getByRole("button", { name: /^Work packages/ }).getAttribute("aria-pressed")).toBe("true");
   });
@@ -202,7 +234,7 @@ describe("work package details", () => {
     openWorkPackages();
 
     const shown = [...select("WP-001").querySelectorAll<HTMLElement>("[data-deliverable-id]")].map((item) => [
-      item.querySelector(".pf-deliverable__heading")!.textContent,
+      [".pf-details__id", ".pf-badge--deliverable-kind", ".pf-deliverable__name"].map((part) => item.querySelector(part)!.textContent).join(" "),
       item.querySelector(".pf-deliverable__description")!.textContent,
       item.querySelector(".pf-deliverable__done-when")?.textContent ?? null,
     ]);
@@ -420,5 +452,64 @@ describe("planning shown on acceptance criteria", () => {
     render(<ProductModelView projection={plannedProjection()} defaultSelectedId="AC-002" />);
 
     expect(planning().textContent).toBe("PlanningNot in any deliverable.");
+  });
+});
+
+describe("status and progress", () => {
+  function selectWorkPackage(id: string): HTMLElement {
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: new RegExp(`^${id}`) }));
+    return screen.getByRole("region", { name: "Work package details" });
+  }
+
+  it("shows each deliverable's status and reason, and the commit and runs of a done one [TEST-449]", () => {
+    const deliverables: DeliverableView[] = [
+      withStatus("DEL-001", "WP-001", "not_started"),
+      { ...withStatus("DEL-002", "WP-001", "in_progress"), statusReason: "The README misses the new option." },
+      {
+        ...withStatus("DEL-003", "WP-001", "done"),
+        evidence: {
+          commit: "0123456789abcdef0123456789abcdef01234567",
+          runs: [
+            { runId: "run-1", source: "local", platform: "windows", commit: "fedcba9876543210fedcba9876543210fedcba98", dirty: true },
+            { runId: "run-2", source: "github", platform: "linux", commit: "0123456789abcdef0123456789abcdef01234567", dirty: false },
+          ],
+        },
+      },
+    ];
+    render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "Plans", { status: "in_progress", deliverables })])} />);
+    openWorkPackages();
+    const details = selectWorkPackage("WP-001");
+
+    expect(details.querySelector(".pf-work-package__status")!.textContent).toContain("In progress 1 of 3 done");
+    const shown = (id: string) => details.querySelector<HTMLElement>(`[data-deliverable-id='${id}']`)!;
+    expect(shown("DEL-001").querySelector(".pf-deliverable__status")!.textContent).toBe("Not started");
+    expect(shown("DEL-001").querySelector(".pf-deliverable__evidence, .pf-deliverable__status-reason")).toBeNull();
+    expect(shown("DEL-002").querySelector(".pf-deliverable__status")!.textContent).toBe("In progress");
+    expect(shown("DEL-002").querySelector(".pf-deliverable__status-reason")!.textContent).toBe("Status reason: The README misses the new option.");
+    expect(shown("DEL-003").querySelector(".pf-deliverable__status")!.textContent).toBe("Done");
+    const evidence = shown("DEL-003").querySelector(".pf-deliverable__evidence")!;
+    expect(evidence.querySelector("p")!.textContent).toBe("Done at: 0123456");
+    expect([...evidence.querySelectorAll("li")].map((run) => run.textContent)).toEqual([
+      "run-1: windows, local, at fedcba9, with uncommitted changes",
+      "run-2: linux, imported from github, at 0123456",
+    ]);
+  });
+
+  it("shows Done beside a failed test status, for the deliverable and its work package [TEST-450]", () => {
+    const failing = testStatusOn("linux", "none_passed");
+    const done: DeliverableView = {
+      ...withStatus("DEL-001", "WP-001", "done"),
+      deliverableKind: "criteria",
+      doneWhen: null,
+      testStatus: failing,
+      evidence: { commit: "0123456789abcdef0123456789abcdef01234567", runs: [] },
+    };
+    render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "Plans", { status: "done", deliverables: [done], testStatus: failing })])} />);
+    openWorkPackages();
+
+    expect(listed()).toEqual(["WP-001 | Plans | Done | 1 of 1 done | linux:none_passed"]);
+    const status = selectWorkPackage("WP-001").querySelector("[data-deliverable-id='DEL-001'] .pf-deliverable__status")!;
+    expect(status.querySelector(".pf-badge--status")!.textContent).toBe("Done");
+    expect(status.querySelector<HTMLElement>("[data-platform='linux']")!.dataset.status).toBe("none_passed");
   });
 });

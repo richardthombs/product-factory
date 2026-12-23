@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { useMemo } from "react";
 import type { ProjectionViewModel, WorkPackageView } from "../contract/projectionViewModel.js";
+import { StatusBadge } from "./Badges.js";
 import { indexProjection } from "./projectionIndex.js";
-import { OutOfDateBadge, WorkPackageDetails } from "./WorkPackageDetails.js";
+import { TestStatusPills } from "./TestResults.js";
+import { deliverableProgress, OutOfDateBadge, WorkPackageDetails } from "./WorkPackageDetails.js";
 
 export type WorkPackagesViewProps = {
   projection: ProjectionViewModel;
@@ -16,12 +18,6 @@ export type WorkPackagesViewProps = {
 /** Work packages in id order, comparing the numbers in their ids, so WP-010 comes after WP-009. */
 export function workPackagesInOrder(projection: ProjectionViewModel): WorkPackageView[] {
   return [...(projection.workPackages ?? [])].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
-}
-
-/** "1 deliverable" or "3 deliverables". */
-export function deliverableCount(workPackage: WorkPackageView): string {
-  const count = workPackage.deliverables.length;
-  return `${count} ${count === 1 ? "deliverable" : "deliverables"}`;
 }
 
 /**
@@ -57,8 +53,9 @@ export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCrite
               </button>
               <span className="pf-work-packages__facts">
                 {workPackage.outOfDate ? <OutOfDateBadge /> : null}
-                {workPackage.size ? <span className="pf-badge pf-badge--size">{workPackage.size}</span> : null}
-                <span className="pf-work-packages__count">{deliverableCount(workPackage)}</span>
+                <StatusBadge status={workPackage.status} />
+                <span className="pf-work-packages__progress">{deliverableProgress(workPackage)}</span>
+                <TestStatusPills testStatus={workPackage.testStatus} kind="feature" />
               </span>
             </li>
           ))}
@@ -73,7 +70,7 @@ export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCrite
             onOpenCriterion={onOpenCriterion}
             currentCriterion={(id) => {
               const entity = index.entries.get(id)?.entity;
-              return entity?.kind === "acceptance_criterion" ? { text: entity.text, deprecatedReason: entity.deprecatedReason } : undefined;
+              return entity?.kind === "acceptance_criterion" ? { text: entity.text, deprecatedReason: entity.deprecatedReason, testStatus: entity.testStatus } : undefined;
             }}
           />
         ) : (

@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import type { ProductModelState } from "../projection/types.js";
+import { isDeprecated } from "../domain/deprecation.js";
+
+/** Whether an acceptance criterion is deprecated, itself or through the requirement or feature above it. */
+function isDeprecatedCriterion(state: ProductModelState, id: string): boolean {
+  return isDeprecated(state, "acceptance_criterion", id);
+}
 import type { LoadedEvent } from "../validation/types.js";
 import type { RunStartedEvent, TestRunSource } from "./events.js";
 import type { GitFacts } from "./gitFacts.js";
@@ -112,6 +118,8 @@ export type TestResultsProjection = {
   orphans: Map<string, PlatformResultState[]>;
   /** The test status of every node in the product tree, by id: product, capabilities, features, requirements, acceptance criteria and tests. */
   testStatuses: Map<string, NodeTestStatus>;
+  /** The test status of any set of acceptance criteria, such as those a deliverable delivers, leaving out deprecated ones. */
+  testStatusOfAcceptanceCriteria: (acceptanceCriterionIds: string[]) => NodeTestStatus;
   /** Platforms declared in the configuration, in its order. Empty when none are declared. */
   declaredPlatforms: string[];
   /** Platforms that runs recorded, in display order, with UNRECORDED_PLATFORM for runs that recorded none. */
@@ -368,6 +376,9 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
     tests,
     orphans,
     testStatuses,
+    // Deprecated criteria count towards nothing, as in the product tree.
+    testStatusOfAcceptanceCriteria: (acceptanceCriterionIds) =>
+      statusOfAcceptanceCriteria(acceptanceCriterionIds.filter((id) => state.acceptanceCriteria.has(id) && !isDeprecatedCriterion(state, id))),
     declaredPlatforms: declared,
     recordedPlatforms,
     ignoredRunCount,

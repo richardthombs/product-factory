@@ -6,10 +6,11 @@ export { StatusBadge, UNTESTED_DESCRIPTION, UntestedBadge, type StatusBadgeProps
 export { EntityDetails, type EntityDetailsProps } from "./EntityDetails.js";
 export { ModelTree, type ModelTreeProps } from "./ModelTree.js";
 export { ProductModelView, type ProductModelViewProps, type ReviewView } from "./ProductModelView.js";
-export { deliverableCount, WorkPackagesView, workPackagesInOrder, type WorkPackagesViewProps } from "./WorkPackagesView.js";
+export { WorkPackagesView, workPackagesInOrder, type WorkPackagesViewProps } from "./WorkPackagesView.js";
 export {
   CRITERION_CHANGE_LABELS,
   DELIVERABLE_KIND_LABELS,
+  deliverableProgress,
   OutOfDateBadge,
   WorkPackageDetails,
   workPackagesNeeding,
