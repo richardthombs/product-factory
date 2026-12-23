@@ -2627,7 +2627,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1903
-  last_event_id: EVT-20261223-0256
-  last_occurred_at: 2026-12-23T15:22:47.290Z
+  event_count: 1904
+  last_event_id: EVT-20261223-0257
+  last_occurred_at: 2026-12-23T15:33:10.293Z
   test_count: 498

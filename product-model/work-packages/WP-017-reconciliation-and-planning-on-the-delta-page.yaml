@@ -90,13 +90,21 @@ deliverables:
           revision: 2
           text: Given a changed acceptance criterion delivered, at its current text, in a delivered work package, when the delta page is opened, then it shows that deliverable and work package as having delivered it, and does not count it as not planned.
     description: The deliverable and work package each changed acceptance criterion is planned in, or that it is not planned.
+    evidence:
+      commit: 1f08a90e753b98f7299c76dde05f93bf5b65ed9c
+      runs:
+        - commit: 42049550f501e5f37a579bb54a086a41ec056eb8
+          dirty: true
+          platform: windows
+          run_id: 20261223T152530783Z-2ac908
+          source: local
     id: DEL-022
     kind: criteria
-    last_event_id: EVT-20261223-0256
+    last_event_id: EVT-20261223-0257
     name: Planning
     out_of_date: false
-    revision: 5
-    status: in_progress
+    revision: 6
+    status: done
 depends_on:
   - WP-015
   - WP-021
@@ -106,4 +114,4 @@ name: Reconciliation and planning on the delta page
 out_of_date: false
 revision: 4
 size: medium
-status: in_progress
+status: done

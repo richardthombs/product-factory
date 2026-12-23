@@ -12,7 +12,7 @@ capability_ids:
 counts:
   acceptance_criteria: 464
   capabilities: 7
-  events: 1903
+  events: 1904
   features: 49
   requirements: 149
   tests: 498
@@ -20,5 +20,5 @@ description: Event-sourced product knowledge system for agent-driven software de
 id: PROD-001
 name: Product Factory
 projection:
-  last_event_id: EVT-20261223-0256
-  last_occurred_at: 2026-12-23T15:22:47.290Z
+  last_event_id: EVT-20261223-0257
+  last_occurred_at: 2026-12-23T15:33:10.293Z
