@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 489
+test_count: 493
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1615,3 +1615,15 @@ tests:
   - acceptance_criterion_id: AC-463
     description: On the delta page, select a feature with one reworded criterion and an unchanged criterion and requirement beneath it, then a work package with one changed and one unchanged deliverable; the details show the feature down to the reworded criterion, labelled changed, without the unchanged ones, and the work package with only the changed deliverable.
     id: TEST-489
+  - acceptance_criterion_id: AC-384
+    description: On a branch, reword an acceptance criterion and rename a feature; on the delta page, their details show the text and name at the merge-base and on the branch, with removed words struck through and added words marked.
+    id: TEST-490
+  - acceptance_criterion_id: AC-385
+    description: On a branch, add a requirement; on the delta page, its details show only its description on the branch, with nothing from the merge-base.
+    id: TEST-491
+  - acceptance_criterion_id: AC-386
+    description: On a branch, deprecate an acceptance criterion; on the delta page, its details show the reason it was deprecated.
+    id: TEST-492
+  - acceptance_criterion_id: AC-387
+    description: On a branch, move a test scenario to another acceptance criterion; on the delta page, its details show the criterion it was under at the merge-base and the one it is under on the branch, each by id and text.
+    id: TEST-493

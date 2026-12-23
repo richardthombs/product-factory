@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 149
 - Acceptance Criteria: 463
-- Tests: 489
-- Projected from events: 1883
-- Last event: EVT-20261223-0236 @ 2026-12-23T14:39:52.190Z
+- Tests: 493
+- Projected from events: 1888
+- Last event: EVT-20261223-0241 @ 2026-12-23T14:41:52.394Z
 
 # Capabilities
 
@@ -1275,10 +1275,10 @@ Requirements:
 
 - **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
   - Acceptance criteria:
-    - **AC-384**: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
-    - **AC-385**: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
-    - **AC-386**: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
-    - **AC-387**: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
+    - **AC-384**: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked. `TEST-490`.
+    - **AC-385**: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version. `TEST-491`.
+    - **AC-386**: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation. `TEST-492`.
+    - **AC-387**: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch. `TEST-493`.
 
 - **REQ-133**: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
   - Acceptance criteria:

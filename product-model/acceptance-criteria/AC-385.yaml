@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-385
-last_event_id: EVT-20261222-0057
+last_event_id: EVT-20261223-0238
 requirement_id: REQ-132
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-491
 text: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.

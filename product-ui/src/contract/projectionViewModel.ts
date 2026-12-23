@@ -308,7 +308,22 @@ export type BranchDeltaEntityView = {
   changes: BranchDeltaChangeView[];
   /** The status the branch gave it, when its status changed. */
   status: string | null;
+  /** What it was at the merge-base; null when the branch added it. */
+  before: BranchDeltaVersionView | null;
+  /** What it is on the branch. */
+  after: BranchDeltaVersionView;
+  /** Why the branch deprecated it, when it did. */
+  deprecatedReason: string | null;
   children: BranchDeltaEntityView[];
+};
+
+/** An entity as it was at one point: its name, if it has one, its description or text, and its parent. */
+export type BranchDeltaVersionView = {
+  name: string | null;
+  /** A description, or an acceptance criterion's text. */
+  text: string;
+  /** The entity it was under, with its name, description or text; null for the product and capabilities. */
+  parent: { id: string; title: string } | null;
 };
 
 /** The net product change on the current branch since it left its base branch. */

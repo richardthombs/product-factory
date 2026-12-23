@@ -2381,16 +2381,20 @@ capabilities:
             requirement_id: REQ-131
           - acceptance_criteria:
               - acceptance_criterion_id: AC-384
-                tests: []
+                tests:
+                  - TEST-490
                 text: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
               - acceptance_criterion_id: AC-385
-                tests: []
+                tests:
+                  - TEST-491
                 text: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
               - acceptance_criterion_id: AC-386
-                tests: []
+                tests:
+                  - TEST-492
                 text: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
               - acceptance_criterion_id: AC-387
-                tests: []
+                tests:
+                  - TEST-493
                 text: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
             description: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
             requirement_id: REQ-132
@@ -2615,7 +2619,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1883
-  last_event_id: EVT-20261223-0236
-  last_occurred_at: 2026-12-23T14:39:52.190Z
-  test_count: 489
+  event_count: 1888
+  last_event_id: EVT-20261223-0241
+  last_occurred_at: 2026-12-23T14:41:52.394Z
+  test_count: 493

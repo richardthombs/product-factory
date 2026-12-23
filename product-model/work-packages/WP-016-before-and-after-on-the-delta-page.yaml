@@ -69,11 +69,11 @@ deliverables:
     description: Each changed entity as it was at the merge-base and as it is on the branch.
     id: DEL-020
     kind: criteria
-    last_event_id: EVT-20261223-0124
+    last_event_id: EVT-20261223-0241
     name: Before and after
     out_of_date: false
-    revision: 5
-    status: not_started
+    revision: 6
+    status: in_progress
 depends_on:
   - WP-015
   - WP-021
@@ -83,4 +83,4 @@ name: Before and after on the delta page
 out_of_date: false
 revision: 6
 size: medium
-status: not_started
+status: in_progress

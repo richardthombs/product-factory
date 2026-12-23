@@ -32,6 +32,8 @@ export type DetailsFilter = {
   shows: (id: string) => boolean;
   /** What to show beside an item's id, such as how a branch changed it. */
   mark: (id: string) => ReactNode;
+  /** What to show after an item's text, such as what it was before a branch changed it. */
+  note?: (id: string) => ReactNode;
 };
 
 /** The selected entity, everything below it written as a document, and its changelog. */
@@ -62,6 +64,7 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
       </h2>
 
       <EntityBody entity={entity} />
+      {filter?.note?.(entity.id)}
 
       <dl className="pf-details__facts">
         {entity.kind === "capability" || entity.kind === "feature" ? (
@@ -200,6 +203,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now, filter }: Do
             {idLink} <span className="pf-doc__name">{entity.name}</span> <NodeStatus entity={entity} projection={projection} />
           </Heading>
           <p className="pf-doc__text">{entity.description}</p>
+          {filter?.note?.(entity.id)}
           {descendants}
         </section>
       );
@@ -211,6 +215,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now, filter }: Do
             Requirement {idLink} <NodeStatus entity={entity} projection={projection} />
           </Heading>
           <p className="pf-doc__text pf-doc__text--requirement">{entity.description}</p>
+          {filter?.note?.(entity.id)}
           {descendants}
         </section>
       );
@@ -220,6 +225,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now, filter }: Do
           <p className="pf-doc__text">
             {idLink} {entity.text} <NodeStatus entity={entity} projection={projection} />
           </p>
+          {filter?.note?.(entity.id)}
           {descendants}
         </section>
       );
@@ -237,6 +243,7 @@ function DocumentEntity({ entity, depth, projection, onSelect, now, filter }: Do
             </>
           )}{" "}
           <TestResultSummary results={entity.results} now={now} branch={projection.source.branch} />
+          {filter?.note?.(entity.id)}
         </div>
       );
   }

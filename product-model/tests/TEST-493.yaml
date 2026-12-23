@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-387
+description: On a branch, move a test scenario to another acceptance criterion; on the delta page, its details show the criterion it was under at the merge-base and the one it is under on the branch, each by id and text.
+id: TEST-493
+last_event_id: EVT-20261223-0240
+revision: 1

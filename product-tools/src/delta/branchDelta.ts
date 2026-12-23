@@ -74,6 +74,8 @@ export type ProductChanges = {
   contextualChanges: BranchDeltaContext;
   /** What the events did to work packages and deliverables, which are outside the product tree. */
   workPackageChanges: WorkPackageChange[];
+  /** The state the base events replay to, or null when there were none. */
+  baseState: ProductModelState | null;
 };
 
 /**
@@ -89,13 +91,15 @@ export function productChanges(
 ): ProductChanges {
   const baseEventIds = new Set(baseEvents.map(({ event }) => event.id));
   const branchOnlyEvents = currentEvents.filter(({ event }) => !baseEventIds.has(event.id)).sort(compareLoadedEvents);
-  const baseState = baseEvents.length === 0 ? EMPTY_STATE : replayEvents(baseEvents);
+  const replayed = baseEvents.length === 0 ? null : replayEvents(baseEvents);
+  const baseState = replayed ?? EMPTY_STATE;
   const changedEntities = buildChangedEntities(branchOnlyEvents, baseState);
   return {
     branchOnlyEvents,
     changedEntities,
     contextualChanges: buildContextualChanges(changedEntities, currentState),
     workPackageChanges: workPackageChanges(branchOnlyEvents, baseState, currentState),
+    baseState: replayed,
   };
 }
 

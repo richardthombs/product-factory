@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-384
-last_event_id: EVT-20261222-0056
+last_event_id: EVT-20261223-0237
 requirement_id: REQ-132
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-490
 text: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.

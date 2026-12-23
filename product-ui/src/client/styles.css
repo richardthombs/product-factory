@@ -1283,3 +1283,27 @@ code {
   color: var(--pf-muted);
   font-size: 0.85rem;
 }
+/* Before and after, in the delta page's details. */
+.pf-delta__before-after {
+  margin: 0.4rem 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #b6e3ff;
+  background: #f6fbff;
+  font-size: 0.92rem;
+}
+
+.pf-delta__before-after p {
+  margin: 0.15rem 0;
+}
+
+.pf-delta__when {
+  color: var(--pf-muted);
+}
+
+.pf-delta__before {
+  color: var(--pf-muted);
+}
+
+.pf-delta__deprecated {
+  color: #a40e26;
+}

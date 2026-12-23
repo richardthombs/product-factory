@@ -13,6 +13,7 @@ import { EntityDetails, type DetailsFilter } from "./EntityDetails.js";
 import { NodeStatus } from "./NodeStatus.js";
 import { indexProjection, type ProjectionIndex } from "./projectionIndex.js";
 import { TestStatusPills } from "./TestResults.js";
+import { TextDifference } from "./TextDifference.js";
 import { DELIVERABLE_KIND_LABELS, deliverableProgress, LockedMark, WorkPackageDetails } from "./WorkPackageDetails.js";
 
 export type DeltaViewProps = {
@@ -378,8 +379,10 @@ function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliv
  */
 function changesOnly(delta: Extract<BranchDeltaView, { status: "ok" }>): DetailsFilter {
   const changes = new Map<string, BranchDeltaChangeView[]>();
+  const entities = new Map<string, BranchDeltaEntityView>();
   const visit = (entity: BranchDeltaEntityView) => {
     changes.set(entity.id, entity.changes);
+    entities.set(entity.id, entity);
     entity.children.forEach(visit);
   };
   delta.entities.forEach(visit);
@@ -393,7 +396,78 @@ function changesOnly(delta: Extract<BranchDeltaView, { status: "ok" }>): Details
       const labels = changes.get(id);
       return labels && labels.length > 0 ? <ChangeBadges changes={labels} /> : null;
     },
+    note: (id) => {
+      const entity = entities.get(id);
+      return entity ? <BeforeAndAfter entity={entity} /> : null;
+    },
   };
+}
+
+/** What a changed entity's text is called. */
+const TEXT_WORDS: Record<BranchDeltaEntityView["kind"], string> = {
+  product: "Description",
+  capability: "Description",
+  feature: "Description",
+  requirement: "Description",
+  acceptance_criterion: "Text",
+  test: "Description",
+};
+
+/**
+ * What the branch did to an entity, beyond adding it: its name and text at the
+ * merge-base and on the branch with the differences marked, the parent it moved
+ * from and to, and why it was deprecated. Nothing for an entity the branch added,
+ * whose text is already shown as it is on the branch.
+ */
+function BeforeAndAfter({ entity }: { entity: BranchDeltaEntityView }) {
+  const { before, after } = entity;
+  const items: ReactNode[] = [];
+  if (before) {
+    if (before.name !== null && after.name !== null && before.name !== after.name) {
+      items.push(<Comparison key="name" label="Name" before={before.name} after={after.name} />);
+    }
+    if (before.text !== after.text) {
+      items.push(<Comparison key="text" label={TEXT_WORDS[entity.kind]} before={before.text} after={after.text} />);
+    }
+    if (before.parent && after.parent && before.parent.id !== after.parent.id) {
+      items.push(
+        <div key="parent" className="pf-delta__move">
+          <p>
+            <span className="pf-delta__when">At the merge-base, under</span> <code>{before.parent.id}</code> {before.parent.title}
+          </p>
+          <p>
+            <span className="pf-delta__when">On this branch, under</span> <code>{after.parent.id}</code> {after.parent.title}
+          </p>
+        </div>,
+      );
+    }
+  }
+  if (entity.deprecatedReason) {
+    items.push(
+      <p key="deprecated" className="pf-delta__deprecated">
+        <strong>Deprecated on this branch:</strong> {entity.deprecatedReason}
+      </p>,
+    );
+  }
+  return items.length > 0 ? (
+    <div className="pf-delta__before-after" data-before-after={entity.id}>
+      {items}
+    </div>
+  ) : null;
+}
+
+/** A name or text at the merge-base, then on the branch with the words removed and added since marked. */
+function Comparison({ label, before, after }: { label: string; before: string; after: string }) {
+  return (
+    <div className="pf-delta__comparison" data-compared={label.toLowerCase()}>
+      <p className="pf-delta__before">
+        <span className="pf-delta__when">{label} at the merge-base:</span> {before}
+      </p>
+      <p className="pf-delta__after">
+        <span className="pf-delta__when">{label} on this branch:</span> <TextDifference before={before} after={after} />
+      </p>
+    </div>
+  );
 }
 
 /**

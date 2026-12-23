@@ -7,6 +7,7 @@ import type {
   BranchDeltaChangeView,
   BranchDeltaDeliverableView,
   BranchDeltaEntityView,
+  BranchDeltaVersionView,
   BranchDeltaView,
   BranchDeltaWorkPackageView,
 } from "../contract/projectionViewModel.js";
@@ -17,9 +18,22 @@ export function buildBranchDeltaView(delta: MergeBaseDelta, state: ProductModelS
     return delta;
   }
   const changes = changesById(delta.changedEntities);
+  const deprecations = deprecationReasons(delta.changedEntities);
+  const { baseState } = delta;
   const node = (kind: BranchDeltaEntityView["kind"], id: string, title: string, children: BranchDeltaEntityView[] = []): BranchDeltaEntityView => {
     const found = changes.get(id);
-    return { kind, id, title, changes: found ? CHANGE_ORDER.filter((change) => found.kinds.has(change)) : [], status: found?.status ?? null, children };
+    const added = found?.kinds.has("added") ?? false;
+    return {
+      kind,
+      id,
+      title,
+      changes: found ? CHANGE_ORDER.filter((change) => found.kinds.has(change)) : [],
+      status: found?.status ?? null,
+      before: added || !baseState ? null : version(baseState, kind, id),
+      after: version(state, kind, id) ?? { name: null, text: title, parent: null },
+      deprecatedReason: deprecations.get(id) ?? null,
+      children,
+    };
   };
 
   const { contextualChanges } = delta;
@@ -82,6 +96,52 @@ function deliverableView(change: DeliverableChange, state: ProductModelState): B
     criteriaUpdated: change.criteria_updated,
     movedFrom: change.moved_from_work_package_id,
   };
+}
+
+/** An entity as a state holds it: its name, description or text, and its parent; null when the state does not hold it. */
+function version(state: ProductModelState, kind: BranchDeltaEntityView["kind"], id: string): BranchDeltaVersionView | null {
+  switch (kind) {
+    case "product":
+      return state.product.id === id ? { name: state.product.name, text: state.product.description, parent: null } : null;
+    case "capability": {
+      const capability = state.capabilities.get(id);
+      return capability ? { name: capability.name, text: capability.description, parent: null } : null;
+    }
+    case "feature": {
+      const feature = state.features.get(id);
+      if (!feature) return null;
+      const parent = state.capabilities.get(feature.capabilityId);
+      return { name: feature.name, text: feature.description, parent: { id: feature.capabilityId, title: parent?.name ?? feature.capabilityId } };
+    }
+    case "requirement": {
+      const requirement = state.requirements.get(id);
+      if (!requirement) return null;
+      const parent = state.features.get(requirement.featureId);
+      return { name: null, text: requirement.description, parent: { id: requirement.featureId, title: parent?.name ?? requirement.featureId } };
+    }
+    case "acceptance_criterion": {
+      const criterion = state.acceptanceCriteria.get(id);
+      if (!criterion) return null;
+      const parent = state.requirements.get(criterion.requirementId);
+      return { name: null, text: criterion.text, parent: { id: criterion.requirementId, title: parent?.description ?? criterion.requirementId } };
+    }
+    case "test": {
+      const test = state.tests.get(id);
+      if (!test) return null;
+      const parent = state.acceptanceCriteria.get(test.acceptanceCriterionId);
+      return { name: null, text: test.description ?? test.testName ?? id, parent: { id: test.acceptanceCriterionId, title: parent?.text ?? test.acceptanceCriterionId } };
+    }
+  }
+}
+
+/** Why the branch deprecated each entity it deprecated, by id. */
+function deprecationReasons(changed: BranchDeltaChangedEntities): Map<string, string> {
+  return new Map([
+    ...changed.features.deprecated.map((item) => [item.feature_id, item.reason] as const),
+    ...changed.requirements.deprecated.map((item) => [item.requirement_id, item.reason] as const),
+    ...changed.acceptance_criteria.deprecated.map((item) => [item.acceptance_criterion_id, item.reason] as const),
+    ...changed.tests.deprecated.map((item) => [item.test_id, item.reason] as const),
+  ]);
 }
 
 const CHANGE_ORDER: BranchDeltaChangeView[] = ["added", "changed", "moved", "deprecated", "status_changed"];

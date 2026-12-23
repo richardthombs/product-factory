@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0237
+type: TestCreated
+occurred_at: 2026-12-23T14:41:34.813Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-384
+        expected_revision: 1
+payload:
+  test_id: TEST-490
+  acceptance_criterion_id: AC-384
+  description: On a branch, reword an acceptance criterion and rename a feature;
+    on the delta page, their details show the text and name at the merge-base
+    and on the branch, with removed words struck through and added words marked.

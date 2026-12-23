@@ -11,6 +11,8 @@ import { createFeature } from "../../product-tools/src/commands/createFeature.js
 import { createProduct } from "../../product-tools/src/commands/createProduct.js";
 import { createTest } from "../../product-tools/src/commands/createTest.js";
 import { deprecateFeature } from "../../product-tools/src/commands/deprecateFeature.js";
+import { deprecateAcceptanceCriterion } from "../../product-tools/src/commands/deprecateEntity.js";
+import { changeFeature } from "../../product-tools/src/commands/changeFeature.js";
 import { moveTest } from "../../product-tools/src/commands/moveTest.js";
 import { setCapabilityStatus } from "../../product-tools/src/commands/setCapabilityStatus.js";
 import { deliverWorkPackage } from "../../product-tools/src/commands/deliverWorkPackage.js";
@@ -430,5 +432,80 @@ describe("work packages in the branch delta view", () => {
       choose("AC-002");
       expect(details().querySelector(".pf-details__title .pf-badge--delta")!.textContent).toBe("Changed");
     });
+  });
+});
+
+describe("before and after in the branch delta view", () => {
+  /**
+   * On main: FEAT-001 "Plans" with REQ-001, holding AC-001 (tested by TEST-001)
+   * and AC-002. On the branch: AC-002 reworded, FEAT-001 renamed, REQ-002
+   * added, TEST-001 moved to AC-002, and AC-001 deprecated.
+   */
+  async function changedOnBranch() {
+    const repo = await repository();
+    const { common } = repo;
+    await createFeatureWithRequirement({
+      ...common, capabilityId: "CAP-001", name: "Plans", description: "Plans.", requirementDescription: "Plans are kept.",
+      acceptanceCriterionTexts: ["Given a plan, when it is saved, then it is kept.", "Given a plan, when it is opened, then it is shown."],
+    });
+    await createTest({ ...common, acceptanceCriterionId: "AC-001", description: "Save a plan." });
+    repo.commit("main");
+    repo.git("checkout", "--quiet", "-b", "feature");
+    await changeAcceptanceCriterion({ ...common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-002", text: "Given a saved plan, when it is opened, then it is shown." });
+    await changeFeature({ ...common, featureId: "FEAT-001", name: "Plans and sharing" });
+    await createRequirementWithCriteria({ ...common, featureId: "FEAT-001", description: "Plans can be shared.", acceptanceCriterionTexts: [] });
+    await moveTest({ ...common, testId: "TEST-001", acceptanceCriterionId: "AC-002" });
+    await deprecateAcceptanceCriterion({ ...common, acceptanceCriterionId: "AC-001", reason: "Covered by AC-002." });
+    openDelta(await repo.project());
+    return repo;
+  }
+  const details = () => screen.getByRole("region", { name: "Change details" });
+  const choose = (id: string) => fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: new RegExp(`^${id} `) }));
+  /** The before and after shown for an entity in the details: each line's text, with removed words in [-...-] and added ones in {+...+}. */
+  const beforeAndAfter = (id: string): string[] => {
+    const shown = details().querySelector(`[data-before-after="${id}"]`);
+    if (!shown) return [];
+    return [...shown.querySelectorAll("p")].map((line) => {
+      const copy = line.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("del").forEach((removed) => removed.replaceWith(`[-${removed.textContent}-]`));
+      copy.querySelectorAll("ins").forEach((added) => added.replaceWith(`{+${added.textContent}+}`));
+      return copy.textContent!.replace(/\s+/g, " ").trim();
+    });
+  };
+
+  it("shows a reworded text and a renamed name at the merge-base and on the branch, with the differences marked [TEST-490]", async () => {
+    await changedOnBranch();
+    choose("AC-002");
+    const lines = beforeAndAfter("AC-002");
+    expect(lines[0]).toBe("Text at the merge-base: Given a plan, when it is opened, then it is shown.");
+    expect(lines[1]).toMatch(/^Text on this branch: Given a \{\+saved ?\+\} ?plan, when it is opened, then it is shown\.$/);
+
+    choose("FEAT-001");
+    expect(beforeAndAfter("FEAT-001")).toEqual(["Name at the merge-base: Plans", expect.stringMatching(/^Name on this branch: Plans ?\{\+ ?and sharing\+\}$/)]);
+    // In the feature's contents, the reworded criterion beneath it shows its before and after too.
+    expect(beforeAndAfter("AC-002")[0]).toBe("Text at the merge-base: Given a plan, when it is opened, then it is shown.");
+  });
+
+  it("shows only the branch version of an entity the branch added [TEST-491]", async () => {
+    await changedOnBranch();
+    choose("REQ-002");
+    expect(beforeAndAfter("REQ-002")).toEqual([]);
+    expect(details().textContent).toContain("Plans can be shared.");
+    expect(details().textContent).not.toContain("at the merge-base");
+  });
+
+  it("shows why an entity was deprecated [TEST-492]", async () => {
+    await changedOnBranch();
+    choose("AC-001");
+    expect(beforeAndAfter("AC-001")).toEqual(["Deprecated on this branch: Covered by AC-002."]);
+  });
+
+  it("shows the parent a moved entity was under at the merge-base and is under on the branch [TEST-493]", async () => {
+    await changedOnBranch();
+    choose("TEST-001");
+    expect(beforeAndAfter("TEST-001")).toEqual([
+      "At the merge-base, under AC-001 Given a plan, when it is saved, then it is kept.",
+      "On this branch, under AC-002 Given a saved plan, when it is opened, then it is shown.",
+    ]);
   });
 });
