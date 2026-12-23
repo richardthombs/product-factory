@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:e5a5acd1c2c6e998 -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:381da1bc2d380cef -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -31,6 +31,10 @@ Run `npx product-factory <command> --help` for each command's options. Give a wo
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
+
+### Delivery
+
+A work package groups deliverables: acceptance criteria to build, tasks and owner actions. Set each deliverable to in progress and then done with `set-deliverable-status`, after committing the work: done for criteria needs every test scenario under them passing in a local test run. Retire a deliverable no longer wanted with `deprecate-deliverable`. When every deliverable is done, `deliver-work-package` records the work package as delivered and locks it.
 
 ### Tests
 

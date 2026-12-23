@@ -25,11 +25,11 @@ deliverables:
     description: Statuses, test status alongside, locking and deprecated deliverables in the work packages view.
     id: DEL-014
     kind: criteria
-    last_event_id: EVT-20261223-0030
+    last_event_id: EVT-20261223-0102
     name: Statuses in the review UI
     out_of_date: false
-    revision: 4
-    status: not_started
+    revision: 5
+    status: in_progress
   - description: Describe the delivery lifecycle and its commands in AGENTS.md, the README and the agent instructions init writes.
     done_when: AGENTS.md, the README and the init template describe set-deliverable-status, deliver-work-package and deprecate-deliverable, and the lifecycle from not started to delivered.
     id: DEL-015
@@ -57,4 +57,4 @@ name: Statuses in the review UI
 out_of_date: false
 revision: 6
 size: medium
-status: not_started
+status: in_progress

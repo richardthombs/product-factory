@@ -41,10 +41,25 @@ export function OutOfDateBadge() {
   );
 }
 
-/** "2 of 3 done": how many of a work package's deliverables are done, out of how many. */
+/** "2 of 3 done": how many of a work package's deliverables are done, out of how many. Deprecated deliverables no longer count. */
 export function deliverableProgress(workPackage: WorkPackageView): string {
-  const done = workPackage.deliverables.filter((deliverable) => deliverable.status === "done").length;
-  return `${done} of ${workPackage.deliverables.length} done`;
+  const live = workPackage.deliverables.filter((deliverable) => deliverable.deprecatedReason === null);
+  const done = live.filter((deliverable) => deliverable.status === "done").length;
+  return `${done} of ${live.length} done`;
+}
+
+const LOCKED_DESCRIPTION = "Delivered: no command can change it or its deliverables, though other work packages can still depend on it or refer to it.";
+
+/** Marks a delivered work package as locked: a padlock, read out and explained in its tooltip. */
+export function LockedMark() {
+  return (
+    <span className="pf-locked" title={LOCKED_DESCRIPTION} data-locked="true">
+      <svg className="pf-locked__icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z" />
+      </svg>
+      <span className="pf-visually-hidden">Locked</span>
+    </span>
+  );
 }
 
 /** The work packages that depend on the given one, in the order given. */
@@ -73,6 +88,14 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
         <StatusBadge status={workPackage.status} /> <span className="pf-work-packages__progress">{deliverableProgress(workPackage)}</span>{" "}
         <TestStatusPills testStatus={workPackage.testStatus} kind="feature" />
       </p>
+      {workPackage.status === "delivered" ? (
+        <div className="pf-details__notice pf-work-package__locked">
+          <p>
+            <LockedMark /> <strong>Locked.</strong> {LOCKED_DESCRIPTION}
+          </p>
+          {workPackage.evidence ? <Evidence evidence={workPackage.evidence} label="Delivered at" /> : null}
+        </div>
+      ) : null}
       {workPackage.outOfDate ? (
         <p className="pf-details__notice pf-work-package__out-of-date">
           <OutOfDateBadge /> Some of its acceptance criteria have changed since they were planned.
@@ -138,12 +161,21 @@ function Deliverable({
   onOpenCriterion?: (id: string) => void;
   currentCriterion?: (id: string) => CurrentCriterion | undefined;
 }) {
+  const deprecated = deliverable.deprecatedReason !== null;
   return (
-    <section className={`pf-deliverable pf-deliverable--${deliverable.deliverableKind}`} data-deliverable-id={deliverable.id}>
+    <section
+      className={`pf-deliverable pf-deliverable--${deliverable.deliverableKind}${deprecated ? " pf-deliverable--deprecated" : ""}`}
+      data-deliverable-id={deliverable.id}
+    >
       <h4 className="pf-deliverable__heading">
         <span className="pf-details__id">{deliverable.id}</span>{" "}
         <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>{" "}
         <span className="pf-deliverable__name">{deliverable.name}</span>{" "}
+        {deprecated ? (
+          <span className="pf-deliverable__status">
+            <StatusBadge status="deprecated" description="No longer wanted: it no longer counts towards its work package, and nothing can change it." />
+          </span>
+        ) : (
         <span className="pf-deliverable__status">
           <StatusBadge status={deliverable.status} />
           {deliverable.deliverableKind === "criteria" ? (
@@ -153,13 +185,19 @@ function Deliverable({
             </>
           ) : null}
         </span>
-        {deliverable.outOfDate ? (
+        )}
+        {deliverable.outOfDate && !deprecated ? (
           <>
             {" "}
             <OutOfDateBadge />
           </>
         ) : null}
       </h4>
+      {deprecated ? (
+        <p className="pf-deliverable__deprecated">
+          <strong>Deprecated:</strong> {deliverable.deprecatedReason}
+        </p>
+      ) : null}
       <p className="pf-deliverable__description">{deliverable.description}</p>
       {deliverable.doneWhen ? (
         <p className="pf-deliverable__done-when">
@@ -171,7 +209,7 @@ function Deliverable({
           <strong>Status reason:</strong> {deliverable.statusReason}
         </p>
       ) : null}
-      {deliverable.status === "done" && deliverable.evidence ? <Evidence evidence={deliverable.evidence} /> : null}
+      {deliverable.status === "done" && deliverable.evidence ? <Evidence evidence={deliverable.evidence} label="Done at" /> : null}
       {deliverable.deliverableKind === "criteria" ? (
         deliverable.criteria.length === 0 ? (
           <p className="pf-work-package__none">No acceptance criteria yet. Add them with <code>add-deliverable-criterion</code>.</p>
@@ -199,15 +237,15 @@ function Deliverable({
 }
 
 /**
- * What showed a deliverable was done: the commit, and each test run used, with
- * its platform, whether it ran here or was imported, and whether it had
- * uncommitted changes.
+ * What showed a deliverable was done, or a work package delivered: the
+ * commit, and each test run used, with its platform, whether it ran here or
+ * was imported, and whether it had uncommitted changes.
  */
-function Evidence({ evidence }: { evidence: DeliveryEvidenceView }) {
+function Evidence({ evidence, label }: { evidence: DeliveryEvidenceView; label: string }) {
   return (
     <div className="pf-deliverable__evidence">
       <p>
-        <strong>Done at:</strong> {evidence.commit ? <code title={evidence.commit}>{evidence.commit.slice(0, 7)}</code> : "an unknown commit"}
+        <strong>{label}:</strong> {evidence.commit ? <code title={evidence.commit}>{evidence.commit.slice(0, 7)}</code> : "an unknown commit"}
       </p>
       {evidence.runs.length > 0 ? (
         <ul className="pf-deliverable__runs">

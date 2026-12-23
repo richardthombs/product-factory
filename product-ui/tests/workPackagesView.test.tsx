@@ -529,3 +529,51 @@ describe("status and progress", () => {
     expect(status.querySelector<HTMLElement>("[data-platform='linux']")!.dataset.status).toBe("none_passed");
   });
 });
+describe("delivered work packages and deprecated deliverables", () => {
+  it("shows each status, marks a delivered work package as locked, and leaves a deprecated deliverable out of the count [TEST-470]", () => {
+    const commit = "0123456789abcdef0123456789abcdef01234567";
+    const deprecated: DeliverableView = { ...withStatus("DEL-004", "WP-002", "not_started"), deprecatedReason: "Covered elsewhere." };
+    render(
+      <ProductModelView
+        projection={withWorkPackages([
+          workPackage("WP-001", "Delivered", { status: "delivered", deliverables: [withStatus("DEL-001", "WP-001", "done")], evidence: { commit, runs: [] } }),
+          workPackage("WP-002", "Doing", { status: "in_progress", deliverables: [withStatus("DEL-002", "WP-002", "done"), withStatus("DEL-003", "WP-002", "in_progress"), deprecated] }),
+          workPackage("WP-003", "Finished", { status: "done", deliverables: [withStatus("DEL-005", "WP-003", "done")] }),
+          workPackage("WP-004", "Waiting", { deliverables: [withStatus("DEL-006", "WP-004", "not_started")] }),
+        ])}
+      />,
+    );
+    openWorkPackages();
+
+    expect(listed()).toEqual([
+      "WP-001 | Delivered | Delivered | 1 of 1 done | -",
+      "WP-002 | Doing | In progress | 1 of 2 done | -",
+      "WP-003 | Finished | Done | 1 of 1 done | -",
+      "WP-004 | Waiting | Not started | 0 of 1 done | -",
+    ]);
+    const row = (id: string) => document.querySelector<HTMLElement>(`[data-work-package-id="${id}"]`)!;
+    expect(row("WP-001").querySelector("[data-locked]")!.textContent).toBe("Locked");
+    expect(["WP-002", "WP-003", "WP-004"].map((id) => row(id).querySelector("[data-locked]"))).toEqual([null, null, null]);
+
+    const select = (id: string) => {
+      fireEvent.click(within(screen.getByRole("navigation", { name: "Work packages" })).getByRole("button", { name: new RegExp(`^${id}`) }));
+      return screen.getByRole("region", { name: "Work package details" });
+    };
+    const delivered = select("WP-001");
+    expect(delivered.querySelector(".pf-work-package__status .pf-badge--status")!.textContent).toBe("Delivered");
+    const locked = delivered.querySelector(".pf-work-package__locked")!;
+    expect(locked.textContent).toContain("Locked. Delivered: no command can change it or its deliverables");
+    expect(locked.querySelector(".pf-deliverable__evidence p")!.textContent).toBe("Delivered at: 0123456");
+
+    const doing = select("WP-002");
+    expect(doing.querySelector(".pf-work-package__locked")).toBeNull();
+    expect(doing.querySelector(".pf-work-package__status")!.textContent).toContain("In progress 1 of 2 done");
+    const shownDeprecated = doing.querySelector<HTMLElement>("[data-deliverable-id='DEL-004']")!;
+    expect(shownDeprecated.classList.contains("pf-deliverable--deprecated")).toBe(true);
+    expect(shownDeprecated.querySelector(".pf-deliverable__status .pf-badge--status")!.textContent).toBe("Deprecated");
+    expect(shownDeprecated.querySelector(".pf-deliverable__deprecated")!.textContent).toBe("Deprecated: Covered elsewhere.");
+
+    expect(select("WP-003").querySelector(".pf-work-package__status .pf-badge--status")!.textContent).toBe("Done");
+    expect(select("WP-004").querySelector(".pf-work-package__status .pf-badge--status")!.textContent).toBe("Not started");
+  });
+});

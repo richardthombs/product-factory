@@ -30,6 +30,10 @@ Run `npx product-factory <command> --help` for each command's options. Give a wo
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
 
+### Delivery
+
+A work package groups deliverables: acceptance criteria to build, tasks and owner actions. Set each deliverable to in progress and then done with `set-deliverable-status`, after committing the work: done for criteria needs every test scenario under them passing in a local test run. Retire a deliverable no longer wanted with `deprecate-deliverable`. When every deliverable is done, `deliver-work-package` records the work package as delivered and locks it.
+
 ### Tests
 
 A test scenario has an ID such as `TEST-012` under one acceptance criterion. The test code that implements it puts the ID in square brackets in the test's name, for example `it("exports a plan [TEST-012]", ...)`. With the Product Factory vitest reporter, each run records results in `{{testEvents}}/`, which is not committed.

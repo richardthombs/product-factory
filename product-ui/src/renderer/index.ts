@@ -11,6 +11,7 @@ export {
   CRITERION_CHANGE_LABELS,
   DELIVERABLE_KIND_LABELS,
   deliverableProgress,
+  LockedMark,
   OutOfDateBadge,
   WorkPackageDetails,
   workPackagesNeeding,

@@ -4,7 +4,7 @@ import type { ProjectionViewModel, WorkPackageView } from "../contract/projectio
 import { StatusBadge } from "./Badges.js";
 import { indexProjection } from "./projectionIndex.js";
 import { TestStatusPills } from "./TestResults.js";
-import { deliverableProgress, OutOfDateBadge, WorkPackageDetails } from "./WorkPackageDetails.js";
+import { deliverableProgress, LockedMark, OutOfDateBadge, WorkPackageDetails } from "./WorkPackageDetails.js";
 
 export type WorkPackagesViewProps = {
   projection: ProjectionViewModel;
@@ -54,6 +54,7 @@ export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCrite
               <span className="pf-work-packages__facts">
                 {workPackage.outOfDate ? <OutOfDateBadge /> : null}
                 <StatusBadge status={workPackage.status} />
+                {workPackage.status === "delivered" ? <LockedMark /> : null}
                 <span className="pf-work-packages__progress">{deliverableProgress(workPackage)}</span>
                 <TestStatusPills testStatus={workPackage.testStatus} kind="feature" />
               </span>

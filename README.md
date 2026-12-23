@@ -74,7 +74,7 @@ npm run review-ui   # then open http://127.0.0.1:5180/
 
 The review UI builds the model straight from the event files, so it includes events that haven't been rebuilt into `product-model/` yet. The left panel shows the whole hierarchy. Select any item to see, on the right, its details, the full tree below it with complete text, and a changelog of every event that affected it, newest first. Labels such as **Shaping**, **In delivery** and **Untested** explain themselves when you hover over them or tab to them. Use `--port` to change the port and `--events-root` to point at a different events folder.
 
-The **Work packages** tab, beside **Product model**, shows the delivery work planned with the work package commands. The list gives each work package's status (not started, in progress, done or delivered), how many of its deliverables are done, and its test status; its size is in its details, which also give each deliverable's status, reason and the commit and runs that showed it done. Select one to see its brief, formatted from Markdown; the work packages it depends on, those that depend on it and those it refers to for context; its deliverables, with what done means for tasks and owner actions; and its changelog, including deliverables added and moved. Each acceptance criterion in a deliverable shows how it is to change, with words removed and added since its starting point marked, and choosing its id opens it in the product model. When a criterion has changed since it was planned, it, its deliverable and its work package are marked **Out of date**, and the criterion shows how it changed and names `update-deliverable-criterion`. In the other direction, an acceptance criterion's details in the product model name the deliverable and work package it is planned in, and choosing either opens that work package.
+The **Work packages** tab, beside **Product model**, shows the delivery work planned with the work package commands. The list gives each work package's status (not started, in progress, done or delivered, with a padlock once it is locked), how many of its deliverables are done, and its test status; its size is in its details, which also give each deliverable's status, reason and the commit and runs that showed it done, and for a delivered work package the commit and runs it was delivered with. A deprecated deliverable is shown as Deprecated with its reason, and left out of the count. Select one to see its brief, formatted from Markdown; the work packages it depends on, those that depend on it and those it refers to for context; its deliverables, with what done means for tasks and owner actions; and its changelog, including deliverables added and moved. Each acceptance criterion in a deliverable shows how it is to change, with words removed and added since its starting point marked, and choosing its id opens it in the product model. When a criterion has changed since it was planned, it, its deliverable and its work package are marked **Out of date**, and the criterion shows how it changed and names `update-deliverable-criterion`. In the other direction, an acceptance criterion's details in the product model name the deliverable and work package it is planned in, and choosing either opens that work package.
 
 The page updates by itself, without reloading, whenever a command adds product events, a test run finishes or `npm run fetch-test-results` imports runs. **Live** in the top corner shows that updates are arriving. Changes that don't come from the commands, such as a `git pull` or `git checkout`, aren't announced, so press **Refresh** to see them. If new events make the event stream invalid, the page keeps showing the last valid model under a banner listing the errors.
 
@@ -186,6 +186,23 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 | `npm run deprecate-test` | Mark a test scenario as deprecated, keeping its history |
 | `npm run set-feature-status` | Change a feature's readiness status |
 | `npm run set-capability-status` | Change a capability's readiness status |
+
+**Plan and deliver**
+
+| Command | What it does |
+| --- | --- |
+| `npm run create-work-package` | Add a work package: a brief, in Markdown, for one piece of delivery work |
+| `npm run change-work-package` | Change a work package's name, brief or size |
+| `npm run add-work-package-dependency`, `remove-work-package-dependency` | Make a work package depend on another, or stop it |
+| `npm run add-work-package-context`, `remove-work-package-context` | Make a work package refer to another for context, or stop it |
+| `npm run create-deliverable`, `change-deliverable`, `move-deliverable` | Add, change or move a deliverable: a group of acceptance criteria, a task or an owner action |
+| `npm run add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion` | Plan an acceptance criterion in a deliverable, recording where its work starts from and what it must reach |
+| `npm run update-deliverable-criterion` | Bring a planned criterion up to date after it changed |
+| `npm run set-deliverable-status` | Set a deliverable to not started, in progress or done |
+| `npm run deprecate-deliverable` | Retire a deliverable that is no longer wanted, keeping its history |
+| `npm run deliver-work-package` | Record a work package as delivered, which locks it |
+
+A deliverable moves from not started to in progress to done, in either direction, with `set-deliverable-status`. Done records the current commit, so commit first; a criteria deliverable can be done only when local test runs show every test scenario under its criteria passing, and the runs used are recorded too. Results from CI never block it; rewording a criterion or scenario makes its results need a re-run. A work package's status is worked out from its deliverables, leaving out deprecated ones. When they are all done, `deliver-work-package` checks the tests again and records it as delivered, with the commit and runs, on any branch. A delivered work package and its deliverables are locked: no command can change them, though other work packages can still depend on them, and their criteria can be planned again in new deliverables, starting from what was delivered.
 
 **Validate, generate and compare**
 

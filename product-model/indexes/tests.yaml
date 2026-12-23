@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 469
+test_count: 470
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1555,3 +1555,6 @@ tests:
   - acceptance_criterion_id: AC-439
     description: Through MCP, get_entity for a delivered work package and for a done deliverable returns its status, its evidence and its test status; list_entities lists work packages and deliverables with a given status, and refuses a status they cannot have.
     id: TEST-469
+  - acceptance_criterion_id: AC-440
+    description: Open the work packages view with work packages not started, in progress, done and delivered; the list and the details show each status, the delivered one is marked as locked in both, with the commit it was delivered at, and a deprecated deliverable shows Deprecated with its reason and is left out of the count of deliverables done.
+    id: TEST-470

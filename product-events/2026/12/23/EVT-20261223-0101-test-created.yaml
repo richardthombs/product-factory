@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0101
+type: TestCreated
+occurred_at: 2026-12-23T10:18:43.071Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-440
+        expected_revision: 1
+payload:
+  test_id: TEST-470
+  acceptance_criterion_id: AC-440
+  description: Open the work packages view with work packages not started, in
+    progress, done and delivered; the list and the details show each status, the
+    delivered one is marked as locked in both, with the commit it was delivered
+    at, and a deprecated deliverable shows Deprecated with its reason and is
+    left out of the count of deliverables done.

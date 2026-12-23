@@ -1155,3 +1155,30 @@ code {
 .pf-platform-status--needs_rerun {
   color: #bf8700;
 }
+/* A delivered work package is locked. */
+.pf-locked {
+  display: inline-flex;
+  align-items: center;
+  color: var(--pf-muted);
+}
+
+.pf-work-package__locked p {
+  margin: 0;
+}
+
+.pf-work-package__locked .pf-deliverable__evidence {
+  margin-top: 0.35rem;
+}
+
+/* A deprecated deliverable no longer counts. */
+.pf-deliverable--deprecated {
+  opacity: 0.75;
+}
+
+.pf-deliverable--deprecated .pf-deliverable__name {
+  text-decoration: line-through;
+}
+
+.pf-deliverable__deprecated {
+  margin: 0.35rem 0 0;
+}

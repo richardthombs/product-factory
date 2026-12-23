@@ -2534,7 +2534,8 @@ capabilities:
                   - TEST-469
                 text: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
               - acceptance_criterion_id: AC-440
-                tests: []
+                tests:
+                  - TEST-470
                 text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
               - acceptance_criterion_id: AC-443
                 tests:
@@ -2550,7 +2551,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1747
-  last_event_id: EVT-20261223-0100
-  last_occurred_at: 2026-12-23T10:11:05.319Z
-  test_count: 469
+  event_count: 1749
+  last_event_id: EVT-20261223-0102
+  last_occurred_at: 2026-12-23T10:19:05.298Z
+  test_count: 470

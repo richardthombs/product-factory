@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-440
-last_event_id: EVT-20261222-0229
+last_event_id: EVT-20261223-0101
 requirement_id: REQ-147
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-470
 text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.

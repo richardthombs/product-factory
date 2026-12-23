@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-440
+description: Open the work packages view with work packages not started, in progress, done and delivered; the list and the details show each status, the delivered one is marked as locked in both, with the commit it was delivered at, and a deprecated deliverable shows Deprecated with its reason and is left out of the count of deliverables done.
+id: TEST-470
+last_event_id: EVT-20261223-0101
+revision: 1
