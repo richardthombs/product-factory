@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 148
 - Acceptance Criteria: 449
 - Tests: 455
-- Projected from events: 1709
-- Last event: EVT-20261223-0062 @ 2026-12-23T08:22:43.511Z
+- Projected from events: 1711
+- Last event: EVT-20261223-0064 @ 2026-12-23T08:49:00.246Z
 
 # Capabilities
 
@@ -561,10 +561,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (in_delivery)
+### FEAT-025 — Project test results (implemented)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: Adding invalidation of test results when a criterion or scenario is reworded.
+Status reason: Rewording a scenario or its criterion now invalidates its results until it runs again (REQ-148, WP-014).
 
 
 Requirements:

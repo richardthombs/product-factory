@@ -65,13 +65,21 @@ deliverables:
           revision: 2
           text: Given a criteria deliverable with a test scenario whose latest local result is not a pass, including one that needs a re-run or has never run, when it is set to done, then the command refuses and names each such scenario and its result.
     description: Rewording a criterion or scenario invalidates its results until they run again, and done refuses any latest local result that is not a pass.
+    evidence:
+      commit: 2a37c1097335d487e26f4c2b5d4f67e364a55cfb
+      runs:
+        - commit: a21f29d7ec4bff014ba8c3fc8bf7d5533304316a
+          dirty: true
+          platform: windows
+          run_id: 20261223T084219347Z-3f5084
+          source: local
     id: DEL-018
     kind: criteria
-    last_event_id: EVT-20261223-0062
+    last_event_id: EVT-20261223-0063
     name: Invalidated results
     out_of_date: false
-    revision: 7
-    status: in_progress
+    revision: 8
+    status: done
 depends_on:
   - WP-007
 id: WP-014
@@ -80,4 +88,4 @@ name: Invalidate results when tests or criteria change
 out_of_date: false
 revision: 3
 size: medium
-status: in_progress
+status: done

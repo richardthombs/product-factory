@@ -1066,8 +1066,8 @@ capabilities:
                 text: Given an invalidated scenario, when a later run records a result for it on a platform, then that result becomes its latest outcome on that platform, and other platforms stay at Needs re-run until they run it.
             description: The system shall invalidate a test scenario's results when the acceptance criterion it belongs to, or the scenario itself, is reworded, until the scenario next has a result.
             requirement_id: REQ-148
-        status: in_delivery
-        status_reason: Adding invalidation of test results when a criterion or scenario is reworded.
+        status: implemented
+        status_reason: Rewording a scenario or its criterion now invalidates its results until it runs again (REQ-148, WP-014).
       - deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
         feature_id: FEAT-026
         feature_name: Compact old test runs
@@ -2536,7 +2536,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1709
-  last_event_id: EVT-20261223-0062
-  last_occurred_at: 2026-12-23T08:22:43.511Z
+  event_count: 1711
+  last_event_id: EVT-20261223-0064
+  last_occurred_at: 2026-12-23T08:49:00.246Z
   test_count: 455
