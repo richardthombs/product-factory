@@ -93,13 +93,21 @@ deliverables:
           revision: 1
           text: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done.
     description: Deliverable statuses set in either direction, done for tasks and owner actions, and work package statuses worked out.
+    evidence:
+      commit: 9a1d665e5e2223c9aefe96c2b7e44b90388adea1
+      runs:
+        - commit: 746b36c97cb77cb470bfe1b12e3b058f3ad0d24d
+          dirty: false
+          platform: windows
+          run_id: 20261223T065317641Z-02df23
+          source: local
     id: DEL-008
     kind: criteria
-    last_event_id: EVT-20261222-0259
+    last_event_id: EVT-20261223-0035
     name: Deliverable and work package statuses
     out_of_date: false
-    revision: 8
-    status: not_started
+    revision: 9
+    status: done
 depends_on: []
 id: WP-006
 last_event_id: EVT-20261222-0231
@@ -107,4 +115,4 @@ name: Deliverable statuses
 out_of_date: false
 revision: 1
 size: medium
-status: not_started
+status: done
