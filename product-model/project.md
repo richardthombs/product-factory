@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 7
 - Features: 49
-- Requirements: 148
-- Acceptance Criteria: 449
-- Tests: 475
-- Projected from events: 1806
-- Last event: EVT-20261223-0159 @ 2026-12-23T12:27:23.671Z
+- Requirements: 149
+- Acceptance Criteria: 455
+- Tests: 481
+- Projected from events: 1830
+- Last event: EVT-20261223-0183 @ 2026-12-23T12:56:46.427Z
 
 # Capabilities
 
@@ -1288,6 +1288,15 @@ Requirements:
     - **AC-393**: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
     - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
     - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
+
+- **REQ-149**: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
+  - Acceptance criteria:
+    - **AC-450**: Given a branch that adds a work package with deliverables, when the delta page is opened, then it shows the work package and its deliverables in a work packages section, each labelled added. `TEST-476`.
+    - **AC-451**: Given a branch that changes an existing work package's name, brief, size, dependencies or context, when the delta page is opened, then it shows the work package labelled changed and says which of those changed. `TEST-477`.
+    - **AC-452**: Given a branch that changes an existing deliverable's name, description or done-when, or adds, removes, moves or updates its criteria, when the delta page is opened, then it shows the deliverable under its work package labelled changed, and names the criteria added to it or removed from it. `TEST-478`.
+    - **AC-453**: Given a branch that sets a deliverable's status, moves it to another work package, or deprecates it, when the delta page is opened, then it shows the deliverable labelled status changed with the new status, moved or deprecated. `TEST-479`.
+    - **AC-454**: Given a branch that delivers a work package, when the delta page is opened, then it shows the work package labelled delivered. `TEST-480`.
+    - **AC-455**: Given a branch whose only changes are to work packages, when the delta page is opened, then it shows those changes and says the product itself has not changed, rather than that nothing changed. `TEST-481`.
 
 ### FEAT-049 — Track delivery of work packages (implemented)
 

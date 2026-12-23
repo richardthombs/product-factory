@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-450
+last_event_id: EVT-20261223-0167
+requirement_id: REQ-149
+revision: 2
+tests:
+  - TEST-476
+text: Given a branch that adds a work package with deliverables, when the delta page is opened, then it shows the work package and its deliverables in a work packages section, each labelled added.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-451
+description: On a branch, change an existing work package's brief and size and add a dependency to it; the delta page shows it labelled changed and says its brief, size and dependencies changed.
+id: TEST-477
+last_event_id: EVT-20261223-0168
+revision: 1

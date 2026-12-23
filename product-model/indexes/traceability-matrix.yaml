@@ -2395,6 +2395,33 @@ capabilities:
                 text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
             description: "The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves."
             requirement_id: REQ-135
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-450
+                tests:
+                  - TEST-476
+                text: Given a branch that adds a work package with deliverables, when the delta page is opened, then it shows the work package and its deliverables in a work packages section, each labelled added.
+              - acceptance_criterion_id: AC-451
+                tests:
+                  - TEST-477
+                text: Given a branch that changes an existing work package's name, brief, size, dependencies or context, when the delta page is opened, then it shows the work package labelled changed and says which of those changed.
+              - acceptance_criterion_id: AC-452
+                tests:
+                  - TEST-478
+                text: Given a branch that changes an existing deliverable's name, description or done-when, or adds, removes, moves or updates its criteria, when the delta page is opened, then it shows the deliverable under its work package labelled changed, and names the criteria added to it or removed from it.
+              - acceptance_criterion_id: AC-453
+                tests:
+                  - TEST-479
+                text: Given a branch that sets a deliverable's status, moves it to another work package, or deprecates it, when the delta page is opened, then it shows the deliverable labelled status changed with the new status, moved or deprecated.
+              - acceptance_criterion_id: AC-454
+                tests:
+                  - TEST-480
+                text: Given a branch that delivers a work package, when the delta page is opened, then it shows the work package labelled delivered.
+              - acceptance_criterion_id: AC-455
+                tests:
+                  - TEST-481
+                text: Given a branch whose only changes are to work packages, when the delta page is opened, then it shows those changes and says the product itself has not changed, rather than that nothing changed.
+            description: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
+            requirement_id: REQ-149
         status: in_delivery
         status_reason: Planned in WP-015 to WP-019; building WP-015 first.
       - feature_id: FEAT-049
@@ -2556,7 +2583,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1806
-  last_event_id: EVT-20261223-0159
-  last_occurred_at: 2026-12-23T12:27:23.671Z
-  test_count: 475
+  event_count: 1830
+  last_event_id: EVT-20261223-0183
+  last_occurred_at: 2026-12-23T12:56:46.427Z
+  test_count: 481

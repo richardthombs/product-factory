@@ -1,0 +1,91 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Add a **Work packages** section to the delta page, below the product changes, showing what the branch did to work packages and deliverables (REQ-149).
+
+  - **Working it out.** From the same branch events as the product changes, and the state at the merge-base, work out for each work package whether the branch added, changed or delivered it, and which of its name, brief, size, dependencies and context changed (AC-450, AC-451, AC-454). For each deliverable, whether it was added, changed, moved, deprecated or given a new status, which of its name, description and done-when changed, and which criteria were added to it or removed from it, counting a criterion moved between deliverables as removed from one and added to the other (AC-452, AC-453). Keep this beside `productChanges`, in `product-tools/src/delta`, so the `branch-delta` command could use it later; leave the command unchanged.
+  - **The page.** Each changed work package with its changed deliverables beneath it, labelled as the product entities are, plus Delivered; a work package shown only because a deliverable in it changed is shown as context. A moved deliverable is shown under the work package it moved to. Ids open the work package in the work packages view.
+  - **No product changes.** When the branch changed only work packages, say the product itself has not changed and still show the section (AC-455). The tab's count includes work packages and deliverables.
+
+  Old and new values, such as a brief before and after or a deprecation reason, come with WP-016's before and after.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-450
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch that adds a work package with deliverables, when the delta page is opened, then it shows the work package and its deliverables in a work packages section, each labelled added.
+      - acceptance_criterion_id: AC-451
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch that changes an existing work package's name, brief, size, dependencies or context, when the delta page is opened, then it shows the work package labelled changed and says which of those changed.
+      - acceptance_criterion_id: AC-452
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch that changes an existing deliverable's name, description or done-when, or adds, removes, moves or updates its criteria, when the delta page is opened, then it shows the deliverable under its work package labelled changed, and names the criteria added to it or removed from it.
+      - acceptance_criterion_id: AC-453
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch that sets a deliverable's status, moves it to another work package, or deprecates it, when the delta page is opened, then it shows the deliverable labelled status changed with the new status, moved or deprecated.
+      - acceptance_criterion_id: AC-454
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch that delivers a work package, when the delta page is opened, then it shows the work package labelled delivered.
+      - acceptance_criterion_id: AC-455
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch whose only changes are to work packages, when the delta page is opened, then it shows those changes and says the product itself has not changed, rather than that nothing changed.
+    description: The work packages and deliverables the branch added, changed, delivered or deprecated, on the delta page.
+    id: DEL-026
+    kind: criteria
+    last_event_id: EVT-20261223-0183
+    name: Work package changes
+    out_of_date: false
+    revision: 8
+    status: in_progress
+depends_on:
+  - WP-015
+id: WP-020
+last_event_id: EVT-20261223-0181
+name: Work packages on the delta page
+out_of_date: false
+revision: 2
+size: medium
+status: in_progress

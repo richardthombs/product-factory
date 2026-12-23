@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261223-0177
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T12:56:25.039Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-026
+        expected_revision: 3
+payload:
+  deliverable_id: DEL-026
+  acceptance_criterion_id: AC-452
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+  target:
+    revision: 2
+    text: Given a branch that changes an existing deliverable's name, description or
+      done-when, or adds, removes, moves or updates its criteria, when the delta
+      page is opened, then it shows the deliverable under its work package
+      labelled changed, and names the criteria added to it or removed from it.

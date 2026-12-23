@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-455
+description: On a branch whose only events are for work packages, the delta page shows the work package changes and says the product itself has not changed.
+id: TEST-481
+last_event_id: EVT-20261223-0172
+revision: 1

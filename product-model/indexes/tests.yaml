@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 475
+test_count: 481
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1573,3 +1573,21 @@ tests:
   - acceptance_criterion_id: AC-383
     description: On a branch, add a product event whose recorded time is earlier than the events main had at the merge-base; the delta still lists its change.
     id: TEST-475
+  - acceptance_criterion_id: AC-450
+    description: On a branch, add a work package with a criteria deliverable and a task; the delta page's work packages section shows the work package and both deliverables, each labelled added.
+    id: TEST-476
+  - acceptance_criterion_id: AC-451
+    description: On a branch, change an existing work package's brief and size and add a dependency to it; the delta page shows it labelled changed and says its brief, size and dependencies changed.
+    id: TEST-477
+  - acceptance_criterion_id: AC-452
+    description: On a branch, rename an existing deliverable, add a criterion to it and remove another; the delta page shows it under its work package labelled changed, naming the criterion added and the one removed.
+    id: TEST-478
+  - acceptance_criterion_id: AC-453
+    description: On a branch, set an existing deliverable to in progress, move another to a different work package and deprecate a third; the delta page labels them status changed with In progress, moved and deprecated.
+    id: TEST-479
+  - acceptance_criterion_id: AC-454
+    description: On a branch, deliver an existing work package; the delta page shows it labelled delivered.
+    id: TEST-480
+  - acceptance_criterion_id: AC-455
+    description: On a branch whose only events are for work packages, the delta page shows the work package changes and says the product itself has not changed.
+    id: TEST-481
