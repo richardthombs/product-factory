@@ -106,7 +106,8 @@ export type CriterionSnapshot = {
 /** Where the work on a criterion starts from: not known, or the criterion at the merge-base with a base branch, absent when it was not there. */
 export type CriterionStartingPoint =
   | { source: "unknown" }
-  | { source: "merge_base"; baseBranch: string; commit: string; criterion?: CriterionSnapshot };
+  | { source: "merge_base"; baseBranch: string; commit: string; criterion?: CriterionSnapshot }
+  | { source: "delivered"; deliverableId: string; workPackageId: string; criterion: CriterionSnapshot };
 
 /** An acceptance criterion in a criteria deliverable: where the work starts from and what it must reach. */
 export type DeliverableCriterionState = {

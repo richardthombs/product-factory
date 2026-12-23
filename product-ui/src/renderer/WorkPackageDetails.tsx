@@ -266,7 +266,13 @@ function PlannedCriterion({ criterion, onOpen, current }: { criterion: PlannedCr
         </p>
       ) : null}
       <p className="pf-criterion__starting">
-        {starting.source === "unknown" || !starting.baseBranch
+        {starting.source === "delivered" && starting.deliverableId
+          ? (
+            <>
+              Compared with what <code>{starting.deliverableId}</code> delivered in <code>{starting.workPackageId}</code>
+            </>
+          )
+          : starting.source === "unknown" || !starting.baseBranch
           ? "The starting point is unknown, so the differences cannot be shown."
           : (
             <>

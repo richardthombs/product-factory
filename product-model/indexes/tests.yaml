@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 466
+test_count: 467
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1546,3 +1546,6 @@ tests:
   - acceptance_criterion_id: AC-436
     description: In a work package with one deliverable done and another, out of date, deprecated, the work package is done, is not out of date, and can be delivered; a work package whose only deliverable is deprecated is not started.
     id: TEST-466
+  - acceptance_criterion_id: AC-363
+    description: Deliver two work packages in turn whose deliverables held AC-001 at different targets, and deprecate a third deliverable that held it later; adding AC-001 to a new deliverable without a base branch records the target of the deliverable delivered last, naming it and its work package, and the review UI compares the criterion with what that deliverable delivered.
+    id: TEST-467

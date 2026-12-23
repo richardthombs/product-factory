@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-363
-last_event_id: EVT-20261222-0024
+last_event_id: EVT-20261223-0094
 requirement_id: REQ-126
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-467
 text: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.

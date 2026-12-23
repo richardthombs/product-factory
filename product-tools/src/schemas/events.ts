@@ -411,6 +411,15 @@ export const criterionStartingPointSchema = z.discriminatedUnion("source", [
       criterion: criterionSnapshotSchema.optional(),
     })
     .strict(),
+  // The target recorded by the most recently delivered deliverable that held the criterion.
+  z
+    .object({
+      source: z.literal("delivered"),
+      deliverable_id: deliverableIdSchema,
+      work_package_id: workPackageIdSchema,
+      criterion: criterionSnapshotSchema,
+    })
+    .strict(),
 ]);
 
 export const deliverableCriterionAddedPayloadSchema = z

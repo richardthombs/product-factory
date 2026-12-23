@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 148
 - Acceptance Criteria: 449
-- Tests: 466
-- Projected from events: 1740
-- Last event: EVT-20261223-0093 @ 2026-12-23T09:44:59.027Z
+- Tests: 467
+- Projected from events: 1742
+- Last event: EVT-20261223-0095 @ 2026-12-23T09:56:28.180Z
 
 # Capabilities
 
@@ -1180,7 +1180,7 @@ Requirements:
     - **AC-360**: Given a criteria deliverable, when an acceptance criterion is added to it, then the criterion's current revision and text are recorded as its target. `TEST-397`.
     - **AC-361**: Given a base branch on which the criterion existed when the current branch left it, when the criterion is added with that base branch named, then its revision and text at the merge-base of the current branch and the base branch are recorded as its starting revision. `TEST-404`.
     - **AC-362**: Given a base branch on which the criterion did not exist when the current branch left it, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added. `TEST-405`.
-    - **AC-363**: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
+    - **AC-363**: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision. `TEST-467`.
     - **AC-364**: Given no base branch named and no delivered deliverable that contained the criterion, when the criterion is added, then its starting revision is recorded as unknown. `TEST-398`.
     - **AC-365**: Given a deprecated acceptance criterion, when it is added to a criteria deliverable, then it is shown as to be removed, meaning its behaviour and tests are to be taken out. `TEST-399`.
     - **AC-366**: Given a task or owner action deliverable, when an acceptance criterion is added to it, then the command stops. `TEST-400`.

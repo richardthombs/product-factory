@@ -2150,7 +2150,8 @@ capabilities:
                   - TEST-405
                 text: Given a base branch on which the criterion did not exist when the current branch left it, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added.
               - acceptance_criterion_id: AC-363
-                tests: []
+                tests:
+                  - TEST-467
                 text: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
               - acceptance_criterion_id: AC-364
                 tests:
@@ -2547,7 +2548,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1740
-  last_event_id: EVT-20261223-0093
-  last_occurred_at: 2026-12-23T09:44:59.027Z
-  test_count: 466
+  event_count: 1742
+  last_event_id: EVT-20261223-0095
+  last_occurred_at: 2026-12-23T09:56:28.180Z
+  test_count: 467

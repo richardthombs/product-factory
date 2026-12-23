@@ -253,11 +253,13 @@ describe("criteria in deliverables", () => {
       change,
       outOfDate: false,
       starting: options.unknown
-        ? { source: "unknown", baseBranch: null, commit: null, criterion: null }
+        ? { source: "unknown", baseBranch: null, commit: null, deliverableId: null, workPackageId: null, criterion: null }
         : {
           source: "merge_base",
           baseBranch: "origin/main",
           commit: "0123456789abcdef",
+          deliverableId: null,
+          workPackageId: null,
           criterion: options.before ? { revision: 1, text: options.before, deprecatedReason: null } : null,
         },
       target: { revision: 2, text: target, deprecatedReason: options.deprecatedReason ?? null },
@@ -304,6 +306,18 @@ describe("criteria in deliverables", () => {
     expect(removed.querySelector(".pf-criterion__note")!.textContent).toBe("Deprecated: Printing is out of scope.");
   });
 
+  it("compares a criterion with what a delivered deliverable delivered, marking the differences [TEST-467]", () => {
+    const planned = criterion("AC-001", "change", "Given a plan, when saved, then it is kept with its date.");
+    showCriteria([{
+      ...planned,
+      starting: { source: "delivered", baseBranch: null, commit: null, deliverableId: "DEL-007", workPackageId: "WP-004", criterion: { revision: 1, text: "Given a plan, when saved, then it is kept.", deprecatedReason: null } },
+    }]);
+
+    const shown = shownCriterion("AC-001");
+    expect(shown.querySelector(".pf-criterion__starting")!.textContent).toBe("Compared with what DEL-007 delivered in WP-004");
+    expect([...shown.querySelectorAll(".pf-criterion__text ins")].map((part) => part.textContent)).toEqual(["kept with its date."]);
+  });
+
   it("says when a criterion's starting point is unknown, marking no differences [TEST-427]", () => {
     showCriteria([criterion("AC-001", "unknown", "Given a plan, when saved, then it is kept.", { unknown: true })]);
 
@@ -344,7 +358,7 @@ describe("out-of-date work", () => {
       acceptanceCriterionId: id,
       change: "add",
       outOfDate,
-      starting: { source: "merge_base", baseBranch: "origin/main", commit: "0123456", criterion: null },
+      starting: { source: "merge_base", baseBranch: "origin/main", commit: "0123456", deliverableId: null, workPackageId: null, criterion: null },
       target: { revision: 1, text, deprecatedReason: null },
     });
     const stale: DeliverableView = {
@@ -421,7 +435,7 @@ describe("planning shown on acceptance criteria", () => {
           acceptanceCriterionId: "AC-001",
           change: "add",
           outOfDate: false,
-          starting: { source: "unknown", baseBranch: null, commit: null, criterion: null },
+          starting: { source: "unknown", baseBranch: null, commit: null, deliverableId: null, workPackageId: null, criterion: null },
           target: { revision: 2, text: "Given requirements, when exported, then Markdown is returned.", deprecatedReason: null },
         },
       ],

@@ -242,8 +242,10 @@ export function buildProjectionViewModel(
           change: criterionChange(criterion),
           outOfDate: isCriterionOutOfDate(state, criterion),
           starting: criterion.starting.source === "unknown"
-            ? { source: "unknown", baseBranch: null, commit: null, criterion: null }
-            : { source: criterion.starting.source, baseBranch: criterion.starting.baseBranch, commit: criterion.starting.commit, criterion: snapshotView(criterion.starting.criterion) },
+            ? { source: "unknown", baseBranch: null, commit: null, deliverableId: null, workPackageId: null, criterion: null }
+            : criterion.starting.source === "delivered"
+              ? { source: "delivered", baseBranch: null, commit: null, deliverableId: criterion.starting.deliverableId, workPackageId: criterion.starting.workPackageId, criterion: snapshotView(criterion.starting.criterion) }
+              : { source: "merge_base", baseBranch: criterion.starting.baseBranch, commit: criterion.starting.commit, deliverableId: null, workPackageId: null, criterion: snapshotView(criterion.starting.criterion) },
           target: snapshotView(criterion.target)!,
         }));
         return {

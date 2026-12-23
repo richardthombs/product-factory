@@ -19,11 +19,11 @@ deliverables:
     description: A criterion's starting point taken from its delivered deliverable.
     id: DEL-012
     kind: criteria
-    last_event_id: EVT-20261222-0279
+    last_event_id: EVT-20261223-0095
     name: Starting point from delivered work
     out_of_date: false
-    revision: 2
-    status: not_started
+    revision: 3
+    status: in_progress
 depends_on:
   - WP-008
 id: WP-010
@@ -32,4 +32,4 @@ name: Starting point from delivered work
 out_of_date: false
 revision: 3
 size: small
-status: not_started
+status: in_progress

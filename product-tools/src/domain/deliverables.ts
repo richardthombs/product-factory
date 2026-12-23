@@ -8,7 +8,8 @@ export type CriterionSnapshotPayload = { revision: number; text: string; depreca
 /** A criterion's starting point as events record it. */
 export type CriterionStartingPointPayload =
   | { source: "unknown" }
-  | { source: "merge_base"; base_branch: string; commit: string; criterion?: CriterionSnapshotPayload };
+  | { source: "merge_base"; base_branch: string; commit: string; criterion?: CriterionSnapshotPayload }
+  | { source: "delivered"; deliverable_id: string; work_package_id: string; criterion: CriterionSnapshotPayload };
 
 /** What is to happen to a criterion's behaviour, from where the work starts to where it must get to. */
 export type CriterionChange = "add" | "change" | "remove" | "none" | "unknown";
@@ -45,6 +46,9 @@ export function snapshotToPayload(snapshot: CriterionSnapshot): CriterionSnapsho
 }
 
 export function startingFromPayload(payload: CriterionStartingPointPayload): CriterionStartingPoint {
+  if (payload.source === "delivered") {
+    return { source: "delivered", deliverableId: payload.deliverable_id, workPackageId: payload.work_package_id, criterion: snapshotFromPayload(payload.criterion) };
+  }
   return payload.source === "unknown"
     ? { source: "unknown" }
     : {
@@ -56,6 +60,9 @@ export function startingFromPayload(payload: CriterionStartingPointPayload): Cri
 }
 
 export function startingToPayload(starting: CriterionStartingPoint): CriterionStartingPointPayload {
+  if (starting.source === "delivered") {
+    return { source: "delivered", deliverable_id: starting.deliverableId, work_package_id: starting.workPackageId, criterion: snapshotToPayload(starting.criterion) };
+  }
   return starting.source === "unknown"
     ? { source: "unknown" }
     : {
@@ -91,6 +98,28 @@ export function criterionChange(criterion: DeliverableCriterionState): Criterion
     return start.deprecatedReason !== undefined ? "none" : "remove";
   }
   return start.text === criterion.target.text ? "none" : "change";
+}
+
+/**
+ * Where work on a criterion starts from when no base branch is named: the
+ * target recorded by the most recently delivered deliverable that held it, or
+ * unknown when none did. Deprecated deliverables were not delivered, so they
+ * do not count. events gives the order work packages were delivered in.
+ */
+export function startingFromDelivered(state: ProductModelState, events: Array<{ event: { type: string; payload: unknown } }>, acceptanceCriterionId: string): CriterionStartingPointPayload {
+  const deliveryOrder = events.flatMap(({ event }) =>
+    event.type === "WorkPackageDelivered" ? [(event.payload as { work_package_id: string }).work_package_id] : []);
+  for (const workPackageId of deliveryOrder.reverse()) {
+    const holder = (state.workPackages.get(workPackageId)?.deliverableIds ?? [])
+      .map((id) => state.deliverables.get(id))
+      .find((deliverable) => deliverable !== undefined && deliverable.deprecatedReason === undefined
+        && deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
+    const recorded = holder?.criteria.find((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId);
+    if (holder && recorded) {
+      return { source: "delivered", deliverable_id: holder.id, work_package_id: workPackageId, criterion: snapshotToPayload(recorded.target) };
+    }
+  }
+  return { source: "unknown" };
 }
 
 /** Whether the criterion's text, or whether it is deprecated, now differs from the target recorded for it. */

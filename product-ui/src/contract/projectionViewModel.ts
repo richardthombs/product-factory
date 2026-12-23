@@ -293,8 +293,20 @@ export type PlannedCriterionView = {
   change: string;
   /** Its text, or whether it is deprecated, now differs from the target. */
   outOfDate: boolean;
-  /** Where the work starts from. baseBranch and commit are null when the source is unknown; criterion is null when unknown or when it did not exist. */
-  starting: { source: string; baseBranch: string | null; commit: string | null; criterion: CriterionSnapshotView | null };
+  /**
+   * Where the work starts from: unknown, the merge-base with a base branch, or
+   * what a delivered deliverable recorded. baseBranch and commit are set only
+   * for a merge-base, deliverableId and workPackageId only for delivered work;
+   * criterion is null when unknown or when it did not exist.
+   */
+  starting: {
+    source: string;
+    baseBranch: string | null;
+    commit: string | null;
+    deliverableId: string | null;
+    workPackageId: string | null;
+    criterion: CriterionSnapshotView | null;
+  };
   target: CriterionSnapshotView;
 };
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
-import { currentCriterionSnapshot, sameBehaviour, snapshotFromPayload, type CriterionStartingPointPayload } from "../domain/deliverables.js";
+import { currentCriterionSnapshot, sameBehaviour, snapshotFromPayload, startingFromDelivered, type CriterionStartingPointPayload } from "../domain/deliverables.js";
 import { loadMergeBaseEvents } from "../delta/gitEvents.js";
 import type { DeliverableState, ProductModelState } from "../projection/types.js";
 import { replayEvents } from "../projection/replay.js";
@@ -178,7 +178,8 @@ function requireCriteriaDeliverable(deliverable: DeliverableState, action: strin
  * Adds an acceptance criterion to a criteria deliverable, recording its current
  * revision and text as the target. With a base branch, where the work starts
  * from is the criterion at the merge-base, or nothing if it was not there;
- * without one, it is unknown.
+ * without one, it is the target of the most recently delivered deliverable
+ * that held it, or unknown when none did.
  */
 export async function addDeliverableCriterion(options: AddDeliverableCriterionOptions): Promise<DeliverableCriterionResult> {
   const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
@@ -197,8 +198,9 @@ export async function addDeliverableCriterion(options: AddDeliverableCriterionOp
     throw new Error(`Acceptance criterion ${criterion.id} is already in deliverable ${existing.id}, in ${existing.workPackageId}. Move it with move-deliverable-criterion, or remove it from there first.`);
   }
 
+  // Without a base branch, the work starts from what was last delivered for the criterion, if anything was.
   const starting = options.baseBranch === undefined
-    ? { source: "unknown" as const }
+    ? startingFromDelivered(state, validation.events, criterion.id)
     : await startingPointAtMergeBase(options.baseBranch, eventsRoot, validation.events, criterion.id);
   const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
     type: "DeliverableCriterionAdded",
