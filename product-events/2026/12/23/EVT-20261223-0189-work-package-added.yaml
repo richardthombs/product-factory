@@ -1,0 +1,36 @@
+format_version: 1
+id: EVT-20261223-0189
+type: WorkPackageAdded
+occurred_at: 2026-12-23T13:23:11.980Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-021
+  name: Delta page laid out like the product model
+  brief: >-
+    Lay the delta page out like the product model view: a collapsible tree on
+    the left and the selected item's details on the right (AC-456, AC-457).
+
+
+    - **The tree.** The same rows as the product model tree (expand and collapse
+    arrow, id, title, status and test status), holding the changed entities and
+    their parents, each with its change labels. Below them, a Work packages
+    group with the changed work packages and their deliverables, collapsible and
+    selectable in the same way. Keep the short notes on what changed in a work
+    package or deliverable under its row, as the criteria for REQ-149 ask for
+    them on opening the page.
+
+    - **The details.** The product model view's entity details for a capability,
+    feature, requirement, criterion or test, and the work packages view's
+    details for a work package; for a deliverable, its work package's details,
+    brought into view at that deliverable. Choosing an id selects it in the tree
+    instead of switching tab; links in the details still open the other tabs.
+
+    - Keep the selection in the review page, like the other two views, so it
+    survives switching tab.
+
+
+    The before and after from WP-016 and the conflicts from WP-017 will go in
+    this details panel.
+  size: medium

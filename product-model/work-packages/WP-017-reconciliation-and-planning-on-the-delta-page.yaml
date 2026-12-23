@@ -81,10 +81,11 @@ deliverables:
     status: not_started
 depends_on:
   - WP-015
+  - WP-021
 id: WP-017
-last_event_id: EVT-20261223-0149
+last_event_id: EVT-20261223-0196
 name: Reconciliation and planning on the delta page
 out_of_date: false
-revision: 3
+revision: 4
 size: medium
 status: not_started

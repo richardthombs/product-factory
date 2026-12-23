@@ -2345,6 +2345,14 @@ capabilities:
                 tests:
                   - TEST-475
                 text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+              - acceptance_criterion_id: AC-456
+                tests:
+                  - TEST-482
+                text: Given the delta page is open, when a changed entity, work package or deliverable is selected in its tree, then its details are shown beside the tree, as in the product model view or the work packages view.
+              - acceptance_criterion_id: AC-457
+                tests:
+                  - TEST-483
+                text: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
           - acceptance_criteria:
@@ -2583,7 +2591,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1831
-  last_event_id: EVT-20261223-0184
-  last_occurred_at: 2026-12-23T13:17:31.301Z
-  test_count: 481
+  event_count: 1845
+  last_event_id: EVT-20261223-0198
+  last_occurred_at: 2026-12-23T13:23:43.139Z
+  test_count: 483

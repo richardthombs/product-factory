@@ -30,10 +30,11 @@ depends_on:
   - WP-017
   - WP-018
   - WP-020
+  - WP-021
 id: WP-019
-last_event_id: EVT-20261223-0182
+last_event_id: EVT-20261223-0197
 name: Document and try the delta page
 out_of_date: false
-revision: 5
+revision: 6
 size: small
 status: not_started

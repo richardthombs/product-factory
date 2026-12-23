@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 149
-- Acceptance Criteria: 455
-- Tests: 481
-- Projected from events: 1831
-- Last event: EVT-20261223-0184 @ 2026-12-23T13:17:31.301Z
+- Acceptance Criteria: 457
+- Tests: 483
+- Projected from events: 1845
+- Last event: EVT-20261223-0198 @ 2026-12-23T13:23:43.139Z
 
 # Capabilities
 
@@ -1264,6 +1264,8 @@ Requirements:
     - **AC-381**: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta. `TEST-473`.
     - **AC-382**: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit. `TEST-474`.
     - **AC-383**: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time. `TEST-475`.
+    - **AC-456**: Given the delta page is open, when a changed entity, work package or deliverable is selected in its tree, then its details are shown beside the tree, as in the product model view or the work packages view. `TEST-482`.
+    - **AC-457**: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree. `TEST-483`.
 
 - **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
   - Acceptance criteria:

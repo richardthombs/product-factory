@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261223-0192
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T13:23:22.915Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-027
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-027
+  acceptance_criterion_id: AC-457
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+  target:
+    revision: 2
+    text: Given the delta page is open, when it shows the delta, then each entity
+      and each work package in its tree that has children can be collapsed and
+      expanded, as in the product model tree.

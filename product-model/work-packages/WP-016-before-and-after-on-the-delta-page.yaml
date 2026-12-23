@@ -76,10 +76,11 @@ deliverables:
     status: not_started
 depends_on:
   - WP-015
+  - WP-021
 id: WP-016
-last_event_id: EVT-20261223-0151
+last_event_id: EVT-20261223-0195
 name: Before and after on the delta page
 out_of_date: false
-revision: 5
+revision: 6
 size: medium
 status: not_started

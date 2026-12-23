@@ -1,0 +1,52 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Lay the delta page out like the product model view: a collapsible tree on the left and the selected item's details on the right (AC-456, AC-457).
+
+  - **The tree.** The same rows as the product model tree (expand and collapse arrow, id, title, status and test status), holding the changed entities and their parents, each with its change labels. Below them, a Work packages group with the changed work packages and their deliverables, collapsible and selectable in the same way. Keep the short notes on what changed in a work package or deliverable under its row, as the criteria for REQ-149 ask for them on opening the page.
+  - **The details.** The product model view's entity details for a capability, feature, requirement, criterion or test, and the work packages view's details for a work package; for a deliverable, its work package's details, brought into view at that deliverable. Choosing an id selects it in the tree instead of switching tab; links in the details still open the other tabs.
+  - Keep the selection in the review page, like the other two views, so it survives switching tab.
+
+  The before and after from WP-016 and the conflicts from WP-017 will go in this details panel.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-456
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the delta page is open, when a changed entity, work package or deliverable is selected in its tree, then its details are shown beside the tree, as in the product model view or the work packages view.
+      - acceptance_criterion_id: AC-457
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree.
+    description: The delta page as a collapsible tree beside the selected item's details.
+    id: DEL-027
+    kind: criteria
+    last_event_id: EVT-20261223-0198
+    name: Tree and details
+    out_of_date: false
+    revision: 4
+    status: in_progress
+depends_on:
+  - WP-015
+  - WP-020
+id: WP-021
+last_event_id: EVT-20261223-0194
+name: Delta page laid out like the product model
+out_of_date: false
+revision: 3
+size: medium
+status: in_progress
