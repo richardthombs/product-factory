@@ -23,22 +23,32 @@ deliverables:
           revision: 1
           text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
     description: Statuses, test status alongside, locking and deprecated deliverables in the work packages view.
+    evidence:
+      commit: 6493b5ac5f8e1443443985cd1eeecf58a46e2d8a
+      runs:
+        - commit: a7cb48d737676bc31b487977e6ac6b2afec11ca5
+          dirty: true
+          platform: windows
+          run_id: 20261223T102102183Z-21bcbc
+          source: local
     id: DEL-014
     kind: criteria
-    last_event_id: EVT-20261223-0102
+    last_event_id: EVT-20261223-0103
     name: Statuses in the review UI
     out_of_date: false
-    revision: 5
-    status: in_progress
+    revision: 6
+    status: done
   - description: Describe the delivery lifecycle and its commands in AGENTS.md, the README and the agent instructions init writes.
     done_when: AGENTS.md, the README and the init template describe set-deliverable-status, deliver-work-package and deprecate-deliverable, and the lifecycle from not started to delivered.
+    evidence:
+      commit: 6493b5ac5f8e1443443985cd1eeecf58a46e2d8a
     id: DEL-015
     kind: task
-    last_event_id: EVT-20261222-0286
+    last_event_id: EVT-20261223-0104
     name: Document delivery tracking
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
   - description: The product owner delivers FEAT-047's work packages with the new commands.
     done_when: FEAT-047's work packages are delivered with the new commands, and the product owner has said the lifecycle works, or what to change.
     id: DEL-016
