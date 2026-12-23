@@ -57,13 +57,21 @@ deliverables:
           revision: 2
           text: Given platforms declared in the configuration, and scenarios that have passed in a local run but have no results from the other declared platforms, when the deliverable is set to done, then it is done.
     description: Done for criteria deliverables only with every test passing, and the evidence recorded.
+    evidence:
+      commit: 746b36c97cb77cb470bfe1b12e3b058f3ad0d24d
+      runs:
+        - commit: 746b36c97cb77cb470bfe1b12e3b058f3ad0d24d
+          dirty: false
+          platform: windows
+          run_id: 20261223T065317641Z-02df23
+          source: local
     id: DEL-009
     kind: criteria
-    last_event_id: EVT-20261223-0010
+    last_event_id: EVT-20261223-0016
     name: The done gate
     out_of_date: false
-    revision: 10
-    status: not_started
+    revision: 11
+    status: done
 depends_on:
   - WP-006
 id: WP-007
@@ -72,4 +80,4 @@ name: The done gate
 out_of_date: false
 revision: 3
 size: medium
-status: not_started
+status: done
