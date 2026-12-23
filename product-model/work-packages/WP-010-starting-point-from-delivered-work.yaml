@@ -34,10 +34,18 @@ deliverables:
     status: done
 depends_on:
   - WP-008
+evidence:
+  commit: 9e0e95ae503517f96a4ad89c7ff37a8d498f2d1e
+  runs:
+    - commit: a7cb48d737676bc31b487977e6ac6b2afec11ca5
+      dirty: true
+      platform: windows
+      run_id: 20261223T102102183Z-21bcbc
+      source: local
 id: WP-010
-last_event_id: EVT-20261222-0248
+last_event_id: EVT-20261223-0107
 name: Starting point from delivered work
 out_of_date: false
-revision: 3
+revision: 4
 size: small
-status: done
+status: delivered

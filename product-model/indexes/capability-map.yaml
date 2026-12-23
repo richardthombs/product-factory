@@ -84,6 +84,6 @@ capabilities:
       - FEAT-047
       - FEAT-048
       - FEAT-049
-    status: shaping
-    status_reason: Branch delta and reconcile are delivered; recorded delivery plans and work packages are being shaped.
+    status: partially_delivered
+    status_reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
 product_id: PROD-001

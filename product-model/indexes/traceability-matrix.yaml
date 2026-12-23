@@ -2547,11 +2547,11 @@ capabilities:
                 text: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes.
             description: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
             requirement_id: REQ-147
-        status: in_delivery
-        status_reason: Building status and progress in the work packages view next, ahead of WP-008.
+        status: implemented
+        status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1751
-  last_event_id: EVT-20261223-0104
-  last_occurred_at: 2026-12-23T10:28:01.478Z
+  event_count: 1758
+  last_event_id: EVT-20261223-0111
+  last_occurred_at: 2026-12-23T10:31:34.222Z
   test_count: 470

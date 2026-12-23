@@ -45,10 +45,18 @@ deliverables:
 depends_on:
   - WP-008
   - WP-009
+evidence:
+  commit: 9e0e95ae503517f96a4ad89c7ff37a8d498f2d1e
+  runs:
+    - commit: a7cb48d737676bc31b487977e6ac6b2afec11ca5
+      dirty: true
+      platform: windows
+      run_id: 20261223T102102183Z-21bcbc
+      source: local
 id: WP-011
-last_event_id: EVT-20261222-0249
+last_event_id: EVT-20261223-0108
 name: Statuses in the model and MCP
 out_of_date: false
-revision: 4
+revision: 5
 size: small
-status: done
+status: delivered

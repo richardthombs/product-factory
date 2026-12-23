@@ -21,8 +21,8 @@ capabilities:
     status: delivered
     status_reason: "All four features are implemented: /mcp on the review server, looking up, searching and changing the product model."
   - capability_id: CAP-007
-    status: shaping
-    status_reason: Branch delta and reconcile are delivered; recorded delivery plans and work packages are being shaped.
+    status: partially_delivered
+    status_reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -220,7 +220,7 @@ features:
     status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
   - capability_id: CAP-007
     feature_id: FEAT-049
-    status: in_delivery
-    status_reason: Building status and progress in the work packages view next, ahead of WP-008.
+    status: implemented
+    status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 implementation_ready_features: []
 product_id: PROD-001

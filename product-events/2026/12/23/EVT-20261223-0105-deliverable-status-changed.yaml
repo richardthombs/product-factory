@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0105
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T10:31:05.243Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-016
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-016
+  status: done
+  reason: "The product owner tried the delivery lifecycle and said: 'It seems to
+    be performing as expected.'"
+  evidence:
+    commit: 9e0e95ae503517f96a4ad89c7ff37a8d498f2d1e

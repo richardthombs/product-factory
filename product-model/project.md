@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 148
 - Acceptance Criteria: 449
 - Tests: 470
-- Projected from events: 1751
-- Last event: EVT-20261223-0104 @ 2026-12-23T10:28:01.478Z
+- Projected from events: 1758
+- Last event: EVT-20261223-0111 @ 2026-12-23T10:31:34.222Z
 
 # Capabilities
 
@@ -1075,10 +1075,10 @@ Requirements:
     - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true. `TEST-379`.
     - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out. `TEST-380`.
 
-## CAP-007 — Plan delivery of product changes (shaping)
+## CAP-007 — Plan delivery of product changes (partially_delivered)
 
 Enables users to turn the product changes proposed on a branch into a plan for delivering them, starting from a branch that reconciles cleanly with the base branch, without prescribing how the changes are implemented.
-Status reason: Branch delta and reconcile are delivered; recorded delivery plans and work packages are being shaped.
+Status reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
 
 
 ### FEAT-012 — Report branch delta (implemented)
@@ -1289,10 +1289,10 @@ Requirements:
     - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
     - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
 
-### FEAT-049 — Track delivery of work packages (in_delivery)
+### FEAT-049 — Track delivery of work packages (implemented)
 
 Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
-Status reason: Building status and progress in the work packages view next, ahead of WP-008.
+Status reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 
 
 Requirements:

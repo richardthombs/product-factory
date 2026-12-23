@@ -51,20 +51,31 @@ deliverables:
     status: done
   - description: The product owner delivers FEAT-047's work packages with the new commands.
     done_when: FEAT-047's work packages are delivered with the new commands, and the product owner has said the lifecycle works, or what to change.
+    evidence:
+      commit: 9e0e95ae503517f96a4ad89c7ff37a8d498f2d1e
     id: DEL-016
     kind: owner_action
-    last_event_id: EVT-20261222-0287
+    last_event_id: EVT-20261223-0105
     name: Try the delivery lifecycle
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
+    status_reason: "The product owner tried the delivery lifecycle and said: 'It seems to be performing as expected.'"
 depends_on:
   - WP-011
   - WP-013
+evidence:
+  commit: 9e0e95ae503517f96a4ad89c7ff37a8d498f2d1e
+  runs:
+    - commit: a7cb48d737676bc31b487977e6ac6b2afec11ca5
+      dirty: true
+      platform: windows
+      run_id: 20261223T102102183Z-21bcbc
+      source: local
 id: WP-012
-last_event_id: EVT-20261223-0033
+last_event_id: EVT-20261223-0109
 name: Statuses in the review UI
 out_of_date: false
-revision: 6
+revision: 7
 size: medium
-status: in_progress
+status: delivered
