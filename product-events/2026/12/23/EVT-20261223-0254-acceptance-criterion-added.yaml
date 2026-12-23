@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0254
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T15:22:28.835Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-134
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-464
+  requirement_id: REQ-134
+  text: Given a changed acceptance criterion delivered, at its current text, in a
+    delivered work package, when the delta page is opened, then it shows that
+    deliverable and work package as having delivered it, and does not count it
+    as not planned.

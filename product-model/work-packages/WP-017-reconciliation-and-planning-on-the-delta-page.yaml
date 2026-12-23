@@ -79,13 +79,23 @@ deliverables:
         target:
           revision: 1
           text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+      - acceptance_criterion_id: AC-464
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a changed acceptance criterion delivered, at its current text, in a delivered work package, when the delta page is opened, then it shows that deliverable and work package as having delivered it, and does not count it as not planned.
     description: The deliverable and work package each changed acceptance criterion is planned in, or that it is not planned.
     id: DEL-022
     kind: criteria
-    last_event_id: EVT-20261223-0252
+    last_event_id: EVT-20261223-0256
     name: Planning
     out_of_date: false
-    revision: 4
+    revision: 5
     status: in_progress
 depends_on:
   - WP-015

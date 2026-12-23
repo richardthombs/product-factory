@@ -2418,6 +2418,10 @@ capabilities:
                 tests:
                   - TEST-497
                 text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+              - acceptance_criterion_id: AC-464
+                tests:
+                  - TEST-498
+                text: Given a changed acceptance criterion delivered, at its current text, in a delivered work package, when the delta page is opened, then it shows that deliverable and work package as having delivered it, and does not count it as not planned.
             description: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
             requirement_id: REQ-134
           - acceptance_criteria:
@@ -2623,7 +2627,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1900
-  last_event_id: EVT-20261223-0253
-  last_occurred_at: 2026-12-23T15:16:40.900Z
-  test_count: 497
+  event_count: 1903
+  last_event_id: EVT-20261223-0256
+  last_occurred_at: 2026-12-23T15:22:47.290Z
+  test_count: 498

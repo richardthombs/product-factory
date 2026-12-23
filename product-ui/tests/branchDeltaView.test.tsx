@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { execFileSync } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -291,6 +291,11 @@ describe("work packages in the branch delta view", () => {
 
     const page = openDelta(await repo.project());
     expect(workPackageOutline(page)).toEqual(["WP-002 Delivered", "  DEL-004 Status changed"]);
+    // Delivered once in the tree and once in the details: the label, or the status, but not both.
+    const delivered = (scope: Element) => [...scope.querySelectorAll(".pf-badge")].filter((badge) => badge.textContent === "Delivered").length;
+    expect(delivered(page.querySelector('nav [data-work-package-id="WP-002"] > .pf-tree__row')!)).toBe(1);
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: /^WP-002 / }));
+    expect(delivered(screen.getByRole("region", { name: "Change details" }).querySelector("article > h2, article > .pf-work-package__status")!.parentElement!)).toBe(1);
     expect(page.querySelector('[data-deliverable-id="DEL-004"] .pf-node-status')!.textContent).toBe("TaskDone");
   });
 
@@ -322,12 +327,53 @@ describe("work packages in the branch delta view", () => {
       await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-002", text: "Given a saved plan, when it is opened, then it is shown." });
       await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-003", text: "Given a plan, when it is shared, then everyone invited sees it." });
       const page = openDelta(await repo.project());
-      expect(page.querySelector("[data-unplanned='1']")!.textContent).toBe("1 of 2 changed acceptance criteria are not planned in any unfinished deliverable.");
+      expect(page.querySelector("[data-unplanned='1']")!.textContent).toBe("1 of 2 changed acceptance criteria are not planned in any unfinished deliverable, nor delivered as they are now.");
       expect(page.querySelector('nav [data-entity-id="AC-003"] [data-unplanned]')!.textContent).toBe("Not planned");
 
       fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: /^AC-003 / }));
       const details = screen.getByRole("region", { name: "Change details" });
-      expect(details.querySelector('[data-planned-in=""]')!.textContent).toBe("Not planned in any unfinished deliverable.");
+      expect(details.querySelector('[data-planned-in=""]')!.textContent).toBe("Not planned in any unfinished deliverable, nor delivered as it is now.");
+    });
+  });
+  describe("delivered criteria", () => {
+    /** Writes a finished local Linux run in which each test listed passed. */
+    async function passed(testEventsDir: string, runId: string, testIds: string[]): Promise<void> {
+      let sequence = 0;
+      const line = (body: Record<string, unknown>) =>
+        JSON.stringify({ schema_version: 1, run_id: runId, sequence: ++sequence, occurred_at: new Date(Date.now() - 600_000 + sequence * 1000).toISOString(), ...body });
+      const lines = [line({ type: "run_started", commit: null, branch: "feature", dirty: false, source: "local", platform: { os: "linux", arch: "x64", runtime: "node", runtime_version: "24.0.0" } })];
+      for (const testId of testIds) {
+        lines.push(line({ type: "test_started", test_id: testId }), line({ type: "test_finished", test_id: testId, status: "passed", duration_ms: 5 }));
+      }
+      lines.push(line({ type: "run_finished" }));
+      await mkdir(testEventsDir, { recursive: true });
+      await writeFile(path.join(testEventsDir, `${runId}.jsonl`), `${lines.join("\n")}\n`, "utf8");
+    }
+
+    it("shows a criterion delivered as it is now as delivered, not as unplanned, unlike one changed since [TEST-498]", async () => {
+      const repo = await planned();
+      const { common, testEventsDir } = repo;
+      const onLinux = { ...common, testEventsDir, platform: "linux", commit: null };
+      await createRequirementWithCriteria({ ...common, featureId: "FEAT-001", description: "Plans can be archived.", acceptanceCriterionTexts: ["Given a plan, when it is archived, then it is hidden.", "Given an archived plan, when it is restored, then it is shown."] });
+      await createTest({ ...common, acceptanceCriterionId: "AC-004", description: "Archive a plan." });
+      await createTest({ ...common, acceptanceCriterionId: "AC-005", description: "Restore a plan." });
+      await createWorkPackage({ ...common, name: "Archive plans", brief: "Archive them." });
+      await createDeliverable({ ...common, workPackageId: "WP-003", kind: "criteria", name: "Archiving", description: "Plans are archived." });
+      await addDeliverableCriterion({ ...common, deliverableId: "DEL-005", acceptanceCriterionId: "AC-004" });
+      await addDeliverableCriterion({ ...common, deliverableId: "DEL-005", acceptanceCriterionId: "AC-005" });
+      await passed(testEventsDir, "run-1", ["TEST-001", "TEST-002"]);
+      await setDeliverableStatus({ ...onLinux, deliverableId: "DEL-005", status: "done" });
+      await deliverWorkPackage({ ...onLinux, workPackageId: "WP-003" });
+      await changeAcceptanceCriterion({ ...common, testEventsDir, acceptanceCriterionId: "AC-005", text: "Given an archived plan, when it is restored, then it is shown again." });
+
+      const page = openDelta(await repo.project());
+      expect(page.querySelector("[data-unplanned='1']")!.textContent).toBe("1 of 2 changed acceptance criteria are not planned in any unfinished deliverable, nor delivered as they are now.");
+      expect(page.querySelector('nav [data-entity-id="AC-004"] [data-unplanned]')).toBeNull();
+      expect(page.querySelector('nav [data-entity-id="AC-005"] [data-unplanned]')!.textContent).toBe("Not planned");
+
+      fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: /^AC-004 / }));
+      const details = screen.getByRole("region", { name: "Change details" });
+      expect(details.querySelector('[data-planning="delivered"]')!.textContent).toBe("Delivered in DEL-005 Archiving, of WP-003 Archive plans.");
     });
   });
   describe("laid out like the product model view", () => {

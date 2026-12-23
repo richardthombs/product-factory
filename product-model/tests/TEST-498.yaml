@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-464
+description: On a branch, add a criterion, plan it, pass its test and deliver its work package, then reword another delivered criterion; the delta page shows the first as delivered in its deliverable and work package and does not count it as not planned, and counts the reworded one as not planned.
+id: TEST-498
+last_event_id: EVT-20261223-0255
+revision: 1

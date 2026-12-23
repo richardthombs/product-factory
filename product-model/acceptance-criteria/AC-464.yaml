@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-464
+last_event_id: EVT-20261223-0255
+requirement_id: REQ-134
+revision: 2
+tests:
+  - TEST-498
+text: Given a changed acceptance criterion delivered, at its current text, in a delivered work package, when the delta page is opened, then it shows that deliverable and work package as having delivered it, and does not count it as not planned.

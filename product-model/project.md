@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 149
-- Acceptance Criteria: 463
-- Tests: 497
-- Projected from events: 1900
-- Last event: EVT-20261223-0253 @ 2026-12-23T15:16:40.900Z
+- Acceptance Criteria: 464
+- Tests: 498
+- Projected from events: 1903
+- Last event: EVT-20261223-0256 @ 2026-12-23T15:22:47.290Z
 
 # Capabilities
 
@@ -1289,6 +1289,7 @@ Requirements:
   - Acceptance criteria:
     - **AC-390**: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package. `TEST-496`.
     - **AC-391**: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned. `TEST-497`.
+    - **AC-464**: Given a changed acceptance criterion delivered, at its current text, in a delivered work package, when the delta page is opened, then it shows that deliverable and work package as having delivered it, and does not count it as not planned. `TEST-498`.
 
 - **REQ-135**: The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves.
   - Acceptance criteria:

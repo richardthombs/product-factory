@@ -147,8 +147,8 @@ export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOp
         {changedCriteria.length > 0 ? (
           <p className={`pf-delta__planning${unplanned.length > 0 ? " pf-delta__planning--unplanned" : ""}`} data-unplanned={unplanned.length}>
             {unplanned.length === 0
-              ? `All ${changedCriteria.length === 1 ? "the changed acceptance criterion is" : `${changedCriteria.length} changed acceptance criteria are`} planned in unfinished deliverables.`
-              : `${unplanned.length} of ${changedCriteria.length} changed acceptance ${changedCriteria.length === 1 ? "criterion is" : "criteria are"} not planned in any unfinished deliverable.`}
+              ? `All ${changedCriteria.length === 1 ? "the changed acceptance criterion is" : `${changedCriteria.length} changed acceptance criteria are`} planned or delivered.`
+              : `${unplanned.length} of ${changedCriteria.length} changed acceptance ${changedCriteria.length === 1 ? "criterion is" : "criteria are"} not planned in any unfinished deliverable, nor delivered as they are now.`}
           </p>
         ) : null}
         {delta.entities.length === 0 && workPackages.length === 0 ? (
@@ -208,20 +208,33 @@ type TreeContext = {
   planning: Planning;
 };
 
-/** The unfinished deliverable an acceptance criterion is planned in, with its work package, or null when there is none. */
-type Planning = (criterionId: string) => { deliverable: DeliverableView; workPackage: WorkPackageView } | null;
+/**
+ * Where an acceptance criterion's work is: planned in an unfinished deliverable, or else delivered, at its
+ * current text, in a delivered work package; null when neither, so it still needs planning.
+ */
+type Planning = (criterionId: string) => { kind: "planned" | "delivered"; deliverable: DeliverableView; workPackage: WorkPackageView } | null;
 
-/** Finds where criteria are planned: in a deliverable that is not deprecated, of a work package not yet delivered. */
+/**
+ * Finds where criteria are planned: in a deliverable that is not deprecated, of a work package not yet
+ * delivered. A criterion in no such deliverable counts as delivered when a delivered work package holds
+ * it and it has not changed since, as being out of date shows.
+ */
 function planningOf(projection: ProjectionViewModel): Planning {
-  const plannedIn = new Map<string, { deliverable: DeliverableView; workPackage: WorkPackageView }>();
+  const plannedIn = new Map<string, { kind: "planned"; deliverable: DeliverableView; workPackage: WorkPackageView }>();
+  const deliveredIn = new Map<string, { kind: "delivered"; deliverable: DeliverableView; workPackage: WorkPackageView }>();
   for (const workPackage of projection.workPackages ?? []) {
-    if (workPackage.status === "delivered") continue;
     for (const deliverable of workPackage.deliverables) {
       if (deliverable.deprecatedReason !== null) continue;
-      for (const criterion of deliverable.criteria) plannedIn.set(criterion.acceptanceCriterionId, { deliverable, workPackage });
+      for (const criterion of deliverable.criteria) {
+        if (workPackage.status !== "delivered") {
+          plannedIn.set(criterion.acceptanceCriterionId, { kind: "planned", deliverable, workPackage });
+        } else if (!criterion.outOfDate) {
+          deliveredIn.set(criterion.acceptanceCriterionId, { kind: "delivered", deliverable, workPackage });
+        }
+      }
     }
   }
-  return (criterionId) => plannedIn.get(criterionId) ?? null;
+  return (criterionId) => plannedIn.get(criterionId) ?? deliveredIn.get(criterionId) ?? null;
 }
 
 /** The acceptance criteria the branch changed in any way, in the tree's order. */
@@ -448,7 +461,8 @@ function DeltaWorkPackage({ workPackage, tree }: { workPackage: BranchDeltaWorkP
             <RowFlags id={workPackage.id} kind="work_package" changed={false} tree={tree} />
             {current ? (
               <span className="pf-node-status">
-                <StatusBadge status={current.status} />
+                {/* Delivered on this branch: the Delivered label already says what its status would. */}
+                {workPackage.changes.includes("delivered") ? null : <StatusBadge status={current.status} />}
                 {current.status === "delivered" ? <LockedMark /> : null}
                 <span className="pf-work-packages__progress">{deliverableProgress(current)}</span>
                 <TestStatusPills testStatus={current.testStatus} kind="feature" />
@@ -527,7 +541,8 @@ function changesOnly(
   };
   delta.entities.forEach(visit);
   for (const workPackage of delta.workPackages ?? []) {
-    changes.set(workPackage.id, workPackage.changes);
+    // In the details, a work package's status, Delivered, is shown just below its name, so the label would repeat it.
+    changes.set(workPackage.id, workPackage.changes.filter((change) => change !== "delivered"));
     for (const deliverable of workPackage.deliverables) changes.set(deliverable.id, deliverable.changes);
   }
   return {
@@ -549,8 +564,8 @@ function changesOnly(
           ))}
           <BeforeAndAfter entity={entity} />
           {planned === undefined ? null : planned ? (
-            <p className="pf-delta__planned" data-planned-in={planned.deliverable.id}>
-              Planned in{" "}
+            <p className="pf-delta__planned" data-planned-in={planned.deliverable.id} data-planning={planned.kind}>
+              {planned.kind === "delivered" ? "Delivered in" : "Planned in"}{" "}
               <button type="button" className="pf-link" onClick={() => onSelect(planned.deliverable.id)}>
                 {planned.deliverable.id}
               </button>{" "}
@@ -562,7 +577,7 @@ function changesOnly(
             </p>
           ) : (
             <p className="pf-delta__planned pf-delta__planned--none" data-planned-in="">
-              Not planned in any unfinished deliverable.
+              Not planned in any unfinished deliverable, nor delivered as it is now.
             </p>
           )}
         </>
