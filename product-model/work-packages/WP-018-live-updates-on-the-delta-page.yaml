@@ -63,13 +63,21 @@ deliverables:
           revision: 1
           text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
     description: The delta page follows new branch events, rebases, fetches and checkouts without a reload.
+    evidence:
+      commit: 805ee9f9018e3f4790ffece4626ecc6d73ef560e
+      runs:
+        - commit: 41fe97a1f0a9542c73ec25f034e14a9838891223
+          dirty: true
+          platform: windows
+          run_id: 20261223T181227558Z-a06a29
+          source: local
     id: DEL-023
     kind: criteria
-    last_event_id: EVT-20261223-0263
+    last_event_id: EVT-20261223-0264
     name: Live updates
     out_of_date: false
-    revision: 6
-    status: in_progress
+    revision: 7
+    status: done
 depends_on:
   - WP-015
   - WP-017
@@ -79,4 +87,4 @@ name: Live updates on the delta page
 out_of_date: false
 revision: 3
 size: medium
-status: in_progress
+status: done
