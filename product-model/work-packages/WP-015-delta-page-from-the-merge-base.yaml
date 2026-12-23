@@ -80,13 +80,21 @@ deliverables:
           revision: 1
           text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
     description: The Branch delta tab, listing what the branch changed since it left main.
+    evidence:
+      commit: eb32c0c5445edbfc09869c3b7c12138e416a75a1
+      runs:
+        - commit: 10af9a7e556db57368cc45d0897c8207383714c6
+          dirty: true
+          platform: windows
+          run_id: 20261223T121939846Z-5b6629
+          source: local
     id: DEL-019
     kind: criteria
-    last_event_id: EVT-20261223-0155
+    last_event_id: EVT-20261223-0159
     name: Delta from the merge-base
     out_of_date: false
-    revision: 7
-    status: in_progress
+    revision: 8
+    status: done
 depends_on: []
 id: WP-015
 last_event_id: EVT-20261223-0112
@@ -94,4 +102,4 @@ name: Delta page from the merge-base
 out_of_date: false
 revision: 1
 size: large
-status: in_progress
+status: done
