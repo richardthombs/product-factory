@@ -27,13 +27,21 @@ deliverables:
           revision: 1
           text: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command.
     description: Out-of-date criteria, deliverables and work packages, and how a criterion has changed since its target.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
     id: DEL-004
     kind: criteria
-    last_event_id: EVT-20261222-0155
+    last_event_id: EVT-20261223-0014
     name: Out-of-date marking
     out_of_date: false
-    revision: 3
-    status: not_started
+    revision: 4
+    status: done
 depends_on:
   - WP-003
 id: WP-004
@@ -42,4 +50,4 @@ name: Out of date
 out_of_date: false
 revision: 4
 size: small
-status: not_started
+status: done

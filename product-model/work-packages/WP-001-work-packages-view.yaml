@@ -51,13 +51,21 @@ deliverables:
           revision: 1
           text: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded.
     description: The work packages view, its list of work packages and what it shows when there are none.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
     id: DEL-001
     kind: criteria
-    last_event_id: EVT-20261222-0143
+    last_event_id: EVT-20261223-0011
     name: Work packages list
     out_of_date: false
-    revision: 4
-    status: not_started
+    revision: 5
+    status: done
 depends_on: []
 id: WP-001
 last_event_id: EVT-20261222-0187
@@ -65,4 +73,4 @@ name: Work packages view
 out_of_date: false
 revision: 3
 size: medium
-status: not_started
+status: done

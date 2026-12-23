@@ -57,13 +57,21 @@ deliverables:
           revision: 1
           text: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown.
     description: A selected work package's brief, links and deliverables.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
     id: DEL-002
     kind: criteria
-    last_event_id: EVT-20261222-0194
+    last_event_id: EVT-20261223-0012
     name: Work package details
     out_of_date: false
-    revision: 8
-    status: not_started
+    revision: 9
+    status: done
 depends_on:
   - WP-001
 id: WP-002
@@ -72,4 +80,4 @@ name: Work package details
 out_of_date: false
 revision: 4
 size: small
-status: not_started
+status: done

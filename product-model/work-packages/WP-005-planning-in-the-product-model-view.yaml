@@ -30,13 +30,21 @@ deliverables:
           revision: 1
           text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
     description: An acceptance criterion's deliverable and work package in the product model view.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
     id: DEL-005
     kind: criteria
-    last_event_id: EVT-20261222-0158
+    last_event_id: EVT-20261223-0015
     name: Planning on acceptance criteria
     out_of_date: false
-    revision: 3
-    status: not_started
+    revision: 4
+    status: done
   - description: Describe the work packages view in README.md's review UI section.
     done_when: README.md's review UI section describes the work packages view, and how to open it from an acceptance criterion.
     evidence:
@@ -69,4 +77,4 @@ name: Planning in the product model view
 out_of_date: false
 revision: 5
 size: small
-status: in_progress
+status: done
