@@ -2426,16 +2426,20 @@ capabilities:
             requirement_id: REQ-134
           - acceptance_criteria:
               - acceptance_criterion_id: AC-392
-                tests: []
+                tests:
+                  - TEST-499
                 text: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
               - acceptance_criterion_id: AC-393
-                tests: []
+                tests:
+                  - TEST-500
                 text: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
               - acceptance_criterion_id: AC-394
-                tests: []
+                tests:
+                  - TEST-501
                 text: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
               - acceptance_criterion_id: AC-395
-                tests: []
+                tests:
+                  - TEST-502
                 text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
             description: "The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves."
             requirement_id: REQ-135
@@ -2627,7 +2631,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1905
-  last_event_id: EVT-20261223-0258
-  last_occurred_at: 2026-12-23T17:51:36.581Z
-  test_count: 498
+  event_count: 1910
+  last_event_id: EVT-20261223-0263
+  last_occurred_at: 2026-12-23T17:53:18.445Z
+  test_count: 502

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import { productChanges, type ProductChanges } from "./branchDelta.js";
-import { eventsRootInRepository, gitPathOfEvent, gitRunner, listEventFiles, loadGitBranchEvents } from "./gitEvents.js";
+import { eventsRootInRepository, gitPathOfEvent, gitRunner, listEventFiles, loadEventsSinceMergeBase } from "./gitEvents.js";
 import { reconcileLoadedEvents, type LoadedReconciliation } from "../reconciliation/reconcileEvents.js";
 import { validateLoadedEvents } from "../validation/validateEvents.js";
 import type { ProductModelState } from "../projection/types.js";
@@ -122,7 +122,7 @@ export async function mergeBaseDelta(events: LoadedEvent[], eventsRoot: string, 
       remember(cache.eventFiles, filesKey, atMergeBase);
     }
     const baseEvents = events.filter((loaded) => atMergeBase.has(gitPathOfEvent(eventsRoot, eventsRootRelative, loaded.path)));
-    const reconciliation = await reconcileWithBase(events, eventsRoot, path.resolve(repoRoot), baseBranch, baseCommit, mergeBase, cache, options);
+    const reconciliation = await reconcileWithBase(events, baseEvents, eventsRoot, eventsRootRelative, path.resolve(repoRoot), baseBranch, baseCommit, mergeBase, cache, options);
     return { status: "ok", baseBranch, mergeBase, reconciliation, ...productChanges(baseEvents, events, options.state) };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -139,11 +139,15 @@ export async function mergeBaseDelta(events: LoadedEvent[], eventsRoot: string, 
 /**
  * Checks the branch's events against the base branch's latest commit, as
  * reconcile-events does. The base branch's events are read from Git only when
- * that commit or the merge-base has moved since the last check.
+ * that commit or the merge-base has moved since the last check, and not at all
+ * when the base branch has not moved on since the merge-base, as just after a
+ * rebase: then they are the events at the merge-base, already in hand.
  */
 async function reconcileWithBase(
   events: LoadedEvent[],
+  atMergeBase: LoadedEvent[],
   eventsRoot: string,
+  eventsRootRelative: string,
   repoRoot: string,
   baseBranch: string,
   baseCommit: string,
@@ -153,9 +157,9 @@ async function reconcileWithBase(
 ): Promise<MergeBaseReconciliation> {
   try {
     const key = `${baseCommit} ${mergeBase}`;
-    let baseEvents = cache.baseEvents.get(key);
+    let baseEvents = baseCommit === mergeBase ? atMergeBase : cache.baseEvents.get(key);
     if (!baseEvents) {
-      const loaded = await loadGitBranchEvents(baseCommit, eventsRoot, repoRoot, { onGitCommand: options.onGitCommand });
+      const loaded = await loadEventsSinceMergeBase({ atMergeBase, mergeBase, baseCommit, eventsRoot, eventsRootRelative, repoRoot, onGitCommand: options.onGitCommand });
       const validation = loaded.length === 0 ? { events: [] as LoadedEvent[], errors: [] } : await validateLoadedEvents(loaded, `${baseBranch}:${eventsRoot}`);
       if (validation.errors.length > 0) {
         return { status: "unavailable", message: `${baseBranch} has invalid product events: ${validation.errors[0].message}` };

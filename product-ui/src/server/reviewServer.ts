@@ -141,7 +141,13 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
   let receiver: NotificationReceiver | undefined;
   const streams = new Set<http.ServerResponse>();
   // One projection, kept in memory and shared by the UI and MCP; rebuilt only when something it was built from changes.
-  const store = createProjectionStore({ eventsRoot, testEventsDir, ...options.projectionHooks });
+  // With live updates on, a commit, rebase, fetch or checkout pushes a new projection, as its branch delta depends on them.
+  const store = createProjectionStore({
+    eventsRoot,
+    testEventsDir,
+    onGitChange: (options.liveUpdates ?? true) ? () => pushProjection() : undefined,
+    ...options.projectionHooks,
+  });
   const mcp = createMcpEndpoint({ store, host, eventsRoot, modelRoot: options.modelRoot ? path.resolve(options.modelRoot) : undefined });
 
   // Re-projects once per burst of notifications: a notification that arrives

@@ -216,6 +216,39 @@ export function eventsRootInRepository(repoRoot: string, eventsRoot: string): st
   return relative;
 }
 
+/**
+ * The events at a later commit of the base branch, worked out from the events at the merge-base,
+ * already loaded, and what the base branch changed since: one `git diff` and one `git cat-file --batch`
+ * for the event files it added or changed, however many there are. A file is placed where it would
+ * be in the working folder, as `loadGitBranchEvents` places it.
+ */
+export async function loadEventsSinceMergeBase(options: {
+  atMergeBase: LoadedEvent[];
+  mergeBase: string;
+  baseCommit: string;
+  eventsRoot: string;
+  eventsRootRelative: string;
+  repoRoot: string;
+  onGitCommand?: (args: string[]) => void;
+}): Promise<LoadedEvent[]> {
+  const { eventsRoot, eventsRootRelative, repoRoot, baseCommit } = options;
+  const changes = await diffEventFiles([options.mergeBase, baseCommit], eventsRootRelative, gitRunner(repoRoot, options.onGitCommand));
+  const changed = new Set(changes.map(({ filePath }) => filePath));
+  const kept = options.atMergeBase.filter((loaded) => !changed.has(gitPathOfEvent(eventsRoot, eventsRootRelative, loaded.path)));
+  const fromGit = changes.filter(({ status }) => status !== "D").map(({ filePath }) => filePath).sort();
+  const contents = await readGitObjects(fromGit.map((filePath) => `${baseCommit}:${filePath}`), repoRoot, options.onGitCommand);
+  const gained = fromGit.map((filePath, index) => {
+    const absolutePath = path.resolve(repoRoot, filePath);
+    try {
+      return { path: absolutePath, event: parseProductEvent(YAML.parse(contents[index])) };
+    } catch (error) {
+      const message = error instanceof ZodError ? error.issues.map((issue) => `${issue.path.join(".") || "root"}: ${issue.message}`).join("; ") : error instanceof Error ? error.message : String(error);
+      throw new Error(`Could not load a valid event from ${baseCommit}:${filePath}: ${message}`);
+    }
+  });
+  return [...kept, ...gained];
+}
+
 /** A path from the events folder as Git names it from the repository root. */
 export function gitPathOfEvent(eventsRoot: string, eventsRootRelative: string, eventPath: string): string {
   return path.posix.join(eventsRootRelative, normalizeGitPath(path.relative(path.resolve(eventsRoot), eventPath)));

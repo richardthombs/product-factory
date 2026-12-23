@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 149
 - Acceptance Criteria: 464
-- Tests: 498
-- Projected from events: 1905
-- Last event: EVT-20261223-0258 @ 2026-12-23T17:51:36.581Z
+- Tests: 502
+- Projected from events: 1910
+- Last event: EVT-20261223-0263 @ 2026-12-23T17:53:18.445Z
 
 # Capabilities
 
@@ -1293,10 +1293,10 @@ Requirements:
 
 - **REQ-135**: The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves.
   - Acceptance criteria:
-    - **AC-392**: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
-    - **AC-393**: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
-    - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
-    - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
+    - **AC-392**: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta. `TEST-499`.
+    - **AC-393**: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base. `TEST-500`.
+    - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged. `TEST-501`.
+    - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result. `TEST-502`.
 
 - **REQ-149**: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
   - Acceptance criteria:

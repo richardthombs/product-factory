@@ -6,6 +6,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { CONFIG_FILE_NAME } from "../../../product-tools/src/config/config.js";
 import { workspaceAt } from "../../../product-tools/src/config/workspace.js";
+import { BASE_BRANCH_CANDIDATES } from "../../../product-tools/src/delta/mergeBaseDelta.js";
 import { repositoryRootForEvents } from "../../../product-tools/src/notifications/channel.js";
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { buildEntityIndex, type EntityIndex } from "./mcp/entityIndex.js";
@@ -30,7 +31,19 @@ export type ProjectionStoreOptions = {
   onBuild?: () => void;
   /** Called with the path of every event or test result file read. */
   onFileRead?: (filePath: string) => void;
+  /**
+   * Called when a Git reference the branch delta depends on moves: HEAD, the branch it names, or a
+   * base branch such as main or origin/main, as a commit, rebase, fetch or checkout moves them. Only
+   * watched when given, and when watch is not false.
+   */
+  onGitChange?: () => void;
 };
+
+/** How long after a Git reference moves to look again, so the many moves of one rebase or checkout come as one. */
+const GIT_SETTLE_MS = 100;
+
+/** Where Git keeps each base branch candidate's reference when it is not packed: as a local branch, or as a remote one. */
+const BASE_REFS = BASE_BRANCH_CANDIDATES.flatMap((name) => [`refs/heads/${name}`, `refs/remotes/${name}`]);
 
 export type ProjectionStore = {
   /** The projection, brought up to date first if anything it was built from has changed. */
@@ -68,6 +81,10 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
   let closed = false;
   // Checks of files a watcher reported as changed; a query waits for them before deciding whether to rebuild.
   const pendingChecks = new Set<Promise<void>>();
+  const gitWatchers: FSWatcher[] = [];
+  let gitWatching = false;
+  let gitTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastGitSignature: string | undefined;
 
   /**
    * A watcher reports a file as changed even when it was only read, since
@@ -142,6 +159,58 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
         // Watching is not possible here; the signature still catches added, removed and replaced files.
       }
     }
+    await watchGit();
+  }
+
+  /**
+   * Watches Git's references, once, when told what to call: HEAD, packed-refs and everything under refs.
+   * Other files in Git's folder, such as the index, change all the time and are ignored. A report is
+   * passed on only when, once Git has settled, the references' signature differs from the last one seen.
+   */
+  async function watchGit(): Promise<void> {
+    if (gitWatching || !options.onGitChange || options.watch === false || closed) {
+      return;
+    }
+    gitWatching = true;
+    const folders = await findGitFolders();
+    if (!folders || closed) {
+      return;
+    }
+    lastGitSignature = await gitSignature();
+    const wanted = new Map<string, { recursive: boolean; names: Set<string> | null }>();
+    const watchNames = (folder: string, name: string) => {
+      const entry = wanted.get(folder) ?? { recursive: false, names: new Set<string>() };
+      entry.names?.add(name);
+      wanted.set(folder, entry);
+    };
+    watchNames(folders.gitDir, "HEAD");
+    watchNames(folders.commonDir, "packed-refs");
+    wanted.set(path.join(folders.commonDir, "refs"), { recursive: true, names: null });
+    for (const [folder, { recursive, names }] of wanted) {
+      try {
+        const watcher = watch(folder, { recursive }, (_eventType, filename) => {
+          const name = filename?.toString() ?? null;
+          if (name !== null && (names ? !names.has(name) : name.endsWith(".lock"))) {
+            return;
+          }
+          clearTimeout(gitTimer);
+          gitTimer = setTimeout(() => void gitMoved(), GIT_SETTLE_MS);
+        });
+        watcher.on("error", () => watcher.close());
+        gitWatchers.push(watcher);
+      } catch {
+        // Not watchable here; the page still catches up on its next request, as the signature includes these references.
+      }
+    }
+  }
+
+  async function gitMoved(): Promise<void> {
+    const now = await gitSignature();
+    if (closed || now === lastGitSignature) {
+      return;
+    }
+    lastGitSignature = now;
+    options.onGitChange?.();
   }
 
   function findGitFolders(): Promise<{ gitDir: string; commonDir: string } | null> {
@@ -162,6 +231,8 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
     }
     const head = (await readFile(path.join(folders.gitDir, "HEAD"), "utf8").catch(() => "")).trim();
     const parts = [head, await statSignature(path.join(folders.commonDir, "packed-refs"))];
+    // The base branch decides the merge-base and the reconciliation, so a fetch that moves it counts too.
+    parts.push(...(await Promise.all(BASE_REFS.map((ref) => statSignature(path.join(folders.commonDir, ref))))));
     if (head.startsWith("ref: ")) {
       parts.push(await statSignature(path.join(folders.commonDir, head.slice("ref: ".length))));
     }
@@ -230,6 +301,8 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
         watcher.close();
       }
       watchers.clear();
+      clearTimeout(gitTimer);
+      gitWatchers.splice(0).forEach((watcher) => watcher.close());
     },
   };
 }

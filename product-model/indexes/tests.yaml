@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 498
+test_count: 502
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1642,3 +1642,15 @@ tests:
   - acceptance_criterion_id: AC-464
     description: On a branch, add a criterion, plan it, pass its test and deliver its work package, then reword another delivered criterion; the delta page shows the first as delivered in its deliverable and work package and does not count it as not planned, and counts the reworded one as not planned.
     id: TEST-498
+  - acceptance_criterion_id: AC-392
+    description: With the review server open on a branch, a command adds a capability on the branch; within two seconds, and without a request, the server pushes a projection whose branch delta includes it.
+    id: TEST-499
+  - acceptance_criterion_id: AC-393
+    description: With the review server open on a branch that added a capability, main gains a commit and the branch is rebased onto it; within two seconds, and without a request, the server pushes a projection whose merge-base is main's new commit and whose delta still shows only the branch's capability.
+    id: TEST-500
+  - acceptance_criterion_id: AC-394
+    description: With the review server open on a branch, origin/main moves, as a fetch moves it, to a commit that changes an entity the branch also changed; within two seconds, and without a request, the server pushes a projection whose reconciliation names the new commit and reports the conflict, with the same delta as before.
+    id: TEST-501
+  - acceptance_criterion_id: AC-395
+    description: With the review server open on one branch that added a capability, another branch that added a different capability is checked out; within two seconds, and without a request, the server pushes a projection whose delta shows the second branch's capability and not the first's, with a reconciliation result.
+    id: TEST-502

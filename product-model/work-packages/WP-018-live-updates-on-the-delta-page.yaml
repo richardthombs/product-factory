@@ -65,11 +65,11 @@ deliverables:
     description: The delta page follows new branch events, rebases, fetches and checkouts without a reload.
     id: DEL-023
     kind: criteria
-    last_event_id: EVT-20261223-0137
+    last_event_id: EVT-20261223-0263
     name: Live updates
     out_of_date: false
-    revision: 5
-    status: not_started
+    revision: 6
+    status: in_progress
 depends_on:
   - WP-015
   - WP-017
@@ -79,4 +79,4 @@ name: Live updates on the delta page
 out_of_date: false
 revision: 3
 size: medium
-status: not_started
+status: in_progress

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-393
+description: With the review server open on a branch that added a capability, main gains a commit and the branch is rebased onto it; within two seconds, and without a request, the server pushes a projection whose merge-base is main's new commit and whose delta still shows only the branch's capability.
+id: TEST-500
+last_event_id: EVT-20261223-0260
+revision: 1
