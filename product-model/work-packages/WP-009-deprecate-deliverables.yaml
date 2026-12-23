@@ -47,13 +47,21 @@ deliverables:
           revision: 1
           text: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out.
     description: deprecate-deliverable and what a deprecated deliverable no longer allows or counts towards.
+    evidence:
+      commit: a8a2e959035af52432f5b5d332d3c5fcadc12ad5
+      runs:
+        - commit: cc393dfcc26268ef4df961df3a0118e97792da41
+          dirty: true
+          platform: windows
+          run_id: 20261223T093759504Z-8fb3b6
+          source: local
     id: DEL-011
     kind: criteria
-    last_event_id: EVT-20261223-0092
+    last_event_id: EVT-20261223-0093
     name: Deprecated deliverables
     out_of_date: false
-    revision: 6
-    status: in_progress
+    revision: 7
+    status: done
 depends_on:
   - WP-006
 id: WP-009
@@ -62,4 +70,4 @@ name: Deprecate deliverables
 out_of_date: false
 revision: 3
 size: small
-status: in_progress
+status: done
