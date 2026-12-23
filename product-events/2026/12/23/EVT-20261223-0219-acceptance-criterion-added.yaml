@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0219
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T14:07:35.182Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-137
+        expected_revision: 7
+payload:
+  acceptance_criterion_id: AC-462
+  requirement_id: REQ-137
+  text: Given the work package details have been scrolled down, when another work
+    package is selected, then the details are scrolled back to the top so the
+    start of the selected work package is visible.

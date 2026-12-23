@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { ProjectionViewModel, WorkPackageView } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
 import { indexProjection } from "./projectionIndex.js";
@@ -26,6 +26,11 @@ export function workPackagesInOrder(projection: ProjectionViewModel): WorkPackag
  */
 export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCriterion }: WorkPackagesViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
+  // Show the start of each newly selected work package, wherever the previous one was scrolled to.
+  const details = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (details.current) details.current.scrollTop = 0;
+  }, [selectedId]);
   const workPackages = workPackagesInOrder(projection);
   if (workPackages.length === 0) {
     return (
@@ -62,7 +67,7 @@ export function WorkPackagesView({ projection, selectedId, onSelect, onOpenCrite
           ))}
         </ul>
       </nav>
-      <section className="pf-review__details" aria-label="Work package details">
+      <section ref={details} className="pf-review__details" aria-label="Work package details">
         {selected ? (
           <WorkPackageDetails
             workPackage={selected}

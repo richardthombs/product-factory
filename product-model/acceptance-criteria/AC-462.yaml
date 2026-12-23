@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-462
+last_event_id: EVT-20261223-0220
+requirement_id: REQ-137
+revision: 2
+tests:
+  - TEST-488
+text: Given the work package details have been scrolled down, when another work package is selected, then the details are scrolled back to the top so the start of the selected work package is visible.

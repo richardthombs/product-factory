@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 149
-- Acceptance Criteria: 461
-- Tests: 487
-- Projected from events: 1865
-- Last event: EVT-20261223-0218 @ 2026-12-23T14:02:09.261Z
+- Acceptance Criteria: 462
+- Tests: 488
+- Projected from events: 1871
+- Last event: EVT-20261223-0224 @ 2026-12-23T14:08:00.554Z
 
 # Capabilities
 
@@ -1210,10 +1210,10 @@ Requirements:
     - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables. `TEST-413`.
     - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities. `TEST-414`.
 
-### FEAT-047 — Review work packages (implemented)
+### FEAT-047 — Review work packages (in_delivery)
 
 Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
-Status reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
+Status reason: Adding AC-462: the work package details scroll back to the top when another work package is selected.
 
 
 Requirements:
@@ -1232,6 +1232,7 @@ Requirements:
     - **AC-412**: Given a work package whose brief is Markdown with headings, lists, emphasis, code and links, when it is selected, then its brief is shown formatted as Markdown. `TEST-423`.
     - **AC-413**: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run. `TEST-424`.
     - **AC-414**: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown. `TEST-429`.
+    - **AC-462**: Given the work package details have been scrolled down, when another work package is selected, then the details are scrolled back to the top so the start of the selected work package is visible. `TEST-488`.
 
 - **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
   - Acceptance criteria:

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-462
+description: In the work packages view, scroll the details down, then select another work package in the list; the details are scrolled back to the top.
+id: TEST-488
+last_event_id: EVT-20261223-0220
+revision: 1
