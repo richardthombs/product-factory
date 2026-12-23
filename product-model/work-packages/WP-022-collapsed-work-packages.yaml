@@ -16,13 +16,21 @@ deliverables:
           revision: 2
           text: Given the delta page has just opened, when its tree shows work packages, then each work package is collapsed so its deliverables are hidden, and selecting a deliverable, for example from the details panel, expands its work package.
     description: Work packages start collapsed in the delta tree.
+    evidence:
+      commit: aa5c7a3ecd594732e5f8fab0e1f2c0e3c18e6f41
+      runs:
+        - commit: e3cf46d5a5cb810ca5397e0c0c960c99d799868e
+          dirty: true
+          platform: windows
+          run_id: 20261223T185316425Z-a7ad1f
+          source: local
     id: DEL-030
     kind: criteria
-    last_event_id: EVT-20261223-0277
+    last_event_id: EVT-20261223-0282
     name: Collapsed by default
     out_of_date: false
-    revision: 3
-    status: in_progress
+    revision: 4
+    status: done
 depends_on:
   - WP-021
 id: WP-022
@@ -31,4 +39,4 @@ name: Collapsed work packages
 out_of_date: false
 revision: 2
 size: small
-status: in_progress
+status: done
