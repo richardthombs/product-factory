@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 149
 - Acceptance Criteria: 464
 - Tests: 502
-- Projected from events: 1912
-- Last event: EVT-20261223-0265 @ 2026-12-23T18:20:52.607Z
+- Projected from events: 1916
+- Last event: EVT-20261223-0269 @ 2026-12-23T18:22:17.598Z
 
 # Capabilities
 
@@ -1076,10 +1076,10 @@ Requirements:
     - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true. `TEST-379`.
     - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out. `TEST-380`.
 
-## CAP-007 — Plan delivery of product changes (partially_delivered)
+## CAP-007 — Plan delivery of product changes (delivered)
 
 Enables users to turn the product changes proposed on a branch into a plan for delivering them, starting from a branch that reconciles cleanly with the base branch, without prescribing how the changes are implemented.
-Status reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
+Status reason: All its features are implemented: branch delta, reconciliation, derived work packages, and recording, reviewing and tracking delivery of work packages, with the Branch delta tab (FEAT-048).
 
 
 ### FEAT-012 — Report branch delta (implemented)
@@ -1251,10 +1251,10 @@ Requirements:
     - **AC-408**: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected. `TEST-432`.
     - **AC-409**: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable. `TEST-433`.
 
-### FEAT-048 — Review branch delta (in_delivery)
+### FEAT-048 — Review branch delta (implemented)
 
 Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
-Status reason: Planned in WP-015 to WP-019; building WP-015 first.
+Status reason: WP-015 to WP-021 are delivered: the Branch delta tab shows the change since the merge-base, before and after, reconciliation, planning and live updates.
 
 
 Requirements:

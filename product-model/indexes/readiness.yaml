@@ -21,8 +21,8 @@ capabilities:
     status: delivered
     status_reason: "All four features are implemented: /mcp on the review server, looking up, searching and changing the product model."
   - capability_id: CAP-007
-    status: partially_delivered
-    status_reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
+    status: delivered
+    status_reason: "All its features are implemented: branch delta, reconciliation, derived work packages, and recording, reviewing and tracking delivery of work packages, with the Branch delta tab (FEAT-048)."
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -216,8 +216,8 @@ features:
     status_reason: "AC-462 built: the work package details scroll back to the top when another work package is selected (DEL-028 done at 8596e1f)."
   - capability_id: CAP-007
     feature_id: FEAT-048
-    status: in_delivery
-    status_reason: Planned in WP-015 to WP-019; building WP-015 first.
+    status: implemented
+    status_reason: "WP-015 to WP-021 are delivered: the Branch delta tab shows the change since the merge-base, before and after, reconciliation, planning and live updates."
   - capability_id: CAP-007
     feature_id: FEAT-049
     status: implemented

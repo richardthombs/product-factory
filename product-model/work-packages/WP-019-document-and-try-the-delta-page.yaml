@@ -37,10 +37,12 @@ depends_on:
   - WP-018
   - WP-020
   - WP-021
+evidence:
+  commit: 99f42875cfb89796c8ac4600bb7b3ad0a87886bf
 id: WP-019
-last_event_id: EVT-20261223-0197
+last_event_id: EVT-20261223-0267
 name: Document and try the delta page
 out_of_date: false
-revision: 6
+revision: 7
 size: small
-status: done
+status: delivered

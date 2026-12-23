@@ -81,10 +81,18 @@ deliverables:
 depends_on:
   - WP-015
   - WP-017
+evidence:
+  commit: 99f42875cfb89796c8ac4600bb7b3ad0a87886bf
+  runs:
+    - commit: 41fe97a1f0a9542c73ec25f034e14a9838891223
+      dirty: true
+      platform: windows
+      run_id: 20261223T181227558Z-a06a29
+      source: local
 id: WP-018
-last_event_id: EVT-20261223-0144
+last_event_id: EVT-20261223-0266
 name: Live updates on the delta page
 out_of_date: false
-revision: 3
+revision: 4
 size: medium
-status: done
+status: delivered
