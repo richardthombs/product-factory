@@ -212,8 +212,8 @@ features:
     status_reason: --brief-file added for multi-line briefs (AC-410, AC-411). AC-363 still waits for the work package status feature.
   - capability_id: CAP-007
     feature_id: FEAT-047
-    status: in_delivery
-    status_reason: "Adding AC-462: the work package details scroll back to the top when another work package is selected."
+    status: implemented
+    status_reason: "AC-462 built: the work package details scroll back to the top when another work package is selected (DEL-028 done at 8596e1f)."
   - capability_id: CAP-007
     feature_id: FEAT-048
     status: in_delivery

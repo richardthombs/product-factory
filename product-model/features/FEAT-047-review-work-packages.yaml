@@ -4,7 +4,7 @@
 capability_id: CAP-007
 description: Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
 id: FEAT-047
-last_event_id: EVT-20261223-0221
+last_event_id: EVT-20261223-0226
 name: Review work packages
 requirement_ids:
   - REQ-136
@@ -12,6 +12,6 @@ requirement_ids:
   - REQ-138
   - REQ-139
   - REQ-140
-revision: 12
-status: in_delivery
-status_reason: "Adding AC-462: the work package details scroll back to the top when another work package is selected."
+revision: 13
+status: implemented
+status_reason: "AC-462 built: the work package details scroll back to the top when another work package is selected (DEL-028 done at 8596e1f)."

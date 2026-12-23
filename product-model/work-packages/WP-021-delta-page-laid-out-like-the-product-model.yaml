@@ -100,14 +100,21 @@ deliverables:
           revision: 2
           text: Given the work package details have been scrolled down, when another work package is selected, then the details are scrolled back to the top so the start of the selected work package is visible.
     description: Selecting an item scrolls the details panel back to its start, in the product model, work packages and delta views.
+    evidence:
+      commit: 8596e1fcabfd31e0bd8ca25d2c0df486916c2307
+      runs:
+        - commit: 3e90b5e4a993ce581987626b812431e4da16f88b
+          dirty: true
+          platform: windows
+          run_id: 20261223T140927461Z-25a9d7
+          source: local
     id: DEL-028
     kind: criteria
-    last_event_id: EVT-20261223-0224
+    last_event_id: EVT-20261223-0225
     name: Details from the top
     out_of_date: false
-    revision: 8
-    status: in_progress
-    status_reason: Adding AC-462, the same scrolling in the work packages view.
+    revision: 9
+    status: done
 depends_on:
   - WP-015
   - WP-020
@@ -117,4 +124,4 @@ name: Delta page laid out like the product model
 out_of_date: false
 revision: 3
 size: medium
-status: in_progress
+status: done

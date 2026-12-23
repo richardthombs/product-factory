@@ -2327,8 +2327,8 @@ capabilities:
                 text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
             description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
             requirement_id: REQ-140
-        status: in_delivery
-        status_reason: "Adding AC-462: the work package details scroll back to the top when another work package is selected."
+        status: implemented
+        status_reason: "AC-462 built: the work package details scroll back to the top when another work package is selected (DEL-028 done at 8596e1f)."
       - feature_id: FEAT-048
         feature_name: Review branch delta
         requirements:
@@ -2611,7 +2611,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1871
-  last_event_id: EVT-20261223-0224
-  last_occurred_at: 2026-12-23T14:08:00.554Z
+  event_count: 1873
+  last_event_id: EVT-20261223-0226
+  last_occurred_at: 2026-12-23T14:17:06.135Z
   test_count: 488
