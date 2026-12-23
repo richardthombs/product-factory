@@ -7,12 +7,19 @@ import type {
   BranchDeltaWorkPackageView,
   ProjectionViewModel,
 } from "../contract/projectionViewModel.js";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { StatusBadge } from "./Badges.js";
-import { ENTITY_KIND_LABELS } from "./projectionIndex.js";
-import { DELIVERABLE_KIND_LABELS } from "./WorkPackageDetails.js";
+import { EntityDetails } from "./EntityDetails.js";
+import { NodeStatus } from "./NodeStatus.js";
+import { indexProjection, type ProjectionIndex } from "./projectionIndex.js";
+import { TestStatusPills } from "./TestResults.js";
+import { DELIVERABLE_KIND_LABELS, deliverableProgress, LockedMark, WorkPackageDetails } from "./WorkPackageDetails.js";
 
 export type DeltaViewProps = {
   projection: ProjectionViewModel;
+  /** The selected entity, work package or deliverable, if any. */
+  selectedId?: string;
+  onSelect: (id: string) => void;
   /** Opens an entity in the product model view. */
   onOpenEntity?: (id: string) => void;
   /** Opens a work package in the work packages view. */
@@ -64,11 +71,21 @@ export function changedEntityCount(delta: BranchDeltaView | undefined): number {
 }
 
 /**
- * The branch delta view: what the current branch changed in the product since
- * it left its base branch, each changed entity under its parents. Like the other
- * views, it reads only the projection.
+ * The branch delta view: what the current branch changed since it left its
+ * base branch, as a collapsible tree of the changed entities under their
+ * parents and the changed work packages with their deliverables, beside the
+ * details of the one selected. Like the other views, it reads only the projection.
  */
-export function DeltaView({ projection, onOpenEntity, onOpenWorkPackage }: DeltaViewProps) {
+export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOpenWorkPackage }: DeltaViewProps) {
+  const index = useMemo(() => indexProjection(projection), [projection]);
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
+  const toggle = (id: string) =>
+    setCollapsed((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
   const delta = projection.branchDelta;
   if (!delta) {
     return <p className="pf-message pf-delta__message">The branch delta was not worked out for this page.</p>;
@@ -76,9 +93,9 @@ export function DeltaView({ projection, onOpenEntity, onOpenWorkPackage }: Delta
   if (delta.status === "no_base") {
     return (
       <p className="pf-message pf-message--error pf-delta__message" data-delta-status="no_base">
-        There is no branch to compare with: neither {delta.lookedFor.map((branch, index) => (
+        There is no branch to compare with: neither {delta.lookedFor.map((branch, position) => (
           <span key={branch}>
-            {index > 0 ? " nor " : null}
+            {position > 0 ? " nor " : null}
             <code>{branch}</code>
           </span>
         ))}{" "}
@@ -94,75 +111,130 @@ export function DeltaView({ projection, onOpenEntity, onOpenWorkPackage }: Delta
     );
   }
 
-  const base = (
-    <>
-      <code className="pf-delta__base">{delta.baseBranch}</code> at <code className="pf-delta__merge-base" title={delta.mergeBase}>{shortCommit(delta.mergeBase)}</code>
-    </>
-  );
   const workPackages = delta.workPackages ?? [];
+  const tree: TreeContext = { projection, index, selectedId, onSelect, collapsed, toggle };
   return (
-    <section className="pf-delta" aria-label="Branch delta">
-      <p className="pf-delta__summary">
-        Changes since this branch left {base}, the merge-base.
-      </p>
-      {delta.entities.length === 0 && workPackages.length === 0 ? (
-        <p className="pf-message pf-delta__empty" data-delta-status="empty">
-          There are no changes since this branch left {delta.baseBranch}.
+    <div className="pf-review__body pf-delta">
+      <nav className="pf-review__tree" aria-label="Branch delta">
+        <p className="pf-delta__summary">
+          Changes since this branch left <code className="pf-delta__base">{delta.baseBranch}</code> at{" "}
+          <code className="pf-delta__merge-base" title={delta.mergeBase}>
+            {shortCommit(delta.mergeBase)}
+          </code>
+          , the merge-base.
         </p>
-      ) : (
-        <>
-          <h3 className="pf-delta__heading">Product</h3>
-          {delta.entities.length === 0 ? (
-            <p className="pf-message pf-delta__empty" data-delta-status="product_unchanged">
-              The product itself has not changed since this branch left {delta.baseBranch}.
-            </p>
-          ) : (
-            <ul className="pf-delta__entities">
-              {delta.entities.map((entity) => (
-                <DeltaEntity key={entity.id} entity={entity} onOpenEntity={onOpenEntity} />
-              ))}
-            </ul>
-          )}
-          {workPackages.length > 0 ? (
-            <section className="pf-delta__work-packages" aria-label="Work package changes">
-              <h3 className="pf-delta__heading">Work packages</h3>
-              <ul className="pf-delta__entities">
-                {workPackages.map((workPackage) => (
-                  <DeltaWorkPackage key={workPackage.id} workPackage={workPackage} onOpenWorkPackage={onOpenWorkPackage} />
+        {delta.entities.length === 0 && workPackages.length === 0 ? (
+          <p className="pf-message pf-delta__empty" data-delta-status="empty">
+            There are no changes since this branch left {delta.baseBranch}.
+          </p>
+        ) : (
+          <>
+            <h3 className="pf-delta__heading">Product</h3>
+            {delta.entities.length === 0 ? (
+              <p className="pf-message pf-delta__empty" data-delta-status="product_unchanged">
+                The product itself has not changed since this branch left {delta.baseBranch}.
+              </p>
+            ) : (
+              <ul className="pf-tree__root pf-delta__entities">
+                {delta.entities.map((entity) => (
+                  <DeltaEntity key={entity.id} entity={entity} tree={tree} />
                 ))}
               </ul>
-            </section>
-          ) : null}
-        </>
-      )}
-    </section>
+            )}
+            {workPackages.length > 0 ? (
+              <section className="pf-delta__work-packages" aria-label="Work package changes">
+                <h3 className="pf-delta__heading">Work packages</h3>
+                <ul className="pf-tree__root pf-delta__entities">
+                  {workPackages.map((workPackage) => (
+                    <DeltaWorkPackage key={workPackage.id} workPackage={workPackage} tree={tree} />
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </>
+        )}
+      </nav>
+      <section className="pf-review__details pf-delta__details" aria-label="Change details">
+        <SelectedDetails
+          projection={projection}
+          index={index}
+          selectedId={selectedId}
+          onSelect={onSelect}
+          onOpenEntity={onOpenEntity}
+          onOpenWorkPackage={onOpenWorkPackage}
+        />
+      </section>
+    </div>
   );
 }
 
-function DeltaEntity({ entity, onOpenEntity }: { entity: BranchDeltaEntityView; onOpenEntity?: (id: string) => void }) {
+type TreeContext = {
+  projection: ProjectionViewModel;
+  index: ProjectionIndex;
+  selectedId: string | undefined;
+  onSelect: (id: string) => void;
+  collapsed: ReadonlySet<string>;
+  toggle: (id: string) => void;
+};
+
+/** One row of the tree, as the product model tree draws it: the toggle, then the id and title, then labels and status. */
+function TreeRow({ id, title, hasChildren, tree, after }: { id: string; title: string; hasChildren: boolean; tree: TreeContext; after: ReactNode }) {
+  const expanded = !tree.collapsed.has(id);
+  return (
+    <div className="pf-tree__row pf-delta__row">
+      {hasChildren ? (
+        <button
+          type="button"
+          className="pf-tree__toggle"
+          aria-expanded={expanded}
+          aria-label={`${expanded ? "Collapse" : "Expand"} ${id}`}
+          onClick={() => tree.toggle(id)}
+        >
+          {expanded ? "▾" : "▸"}
+        </button>
+      ) : (
+        <span className="pf-tree__toggle pf-tree__toggle--leaf" aria-hidden="true" />
+      )}
+      <button
+        type="button"
+        className="pf-tree__label"
+        aria-current={id === tree.selectedId ? "true" : undefined}
+        onClick={() => tree.onSelect(id)}
+      >
+        <span className="pf-tree__id">{id}</span>
+        <span className="pf-tree__summary pf-delta__title">{title}</span>
+      </button>
+      {after}
+    </div>
+  );
+}
+
+function DeltaEntity({ entity, tree }: { entity: BranchDeltaEntityView; tree: TreeContext }) {
   const context = entity.changes.length === 0;
+  const current = tree.index.entries.get(entity.id)?.entity;
+  const expanded = !tree.collapsed.has(entity.id);
   return (
     <li
-      className={`pf-delta__entity pf-delta__entity--${entity.kind}${context ? " pf-delta__entity--context" : ""}`}
+      className={`pf-tree__item pf-tree__item--${entity.kind} pf-delta__entity pf-delta__entity--${entity.kind}${context ? " pf-delta__entity--context" : ""}`}
       data-entity-id={entity.id}
       data-changes={entity.changes.join(" ")}
     >
-      <div className="pf-delta__row">
-        <span className="pf-visually-hidden">{ENTITY_KIND_LABELS[entity.kind]} </span>
-        {onOpenEntity ? (
-          <button type="button" className="pf-link pf-delta__id" onClick={() => onOpenEntity(entity.id)}>
-            {entity.id}
-          </button>
-        ) : (
-          <span className="pf-delta__id">{entity.id}</span>
-        )}
-        <ChangeBadges changes={entity.changes} status={entity.status} />
-        <span className="pf-delta__title">{entity.title}</span>
-      </div>
-      {entity.children.length > 0 ? (
-        <ul className="pf-delta__children">
+      <TreeRow
+        id={entity.id}
+        title={entity.title}
+        hasChildren={entity.children.length > 0}
+        tree={tree}
+        after={
+          <>
+            <ChangeBadges changes={entity.changes} />
+            {current ? <NodeStatus entity={current} projection={tree.projection} /> : null}
+          </>
+        }
+      />
+      {entity.children.length > 0 && expanded ? (
+        <ul className="pf-tree__children pf-delta__children">
           {entity.children.map((child) => (
-            <DeltaEntity key={child.id} entity={child} onOpenEntity={onOpenEntity} />
+            <DeltaEntity key={child.id} entity={child} tree={tree} />
           ))}
         </ul>
       ) : null}
@@ -170,8 +242,8 @@ function DeltaEntity({ entity, onOpenEntity }: { entity: BranchDeltaEntityView; 
   );
 }
 
-/** The labels for how something changed, then its new status, if it has one. */
-function ChangeBadges({ changes, status }: { changes: BranchDeltaChangeView[]; status: string | null }) {
+/** The labels for how something changed. */
+function ChangeBadges({ changes }: { changes: BranchDeltaChangeView[] }) {
   return (
     <span className="pf-delta__changes">
       {changes.map((change) => (
@@ -179,42 +251,46 @@ function ChangeBadges({ changes, status }: { changes: BranchDeltaChangeView[]; s
           {DELTA_CHANGE_LABELS[change]}
         </span>
       ))}
-      {status ? <StatusBadge status={status} /> : null}
     </span>
   );
 }
 
-function WorkPackageLink({ id, onOpenWorkPackage }: { id: string; onOpenWorkPackage?: (id: string) => void }) {
-  return onOpenWorkPackage ? (
-    <button type="button" className="pf-link pf-delta__id" onClick={() => onOpenWorkPackage(id)}>
-      {id}
-    </button>
-  ) : (
-    <span className="pf-delta__id">{id}</span>
-  );
-}
-
-function DeltaWorkPackage({ workPackage, onOpenWorkPackage }: { workPackage: BranchDeltaWorkPackageView; onOpenWorkPackage?: (id: string) => void }) {
+function DeltaWorkPackage({ workPackage, tree }: { workPackage: BranchDeltaWorkPackageView; tree: TreeContext }) {
   const context = workPackage.changes.length === 0;
+  const current = tree.projection.workPackages?.find((candidate) => candidate.id === workPackage.id);
+  const expanded = !tree.collapsed.has(workPackage.id);
   return (
     <li
-      className={`pf-delta__entity pf-delta__entity--work_package${context ? " pf-delta__entity--context" : ""}`}
+      className={`pf-tree__item pf-tree__item--work_package pf-delta__entity pf-delta__entity--work_package${context ? " pf-delta__entity--context" : ""}`}
       data-work-package-id={workPackage.id}
       data-changes={workPackage.changes.join(" ")}
     >
-      <div className="pf-delta__row">
-        <span className="pf-visually-hidden">Work package </span>
-        <WorkPackageLink id={workPackage.id} onOpenWorkPackage={onOpenWorkPackage} />
-        <ChangeBadges changes={workPackage.changes} status={null} />
-        <span className="pf-delta__title">{workPackage.name}</span>
-      </div>
+      <TreeRow
+        id={workPackage.id}
+        title={workPackage.name}
+        hasChildren={workPackage.deliverables.length > 0}
+        tree={tree}
+        after={
+          <>
+            <ChangeBadges changes={workPackage.changes} />
+            {current ? (
+              <span className="pf-node-status">
+                <StatusBadge status={current.status} />
+                {current.status === "delivered" ? <LockedMark /> : null}
+                <span className="pf-work-packages__progress">{deliverableProgress(current)}</span>
+                <TestStatusPills testStatus={current.testStatus} kind="feature" />
+              </span>
+            ) : null}
+          </>
+        }
+      />
       {workPackage.changedParts.length > 0 ? (
         <p className="pf-delta__detail">Changed its {listInWords(workPackage.changedParts.map((part) => PART_WORDS[part] ?? part))}.</p>
       ) : null}
-      {workPackage.deliverables.length > 0 ? (
-        <ul className="pf-delta__children">
+      {workPackage.deliverables.length > 0 && expanded ? (
+        <ul className="pf-tree__children pf-delta__children">
           {workPackage.deliverables.map((deliverable) => (
-            <DeltaDeliverable key={deliverable.id} deliverable={deliverable} onOpenWorkPackage={onOpenWorkPackage} workPackageId={workPackage.id} />
+            <DeltaDeliverable key={deliverable.id} deliverable={deliverable} tree={tree} />
           ))}
         </ul>
       ) : null}
@@ -222,15 +298,8 @@ function DeltaWorkPackage({ workPackage, onOpenWorkPackage }: { workPackage: Bra
   );
 }
 
-function DeltaDeliverable({
-  deliverable,
-  workPackageId,
-  onOpenWorkPackage,
-}: {
-  deliverable: BranchDeltaDeliverableView;
-  workPackageId: string;
-  onOpenWorkPackage?: (id: string) => void;
-}) {
+function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliverableView; tree: TreeContext }) {
+  const current = tree.projection.workPackages?.flatMap((workPackage) => workPackage.deliverables).find((candidate) => candidate.id === deliverable.id);
   const details = [
     ...(deliverable.changedParts.length > 0 ? [`Changed its ${listInWords(deliverable.changedParts.map((part) => PART_WORDS[part] ?? part))}.`] : []),
     ...(deliverable.criteriaAdded.length > 0 ? [`Criteria added: ${deliverable.criteriaAdded.join(", ")}.`] : []),
@@ -239,20 +308,22 @@ function DeltaDeliverable({
     ...(deliverable.movedFrom ? [`Moved here from ${deliverable.movedFrom}.`] : []),
   ];
   return (
-    <li className="pf-delta__entity pf-delta__entity--deliverable" data-deliverable-id={deliverable.id} data-changes={deliverable.changes.join(" ")}>
-      <div className="pf-delta__row">
-        <span className="pf-visually-hidden">Deliverable </span>
-        {onOpenWorkPackage ? (
-          <button type="button" className="pf-link pf-delta__id" onClick={() => onOpenWorkPackage(workPackageId)}>
-            {deliverable.id}
-          </button>
-        ) : (
-          <span className="pf-delta__id">{deliverable.id}</span>
-        )}
-        <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>
-        <ChangeBadges changes={deliverable.changes} status={deliverable.status} />
-        <span className="pf-delta__title">{deliverable.name}</span>
-      </div>
+    <li className="pf-tree__item pf-tree__item--deliverable pf-delta__entity pf-delta__entity--deliverable" data-deliverable-id={deliverable.id} data-changes={deliverable.changes.join(" ")}>
+      <TreeRow
+        id={deliverable.id}
+        title={deliverable.name}
+        hasChildren={false}
+        tree={tree}
+        after={
+          <>
+            <ChangeBadges changes={deliverable.changes} />
+            <span className="pf-node-status">
+              <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>
+              {current ? <StatusBadge status={current.deprecatedReason !== null ? "deprecated" : current.status} /> : null}
+            </span>
+          </>
+        }
+      />
       {details.map((detail) => (
         <p key={detail} className="pf-delta__detail">
           {detail}
@@ -260,4 +331,82 @@ function DeltaDeliverable({
       ))}
     </li>
   );
+}
+
+/**
+ * The details of the selected item, drawn as the other views draw them: an
+ * entity as in the product model view, a work package as in the work packages
+ * view, and a deliverable as its work package, brought into view at it.
+ */
+function SelectedDetails({
+  projection,
+  index,
+  selectedId,
+  onSelect,
+  onOpenEntity,
+  onOpenWorkPackage,
+}: {
+  projection: ProjectionViewModel;
+  index: ProjectionIndex;
+  selectedId: string | undefined;
+  onSelect: (id: string) => void;
+  onOpenEntity?: (id: string) => void;
+  onOpenWorkPackage?: (id: string) => void;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  const workPackages = projection.workPackages ?? [];
+  const entry = selectedId ? index.entries.get(selectedId) : undefined;
+  const workPackage = selectedId
+    ? workPackages.find((candidate) => candidate.id === selectedId || candidate.deliverables.some((deliverable) => deliverable.id === selectedId))
+    : undefined;
+  const deliverableId = workPackage && workPackage.id !== selectedId ? selectedId : undefined;
+
+  useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    for (const marked of element.querySelectorAll("[data-delta-selected]")) marked.removeAttribute("data-delta-selected");
+    if (!deliverableId) return;
+    const target = element.querySelector<HTMLElement>(`[data-deliverable-id="${deliverableId}"]`);
+    target?.setAttribute("data-delta-selected", "true");
+    target?.scrollIntoView?.({ block: "nearest" });
+  }, [deliverableId, workPackage]);
+
+  if (entry) {
+    return (
+      <div ref={panel}>
+        {onOpenEntity ? (
+          <p className="pf-delta__open">
+            <button type="button" className="pf-link" onClick={() => onOpenEntity(entry.entity.id)}>
+              Open {entry.entity.id} in the product model view
+            </button>
+          </p>
+        ) : null}
+        <EntityDetails projection={projection} entry={entry} onSelect={onSelect} onOpenWorkPackage={onSelect} />
+      </div>
+    );
+  }
+  if (workPackage) {
+    return (
+      <div ref={panel}>
+        {onOpenWorkPackage ? (
+          <p className="pf-delta__open">
+            <button type="button" className="pf-link" onClick={() => onOpenWorkPackage(workPackage.id)}>
+              Open {workPackage.id} in the work packages view
+            </button>
+          </p>
+        ) : null}
+        <WorkPackageDetails
+          workPackage={workPackage}
+          workPackages={workPackages}
+          onSelect={onSelect}
+          onOpenCriterion={onSelect}
+          currentCriterion={(id) => {
+            const entity = index.entries.get(id)?.entity;
+            return entity?.kind === "acceptance_criterion" ? { text: entity.text, deprecatedReason: entity.deprecatedReason, testStatus: entity.testStatus } : undefined;
+          }}
+        />
+      </div>
+    );
+  }
+  return <p className="pf-message">Choose a change to see its details.</p>;
 }

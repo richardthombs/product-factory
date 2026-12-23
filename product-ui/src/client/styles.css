@@ -1183,58 +1183,14 @@ code {
   margin: 0.35rem 0 0;
 }
 /* The branch delta view: what the branch changed, under its parents. */
-.pf-delta {
-  padding: 1rem 1.5rem 2rem;
-}
-
-.pf-delta__summary {
-  margin: 0 0 0.75rem;
-  color: var(--pf-muted);
-}
-
 .pf-delta__message {
   margin: 1rem 1.5rem;
-}
-
-.pf-delta__entities,
-.pf-delta__children {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.pf-delta__children {
-  padding-left: 1.4rem;
-  border-left: 1px solid var(--pf-border);
-  margin-left: 0.4rem;
-}
-
-.pf-delta__row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
-}
-
-.pf-delta__id {
-  flex: none;
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 0.85em;
 }
 
 .pf-delta__changes {
   display: inline-flex;
   flex: none;
   gap: 0.25rem;
-}
-
-.pf-delta__entity--capability > .pf-delta__row,
-.pf-delta__entity--feature > .pf-delta__row {
-  font-weight: 600;
-}
-
-.pf-delta__entity--context > .pf-delta__row .pf-delta__title {
-  color: var(--pf-muted);
 }
 
 .pf-badge--delta-added {
@@ -1276,12 +1232,54 @@ code {
   font-size: 0.9rem;
 }
 
-.pf-delta__entity--work_package > .pf-delta__row {
-  font-weight: 600;
-}
-
 .pf-badge--delta-delivered {
   background: #dafbe1;
   border-color: #aceebb;
   color: #116329;
+}
+/* The delta tree: the product model tree's rows, with notes on what changed beneath some. */
+.pf-delta__row > .pf-delta__changes:empty {
+  display: none;
+}
+
+.pf-delta .pf-delta__summary {
+  margin: 0 0 0.5rem;
+  color: var(--pf-muted);
+  font-size: 0.9rem;
+}
+
+.pf-delta .pf-delta__detail {
+  margin: 0 0 0.2rem 1.85rem;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.pf-delta .pf-delta__heading:first-of-type {
+  margin-top: 0.5rem;
+}
+
+.pf-delta__entity--context > .pf-tree__row .pf-tree__summary {
+  color: var(--pf-muted);
+}
+
+.pf-delta__open {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.pf-delta__details [data-delta-selected] {
+  outline: 2px solid var(--pf-accent, #0969da);
+  outline-offset: 2px;
+}
+.pf-delta__row .pf-node-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pf-delta__row .pf-work-packages__progress {
+  white-space: nowrap;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
 }

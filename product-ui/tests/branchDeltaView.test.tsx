@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { changeAcceptanceCriterion } from "../../product-tools/src/commands/changeAcceptanceCriterion.js";
 import { createCapability } from "../../product-tools/src/commands/createCapability.js";
@@ -111,7 +111,7 @@ describe("the branch delta view", () => {
       "        TEST-001 Moved",
       "    REQ-002 Added",
       "      AC-003 Added",
-      "CAP-002 Status changed, Scoped",
+      "CAP-002 Status changed",
       "  FEAT-002 Deprecated",
     ]);
     const entity = (id: string) => page.querySelector<HTMLElement>(`[data-entity-id="${id}"]`)!;
@@ -120,9 +120,8 @@ describe("the branch delta view", () => {
     expect(entity("AC-003").querySelector(".pf-delta__title")!.textContent).toBe("Given a plan, when it is shared, then others see it.");
     expect(entity("TEST-001").querySelector(".pf-delta__title")!.textContent).toBe("Save a plan.");
 
-    // An entity opens in the product model view.
-    fireEvent.click(screen.getByRole("button", { name: "AC-003" }));
-    expect(screen.getByRole("region", { name: "Entity details" }).textContent).toContain("Given a plan, when it is shared, then others see it.");
+    // A status change shows the new status, as the product model tree does.
+    expect(entity("CAP-002").querySelector(":scope > .pf-tree__row .pf-node-status")!.textContent).toContain("Scoped");
   });
 
   it("says there are no changes when the branch has no product events since the merge-base [TEST-472]", async () => {
@@ -233,9 +232,7 @@ describe("work packages in the branch delta view", () => {
     expect(page.querySelector('[data-work-package-id="WP-003"] .pf-delta__title')!.textContent).toBe("Show plans");
     expect(page.querySelector('[data-deliverable-id="DEL-006"] .pf-badge--deliverable-kind')!.textContent).toBe("Task");
 
-    // A work package opens in the work packages view.
-    fireEvent.click(screen.getByRole("button", { name: "WP-003" }));
-    expect(screen.getByRole("region", { name: "Work package details" }).textContent).toContain("Show plans");
+
   });
 
   it("shows a work package whose brief, size and dependencies changed, saying which [TEST-477]", async () => {
@@ -271,9 +268,10 @@ describe("work packages in the branch delta view", () => {
     await deprecateDeliverable({ ...repo.common, deliverableId: "DEL-004", reason: "Not needed." });
 
     const page = openDelta(await repo.project());
+    expect(page.querySelector('[data-deliverable-id="DEL-002"] .pf-node-status')!.textContent).toBe("TaskIn progress");
     expect(workPackageOutline(page)).toEqual([
       "WP-001",
-      "  DEL-002 Status changed, In progress",
+      "  DEL-002 Status changed",
       "WP-002",
       "  DEL-003 Moved",
       "    Moved here from WP-001.",
@@ -287,7 +285,8 @@ describe("work packages in the branch delta view", () => {
     await deliverWorkPackage({ ...repo.common, workPackageId: "WP-002", commit: null, testEventsDir: repo.testEventsDir });
 
     const page = openDelta(await repo.project());
-    expect(workPackageOutline(page)).toEqual(["WP-002 Delivered", "  DEL-004 Status changed, Done"]);
+    expect(workPackageOutline(page)).toEqual(["WP-002 Delivered", "  DEL-004 Status changed"]);
+    expect(page.querySelector('[data-deliverable-id="DEL-004"] .pf-node-status')!.textContent).toBe("TaskDone");
   });
 
   it("says the product itself has not changed when only work packages did, and still shows them [TEST-481]", async () => {
@@ -299,5 +298,57 @@ describe("work packages in the branch delta view", () => {
     expect(page.querySelector("[data-delta-status='product_unchanged']")!.textContent).toBe("The product itself has not changed since this branch left main.");
     expect(page.querySelector("[data-delta-status='empty']")).toBeNull();
     expect(workPackageOutline(page)).toEqual(["WP-002", "  DEL-004 Deprecated"]);
+  });
+
+  describe("laid out like the product model view", () => {
+    /** On the planned repository's branch: AC-002 reworded, WP-001's brief changed and DEL-001 renamed. */
+    async function changed() {
+      const repo = await planned();
+      await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-002", text: "Given a saved plan, when it is opened, then it is shown." });
+      await changeWorkPackage({ ...repo.common, workPackageId: "WP-001", brief: "Keep them safe." });
+      await changeDeliverable({ ...repo.common, deliverableId: "DEL-001", name: "Keeping safely" });
+      return repo;
+    }
+    const details = () => screen.getByRole("region", { name: "Change details" });
+    const choose = (id: string) => fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: new RegExp(`^${id} `) }));
+
+    it("shows the selected entity, work package or deliverable beside the tree, as the other views do [TEST-482]", async () => {
+      const repo = await changed();
+      const page = openDelta(await repo.project());
+      expect(details().textContent).toBe("Choose a change to see its details.");
+
+      choose("AC-002");
+      expect(page.querySelector('[data-entity-id="AC-002"] .pf-tree__label')!.getAttribute("aria-current")).toBe("true");
+      expect(details().querySelector(".pf-details__id")!.textContent).toBe("AC-002");
+      expect(details().textContent).toContain("Given a saved plan, when it is opened, then it is shown.");
+
+      choose("WP-001");
+      expect(details().querySelector(".pf-details__id")!.textContent).toBe("WP-001");
+      expect(details().textContent).toContain("Keep them safe.");
+      expect(details().querySelector("[data-delta-selected]")).toBeNull();
+
+      choose("DEL-001");
+      expect(details().querySelector(".pf-details__id")!.textContent).toBe("WP-001");
+      expect(details().querySelector("[data-delta-selected]")!.getAttribute("data-deliverable-id")).toBe("DEL-001");
+
+      // A link still opens it in its own view.
+      fireEvent.click(within(details()).getByRole("button", { name: "Open WP-001 in the work packages view" }));
+      expect(screen.getByRole("region", { name: "Work package details" }).querySelector(".pf-details__id")!.textContent).toBe("WP-001");
+    });
+
+    it("collapses and expands entities and work packages that have children [TEST-483]", async () => {
+      const repo = await changed();
+      const page = openDelta(await repo.project());
+      const shown = (id: string) => page.querySelector(`[data-entity-id="${id}"], [data-deliverable-id="${id}"]`) !== null;
+      expect([shown("REQ-001"), shown("AC-002"), shown("DEL-001")]).toEqual([true, true, true]);
+
+      fireEvent.click(screen.getByRole("button", { name: "Collapse FEAT-001" }));
+      fireEvent.click(screen.getByRole("button", { name: "Collapse WP-001" }));
+      expect([shown("REQ-001"), shown("AC-002"), shown("DEL-001")]).toEqual([false, false, false]);
+
+      fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
+      fireEvent.click(screen.getByRole("button", { name: "Expand WP-001" }));
+      expect([shown("REQ-001"), shown("AC-002"), shown("DEL-001")]).toEqual([true, true, true]);
+    });
   });
 });

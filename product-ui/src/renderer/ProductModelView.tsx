@@ -34,6 +34,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
   const [view, setView] = useState<ReviewView>("product_model");
   const [selectedWorkPackageId, setSelectedWorkPackageId] = useState<string | undefined>();
+  const [selectedDeltaId, setSelectedDeltaId] = useState<string | undefined>();
 
   const requestedId = selectedId ?? internalSelectedId;
   const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
@@ -79,6 +80,8 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
       {view === "branch_delta" ? (
         <DeltaView
           projection={projection}
+          selectedId={selectedDeltaId}
+          onSelect={setSelectedDeltaId}
           onOpenEntity={(id) => {
             setView("product_model");
             select(id);
