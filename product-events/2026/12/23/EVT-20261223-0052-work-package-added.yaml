@@ -1,0 +1,37 @@
+format_version: 1
+id: EVT-20261223-0052
+type: WorkPackageAdded
+occurred_at: 2026-12-23T08:22:10.111Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-014
+  name: Invalidate results when tests or criteria change
+  brief: >-
+    When a criterion or a test scenario is reworded, its test results stop
+    counting until the tests run again. This replaces staleness in the done
+    check.
+
+
+    - **Recording.** `change-acceptance-criterion` and `change-test` (and so
+    their MCP tools) write one invalidation record to the test-events folder,
+    beside the run files, naming the scenarios that are not deprecated and the
+    product event that caused it. It is a new kind of test result event, added
+    to the test result format and its JSON Schema; older releases skip it as an
+    unreadable line. Never a product event.
+
+    - **Projecting.** An invalidated scenario's latest outcome on every
+    platform, local or imported, is `needs_rerun` until a later result arrives
+    on that platform. It counts as not passed, like never run, and is shown as
+    Needs re-run, not Failed, wherever test results are shown.
+
+    - **The done check** drops staleness and refuses any latest local result
+    that is not a pass, which now covers invalidation (AC-449).
+
+    - The commit-based Stale label (AC-106) stays as a label for changes pulled
+    from others.
+
+
+    The criteria span FEAT-025 (REQ-148) and FEAT-049 (AC-449).
+  size: medium

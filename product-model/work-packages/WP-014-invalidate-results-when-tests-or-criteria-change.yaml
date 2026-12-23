@@ -1,0 +1,83 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  When a criterion or a test scenario is reworded, its test results stop counting until the tests run again. This replaces staleness in the done check.
+
+  - **Recording.** `change-acceptance-criterion` and `change-test` (and so their MCP tools) write one invalidation record to the test-events folder, beside the run files, naming the scenarios that are not deprecated and the product event that caused it. It is a new kind of test result event, added to the test result format and its JSON Schema; older releases skip it as an unreadable line. Never a product event.
+  - **Projecting.** An invalidated scenario's latest outcome on every platform, local or imported, is `needs_rerun` until a later result arrives on that platform. It counts as not passed, like never run, and is shown as Needs re-run, not Failed, wherever test results are shown.
+  - **The done check** drops staleness and refuses any latest local result that is not a pass, which now covers invalidation (AC-449).
+  - The commit-based Stale label (AC-106) stays as a label for changes pulled from others.
+
+  The criteria span FEAT-025 (REQ-148) and FEAT-049 (AC-449).
+context:
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-445
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one invalidation record, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model.
+      - acceptance_criterion_id: AC-446
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a test scenario, when change-test rewords it, then one invalidation record naming that scenario and the product event is written to the test-events folder.
+      - acceptance_criterion_id: AC-447
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an invalidated scenario, when results are worked out, then its latest outcome on every platform, including platforms whose results were imported from CI, is Needs re-run, which counts as not passed and is shown as Needs re-run, not as failed.
+      - acceptance_criterion_id: AC-448
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an invalidated scenario, when a later run records a result for it on a platform, then that result becomes its latest outcome on that platform, and other platforms stay at Needs re-run until they run it.
+      - acceptance_criterion_id: AC-449
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a criteria deliverable with a test scenario whose latest local result is not a pass, including one that needs a re-run or has never run, when it is set to done, then the command refuses and names each such scenario and its result.
+    description: Rewording a criterion or scenario invalidates its results until they run again, and done refuses any latest local result that is not a pass.
+    id: DEL-018
+    kind: criteria
+    last_event_id: EVT-20261223-0062
+    name: Invalidated results
+    out_of_date: false
+    revision: 7
+    status: in_progress
+depends_on:
+  - WP-007
+id: WP-014
+last_event_id: EVT-20261223-0054
+name: Invalidate results when tests or criteria change
+out_of_date: false
+revision: 3
+size: medium
+status: in_progress

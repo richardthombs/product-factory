@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261223-0039
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T08:21:20.564Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 17
+payload:
+  feature_id: FEAT-025
+  status: in_delivery
+  reason: Adding invalidation of test results when a criterion or scenario is reworded.

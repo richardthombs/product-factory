@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261223-0060
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T08:22:37.184Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-018
+        expected_revision: 4
+payload:
+  deliverable_id: DEL-018
+  acceptance_criterion_id: AC-448
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+  target:
+    revision: 2
+    text: Given an invalidated scenario, when a later run records a result for it on
+      a platform, then that result becomes its latest outcome on that platform,
+      and other platforms stay at Needs re-run until they run it.

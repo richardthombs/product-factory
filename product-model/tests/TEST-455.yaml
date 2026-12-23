@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-449
+description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest local result, no local result, a local pass then an invalidation, and a local pass after the invalidation with a later CI failure; the first three are refused, naming the scenario and result, and the last is done.
+id: TEST-455
+last_event_id: EVT-20261223-0051
+revision: 1

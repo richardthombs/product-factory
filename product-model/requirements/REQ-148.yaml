@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-445
+  - AC-446
+  - AC-447
+  - AC-448
+description: The system shall invalidate a test scenario's results when the acceptance criterion it belongs to, or the scenario itself, is reworded, until the scenario next has a result.
+feature_id: FEAT-025
+id: REQ-148
+last_event_id: EVT-20261223-0044
+revision: 5

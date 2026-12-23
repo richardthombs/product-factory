@@ -123,8 +123,8 @@ features:
     status_reason: "Dropped: each framework gets its own integration so results include running and incomplete tests, per-test timing and run context, rather than a lossy conversion of JUnit XML reports."
   - capability_id: CAP-004
     feature_id: FEAT-025
-    status: implemented
-    status_reason: No tests and Partial coverage are distinguished.
+    status: in_delivery
+    status_reason: Adding invalidation of test results when a criterion or scenario is reworded.
   - capability_id: CAP-004
     deprecated_reason: test-events/ is ephemeral and git-ignored; clearing it is the intended way to reclaim space, so compaction is not needed.
     feature_id: FEAT-026

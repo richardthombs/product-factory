@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0046
+type: TestCreated
+occurred_at: 2026-12-23T08:21:40.719Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-446
+        expected_revision: 1
+payload:
+  test_id: TEST-452
+  acceptance_criterion_id: AC-446
+  description: Reword a scenario with change-test; one invalidation record naming
+    it and the TestChanged event is written to the test-events folder.

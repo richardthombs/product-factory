@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261223-0056
+type: DeliverableAdded
+occurred_at: 2026-12-23T08:22:21.908Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-018
+  work_package_id: WP-014
+  kind: criteria
+  name: Invalidated results
+  description: Rewording a criterion or scenario invalidates its results until
+    they run again, and done refuses any latest local result that is not a pass.

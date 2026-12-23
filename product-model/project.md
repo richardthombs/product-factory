@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 7
 - Features: 49
-- Requirements: 147
-- Acceptance Criteria: 444
-- Tests: 450
-- Projected from events: 1685
-- Last event: EVT-20261223-0038 @ 2026-12-23T07:17:34.989Z
+- Requirements: 148
+- Acceptance Criteria: 449
+- Tests: 455
+- Projected from events: 1709
+- Last event: EVT-20261223-0062 @ 2026-12-23T08:22:43.511Z
 
 # Capabilities
 
@@ -561,10 +561,10 @@ Requirements:
     - **AC-091**: Given a JUnit XML report whose test cases carry a product_test_id property, when it is converted, then one run file is written containing run events and a test_started and test_finished event for each of those test cases.
     - **AC-092**: Given a JUnit XML test case without a product_test_id property, when the report is converted, then no events are written for it.
 
-### FEAT-025 — Project test results (implemented)
+### FEAT-025 — Project test results (in_delivery)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: No tests and Partial coverage are distinguished.
+Status reason: Adding invalidation of test results when a criterion or scenario is reworded.
 
 
 Requirements:
@@ -609,6 +609,13 @@ Requirements:
   - Acceptance criteria:
     - **AC-143**: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then it is marked Partial coverage, whatever its results on each platform. `TEST-136`.
     - **AC-144**: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none. `TEST-138`.
+
+- **REQ-148**: The system shall invalidate a test scenario's results when the acceptance criterion it belongs to, or the scenario itself, is reworded, until the scenario next has a result.
+  - Acceptance criteria:
+    - **AC-445**: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one invalidation record, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model. `TEST-451`.
+    - **AC-446**: Given a test scenario, when change-test rewords it, then one invalidation record naming that scenario and the product event is written to the test-events folder. `TEST-452`.
+    - **AC-447**: Given an invalidated scenario, when results are worked out, then its latest outcome on every platform, including platforms whose results were imported from CI, is Needs re-run, which counts as not passed and is shown as Needs re-run, not as failed. `TEST-453`.
+    - **AC-448**: Given an invalidated scenario, when a later run records a result for it on a platform, then that result becomes its latest outcome on that platform, and other platforms stay at Needs re-run until they run it. `TEST-454`.
 
 ### FEAT-026 — Compact old test runs (deprecated)
 
@@ -1304,8 +1311,9 @@ Requirements:
     - **AC-421** *(deprecated: Declared platforms do not block done: a passing local run is enough; replaced by AC-442.)*: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform. `TEST-444`.
     - **AC-422**: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes. `TEST-445`.
     - **AC-423**: Given a task or an owner action, when it is set to done, then it is done without needing any test results. `TEST-437`.
-    - **AC-441**: Given a criteria deliverable with a test scenario whose latest local result is not a pass, is stale, or does not exist, when it is set to done, then the command refuses and names each such scenario and its result. `TEST-446`.
+    - **AC-441** *(deprecated: Rewording now invalidates test results explicitly, so done no longer checks staleness; replaced by a criterion that refuses any latest local result that is not a pass.)*: Given a criteria deliverable with a test scenario whose latest local result is not a pass, is stale, or does not exist, when it is set to done, then the command refuses and names each such scenario and its result. `TEST-446`.
     - **AC-442**: Given platforms declared in the configuration, and scenarios that have passed in a local run but have no results from the other declared platforms, when the deliverable is set to done, then it is done. `TEST-447`.
+    - **AC-449**: Given a criteria deliverable with a test scenario whose latest local result is not a pass, including one that needs a re-run or has never run, when it is set to done, then the command refuses and names each such scenario and its result. `TEST-455`.
 
 - **REQ-143**: The system shall work out each work package's status from its deliverables that are not deprecated.
   - Acceptance criteria:

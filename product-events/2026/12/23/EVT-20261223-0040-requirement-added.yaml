@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0040
+type: RequirementAdded
+occurred_at: 2026-12-23T08:21:22.717Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-025
+        expected_revision: 18
+payload:
+  requirement_id: REQ-148
+  feature_id: FEAT-025
+  description: The system shall invalidate a test scenario's results when the
+    acceptance criterion it belongs to, or the scenario itself, is reworded,
+    until the scenario next has a result.

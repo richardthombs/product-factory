@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0051
+type: TestCreated
+occurred_at: 2026-12-23T08:21:55.969Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-449
+        expected_revision: 1
+payload:
+  test_id: TEST-455
+  acceptance_criterion_id: AC-449
+  description: Set to done a criteria deliverable whose scenarios have, in turn, a
+    failed latest local result, no local result, a local pass then an
+    invalidation, and a local pass after the invalidation with a later CI
+    failure; the first three are refused, naming the scenario and result, and
+    the last is done.

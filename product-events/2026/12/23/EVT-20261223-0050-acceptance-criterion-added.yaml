@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0050
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T08:21:52.945Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-142
+        expected_revision: 9
+payload:
+  acceptance_criterion_id: AC-449
+  requirement_id: REQ-142
+  text: Given a criteria deliverable with a test scenario whose latest local
+    result is not a pass, including one that needs a re-run or has never run,
+    when it is set to done, then the command refuses and names each such
+    scenario and its result.

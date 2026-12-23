@@ -76,10 +76,11 @@ deliverables:
     status: not_started
 depends_on:
   - WP-007
+  - WP-014
 id: WP-008
-last_event_id: EVT-20261222-0246
+last_event_id: EVT-20261223-0055
 name: Deliver and lock
 out_of_date: false
-revision: 3
+revision: 4
 size: medium
 status: not_started

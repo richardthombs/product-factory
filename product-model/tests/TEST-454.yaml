@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-448
+description: After invalidating a scenario, record a passing local run on Windows; Windows shows passed while Linux stays at Needs re-run.
+id: TEST-454
+last_event_id: EVT-20261223-0048
+revision: 1

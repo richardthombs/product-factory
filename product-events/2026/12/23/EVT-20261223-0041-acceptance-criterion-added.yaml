@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0041
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T08:21:25.838Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-148
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-445
+  requirement_id: REQ-148
+  text: Given an acceptance criterion with test scenarios, when
+    change-acceptance-criterion rewords it, then one invalidation record, naming
+    each of its scenarios that is not deprecated and the product event that
+    changed the criterion, is written to the test-events folder, and nothing is
+    added to the product events or the product model.
