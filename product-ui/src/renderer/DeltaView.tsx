@@ -399,15 +399,22 @@ function SelectedDetails({
     : undefined;
   const deliverableId = workPackage && workPackage.id !== selectedId ? selectedId : undefined;
 
+  // Outline the selected deliverable, and show the start of what is selected: the top of the panel, or the deliverable.
   useEffect(() => {
     const element = panel.current;
     if (!element) return;
     for (const marked of element.querySelectorAll("[data-delta-selected]")) marked.removeAttribute("data-delta-selected");
-    if (!deliverableId) return;
-    const target = element.querySelector<HTMLElement>(`[data-deliverable-id="${deliverableId}"]`);
+    const target = deliverableId ? element.querySelector<HTMLElement>(`[data-deliverable-id="${deliverableId}"]`) : null;
     target?.setAttribute("data-delta-selected", "true");
-    target?.scrollIntoView?.({ block: "nearest" });
-  }, [deliverableId, workPackage]);
+    const scroller = element.closest<HTMLElement>(".pf-review__details");
+    if (!scroller) return;
+    scroller.scrollTop = 0;
+    if (target) {
+      // A little room above, so its outline shows.
+      scroller.scrollTop = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8;
+    }
+    // Only a new selection moves the panel; a live update to the same one leaves it where the reader put it.
+  }, [selectedId]);
 
   if (entry) {
     return (
@@ -446,5 +453,9 @@ function SelectedDetails({
       </div>
     );
   }
-  return <p className="pf-message">Choose a change to see its details.</p>;
+  return (
+    <div ref={panel}>
+      <p className="pf-message">Choose a change to see its details.</p>
+    </div>
+  );
 }

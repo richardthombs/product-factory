@@ -294,17 +294,17 @@ describe("ProductModelView", () => {
   });
 });
 
+describe("the details panel", () => {
+  it("scrolls back to the top when another entity is selected [TEST-486]", () => {
+    render(<ProductModelView projection={createProjectionFixture()} />);
+    const tree = screen.getByRole("navigation", { name: "Product model" });
+    const labels = tree.querySelectorAll<HTMLButtonElement>(".pf-tree__label");
+    const details = screen.getByRole("region", { name: "Entity details" });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+    fireEvent.click(labels[0]);
+    details.scrollTop = 500;
+    fireEvent.click(labels[1]);
+    expect(details.querySelector(".pf-details__id")!.textContent).toBe(labels[1].querySelector(".pf-tree__id")!.textContent);
+    expect(details.scrollTop).toBe(0);
+  });
+});

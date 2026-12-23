@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { changeAcceptanceCriterion } from "../../product-tools/src/commands/changeAcceptanceCriterion.js";
 import { createCapability } from "../../product-tools/src/commands/createCapability.js";
 import { createFeature } from "../../product-tools/src/commands/createFeature.js";
@@ -375,6 +375,33 @@ describe("work packages in the branch delta view", () => {
       fireEvent.click(within(details()).getAllByRole("button", { name: /AC-002/ })[0]);
       expect(details().querySelector(".pf-details__id")!.textContent).toBe("AC-002");
       expect(tree().querySelector('[data-entity-id="AC-002"] .pf-tree__label')!.getAttribute("aria-current")).toBe("true");
+    });
+
+    it("scrolls the details back to the top for an entity or work package, and to the start of a deliverable [TEST-487]", async () => {
+      const repo = await changed();
+      openDelta(await repo.project());
+      const panel = details();
+      // jsdom does no layout, so the deliverable is put 300 pixels below the top of the panel.
+      const box = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+        const top = this.dataset.deliverableId === "DEL-001" && this.closest(".pf-review__details") ? 400 : this.classList.contains("pf-review__details") ? 100 : 0;
+        return { top, bottom: top, left: 0, right: 0, width: 0, height: 0, x: 0, y: top, toJSON: () => ({}) } as DOMRect;
+      });
+      try {
+        panel.scrollTop = 500;
+        choose("AC-002");
+        expect(panel.scrollTop).toBe(0);
+
+        panel.scrollTop = 500;
+        choose("WP-001");
+        expect(panel.scrollTop).toBe(0);
+
+        panel.scrollTop = 500;
+        choose("DEL-001");
+        // Its start, less a little room for its outline.
+        expect(panel.scrollTop).toBe(292);
+      } finally {
+        box.mockRestore();
+      }
     });
   });
 });

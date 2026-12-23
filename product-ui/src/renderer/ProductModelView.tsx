@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { EntityDetails } from "./EntityDetails.js";
 import { ModelTree } from "./ModelTree.js";
@@ -38,6 +38,12 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
 
   const requestedId = selectedId ?? internalSelectedId;
   const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
+
+  // Show the start of each newly selected entity, wherever the previous one was scrolled to.
+  const details = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (details.current) details.current.scrollTop = 0;
+  }, [entry.entity.id]);
 
   const select = (id: string) => {
     setInternalSelectedId(id);
@@ -113,7 +119,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
                 revealIds={entry.ancestors.map((ancestor) => ancestor.id)}
               />
             </nav>
-            <section className="pf-review__details" aria-label="Entity details">
+            <section ref={details} className="pf-review__details" aria-label="Entity details">
               <EntityDetails
                 projection={projection}
                 entry={entry}
