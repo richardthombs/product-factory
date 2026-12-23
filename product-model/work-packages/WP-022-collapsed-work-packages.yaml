@@ -33,10 +33,18 @@ deliverables:
     status: done
 depends_on:
   - WP-021
+evidence:
+  commit: 9e1b328b0c0b656b22ef33fbd2f30951d062ad63
+  runs:
+    - commit: e3cf46d5a5cb810ca5397e0c0c960c99d799868e
+      dirty: true
+      platform: windows
+      run_id: 20261223T185316425Z-a7ad1f
+      source: local
 id: WP-022
-last_event_id: EVT-20261223-0276
+last_event_id: EVT-20261223-0284
 name: Collapsed work packages
 out_of_date: false
-revision: 2
+revision: 3
 size: small
-status: done
+status: delivered
