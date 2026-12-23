@@ -37,13 +37,21 @@ deliverables:
           revision: 1
           text: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
     description: Whether the branch reconciles with main, and each conflict on the entity it affects.
+    evidence:
+      commit: 99d95c46a3ab4faf723c5d32f8bde8c490c8c119
+      runs:
+        - commit: ef0c73234ddebb69677dd65838371da09984ee2f
+          dirty: true
+          platform: windows
+          run_id: 20261223T150846202Z-42f433
+          source: local
     id: DEL-021
     kind: criteria
-    last_event_id: EVT-20261223-0251
+    last_event_id: EVT-20261223-0253
     name: Reconciliation
     out_of_date: false
-    revision: 4
-    status: in_progress
+    revision: 5
+    status: done
   - criteria:
       - acceptance_criterion_id: AC-390
         change: none
