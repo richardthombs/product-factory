@@ -4,7 +4,7 @@
 capability_id: CAP-007
 description: Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
 id: FEAT-048
-last_event_id: EVT-20261222-0071
+last_event_id: EVT-20261223-0153
 name: Review branch delta
 requirement_ids:
   - REQ-131
@@ -12,6 +12,6 @@ requirement_ids:
   - REQ-133
   - REQ-134
   - REQ-135
-revision: 8
-status: defining
-status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
+revision: 9
+status: in_delivery
+status_reason: Planned in WP-015 to WP-019; building WP-015 first.

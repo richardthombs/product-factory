@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-383
+description: On a branch, add a product event whose recorded time is earlier than the events main had at the merge-base; the delta still lists its change.
+id: TEST-475
+last_event_id: EVT-20261223-0158
+revision: 1

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0156
+type: TestCreated
+occurred_at: 2026-12-23T11:56:25.544Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-381
+        expected_revision: 1
+payload:
+  test_id: TEST-473
+  acceptance_criterion_id: AC-381
+  description: Work out the delta in a repository with neither origin/main nor
+    main; the delta page says neither was found and names origin/main and main.

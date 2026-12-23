@@ -6,9 +6,10 @@ import { ModelTree } from "./ModelTree.js";
 import { indexProjection } from "./projectionIndex.js";
 import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
 import { WorkPackagesView } from "./WorkPackagesView.js";
+import { changedEntityCount, DeltaView } from "./DeltaView.js";
 
-/** The two views of the review page. */
-export type ReviewView = "product_model" | "work_packages";
+/** The views of the review page. */
+export type ReviewView = "product_model" | "work_packages" | "branch_delta";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -72,9 +73,18 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
         <div className="pf-review__views" role="group" aria-label="Views">
           <ViewButton view="product_model" current={view} onChoose={setView} label="Product model" />
           <ViewButton view="work_packages" current={view} onChoose={setView} label={`Work packages (${projection.workPackages?.length ?? 0})`} />
+          <ViewButton view="branch_delta" current={view} onChoose={setView} label={`Branch delta (${changedEntityCount(projection.branchDelta)})`} />
         </div>
       </header>
-      {view === "work_packages" ? (
+      {view === "branch_delta" ? (
+        <DeltaView
+          projection={projection}
+          onOpenEntity={(id) => {
+            setView("product_model");
+            select(id);
+          }}
+        />
+      ) : view === "work_packages" ? (
         <WorkPackagesView
           projection={projection}
           selectedId={selectedWorkPackageId}

@@ -2,6 +2,8 @@
 import path from "node:path";
 import { compareLoadedEvents, validateEvents, validateLoadedEvents } from "../validation/validateEvents.js";
 import { replayEvents } from "../projection/replay.js";
+import type { ProductModelState } from "../projection/types.js";
+import type { LoadedEvent } from "../validation/types.js";
 import { getCurrentBranchName, loadGitBranchEvents } from "./gitEvents.js";
 import type {
   BranchDeltaCapabilityContext,
@@ -33,16 +35,9 @@ export async function branchDelta(options: BranchDeltaOptions): Promise<BranchDe
     throw new Error(`Base branch events are invalid:\n${details}`);
   }
 
-  const baseEventIds = new Set(baseValidation.events.map(({ event }) => event.id));
-  const branchOnlyEvents = currentValidation.events
-    .filter(({ event }) => !baseEventIds.has(event.id))
-    .sort(compareLoadedEvents);
-
   const currentState = replayEvents(currentValidation.events);
-  const baseState = replayEvents(baseValidation.events);
-  const changedEntities = buildChangedEntities(branchOnlyEvents, baseState);
+  const { branchOnlyEvents, changedEntities, contextualChanges } = productChanges(baseValidation.events, currentValidation.events, currentState);
   const impactedEntities = buildImpactedEntities(changedEntities, currentState);
-  const contextualChanges = buildContextualChanges(changedEntities, currentState);
   const summary = summarizeChangedEntities(changedEntities);
   const changeCategories = inferChangeCategories(branchOnlyEvents, changedEntities);
 
@@ -69,9 +64,43 @@ export async function branchDelta(options: BranchDeltaOptions): Promise<BranchDe
   };
 }
 
+/** The product change from one set of events to another. */
+export type ProductChanges = {
+  /** The events in the current set and not in the base set, in the order they are replayed. */
+  branchOnlyEvents: LoadedEvent[];
+  changedEntities: BranchDeltaChangedEntities;
+  /** Each changed entity under its parents, as they are in the current set. */
+  contextualChanges: BranchDeltaContext;
+};
+
+/**
+ * Works out what the events in `currentEvents` and not in `baseEvents` change:
+ * which entities they add, change, move, deprecate or give a new status, and
+ * each of those under its parents. Events are matched by id, whatever their
+ * recorded times. Pass the current state when it has already been replayed.
+ */
+export function productChanges(
+  baseEvents: LoadedEvent[],
+  currentEvents: LoadedEvent[],
+  currentState: ProductModelState = replayEvents(currentEvents),
+): ProductChanges {
+  const baseEventIds = new Set(baseEvents.map(({ event }) => event.id));
+  const branchOnlyEvents = currentEvents.filter(({ event }) => !baseEventIds.has(event.id)).sort(compareLoadedEvents);
+  const changedEntities = buildChangedEntities(branchOnlyEvents, baseEvents.length === 0 ? EMPTY_STATE : replayEvents(baseEvents));
+  return { branchOnlyEvents, changedEntities, contextualChanges: buildContextualChanges(changedEntities, currentState) };
+}
+
+/** Where entities were before any event, for a base with no events yet. */
+const EMPTY_STATE: Pick<ProductModelState, "features" | "requirements" | "acceptanceCriteria" | "tests"> = {
+  features: new Map(),
+  requirements: new Map(),
+  acceptanceCriteria: new Map(),
+  tests: new Map(),
+};
+
 function buildChangedEntities(
   branchOnlyEvents: Awaited<ReturnType<typeof validateEvents>>["events"],
-  baseState: ReturnType<typeof replayEvents>,
+  baseState: Pick<ProductModelState, "features" | "requirements" | "acceptanceCriteria" | "tests">,
 ): BranchDeltaChangedEntities {
   const changedEntities: BranchDeltaChangedEntities = {
     product: {

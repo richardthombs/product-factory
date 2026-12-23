@@ -261,7 +261,43 @@ export type ProjectionViewModel = {
   testResults: TestResultsSourceView;
   /** Briefs for pieces of delivery work, outside the product tree, in id order. Absent from documents that predate them. */
   workPackages?: WorkPackageView[];
+  /** What the current branch changed since it left its base branch. Absent when it was not worked out. */
+  branchDelta?: BranchDeltaView;
 };
+
+/** How an entity changed on the branch. */
+export type BranchDeltaChangeView = "added" | "changed" | "moved" | "deprecated" | "status_changed";
+
+/** An entity the branch changed, or a parent shown so its changed children have context. */
+export type BranchDeltaEntityView = {
+  kind: EntityKind;
+  id: string;
+  /** Its name, or its description or text when it has no name, as it is on the branch. */
+  title: string;
+  /** How the branch changed it, in this order: added, changed, moved, deprecated, status changed. Empty for a parent shown only as context. */
+  changes: BranchDeltaChangeView[];
+  /** The status the branch gave it, when its status changed. */
+  status: string | null;
+  children: BranchDeltaEntityView[];
+};
+
+/** The net product change on the current branch since it left its base branch. */
+export type BranchDeltaView =
+  | {
+      status: "ok";
+      /** The branch compared with, such as origin/main. */
+      baseBranch: string;
+      /** The commit where the current branch left the base branch. */
+      mergeBase: string;
+      /** How many events the branch has that the merge-base had not, including those for work packages. */
+      eventCount: number;
+      /** The changed entities under their parents, from the product or capabilities down. Empty when the branch changed nothing in the product. */
+      entities: BranchDeltaEntityView[];
+    }
+  /** None of the branches looked for exists. */
+  | { status: "no_base"; lookedFor: string[] }
+  /** The delta could not be worked out, for example outside a Git repository. */
+  | { status: "unavailable"; message: string };
 
 /** An acceptance criterion as recorded at one revision. */
 export type CriterionSnapshotView = {

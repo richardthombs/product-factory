@@ -2326,19 +2326,24 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-379
-                tests: []
+                tests:
+                  - TEST-471
                 text: "Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed."
               - acceptance_criterion_id: AC-380
-                tests: []
+                tests:
+                  - TEST-472
                 text: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
               - acceptance_criterion_id: AC-381
-                tests: []
+                tests:
+                  - TEST-473
                 text: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
               - acceptance_criterion_id: AC-382
-                tests: []
+                tests:
+                  - TEST-474
                 text: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
               - acceptance_criterion_id: AC-383
-                tests: []
+                tests:
+                  - TEST-475
                 text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
@@ -2390,8 +2395,8 @@ capabilities:
                 text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
             description: "The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves."
             requirement_id: REQ-135
-        status: defining
-        status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
+        status: in_delivery
+        status_reason: Planned in WP-015 to WP-019; building WP-015 first.
       - feature_id: FEAT-049
         feature_name: Track delivery of work packages
         requirements:
@@ -2551,7 +2556,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1798
-  last_event_id: EVT-20261223-0151
-  last_occurred_at: 2026-12-23T11:02:39.683Z
-  test_count: 470
+  event_count: 1805
+  last_event_id: EVT-20261223-0158
+  last_occurred_at: 2026-12-23T11:56:31.366Z
+  test_count: 475

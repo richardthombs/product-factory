@@ -70,7 +70,7 @@ export async function loadGitBranchEvents(
   return loaded;
 }
 
-type GitRunner = (args: string[]) => Promise<{ stdout: string; stderr: string }>;
+export type GitRunner = (args: string[]) => Promise<{ stdout: string; stderr: string }>;
 
 /** Which of the base branch's event files can be read from the working tree, and which must come from Git. */
 async function planBaseEventSources(baseBranch: string, eventsRootRelative: string, git: GitRunner): Promise<{ fromDisk: string[]; fromGit: string[] }> {
@@ -115,8 +115,10 @@ async function findMergeBase(baseBranch: string, git: GitRunner): Promise<string
   }
 }
 
-async function listEventFiles(revision: string, eventsRootRelative: string, git: GitRunner): Promise<string[]> {
-  const { stdout } = await git(["ls-tree", "-r", "-z", "--name-only", revision, "--", eventsRootRelative]);
+/** The event files at a revision, as paths from the repository root. */
+export async function listEventFiles(revision: string, eventsRootRelative: string, git: GitRunner): Promise<string[]> {
+  // --full-tree: the path is from the repository root, whichever folder Git runs in.
+  const { stdout } = await git(["ls-tree", "-r", "-z", "--full-tree", "--name-only", revision, "--", eventsRootRelative]);
   return stdout.split("\0").filter(isEventFile).sort();
 }
 
@@ -198,6 +200,25 @@ export async function loadMergeBaseEvents(
   const events = workingTreeEvents.filter((loaded) =>
     atMergeBase.has(path.posix.join(eventsRootRelative, normalizeGitPath(path.relative(resolvedRoot, loaded.path)))));
   return { commit, events };
+}
+
+/** Runs Git commands in a folder, reporting each to `onGitCommand`. */
+export function gitRunner(cwd: string, onGitCommand?: (args: string[]) => void): GitRunner {
+  return (args) => execGit(args, cwd, onGitCommand);
+}
+
+/** The events folder as a path from the repository root, comparing real locations. Throws when it is outside the repository. */
+export function eventsRootInRepository(repoRoot: string, eventsRoot: string): string {
+  const relative = normalizeGitPath(path.relative(realPath(repoRoot), realPath(eventsRoot)));
+  if (relative.startsWith("..")) {
+    throw new Error(`Events root '${eventsRoot}' must be inside the Git repository '${repoRoot}'`);
+  }
+  return relative;
+}
+
+/** A path from the events folder as Git names it from the repository root. */
+export function gitPathOfEvent(eventsRoot: string, eventsRootRelative: string, eventPath: string): string {
+  return path.posix.join(eventsRootRelative, normalizeGitPath(path.relative(path.resolve(eventsRoot), eventPath)));
 }
 
 export async function getCurrentBranchName(cwd: string): Promise<string> {

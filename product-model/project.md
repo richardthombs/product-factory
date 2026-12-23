@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 148
 - Acceptance Criteria: 449
-- Tests: 470
-- Projected from events: 1798
-- Last event: EVT-20261223-0151 @ 2026-12-23T11:02:39.683Z
+- Tests: 475
+- Projected from events: 1805
+- Last event: EVT-20261223-0158 @ 2026-12-23T11:56:31.366Z
 
 # Capabilities
 
@@ -1249,21 +1249,21 @@ Requirements:
     - **AC-408**: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected. `TEST-432`.
     - **AC-409**: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable. `TEST-433`.
 
-### FEAT-048 — Review branch delta (defining)
+### FEAT-048 — Review branch delta (in_delivery)
 
 Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
-Status reason: Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates.
+Status reason: Planned in WP-015 to WP-019; building WP-015 first.
 
 
 Requirements:
 
 - **REQ-131**: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
   - Acceptance criteria:
-    - **AC-379**: Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed.
-    - **AC-380**: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
-    - **AC-381**: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
-    - **AC-382**: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
-    - **AC-383**: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+    - **AC-379**: Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed. `TEST-471`.
+    - **AC-380**: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main. `TEST-472`.
+    - **AC-381**: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta. `TEST-473`.
+    - **AC-382**: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit. `TEST-474`.
+    - **AC-383**: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time. `TEST-475`.
 
 - **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
   - Acceptance criteria:

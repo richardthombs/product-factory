@@ -1182,3 +1182,82 @@ code {
 .pf-deliverable__deprecated {
   margin: 0.35rem 0 0;
 }
+/* The branch delta view: what the branch changed, under its parents. */
+.pf-delta {
+  padding: 1rem 1.5rem 2rem;
+}
+
+.pf-delta__summary {
+  margin: 0 0 0.75rem;
+  color: var(--pf-muted);
+}
+
+.pf-delta__message {
+  margin: 1rem 1.5rem;
+}
+
+.pf-delta__entities,
+.pf-delta__children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-delta__children {
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--pf-border);
+  margin-left: 0.4rem;
+}
+
+.pf-delta__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.pf-delta__id {
+  flex: none;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.pf-delta__changes {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.pf-delta__entity--capability > .pf-delta__row,
+.pf-delta__entity--feature > .pf-delta__row {
+  font-weight: 600;
+}
+
+.pf-delta__entity--context > .pf-delta__row .pf-delta__title {
+  color: var(--pf-muted);
+}
+
+.pf-badge--delta-added {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #116329;
+}
+
+.pf-badge--delta-changed,
+.pf-badge--delta-status_changed {
+  background: #ddf4ff;
+  border-color: #b6e3ff;
+  color: #0550ae;
+}
+
+.pf-badge--delta-moved {
+  background: #fbefff;
+  border-color: #ecd8ff;
+  color: #6639ba;
+}
+
+.pf-badge--delta-deprecated {
+  background: #ffebe9;
+  border-color: #ffcecb;
+  color: #a40e26;
+}

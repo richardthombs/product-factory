@@ -9,6 +9,8 @@ import { createTestEventFileCache, readTestEvents, type TestEventFileCache } fro
 import { createEventFileCache, validateEvents, type EventFileCache } from "../../../product-tools/src/validation/validateEvents.js";
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { buildProjectionViewModel } from "./buildProjectionViewModel.js";
+import { buildBranchDeltaView } from "./branchDeltaView.js";
+import { createMergeBaseDeltaCache, mergeBaseDelta, type MergeBaseDeltaCache } from "../../../product-tools/src/delta/mergeBaseDelta.js";
 
 /**
  * Projects the event store in memory, straight from the event files. The
@@ -21,10 +23,11 @@ export type ProjectionCaches = {
   eventFiles: EventFileCache;
   testEventFiles: TestEventFileCache;
   git: GitFactsCache;
+  delta: MergeBaseDeltaCache;
 };
 
 export function createProjectionCaches(): ProjectionCaches {
-  return { eventFiles: createEventFileCache(), testEventFiles: createTestEventFileCache(), git: createGitFactsCache() };
+  return { eventFiles: createEventFileCache(), testEventFiles: createTestEventFileCache(), git: createGitFactsCache(), delta: createMergeBaseDeltaCache() };
 }
 
 export type LoadProjectionOptions = {
@@ -53,6 +56,8 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string,
     const config = workspace.config;
     const folder = testEventsDir ?? workspace.testEvents;
     const read = await readTestEvents(folder, { cache: options.caches?.testEventFiles, onFileRead: options.onFileRead });
+    // Worked out alongside the Git facts below, in a fixed number of Git commands however many events there are.
+    const deltaPromise = mergeBaseDelta(validation.events, eventsRoot, { state, cache: options.caches?.delta, cwd: repoRoot, onGitCommand: options.onGitCommand });
     // Every Git question is asked up front, in a fixed number of commands, without blocking the server.
     const git = await loadGitFacts(
       repoRoot,
@@ -63,6 +68,7 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string,
       { onGitCommand: options.onGitCommand, cache: options.caches?.git },
     );
     const branch = git.branch();
+    const delta = await deltaPromise;
     const testResults = projectTestResults({
       read,
       state,
@@ -73,7 +79,10 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string,
     });
     return {
       status: "ok",
-      projection: buildProjectionViewModel(state, validation.events, { branch, testResults, testEventsFolder: folder, git }),
+      projection: {
+        ...buildProjectionViewModel(state, validation.events, { branch, testResults, testEventsFolder: folder, git }),
+        branchDelta: buildBranchDeltaView(delta, state),
+      },
     };
   } catch (error) {
     if (error instanceof ConfigError) {

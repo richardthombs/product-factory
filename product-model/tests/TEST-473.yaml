@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-381
+description: Work out the delta in a repository with neither origin/main nor main; the delta page says neither was found and names origin/main and main.
+id: TEST-473
+last_event_id: EVT-20261223-0156
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-380
+description: Open the delta page on a branch with no product events since the merge-base; it says there are no changes since the branch left main.
+id: TEST-472
+last_event_id: EVT-20261223-0154
+revision: 1

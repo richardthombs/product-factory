@@ -7,6 +7,7 @@ export { EntityDetails, type EntityDetailsProps } from "./EntityDetails.js";
 export { ModelTree, type ModelTreeProps } from "./ModelTree.js";
 export { ProductModelView, type ProductModelViewProps, type ReviewView } from "./ProductModelView.js";
 export { WorkPackagesView, workPackagesInOrder, type WorkPackagesViewProps } from "./WorkPackagesView.js";
+export { changedEntityCount, DELTA_CHANGE_LABELS, DeltaView, type DeltaViewProps } from "./DeltaView.js";
 export {
   CRITERION_CHANGE_LABELS,
   DELIVERABLE_KIND_LABELS,

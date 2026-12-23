@@ -216,8 +216,8 @@ features:
     status_reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
   - capability_id: CAP-007
     feature_id: FEAT-048
-    status: defining
-    status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
+    status: in_delivery
+    status_reason: Planned in WP-015 to WP-019; building WP-015 first.
   - capability_id: CAP-007
     feature_id: FEAT-049
     status: implemented

@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-379
-last_event_id: EVT-20261222-0050
+last_event_id: EVT-20261223-0152
 requirement_id: REQ-131
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-471
 text: "Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed."

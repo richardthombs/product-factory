@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { BranchDeltaChangedEntities } from "../../../product-tools/src/delta/types.js";
+import type { MergeBaseDelta } from "../../../product-tools/src/delta/mergeBaseDelta.js";
+import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
+import type { BranchDeltaChangeView, BranchDeltaEntityView, BranchDeltaView } from "../contract/projectionViewModel.js";
+
+/** Turns the merge-base delta into what the delta page shows: each changed entity under its parents, labelled with how it changed. */
+export function buildBranchDeltaView(delta: MergeBaseDelta, state: ProductModelState): BranchDeltaView {
+  if (delta.status !== "ok") {
+    return delta;
+  }
+  const changes = changesById(delta.changedEntities);
+  const node = (kind: BranchDeltaEntityView["kind"], id: string, title: string, children: BranchDeltaEntityView[] = []): BranchDeltaEntityView => {
+    const found = changes.get(id);
+    return { kind, id, title, changes: found ? CHANGE_ORDER.filter((change) => found.kinds.has(change)) : [], status: found?.status ?? null, children };
+  };
+
+  const { contextualChanges } = delta;
+  const entities: BranchDeltaEntityView[] = [];
+  if (contextualChanges.product) {
+    entities.push(node("product", contextualChanges.product.product_id, contextualChanges.product.product_name));
+  }
+  for (const capability of contextualChanges.capabilities) {
+    entities.push(
+      node("capability", capability.capability_id, capability.capability_name, capability.features.map((feature) =>
+        node("feature", feature.feature_id, feature.feature_name, feature.requirements.map((requirement) =>
+          node("requirement", requirement.requirement_id, requirement.description, requirement.acceptance_criteria.map((criterion) =>
+            node("acceptance_criterion", criterion.acceptance_criterion_id, criterion.text, criterion.tests.map((test) =>
+              node("test", test.test_id, state.tests.get(test.test_id)?.description ?? test.test_id))))))))),
+    );
+  }
+
+  return {
+    status: "ok",
+    baseBranch: delta.baseBranch,
+    mergeBase: delta.mergeBase,
+    eventCount: delta.branchOnlyEvents.length,
+    entities,
+  };
+}
+
+const CHANGE_ORDER: BranchDeltaChangeView[] = ["added", "changed", "moved", "deprecated", "status_changed"];
+
+/** How each entity changed, by id, and the last status it was given. */
+function changesById(changed: BranchDeltaChangedEntities): Map<string, { kinds: Set<BranchDeltaChangeView>; status: string | null }> {
+  const byId = new Map<string, { kinds: Set<BranchDeltaChangeView>; status: string | null }>();
+  const mark = (id: string, kind: BranchDeltaChangeView, status: string | null = null) => {
+    const entry = byId.get(id) ?? { kinds: new Set<BranchDeltaChangeView>(), status: null };
+    entry.kinds.add(kind);
+    if (status !== null) {
+      entry.status = status;
+    }
+    byId.set(id, entry);
+  };
+
+  for (const item of changed.product.changed) mark(item.product_id, "changed");
+  for (const item of changed.capabilities.added) mark(item.capability_id, "added");
+  for (const item of changed.capabilities.changed) mark(item.capability_id, "changed");
+  for (const item of changed.capabilities.status_changed) mark(item.capability_id, "status_changed", item.status);
+  for (const item of changed.features.added) mark(item.feature_id, "added");
+  for (const item of changed.features.changed) mark(item.feature_id, "changed");
+  for (const item of changed.features.moved) mark(item.feature_id, "moved");
+  for (const item of changed.features.deprecated) mark(item.feature_id, "deprecated");
+  for (const item of changed.features.status_changed) mark(item.feature_id, "status_changed", item.status);
+  for (const item of changed.requirements.added) mark(item.requirement_id, "added");
+  for (const item of changed.requirements.changed) mark(item.requirement_id, "changed");
+  for (const item of changed.requirements.moved) mark(item.requirement_id, "moved");
+  for (const item of changed.requirements.deprecated) mark(item.requirement_id, "deprecated");
+  for (const item of changed.acceptance_criteria.added) mark(item.acceptance_criterion_id, "added");
+  for (const item of changed.acceptance_criteria.changed) mark(item.acceptance_criterion_id, "changed");
+  for (const item of changed.acceptance_criteria.moved) mark(item.acceptance_criterion_id, "moved");
+  for (const item of changed.acceptance_criteria.deprecated) mark(item.acceptance_criterion_id, "deprecated");
+  for (const item of changed.tests.added) mark(item.test_id, "added");
+  for (const item of changed.tests.changed) mark(item.test_id, "changed");
+  for (const item of changed.tests.moved) mark(item.test_id, "moved");
+  for (const item of changed.tests.deprecated) mark(item.test_id, "deprecated");
+  return byId;
+}

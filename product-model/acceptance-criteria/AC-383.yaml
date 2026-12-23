@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-383
-last_event_id: EVT-20261222-0054
+last_event_id: EVT-20261223-0158
 requirement_id: REQ-131
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-475
 text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
