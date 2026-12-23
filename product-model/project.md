@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 149
 - Acceptance Criteria: 465
 - Tests: 503
-- Projected from events: 1929
-- Last event: EVT-20261223-0282 @ 2026-12-23T19:00:54.490Z
+- Projected from events: 1930
+- Last event: EVT-20261223-0283 @ 2026-12-23T19:01:13.093Z
 
 # Capabilities
 
@@ -1251,10 +1251,10 @@ Requirements:
     - **AC-408**: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected. `TEST-432`.
     - **AC-409**: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable. `TEST-433`.
 
-### FEAT-048 — Review branch delta (in_delivery)
+### FEAT-048 — Review branch delta (implemented)
 
 Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
-Status reason: AC-465: work packages start collapsed in the delta page's tree.
+Status reason: AC-465 is built: work packages start collapsed in the delta page's tree (DEL-030 done).
 
 
 Requirements:

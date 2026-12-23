@@ -2474,8 +2474,8 @@ capabilities:
                 text: Given a branch whose only changes are to work packages, when the delta page is opened, then it shows those changes and says the product itself has not changed, rather than that nothing changed.
             description: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
             requirement_id: REQ-149
-        status: in_delivery
-        status_reason: "AC-465: work packages start collapsed in the delta page's tree."
+        status: implemented
+        status_reason: "AC-465 is built: work packages start collapsed in the delta page's tree (DEL-030 done)."
       - feature_id: FEAT-049
         feature_name: Track delivery of work packages
         requirements:
@@ -2635,7 +2635,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1929
-  last_event_id: EVT-20261223-0282
-  last_occurred_at: 2026-12-23T19:00:54.490Z
+  event_count: 1930
+  last_event_id: EVT-20261223-0283
+  last_occurred_at: 2026-12-23T19:01:13.093Z
   test_count: 503

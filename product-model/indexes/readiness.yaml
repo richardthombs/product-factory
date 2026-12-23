@@ -216,8 +216,8 @@ features:
     status_reason: "AC-462 built: the work package details scroll back to the top when another work package is selected (DEL-028 done at 8596e1f)."
   - capability_id: CAP-007
     feature_id: FEAT-048
-    status: in_delivery
-    status_reason: "AC-465: work packages start collapsed in the delta page's tree."
+    status: implemented
+    status_reason: "AC-465 is built: work packages start collapsed in the delta page's tree (DEL-030 done)."
   - capability_id: CAP-007
     feature_id: FEAT-049
     status: implemented

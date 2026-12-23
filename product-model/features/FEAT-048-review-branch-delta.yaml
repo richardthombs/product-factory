@@ -4,7 +4,7 @@
 capability_id: CAP-007
 description: Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
 id: FEAT-048
-last_event_id: EVT-20261223-0272
+last_event_id: EVT-20261223-0283
 name: Review branch delta
 requirement_ids:
   - REQ-131
@@ -13,6 +13,6 @@ requirement_ids:
   - REQ-134
   - REQ-135
   - REQ-149
-revision: 12
-status: in_delivery
-status_reason: "AC-465: work packages start collapsed in the delta page's tree."
+revision: 13
+status: implemented
+status_reason: "AC-465 is built: work packages start collapsed in the delta page's tree (DEL-030 done)."
