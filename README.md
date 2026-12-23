@@ -241,6 +241,7 @@ docs/             Design notes, specifications and workflow guides
 product-factory.config.json  Optional settings: expected platforms and test result sources
 .githooks/        Git hooks that gate pushes and merges to main (enabled by npm install)
 .github/          CI and release workflows
+.agents/skills/    Agent skills for working on this repository, such as plan-work-packages
 compatibility-fixtures/  Product histories written by earlier releases, which every release must still read
 ```
 
