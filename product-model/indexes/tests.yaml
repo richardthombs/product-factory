@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 488
+test_count: 489
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1612,3 +1612,6 @@ tests:
   - acceptance_criterion_id: AC-462
     description: In the work packages view, scroll the details down, then select another work package in the list; the details are scrolled back to the top.
     id: TEST-488
+  - acceptance_criterion_id: AC-463
+    description: On the delta page, select a feature with one reworded criterion and an unchanged criterion and requirement beneath it, then a work package with one changed and one unchanged deliverable; the details show the feature down to the reworded criterion, labelled changed, without the unchanged ones, and the work package with only the changed deliverable.
+    id: TEST-489

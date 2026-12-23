@@ -115,6 +115,33 @@ deliverables:
     out_of_date: false
     revision: 9
     status: done
+  - criteria:
+      - acceptance_criterion_id: AC-463
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed.
+    description: The delta page's details show the selected item and only what the branch added or modified beneath it.
+    evidence:
+      commit: 677df9fd470b3ddad73a10c969743cdeb6815663
+      runs:
+        - commit: 677df9fd470b3ddad73a10c969743cdeb6815663
+          dirty: true
+          platform: windows
+          run_id: 20261223T142450546Z-0b13d4
+          source: local
+    id: DEL-029
+    kind: criteria
+    last_event_id: EVT-20261223-0232
+    name: Only changes in the details
+    out_of_date: false
+    revision: 4
+    status: done
 depends_on:
   - WP-015
   - WP-020

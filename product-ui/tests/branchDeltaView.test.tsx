@@ -403,5 +403,32 @@ describe("work packages in the branch delta view", () => {
         box.mockRestore();
       }
     });
+
+    it("shows beneath the selected item only what the branch added or modified, and the parents on the way to it [TEST-489]", async () => {
+      const repo = await planned();
+      // An unchanged requirement beside the changed one, on main before the branch's changes.
+      repo.git("checkout", "--quiet", "main");
+      await createRequirementWithCriteria({ ...repo.common, featureId: "FEAT-001", description: "Plans can be printed.", acceptanceCriterionTexts: ["Given a plan, when it is printed, then it is on paper."] });
+      repo.commit("another requirement");
+      repo.git("checkout", "--quiet", "feature");
+      repo.git("merge", "--quiet", "--ff-only", "main");
+      await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-002", text: "Given a saved plan, when it is opened, then it is shown." });
+      await changeDeliverable({ ...repo.common, deliverableId: "DEL-001", name: "Keeping safely" });
+      openDelta(await repo.project());
+
+      choose("FEAT-001");
+      const contents = details().querySelector("[aria-label='Contents of FEAT-001']")!;
+      expect([...contents.querySelectorAll<HTMLElement>("[data-entity-id]")].map((item) => item.dataset.entityId)).toEqual(["REQ-001", "AC-002"]);
+      expect(contents.querySelector('[data-entity-id="AC-002"] .pf-badge--delta')!.textContent).toBe("Changed");
+      expect(contents.querySelector('[data-entity-id="REQ-001"] > .pf-doc__heading .pf-badge--delta')).toBeNull();
+      expect(details().querySelector(".pf-details__title .pf-badge--delta")).toBeNull();
+
+      choose("WP-001");
+      expect([...details().querySelectorAll<HTMLElement>("[data-deliverable-id]")].map((item) => item.dataset.deliverableId)).toEqual(["DEL-001"]);
+      expect(details().querySelector('[data-deliverable-id="DEL-001"] .pf-badge--delta')!.textContent).toBe("Changed");
+
+      choose("AC-002");
+      expect(details().querySelector(".pf-details__title .pf-badge--delta")!.textContent).toBe("Changed");
+    });
   });
 });

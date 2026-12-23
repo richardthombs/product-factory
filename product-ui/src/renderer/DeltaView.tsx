@@ -9,7 +9,7 @@ import type {
 } from "../contract/projectionViewModel.js";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { StatusBadge } from "./Badges.js";
-import { EntityDetails } from "./EntityDetails.js";
+import { EntityDetails, type DetailsFilter } from "./EntityDetails.js";
 import { NodeStatus } from "./NodeStatus.js";
 import { indexProjection, type ProjectionIndex } from "./projectionIndex.js";
 import { TestStatusPills } from "./TestResults.js";
@@ -169,6 +169,7 @@ export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOp
         <SelectedDetails
           projection={projection}
           index={index}
+          filter={changesOnly(delta)}
           selectedId={selectedId}
           onSelect={onSelect}
           onOpenEntity={onOpenEntity}
@@ -372,6 +373,30 @@ function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliv
 }
 
 /**
+ * What the details panel shows beneath the selected item: only what the branch
+ * added or modified, and the parents on the way to it, each with its change labels.
+ */
+function changesOnly(delta: Extract<BranchDeltaView, { status: "ok" }>): DetailsFilter {
+  const changes = new Map<string, BranchDeltaChangeView[]>();
+  const visit = (entity: BranchDeltaEntityView) => {
+    changes.set(entity.id, entity.changes);
+    entity.children.forEach(visit);
+  };
+  delta.entities.forEach(visit);
+  for (const workPackage of delta.workPackages ?? []) {
+    changes.set(workPackage.id, workPackage.changes);
+    for (const deliverable of workPackage.deliverables) changes.set(deliverable.id, deliverable.changes);
+  }
+  return {
+    shows: (id) => changes.has(id),
+    mark: (id) => {
+      const labels = changes.get(id);
+      return labels && labels.length > 0 ? <ChangeBadges changes={labels} /> : null;
+    },
+  };
+}
+
+/**
  * The details of the selected item, drawn as the other views draw them: an
  * entity as in the product model view, a work package as in the work packages
  * view, and a deliverable as its work package, brought into view at it.
@@ -379,6 +404,7 @@ function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliv
 function SelectedDetails({
   projection,
   index,
+  filter,
   selectedId,
   onSelect,
   onOpenEntity,
@@ -386,6 +412,7 @@ function SelectedDetails({
 }: {
   projection: ProjectionViewModel;
   index: ProjectionIndex;
+  filter: DetailsFilter;
   selectedId: string | undefined;
   onSelect: (id: string) => void;
   onOpenEntity?: (id: string) => void;
@@ -426,7 +453,7 @@ function SelectedDetails({
             </button>
           </p>
         ) : null}
-        <EntityDetails projection={projection} entry={entry} onSelect={onSelect} onOpenWorkPackage={onSelect} />
+        <EntityDetails projection={projection} entry={entry} onSelect={onSelect} onOpenWorkPackage={onSelect} filter={filter} />
       </div>
     );
   }
@@ -445,6 +472,7 @@ function SelectedDetails({
           workPackages={workPackages}
           onSelect={onSelect}
           onOpenCriterion={onSelect}
+          filter={filter}
           currentCriterion={(id) => {
             const entity = index.entries.get(id)?.entity;
             return entity?.kind === "acceptance_criterion" ? { text: entity.text, deprecatedReason: entity.deprecatedReason, testStatus: entity.testStatus } : undefined;

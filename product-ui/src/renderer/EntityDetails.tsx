@@ -22,12 +22,22 @@ export type EntityDetailsProps = {
   now?: string;
   /** Opens a work package in the work packages view. */
   onOpenWorkPackage?: (id: string) => void;
+  /** Shows only some of what is beneath the entity, each with a mark, as the delta page does. Omit to show everything. */
+  filter?: DetailsFilter;
+};
+
+/** Limits a details panel to some of the items in it, and marks each one shown, as the delta page does with what a branch changed. */
+export type DetailsFilter = {
+  /** Whether an item beneath the selected one is shown. */
+  shows: (id: string) => boolean;
+  /** What to show beside an item's id, such as how a branch changed it. */
+  mark: (id: string) => ReactNode;
 };
 
 /** The selected entity, everything below it written as a document, and its changelog. */
-export function EntityDetails({ projection, entry, onSelect, now = projection.generatedAt, onOpenWorkPackage }: EntityDetailsProps) {
+export function EntityDetails({ projection, entry, onSelect, now = projection.generatedAt, onOpenWorkPackage, filter }: EntityDetailsProps) {
   const { entity, ancestors } = entry;
-  const children = childrenOf(entity, projection);
+  const children = childrenOf(entity, projection).filter((child) => !filter || filter.shows(child.id));
   const branch = projection.source.branch;
 
   return (
@@ -48,6 +58,7 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         {entity.kind === "product" || entity.kind === "capability" || entity.kind === "feature" ? (
           <span> — {entity.name}</span>
         ) : null}
+        {filter ? <> {filter.mark(entity.id)}</> : null}
       </h2>
 
       <EntityBody entity={entity} />
@@ -138,7 +149,7 @@ export function EntityDetails({ projection, entry, onSelect, now = projection.ge
         <section className="pf-details__section pf-doc" aria-label={`Contents of ${entity.id}`}>
           <h3 className="pf-details__section-title">Contents</h3>
           {children.map((child) => (
-            <DocumentEntity key={child.id} entity={child} depth={0} projection={projection} onSelect={onSelect} now={now} />
+            <DocumentEntity key={child.id} entity={child} depth={0} projection={projection} onSelect={onSelect} now={now} filter={filter} />
           ))}
         </section>
       ) : null}
@@ -158,6 +169,7 @@ type DocumentEntityProps = {
   projection: ProjectionViewModel;
   onSelect: (id: string) => void;
   now: string;
+  filter?: DetailsFilter;
 };
 
 /**
@@ -165,15 +177,18 @@ type DocumentEntityProps = {
  * indented, and its level is shown by heading size and the space around it.
  * Sections still nest in the DOM so the structure remains available to assistive technology.
  */
-function DocumentEntity({ entity, depth, projection, onSelect, now }: DocumentEntityProps) {
+function DocumentEntity({ entity, depth, projection, onSelect, now, filter }: DocumentEntityProps) {
   const idLink = (
-    <button type="button" className="pf-link pf-doc__id" onClick={() => onSelect(entity.id)}>
-      {entity.id}
-    </button>
+    <>
+      <button type="button" className="pf-link pf-doc__id" onClick={() => onSelect(entity.id)}>
+        {entity.id}
+      </button>
+      {filter ? <> {filter.mark(entity.id)}</> : null}
+    </>
   );
-  const descendants = childrenOf(entity, projection).map((child) => (
-    <DocumentEntity key={child.id} entity={child} depth={depth + 1} projection={projection} onSelect={onSelect} now={now} />
-  ));
+  const descendants = childrenOf(entity, projection)
+    .filter((child) => !filter || filter.shows(child.id))
+    .map((child) => <DocumentEntity key={child.id} entity={child} depth={depth + 1} projection={projection} onSelect={onSelect} now={now} filter={filter} />);
 
   switch (entity.kind) {
     case "product":

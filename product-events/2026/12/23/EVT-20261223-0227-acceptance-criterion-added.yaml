@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0227
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T14:20:19.853Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 11
+payload:
+  acceptance_criterion_id: AC-463
+  requirement_id: REQ-131
+  text: Given an entity or work package is selected on the delta page, when its
+    details are shown, then they show it and what is beneath it, leaving out
+    everything the branch did not add or modify unless it is on the way to
+    something beneath it that the branch did, with each item shown labelled with
+    how it changed.

@@ -2373,6 +2373,10 @@ capabilities:
                 tests:
                   - TEST-487
                 text: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable.
+              - acceptance_criterion_id: AC-463
+                tests:
+                  - TEST-489
+                text: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
           - acceptance_criteria:
@@ -2611,7 +2615,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1873
-  last_event_id: EVT-20261223-0226
-  last_occurred_at: 2026-12-23T14:17:06.135Z
-  test_count: 488
+  event_count: 1879
+  last_event_id: EVT-20261223-0232
+  last_occurred_at: 2026-12-23T14:32:15.934Z
+  test_count: 489

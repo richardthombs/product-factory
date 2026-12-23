@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 149
-- Acceptance Criteria: 462
-- Tests: 488
-- Projected from events: 1873
-- Last event: EVT-20261223-0226 @ 2026-12-23T14:17:06.135Z
+- Acceptance Criteria: 463
+- Tests: 489
+- Projected from events: 1879
+- Last event: EVT-20261223-0232 @ 2026-12-23T14:32:15.934Z
 
 # Capabilities
 
@@ -1271,6 +1271,7 @@ Requirements:
     - **AC-458**: Given the delta page has just opened, when its tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden, as in the product model tree. `TEST-484`.
     - **AC-459**: Given an entity hidden inside a collapsed part of the delta page's tree, when it is selected, for example from the details panel, then the tree expands its ancestors so the selected entity is visible. `TEST-485`.
     - **AC-461**: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable. `TEST-487`.
+    - **AC-463**: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed. `TEST-489`.
 
 - **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
   - Acceptance criteria:
