@@ -304,7 +304,11 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
         depends_on: workPackage.dependsOn,
         context: workPackage.context,
         brief: workPackage.brief,
-        status: workPackageStatus(workPackage.deliverableIds.map((deliverableId) => ({ status: state.deliverables.get(deliverableId)?.status ?? "not_started" }))),
+        status: workPackageStatus(
+          workPackage.deliverableIds.map((deliverableId) => ({ status: state.deliverables.get(deliverableId)?.status ?? "not_started" })),
+          workPackage.delivered !== undefined,
+        ),
+        ...(workPackage.delivered !== undefined ? { evidence: workPackage.delivered } : {}),
         ...deliverablesAndOutOfDate(state, workPackage.deliverableIds),
       };
 

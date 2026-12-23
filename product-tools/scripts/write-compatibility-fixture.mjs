@@ -83,6 +83,10 @@ export const FIXTURE_COMMANDS = [
   ["change-acceptance-criterion", "--acceptance-criterion", "AC-001", "--text", "Given a goal, when a plan is created, then it is saved with the goal and a date."],
   ["update-deliverable-criterion", "--acceptance-criterion", "AC-001", "--reason", "Plans now record when they were created."],
   ["set-deliverable-status", "--deliverable", "DEL-002", "--status", "in-progress"],
+  ["create-work-package", "--name", "Plan release", "--brief", "Release plans."],
+  ["create-deliverable", "--work-package", "WP-003", "--kind", "owner-action", "--name", "Announce", "--description", "Tell users.", "--done-when", "Users have been told."],
+  ["set-deliverable-status", "--deliverable", "DEL-004", "--status", "done"],
+  ["deliver-work-package", "--work-package", "WP-003"],
 ];
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

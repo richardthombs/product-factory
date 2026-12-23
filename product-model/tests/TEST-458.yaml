@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-429
+description: Deliver a work package whose done deliverable's scenario has since failed locally, then one whose criterion has since been reworded; each is refused, naming the scenario and its result.
+id: TEST-458
+last_event_id: EVT-20261223-0071
+revision: 1

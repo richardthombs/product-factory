@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-427
+description: Deliver, on a branch other than main, a work package whose criteria deliverable and task are done and whose scenarios passed locally; one WorkPackageDelivered event records the commit and the local run used, and the model shows the work package as delivered with that evidence.
+id: TEST-456
+last_event_id: EVT-20261223-0069
+revision: 1

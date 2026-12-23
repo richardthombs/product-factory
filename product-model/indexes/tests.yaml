@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 455
+test_count: 462
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1513,3 +1513,24 @@ tests:
   - acceptance_criterion_id: AC-449
     description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest local result, no local result, a local pass then an invalidation, and a local pass after the invalidation with a later CI failure; the first three are refused, naming the scenario and result, and the last is done.
     id: TEST-455
+  - acceptance_criterion_id: AC-427
+    description: Deliver, on a branch other than main, a work package whose criteria deliverable and task are done and whose scenarios passed locally; one WorkPackageDelivered event records the commit and the local run used, and the model shows the work package as delivered with that evidence.
+    id: TEST-456
+  - acceptance_criterion_id: AC-428
+    description: Deliver a work package with one deliverable done and one in progress; it is refused, naming the one in progress, and no event is written.
+    id: TEST-457
+  - acceptance_criterion_id: AC-429
+    description: Deliver a work package whose done deliverable's scenario has since failed locally, then one whose criterion has since been reworded; each is refused, naming the scenario and its result.
+    id: TEST-458
+  - acceptance_criterion_id: AC-430
+    description: "After delivering a work package, run each command that would change it or its deliverables: status, name, brief, size, its own links, adding, moving in or out of deliverables, and adding, removing, moving or updating criteria; each is refused, saying the work package is delivered, and no event is written."
+    id: TEST-459
+  - acceptance_criterion_id: AC-430
+    description: Reconcile a branch that adds a deliverable to a work package, or changes one of its deliverables, after the base branch delivered it; each is reported as a rule conflict saying the work package is delivered.
+    id: TEST-460
+  - acceptance_criterion_id: AC-431
+    description: After delivering WP-001, make WP-002 depend on it and refer to it for context; both links are added.
+    id: TEST-461
+  - acceptance_criterion_id: AC-432
+    description: After delivering the work package holding AC-001, add AC-001 to a deliverable in another work package; it is added, and the delivered deliverable still holds it.
+    id: TEST-462

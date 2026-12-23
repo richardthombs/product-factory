@@ -198,8 +198,39 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   const workPackageDependencies = new Map<string, Set<string>>();
   const workPackageContext = new Map<string, Set<string>>();
   // Each deliverable's kind and work package, and the deliverable each acceptance criterion is in.
-  const deliverables = new Map<string, { kind: string; workPackageId: string }>();
+  const deliverables = new Map<string, { kind: string; workPackageId: string; status: string }>();
+  // The unfinished deliverable each acceptance criterion is in: criteria in delivered work packages are released.
   const criterionDeliverables = new Map<string, string>();
+  // Delivered work packages, which nothing may change, apart from links to them from others.
+  const deliveredWorkPackages = new Set<string>();
+  const lockedBy = (event: ProductEvent): string | undefined => {
+    const ofDeliverable = (id: string) => deliverables.get(id)?.workPackageId;
+    let ids: Array<string | undefined> = [];
+    switch (event.type) {
+      case "WorkPackageChanged":
+      case "WorkPackageDependencyAdded":
+      case "WorkPackageDependencyRemoved":
+      case "WorkPackageContextAdded":
+      case "WorkPackageContextRemoved":
+      case "DeliverableAdded":
+        ids = [event.payload.work_package_id];
+        break;
+      case "DeliverableMovedToWorkPackage":
+        ids = [ofDeliverable(event.payload.deliverable_id), event.payload.work_package_id];
+        break;
+      case "DeliverableChanged":
+      case "DeliverableStatusChanged":
+      case "DeliverableCriterionAdded":
+      case "DeliverableCriterionRemoved":
+      case "DeliverableCriterionUpdated":
+        ids = [ofDeliverable(event.payload.deliverable_id)];
+        break;
+      case "DeliverableCriterionMoved":
+        ids = [ofDeliverable(event.payload.from_deliverable_id), ofDeliverable(event.payload.to_deliverable_id)];
+        break;
+    }
+    return ids.find((id): id is string => id !== undefined && deliveredWorkPackages.has(id));
+  };
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
   // Requirements, acceptance criteria and tests deprecated so far, as entity_type:id.
@@ -217,6 +248,10 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
     }
 
     validateConcurrencyPreconditions(loaded, entityIds, eventHistory, errors);
+    const locked = lockedBy(loaded.event);
+    if (locked) {
+      errors.push({ path: loaded.path, message: `${loaded.event.type} changes work package '${locked}' or its deliverables, which are locked because it is delivered` });
+    }
 
     switch (loaded.event.type) {
       case "ProductCreated": {
@@ -756,7 +791,7 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         if (!entityIds.work_package.has(workPackageId)) {
           errors.push({ path: loaded.path, message: `DeliverableAdded references missing work package '${workPackageId}'` });
         }
-        deliverables.set(id, { kind, workPackageId });
+        deliverables.set(id, { kind, workPackageId, status: "not_started" });
         recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
         break;
       }
@@ -857,11 +892,41 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
       }
       case "DeliverableStatusChanged": {
         const { deliverable_id: id } = loaded.event.payload;
-        if (!deliverables.has(id)) {
+        const deliverable = deliverables.get(id);
+        if (!deliverable) {
           errors.push({ path: loaded.path, message: `DeliverableStatusChanged references missing deliverable '${id}'` });
           break;
         }
+        deliverable.status = loaded.event.payload.status;
         recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
+      case "WorkPackageDelivered": {
+        const id = loaded.event.payload.work_package_id;
+        if (!entityIds.work_package.has(id)) {
+          errors.push({ path: loaded.path, message: `WorkPackageDelivered references missing work package '${id}'` });
+          break;
+        }
+        if (deliveredWorkPackages.has(id)) {
+          errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' is already delivered` });
+          break;
+        }
+        const own = [...deliverables].filter(([, deliverable]) => deliverable.workPackageId === id);
+        const notDone = own.filter(([, deliverable]) => deliverable.status !== "done").map(([deliverableId]) => deliverableId);
+        if (own.length === 0) {
+          errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' has no deliverables` });
+        } else if (notDone.length > 0) {
+          errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' has deliverables that are not done: ${notDone.join(", ")}` });
+        }
+        deliveredWorkPackages.add(id);
+        // Its criteria are free to be planned again in new deliverables.
+        const ownIds = new Set(own.map(([deliverableId]) => deliverableId));
+        for (const [criterionId, deliverableId] of [...criterionDeliverables]) {
+          if (ownIds.has(deliverableId)) {
+            criterionDeliverables.delete(criterionId);
+          }
+        }
+        recordEventImpact(eventHistory, "work_package", id, loaded.event.id);
         break;
       }
       default: {
@@ -1035,6 +1100,7 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       DeliverableCriterionMoved: 0,
       DeliverableCriterionUpdated: 0,
       DeliverableStatusChanged: 0,
+      WorkPackageDelivered: 0,
     },
   );
 }

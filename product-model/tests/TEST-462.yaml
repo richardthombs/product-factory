@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-432
+description: After delivering the work package holding AC-001, add AC-001 to a deliverable in another work package; it is added, and the delivered deliverable still holds it.
+id: TEST-462
+last_event_id: EVT-20261223-0075
+revision: 1

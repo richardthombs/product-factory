@@ -92,6 +92,8 @@ export type WorkPackageState = {
   context: string[];
   /** Its deliverables, in id order. */
   deliverableIds: string[];
+  /** What showed it was delivered, once it is. A delivered work package and its deliverables are locked. */
+  delivered?: DeliveryEvidence;
 };
 
 /** An acceptance criterion as recorded at one revision. */

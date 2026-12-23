@@ -480,6 +480,14 @@ export const deliverableStatusChangedPayloadSchema = z
     path: ["evidence"],
   });
 
+/** Records a work package as delivered, locking it and its deliverables, with the commit and the test runs used. */
+export const workPackageDeliveredPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    evidence: deliveryEvidenceSchema,
+  })
+  .strict();
+
 export type EvidenceRun = z.infer<typeof evidenceRunSchema>;
 export type DeliveryEvidence = z.infer<typeof deliveryEvidenceSchema>;
 
@@ -521,6 +529,7 @@ export const EVENT_TYPES = [
   "DeliverableCriterionMoved",
   "DeliverableCriterionUpdated",
   "DeliverableStatusChanged",
+  "WorkPackageDelivered",
 ] as const;
 
 const baseEventSchema = z
@@ -680,6 +689,10 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("DeliverableStatusChanged"),
     payload: deliverableStatusChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageDelivered"),
+    payload: workPackageDeliveredPayloadSchema,
   }),
 ]);
 

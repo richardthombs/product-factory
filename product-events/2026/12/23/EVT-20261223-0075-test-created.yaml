@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0075
+type: TestCreated
+occurred_at: 2026-12-23T09:00:35.041Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-432
+        expected_revision: 1
+payload:
+  test_id: TEST-462
+  acceptance_criterion_id: AC-432
+  description: After delivering the work package holding AC-001, add AC-001 to a
+    deliverable in another work package; it is added, and the delivered
+    deliverable still holds it.

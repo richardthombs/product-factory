@@ -2471,25 +2471,32 @@ capabilities:
             requirement_id: REQ-143
           - acceptance_criteria:
               - acceptance_criterion_id: AC-427
-                tests: []
+                tests:
+                  - TEST-456
                 text: Given a work package whose deliverables are all done or deprecated, and whose tests all pass on the same terms as for done, when deliver-work-package is run on any branch, then one event records it as delivered, with the commit and the runs used.
               - acceptance_criterion_id: AC-428
-                tests: []
+                tests:
+                  - TEST-457
                 text: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable.
               - acceptance_criterion_id: AC-429
-                tests: []
+                tests:
+                  - TEST-458
                 text: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing.
               - acceptance_criterion_id: AC-430
-                tests: []
+                tests:
+                  - TEST-459
+                  - TEST-460
                 text: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered.
               - acceptance_criterion_id: AC-431
-                tests: []
+                tests:
+                  - TEST-461
                 text: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added.
             description: The system shall let deliver-work-package record that a work package is delivered, which locks it and its deliverables.
             requirement_id: REQ-144
           - acceptance_criteria:
               - acceptance_criterion_id: AC-432
-                tests: []
+                tests:
+                  - TEST-462
                 text: Given a criterion in a deliverable of a delivered work package, when it is added to a new deliverable, then it is added.
             description: A criterion shall be in only one unfinished deliverable, where unfinished means neither deprecated nor in a delivered work package.
             requirement_id: REQ-145
@@ -2536,7 +2543,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1715
-  last_event_id: EVT-20261223-0068
-  last_occurred_at: 2026-12-23T08:52:25.282Z
-  test_count: 455
+  event_count: 1723
+  last_event_id: EVT-20261223-0076
+  last_occurred_at: 2026-12-23T09:17:28.519Z
+  test_count: 462

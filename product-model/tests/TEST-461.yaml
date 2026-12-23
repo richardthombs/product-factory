@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-431
+description: After delivering WP-001, make WP-002 depend on it and refer to it for context; both links are added.
+id: TEST-461
+last_event_id: EVT-20261223-0074
+revision: 1

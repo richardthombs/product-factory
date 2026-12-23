@@ -4,6 +4,7 @@ import { DELIVERABLE_STATUSES, type DeliverableStatus, type DeliveryEvidence, ty
 import { createGitFacts } from "../testResults/gitFacts.js";
 import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
 import { requireDeliverable, type DeliverableResult } from "./deliverables.js";
+import { deliveredMessage, isDelivered } from "../domain/workPackages.js";
 import { currentState, nonEmpty, writeEvent, type WorkPackageWriterOptions } from "./workPackages.js";
 
 /** How each status is named to people, and on the command line. */
@@ -47,6 +48,9 @@ export async function setDeliverableStatus(options: SetDeliverableStatusOptions)
   const eventsRoot = options.eventsRoot ?? DEFAULT_EVENTS_ROOT;
   const { validation, state } = await currentState(eventsRoot, "set deliverable status");
   const deliverable = requireDeliverable(state, options.deliverableId);
+  if (isDelivered(state, deliverable.workPackageId)) {
+    throw new Error(deliveredMessage(deliverable.workPackageId));
+  }
   if (deliverable.status === status) {
     throw new Error(`Nothing would change: ${deliverable.id} is already ${DELIVERABLE_STATUS_NAMES[status].label}.`);
   }

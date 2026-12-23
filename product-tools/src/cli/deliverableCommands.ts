@@ -11,6 +11,7 @@ import {
   updateDeliverableCriterion,
 } from "../commands/deliverables.js";
 import { DELIVERABLE_STATUS_NAMES, setDeliverableStatus } from "../commands/deliverableStatus.js";
+import { deliverWorkPackage } from "../commands/deliverWorkPackage.js";
 
 /** The options every deliverable command passes on unchanged. */
 function writerOptions(args: ParsedArgs) {
@@ -143,7 +144,7 @@ export const moveDeliverableCriterionCommand = deliverableCommand({
 export const setDeliverableStatusCommand = deliverableCommand({
   name: "set-deliverable-status",
   summary: "Set a deliverable's status: not started, in progress or done.",
-  details: "A status can move in either direction. Done records the current commit as evidence, so commit the work first. A criteria deliverable can be done only when local test runs have every test scenario under its criteria passing, with a latest local result that is a pass and not stale; declared platforms and runs imported from CI do not block it. The local runs used are recorded too.",
+  details: "A status can move in either direction. Done records the current commit as evidence, so commit the work first. A criteria deliverable can be done only when local test runs have every test scenario under its criteria passing, with a latest local result that is a pass, not invalidated since by rewording; declared platforms and runs imported from CI do not block it. The local runs used are recorded too.",
   options: [
     DELIVERABLE,
     { name: "status", value: "not-started|in-progress|done", description: "The new status.", required: true },
@@ -155,5 +156,19 @@ export const setDeliverableStatusCommand = deliverableCommand({
     `- deliverable: ${result.deliverableId}`,
     `- status: ${DELIVERABLE_STATUS_NAMES[result.status].label}`,
     ...(result.evidence?.commit ? [`- commit: ${result.evidence.commit}`] : []),
+  ],
+});
+
+export const deliverWorkPackageCommand = deliverableCommand({
+  name: "deliver-work-package",
+  summary: "Record a work package as delivered, which locks it and its deliverables.",
+  details: "Works on any branch. Every deliverable must be done, and local test runs must still show every test scenario under its criteria passing, as for done. Records the current commit and the local runs used, so commit the work first. Afterwards no command changes the work package or its deliverables, though other work packages can still depend on it or refer to it, and its criteria can be added to new deliverables.",
+  options: [{ name: "work-package", value: "ID", description: "The work package, such as WP-001.", required: true }],
+  execute: (args) => deliverWorkPackage({ workPackageId: requiredArg(args, "work-package"), ...writerOptions(args) }),
+  report: (result) => [
+    "Delivered work package.",
+    `- work package: ${result.workPackageId}`,
+    ...(result.evidence.commit ? [`- commit: ${result.evidence.commit}`] : []),
+    ...(result.evidence.runs ?? []).map((run) => `- run: ${run.run_id}${run.platform ? ` on ${run.platform}` : ""}`),
   ],
 });

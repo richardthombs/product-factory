@@ -69,11 +69,11 @@ deliverables:
     description: deliver-work-package, the lock on delivered work, and what unfinished means.
     id: DEL-010
     kind: criteria
-    last_event_id: EVT-20261222-0272
+    last_event_id: EVT-20261223-0076
     name: Delivering and locking
     out_of_date: false
-    revision: 7
-    status: not_started
+    revision: 8
+    status: in_progress
 depends_on:
   - WP-007
   - WP-014
@@ -83,4 +83,4 @@ name: Deliver and lock
 out_of_date: false
 revision: 4
 size: medium
-status: not_started
+status: in_progress

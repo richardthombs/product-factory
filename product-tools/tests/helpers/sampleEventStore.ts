@@ -33,6 +33,7 @@ import {
 } from "../../src/commands/deliverables.js";
 import { projectModel } from "../../src/projection/projectModel.js";
 import { setDeliverableStatus } from "../../src/commands/deliverableStatus.js";
+import { deliverWorkPackage } from "../../src/commands/deliverWorkPackage.js";
 import { createFeatureWithRequirement, createRequirementWithCriteria } from "./specify.js";
 
 export type SampleEventStore = {
@@ -94,6 +95,8 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  *   EVT-0049 DeliverableCriterionMoved AC-001 to DEL-003; EVT-0050 DeliverableCriterionRemoved AC-005 from DEL-001
  * - EVT-0051 DeliverableCriterionAdded AC-004 to DEL-003; EVT-0052 AcceptanceCriterionChanged AC-004;
  *   EVT-0053 DeliverableCriterionUpdated AC-004 in DEL-003; EVT-0054 DeliverableStatusChanged DEL-002 to in progress
+ * - EVT-0055 WorkPackageAdded WP-003; EVT-0056 DeliverableAdded DEL-004 (owner action) in WP-003;
+ *   EVT-0057 DeliverableStatusChanged DEL-004 to done; EVT-0058 WorkPackageDelivered WP-003
  *
  * The product model is projected into modelRoot.
  */
@@ -194,6 +197,10 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-004", text: "Given saved plans, when they are listed, then each appears once, newest first.", occurredAt: at(43), ...common });
   await updateDeliverableCriterion({ acceptanceCriterionId: "AC-004", reason: "Listing order was agreed.", occurredAt: at(44), ...common });
   await setDeliverableStatus({ deliverableId: "DEL-002", status: "in-progress", occurredAt: at(45), ...common });
+  await createWorkPackage({ name: "Launch", brief: "Announce plans.", occurredAt: at(46), ...common });
+  await createDeliverable({ workPackageId: "WP-003", kind: "owner-action", name: "Announce", description: "Tell users.", doneWhen: "Users have been told.", occurredAt: at(47), ...common });
+  await setDeliverableStatus({ deliverableId: "DEL-004", status: "done", commit: null, occurredAt: at(48), ...common });
+  await deliverWorkPackage({ workPackageId: "WP-003", commit: null, occurredAt: at(49), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -201,12 +208,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 54,
+  eventCount: 58,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 3,
-  lastEventId: "EVT-20260601-0054",
-  lastOccurredAt: at(45),
+  lastEventId: "EVT-20260601-0058",
+  lastOccurredAt: at(49),
 } as const;

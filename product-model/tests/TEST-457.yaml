@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-428
+description: Deliver a work package with one deliverable done and one in progress; it is refused, naming the one in progress, and no event is written.
+id: TEST-457
+last_event_id: EVT-20261223-0070
+revision: 1

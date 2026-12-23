@@ -276,7 +276,10 @@ export function buildProjectionViewModel(
         brief: workPackage.brief,
         briefHtml: markdownToHtml(workPackage.brief),
         size: workPackage.size ?? null,
-        status: workPackageStatus(workPackage.deliverableIds.map((deliverableId) => required(state.deliverables.get(deliverableId), "deliverable", deliverableId))),
+        status: workPackageStatus(
+          workPackage.deliverableIds.map((deliverableId) => required(state.deliverables.get(deliverableId), "deliverable", deliverableId)),
+          workPackage.delivered !== undefined,
+        ),
         testStatus: nodeTestStatusView(
           testResults.testStatusOfAcceptanceCriteria(deliverables.flatMap((deliverable) => deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
         ),
@@ -470,6 +473,8 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return [`Acceptance criterion ${event.payload.acceptance_criterion_id} updated`, event.payload.reason];
     case "DeliverableStatusChanged":
       return [`Status set to ${DELIVERABLE_STATUS_LABELS[event.payload.status]}`, event.payload.reason ?? (event.payload.evidence?.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null)];
+    case "WorkPackageDelivered":
+      return ["Delivered", event.payload.evidence.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null];
   }
 }
 

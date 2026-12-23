@@ -9,6 +9,7 @@ import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
 import type { LoadedEvent } from "../validation/types.js";
 import { DELIVERABLE_KINDS, type DeliverableKind } from "../schemas/events.js";
 import { currentState, nonEmpty, requireWorkPackage, writeEvent, type WorkPackageWriterOptions } from "./workPackages.js";
+import { deliveredMessage, unfinishedDeliverableContaining } from "../domain/workPackages.js";
 
 /** How each kind of deliverable is named to people, and on the command line. */
 const KIND_LABELS: Record<DeliverableKind, { label: string; option: string }> = {
@@ -34,9 +35,26 @@ export function requireDeliverable(state: ProductModelState, id: string): Delive
   return deliverable;
 }
 
-/** The deliverable an acceptance criterion is in, if any. Until deliverables can be finished, every one is unfinished. */
+/**
+ * The unfinished deliverable an acceptance criterion is in, if any. When it is
+ * only in deliverables of delivered work packages, says so instead, since
+ * those cannot be changed.
+ */
 function deliverableContaining(state: ProductModelState, acceptanceCriterionId: string): DeliverableState | undefined {
-  return [...state.deliverables.values()].find((deliverable) => deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
+  return unfinishedDeliverableContaining(state, acceptanceCriterionId);
+}
+
+/** The unfinished deliverable holding a criterion, refusing when there is none. */
+function requireHolder(state: ProductModelState, acceptanceCriterionId: string): DeliverableState {
+  const holder = deliverableContaining(state, acceptanceCriterionId);
+  if (holder) {
+    return holder;
+  }
+  const delivered = [...state.deliverables.values()].find((deliverable) => deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
+  if (delivered) {
+    throw new Error(`Acceptance criterion ${acceptanceCriterionId} is only in ${delivered.id}, and ${deliveredMessage(delivered.workPackageId)} Add it to a new deliverable with add-deliverable-criterion.`);
+  }
+  throw new Error(`Acceptance criterion ${acceptanceCriterionId} is not in a deliverable; add it with add-deliverable-criterion.`);
 }
 
 /** "a task" or "an owner action". */
@@ -200,10 +218,7 @@ async function startingPointAtMergeBase(baseBranch: string, eventsRoot: string, 
 export async function updateDeliverableCriterion(options: WorkPackageWriterOptions & { acceptanceCriterionId: string; reason: string }): Promise<DeliverableCriterionResult> {
   const reason = nonEmpty(options.reason, "reason")!;
   const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "update deliverable criterion");
-  const deliverable = deliverableContaining(state, options.acceptanceCriterionId);
-  if (!deliverable) {
-    throw new Error(`Acceptance criterion ${options.acceptanceCriterionId} is not in a deliverable; add it with add-deliverable-criterion.`);
-  }
+  const deliverable = requireHolder(state, options.acceptanceCriterionId);
   const recorded = deliverable.criteria.find((criterion) => criterion.acceptanceCriterionId === options.acceptanceCriterionId)!;
   const current = currentCriterionSnapshot(state, options.acceptanceCriterionId)!;
   if (sameBehaviour(snapshotFromPayload(current), recorded.target)) {
@@ -237,10 +252,7 @@ export async function moveDeliverableCriterion(options: DeliverableCriterionOpti
   const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "move deliverable criterion");
   const target = requireDeliverable(state, options.deliverableId);
   requireCriteriaDeliverable(target, "acceptance criteria cannot be moved to it");
-  const from = deliverableContaining(state, options.acceptanceCriterionId);
-  if (!from) {
-    throw new Error(`Acceptance criterion ${options.acceptanceCriterionId} is not in a deliverable; add it with add-deliverable-criterion.`);
-  }
+  const from = requireHolder(state, options.acceptanceCriterionId);
   if (from.id === target.id) {
     throw new Error(`Nothing would change: ${options.acceptanceCriterionId} is already in ${target.id}`);
   }

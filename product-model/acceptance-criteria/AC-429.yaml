@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-429
-last_event_id: EVT-20261222-0215
+last_event_id: EVT-20261223-0071
 requirement_id: REQ-144
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-458
 text: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing.

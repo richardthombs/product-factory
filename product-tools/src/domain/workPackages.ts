@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { ProductModelState } from "../projection/types.js";
+import type { DeliverableState, ProductModelState } from "../projection/types.js";
 import { WORK_PACKAGE_SIZES, type DeliverableStatus, type EntityType, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
 
 /** Whether a value is one of the sizes a work package may have. */
@@ -53,14 +53,17 @@ export function describeLoop(loop: string[]): string {
   return loop.join(" → ");
 }
 
-/** A work package's status, worked out from its deliverables rather than recorded. */
-export type WorkPackageStatus = "not_started" | "in_progress" | "done";
+/** A work package's status, worked out from its deliverables, or delivered once that is recorded. */
+export type WorkPackageStatus = "not_started" | "in_progress" | "done" | "delivered";
 
 /**
- * Not started while every deliverable is, or when there are none; done when
- * every deliverable is; in progress otherwise.
+ * Delivered once recorded; otherwise not started while every deliverable is,
+ * or when there are none; done when every deliverable is; in progress otherwise.
  */
-export function workPackageStatus(deliverables: Array<{ status: DeliverableStatus }>): WorkPackageStatus {
+export function workPackageStatus(deliverables: Array<{ status: DeliverableStatus }>, delivered = false): WorkPackageStatus {
+  if (delivered) {
+    return "delivered";
+  }
   if (deliverables.every((deliverable) => deliverable.status === "not_started")) {
     return "not_started";
   }
@@ -71,14 +74,28 @@ export function workPackageStatus(deliverables: Array<{ status: DeliverableStatu
  * Why a work package or deliverable event cannot be applied to a state, or null
  * when it can. These are the rules that hold across entities, so a branch event
  * can break them even when every entity it expected is unchanged: a criterion
- * in two unfinished deliverables, or a loop of dependencies.
+ * in two unfinished deliverables, a loop of dependencies, a change to a
+ * delivered work package, or delivering one whose deliverables are not all done.
  */
 export function planningRuleBroken(event: ProductEvent, state: ProductModelState): { entityType: EntityType; entityId: string; rule: string } | null {
+  const locked = deliveredWorkPackageChanged(event, state);
+  if (locked) {
+    return { entityType: "work_package", entityId: locked, rule: deliveredMessage(locked) };
+  }
+  if (event.type === "WorkPackageDelivered") {
+    const notDone = deliverablesNotDone(state, event.payload.work_package_id);
+    if (notDone.length > 0) {
+      return {
+        entityType: "work_package",
+        entityId: event.payload.work_package_id,
+        rule: `${event.payload.work_package_id} cannot be delivered, because ${notDone.map((deliverable) => deliverable.id).join(", ")} ${notDone.length === 1 ? "is" : "are"} not done.`,
+      };
+    }
+  }
   if (event.type === "DeliverableCriterionAdded") {
     const { acceptance_criterion_id: criterionId, deliverable_id: deliverableId } = event.payload;
-    const holder = [...state.deliverables.values()].find((deliverable) =>
-      deliverable.id !== deliverableId && deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === criterionId));
-    if (holder) {
+    const holder = unfinishedDeliverableContaining(state, criterionId);
+    if (holder && holder.id !== deliverableId) {
       return {
         entityType: "acceptance_criterion",
         entityId: criterionId,
@@ -98,4 +115,70 @@ export function planningRuleBroken(event: ProductEvent, state: ProductModelState
     }
   }
   return null;
+}
+
+/** Whether a work package is delivered, which locks it and its deliverables. */
+export function isDelivered(state: ProductModelState, workPackageId: string): boolean {
+  return state.workPackages.get(workPackageId)?.delivered !== undefined;
+}
+
+/** Whether a deliverable is unfinished: not in a delivered work package. */
+export function isUnfinished(state: ProductModelState, deliverable: DeliverableState): boolean {
+  return !isDelivered(state, deliverable.workPackageId);
+}
+
+/** The unfinished deliverable holding an acceptance criterion, if any. There is at most one. */
+export function unfinishedDeliverableContaining(state: ProductModelState, acceptanceCriterionId: string): DeliverableState | undefined {
+  return [...state.deliverables.values()].find((deliverable) =>
+    isUnfinished(state, deliverable) && deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
+}
+
+/** The deliverables of a work package that are not done, in id order. */
+export function deliverablesNotDone(state: ProductModelState, workPackageId: string): DeliverableState[] {
+  return (state.workPackages.get(workPackageId)?.deliverableIds ?? [])
+    .map((id) => state.deliverables.get(id))
+    .filter((deliverable): deliverable is DeliverableState => deliverable !== undefined && deliverable.status !== "done");
+}
+
+/** What a command says when it would change a delivered work package. */
+export function deliveredMessage(workPackageId: string): string {
+  return `${workPackageId} is delivered, so it and its deliverables cannot be changed.`;
+}
+
+/**
+ * The delivered work package an event would change, or null when it changes
+ * none. A link from another work package to a delivered one does not change it.
+ */
+export function deliveredWorkPackageChanged(typeAndPayload: Pick<ProductEvent, "type" | "payload">, state: ProductModelState): string | null {
+  // The type and payload of an event always match, so it can be read as a whole event.
+  const event = typeAndPayload as ProductEvent;
+  const ofDeliverable = (deliverableId: string) => state.deliverables.get(deliverableId)?.workPackageId;
+  let workPackageIds: Array<string | undefined> = [];
+  switch (event.type) {
+    case "WorkPackageChanged":
+    case "WorkPackageDependencyAdded":
+    case "WorkPackageDependencyRemoved":
+    case "WorkPackageContextAdded":
+    case "WorkPackageContextRemoved":
+    case "WorkPackageDelivered":
+    case "DeliverableAdded":
+      workPackageIds = [event.payload.work_package_id];
+      break;
+    case "DeliverableMovedToWorkPackage":
+      workPackageIds = [ofDeliverable(event.payload.deliverable_id), event.payload.work_package_id];
+      break;
+    case "DeliverableChanged":
+    case "DeliverableStatusChanged":
+    case "DeliverableCriterionAdded":
+    case "DeliverableCriterionRemoved":
+    case "DeliverableCriterionUpdated":
+      workPackageIds = [ofDeliverable(event.payload.deliverable_id)];
+      break;
+    case "DeliverableCriterionMoved":
+      workPackageIds = [ofDeliverable(event.payload.from_deliverable_id), ofDeliverable(event.payload.to_deliverable_id)];
+      break;
+    default:
+      return null;
+  }
+  return workPackageIds.find((id): id is string => id !== undefined && isDelivered(state, id)) ?? null;
 }

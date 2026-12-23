@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:05b93baa93013e9f -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:c07390d09f308f01 -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -27,7 +27,7 @@ Run `npx product-factory <command> --help` for each command's options. Give a wo
 - Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
-- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`, `set-deliverable-status`
+- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`, `set-deliverable-status`, `deliver-work-package`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
@@ -533,6 +533,8 @@ npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterio
 
 `set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit, so commit the work first. A criteria deliverable can be done only when local test runs show every test scenario under its criteria passing: each scenario's latest local result must be a pass, not invalidated since by rewording the scenario or its criterion. Declared platforms and runs imported from CI do not block it; the local runs used are recorded as evidence. A work package's status is worked out from its deliverables: not started, in progress, or done when all are.
 
+`deliver-work-package --work-package WP-001` records a work package as delivered, on any branch, once every deliverable is done and the same local test check still passes; it records the commit and the runs used, so commit first. Delivered locks the work package and its deliverables: every command that would change them refuses, though other work packages can still depend on it or refer to it, and its criteria can be planned again in new deliverables. A criterion can be in only one unfinished deliverable, one not in a delivered work package.
+
 ---
 
 ## Agent Workflow Expectations
@@ -590,6 +592,7 @@ Use:
 - `create-deliverable`, `change-deliverable`, `move-deliverable`
 - `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`
 - `set-deliverable-status`
+- `deliver-work-package`
 
 Always use these. Never write, edit or delete event files by hand.
 
@@ -689,6 +692,7 @@ The current vertical slice supports:
 - `DeliverableCriterionMoved`
 - `DeliverableCriterionUpdated`
 - `DeliverableStatusChanged`
+- `WorkPackageDelivered`
 
 The current model depth is:
 

@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 148
 - Acceptance Criteria: 449
-- Tests: 455
-- Projected from events: 1715
-- Last event: EVT-20261223-0068 @ 2026-12-23T08:52:25.282Z
+- Tests: 462
+- Projected from events: 1723
+- Last event: EVT-20261223-0076 @ 2026-12-23T09:17:28.519Z
 
 # Capabilities
 
@@ -1323,15 +1323,15 @@ Requirements:
 
 - **REQ-144**: The system shall let deliver-work-package record that a work package is delivered, which locks it and its deliverables.
   - Acceptance criteria:
-    - **AC-427**: Given a work package whose deliverables are all done or deprecated, and whose tests all pass on the same terms as for done, when deliver-work-package is run on any branch, then one event records it as delivered, with the commit and the runs used.
-    - **AC-428**: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable.
-    - **AC-429**: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing.
-    - **AC-430**: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered.
-    - **AC-431**: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added.
+    - **AC-427**: Given a work package whose deliverables are all done or deprecated, and whose tests all pass on the same terms as for done, when deliver-work-package is run on any branch, then one event records it as delivered, with the commit and the runs used. `TEST-456`.
+    - **AC-428**: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable. `TEST-457`.
+    - **AC-429**: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing. `TEST-458`.
+    - **AC-430**: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered. `TEST-459`, `TEST-460`.
+    - **AC-431**: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added. `TEST-461`.
 
 - **REQ-145**: A criterion shall be in only one unfinished deliverable, where unfinished means neither deprecated nor in a delivered work package.
   - Acceptance criteria:
-    - **AC-432**: Given a criterion in a deliverable of a delivered work package, when it is added to a new deliverable, then it is added.
+    - **AC-432**: Given a criterion in a deliverable of a delivered work package, when it is added to a new deliverable, then it is added. `TEST-462`.
 
 - **REQ-146**: The system shall let a deliverable that is no longer wanted be deprecated, with a reason.
   - Acceptance criteria:
