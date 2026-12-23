@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0255
+type: TestCreated
+occurred_at: 2026-12-23T15:22:31.394Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-464
+        expected_revision: 1
+payload:
+  test_id: TEST-498
+  acceptance_criterion_id: AC-464
+  description: On a branch, add a criterion, plan it, pass its test and deliver
+    its work package, then reword another delivered criterion; the delta page
+    shows the first as delivered in its deliverable and work package and does
+    not count it as not planned, and counts the reworded one as not planned.

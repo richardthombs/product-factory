@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0170
+type: TestCreated
+occurred_at: 2026-12-23T12:55:47.284Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-453
+        expected_revision: 1
+payload:
+  test_id: TEST-479
+  acceptance_criterion_id: AC-453
+  description: On a branch, set an existing deliverable to in progress, move
+    another to a different work package and deprecate a third; the delta page
+    labels them status changed with In progress, moved and deprecated.

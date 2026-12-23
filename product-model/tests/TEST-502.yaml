@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-395
+description: With the review server open on one branch that added a capability, another branch that added a different capability is checked out; within five seconds, and without a request, the server pushes a projection whose delta shows the second branch's capability and not the first's, with a reconciliation result.
+id: TEST-502
+last_event_id: EVT-20261223-0281
+revision: 2

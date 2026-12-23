@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-450
+  - AC-451
+  - AC-452
+  - AC-453
+  - AC-454
+  - AC-455
+description: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
+feature_id: FEAT-048
+id: REQ-149
+last_event_id: EVT-20261223-0166
+revision: 7

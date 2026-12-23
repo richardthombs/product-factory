@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-453
+description: On a branch, set an existing deliverable to in progress, move another to a different work package and deprecate a third; the delta page labels them status changed with In progress, moved and deprecated.
+id: TEST-479
+last_event_id: EVT-20261223-0170
+revision: 1

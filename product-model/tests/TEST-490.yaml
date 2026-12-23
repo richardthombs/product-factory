@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-384
+description: On a branch, reword an acceptance criterion and rename a feature; on the delta page, their details show the text and name at the merge-base and on the branch, with removed words struck through and added words marked.
+id: TEST-490
+last_event_id: EVT-20261223-0237
+revision: 1

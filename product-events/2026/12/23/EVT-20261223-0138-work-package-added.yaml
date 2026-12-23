@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0138
+type: WorkPackageAdded
+occurred_at: 2026-12-23T11:01:44.201Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-019
+  name: Document and try the delta page
+  brief: >-
+    Describe the Branch delta tab in the README, beside the Product model and
+    Work packages tabs: what it compares and against which branch, before and
+    after, reconciliation, planning, and that it updates itself.
+
+
+    Then ask the product owner to try it on a branch with product changes.
+  size: small

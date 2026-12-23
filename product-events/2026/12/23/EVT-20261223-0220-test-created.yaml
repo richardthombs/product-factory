@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0220
+type: TestCreated
+occurred_at: 2026-12-23T14:07:37.592Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-462
+        expected_revision: 1
+payload:
+  test_id: TEST-488
+  acceptance_criterion_id: AC-462
+  description: In the work packages view, scroll the details down, then select
+    another work package in the list; the details are scrolled back to the top.

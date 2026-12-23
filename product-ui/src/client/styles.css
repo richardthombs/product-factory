@@ -1182,3 +1182,196 @@ code {
 .pf-deliverable__deprecated {
   margin: 0.35rem 0 0;
 }
+/* The branch delta view: what the branch changed, under its parents. */
+.pf-delta__message {
+  margin: 1rem 1.5rem;
+}
+
+.pf-delta__changes {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.pf-badge--delta-added {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #116329;
+}
+
+.pf-badge--delta-changed,
+.pf-badge--delta-status_changed {
+  background: #ddf4ff;
+  border-color: #b6e3ff;
+  color: #0550ae;
+}
+
+.pf-badge--delta-moved {
+  background: #fbefff;
+  border-color: #ecd8ff;
+  color: #6639ba;
+}
+
+.pf-badge--delta-deprecated {
+  background: #ffebe9;
+  border-color: #ffcecb;
+  color: #a40e26;
+}
+.pf-delta__heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf-delta__detail {
+  margin: 0 0 0.25rem 0;
+  padding-left: 0.2rem;
+  color: var(--pf-muted);
+  font-size: 0.9rem;
+}
+
+.pf-badge--delta-delivered {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #116329;
+}
+/* The delta tree: the product model tree's rows, with notes on what changed beneath some. */
+.pf-delta__row > .pf-delta__changes:empty {
+  display: none;
+}
+
+.pf-delta .pf-delta__summary {
+  margin: 0 0 0.5rem;
+  color: var(--pf-muted);
+  font-size: 0.9rem;
+}
+
+.pf-delta .pf-delta__detail {
+  margin: 0 0 0.2rem 1.85rem;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.pf-delta .pf-delta__heading:first-of-type {
+  margin-top: 0.5rem;
+}
+
+.pf-delta__entity--context > .pf-tree__row .pf-tree__summary {
+  color: var(--pf-muted);
+}
+
+.pf-delta__open {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.pf-delta__details [data-delta-selected] {
+  outline: 2px solid var(--pf-accent, #0969da);
+  outline-offset: 2px;
+}
+.pf-delta__row .pf-node-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pf-delta__row .pf-work-packages__progress {
+  white-space: nowrap;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+/* Before and after, in the delta page's details. */
+.pf-delta__before-after {
+  margin: 0.4rem 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #b6e3ff;
+  background: #f6fbff;
+  font-size: 0.92rem;
+}
+
+.pf-delta__before-after p {
+  margin: 0.15rem 0;
+}
+
+.pf-delta__when {
+  color: var(--pf-muted);
+}
+
+.pf-delta__before {
+  color: var(--pf-muted);
+}
+
+.pf-delta__deprecated {
+  color: #a40e26;
+}
+/* Reconciliation and planning on the delta page. */
+.pf-delta__reconciliation,
+.pf-delta__planning {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pf-delta__reconciliation p,
+.pf-delta__reconciliation ul {
+  margin: 0;
+}
+
+.pf-delta__reconciliation ul {
+  padding-left: 1.1rem;
+}
+
+.pf-delta__reconciliation--clean {
+  color: #116329;
+}
+
+.pf-delta__reconciliation--conflicts {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ffcecb;
+  border-radius: 6px;
+  background: #ffebe9;
+  color: #82071e;
+}
+
+.pf-delta__reconciliation--unavailable,
+.pf-delta__planning--unplanned {
+  color: var(--pf-warning-text);
+}
+
+.pf-delta__flags {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.pf-badge--conflict {
+  background: #ffebe9;
+  border-color: #ff8182;
+  color: #a40e26;
+  font-weight: 600;
+}
+
+.pf-badge--unplanned {
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+.pf-delta__conflict {
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid #ff8182;
+  background: #fff5f5;
+  font-size: 0.92rem;
+}
+
+.pf-delta__planned {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--pf-muted);
+}
+
+.pf-delta__planned--none {
+  color: var(--pf-warning-text);
+}

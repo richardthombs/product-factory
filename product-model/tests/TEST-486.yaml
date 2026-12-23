@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-460
+description: In the product model view, scroll the details panel down, then select another entity in the tree; the details panel is scrolled back to the top.
+id: TEST-486
+last_event_id: EVT-20261223-0210
+revision: 1

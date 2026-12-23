@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-452
+last_event_id: EVT-20261223-0169
+requirement_id: REQ-149
+revision: 2
+tests:
+  - TEST-478
+text: Given a branch that changes an existing deliverable's name, description or done-when, or adds, removes, moves or updates its criteria, when the delta page is opened, then it shows the deliverable under its work package labelled changed, and names the criteria added to it or removed from it.

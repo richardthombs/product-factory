@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0238
+type: TestCreated
+occurred_at: 2026-12-23T14:41:37.117Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-385
+        expected_revision: 1
+payload:
+  test_id: TEST-491
+  acceptance_criterion_id: AC-385
+  description: On a branch, add a requirement; on the delta page, its details show
+    only its description on the branch, with nothing from the merge-base.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-463
+description: On the delta page, select a feature with one reworded criterion and an unchanged criterion and requirement beneath it, then a work package with one changed and one unchanged deliverable; the details show the feature down to the reworded criterion, labelled changed, without the unchanged ones, and the work package with only the changed deliverable.
+id: TEST-489
+last_event_id: EVT-20261223-0228
+revision: 1

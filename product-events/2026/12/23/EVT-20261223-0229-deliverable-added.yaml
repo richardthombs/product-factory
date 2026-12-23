@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261223-0229
+type: DeliverableAdded
+occurred_at: 2026-12-23T14:20:33.745Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-029
+  work_package_id: WP-021
+  kind: criteria
+  name: Only changes in the details
+  description: The delta page's details show the selected item and only what the
+    branch added or modified beneath it.

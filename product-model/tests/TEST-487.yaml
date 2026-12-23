@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-461
+description: On the delta page, scroll the details panel down, then select an entity, a work package and a deliverable in turn; the panel is scrolled to the top for the entity and the work package, and to the start of the deliverable for the deliverable.
+id: TEST-487
+last_event_id: EVT-20261223-0213
+revision: 1

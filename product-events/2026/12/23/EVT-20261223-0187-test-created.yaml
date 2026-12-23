@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0187
+type: TestCreated
+occurred_at: 2026-12-23T13:22:24.721Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-456
+        expected_revision: 1
+payload:
+  test_id: TEST-482
+  acceptance_criterion_id: AC-456
+  description: On the delta page, select a changed acceptance criterion, then a
+    work package, then a deliverable; the details beside the tree show the
+    criterion as the product model view does, then the work package as the work
+    packages view does, with the deliverable's work package for the deliverable.

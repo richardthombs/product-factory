@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-460
+last_event_id: EVT-20261223-0210
+requirement_id: REQ-027
+revision: 2
+tests:
+  - TEST-486
+text: Given the details panel has been scrolled down, when another entity is selected, then the panel is scrolled back to the top so the start of the selected entity is visible.

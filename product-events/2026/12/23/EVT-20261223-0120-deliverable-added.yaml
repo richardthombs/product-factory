@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261223-0120
+type: DeliverableAdded
+occurred_at: 2026-12-23T11:00:42.299Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-020
+  work_package_id: WP-016
+  kind: criteria
+  name: Before and after
+  description: Each changed entity as it was at the merge-base and as it is on the branch.

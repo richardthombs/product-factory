@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0240
+type: TestCreated
+occurred_at: 2026-12-23T14:41:44.002Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-387
+        expected_revision: 1
+payload:
+  test_id: TEST-493
+  acceptance_criterion_id: AC-387
+  description: On a branch, move a test scenario to another acceptance criterion;
+    on the delta page, its details show the criterion it was under at the
+    merge-base and the one it is under on the branch, each by id and text.

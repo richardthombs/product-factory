@@ -577,3 +577,18 @@ describe("delivered work packages and deprecated deliverables", () => {
     expect(select("WP-004").querySelector(".pf-work-package__status .pf-badge--status")!.textContent).toBe("Not started");
   });
 });
+
+describe("the work package details panel", () => {
+  it("scrolls back to the top when another work package is selected [TEST-488]", () => {
+    render(<ProductModelView projection={withWorkPackages([workPackage("WP-001", "First"), workPackage("WP-002", "Second")])} />);
+    openWorkPackages();
+    const list = screen.getByRole("navigation", { name: "Work packages" });
+    const details = screen.getByRole("region", { name: "Work package details" });
+
+    fireEvent.click(within(list).getByRole("button", { name: /^WP-001/ }));
+    details.scrollTop = 500;
+    fireEvent.click(within(list).getByRole("button", { name: /^WP-002/ }));
+    expect(details.querySelector(".pf-details__id")!.textContent).toBe("WP-002");
+    expect(details.scrollTop).toBe(0);
+  });
+});

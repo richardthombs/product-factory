@@ -1,0 +1,41 @@
+format_version: 1
+id: EVT-20261223-0173
+type: WorkPackageAdded
+occurred_at: 2026-12-23T12:56:11.042Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-020
+  name: Work packages on the delta page
+  brief: >-
+    Add a **Work packages** section to the delta page, below the product
+    changes, showing what the branch did to work packages and deliverables
+    (REQ-149).
+
+
+    - **Working it out.** From the same branch events as the product changes,
+    and the state at the merge-base, work out for each work package whether the
+    branch added, changed or delivered it, and which of its name, brief, size,
+    dependencies and context changed (AC-450, AC-451, AC-454). For each
+    deliverable, whether it was added, changed, moved, deprecated or given a new
+    status, which of its name, description and done-when changed, and which
+    criteria were added to it or removed from it, counting a criterion moved
+    between deliverables as removed from one and added to the other (AC-452,
+    AC-453). Keep this beside `productChanges`, in `product-tools/src/delta`, so
+    the `branch-delta` command could use it later; leave the command unchanged.
+
+    - **The page.** Each changed work package with its changed deliverables
+    beneath it, labelled as the product entities are, plus Delivered; a work
+    package shown only because a deliverable in it changed is shown as context.
+    A moved deliverable is shown under the work package it moved to. Ids open
+    the work package in the work packages view.
+
+    - **No product changes.** When the branch changed only work packages, say
+    the product itself has not changed and still show the section (AC-455). The
+    tab's count includes work packages and deliverables.
+
+
+    Old and new values, such as a brief before and after or a deprecation
+    reason, come with WP-016's before and after.
+  size: medium

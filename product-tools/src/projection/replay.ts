@@ -23,6 +23,23 @@ type ReplayAccumulator = Omit<ProductModelState, "product"> & {
 };
 
 export function replayEvents(events: LoadedEvent[]): ProductModelState {
+  const replay = createReplay(events);
+  const state = replay.state();
+  if (!state) {
+    throw new Error("Cannot replay events: product was never created");
+  }
+  return state;
+}
+
+/** A replay that can go on applying events one at a time, for checking each against the state before it. */
+export type Replay = {
+  /** The state so far, or null until the product has been created. It changes as events are applied. */
+  state(): ProductModelState | null;
+  apply(loaded: LoadedEvent): void;
+};
+
+/** Replays the given events, and lets more be applied after them without replaying from the start. */
+export function createReplay(events: LoadedEvent[]): Replay {
   const state: ReplayAccumulator = {
     product: null,
     capabilities: new Map<string, CapabilityState>(),
@@ -39,20 +56,22 @@ export function replayEvents(events: LoadedEvent[]): ProductModelState {
     applyLoadedEvent(state, loaded);
   }
 
-  if (!state.product) {
-    throw new Error("Cannot replay events: product was never created");
-  }
-
   return {
-    product: state.product,
-    capabilities: state.capabilities,
-    features: state.features,
-    requirements: state.requirements,
-    acceptanceCriteria: state.acceptanceCriteria,
-    tests: state.tests,
-    workPackages: state.workPackages,
-    deliverables: state.deliverables,
-    entityRevisions: state.entityRevisions,
+    state: () =>
+      state.product
+        ? {
+            product: state.product,
+            capabilities: state.capabilities,
+            features: state.features,
+            requirements: state.requirements,
+            acceptanceCriteria: state.acceptanceCriteria,
+            tests: state.tests,
+            workPackages: state.workPackages,
+            deliverables: state.deliverables,
+            entityRevisions: state.entityRevisions,
+          }
+        : null,
+    apply: (loaded) => applyLoadedEvent(state, loaded),
   };
 }
 

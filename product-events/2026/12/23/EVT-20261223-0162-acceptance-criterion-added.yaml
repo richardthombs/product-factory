@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0162
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T12:55:11.233Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-149
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-451
+  requirement_id: REQ-149
+  text: Given a branch that changes an existing work package's name, brief, size,
+    dependencies or context, when the delta page is opened, then it shows the
+    work package labelled changed and says which of those changed.

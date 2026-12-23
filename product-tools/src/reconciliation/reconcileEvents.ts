@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import { getCurrentBranchName, loadGitBranchEvents, resolveGitRevision } from "../delta/gitEvents.js";
-import { getEntityRevision, replayEvents } from "../projection/replay.js";
+import { createReplay, getEntityRevision, replayEvents } from "../projection/replay.js";
 import { compareLoadedEvents, validateEvents, validateLoadedEvents } from "../validation/validateEvents.js";
 import type { LoadedEvent } from "../validation/types.js";
 import type { ProductModelState } from "../projection/types.js";
@@ -29,20 +29,48 @@ export async function reconcileEvents(options: ReconcileEventsOptions): Promise<
   }
 
   const currentState = replayEvents(currentValidation.events);
-  const baseState = baseValidation.events.length > 0 ? replayEvents(baseValidation.events) : null;
-  const baseEventIds = new Set(baseValidation.events.map(({ event }) => event.id));
-  const branchOnlyEvents = currentValidation.events
+  const result = reconcileLoadedEvents(baseValidation.events, currentValidation.events, cwd);
+
+  return {
+    base_branch: options.baseBranch,
+    current_branch: await getCurrentBranchName(cwd),
+    base_commit: await resolveGitRevision(options.baseBranch, cwd),
+    product_id: currentState.product.id,
+    events_root: path.relative(cwd, eventsRoot).replaceAll("\\", "/") || "product-events",
+    base_event_count: baseValidation.events.length,
+    current_event_count: currentValidation.events.length,
+    ...result,
+  };
+}
+
+/** What checking a branch's events against a base branch's found, without the names of the branches. */
+export type LoadedReconciliation = Pick<
+  ReconciliationReport,
+  "branch_only_event_count" | "checked_event_count" | "clean_event_count" | "conflicting_event_count" | "status" | "clean_event_ids" | "conflicts" | "next_action"
+>;
+
+/**
+ * Checks the events in `currentEvents` and not in `baseEvents`, in replay
+ * order, against the base events and those before them: each event's
+ * expected revisions, then the planning rules. Stops at the first event that
+ * conflicts. File paths are reported relative to `cwd`.
+ */
+export function reconcileLoadedEvents(baseEvents: LoadedEvent[], currentEvents: LoadedEvent[], cwd: string): LoadedReconciliation {
+  const baseState = baseEvents.length > 0 ? replayEvents(baseEvents) : null;
+  const baseEventIds = new Set(baseEvents.map(({ event }) => event.id));
+  const branchOnlyEvents = currentEvents
     .filter(({ event }) => !baseEventIds.has(event.id))
     .sort(compareLoadedEvents);
 
-  const appliedEvents = [...baseValidation.events];
-  let replayState: ProductModelState | null = baseState;
+  // Applied one event at a time on top of the base, rather than replayed from the start for each.
+  const replay = createReplay(baseEvents);
   const cleanEventIds: string[] = [];
   const conflicts: ReconciliationConflict[] = [];
   let checkedEventCount = 0;
 
   for (const loaded of branchOnlyEvents) {
     checkedEventCount += 1;
+    const replayState = replay.state();
     const eventConflicts = reconcilePreconditions(loaded, replayState, baseState, cwd);
     const ruleConflict = eventConflicts.length === 0 && replayState ? reconcileRules(loaded, replayState, cwd) : null;
     if (ruleConflict) {
@@ -53,19 +81,11 @@ export async function reconcileEvents(options: ReconcileEventsOptions): Promise<
       break;
     }
 
-    appliedEvents.push(loaded);
-    replayState = replayEvents(appliedEvents);
+    replay.apply(loaded);
     cleanEventIds.push(loaded.event.id);
   }
 
   return {
-    base_branch: options.baseBranch,
-    current_branch: await getCurrentBranchName(cwd),
-    base_commit: await resolveGitRevision(options.baseBranch, cwd),
-    product_id: currentState.product.id,
-    events_root: path.relative(cwd, eventsRoot).replaceAll("\\", "/") || "product-events",
-    base_event_count: baseValidation.events.length,
-    current_event_count: currentValidation.events.length,
     branch_only_event_count: branchOnlyEvents.length,
     checked_event_count: checkedEventCount,
     clean_event_count: cleanEventIds.length,
@@ -144,6 +164,7 @@ function buildConflict(
     ...(actualLastAcceptedEntityEventId
       ? { actual_last_entity_event_id: actualLastAcceptedEntityEventId }
       : {}),
+    base_event_ids: acceptedRevision ? acceptedRevision.eventIds.slice(Math.min(precondition.expected_revision, acceptedRevision.eventIds.length)) : [],
     resolution: "manual_reconcile_required",
   };
 }

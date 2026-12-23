@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0218
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T14:02:09.261Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-016
+        expected_revision: 18
+payload:
+  feature_id: FEAT-016
+  status: implemented
+  reason: "AC-460 built: the details panel scrolls back to the top when another
+    entity is selected (DEL-028 done at fb5115c)."

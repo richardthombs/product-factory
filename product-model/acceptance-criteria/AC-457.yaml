@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-457
+last_event_id: EVT-20261223-0188
+requirement_id: REQ-131
+revision: 2
+tests:
+  - TEST-483
+text: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree.

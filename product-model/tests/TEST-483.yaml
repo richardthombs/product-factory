@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-457
+description: On the delta page, collapse a changed feature and a changed work package; their children are hidden, and expanding them shows the children again.
+id: TEST-483
+last_event_id: EVT-20261223-0188
+revision: 1

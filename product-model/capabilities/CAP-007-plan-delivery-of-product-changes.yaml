@@ -11,8 +11,8 @@ feature_ids:
   - FEAT-048
   - FEAT-049
 id: CAP-007
-last_event_id: EVT-20261223-0111
+last_event_id: EVT-20261223-0269
 name: Plan delivery of product changes
-revision: 10
-status: partially_delivered
-status_reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
+revision: 11
+status: delivered
+status_reason: "All its features are implemented: branch delta, reconciliation, derived work packages, and recording, reviewing and tracking delivery of work packages, with the Branch delta tab (FEAT-048)."

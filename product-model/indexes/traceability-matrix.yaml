@@ -545,6 +545,10 @@ capabilities:
                 tests:
                   - TEST-051
                 text: Given the details panel shows the tree below the selected entity, when the user selects a descendant in it, then that descendant becomes the selected entity.
+              - acceptance_criterion_id: AC-460
+                tests:
+                  - TEST-486
+                text: Given the details panel has been scrolled down, when another entity is selected, then the panel is scrolled back to the top so the start of the selected entity is visible.
             description: The system shall show the selected entity in the review UI details panel together with all of its descendants, down to tests.
             requirement_id: REQ-027
           - acceptance_criteria:
@@ -587,7 +591,7 @@ capabilities:
             description: The system shall open the review UI navigation tree with capabilities expanded and features collapsed, and reveal the selected entity in the tree.
             requirement_id: REQ-030
         status: implemented
-        status_reason: Navigation tree default expansion and selection reveal implemented; all acceptance criteria have linked tests.
+        status_reason: "AC-460 built: the details panel scrolls back to the top when another entity is selected (DEL-028 done at fb5115c)."
       - feature_id: FEAT-017
         feature_name: Publish event notifications
         requirements:
@@ -2276,6 +2280,10 @@ capabilities:
                 tests:
                   - TEST-429
                 text: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown.
+              - acceptance_criterion_id: AC-462
+                tests:
+                  - TEST-488
+                text: Given the work package details have been scrolled down, when another work package is selected, then the details are scrolled back to the top so the start of the selected work package is visible.
             description: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
             requirement_id: REQ-137
           - acceptance_criteria:
@@ -2320,78 +2328,154 @@ capabilities:
             description: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
             requirement_id: REQ-140
         status: implemented
-        status_reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
+        status_reason: "AC-462 built: the work package details scroll back to the top when another work package is selected (DEL-028 done at 8596e1f)."
       - feature_id: FEAT-048
         feature_name: Review branch delta
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-379
-                tests: []
+                tests:
+                  - TEST-471
                 text: "Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed."
               - acceptance_criterion_id: AC-380
-                tests: []
+                tests:
+                  - TEST-472
                 text: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
               - acceptance_criterion_id: AC-381
-                tests: []
+                tests:
+                  - TEST-473
                 text: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
               - acceptance_criterion_id: AC-382
-                tests: []
+                tests:
+                  - TEST-474
                 text: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
               - acceptance_criterion_id: AC-383
-                tests: []
+                tests:
+                  - TEST-475
                 text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+              - acceptance_criterion_id: AC-456
+                tests:
+                  - TEST-482
+                text: Given the delta page is open, when a changed entity, work package or deliverable is selected in its tree, then its details are shown beside the tree, as in the product model view or the work packages view.
+              - acceptance_criterion_id: AC-457
+                tests:
+                  - TEST-483
+                text: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree.
+              - acceptance_criterion_id: AC-458
+                tests:
+                  - TEST-484
+                text: Given the delta page has just opened, when its tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden, as in the product model tree.
+              - acceptance_criterion_id: AC-459
+                tests:
+                  - TEST-485
+                text: Given an entity hidden inside a collapsed part of the delta page's tree, when it is selected, for example from the details panel, then the tree expands its ancestors so the selected entity is visible.
+              - acceptance_criterion_id: AC-461
+                tests:
+                  - TEST-487
+                text: Given the delta page's details panel has been scrolled down, when another entity or work package is selected, then the panel is scrolled back to the top so the start of the selected item is visible, and for a deliverable it is scrolled to the start of that deliverable.
+              - acceptance_criterion_id: AC-463
+                tests:
+                  - TEST-489
+                text: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed.
+              - acceptance_criterion_id: AC-465
+                tests:
+                  - TEST-503
+                text: Given the delta page has just opened, when its tree shows work packages, then each work package is collapsed so its deliverables are hidden, and selecting a deliverable, for example from the details panel, expands its work package.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
           - acceptance_criteria:
               - acceptance_criterion_id: AC-384
-                tests: []
+                tests:
+                  - TEST-490
                 text: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
               - acceptance_criterion_id: AC-385
-                tests: []
+                tests:
+                  - TEST-491
                 text: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
               - acceptance_criterion_id: AC-386
-                tests: []
+                tests:
+                  - TEST-492
                 text: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
               - acceptance_criterion_id: AC-387
-                tests: []
+                tests:
+                  - TEST-493
                 text: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
             description: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
             requirement_id: REQ-132
           - acceptance_criteria:
               - acceptance_criterion_id: AC-388
-                tests: []
+                tests:
+                  - TEST-494
                 text: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
               - acceptance_criterion_id: AC-389
-                tests: []
+                tests:
+                  - TEST-495
                 text: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
             description: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
             requirement_id: REQ-133
           - acceptance_criteria:
               - acceptance_criterion_id: AC-390
-                tests: []
+                tests:
+                  - TEST-496
                 text: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
               - acceptance_criterion_id: AC-391
-                tests: []
+                tests:
+                  - TEST-497
                 text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+              - acceptance_criterion_id: AC-464
+                tests:
+                  - TEST-498
+                text: Given a changed acceptance criterion delivered, at its current text, in a delivered work package, when the delta page is opened, then it shows that deliverable and work package as having delivered it, and does not count it as not planned.
             description: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
             requirement_id: REQ-134
           - acceptance_criteria:
               - acceptance_criterion_id: AC-392
-                tests: []
+                tests:
+                  - TEST-499
                 text: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
               - acceptance_criterion_id: AC-393
-                tests: []
+                tests:
+                  - TEST-500
                 text: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
               - acceptance_criterion_id: AC-394
-                tests: []
+                tests:
+                  - TEST-501
                 text: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
               - acceptance_criterion_id: AC-395
-                tests: []
+                tests:
+                  - TEST-502
                 text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
             description: "The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves."
             requirement_id: REQ-135
-        status: defining
-        status_reason: "Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates."
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-450
+                tests:
+                  - TEST-476
+                text: Given a branch that adds a work package with deliverables, when the delta page is opened, then it shows the work package and its deliverables in a work packages section, each labelled added.
+              - acceptance_criterion_id: AC-451
+                tests:
+                  - TEST-477
+                text: Given a branch that changes an existing work package's name, brief, size, dependencies or context, when the delta page is opened, then it shows the work package labelled changed and says which of those changed.
+              - acceptance_criterion_id: AC-452
+                tests:
+                  - TEST-478
+                text: Given a branch that changes an existing deliverable's name, description or done-when, or adds, removes, moves or updates its criteria, when the delta page is opened, then it shows the deliverable under its work package labelled changed, and names the criteria added to it or removed from it.
+              - acceptance_criterion_id: AC-453
+                tests:
+                  - TEST-479
+                text: Given a branch that sets a deliverable's status, moves it to another work package, or deprecates it, when the delta page is opened, then it shows the deliverable labelled status changed with the new status, moved or deprecated.
+              - acceptance_criterion_id: AC-454
+                tests:
+                  - TEST-480
+                text: Given a branch that delivers a work package, when the delta page is opened, then it shows the work package labelled delivered.
+              - acceptance_criterion_id: AC-455
+                tests:
+                  - TEST-481
+                text: Given a branch whose only changes are to work packages, when the delta page is opened, then it shows those changes and says the product itself has not changed, rather than that nothing changed.
+            description: The delta page shall show the work packages and deliverables the branch added, changed, delivered or deprecated, in a section of their own, with each deliverable under its work package and labelled with how it changed.
+            requirement_id: REQ-149
+        status: implemented
+        status_reason: "AC-465 is built: work packages start collapsed in the delta page's tree (DEL-030 done)."
       - feature_id: FEAT-049
         feature_name: Track delivery of work packages
         requirements:
@@ -2551,7 +2635,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1758
-  last_event_id: EVT-20261223-0111
-  last_occurred_at: 2026-12-23T10:31:34.222Z
-  test_count: 470
+  event_count: 1931
+  last_event_id: EVT-20261223-0284
+  last_occurred_at: 2026-12-23T20:29:38.217Z
+  test_count: 503

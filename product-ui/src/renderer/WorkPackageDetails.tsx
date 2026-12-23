@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import type { ReactNode } from "react";
 import type { DeliverableView, DeliveryEvidenceView, NodeTestStatusView, PlannedCriterionView, WorkPackageView } from "../contract/projectionViewModel.js";
 import { StatusBadge } from "./Badges.js";
-import { Changelog, Fact } from "./EntityDetails.js";
+import { Changelog, Fact, type DetailsFilter } from "./EntityDetails.js";
 import { TestStatusPills } from "./TestResults.js";
 import { TextDifference } from "./TextDifference.js";
 
@@ -28,6 +29,8 @@ export type WorkPackageDetailsProps = {
   onOpenCriterion?: (id: string) => void;
   /** An acceptance criterion as it is now, to show how an out-of-date criterion has changed since it was planned. */
   currentCriterion?: (id: string) => CurrentCriterion | undefined;
+  /** Shows only some of its deliverables, each with a mark, as the delta page does. Omit to show them all. */
+  filter?: DetailsFilter;
 };
 
 /** An acceptance criterion's text, whether it is deprecated, and its test status, as they are now. */
@@ -68,7 +71,8 @@ export function workPackagesNeeding(id: string, workPackages: WorkPackageView[])
 }
 
 /** A work package's brief, size, links to other work packages, deliverables and changes. */
-export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpenCriterion, currentCriterion }: WorkPackageDetailsProps) {
+export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpenCriterion, currentCriterion, filter }: WorkPackageDetailsProps) {
+  const deliverables = workPackage.deliverables.filter((deliverable) => !filter || filter.shows(deliverable.id));
   const names = new Map(workPackages.map((candidate) => [candidate.id, candidate.name]));
   const links: Array<{ label: string; ids: string[] }> = [
     { label: "Depends on", ids: workPackage.dependsOn },
@@ -83,6 +87,7 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
       <h2 className="pf-details__title">
         <span className="pf-details__id">{workPackage.id}</span>
         <span> — {workPackage.name}</span>
+        {filter ? <> {filter.mark(workPackage.id)}</> : null}
       </h2>
       <p className="pf-work-package__status">
         <StatusBadge status={workPackage.status} /> <span className="pf-work-packages__progress">{deliverableProgress(workPackage)}</span>{" "}
@@ -137,9 +142,17 @@ export function WorkPackageDetails({ workPackage, workPackages, onSelect, onOpen
         <h3 className="pf-details__section-title">Deliverables</h3>
         {workPackage.deliverables.length === 0 ? (
           <p className="pf-work-package__none">No deliverables yet. Add one with <code>create-deliverable</code>.</p>
+        ) : deliverables.length === 0 ? (
+          <p className="pf-work-package__none">None of its deliverables are shown here.</p>
         ) : (
-          workPackage.deliverables.map((deliverable) => (
-            <Deliverable key={deliverable.id} deliverable={deliverable} onOpenCriterion={onOpenCriterion} currentCriterion={currentCriterion} />
+          deliverables.map((deliverable) => (
+            <Deliverable
+              key={deliverable.id}
+              deliverable={deliverable}
+              onOpenCriterion={onOpenCriterion}
+              currentCriterion={currentCriterion}
+              mark={filter?.mark(deliverable.id)}
+            />
           ))
         )}
       </section>
@@ -156,10 +169,13 @@ function Deliverable({
   deliverable,
   onOpenCriterion,
   currentCriterion,
+  mark,
 }: {
   deliverable: DeliverableView;
   onOpenCriterion?: (id: string) => void;
   currentCriterion?: (id: string) => CurrentCriterion | undefined;
+  /** Shown after its name, such as how a branch changed it. */
+  mark?: ReactNode;
 }) {
   const deprecated = deliverable.deprecatedReason !== null;
   return (
@@ -171,6 +187,7 @@ function Deliverable({
         <span className="pf-details__id">{deliverable.id}</span>{" "}
         <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>{" "}
         <span className="pf-deliverable__name">{deliverable.name}</span>{" "}
+        {mark ? <>{mark} </> : null}
         {deprecated ? (
           <span className="pf-deliverable__status">
             <StatusBadge status="deprecated" description="No longer wanted: it no longer counts towards its work package, and nothing can change it." />

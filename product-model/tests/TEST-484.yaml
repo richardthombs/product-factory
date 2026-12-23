@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-458
+description: Open the delta page on a branch that changes a criterion under a feature; the capability shows the feature, the feature is collapsed and its requirement is hidden until it is expanded.
+id: TEST-484
+last_event_id: EVT-20261223-0202
+revision: 1

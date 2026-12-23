@@ -4,8 +4,9 @@
 acceptance_criterion_ids:
   - AC-390
   - AC-391
+  - AC-464
 description: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
 feature_id: FEAT-048
 id: REQ-134
-last_event_id: EVT-20261222-0065
-revision: 3
+last_event_id: EVT-20261223-0254
+revision: 4

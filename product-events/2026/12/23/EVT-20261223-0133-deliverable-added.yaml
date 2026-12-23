@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261223-0133
+type: DeliverableAdded
+occurred_at: 2026-12-23T11:01:26.599Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-023
+  work_package_id: WP-018
+  kind: criteria
+  name: Live updates
+  description: The delta page follows new branch events, rebases, fetches and
+    checkouts without a reload.

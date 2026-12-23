@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-450
+description: On a branch, add a work package with a criteria deliverable and a task; the delta page's work packages section shows the work package and both deliverables, each labelled added.
+id: TEST-476
+last_event_id: EVT-20261223-0167
+revision: 1

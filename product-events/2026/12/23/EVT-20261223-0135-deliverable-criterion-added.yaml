@@ -1,0 +1,30 @@
+format_version: 1
+id: EVT-20261223-0135
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T11:01:33.894Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-023
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-023
+  acceptance_criterion_id: AC-393
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+    criterion:
+      revision: 1
+      text: Given the delta page is open, when the merge-base moves, for example after
+        a rebase onto main, then the page shows the delta since the new
+        merge-base.
+  target:
+    revision: 1
+    text: Given the delta page is open, when the merge-base moves, for example after
+      a rebase onto main, then the page shows the delta since the new
+      merge-base.

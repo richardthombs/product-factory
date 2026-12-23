@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 470
+test_count: 503
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1558,3 +1558,102 @@ tests:
   - acceptance_criterion_id: AC-440
     description: Open the work packages view with work packages not started, in progress, done and delivered; the list and the details show each status, the delivered one is marked as locked in both, with the commit it was delivered at, and a deprecated deliverable shows Deprecated with its reason and is left out of the count of deliverables done.
     id: TEST-470
+  - acceptance_criterion_id: AC-379
+    description: Work out the delta for a branch that adds a requirement with a criterion, rewords a criterion, moves a test scenario, deprecates a feature and changes a capability's status; the delta page lists each under its parents, labelled added, changed, moved, deprecated or status changed, and shows unchanged parents without a label.
+    id: TEST-471
+  - acceptance_criterion_id: AC-380
+    description: Open the delta page on a branch with no product events since the merge-base; it says there are no changes since the branch left main.
+    id: TEST-472
+  - acceptance_criterion_id: AC-381
+    description: Work out the delta in a repository with neither origin/main nor main; the delta page says neither was found and names origin/main and main.
+    id: TEST-473
+  - acceptance_criterion_id: AC-382
+    description: Work out the delta on a branch of a repository with origin/main, and of one with only a local main; the delta page names origin/main or main respectively, and the merge-base commit.
+    id: TEST-474
+  - acceptance_criterion_id: AC-383
+    description: On a branch, add a product event whose recorded time is earlier than the events main had at the merge-base; the delta still lists its change.
+    id: TEST-475
+  - acceptance_criterion_id: AC-450
+    description: On a branch, add a work package with a criteria deliverable and a task; the delta page's work packages section shows the work package and both deliverables, each labelled added.
+    id: TEST-476
+  - acceptance_criterion_id: AC-451
+    description: On a branch, change an existing work package's brief and size and add a dependency to it; the delta page shows it labelled changed and says its brief, size and dependencies changed.
+    id: TEST-477
+  - acceptance_criterion_id: AC-452
+    description: On a branch, rename an existing deliverable, add a criterion to it and remove another; the delta page shows it under its work package labelled changed, naming the criterion added and the one removed.
+    id: TEST-478
+  - acceptance_criterion_id: AC-453
+    description: On a branch, set an existing deliverable to in progress, move another to a different work package and deprecate a third; the delta page labels them status changed with In progress, moved and deprecated.
+    id: TEST-479
+  - acceptance_criterion_id: AC-454
+    description: On a branch, deliver an existing work package; the delta page shows it labelled delivered.
+    id: TEST-480
+  - acceptance_criterion_id: AC-455
+    description: On a branch whose only events are for work packages, the delta page shows the work package changes and says the product itself has not changed.
+    id: TEST-481
+  - acceptance_criterion_id: AC-456
+    description: On the delta page, select a changed acceptance criterion, then a work package, then a deliverable; the details beside the tree show the criterion as the product model view does, then the work package as the work packages view does, with the deliverable's work package for the deliverable.
+    id: TEST-482
+  - acceptance_criterion_id: AC-457
+    description: On the delta page, collapse a changed feature and a changed work package; their children are hidden, and expanding them shows the children again.
+    id: TEST-483
+  - acceptance_criterion_id: AC-458
+    description: Open the delta page on a branch that changes a criterion under a feature; the capability shows the feature, the feature is collapsed and its requirement is hidden until it is expanded.
+    id: TEST-484
+  - acceptance_criterion_id: AC-459
+    description: On the delta page with the feature collapsed, select a changed criterion from the feature's details; the feature and requirement expand and the criterion is shown selected in the tree.
+    id: TEST-485
+  - acceptance_criterion_id: AC-460
+    description: In the product model view, scroll the details panel down, then select another entity in the tree; the details panel is scrolled back to the top.
+    id: TEST-486
+  - acceptance_criterion_id: AC-461
+    description: On the delta page, scroll the details panel down, then select an entity, a work package and a deliverable in turn; the panel is scrolled to the top for the entity and the work package, and to the start of the deliverable for the deliverable.
+    id: TEST-487
+  - acceptance_criterion_id: AC-462
+    description: In the work packages view, scroll the details down, then select another work package in the list; the details are scrolled back to the top.
+    id: TEST-488
+  - acceptance_criterion_id: AC-463
+    description: On the delta page, select a feature with one reworded criterion and an unchanged criterion and requirement beneath it, then a work package with one changed and one unchanged deliverable; the details show the feature down to the reworded criterion, labelled changed, without the unchanged ones, and the work package with only the changed deliverable.
+    id: TEST-489
+  - acceptance_criterion_id: AC-384
+    description: On a branch, reword an acceptance criterion and rename a feature; on the delta page, their details show the text and name at the merge-base and on the branch, with removed words struck through and added words marked.
+    id: TEST-490
+  - acceptance_criterion_id: AC-385
+    description: On a branch, add a requirement; on the delta page, its details show only its description on the branch, with nothing from the merge-base.
+    id: TEST-491
+  - acceptance_criterion_id: AC-386
+    description: On a branch, deprecate an acceptance criterion; on the delta page, its details show the reason it was deprecated.
+    id: TEST-492
+  - acceptance_criterion_id: AC-387
+    description: On a branch, move a test scenario to another acceptance criterion; on the delta page, its details show the criterion it was under at the merge-base and the one it is under on the branch, each by id and text.
+    id: TEST-493
+  - acceptance_criterion_id: AC-388
+    description: Open the delta page on a branch whose events all apply cleanly on top of main; it says the branch reconciles cleanly with main, naming main's commit.
+    id: TEST-494
+  - acceptance_criterion_id: AC-389
+    description: Reword an acceptance criterion on main after the branch left it, and reword the same criterion on the branch; the delta page says the branch does not reconcile, and the criterion shows the conflict with the revision the branch expected, the revision main has, and main's event that changed it.
+    id: TEST-495
+  - acceptance_criterion_id: AC-390
+    description: On a branch, reword an acceptance criterion planned in an unfinished deliverable; the delta page shows that deliverable and its work package for the criterion.
+    id: TEST-496
+  - acceptance_criterion_id: AC-391
+    description: On a branch, reword an acceptance criterion that is in no unfinished deliverable; the delta page marks it as not planned and says how many changed criteria are not planned.
+    id: TEST-497
+  - acceptance_criterion_id: AC-464
+    description: On a branch, add a criterion, plan it, pass its test and deliver its work package, then reword another delivered criterion; the delta page shows the first as delivered in its deliverable and work package and does not count it as not planned, and counts the reworded one as not planned.
+    id: TEST-498
+  - acceptance_criterion_id: AC-392
+    description: With the review server open on a branch, a command adds a capability on the branch; within five seconds, and without a request, the server pushes a projection whose branch delta includes it.
+    id: TEST-499
+  - acceptance_criterion_id: AC-393
+    description: With the review server open on a branch that added a capability, main gains a commit and the branch is rebased onto it; within five seconds, and without a request, the server pushes a projection whose merge-base is main's new commit and whose delta still shows only the branch's capability.
+    id: TEST-500
+  - acceptance_criterion_id: AC-394
+    description: With the review server open on a branch, origin/main moves, as a fetch moves it, to a commit that changes an entity the branch also changed; within five seconds, and without a request, the server pushes a projection whose reconciliation names the new commit and reports the conflict, with the same delta as before.
+    id: TEST-501
+  - acceptance_criterion_id: AC-395
+    description: With the review server open on one branch that added a capability, another branch that added a different capability is checked out; within five seconds, and without a request, the server pushes a projection whose delta shows the second branch's capability and not the first's, with a reconciliation result.
+    id: TEST-502
+  - acceptance_criterion_id: AC-465
+    description: "Open the delta page on a branch that changed a work package's deliverable: the work package's row is collapsed and its deliverable hidden; selecting the deliverable expands the work package and shows it."
+    id: TEST-503

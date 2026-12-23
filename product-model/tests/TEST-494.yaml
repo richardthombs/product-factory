@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-388
+description: Open the delta page on a branch whose events all apply cleanly on top of main; it says the branch reconciles cleanly with main, naming main's commit.
+id: TEST-494
+last_event_id: EVT-20261223-0247
+revision: 1

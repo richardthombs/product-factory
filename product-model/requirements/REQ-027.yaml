@@ -4,8 +4,9 @@
 acceptance_criterion_ids:
   - AC-051
   - AC-052
+  - AC-460
 description: The system shall show the selected entity in the review UI details panel together with all of its descendants, down to tests.
 feature_id: FEAT-016
 id: REQ-027
-last_event_id: EVT-20261219-0050
-revision: 3
+last_event_id: EVT-20261223-0208
+revision: 4

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0204
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T13:38:51.199Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 9
+payload:
+  acceptance_criterion_id: AC-459
+  requirement_id: REQ-131
+  text: Given an entity hidden inside a collapsed part of the delta page's tree,
+    when it is selected, for example from the details panel, then the tree
+    expands its ancestors so the selected entity is visible.

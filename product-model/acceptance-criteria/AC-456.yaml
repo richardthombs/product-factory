@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-456
+last_event_id: EVT-20261223-0187
+requirement_id: REQ-131
+revision: 2
+tests:
+  - TEST-482
+text: Given the delta page is open, when a changed entity, work package or deliverable is selected in its tree, then its details are shown beside the tree, as in the product model view or the work packages view.

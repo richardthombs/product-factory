@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261223-0153
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T11:56:19.173Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-048
+        expected_revision: 8
+payload:
+  feature_id: FEAT-048
+  status: in_delivery
+  reason: Planned in WP-015 to WP-019; building WP-015 first.

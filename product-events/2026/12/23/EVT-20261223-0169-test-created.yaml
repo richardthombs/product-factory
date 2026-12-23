@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0169
+type: TestCreated
+occurred_at: 2026-12-23T12:55:44.531Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-452
+        expected_revision: 1
+payload:
+  test_id: TEST-478
+  acceptance_criterion_id: AC-452
+  description: On a branch, rename an existing deliverable, add a criterion to it
+    and remove another; the delta page shows it under its work package labelled
+    changed, naming the criterion added and the one removed.

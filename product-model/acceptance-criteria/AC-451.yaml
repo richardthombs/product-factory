@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-451
+last_event_id: EVT-20261223-0168
+requirement_id: REQ-149
+revision: 2
+tests:
+  - TEST-477
+text: Given a branch that changes an existing work package's name, brief, size, dependencies or context, when the delta page is opened, then it shows the work package labelled changed and says which of those changed.

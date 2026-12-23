@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0165
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T12:55:20.250Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-149
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-454
+  requirement_id: REQ-149
+  text: Given a branch that delivers a work package, when the delta page is
+    opened, then it shows the work package labelled delivered.

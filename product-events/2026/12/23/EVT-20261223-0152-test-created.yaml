@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0152
+type: TestCreated
+occurred_at: 2026-12-23T11:56:18.136Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-379
+        expected_revision: 1
+payload:
+  test_id: TEST-471
+  acceptance_criterion_id: AC-379
+  description: Work out the delta for a branch that adds a requirement with a
+    criterion, rewords a criterion, moves a test scenario, deprecates a feature
+    and changes a capability's status; the delta page lists each under its
+    parents, labelled added, changed, moved, deprecated or status changed, and
+    shows unchanged parents without a label.

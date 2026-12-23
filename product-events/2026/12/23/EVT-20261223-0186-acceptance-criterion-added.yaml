@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0186
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T13:22:21.660Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 7
+payload:
+  acceptance_criterion_id: AC-457
+  requirement_id: REQ-131
+  text: Given the delta page is open, when it shows the delta, then each entity
+    and each work package in its tree that has children can be collapsed and
+    expanded, as in the product model tree.

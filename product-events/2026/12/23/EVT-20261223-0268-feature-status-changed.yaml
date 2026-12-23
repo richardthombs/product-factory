@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0268
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T18:22:11.521Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-048
+        expected_revision: 10
+payload:
+  feature_id: FEAT-048
+  status: implemented
+  reason: "WP-015 to WP-021 are delivered: the Branch delta tab shows the change
+    since the merge-base, before and after, reconciliation, planning and live
+    updates."

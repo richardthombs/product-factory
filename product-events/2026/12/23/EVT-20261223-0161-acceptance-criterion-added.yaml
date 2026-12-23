@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0161
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T12:55:07.881Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-149
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-450
+  requirement_id: REQ-149
+  text: Given a branch that adds a work package with deliverables, when the delta
+    page is opened, then it shows the work package and its deliverables in a
+    work packages section, each labelled added.

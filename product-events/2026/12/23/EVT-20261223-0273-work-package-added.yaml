@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261223-0273
+type: WorkPackageAdded
+occurred_at: 2026-12-23T18:40:50.363Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-022
+  name: Collapsed work packages
+  brief: Start each work package collapsed in the delta page's tree, so its
+    deliverables are hidden until it is expanded or one of them is selected
+    (AC-465).
+  size: small

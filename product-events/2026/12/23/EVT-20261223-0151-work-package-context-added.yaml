@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261223-0151
+type: WorkPackageContextAdded
+occurred_at: 2026-12-23T11:02:39.683Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-016
+        expected_revision: 4
+payload:
+  work_package_id: WP-016
+  context_work_package_id: WP-003

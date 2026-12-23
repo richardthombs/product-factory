@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0171
+type: TestCreated
+occurred_at: 2026-12-23T12:55:50.373Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-454
+        expected_revision: 1
+payload:
+  test_id: TEST-480
+  acceptance_criterion_id: AC-454
+  description: On a branch, deliver an existing work package; the delta page shows
+    it labelled delivered.

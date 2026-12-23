@@ -1,0 +1,29 @@
+format_version: 1
+id: EVT-20261223-0125
+type: WorkPackageAdded
+occurred_at: 2026-12-23T11:00:59.874Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-017
+  name: Reconciliation and planning on the delta page
+  brief: >-
+    Show on the delta page whether the branch reconciles with main, and where
+    each changed acceptance criterion is planned.
+
+
+    - **Reconciliation (REQ-133).** Run the same reconciliation as
+    `reconcile-events`, against the base branch the delta page chose: its tip,
+    not the merge-base. When it is clean, say so (AC-388). Show each conflict on
+    the affected entity, with the expected and actual revisions and the main
+    events that changed the entity after the expected revision (AC-389). The
+    report names only the last of those events today, so list them from the base
+    branch's events. A rule conflict shows the rule broken.
+
+    - **Planning (REQ-134).** For each changed acceptance criterion, show the
+    unfinished deliverable it is in and its work package, linking to the work
+    packages view (AC-390). Otherwise mark it as not planned, and show how many
+    changed criteria are not planned (AC-391). Unfinished means neither
+    deprecated nor in a delivered work package, as everywhere else.
+  size: medium

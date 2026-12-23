@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ProjectionViewModel } from "../contract/projectionViewModel.js";
 import { EntityDetails } from "./EntityDetails.js";
 import { ModelTree } from "./ModelTree.js";
 import { indexProjection } from "./projectionIndex.js";
 import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
 import { WorkPackagesView } from "./WorkPackagesView.js";
+import { changedEntityCount, DeltaView } from "./DeltaView.js";
 
-/** The two views of the review page. */
-export type ReviewView = "product_model" | "work_packages";
+/** The views of the review page. */
+export type ReviewView = "product_model" | "work_packages" | "branch_delta";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -33,9 +34,16 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
   const [view, setView] = useState<ReviewView>("product_model");
   const [selectedWorkPackageId, setSelectedWorkPackageId] = useState<string | undefined>();
+  const [selectedDeltaId, setSelectedDeltaId] = useState<string | undefined>();
 
   const requestedId = selectedId ?? internalSelectedId;
   const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
+
+  // Show the start of each newly selected entity, wherever the previous one was scrolled to.
+  const details = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (details.current) details.current.scrollTop = 0;
+  }, [entry.entity.id]);
 
   const select = (id: string) => {
     setInternalSelectedId(id);
@@ -72,9 +80,24 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
         <div className="pf-review__views" role="group" aria-label="Views">
           <ViewButton view="product_model" current={view} onChoose={setView} label="Product model" />
           <ViewButton view="work_packages" current={view} onChoose={setView} label={`Work packages (${projection.workPackages?.length ?? 0})`} />
+          <ViewButton view="branch_delta" current={view} onChoose={setView} label={`Branch delta (${changedEntityCount(projection.branchDelta)})`} />
         </div>
       </header>
-      {view === "work_packages" ? (
+      {view === "branch_delta" ? (
+        <DeltaView
+          projection={projection}
+          selectedId={selectedDeltaId}
+          onSelect={setSelectedDeltaId}
+          onOpenEntity={(id) => {
+            setView("product_model");
+            select(id);
+          }}
+          onOpenWorkPackage={(id) => {
+            setSelectedWorkPackageId(id);
+            setView("work_packages");
+          }}
+        />
+      ) : view === "work_packages" ? (
         <WorkPackagesView
           projection={projection}
           selectedId={selectedWorkPackageId}
@@ -96,7 +119,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
                 revealIds={entry.ancestors.map((ancestor) => ancestor.id)}
               />
             </nav>
-            <section className="pf-review__details" aria-label="Entity details">
+            <section ref={details} className="pf-review__details" aria-label="Entity details">
               <EntityDetails
                 projection={projection}
                 entry={entry}

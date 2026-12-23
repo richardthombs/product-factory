@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-389
+description: Reword an acceptance criterion on main after the branch left it, and reword the same criterion on the branch; the delta page says the branch does not reconcile, and the criterion shows the conflict with the revision the branch expected, the revision main has, and main's event that changed it.
+id: TEST-495
+last_event_id: EVT-20261223-0248
+revision: 1

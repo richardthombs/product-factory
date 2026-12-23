@@ -169,6 +169,7 @@ describe("reconcileEvents", () => {
         actual_revision: 3,
         expected_last_entity_event_id: "EVT-20260601-0005",
         actual_last_entity_event_id: "EVT-20260601-0007",
+        base_event_ids: ["EVT-20260601-0007"],
         resolution: "manual_reconcile_required",
       },
     ]);

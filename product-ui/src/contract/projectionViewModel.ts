@@ -261,7 +261,116 @@ export type ProjectionViewModel = {
   testResults: TestResultsSourceView;
   /** Briefs for pieces of delivery work, outside the product tree, in id order. Absent from documents that predate them. */
   workPackages?: WorkPackageView[];
+  /** What the current branch changed since it left its base branch. Absent when it was not worked out. */
+  branchDelta?: BranchDeltaView;
 };
+
+/** How an entity, work package or deliverable changed on the branch. Only a work package can be delivered. */
+export type BranchDeltaChangeView = "added" | "changed" | "moved" | "deprecated" | "status_changed" | "delivered";
+
+/** A deliverable the branch changed. */
+export type BranchDeltaDeliverableView = {
+  id: string;
+  name: string;
+  deliverableKind: string;
+  /** How the branch changed it, in this order: added, changed, moved, deprecated, status changed. */
+  changes: BranchDeltaChangeView[];
+  /** The status the branch gave it, when its status changed. */
+  status: string | null;
+  /** Which of its name, description and done-when changed: "name", "description", "done_when". */
+  changedParts: string[];
+  /** Criteria the branch added to it, removed from it, or brought up to date in it, in id order. */
+  criteriaAdded: string[];
+  criteriaRemoved: string[];
+  criteriaUpdated: string[];
+  /** The work package it was in at the merge-base, when the branch moved it. */
+  movedFrom: string | null;
+};
+
+/** A work package the branch changed, or one shown because a deliverable in it changed. */
+export type BranchDeltaWorkPackageView = {
+  id: string;
+  name: string;
+  /** How the branch changed it, in this order: added, changed, delivered. Empty when it is shown only for its deliverables. */
+  changes: BranchDeltaChangeView[];
+  /** Which of its name, brief, size, dependencies and context changed: "name", "brief", "size", "dependencies", "context". */
+  changedParts: string[];
+  deliverables: BranchDeltaDeliverableView[];
+};
+
+/** An entity the branch changed, or a parent shown so its changed children have context. */
+export type BranchDeltaEntityView = {
+  kind: EntityKind;
+  id: string;
+  /** Its name, or its description or text when it has no name, as it is on the branch. */
+  title: string;
+  /** How the branch changed it, in this order: added, changed, moved, deprecated, status changed. Empty for a parent shown only as context. */
+  changes: BranchDeltaChangeView[];
+  /** The status the branch gave it, when its status changed. */
+  status: string | null;
+  /** What it was at the merge-base; null when the branch added it. */
+  before: BranchDeltaVersionView | null;
+  /** What it is on the branch. */
+  after: BranchDeltaVersionView;
+  /** Why the branch deprecated it, when it did. */
+  deprecatedReason: string | null;
+  children: BranchDeltaEntityView[];
+};
+
+/** Whether a branch's events apply on top of its base branch's latest commit, and if not, why. */
+export type BranchDeltaReconciliationView =
+  | { status: "clean"; baseCommit: string }
+  | { status: "conflicts"; baseCommit: string; conflicts: BranchDeltaConflictView[] }
+  /** It could not be checked, for example because the base branch's events could not be read. */
+  | { status: "unavailable"; message: string };
+
+/** One branch event that does not apply on top of the base branch. */
+export type BranchDeltaConflictView = {
+  /** The branch event, and its type. */
+  eventId: string;
+  eventType: string;
+  /** The entity the conflict is on, such as acceptance_criterion and AC-001. */
+  entityType: string;
+  entityId: string;
+  /** For a stale revision: what the branch event expected, and what the base branch has. Null for a broken rule. */
+  expectedRevision: number | null;
+  actualRevision: number | null;
+  /** For a broken rule, the rule in words. Null for a stale revision. */
+  rule: string | null;
+  /** The base branch's events that changed the entity after the revision the branch expected, oldest first. */
+  baseEvents: Array<{ id: string; type: string; occurredAt: string }>;
+};
+
+/** An entity as it was at one point: its name, if it has one, its description or text, and its parent. */
+export type BranchDeltaVersionView = {
+  name: string | null;
+  /** A description, or an acceptance criterion's text. */
+  text: string;
+  /** The entity it was under, with its name, description or text; null for the product and capabilities. */
+  parent: { id: string; title: string } | null;
+};
+
+/** The net product change on the current branch since it left its base branch. */
+export type BranchDeltaView =
+  | {
+      status: "ok";
+      /** The branch compared with, such as origin/main. */
+      baseBranch: string;
+      /** The commit where the current branch left the base branch. */
+      mergeBase: string;
+      /** How many events the branch has that the merge-base had not, including those for work packages. */
+      eventCount: number;
+      /** The changed entities under their parents, from the product or capabilities down. Empty when the branch changed nothing in the product. */
+      entities: BranchDeltaEntityView[];
+      /** The work packages the branch changed, or changed deliverables in, in id order. Absent from documents that predate them. */
+      workPackages?: BranchDeltaWorkPackageView[];
+      /** Whether the branch's events apply on top of the base branch's latest commit. Absent from documents that predate it. */
+      reconciliation?: BranchDeltaReconciliationView;
+    }
+  /** None of the branches looked for exists. */
+  | { status: "no_base"; lookedFor: string[] }
+  /** The delta could not be worked out, for example outside a Git repository. */
+  | { status: "unavailable"; message: string };
 
 /** An acceptance criterion as recorded at one revision. */
 export type CriterionSnapshotView = {

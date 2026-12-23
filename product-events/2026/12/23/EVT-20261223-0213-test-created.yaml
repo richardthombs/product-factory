@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0213
+type: TestCreated
+occurred_at: 2026-12-23T13:51:18.468Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-461
+        expected_revision: 1
+payload:
+  test_id: TEST-487
+  acceptance_criterion_id: AC-461
+  description: On the delta page, scroll the details panel down, then select an
+    entity, a work package and a deliverable in turn; the panel is scrolled to
+    the top for the entity and the work package, and to the start of the
+    deliverable for the deliverable.

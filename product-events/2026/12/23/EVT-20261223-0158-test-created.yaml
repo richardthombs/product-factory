@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0158
+type: TestCreated
+occurred_at: 2026-12-23T11:56:31.366Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-383
+        expected_revision: 1
+payload:
+  test_id: TEST-475
+  acceptance_criterion_id: AC-383
+  description: On a branch, add a product event whose recorded time is earlier
+    than the events main had at the merge-base; the delta still lists its
+    change.

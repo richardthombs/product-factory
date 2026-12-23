@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0210
+type: TestCreated
+occurred_at: 2026-12-23T13:51:09.810Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-460
+        expected_revision: 1
+payload:
+  test_id: TEST-486
+  acceptance_criterion_id: AC-460
+  description: In the product model view, scroll the details panel down, then
+    select another entity in the tree; the details panel is scrolled back to the
+    top.

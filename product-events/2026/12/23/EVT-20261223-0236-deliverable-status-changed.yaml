@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0236
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T14:39:52.190Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-024
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-024
+  status: in_progress
+  reason: The README describes the Branch delta tab as built so far (7edb088);
+    before and after, reconciliation, planning and live updates are to be added
+    when WP-016 to WP-018 are built.

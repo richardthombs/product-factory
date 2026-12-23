@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0206
+type: TestCreated
+occurred_at: 2026-12-23T13:38:55.231Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-459
+        expected_revision: 1
+payload:
+  test_id: TEST-485
+  acceptance_criterion_id: AC-459
+  description: On the delta page with the feature collapsed, select a changed
+    criterion from the feature's details; the feature and requirement expand and
+    the criterion is shown selected in the tree.

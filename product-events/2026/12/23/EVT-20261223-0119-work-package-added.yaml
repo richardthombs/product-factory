@@ -1,0 +1,30 @@
+format_version: 1
+id: EVT-20261223-0119
+type: WorkPackageAdded
+occurred_at: 2026-12-23T11:00:39.420Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-016
+  name: Before and after on the delta page
+  brief: >-
+    For each changed entity on the delta page, show what it was at the
+    merge-base and what it is on the branch (REQ-132), reusing the word-level
+    `TextDifference` the work packages view uses for planned criteria.
+
+
+    - **Reworded:** the name, description or text at the merge-base and on the
+    branch, with the differences marked (AC-384).
+
+    - **Added:** only the branch version (AC-385).
+
+    - **Deprecated:** the reason (AC-386).
+
+    - **Moved:** the parent at the merge-base and on the branch, each by id and
+    name (AC-387).
+
+
+    The merge-base state comes from replaying the merge-base events that WP
+    "Delta page from the merge-base" already loads.
+  size: medium

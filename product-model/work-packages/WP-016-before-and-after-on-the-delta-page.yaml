@@ -1,0 +1,102 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  For each changed entity on the delta page, show what it was at the merge-base and what it is on the branch (REQ-132), reusing the word-level `TextDifference` the work packages view uses for planned criteria.
+
+  - **Reworded:** the name, description or text at the merge-base and on the branch, with the differences marked (AC-384).
+  - **Added:** only the branch version (AC-385).
+  - **Deprecated:** the reason (AC-386).
+  - **Moved:** the parent at the merge-base and on the branch, each by id and name (AC-387).
+
+  The merge-base state comes from replaying the merge-base events that WP "Delta page from the merge-base" already loads.
+context:
+  - WP-003
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-384
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
+      - acceptance_criterion_id: AC-385
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
+      - acceptance_criterion_id: AC-386
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
+      - acceptance_criterion_id: AC-387
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
+    description: Each changed entity as it was at the merge-base and as it is on the branch.
+    evidence:
+      commit: 101ef3b03fb768a7dc68eda72ea58ba8ed94aeed
+      runs:
+        - commit: 0bb71896fbac0c2e868c4d7bdc70dbfef5b7af79
+          dirty: true
+          platform: windows
+          run_id: 20261223T144542915Z-8e1667
+          source: local
+    id: DEL-020
+    kind: criteria
+    last_event_id: EVT-20261223-0242
+    name: Before and after
+    out_of_date: false
+    revision: 7
+    status: done
+depends_on:
+  - WP-015
+  - WP-021
+evidence:
+  commit: 75476c178d51c393608aeb925701c15adec68fad
+  runs:
+    - commit: 0bb71896fbac0c2e868c4d7bdc70dbfef5b7af79
+      dirty: true
+      platform: windows
+      run_id: 20261223T144542915Z-8e1667
+      source: local
+id: WP-016
+last_event_id: EVT-20261223-0244
+name: Before and after on the delta page
+out_of_date: false
+revision: 7
+size: medium
+status: delivered

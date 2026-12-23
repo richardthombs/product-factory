@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0221
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T14:07:50.426Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-047
+        expected_revision: 11
+payload:
+  feature_id: FEAT-047
+  status: in_delivery
+  reason: "Adding AC-462: the work package details scroll back to the top when
+    another work package is selected."

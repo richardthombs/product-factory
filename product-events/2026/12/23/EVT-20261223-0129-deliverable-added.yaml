@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261223-0129
+type: DeliverableAdded
+occurred_at: 2026-12-23T11:01:13.343Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-022
+  work_package_id: WP-017
+  kind: criteria
+  name: Planning
+  description: The deliverable and work package each changed acceptance criterion
+    is planned in, or that it is not planned.

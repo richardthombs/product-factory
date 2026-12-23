@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-453
+last_event_id: EVT-20261223-0170
+requirement_id: REQ-149
+revision: 2
+tests:
+  - TEST-479
+text: Given a branch that sets a deliverable's status, moves it to another work package, or deprecates it, when the delta page is opened, then it shows the deliverable labelled status changed with the new status, moved or deprecated.

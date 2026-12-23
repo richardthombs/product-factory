@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-382
+description: Work out the delta on a branch of a repository with origin/main, and of one with only a local main; the delta page names origin/main or main respectively, and the merge-base commit.
+id: TEST-474
+last_event_id: EVT-20261223-0157
+revision: 1

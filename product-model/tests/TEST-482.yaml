@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-456
+description: On the delta page, select a changed acceptance criterion, then a work package, then a deliverable; the details beside the tree show the criterion as the product model view does, then the work package as the work packages view does, with the deliverable's work package for the deliverable.
+id: TEST-482
+last_event_id: EVT-20261223-0187
+revision: 1

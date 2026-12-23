@@ -15,6 +15,8 @@ export type RevisionConflict = {
   actual_revision: number;
   expected_last_entity_event_id?: string;
   actual_last_entity_event_id?: string;
+  /** The base branch's events that changed the entity after the revision the branch expected, oldest first. */
+  base_event_ids: string[];
   resolution: ReconciliationResolution;
 };
 

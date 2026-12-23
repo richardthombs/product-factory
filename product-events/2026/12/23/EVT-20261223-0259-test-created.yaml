@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0259
+type: TestCreated
+occurred_at: 2026-12-23T17:53:02.225Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-392
+        expected_revision: 1
+payload:
+  test_id: TEST-499
+  acceptance_criterion_id: AC-392
+  description: With the review server open on a branch, a command adds a
+    capability on the branch; within two seconds, and without a request, the
+    server pushes a projection whose branch delta includes it.

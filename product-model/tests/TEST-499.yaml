@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-392
+description: With the review server open on a branch, a command adds a capability on the branch; within five seconds, and without a request, the server pushes a projection whose branch delta includes it.
+id: TEST-499
+last_event_id: EVT-20261223-0278
+revision: 2

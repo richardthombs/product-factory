@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0163
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T12:55:14.309Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-149
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-452
+  requirement_id: REQ-149
+  text: Given a branch that changes an existing deliverable's name, description or
+    done-when, or adds, removes, moves or updates its criteria, when the delta
+    page is opened, then it shows the deliverable under its work package
+    labelled changed, and names the criteria added to it or removed from it.
