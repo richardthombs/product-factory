@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261223-0078
+type: WorkPackageDelivered
+occurred_at: 2026-12-23T09:19:58.945Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-001
+        expected_revision: 3
+      - entity_type: deliverable
+        entity_id: DEL-001
+        expected_revision: 5
+payload:
+  work_package_id: WP-001
+  evidence:
+    commit: 26d0ddbe03188dcfbc6c595221a4d6b23623d83f
+    runs:
+      - run_id: 20261223T091049610Z-dca334
+        source: local
+        platform: windows
+        commit: dec277e4f4f2c894d6598fb70236e559081e2420
+        dirty: true

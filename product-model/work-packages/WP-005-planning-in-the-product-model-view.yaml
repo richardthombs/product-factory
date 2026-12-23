@@ -71,10 +71,18 @@ deliverables:
 depends_on:
   - WP-001
   - WP-004
+evidence:
+  commit: 26d0ddbe03188dcfbc6c595221a4d6b23623d83f
+  runs:
+    - commit: dec277e4f4f2c894d6598fb70236e559081e2420
+      dirty: true
+      platform: windows
+      run_id: 20261223T091049610Z-dca334
+      source: local
 id: WP-005
-last_event_id: EVT-20261222-0164
+last_event_id: EVT-20261223-0082
 name: Planning in the product model view
 out_of_date: false
-revision: 5
+revision: 6
 size: small
-status: done
+status: delivered
