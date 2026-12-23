@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0099
+type: TestCreated
+occurred_at: 2026-12-23T09:59:15.863Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-439
+        expected_revision: 1
+payload:
+  test_id: TEST-469
+  acceptance_criterion_id: AC-439
+  description: Through MCP, get_entity for a delivered work package and for a done
+    deliverable returns its status, its evidence and its test status;
+    list_entities lists work packages and deliverables with a given status, and
+    refuses a status they cannot have.

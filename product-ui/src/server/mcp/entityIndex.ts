@@ -77,7 +77,7 @@ export function buildEntityIndex(model: ProjectionViewModel): EntityIndex {
   };
 
   const product = model.product;
-  /** Work packages and deliverables: named, with a brief or description, and never deprecated. */
+  /** Work packages and deliverables: named, with a brief or description. Only a deliverable can be deprecated. */
   const addPlanning = (view: WorkPackageView | DeliverableView, parentIds: string[], childIds: string[], name: string, body: string): void => {
     byId.set(view.id, {
       id: view.id,
@@ -85,7 +85,7 @@ export function buildEntityIndex(model: ProjectionViewModel): EntityIndex {
       view,
       parentIds,
       childIds,
-      deprecation: null,
+      deprecation: view.kind === "deliverable" && view.deprecatedReason !== null ? { byId: view.id, reason: view.deprecatedReason } : null,
       name,
       body,
       bodyField: "description",

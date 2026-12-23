@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 148
 - Acceptance Criteria: 449
-- Tests: 467
-- Projected from events: 1743
-- Last event: EVT-20261223-0096 @ 2026-12-23T09:56:41.939Z
+- Tests: 469
+- Projected from events: 1746
+- Last event: EVT-20261223-0099 @ 2026-12-23T09:59:15.863Z
 
 # Capabilities
 
@@ -1343,8 +1343,8 @@ Requirements:
 - **REQ-147**: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
   - Acceptance criteria:
     - **AC-437**: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side. `TEST-450`.
-    - **AC-438**: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence.
-    - **AC-439**: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
+    - **AC-438**: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence. `TEST-468`.
+    - **AC-439**: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status. `TEST-469`.
     - **AC-440**: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
     - **AC-443**: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size. `TEST-448`.
     - **AC-444**: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes. `TEST-449`.

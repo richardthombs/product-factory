@@ -13,6 +13,7 @@ import {
   addDeliverableCriterion,
   changeDeliverable,
   createDeliverable,
+  deprecateDeliverable,
   moveDeliverable,
   moveDeliverableCriterion,
   removeDeliverableCriterion,
@@ -247,5 +248,48 @@ describe("reconciling with a delivered work package", () => {
         expect.objectContaining({ entity_type: "work_package", entity_id: "WP-001", rule: "WP-001 is delivered, so it and its deliverables cannot be changed." }),
       ]);
     }
+  });
+});
+
+describe("statuses in the model", () => {
+  it("shows each work package's and deliverable's status, reason and evidence in the model files [TEST-468]", async () => {
+    const store = await newStore();
+    const f = folders(store);
+    const commit = "c".repeat(40);
+    await finishWorkPackage(store);
+    await deliverWorkPackage({ workPackageId: "WP-001", commit, ...onLinux(store) });
+    await setDeliverableStatus({ deliverableId: "DEL-003", status: "in-progress", reason: "Criteria still to be chosen.", ...f });
+    await createWorkPackage({ name: "Release", brief: "Release plans.", ...f });
+    await createDeliverable({ workPackageId: "WP-003", kind: "owner_action", name: "Announce", description: "Tell users.", doneWhen: "Told.", ...f });
+    await setDeliverableStatus({ deliverableId: "DEL-004", status: "done", commit, ...f });
+    await createWorkPackage({ name: "Later", brief: "Later work.", ...f });
+    await createDeliverable({ workPackageId: "WP-004", kind: "task", name: "Plan it", description: "Plan the later work.", doneWhen: "Planned.", ...f });
+    await createDeliverable({ workPackageId: "WP-004", kind: "task", name: "Old idea", description: "Not wanted.", doneWhen: "Never.", ...f });
+    await deprecateDeliverable({ deliverableId: "DEL-006", reason: "Dropped.", ...f });
+
+    const model = async (id: string) => {
+      const file = (await readdir(path.join(store.modelRoot, "work-packages"))).find((name) => name.startsWith(id))!;
+      return YAML.parse(await readFile(path.join(store.modelRoot, "work-packages", file), "utf8"));
+    };
+    const run = { run_id: "run-1", source: "local", platform: "linux", dirty: false };
+
+    const delivered = await model("WP-001");
+    expect(delivered).toMatchObject({ status: "delivered", evidence: { commit, runs: [run] } });
+    expect(delivered.deliverables.map((deliverable: Record<string, unknown>) => [deliverable.id, deliverable.status, deliverable.evidence])).toEqual([
+      ["DEL-001", "done", { runs: [run] }],
+      // Done without a known commit or test runs: the evidence is empty.
+      ["DEL-002", "done", {}],
+    ]);
+    const inProgress = await model("WP-002");
+    expect(inProgress).toMatchObject({ status: "in_progress", deliverables: [{ id: "DEL-003", status: "in_progress", status_reason: "Criteria still to be chosen." }] });
+    expect(inProgress.evidence).toBeUndefined();
+    expect(await model("WP-003")).toMatchObject({ status: "done", deliverables: [{ id: "DEL-004", status: "done", evidence: { commit } }] });
+    expect(await model("WP-004")).toMatchObject({
+      status: "not_started",
+      deliverables: [
+        { id: "DEL-005", status: "not_started" },
+        { id: "DEL-006", status: "not_started", deprecated: true, deprecated_reason: "Dropped." },
+      ],
+    });
   });
 });

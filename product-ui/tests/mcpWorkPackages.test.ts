@@ -2,7 +2,9 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { addDeliverableCriterion, createDeliverable } from "../../product-tools/src/commands/deliverables.js";
 import { addWorkPackageLink, changeWorkPackage, createWorkPackage } from "../../product-tools/src/commands/workPackages.js";
 import { startReviewServer, type ReviewServer } from "../src/server/reviewServer.js";
-import { callTool, connectClient, createMcpFixture, type McpFixture } from "./helpers/mcpFixture.js";
+import { callTool, connectClient, createMcpFixture, toolError, type McpFixture } from "./helpers/mcpFixture.js";
+import { setDeliverableStatus } from "../../product-tools/src/commands/deliverableStatus.js";
+import { deliverWorkPackage } from "../../product-tools/src/commands/deliverWorkPackage.js";
 
 type Change = { event_type: string; summary: string };
 type Detail = {
@@ -78,8 +80,8 @@ describe("work packages and deliverables through MCP", () => {
       description: "Build importing.",
       parent_ids: [],
       child_ids: ["DEL-002", "DEL-003"],
-      test_status: null,
-      work_package: { size: null, depends_on: ["WP-001"], context: ["WP-001"], out_of_date: false },
+      test_status: expect.objectContaining({ coverage: "covered" }),
+      work_package: { size: null, evidence: null, depends_on: ["WP-001"], context: ["WP-001"], out_of_date: false },
       deliverable: null,
     });
     expect(workPackage.changes.map((change) => change.event_type)).toEqual(["DeliverableAdded", "DeliverableAdded", "WorkPackageContextAdded", "WorkPackageDependencyAdded", "WorkPackageAdded"]);
@@ -139,5 +141,52 @@ describe("work packages and deliverables through MCP", () => {
     const found = await callTool<{ results: Array<{ id: string }> }>(mcp, "search", { query: "import" });
     expect(found.results.map((result) => result.id)).not.toEqual(expect.arrayContaining(["WP-002"]));
     expect(found.results.length).toBeGreaterThan(0);
+  });
+});
+
+describe("statuses and evidence through MCP", () => {
+  let fixture: McpFixture;
+  let server: ReviewServer;
+  const commit = "b".repeat(40);
+  beforeAll(async () => {
+    // The planned fixture, with DEL-001 done, on TEST-001's local passes, and WP-001 delivered.
+    fixture = await plannedFixture();
+    const options = { eventsRoot: fixture.eventsRoot, modelRoot: fixture.modelRoot, testEventsDir: fixture.testEventsDir, platform: "linux", commit };
+    await setDeliverableStatus({ ...options, deliverableId: "DEL-001", status: "done", occurredAt: "2026-06-01T11:00:00.000Z" });
+    await deliverWorkPackage({ ...options, workPackageId: "WP-001", occurredAt: "2026-06-01T11:01:00.000Z" });
+    await setDeliverableStatus({ ...options, deliverableId: "DEL-002", status: "in-progress", reason: "Half written.", occurredAt: "2026-06-01T11:02:00.000Z" });
+    server = await startReviewServer({ eventsRoot: fixture.eventsRoot, testEventsDir: fixture.testEventsDir, port: 0, serveUi: false, liveUpdates: false });
+  });
+  afterAll(async () => {
+    await server?.close();
+    await fixture?.remove();
+  });
+
+  it("returns statuses, evidence and test statuses, and lists work packages and deliverables by status [TEST-469]", async () => {
+    const mcp = await connectClient(server.mcpUrl);
+    cleanups.push(() => mcp.close());
+    type Evidence = { commit: string | null; runs: Array<{ run_id: string; source: string; platform: string | null; dirty: boolean }> };
+    type WithStatus = Detail & { status: string | null; status_reason: string | null; test_status: { coverage: string; platforms: Array<{ platform: string; status: string }> } };
+
+    const workPackage = await callTool<WithStatus>(mcp, "get_entity", { id: "WP-001" });
+    expect(workPackage.status).toBe("delivered");
+    const delivered = workPackage.work_package!.evidence as Evidence;
+    expect(delivered.commit).toBe(commit);
+    expect(delivered.runs).toEqual([expect.objectContaining({ run_id: expect.stringMatching(/^run-/), source: "local", dirty: false })]);
+    expect(workPackage.test_status.platforms.map((entry) => [entry.platform, entry.status])).toEqual([["linux", "all_passed"], ["windows", "all_passed"]]);
+
+    const done = await callTool<WithStatus>(mcp, "get_entity", { id: "DEL-001" });
+    expect(done).toMatchObject({ status: "done", status_reason: null, test_status: { coverage: "covered" } });
+    expect((done.deliverable!.evidence as Evidence).commit).toBe(commit);
+    const inProgress = await callTool<WithStatus>(mcp, "get_entity", { id: "DEL-002" });
+    expect(inProgress).toMatchObject({ status: "in_progress", status_reason: "Half written.", test_status: { coverage: "no_tests" } });
+    expect(inProgress.deliverable!.evidence).toBeNull();
+
+    const ids = async (type: string, status: string) => (await callTool<Page>(mcp, "list_entities", { type, status })).entities.map((entity) => entity.id);
+    expect(await ids("work_package", "delivered")).toEqual(["WP-001"]);
+    expect(await ids("work_package", "in_progress")).toEqual(["WP-002"]);
+    expect(await ids("deliverable", "done")).toEqual(["DEL-001"]);
+    expect(await ids("deliverable", "not_started")).toEqual(["DEL-003"]);
+    expect(await toolError(mcp, "list_entities", { type: "deliverable", status: "delivered" })).toContain("A deliverable cannot have status delivered. Use one of: not_started, in_progress, done.");
   });
 });

@@ -2526,10 +2526,12 @@ capabilities:
                   - TEST-450
                 text: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side.
               - acceptance_criterion_id: AC-438
-                tests: []
+                tests:
+                  - TEST-468
                 text: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence.
               - acceptance_criterion_id: AC-439
-                tests: []
+                tests:
+                  - TEST-469
                 text: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
               - acceptance_criterion_id: AC-440
                 tests: []
@@ -2548,7 +2550,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1743
-  last_event_id: EVT-20261223-0096
-  last_occurred_at: 2026-12-23T09:56:41.939Z
-  test_count: 467
+  event_count: 1746
+  last_event_id: EVT-20261223-0099
+  last_occurred_at: 2026-12-23T09:59:15.863Z
+  test_count: 469

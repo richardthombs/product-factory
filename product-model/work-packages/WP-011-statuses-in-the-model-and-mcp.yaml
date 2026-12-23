@@ -29,11 +29,11 @@ deliverables:
     description: Statuses and evidence in the model files and through MCP.
     id: DEL-013
     kind: criteria
-    last_event_id: EVT-20261222-0282
+    last_event_id: EVT-20261223-0098
     name: Statuses in the model and MCP
     out_of_date: false
-    revision: 3
-    status: not_started
+    revision: 4
+    status: in_progress
 depends_on:
   - WP-008
   - WP-009
@@ -43,4 +43,4 @@ name: Statuses in the model and MCP
 out_of_date: false
 revision: 4
 size: small
-status: not_started
+status: in_progress

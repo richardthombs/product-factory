@@ -326,6 +326,8 @@ export type DeliverableView = {
   statusReason: string | null;
   /** What showed it was done, while it is done. */
   evidence: DeliveryEvidenceView | null;
+  /** Why it was deprecated, when it is; a deprecated deliverable no longer counts. Otherwise null. */
+  deprecatedReason: string | null;
   /** Worked out from the current results of the tests under its criteria; no tests for a task or an owner action. */
   testStatus: NodeTestStatusView;
   outOfDate: boolean;
@@ -347,8 +349,10 @@ export type WorkPackageView = {
    */
   briefHtml: string;
   size: string | null;
-  /** Worked out from its deliverables: not_started, in_progress or done. */
+  /** Worked out from its deliverables that are not deprecated: not_started, in_progress or done; or delivered once recorded. */
   status: string;
+  /** The commit and runs recorded when it was delivered; null until then. */
+  evidence: DeliveryEvidenceView | null;
   /** Worked out from the current results of the tests under all its deliverables' criteria. */
   testStatus: NodeTestStatusView;
   dependsOn: string[];

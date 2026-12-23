@@ -258,7 +258,7 @@ describe("list_entities", () => {
     expect(await ids({ type: "requirement", test_status: "some_passed" })).toEqual(["REQ-001"]);
     const client = await connectClient(url);
     cleanups.push(() => client.close());
-    expect(await toolError(client, "list_entities", { type: "requirement", status: "active" })).toContain("Only capabilities and features have a recorded status");
+    expect(await toolError(client, "list_entities", { type: "requirement", status: "active" })).toContain("Only capabilities, features, work packages and deliverables have a status, so status cannot be used to list requirement entities.");
   });
 
   it("leaves out deprecated entities unless include_deprecated is true [TEST-370]", async () => {

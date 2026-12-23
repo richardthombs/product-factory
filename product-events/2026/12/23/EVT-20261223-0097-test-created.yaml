@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0097
+type: TestCreated
+occurred_at: 2026-12-23T09:59:13.081Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-438
+        expected_revision: 1
+payload:
+  test_id: TEST-468
+  acceptance_criterion_id: AC-438
+  description: Rebuild the model of a store with work packages not started, in
+    progress, done and delivered, holding deliverables not started, in progress
+    with a reason, done with evidence and deprecated; each work package file
+    shows each status, the reason and the evidence, and the delivered work
+    package's evidence.

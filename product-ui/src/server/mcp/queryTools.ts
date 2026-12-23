@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod";
-import type { ChangeView, NodeTestStatusView } from "../../contract/projectionViewModel.js";
+import type { ChangeView, DeliveryEvidenceView, NodeTestStatusView } from "../../contract/projectionViewModel.js";
 import type { ProjectionSnapshot, ProjectionStore } from "../projectionStore.js";
 import { compareIds, ENTITY_DEPTH, INDEXED_TYPES, type EntityIndex, type IndexedEntity, type IndexedKind } from "./entityIndex.js";
 
@@ -23,6 +23,7 @@ const testStatusSchema = z.object({
         failed: z.number(),
         incomplete: z.number(),
         skipped: z.number(),
+        needs_rerun: z.number().describe("Tests whose last result no longer counts, because they or their acceptance criterion were reworded since."),
         never_run: z.number(),
         not_applicable: z.number(),
       }),
@@ -46,9 +47,15 @@ const summaryShape = {
   description: z.string().nullable().describe("Products, capabilities, features, requirements, test scenarios and deliverables have a description; a work package's is its brief, in Markdown."),
   text: z.string().nullable().describe("Acceptance criteria have text."),
   parent_ids: z.array(z.string()).describe("The ids of the entities above this one, from the product down; for a deliverable, its work package."),
-  status: z.string().nullable().describe("The recorded status of a capability or feature; null for other types."),
+  status: z
+    .string()
+    .nullable()
+    .describe(
+      "The recorded status of a capability, feature or deliverable (not_started, in_progress or done), or a work package's status worked out from its deliverables " +
+        "(not_started, in_progress, done, or delivered once recorded); null for other types.",
+    ),
   status_reason: z.string().nullable(),
-  test_status: testStatusSchema.nullable().describe("Null for work packages and deliverables."),
+  test_status: testStatusSchema.nullable().describe("Worked out from current results; for a work package or deliverable, from the tests under its criteria."),
   deprecated: z.boolean(),
   deprecated_reason: z.string().nullable(),
   deprecated_by: z.string().nullable().describe("The entity whose deprecation applies: this one, or the acceptance criterion or requirement above it."),
@@ -56,8 +63,16 @@ const summaryShape = {
 
 const snapshotSchema = z.object({ revision: z.number(), text: z.string(), deprecated_reason: z.string().nullable() });
 
+const evidenceSchema = z
+  .object({
+    commit: z.string().nullable(),
+    runs: z.array(z.object({ run_id: z.string(), source: z.string().describe("local, or the source it was imported from."), platform: z.string().nullable(), commit: z.string().nullable(), dirty: z.boolean() })),
+  })
+  .nullable();
+
 const workPackageDetailSchema = z.object({
   size: z.string().nullable().describe("small, medium or large."),
+  evidence: evidenceSchema.describe("The commit and local test runs recorded when it was delivered; null until it is."),
   depends_on: z.array(z.string()).describe("Work packages this one depends on."),
   context: z.array(z.string()).describe("Work packages this one refers to for context."),
   out_of_date: z.boolean().describe("A criterion in one of its deliverables has changed since it was planned."),
@@ -66,6 +81,7 @@ const workPackageDetailSchema = z.object({
 const deliverableDetailSchema = z.object({
   kind: z.string().describe("criteria, task or owner_action."),
   done_when: z.string().nullable().describe("What done means, for a task or an owner action."),
+  evidence: evidenceSchema.describe("The commit and local test runs recorded when it was set to done; null otherwise."),
   out_of_date: z.boolean().describe("One of its criteria has changed since it was planned."),
   criteria: z
     .array(
@@ -73,7 +89,14 @@ const deliverableDetailSchema = z.object({
         acceptance_criterion_id: z.string(),
         change: z.string().describe("add, change, remove, none or unknown."),
         out_of_date: z.boolean(),
-        starting: z.object({ source: z.string(), base_branch: z.string().nullable(), commit: z.string().nullable(), criterion: snapshotSchema.nullable() }),
+        starting: z.object({
+          source: z.string().describe("unknown, merge_base or delivered."),
+          base_branch: z.string().nullable(),
+          commit: z.string().nullable(),
+          deliverable_id: z.string().nullable().describe("For delivered, the delivered deliverable it starts from."),
+          work_package_id: z.string().nullable(),
+          criterion: snapshotSchema.nullable(),
+        }),
         target: snapshotSchema,
       }),
     )
@@ -92,6 +115,18 @@ const entityDetailSchema = z.object({
 export type EntitySummary = z.infer<typeof entitySummarySchema>;
 export type EntityDetail = z.infer<typeof entityDetailSchema>;
 
+/**
+ * The types that have a status, with the statuses work packages and
+ * deliverables can have. Capabilities' and features' statuses are not listed
+ * here, so any is accepted.
+ */
+const STATUSES_BY_TYPE: Partial<Record<IndexedKind, string[]>> = {
+  capability: [],
+  feature: [],
+  work_package: ["not_started", "in_progress", "done", "delivered"],
+  deliverable: ["not_started", "in_progress", "done"],
+};
+
 export const LIST_TEST_STATUSES = ["no_tests", "partial_coverage", "never_run", "all_passed", "some_passed", "none_passed"] as const;
 export type ListTestStatus = (typeof LIST_TEST_STATUSES)[number];
 export const DEFAULT_PAGE_SIZE = 50;
@@ -100,7 +135,10 @@ export const MAX_PAGE_SIZE = 200;
 const listInputSchema = z.object({
   type: entityTypeSchema.describe("The type of entity to list."),
   beneath: z.string().optional().describe("Only entities beneath this one, such as FEAT-007. It must be of a type above the type listed."),
-  status: z.string().optional().describe("Only capabilities or features with this recorded status, such as in_delivery."),
+  status: z
+    .string()
+    .optional()
+    .describe("Only capabilities, features, work packages or deliverables with this status, such as in_delivery for a feature or delivered for a work package."),
   test_status: z
     .enum(LIST_TEST_STATUSES)
     .optional()
@@ -144,6 +182,7 @@ function testStatusOf(status: NodeTestStatusView): NonNullable<EntitySummary["te
       failed: entry.failed,
       incomplete: entry.incomplete,
       skipped: entry.skipped,
+      needs_rerun: entry.needsRerun,
       never_run: entry.neverRun,
       not_applicable: entry.notApplicable,
     })),
@@ -160,12 +199,12 @@ export function summarise(entity: IndexedEntity): EntitySummary {
       description: view.kind === "work_package" ? view.brief : view.description,
       text: null,
       parent_ids: entity.parentIds,
-      status: null,
-      status_reason: null,
-      test_status: null,
-      deprecated: false,
-      deprecated_reason: null,
-      deprecated_by: null,
+      status: view.status,
+      status_reason: view.kind === "deliverable" ? view.statusReason : null,
+      test_status: testStatusOf(view.testStatus),
+      deprecated: entity.deprecation !== null,
+      deprecated_reason: entity.deprecation?.reason ?? null,
+      deprecated_by: entity.deprecation?.byId ?? null,
     };
   }
   const named = view.kind === "product" || view.kind === "capability" || view.kind === "feature";
@@ -208,12 +247,13 @@ export function getEntity(index: EntityIndex, id: string): EntityDetail {
     child_ids: entity.childIds,
     changes: view.changes.map(changeOf),
     work_package: view.kind === "work_package"
-      ? { size: view.size, depends_on: view.dependsOn, context: view.context, out_of_date: view.outOfDate }
+      ? { size: view.size, evidence: evidenceOf(view.evidence), depends_on: view.dependsOn, context: view.context, out_of_date: view.outOfDate }
       : null,
     deliverable: view.kind === "deliverable"
       ? {
         kind: view.deliverableKind,
         done_when: view.doneWhen,
+        evidence: evidenceOf(view.evidence),
         out_of_date: view.outOfDate,
         criteria: view.criteria.map((criterion) => ({
           acceptance_criterion_id: criterion.acceptanceCriterionId,
@@ -223,6 +263,8 @@ export function getEntity(index: EntityIndex, id: string): EntityDetail {
             source: criterion.starting.source,
             base_branch: criterion.starting.baseBranch,
             commit: criterion.starting.commit,
+            deliverable_id: criterion.starting.deliverableId,
+            work_package_id: criterion.starting.workPackageId,
             criterion: criterion.starting.criterion ? snapshotOf(criterion.starting.criterion) : null,
           },
           target: snapshotOf(criterion.target),
@@ -230,6 +272,12 @@ export function getEntity(index: EntityIndex, id: string): EntityDetail {
       }
       : null,
   };
+}
+
+function evidenceOf(evidence: DeliveryEvidenceView | null) {
+  return evidence
+    ? { commit: evidence.commit, runs: evidence.runs.map((run) => ({ run_id: run.runId, source: run.source, platform: run.platform, commit: run.commit, dirty: run.dirty })) }
+    : null;
 }
 
 function snapshotOf(snapshot: { revision: number; text: string; deprecatedReason: string | null }) {
@@ -269,8 +317,12 @@ export function listEntities(index: EntityIndex, input: ListEntitiesInput): List
       throw new ToolInputError(`There are no ${input.type} entities beneath ${beneath.id}, which is a ${beneath.type}.`);
     }
   }
-  if (input.status !== undefined && input.type !== "capability" && input.type !== "feature") {
-    throw new ToolInputError(`Only capabilities and features have a recorded status, so status cannot be used to list ${input.type} entities.`);
+  if (input.status !== undefined && !STATUSES_BY_TYPE[input.type]) {
+    throw new ToolInputError(`Only capabilities, features, work packages and deliverables have a status, so status cannot be used to list ${input.type} entities.`);
+  }
+  const allowed = input.status !== undefined ? STATUSES_BY_TYPE[input.type] : undefined;
+  if (allowed && allowed.length > 0 && !allowed.includes(input.status!)) {
+    throw new ToolInputError(`A ${input.type.replaceAll("_", " ")} cannot have status ${input.status}. Use one of: ${allowed.join(", ")}.`);
   }
   if (input.platform !== undefined && (input.test_status === undefined || input.test_status === "no_tests" || input.test_status === "partial_coverage")) {
     throw new ToolInputError("platform can only be given with test_status never_run, all_passed, some_passed or none_passed.");
@@ -282,7 +334,7 @@ export function listEntities(index: EntityIndex, input: ListEntitiesInput): List
   const matches = index.byType.get(input.type)!.filter((entity) => {
     if (beneath && !entity.parentIds.includes(beneath.id)) return false;
     if (!input.include_deprecated && entity.deprecation) return false;
-    if (input.status !== undefined && (entity.view.kind === "capability" || entity.view.kind === "feature") && entity.view.status !== input.status) return false;
+    if (input.status !== undefined && "status" in entity.view && entity.view.status !== input.status) return false;
     if (input.test_status && !("testStatus" in entity.view && matchesTestStatus(entity.view.testStatus, input.test_status, input.platform))) return false;
     if (input.cursor !== undefined && compareIds(entity.id, input.cursor.trim().toUpperCase()) <= 0) return false;
     return true;
@@ -315,7 +367,7 @@ export function registerQueryTools(server: McpServer, store: ProjectionStore): v
       description:
         "Returns one entity by its id: an entity of the product model, such as CAP-002, FEAT-014, REQ-031, AC-120 or TEST-245, or a work package or deliverable, such as WP-003 or DEL-012. " +
         "It gives its name, description or text, the ids of its parents and children, its recorded status, its test status on each platform, whether and why it is deprecated, and every change to it; " +
-        "for a work package, also its size, links and whether it is out of date; for a deliverable, its kind, what done means and the acceptance criteria it delivers.",
+        "for a work package, also its size, links, whether it is out of date and, once delivered, the evidence; for a deliverable, its kind, what done means, the evidence when it is done and the acceptance criteria it delivers.",
       inputSchema: z.object({ id: z.string().describe("The entity's id, such as FEAT-014.") }),
       outputSchema: entityDetailSchema,
       annotations: { readOnlyHint: true },
@@ -328,7 +380,7 @@ export function registerQueryTools(server: McpServer, store: ProjectionStore): v
     {
       title: "List entities",
       description:
-        "Lists the entities of one type in id order, a page at a time, optionally only those beneath a given entity or with a given recorded status or test status. " +
+        "Lists the entities of one type in id order, a page at a time, optionally only those beneath a given entity or with a given status or test status. " +
         "Deprecated entities are left out unless include_deprecated is true.",
       inputSchema: listInputSchema,
       outputSchema: listOutputSchema,

@@ -5,7 +5,7 @@ import {
 } from "../../../product-tools/src/domain/status.js";
 import { getEntityRevision } from "../../../product-tools/src/projection/replay.js";
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
-import type { DeliverableStatus, EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
+import type { DeliverableStatus, DeliveryEvidence, EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
 import type { LoadedEvent } from "../../../product-tools/src/validation/types.js";
 import type { GitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
 import {
@@ -30,6 +30,7 @@ import {
   type TestView,
   type CriterionSnapshotView,
   type DeliverableView,
+  type DeliveryEvidenceView,
   type PlannedCriterionView,
   type WorkPackageView,
 } from "../contract/projectionViewModel.js";
@@ -258,12 +259,8 @@ export function buildProjectionViewModel(
           doneWhen: deliverable.doneWhen ?? null,
           status: deliverable.status,
           statusReason: deliverable.statusReason ?? null,
-          evidence: deliverable.evidence
-            ? {
-              commit: deliverable.evidence.commit ?? null,
-              runs: (deliverable.evidence.runs ?? []).map((run) => ({ runId: run.run_id, source: run.source, platform: run.platform ?? null, commit: run.commit ?? null, dirty: run.dirty })),
-            }
-            : null,
+          evidence: evidenceView(deliverable.evidence),
+          deprecatedReason: deliverable.deprecatedReason ?? null,
           testStatus: nodeTestStatusView(testResults.testStatusOfAcceptanceCriteria(deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
           outOfDate: criteria.some((criterion) => criterion.outOfDate),
           revision: revisionOf("deliverable", deliverable.id),
@@ -282,6 +279,7 @@ export function buildProjectionViewModel(
           liveDeliverables(state, workPackage.id),
           workPackage.delivered !== undefined,
         ),
+        evidence: evidenceView(workPackage.delivered),
         testStatus: nodeTestStatusView(
           testResults.testStatusOfAcceptanceCriteria(deliverables.flatMap((deliverable) => deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
         ),
@@ -347,6 +345,16 @@ function deliverableChangesByWorkPackage(events: LoadedEvent[]): Map<string, Cha
 function withDeliverableChanges(own: ChangeView[], deliverables: ChangeView[], events: LoadedEvent[]): ChangeView[] {
   const position = new Map(events.map(({ event }, index) => [event.id, index]));
   return [...own, ...deliverables].sort((a, b) => (position.get(b.eventId) ?? 0) - (position.get(a.eventId) ?? 0));
+}
+
+/** The commit and test runs that showed a deliverable done or a work package delivered, or null when there are none. */
+function evidenceView(evidence: DeliveryEvidence | undefined): DeliveryEvidenceView | null {
+  return evidence
+    ? {
+      commit: evidence.commit ?? null,
+      runs: (evidence.runs ?? []).map((run) => ({ runId: run.run_id, source: run.source, platform: run.platform ?? null, commit: run.commit ?? null, dirty: run.dirty })),
+    }
+    : null;
 }
 
 /** How deliverable statuses read in a changelog. */
