@@ -127,14 +127,21 @@ deliverables:
           revision: 2
           text: Given an entity or work package is selected on the delta page, when its details are shown, then they show it and what is beneath it, leaving out everything the branch did not add or modify unless it is on the way to something beneath it that the branch did, with each item shown labelled with how it changed.
     description: The delta page's details show the selected item and only what the branch added or modified beneath it.
+    evidence:
+      commit: 19160e1b4983edf69b579639e0c8e8070bece7b5
+      runs:
+        - commit: 677df9fd470b3ddad73a10c969743cdeb6815663
+          dirty: true
+          platform: windows
+          run_id: 20261223T142450546Z-0b13d4
+          source: local
     id: DEL-029
     kind: criteria
-    last_event_id: EVT-20261223-0233
+    last_event_id: EVT-20261223-0234
     name: Only changes in the details
     out_of_date: false
-    revision: 5
-    status: in_progress
-    status_reason: Marked done at 677df9f by mistake, before its code was committed (7df6701); setting it back so it can be marked done at the right commit.
+    revision: 6
+    status: done
 depends_on:
   - WP-015
   - WP-020
@@ -144,4 +151,4 @@ name: Delta page laid out like the product model
 out_of_date: false
 revision: 3
 size: medium
-status: in_progress
+status: done
