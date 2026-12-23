@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0265
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T18:20:52.607Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-024
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-024
+  status: done
+  reason: The README's Branch delta section describes what it compares and against
+    which branch, before and after, reconciliation, planning and live updates.
+  evidence:
+    commit: e67e2f9c1b4475ad322ec9eab2f0abe39b4688b3

@@ -9,14 +9,16 @@ context: []
 deliverables:
   - description: The README describes the Branch delta tab.
     done_when: The README describes what the Branch delta tab compares and against which branch, before and after, reconciliation, planning and live updates.
+    evidence:
+      commit: e67e2f9c1b4475ad322ec9eab2f0abe39b4688b3
     id: DEL-024
     kind: task
-    last_event_id: EVT-20261223-0236
+    last_event_id: EVT-20261223-0265
     name: Document the delta page
     out_of_date: false
-    revision: 2
-    status: in_progress
-    status_reason: The README describes the Branch delta tab as built so far (7edb088); before and after, reconciliation, planning and live updates are to be added when WP-016 to WP-018 are built.
+    revision: 3
+    status: done
+    status_reason: The README's Branch delta section describes what it compares and against which branch, before and after, reconciliation, planning and live updates.
   - description: The product owner tries the Branch delta tab on a real branch.
     done_when: The product owner has opened the Branch delta tab on a branch with product changes and said whether it works or what to change.
     evidence:
@@ -41,4 +43,4 @@ name: Document and try the delta page
 out_of_date: false
 revision: 6
 size: small
-status: in_progress
+status: done
