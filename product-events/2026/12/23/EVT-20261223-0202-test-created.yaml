@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0202
+type: TestCreated
+occurred_at: 2026-12-23T13:38:46.448Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-458
+        expected_revision: 1
+payload:
+  test_id: TEST-484
+  acceptance_criterion_id: AC-458
+  description: Open the delta page on a branch that changes a criterion under a
+    feature; the capability shows the feature, the feature is collapsed and its
+    requirement is hidden until it is expanded.

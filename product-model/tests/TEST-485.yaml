@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-459
+description: On the delta page with the feature collapsed, select a changed criterion from the feature's details; the feature and requirement expand and the criterion is shown selected in the tree.
+id: TEST-485
+last_event_id: EVT-20261223-0206
+revision: 1

@@ -78,15 +78,26 @@ export function changedEntityCount(delta: BranchDeltaView | undefined): number {
  */
 export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOpenWorkPackage }: DeltaViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
-  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
-  const toggle = (id: string) =>
-    setCollapsed((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
+  // Only the user's own choices, and the ancestors revealed for a selection, are stored; everything else follows the defaults.
+  const [expandedOverrides, setExpandedOverrides] = useState<ReadonlyMap<string, boolean>>(() => new Map());
+  const isExpanded = (id: string, kind: TreeKind) => expandedOverrides.get(id) ?? expandedByDefault(kind);
+  const toggle = (id: string, kind: TreeKind) => setExpandedOverrides((current) => new Map(current).set(id, !isExpanded(id, kind)));
 
   const delta = projection.branchDelta;
+  // Expand the ancestors of the selected item, so it can be seen in the tree.
+  const revealIds = delta?.status === "ok" && selectedId ? ancestorsInDelta(delta, selectedId) : [];
+  const revealKey = revealIds.join("|");
+  useEffect(() => {
+    if (revealIds.length === 0) return;
+    setExpandedOverrides((current) => {
+      if (revealIds.every((id) => current.get(id) === true)) return current;
+      const next = new Map(current);
+      revealIds.forEach((id) => next.set(id, true));
+      return next;
+    });
+    // revealKey captures the contents of revealIds.
+  }, [revealKey]);
+
   if (!delta) {
     return <p className="pf-message pf-delta__message">The branch delta was not worked out for this page.</p>;
   }
@@ -112,7 +123,7 @@ export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOp
   }
 
   const workPackages = delta.workPackages ?? [];
-  const tree: TreeContext = { projection, index, selectedId, onSelect, collapsed, toggle };
+  const tree: TreeContext = { projection, index, selectedId, onSelect, isExpanded, toggle };
   return (
     <div className="pf-review__body pf-delta">
       <nav className="pf-review__tree" aria-label="Branch delta">
@@ -173,13 +184,37 @@ type TreeContext = {
   index: ProjectionIndex;
   selectedId: string | undefined;
   onSelect: (id: string) => void;
-  collapsed: ReadonlySet<string>;
-  toggle: (id: string) => void;
+  isExpanded: (id: string, kind: TreeKind) => boolean;
+  toggle: (id: string, kind: TreeKind) => void;
 };
 
+/** What a row of the delta tree holds. */
+type TreeKind = BranchDeltaEntityView["kind"] | "work_package" | "deliverable";
+
+/** As in the product model tree, capabilities start expanded and features collapsed; requirements and below are expanded once reached, and so are work packages. */
+function expandedByDefault(kind: TreeKind): boolean {
+  return kind !== "feature";
+}
+
+/** The ids of the rows above an item in the delta tree, outermost first, or none when it is not in the tree. */
+function ancestorsInDelta(delta: Extract<BranchDeltaView, { status: "ok" }>, id: string): string[] {
+  const search = (entities: BranchDeltaEntityView[], above: string[]): string[] | null => {
+    for (const entity of entities) {
+      if (entity.id === id) return above;
+      const found = search(entity.children, [...above, entity.id]);
+      if (found) return found;
+    }
+    return null;
+  };
+  const inProduct = search(delta.entities, []);
+  if (inProduct) return inProduct;
+  const workPackage = (delta.workPackages ?? []).find((candidate) => candidate.deliverables.some((deliverable) => deliverable.id === id));
+  return workPackage ? [workPackage.id] : [];
+}
+
 /** One row of the tree, as the product model tree draws it: the toggle, then the id and title, then labels and status. */
-function TreeRow({ id, title, hasChildren, tree, after }: { id: string; title: string; hasChildren: boolean; tree: TreeContext; after: ReactNode }) {
-  const expanded = !tree.collapsed.has(id);
+function TreeRow({ id, kind, title, hasChildren, tree, after }: { id: string; kind: TreeKind; title: string; hasChildren: boolean; tree: TreeContext; after: ReactNode }) {
+  const expanded = tree.isExpanded(id, kind);
   return (
     <div className="pf-tree__row pf-delta__row">
       {hasChildren ? (
@@ -188,7 +223,7 @@ function TreeRow({ id, title, hasChildren, tree, after }: { id: string; title: s
           className="pf-tree__toggle"
           aria-expanded={expanded}
           aria-label={`${expanded ? "Collapse" : "Expand"} ${id}`}
-          onClick={() => tree.toggle(id)}
+          onClick={() => tree.toggle(id, kind)}
         >
           {expanded ? "▾" : "▸"}
         </button>
@@ -212,7 +247,7 @@ function TreeRow({ id, title, hasChildren, tree, after }: { id: string; title: s
 function DeltaEntity({ entity, tree }: { entity: BranchDeltaEntityView; tree: TreeContext }) {
   const context = entity.changes.length === 0;
   const current = tree.index.entries.get(entity.id)?.entity;
-  const expanded = !tree.collapsed.has(entity.id);
+  const expanded = tree.isExpanded(entity.id, entity.kind);
   return (
     <li
       className={`pf-tree__item pf-tree__item--${entity.kind} pf-delta__entity pf-delta__entity--${entity.kind}${context ? " pf-delta__entity--context" : ""}`}
@@ -221,6 +256,7 @@ function DeltaEntity({ entity, tree }: { entity: BranchDeltaEntityView; tree: Tr
     >
       <TreeRow
         id={entity.id}
+        kind={entity.kind}
         title={entity.title}
         hasChildren={entity.children.length > 0}
         tree={tree}
@@ -258,7 +294,7 @@ function ChangeBadges({ changes }: { changes: BranchDeltaChangeView[] }) {
 function DeltaWorkPackage({ workPackage, tree }: { workPackage: BranchDeltaWorkPackageView; tree: TreeContext }) {
   const context = workPackage.changes.length === 0;
   const current = tree.projection.workPackages?.find((candidate) => candidate.id === workPackage.id);
-  const expanded = !tree.collapsed.has(workPackage.id);
+  const expanded = tree.isExpanded(workPackage.id, "work_package");
   return (
     <li
       className={`pf-tree__item pf-tree__item--work_package pf-delta__entity pf-delta__entity--work_package${context ? " pf-delta__entity--context" : ""}`}
@@ -267,6 +303,7 @@ function DeltaWorkPackage({ workPackage, tree }: { workPackage: BranchDeltaWorkP
     >
       <TreeRow
         id={workPackage.id}
+        kind="work_package"
         title={workPackage.name}
         hasChildren={workPackage.deliverables.length > 0}
         tree={tree}
@@ -311,6 +348,7 @@ function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliv
     <li className="pf-tree__item pf-tree__item--deliverable pf-delta__entity pf-delta__entity--deliverable" data-deliverable-id={deliverable.id} data-changes={deliverable.changes.join(" ")}>
       <TreeRow
         id={deliverable.id}
+        kind="deliverable"
         title={deliverable.name}
         hasChildren={false}
         tree={tree}

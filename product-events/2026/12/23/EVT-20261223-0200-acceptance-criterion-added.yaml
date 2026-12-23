@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0200
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T13:38:43.480Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 8
+payload:
+  acceptance_criterion_id: AC-458
+  requirement_id: REQ-131
+  text: Given the delta page has just opened, when its tree is shown, then each
+    capability is expanded to show its features and each feature is collapsed so
+    its requirements are hidden, as in the product model tree.

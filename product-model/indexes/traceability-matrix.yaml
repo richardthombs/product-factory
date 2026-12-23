@@ -2353,6 +2353,14 @@ capabilities:
                 tests:
                   - TEST-483
                 text: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree.
+              - acceptance_criterion_id: AC-458
+                tests:
+                  - TEST-484
+                text: Given the delta page has just opened, when its tree is shown, then each capability is expanded to show its features and each feature is collapsed so its requirements are hidden, as in the product model tree.
+              - acceptance_criterion_id: AC-459
+                tests:
+                  - TEST-485
+                text: Given an entity hidden inside a collapsed part of the delta page's tree, when it is selected, for example from the details panel, then the tree expands its ancestors so the selected entity is visible.
             description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
             requirement_id: REQ-131
           - acceptance_criteria:
@@ -2591,7 +2599,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1846
-  last_event_id: EVT-20261223-0199
-  last_occurred_at: 2026-12-23T13:35:37.434Z
-  test_count: 483
+  event_count: 1853
+  last_event_id: EVT-20261223-0206
+  last_occurred_at: 2026-12-23T13:38:55.231Z
+  test_count: 485

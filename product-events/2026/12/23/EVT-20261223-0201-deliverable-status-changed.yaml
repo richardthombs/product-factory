@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0201
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T13:38:44.750Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-027
+        expected_revision: 5
+payload:
+  deliverable_id: DEL-027
+  status: in_progress
+  reason: "Adding AC-458 and AC-459: the tree starts collapsed to the feature
+    level and reveals what is selected."

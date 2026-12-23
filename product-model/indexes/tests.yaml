@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 483
+test_count: 485
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1597,3 +1597,9 @@ tests:
   - acceptance_criterion_id: AC-457
     description: On the delta page, collapse a changed feature and a changed work package; their children are hidden, and expanding them shows the children again.
     id: TEST-483
+  - acceptance_criterion_id: AC-458
+    description: Open the delta page on a branch that changes a criterion under a feature; the capability shows the feature, the feature is collapsed and its requirement is hidden until it is expanded.
+    id: TEST-484
+  - acceptance_criterion_id: AC-459
+    description: On the delta page with the feature collapsed, select a changed criterion from the feature's details; the feature and requirement expand and the criterion is shown selected in the tree.
+    id: TEST-485

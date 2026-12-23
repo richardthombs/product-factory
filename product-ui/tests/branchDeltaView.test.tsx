@@ -60,10 +60,13 @@ async function repository(initialBranch = "main") {
   return { root, common, testEventsDir, git, commit, project };
 }
 
-/** Opens the branch delta view of a rendered projection. */
-function openDelta(projection: ProjectionViewModel): HTMLElement {
+/** Opens the branch delta view of a rendered projection, expanding every row of its tree unless told not to. */
+function openDelta(projection: ProjectionViewModel, { expand = true } = {}): HTMLElement {
   render(<ProductModelView projection={projection} />);
   fireEvent.click(screen.getByRole("button", { name: /^Branch delta/ }));
+  for (let collapsed = screen.queryAllByRole("button", { name: /^Expand / }); expand && collapsed.length > 0; collapsed = screen.queryAllByRole("button", { name: /^Expand / })) {
+    collapsed.forEach((button) => fireEvent.click(button));
+  }
   return document.querySelector<HTMLElement>(".pf-review")!;
 }
 
@@ -310,6 +313,7 @@ describe("work packages in the branch delta view", () => {
       return repo;
     }
     const details = () => screen.getByRole("region", { name: "Change details" });
+    const tree = () => screen.getByRole("navigation", { name: "Branch delta" });
     const choose = (id: string) => fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: new RegExp(`^${id} `) }));
 
     it("shows the selected entity, work package or deliverable beside the tree, as the other views do [TEST-482]", async () => {
@@ -349,6 +353,28 @@ describe("work packages in the branch delta view", () => {
       fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
       fireEvent.click(screen.getByRole("button", { name: "Expand WP-001" }));
       expect([shown("REQ-001"), shown("AC-002"), shown("DEL-001")]).toEqual([true, true, true]);
+    });
+
+    it("starts with capabilities expanded and features collapsed, as the product model tree does [TEST-484]", async () => {
+      const repo = await changed();
+      openDelta(await repo.project(), { expand: false });
+      const shown = (id: string) => tree().querySelector(`[data-entity-id="${id}"]`) !== null;
+      expect(screen.getByRole("button", { name: "Collapse CAP-001" }).getAttribute("aria-expanded")).toBe("true");
+      expect([shown("FEAT-001"), shown("REQ-001"), shown("AC-002")]).toEqual([true, false, false]);
+
+      fireEvent.click(screen.getByRole("button", { name: "Expand FEAT-001" }));
+      expect([shown("REQ-001"), shown("AC-002")]).toEqual([true, true]);
+    });
+
+    it("expands the ancestors of an entity selected from the details, so it shows in the tree [TEST-485]", async () => {
+      const repo = await changed();
+      openDelta(await repo.project(), { expand: false });
+      choose("FEAT-001");
+      expect(tree().querySelector('[data-entity-id="AC-002"]')).toBeNull();
+
+      fireEvent.click(within(details()).getAllByRole("button", { name: /AC-002/ })[0]);
+      expect(details().querySelector(".pf-details__id")!.textContent).toBe("AC-002");
+      expect(tree().querySelector('[data-entity-id="AC-002"] .pf-tree__label')!.getAttribute("aria-current")).toBe("true");
     });
   });
 });
