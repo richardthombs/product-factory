@@ -33,13 +33,21 @@ deliverables:
           revision: 2
           text: Given the delta page is open, when it shows the delta, then each entity and each work package in its tree that has children can be collapsed and expanded, as in the product model tree.
     description: The delta page as a collapsible tree beside the selected item's details.
+    evidence:
+      commit: d5334085afef07d41522028a27e2e0393f073979
+      runs:
+        - commit: 66bd58caca09f2018fd5a0e6b351090528ed4b05
+          dirty: true
+          platform: windows
+          run_id: 20261223T132806390Z-5a11bd
+          source: local
     id: DEL-027
     kind: criteria
-    last_event_id: EVT-20261223-0198
+    last_event_id: EVT-20261223-0199
     name: Tree and details
     out_of_date: false
-    revision: 4
-    status: in_progress
+    revision: 5
+    status: done
 depends_on:
   - WP-015
   - WP-020
@@ -49,4 +57,4 @@ name: Delta page laid out like the product model
 out_of_date: false
 revision: 3
 size: medium
-status: in_progress
+status: done
