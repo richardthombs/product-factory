@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-423
+description: Set a task and an owner action to done with no test results anywhere; both are done, and the event records the current commit when there is one.
+id: TEST-437
+last_event_id: EVT-20261222-0298
+revision: 1

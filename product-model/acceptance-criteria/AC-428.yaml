@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-428
+last_event_id: EVT-20261223-0070
+requirement_id: REQ-144
+revision: 2
+tests:
+  - TEST-457
+text: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-377
+last_event_id: EVT-20261222-0103
+requirement_id: REQ-130
+revision: 2
+tests:
+  - TEST-413
+text: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables.

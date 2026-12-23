@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0110
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T10:31:31.413Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-049
+        expected_revision: 12
+payload:
+  feature_id: FEAT-049
+  status: implemented
+  reason: Every work package delivered (WP-006 to WP-014), and the product owner
+    says the lifecycle performs as expected.

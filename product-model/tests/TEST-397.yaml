@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-360
+description: Add an acceptance criterion to a criteria deliverable; the criterion's current revision and text are recorded as its target, and the criterion's own revision does not change.
+id: TEST-397
+last_event_id: EVT-20261222-0085
+revision: 1

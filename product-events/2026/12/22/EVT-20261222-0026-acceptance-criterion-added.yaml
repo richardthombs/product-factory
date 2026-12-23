@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0026
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T11:31:31.938Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-126
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-365
+  requirement_id: REQ-126
+  text: Given a deprecated acceptance criterion, when it is added to a criteria
+    deliverable, then it is shown as to be removed, meaning its behaviour and
+    tests are to be taken out.

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0207
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T19:23:52.273Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-142
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-423
+  requirement_id: REQ-142
+  text: Given a task or an owner action, when it is set to done, then it is done
+    without needing any test results.

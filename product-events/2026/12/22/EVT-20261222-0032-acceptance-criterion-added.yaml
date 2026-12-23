@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0032
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T11:31:56.371Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-127
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-370
+  requirement_id: REQ-127
+  text: Given a criterion that has changed since it was added to a deliverable,
+    when it is updated with a reason, then its target revision and text become
+    the current ones and the event records the reason.

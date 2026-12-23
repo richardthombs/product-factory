@@ -8,13 +8,13 @@ Event-sourced product knowledge system for agent-driven software delivery.
 # Summary
 
 - Product ID: PROD-001
-- Capabilities: 6
-- Features: 45
-- Requirements: 122
-- Acceptance Criteria: 349
-- Tests: 386
-- Projected from events: 1339
-- Last event: EVT-20261221-0161 @ 2026-12-21T21:13:37.139Z
+- Capabilities: 7
+- Features: 49
+- Requirements: 148
+- Acceptance Criteria: 449
+- Tests: 470
+- Projected from events: 1758
+- Last event: EVT-20261223-0111 @ 2026-12-23T10:31:34.222Z
 
 # Capabilities
 
@@ -298,71 +298,6 @@ Requirements:
     - **AC-220**: Given an existing scenario, when change-test is run with --exclude-platform, then its excluded platforms are replaced; when run with --no-excluded-platforms, then it applies to every platform again; and its description is unchanged unless one is also given. `TEST-249`.
     - **AC-221**: Given an excluded platform that is not a valid platform name, when create-test or change-test runs, then it fails, names the problem and writes no event. `TEST-250`.
 
-### FEAT-012 — Report branch delta (implemented)
-
-Reports the net product delta between a working branch and a base branch.
-Status reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
-
-
-Requirements:
-
-- **REQ-012**: The system shall compare the current branch against a base branch and report the product events unique to the current branch.
-  - Acceptance criteria:
-    - **AC-018**: Given a working branch with product events not contained in the base branch, when the branch-delta helper is run, then it reports the branch-only product events relative to the base branch. `TEST-019`.
-    - **AC-019**: Given a base branch that cannot be resolved, when the branch-delta helper is run, then it fails instead of emitting a trusted branch-delta report. `TEST-020`.
-
-- **REQ-013**: The system shall summarize net changed product entities and inferred change categories in the branch-delta report relative to the base branch.
-  - Acceptance criteria:
-    - **AC-020**: Given branch-only product events affecting capabilities, features, requirements, acceptance criteria, or tests, when the branch-delta helper is run, then it reports changed entities grouped by entity type and change kind based on their net difference from the base branch. `TEST-021`.
-    - **AC-021**: Given entities that are added and then further refined only on the working branch, when the branch-delta helper is run, then it reports them as added and infers change categories from the net branch delta rather than intermediate branch-only churn. `TEST-022`.
-
-- **REQ-014**: The system shall report impacted product entities and write standard branch-delta artifacts for the current branch based on the net branch delta.
-  - Acceptance criteria:
-    - **AC-022**: Given net changed entities in the branch delta, when the branch-delta helper is run, then it reports the impacted capabilities, features, requirements, acceptance criteria, and tests related to those changes. `TEST-023`, `TEST-024`.
-    - **AC-023**: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels. `TEST-025`, `TEST-026`.
-
-- **REQ-090**: branch-delta and reconcile-events shall take the base branch's events from the working tree wherever they are unchanged since the current branch left the base branch, reading from Git only the events the base branch gained or changed since then, so that the number of Git commands they run does not grow with the number of events. They shall stop with an error naming any event file that existed when the current branch left the base branch and has since been changed or removed on it.
-  - Acceptance criteria:
-    - **AC-227**: Given a base branch with many events and a current branch that adds a few, when the base branch's events are loaded, then the same number of Git commands is run whether the base branch has 20 events or 200, and the events loaded are exactly those on the base branch. `TEST-256`.
-    - **AC-228**: Given a base branch that gained or changed events after the current branch left it, when its events are loaded, then those events are read from the base branch, even where the working tree has a file of the same name. `TEST-257`.
-    - **AC-229**: Given an event file that existed when the current branch left the base branch, when it has been changed or deleted on the current branch or in the working tree, then branch-delta and reconcile-events stop with an error naming the file and saying that accepted events must not be changed. `TEST-258`.
-
-### FEAT-013 — Derive work packages from branch delta (implemented)
-
-Derives deterministic implementation work packages from the net branch-delta report.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
-
-
-Requirements:
-
-- **REQ-015**: The system shall derive deterministic work-package proposals from the net branch delta by grouping net changed scope into coherent implementation slices.
-  - Acceptance criteria:
-    - **AC-024**: Given a net branch delta with changed entities under one feature, when the derive-work-packages helper is run, then it emits a work-package proposal that groups that net changed scope under that feature. `TEST-027`.
-    - **AC-025**: Given a net branch delta with changed entities, when the derive-work-packages helper is run, then each derived work package includes its scoped capability, feature, requirement, acceptance-criterion, and test ids together with rationale and dependency information for that net changed scope. `TEST-028`.
-
-### FEAT-015 — Reconcile branch-only events (implemented)
-
-Replays branch-only product events against the latest accepted entity state and reports stale or conflicting proposals before merge.
-Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
-
-
-Requirements:
-
-- **REQ-017**: The system shall reconcile branch-only product events against the latest accepted entity revisions on a chosen base branch.
-  - Acceptance criteria:
-    - **AC-027**: Given branch-only events whose concurrency preconditions match the latest accepted state, when the reconcile-events helper is run against a base branch, then it exits successfully without writing reconciliation artifacts and without producing stdout or stderr. `TEST-031`, `TEST-038`.
-    - **AC-028**: Given a branch-only event whose expected entity revision or expected last entity event id no longer matches the latest accepted state for that same entity, when reconcile-events is run, then it reports a reconciliation conflict and fails. `TEST-032`.
-    - **AC-029**: Given an unrelated accepted event for another entity, when reconcile-events compares expected_last_entity_event_id for a branch event, then it compares only against the most recent accepted event that affected the referenced entity. `TEST-033`.
-
-- **REQ-018**: The system shall write standard reconciliation artifacts and support merge-gate enforcement for stale branch proposals.
-  - Acceptance criteria:
-    - **AC-030**: Given reconcile-events finds reconciliation conflicts and is run without a custom output path, when it completes, then it writes branch-delta/reconciliation.yaml and branch-delta/reconciliation.md as gitignored branch-local artifacts. `TEST-034`, `TEST-039`.
-    - **AC-031**: Given reconciliation against the latest target branch fails, when reconcile-events is run in local workflow or CI, then it exits non-zero so merge gating can block acceptance. `TEST-035`.
-
-- **REQ-034**: The system shall reconcile a branch by replaying every accepted base-branch event first and then applying the branch-only events, in replay order, on top of that state.
-  - Acceptance criteria:
-    - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
-
 ### FEAT-019 — Order product events deterministically (implemented)
 
 Gives every product event a timestamp and a position in replay order that do not depend on clock skew, command timing or time zones.
@@ -629,7 +564,7 @@ Requirements:
 ### FEAT-025 — Project test results (implemented)
 
 Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
-Status reason: No tests and Partial coverage are distinguished.
+Status reason: Rewording a scenario or its criterion now invalidates its results until it runs again (REQ-148, WP-014).
 
 
 Requirements:
@@ -674,6 +609,13 @@ Requirements:
   - Acceptance criteria:
     - **AC-143**: Given a requirement, feature, capability or the product with at least one test beneath it and at least one acceptance criterion without tests, when results are rolled up, then it is marked Partial coverage, whatever its results on each platform. `TEST-136`.
     - **AC-144**: Given an acceptance criterion, when results are rolled up, then its test status is never Partial coverage, because it either has tests or has none. `TEST-138`.
+
+- **REQ-148**: The system shall invalidate a test scenario's results when the acceptance criterion it belongs to, or the scenario itself, is reworded, until the scenario next has a result.
+  - Acceptance criteria:
+    - **AC-445**: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one results_invalidated test result event, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model. `TEST-451`.
+    - **AC-446**: Given a test scenario, when change-test rewords it, then one results_invalidated test result event naming that scenario and the product event is written to the test-events folder. `TEST-452`.
+    - **AC-447**: Given an invalidated scenario, when results are worked out, then its latest outcome on every platform, including platforms whose results were imported from CI, is Needs re-run, which counts as not passed and is shown as Needs re-run, not as failed. `TEST-453`.
+    - **AC-448**: Given an invalidated scenario, when a later run records a result for it on a platform, then that result becomes its latest outcome on that platform, and other platforms stay at Needs re-run until they run it. `TEST-454`.
 
 ### FEAT-026 — Compact old test runs (deprecated)
 
@@ -1132,3 +1074,277 @@ Requirements:
     - **AC-347**: Given one entity matching in its name and another only in its description, when search is called, then the first is listed before the second, and each result's extract shows the matching text. `TEST-378`.
     - **AC-348**: Given a deprecated entity that matches, when search is called, then it is left out unless include_deprecated is true. `TEST-379`.
     - **AC-349**: Given more matches than the limit, when search is called, then it returns that many and says that more were left out. `TEST-380`.
+
+## CAP-007 — Plan delivery of product changes (partially_delivered)
+
+Enables users to turn the product changes proposed on a branch into a plan for delivering them, starting from a branch that reconciles cleanly with the base branch, without prescribing how the changes are implemented.
+Status reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
+
+
+### FEAT-012 — Report branch delta (implemented)
+
+Reports the net product delta between a working branch and a base branch.
+Status reason: Base branch events are read from the working tree, with Git used only for the differences; reports are unchanged.
+
+
+Requirements:
+
+- **REQ-012**: The system shall compare the current branch against a base branch and report the product events unique to the current branch.
+  - Acceptance criteria:
+    - **AC-018**: Given a working branch with product events not contained in the base branch, when the branch-delta helper is run, then it reports the branch-only product events relative to the base branch. `TEST-019`.
+    - **AC-019**: Given a base branch that cannot be resolved, when the branch-delta helper is run, then it fails instead of emitting a trusted branch-delta report. `TEST-020`.
+
+- **REQ-013**: The system shall summarize net changed product entities and inferred change categories in the branch-delta report relative to the base branch.
+  - Acceptance criteria:
+    - **AC-020**: Given branch-only product events affecting capabilities, features, requirements, acceptance criteria, or tests, when the branch-delta helper is run, then it reports changed entities grouped by entity type and change kind based on their net difference from the base branch. `TEST-021`.
+    - **AC-021**: Given entities that are added and then further refined only on the working branch, when the branch-delta helper is run, then it reports them as added and infers change categories from the net branch delta rather than intermediate branch-only churn. `TEST-022`.
+
+- **REQ-014**: The system shall report impacted product entities and write standard branch-delta artifacts for the current branch based on the net branch delta.
+  - Acceptance criteria:
+    - **AC-022**: Given net changed entities in the branch delta, when the branch-delta helper is run, then it reports the impacted capabilities, features, requirements, acceptance criteria, and tests related to those changes. `TEST-023`, `TEST-024`.
+    - **AC-023**: Given a working branch and base branch, when the branch-delta helper is run without a custom output path, then it writes branch-delta/branch-delta.yaml and branch-delta/branch-delta.md as gitignored branch-local artifacts, and the markdown presents changed entities in parent context with explicit change labels. `TEST-025`, `TEST-026`.
+
+- **REQ-090**: branch-delta and reconcile-events shall take the base branch's events from the working tree wherever they are unchanged since the current branch left the base branch, reading from Git only the events the base branch gained or changed since then, so that the number of Git commands they run does not grow with the number of events. They shall stop with an error naming any event file that existed when the current branch left the base branch and has since been changed or removed on it.
+  - Acceptance criteria:
+    - **AC-227**: Given a base branch with many events and a current branch that adds a few, when the base branch's events are loaded, then the same number of Git commands is run whether the base branch has 20 events or 200, and the events loaded are exactly those on the base branch. `TEST-256`.
+    - **AC-228**: Given a base branch that gained or changed events after the current branch left it, when its events are loaded, then those events are read from the base branch, even where the working tree has a file of the same name. `TEST-257`.
+    - **AC-229**: Given an event file that existed when the current branch left the base branch, when it has been changed or deleted on the current branch or in the working tree, then branch-delta and reconcile-events stop with an error naming the file and saying that accepted events must not be changed. `TEST-258`.
+
+### FEAT-013 — Derive work packages from branch delta (implemented)
+
+Derives deterministic implementation work packages from the net branch-delta report.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
+
+Requirements:
+
+- **REQ-015**: The system shall derive deterministic work-package proposals from the net branch delta by grouping net changed scope into coherent implementation slices.
+  - Acceptance criteria:
+    - **AC-024**: Given a net branch delta with changed entities under one feature, when the derive-work-packages helper is run, then it emits a work-package proposal that groups that net changed scope under that feature. `TEST-027`.
+    - **AC-025**: Given a net branch delta with changed entities, when the derive-work-packages helper is run, then each derived work package includes its scoped capability, feature, requirement, acceptance-criterion, and test ids together with rationale and dependency information for that net changed scope. `TEST-028`.
+
+### FEAT-015 — Reconcile branch-only events (implemented)
+
+Replays branch-only product events against the latest accepted entity state and reports stale or conflicting proposals before merge.
+Status reason: Built and covered by passing test scenarios; recorded as implemented now that test status is shown separately.
+
+
+Requirements:
+
+- **REQ-017**: The system shall reconcile branch-only product events against the latest accepted entity revisions on a chosen base branch.
+  - Acceptance criteria:
+    - **AC-027**: Given branch-only events whose concurrency preconditions match the latest accepted state, when the reconcile-events helper is run against a base branch, then it exits successfully without writing reconciliation artifacts and without producing stdout or stderr. `TEST-031`, `TEST-038`.
+    - **AC-028**: Given a branch-only event whose expected entity revision or expected last entity event id no longer matches the latest accepted state for that same entity, when reconcile-events is run, then it reports a reconciliation conflict and fails. `TEST-032`.
+    - **AC-029**: Given an unrelated accepted event for another entity, when reconcile-events compares expected_last_entity_event_id for a branch event, then it compares only against the most recent accepted event that affected the referenced entity. `TEST-033`.
+
+- **REQ-018**: The system shall write standard reconciliation artifacts and support merge-gate enforcement for stale branch proposals.
+  - Acceptance criteria:
+    - **AC-030**: Given reconcile-events finds reconciliation conflicts and is run without a custom output path, when it completes, then it writes branch-delta/reconciliation.yaml and branch-delta/reconciliation.md as gitignored branch-local artifacts. `TEST-034`, `TEST-039`.
+    - **AC-031**: Given reconciliation against the latest target branch fails, when reconcile-events is run in local workflow or CI, then it exits non-zero so merge gating can block acceptance. `TEST-035`.
+
+- **REQ-034**: The system shall reconcile a branch by replaying every accepted base-branch event first and then applying the branch-only events, in replay order, on top of that state.
+  - Acceptance criteria:
+    - **AC-068**: Given a branch-only event dated earlier than an accepted base-branch event, when reconcile-events is run, then the base-branch event is applied before the branch-only event. `TEST-070`.
+
+### FEAT-046 — Record work packages (implemented)
+
+Lets people and agents build up work packages, each a brief for one piece of delivery work, from deliverables that refer to the acceptance criteria they implement, using commands like those for capabilities and features.
+Status reason: --brief-file added for multi-line briefs (AC-410, AC-411). AC-363 still waits for the work package status feature.
+
+
+Requirements:
+
+- **REQ-123**: The system shall let a work package be created and changed, with a WP-nnn id, a name, a brief in Markdown, and an optional size of small, medium or large.
+  - Acceptance criteria:
+    - **AC-350**: Given a name and a brief, when create-work-package runs, then it allocates the next WP- id, writes one WorkPackageAdded event and rebuilds the model. `TEST-387`.
+    - **AC-351**: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes. `TEST-388`.
+    - **AC-352**: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change. `TEST-389`.
+    - **AC-410**: Given a brief written in a file, when create-work-package or change-work-package is run with --brief-file naming that file, then the work package's brief is the file's contents, with its line breaks kept. `TEST-415`.
+    - **AC-411**: Given both --brief and --brief-file, when create-work-package or change-work-package is run, then it refuses and says to give only one. `TEST-416`.
+
+- **REQ-124**: The system shall let a work package depend on other work packages, and refer to other work packages for context.
+  - Acceptance criteria:
+    - **AC-353**: Given two work packages, when a dependency of one on the other is added, then the model shows the dependency on the work package that depends. `TEST-390`.
+    - **AC-354**: Given a dependency that would create a loop, when it is added, then the command stops and names the work packages in the loop. `TEST-391`.
+    - **AC-355**: Given a work package, when it is made to depend on itself or to refer to itself for context, then the command stops. `TEST-392`.
+    - **AC-356**: Given an existing dependency or context reference, when it is removed, then the model no longer shows it. `TEST-393`.
+
+- **REQ-125**: The system shall let deliverables be added to a work package, changed, and moved to another work package. Each deliverable has a DEL-nnn id, a kind of criteria, task or owner action, a name and a description; tasks and owner actions also state what done means.
+  - Acceptance criteria:
+    - **AC-357**: Given a work package, when create-deliverable runs with a kind, a name and a description, then it allocates the next DEL- id and adds the deliverable to that work package. `TEST-394`.
+    - **AC-358**: Given a task or owner action without a statement of what done means, when it is created, then the command stops. `TEST-395`.
+    - **AC-359**: Given a deliverable, when it is moved to another work package, then it keeps its id and contents. `TEST-396`.
+
+- **REQ-126**: The system shall let acceptance criteria be added to, removed from and moved between criteria deliverables, recording for each criterion its starting revision and target revision with a copy of its text at each, and showing whether it is to be added, changed or removed.
+  - Acceptance criteria:
+    - **AC-360**: Given a criteria deliverable, when an acceptance criterion is added to it, then the criterion's current revision and text are recorded as its target. `TEST-397`.
+    - **AC-361**: Given a base branch on which the criterion existed when the current branch left it, when the criterion is added with that base branch named, then its revision and text at the merge-base of the current branch and the base branch are recorded as its starting revision. `TEST-404`.
+    - **AC-362**: Given a base branch on which the criterion did not exist when the current branch left it, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added. `TEST-405`.
+    - **AC-363**: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision. `TEST-467`.
+    - **AC-364**: Given no base branch named and no delivered deliverable that contained the criterion, when the criterion is added, then its starting revision is recorded as unknown. `TEST-398`.
+    - **AC-365**: Given a deprecated acceptance criterion, when it is added to a criteria deliverable, then it is shown as to be removed, meaning its behaviour and tests are to be taken out. `TEST-399`.
+    - **AC-366**: Given a task or owner action deliverable, when an acceptance criterion is added to it, then the command stops. `TEST-400`.
+    - **AC-367**: Given a criterion already in another unfinished deliverable, when it is added, then the command stops and names that deliverable. `TEST-401`.
+    - **AC-368**: Given a criterion in one deliverable, when it is moved to another criteria deliverable, then it keeps its recorded revisions and text. `TEST-402`.
+    - **AC-369**: Given a criterion in a deliverable, when it is removed, then the deliverable no longer contains it and the criterion can be added to another deliverable. `TEST-403`.
+
+- **REQ-127**: The system shall let a criterion in a deliverable be updated to the criterion's current revision, with a reason.
+  - Acceptance criteria:
+    - **AC-370**: Given a criterion that has changed since it was added to a deliverable, when it is updated with a reason, then its target revision and text become the current ones and the event records the reason. `TEST-406`.
+    - **AC-371**: Given a criterion whose text and deprecation match its recorded target, when it is updated, then the command stops and explains that nothing would change. `TEST-407`.
+
+- **REQ-128**: The system shall show, for each criterion in a deliverable, and for the deliverable and work package containing it, whether the criterion's text, or whether it is deprecated, differs from its recorded target.
+  - Acceptance criteria:
+    - **AC-372**: Given a criterion changed after it was added to a deliverable, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date. `TEST-408`.
+    - **AC-373**: Given a criterion deprecated after it was added to a deliverable as to be added or changed, when the model is rebuilt, then the criterion, its deliverable and its work package are shown as out of date. `TEST-409`.
+
+- **REQ-129**: The system shall write work packages and deliverables to the generated model and make them available through the MCP get_entity and list_entities tools.
+  - Acceptance criteria:
+    - **AC-374**: Given work package events, when the model is rebuilt, then each work package has its own file in product-model/work-packages/ listing its deliverables, links and criteria. `TEST-410`.
+    - **AC-375**: Given a WP- or DEL- id, when MCP get_entity is called with it, then it returns the entity with its contents and every change to it. `TEST-411`.
+    - **AC-376**: Given work packages and deliverables, when MCP list_entities is called for either type, then it lists them in id order, a page at a time. `TEST-412`.
+
+- **REQ-130**: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
+  - Acceptance criteria:
+    - **AC-377**: Given a criterion added to a deliverable on the branch, and added to another unfinished deliverable on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict naming both deliverables. `TEST-413`.
+    - **AC-378**: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities. `TEST-414`.
+
+### FEAT-047 — Review work packages (implemented)
+
+Shows work packages, their deliverables, links and criteria in the review UI, including which are out of date.
+Status reason: WP-001 to WP-005 built; the product owner reviewed the work packages view in a browser and said it is fine (DEL-007).
+
+
+Requirements:
+
+- **REQ-136**: The review UI shall have a work packages view, alongside the product model view, that lists every work package with its id, name, size and whether it is out of date.
+  - Acceptance criteria:
+    - **AC-396** *(deprecated: Size is of little use in the list; AC-443 shows status, progress and test status instead.)*: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables. `TEST-417`.
+    - **AC-397**: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command. `TEST-418`.
+    - **AC-398**: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded. `TEST-419`.
+
+- **REQ-137**: For a selected work package, the review UI shall show its brief, its size, the work packages it depends on, the work packages that depend on it, the work packages it refers to for context, and its deliverables.
+  - Acceptance criteria:
+    - **AC-399** *(deprecated: Replaced by AC-412 and AC-413: briefs are Markdown, so they are shown formatted, not as plain text.)*: Given a work package is selected, when its details are shown, then its brief is shown with its line breaks kept. `TEST-420`.
+    - **AC-400**: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it. `TEST-421`.
+    - **AC-401**: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means. `TEST-422`.
+    - **AC-412**: Given a work package whose brief is Markdown with headings, lists, emphasis, code and links, when it is selected, then its brief is shown formatted as Markdown. `TEST-423`.
+    - **AC-413**: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run. `TEST-424`.
+    - **AC-414**: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown. `TEST-429`.
+
+- **REQ-138**: For each criterion in a criteria deliverable, the review UI shall show the acceptance criterion's id, how it changes, and its text at the starting point and at the target, and let the user open it in the product model view.
+  - Acceptance criteria:
+    - **AC-402**: Given a criterion whose change is change, when its work package is selected, then it shows the starting and target text with the differences marked. `TEST-425`.
+    - **AC-403**: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated. `TEST-426`.
+    - **AC-404**: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown. `TEST-427`.
+    - **AC-405**: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected. `TEST-428`.
+
+- **REQ-139**: The review UI shall show which work packages, deliverables and criteria are out of date, and, for an out-of-date criterion, how its current text differs from its target.
+  - Acceptance criteria:
+    - **AC-406**: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages. `TEST-430`.
+    - **AC-407**: Given an out-of-date criterion, when its work package is selected, then it shows the target text and the current text with the differences marked, or says the criterion has been deprecated since, and it names the update-deliverable-criterion command. `TEST-431`.
+
+- **REQ-140**: In the product model view, an acceptance criterion's details shall show the deliverable and work package it is in, if any.
+  - Acceptance criteria:
+    - **AC-408**: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected. `TEST-432`.
+    - **AC-409**: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable. `TEST-433`.
+
+### FEAT-048 — Review branch delta (defining)
+
+Shows in the review UI the net product changes on the current branch compared with a base branch, with each changed entity in the context of its parents and labelled with how it changed.
+Status reason: Requirements drafted: delta from the merge-base, before and after, reconcile results, planning links and live updates.
+
+
+Requirements:
+
+- **REQ-131**: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
+  - Acceptance criteria:
+    - **AC-379**: Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed.
+    - **AC-380**: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
+    - **AC-381**: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
+    - **AC-382**: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
+    - **AC-383**: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+
+- **REQ-132**: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
+  - Acceptance criteria:
+    - **AC-384**: Given an acceptance criterion reworded on the branch, when the delta page is opened, then it shows the text at the merge-base and on the branch, with the differences marked.
+    - **AC-385**: Given an entity added on the branch, when the delta page is opened, then it shows only the branch version.
+    - **AC-386**: Given an entity deprecated on the branch, when the delta page is opened, then it shows the reason for deprecation.
+    - **AC-387**: Given an entity moved on the branch, when the delta page is opened, then it shows its parent at the merge-base and on the branch.
+
+- **REQ-133**: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
+  - Acceptance criteria:
+    - **AC-388**: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
+    - **AC-389**: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
+
+- **REQ-134**: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
+  - Acceptance criteria:
+    - **AC-390**: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
+    - **AC-391**: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+
+- **REQ-135**: The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves.
+  - Acceptance criteria:
+    - **AC-392**: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
+    - **AC-393**: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
+    - **AC-394**: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
+    - **AC-395**: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
+
+### FEAT-049 — Track delivery of work packages (implemented)
+
+Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
+Status reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
+
+
+Requirements:
+
+- **REQ-141**: The system shall record each deliverable's status as not started, in progress or done, set with set-deliverable-status.
+  - Acceptance criteria:
+    - **AC-415**: Given a new deliverable, when the model is rebuilt, then its status is not started. `TEST-434`.
+    - **AC-416**: Given a deliverable in a work package that is not delivered, when set-deliverable-status sets it to another status, in either direction, then one event records the new status and any reason given, and the model shows them. `TEST-435`.
+    - **AC-417**: Given a deliverable, when it is set to the status it already has, then the command refuses and says nothing would change. `TEST-436`.
+
+- **REQ-142**: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
+  - Acceptance criteria:
+    - **AC-418**: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion. `TEST-441`.
+    - **AC-419** *(deprecated: Done is judged on local runs, not on each platform a scenario counts on; replaced by AC-441.)*: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result. `TEST-442`.
+    - **AC-420**: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done. `TEST-443`.
+    - **AC-421** *(deprecated: Declared platforms do not block done: a passing local run is enough; replaced by AC-442.)*: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform. `TEST-444`.
+    - **AC-422**: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes. `TEST-445`.
+    - **AC-423**: Given a task or an owner action, when it is set to done, then it is done without needing any test results. `TEST-437`.
+    - **AC-441** *(deprecated: Rewording now invalidates test results explicitly, so done no longer checks staleness; replaced by a criterion that refuses any latest local result that is not a pass.)*: Given a criteria deliverable with a test scenario whose latest local result is not a pass, is stale, or does not exist, when it is set to done, then the command refuses and names each such scenario and its result. `TEST-446`.
+    - **AC-442**: Given platforms declared in the configuration, and scenarios that have passed in a local run but have no results from the other declared platforms, when the deliverable is set to done, then it is done. `TEST-447`.
+    - **AC-449**: Given a criteria deliverable with a test scenario whose latest local result is not a pass, including one that needs a re-run or has never run, when it is set to done, then the command refuses and names each such scenario and its result. `TEST-455`.
+
+- **REQ-143**: The system shall work out each work package's status from its deliverables that are not deprecated.
+  - Acceptance criteria:
+    - **AC-424**: Given a work package whose deliverables are all not started, or that has none, when its status is worked out, then it is not started. `TEST-438`.
+    - **AC-425**: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress. `TEST-439`.
+    - **AC-426**: Given a work package whose deliverables are all done, and that is not delivered, when its status is worked out, then it is done. `TEST-440`.
+
+- **REQ-144**: The system shall let deliver-work-package record that a work package is delivered, which locks it and its deliverables.
+  - Acceptance criteria:
+    - **AC-427**: Given a work package whose deliverables are all done or deprecated, and whose tests all pass on the same terms as for done, when deliver-work-package is run on any branch, then one event records it as delivered, with the commit and the runs used. `TEST-456`.
+    - **AC-428**: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable. `TEST-457`.
+    - **AC-429**: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing. `TEST-458`.
+    - **AC-430**: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered. `TEST-459`, `TEST-460`.
+    - **AC-431**: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added. `TEST-461`.
+
+- **REQ-145**: A criterion shall be in only one unfinished deliverable, where unfinished means neither deprecated nor in a delivered work package.
+  - Acceptance criteria:
+    - **AC-432**: Given a criterion in a deliverable of a delivered work package, when it is added to a new deliverable, then it is added. `TEST-462`.
+
+- **REQ-146**: The system shall let a deliverable that is no longer wanted be deprecated, with a reason.
+  - Acceptance criteria:
+    - **AC-433**: Given a deliverable, when deprecate-deliverable is run with a reason, then the deliverable is marked deprecated with that reason, and it stays in its work package, in the model and in its history. `TEST-463`.
+    - **AC-434**: Given a deprecated deliverable, when it is changed, moved, given a status, deprecated again, or has criteria added, removed, moved or updated, then the command refuses and says the deliverable is deprecated. `TEST-464`.
+    - **AC-435**: Given a criterion in a deprecated deliverable, when it is added to another deliverable, then it is added. `TEST-465`.
+    - **AC-436**: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out. `TEST-466`.
+
+- **REQ-147**: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
+  - Acceptance criteria:
+    - **AC-437**: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side. `TEST-450`.
+    - **AC-438**: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence. `TEST-468`.
+    - **AC-439**: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status. `TEST-469`.
+    - **AC-440**: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables. `TEST-470`.
+    - **AC-443**: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size. `TEST-448`.
+    - **AC-444**: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes. `TEST-449`.

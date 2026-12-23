@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0178
+type: TestCreated
+occurred_at: 2026-12-22T16:54:40.657Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-401
+        expected_revision: 1
+payload:
+  test_id: TEST-422
+  acceptance_criterion_id: AC-401
+  description: Select a work package with a criteria deliverable, a task and an
+    owner action; each deliverable shows its id, kind, name and description, and
+    the task and the owner action also show what done means.

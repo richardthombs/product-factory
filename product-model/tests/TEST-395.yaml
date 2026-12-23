@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-358
+description: Create a task, and an owner action, without saying what done means; both commands stop and write no event.
+id: TEST-395
+last_event_id: EVT-20261222-0083
+revision: 1

@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261222-0163
+type: WorkPackageChanged
+occurred_at: 2026-12-22T14:20:40.583Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-003
+        expected_revision: 3
+payload:
+  work_package_id: WP-003
+  brief: >-
+    Show each criterion in a criteria deliverable: the acceptance criterion's
+    id, its change (add, change, remove, none or unknown), and its text at the
+    starting point and at the target. Say when the starting point is unknown,
+    and show the reason for deprecation for a criterion to be removed.
+
+
+    Write the word-by-word comparison that marks differences as its own module
+    with its own tests, so WP-004 and FEAT-048 can reuse it. Choosing a
+    criterion's id switches to the product model view with that acceptance
+    criterion selected.

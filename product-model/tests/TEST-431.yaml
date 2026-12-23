@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-407
+description: Select work packages holding a criterion reworded since its target and one deprecated since; the first shows the target text and current text with the differences marked, the second says it has been deprecated since with the reason, and both name update-deliverable-criterion.
+id: TEST-431
+last_event_id: EVT-20261222-0290
+revision: 1

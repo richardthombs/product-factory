@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0290
+type: TestCreated
+occurred_at: 2026-12-22T19:35:33.975Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-407
+        expected_revision: 1
+payload:
+  test_id: TEST-431
+  acceptance_criterion_id: AC-407
+  description: Select work packages holding a criterion reworded since its target
+    and one deprecated since; the first shows the target text and current text
+    with the differences marked, the second says it has been deprecated since
+    with the reason, and both name update-deliverable-criterion.

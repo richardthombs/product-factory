@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0030
+type: DeliverableCriterionMoved
+occurred_at: 2026-12-23T07:03:46.112Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-014
+        expected_revision: 3
+      - entity_type: deliverable
+        entity_id: DEL-017
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-437
+  from_deliverable_id: DEL-014
+  to_deliverable_id: DEL-017

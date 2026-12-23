@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261223-0059
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T08:22:33.258Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-018
+        expected_revision: 3
+payload:
+  deliverable_id: DEL-018
+  acceptance_criterion_id: AC-447
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+  target:
+    revision: 2
+    text: Given an invalidated scenario, when results are worked out, then its
+      latest outcome on every platform, including platforms whose results were
+      imported from CI, is Needs re-run, which counts as not passed and is shown
+      as Needs re-run, not as failed.

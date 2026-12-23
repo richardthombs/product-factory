@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0085
+type: TestCreated
+occurred_at: 2026-12-22T12:53:06.119Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-360
+        expected_revision: 1
+payload:
+  test_id: TEST-397
+  acceptance_criterion_id: AC-360
+  description: Add an acceptance criterion to a criteria deliverable; the
+    criterion's current revision and text are recorded as its target, and the
+    criterion's own revision does not change.

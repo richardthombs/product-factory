@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261222-0128
+type: WorkPackageAdded
+occurred_at: 2026-12-22T14:17:34.853Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  work_package_id: WP-003
+  name: Criteria in deliverables
+  brief: "Show each criterion in a criteria deliverable: the acceptance
+    criterion's id, its change (add, change, remove, none or unknown), and its
+    text at the starting point and at the target. Say when the starting point is
+    unknown, and show the reason for deprecation for a criterion to be removed."
+  size: medium

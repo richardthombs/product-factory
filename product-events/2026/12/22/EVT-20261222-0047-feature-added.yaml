@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0047
+type: FeatureAdded
+occurred_at: 2026-12-22T11:36:31.501Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-007
+        expected_revision: 7
+payload:
+  feature_id: FEAT-048
+  capability_id: CAP-007
+  name: Review branch delta
+  description: Shows in the review UI the net product changes on the current
+    branch compared with a base branch, with each changed entity in the context
+    of its parents and labelled with how it changed.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-400
+last_event_id: EVT-20261222-0177
+requirement_id: REQ-137
+revision: 2
+tests:
+  - TEST-421
+text: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it.

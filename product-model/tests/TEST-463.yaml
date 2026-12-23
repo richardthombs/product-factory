@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-433
+description: Deprecate a deliverable with a reason; one DeliverableDeprecated event is written, and the deliverable stays in its work package, its model file shows it deprecated with the reason, and its history keeps every earlier event.
+id: TEST-463
+last_event_id: EVT-20261223-0088
+revision: 1

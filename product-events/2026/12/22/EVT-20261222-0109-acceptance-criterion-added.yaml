@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0109
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T14:15:39.357Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-136
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-398
+  requirement_id: REQ-136
+  text: Given the work packages view is open, when a work package or deliverable
+    is created or changed, then the view shows the change without being
+    reloaded.

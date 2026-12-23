@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261222-0152
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-22T14:19:30.416Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-003
+        expected_revision: 4
+payload:
+  deliverable_id: DEL-003
+  acceptance_criterion_id: AC-405
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+  target:
+    revision: 1
+    text: Given a criterion is shown, when the user chooses its id, then the product
+      model view opens with that acceptance criterion selected.

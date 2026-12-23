@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-445
+last_event_id: EVT-20261223-0065
+requirement_id: REQ-148
+revision: 3
+tests:
+  - TEST-451
+text: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one results_invalidated test result event, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model.

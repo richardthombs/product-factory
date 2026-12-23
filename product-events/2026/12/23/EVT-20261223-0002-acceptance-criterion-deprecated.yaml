@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261223-0002
+occurred_at: 2026-12-23T06:39:24.395Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-421
+        expected_revision: 2
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-421
+  reason: "Declared platforms do not block done: a passing local run is enough;
+    replaced by AC-442."

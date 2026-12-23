@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { LoadedEvent } from "../validation/types.js";
 
-export function nextEntityId(prefix: "PROD" | "CAP" | "FEAT" | "REQ" | "AC" | "TEST", existingIds: string[]): string {
+export function nextEntityId(prefix: "PROD" | "CAP" | "FEAT" | "REQ" | "AC" | "TEST" | "WP" | "DEL", existingIds: string[]): string {
   const pattern = new RegExp(`^${prefix}-(\\d+)$`);
   const numericParts = existingIds
     .map((id) => pattern.exec(id)?.[1])

@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261223-0062
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T08:22:43.511Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-018
+        expected_revision: 6
+payload:
+  deliverable_id: DEL-018
+  status: in_progress

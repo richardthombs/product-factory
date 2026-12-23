@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-406
+last_event_id: EVT-20261222-0289
+requirement_id: REQ-139
+revision: 2
+tests:
+  - TEST-430
+text: Given an out-of-date criterion, when the work packages view is shown, then the criterion, its deliverable and its work package are each marked out of date, including in the list of work packages.

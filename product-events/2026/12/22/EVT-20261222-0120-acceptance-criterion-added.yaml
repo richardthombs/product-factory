@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0120
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T14:16:26.242Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-139
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-406
+  requirement_id: REQ-139
+  text: Given an out-of-date criterion, when the work packages view is shown, then
+    the criterion, its deliverable and its work package are each marked out of
+    date, including in the list of work packages.

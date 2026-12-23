@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0060
+type: RequirementAdded
+occurred_at: 2026-12-22T12:10:18.789Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-048
+        expected_revision: 4
+payload:
+  requirement_id: REQ-133
+  feature_id: FEAT-048
+  description: The delta page shall show whether the branch reconciles cleanly
+    with main and, for each conflict, the entity, the expected and actual
+    revisions, and the main events that caused the conflict.

@@ -1,0 +1,18 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-418
+  - AC-419
+  - AC-420
+  - AC-421
+  - AC-422
+  - AC-423
+  - AC-441
+  - AC-442
+  - AC-449
+description: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
+feature_id: FEAT-049
+id: REQ-142
+last_event_id: EVT-20261223-0050
+revision: 10

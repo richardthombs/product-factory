@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0230
+type: FeatureStatusChanged
+occurred_at: 2026-12-22T19:25:04.033Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-049
+        expected_revision: 8
+payload:
+  feature_id: FEAT-049
+  status: defining
+  reason: "Requirements drafted: deliverable statuses, the done gate and its
+    evidence, work package status, delivering and locking, unfinished
+    deliverables, deprecating deliverables, and showing it all."

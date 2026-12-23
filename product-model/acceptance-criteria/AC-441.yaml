@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: Rewording now invalidates test results explicitly, so done no longer checks staleness; replaced by a criterion that refuses any latest local result that is not a pass.
+id: AC-441
+last_event_id: EVT-20261223-0049
+requirement_id: REQ-142
+revision: 3
+tests:
+  - TEST-446
+text: Given a criteria deliverable with a test scenario whose latest local result is not a pass, is stale, or does not exist, when it is set to done, then the command refuses and names each such scenario and its result.

@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: Size is of little use in the list; AC-443 shows status, progress and test status instead.
+id: AC-396
+last_event_id: EVT-20261223-0019
+requirement_id: REQ-136
+revision: 3
+tests:
+  - TEST-417
+text: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.

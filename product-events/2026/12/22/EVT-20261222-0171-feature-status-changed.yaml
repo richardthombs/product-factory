@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0171
+type: FeatureStatusChanged
+occurred_at: 2026-12-22T14:34:59.025Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-046
+        expected_revision: 13
+payload:
+  feature_id: FEAT-046
+  status: implemented
+  reason: --brief-file added for multi-line briefs (AC-410, AC-411). AC-363 still
+    waits for the work package status feature.

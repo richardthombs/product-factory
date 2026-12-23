@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-418
+description: Set to done a criteria deliverable one of whose criteria has no test scenario; the command refuses, naming that criterion, and writes no event.
+id: TEST-441
+last_event_id: EVT-20261222-0304
+revision: 1

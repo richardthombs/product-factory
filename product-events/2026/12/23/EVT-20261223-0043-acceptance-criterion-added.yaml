@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0043
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T08:21:31.795Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-148
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-447
+  requirement_id: REQ-148
+  text: Given an invalidated scenario, when results are worked out, then its
+    latest outcome on every platform, including platforms whose results were
+    imported from CI, is Needs re-run, which counts as not passed and is shown
+    as Needs re-run, not as failed.

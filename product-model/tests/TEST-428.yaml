@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-405
+description: In the work packages view, choose a criterion's id; the product model view opens with that acceptance criterion selected and shown in the tree.
+id: TEST-428
+last_event_id: EVT-20261222-0192
+revision: 1

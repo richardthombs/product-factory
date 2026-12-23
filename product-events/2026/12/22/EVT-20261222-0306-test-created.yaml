@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0306
+type: TestCreated
+occurred_at: 2026-12-22T20:29:58.406Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-420
+        expected_revision: 1
+payload:
+  test_id: TEST-443
+  acceptance_criterion_id: AC-420
+  description: Set to done a criteria deliverable whose every scenario passed in a
+    local run, with no CI results; it is done.

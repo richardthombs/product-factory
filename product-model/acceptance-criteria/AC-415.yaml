@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-415
+last_event_id: EVT-20261222-0295
+requirement_id: REQ-141
+revision: 2
+tests:
+  - TEST-434
+text: Given a new deliverable, when the model is rebuilt, then its status is not started.

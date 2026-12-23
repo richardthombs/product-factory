@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-420
+last_event_id: EVT-20261222-0306
+requirement_id: REQ-142
+revision: 2
+tests:
+  - TEST-443
+text: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done.

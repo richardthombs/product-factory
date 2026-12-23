@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-414
+description: Build the view model from events that add two deliverables to one work package, move one to another work package and add a criterion to the other, then select each work package; the first's changelog shows both added and one moved to the second, the second's shows it moved in from the first, and opening a deliverable's changes shows its criterion being added.
+id: TEST-429
+last_event_id: EVT-20261222-0195
+revision: 1

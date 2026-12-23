@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261222-0126
+type: WorkPackageAdded
+occurred_at: 2026-12-22T14:17:25.923Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  work_package_id: WP-001
+  name: Work packages view
+  brief: Add a work packages view to the review UI, beside the product model view,
+    listing every work package.
+  size: medium

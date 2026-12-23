@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0214
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T19:24:14.583Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-144
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-428
+  requirement_id: REQ-144
+  text: Given a work package with a deliverable that is not done, when
+    deliver-work-package is run, then the command refuses and names that
+    deliverable.

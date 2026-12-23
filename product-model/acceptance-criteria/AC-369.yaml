@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-369
+last_event_id: EVT-20261222-0091
+requirement_id: REQ-126
+revision: 2
+tests:
+  - TEST-403
+text: Given a criterion in a deliverable, when it is removed, then the deliverable no longer contains it and the criterion can be added to another deliverable.

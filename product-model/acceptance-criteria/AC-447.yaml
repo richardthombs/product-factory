@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-447
+last_event_id: EVT-20261223-0047
+requirement_id: REQ-148
+revision: 2
+tests:
+  - TEST-453
+text: Given an invalidated scenario, when results are worked out, then its latest outcome on every platform, including platforms whose results were imported from CI, is Needs re-run, which counts as not passed and is shown as Needs re-run, not as failed.

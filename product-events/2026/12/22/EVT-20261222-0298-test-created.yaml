@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0298
+type: TestCreated
+occurred_at: 2026-12-22T20:03:21.755Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-423
+        expected_revision: 1
+payload:
+  test_id: TEST-437
+  acceptance_criterion_id: AC-423
+  description: Set a task and an owner action to done with no test results
+    anywhere; both are done, and the event records the current commit when there
+    is one.

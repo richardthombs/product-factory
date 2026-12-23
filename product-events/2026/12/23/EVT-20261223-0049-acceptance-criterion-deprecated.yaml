@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0049
+occurred_at: 2026-12-23T08:21:49.546Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-441
+        expected_revision: 2
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-441
+  reason: Rewording now invalidates test results explicitly, so done no longer
+    checks staleness; replaced by a criterion that refuses any latest local
+    result that is not a pass.

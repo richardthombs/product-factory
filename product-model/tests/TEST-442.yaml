@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-419
+description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest result, no result at all, and a passing result made stale by rewording the criterion; each time the command refuses, naming the scenario, the platform and the result.
+id: TEST-442
+last_event_id: EVT-20261222-0305
+revision: 1

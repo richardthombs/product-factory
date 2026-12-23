@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0073
+type: TestCreated
+occurred_at: 2026-12-23T09:00:29.837Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-430
+        expected_revision: 2
+payload:
+  test_id: TEST-460
+  acceptance_criterion_id: AC-430
+  description: Reconcile a branch that adds a deliverable to a work package, or
+    changes one of its deliverables, after the base branch delivered it; each is
+    reported as a rule conflict saying the work package is delivered.

@@ -20,6 +20,7 @@ export const TEST_RESULT_DESCRIPTIONS = {
   failed: "The test failed the last time it ran.",
   incomplete: "The test started but never finished, for example because the run stopped or crashed.",
   never_run: "No result has been received for this test yet. It is not counted as passing or failing.",
+  needs_rerun: "The test or its acceptance criterion was reworded after this result, so the result no longer counts. Run the test again.",
   flaky: "The test passed only after the test framework retried it.",
   stale: "The acceptance criterion has changed since the commit this result came from, so the result may no longer apply.",
   skipped: "Recent runs skipped this test. The result shown is from before it was skipped.",
@@ -121,12 +122,15 @@ export function describePlatformStatus(entry: PlatformTestStatusView, single: bo
     };
   }
   if (single) {
-    const outcome = entry.passed ? "passed" : entry.failed ? "failed" : entry.incomplete ? "incomplete" : entry.skipped ? "skipped" : "never run";
+    const outcome = entry.passed
+      ? "passed"
+      : entry.failed ? "failed" : entry.incomplete ? "incomplete" : entry.skipped ? "skipped" : entry.needsRerun ? "needs re-run" : "never run";
     const detail = {
       passed: TEST_RESULT_DESCRIPTIONS.passed,
       failed: TEST_RESULT_DESCRIPTIONS.failed,
       incomplete: TEST_RESULT_DESCRIPTIONS.incomplete,
       skipped: "The latest run on this platform skipped this test, so it does not count as passed here.",
+      "needs re-run": TEST_RESULT_DESCRIPTIONS.needs_rerun,
       "never run": "No result has been received for this test on this platform. It is not counted as passing or failing.",
     }[outcome];
     return { summary: `${name}: ${outcome}`, detail };
@@ -136,6 +140,7 @@ export function describePlatformStatus(entry: PlatformTestStatusView, single: bo
       [entry.failed, "failed"],
       [entry.incomplete, "incomplete"],
       [entry.skipped, "skipped"],
+      [entry.needsRerun, "needing a re-run"],
       [entry.neverRun, "never run"],
       [entry.notApplicable, "not applicable"],
     ] as const
@@ -148,15 +153,20 @@ export function describePlatformStatus(entry: PlatformTestStatusView, single: bo
   };
 }
 
-/** A platform's icon coloured by how many of the tests beneath the node passed there: green all, yellow some, red none. */
+/**
+ * A platform's icon coloured by how many of the tests beneath the node passed there: green all, yellow some, red none.
+ * A single test that needs a re-run is yellow, since it has not failed.
+ */
 function PlatformStatusIcon({ entry, single }: { entry: PlatformTestStatusView; single: boolean }) {
   const { summary, detail } = describePlatformStatus(entry, single);
+  const needsRerun = single && entry.needsRerun > 0;
   return (
     <Tooltip content={`${summary}. ${detail}`}>
       <span
-        className={`pf-platform-status pf-platform-status--${entry.status}`}
+        className={`pf-platform-status pf-platform-status--${needsRerun ? "needs_rerun" : entry.status}`}
         data-platform={entry.platform}
         data-status={entry.status}
+        {...(needsRerun ? { "data-outcome": "needs_rerun" } : {})}
       >
         <PlatformIcon platform={entry.platform} />
         <span className="pf-visually-hidden">{summary}</span>
@@ -189,8 +199,21 @@ function Pill({ className, label, description, data }: { className: string; labe
   );
 }
 
-/** The status of a test's last result, or "Never run", with the platform's icon when it has one. */
-export function ResultBadge({ results, platform = null }: { results: Pick<TestResultsView, "lastResult">; platform?: string | null }) {
+/** What the result a re-run replaces was. */
+const EARLIER_RESULT_WORDS = { passed: "a pass", failed: "a failure", incomplete: "a run that did not finish" } as const;
+
+/** The status of a test's last result, "Needs re-run" once that result was invalidated, or "Never run", with the platform's icon when it has one. */
+export function ResultBadge({ results, platform = null }: { results: Pick<TestResultsView, "lastResult"> & Partial<Pick<TestResultsView, "invalidated">>; platform?: string | null }) {
+  if (results.lastResult && results.invalidated) {
+    return (
+      <Pill
+        className="pf-badge--result pf-badge--result-needs_rerun"
+        label={<ResultLabel platform={platform} label="Needs re-run" />}
+        description={`${onPlatform(platform)}${TEST_RESULT_DESCRIPTIONS.needs_rerun} Reworded by ${results.invalidated.productEventId} after ${EARLIER_RESULT_WORDS[results.lastResult.status]}.`}
+        data={{ "data-result": "needs_rerun" }}
+      />
+    );
+  }
   const status = results.lastResult?.status ?? "never_run";
   return (
     <Pill
@@ -287,7 +310,7 @@ function importedText(result: TestResultView): string {
 }
 
 function describeAge(results: TestResultsView, result: TestResultView, now: string): string {
-  if (result.status !== "passed" && results.failingSince) {
+  if (result.status !== "passed" && results.failingSince && !results.invalidated) {
     const since = `Failing since ${formatAge(results.failingSince, now)}`;
     const lastPassed = results.lastPassed
       ? `, last passed ${formatAge(results.lastPassed.finishedAt, now)}${commitAge(results.lastPassed)}`
@@ -325,7 +348,7 @@ function ResultFlags({ results, result, branch, now }: { results: TestResultsVie
           <FlagPill kind={flag.kind} label={flag.label} />
         </span>
       ))}
-      {result?.status === "failed" && result.message ? <span className="pf-result__message">{result.message}</span> : null}
+      {result?.status === "failed" && result.message && !results.invalidated ? <span className="pf-result__message">{result.message}</span> : null}
     </>
   );
 }

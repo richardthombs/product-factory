@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-410
+description: Run create-work-package and change-work-package with --brief-file naming a file whose brief has several paragraphs and Windows line endings; the brief recorded is the file's contents with each line break kept.
+id: TEST-415
+last_event_id: EVT-20261222-0168
+revision: 1

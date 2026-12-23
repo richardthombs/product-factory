@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-398
+last_event_id: EVT-20261222-0175
+requirement_id: REQ-136
+revision: 2
+tests:
+  - TEST-419
+text: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded.

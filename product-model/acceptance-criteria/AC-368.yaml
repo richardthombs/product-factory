@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-368
+last_event_id: EVT-20261222-0090
+requirement_id: REQ-126
+revision: 2
+tests:
+  - TEST-402
+text: Given a criterion in one deliverable, when it is moved to another criteria deliverable, then it keeps its recorded revisions and text.

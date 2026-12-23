@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0104
+type: TestCreated
+occurred_at: 2026-12-22T13:54:47.546Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-378
+        expected_revision: 1
+payload:
+  test_id: TEST-414
+  acceptance_criterion_id: AC-378
+  description: Change a work package on a branch and on main, and separately a
+    deliverable on both; reconcile-events reports each as a conflict with its
+    expected and actual revisions.

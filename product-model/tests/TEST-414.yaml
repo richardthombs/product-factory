@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-378
+description: Change a work package on a branch and on main, and separately a deliverable on both; reconcile-events reports each as a conflict with its expected and actual revisions.
+id: TEST-414
+last_event_id: EVT-20261222-0104
+revision: 1

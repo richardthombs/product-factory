@@ -1,10 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type {
   AcceptanceCriterionView,
+  DeliverableView,
   EntityKind,
   EntityView,
   ProjectionViewModel,
+  WorkPackageView,
 } from "../contract/projectionViewModel.js";
+
+/** The deliverables that hold an acceptance criterion, each with its work package, in work package then deliverable order. */
+export function deliverablesHolding(projection: ProjectionViewModel, criterionId: string): Array<{ deliverable: DeliverableView; workPackage: WorkPackageView }> {
+  return (projection.workPackages ?? []).flatMap((workPackage) =>
+    workPackage.deliverables
+      .filter((deliverable) => deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === criterionId))
+      .map((deliverable) => ({ deliverable, workPackage })),
+  );
+}
 
 export type IndexedEntity = {
   entity: EntityView;

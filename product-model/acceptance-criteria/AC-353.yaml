@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-353
+last_event_id: EVT-20261222-0076
+requirement_id: REQ-124
+revision: 2
+tests:
+  - TEST-390
+text: Given two work packages, when a dependency of one on the other is added, then the model shows the dependency on the work package that depends.

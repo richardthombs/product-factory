@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0196
+type: FeatureAdded
+occurred_at: 2026-12-22T19:23:16.071Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-007
+        expected_revision: 8
+payload:
+  feature_id: FEAT-049
+  capability_id: CAP-007
+  name: Track delivery of work packages
+  description: Records when each deliverable is done, with test evidence, and when
+    a whole work package is delivered, which locks it.

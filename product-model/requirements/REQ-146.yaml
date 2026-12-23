@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-433
+  - AC-434
+  - AC-435
+  - AC-436
+description: The system shall let a deliverable that is no longer wanted be deprecated, with a reason.
+feature_id: FEAT-049
+id: REQ-146
+last_event_id: EVT-20261222-0224
+revision: 5

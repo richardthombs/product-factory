@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261223-0023
+type: FeatureStatusChanged
+occurred_at: 2026-12-23T07:03:13.025Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-049
+        expected_revision: 11
+payload:
+  feature_id: FEAT-049
+  status: in_delivery
+  reason: Building status and progress in the work packages view next, ahead of WP-008.

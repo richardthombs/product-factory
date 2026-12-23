@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-377
+  - AC-378
+description: The system shall report reconciliation conflicts when a branch's work package events no longer fit the latest state of the base branch.
+feature_id: FEAT-046
+id: REQ-130
+last_event_id: EVT-20261222-0043
+revision: 3

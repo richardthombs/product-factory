@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-427
+  - AC-428
+  - AC-429
+  - AC-430
+  - AC-431
+description: The system shall let deliver-work-package record that a work package is delivered, which locks it and its deliverables.
+feature_id: FEAT-049
+id: REQ-144
+last_event_id: EVT-20261222-0217
+revision: 6

@@ -298,6 +298,7 @@ code {
 .pf-badge--status-implementation_ready,
 .pf-badge--status-scoped,
 .pf-badge--status-in_delivery,
+.pf-badge--status-in_progress,
 .pf-badge--status-partially_delivered,
 .pf-badge--status-evolving {
   border-color: #c297ff66;
@@ -307,6 +308,7 @@ code {
 
 /* Done. */
 .pf-badge--status-implemented,
+.pf-badge--status-done,
 .pf-badge--status-delivered {
   border-color: #4ac26b66;
   background: #dafbe1;
@@ -775,3 +777,408 @@ code {
   right: 0;
 }
 
+
+/* Switching between the product model and work packages views. */
+.pf-review__views {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.75rem 0 -1rem;
+}
+
+.pf-review__view {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pf-review__view:hover {
+  color: var(--pf-text);
+}
+
+.pf-review__view[aria-pressed="true"] {
+  border-color: var(--pf-border);
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  font-weight: 600;
+}
+
+/* The list of work packages. */
+.pf-work-packages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-work-packages__item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.pf-work-packages__facts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--pf-muted);
+  font-size: 0.8rem;
+}
+
+.pf-badge--size {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-work-packages__empty {
+  margin: 1.5rem;
+}
+/* A work package's details. */
+.pf-work-package__brief {
+  font-size: 0.95rem;
+}
+
+/* Markdown turned into HTML on the server, such as a work package's brief. */
+.pf-markdown > :first-child {
+  margin-top: 0;
+}
+
+.pf-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.pf-markdown p,
+.pf-markdown ul,
+.pf-markdown ol,
+.pf-markdown pre,
+.pf-markdown table,
+.pf-markdown blockquote {
+  margin: 0.6rem 0;
+}
+
+.pf-markdown h1,
+.pf-markdown h2,
+.pf-markdown h3,
+.pf-markdown h4 {
+  margin: 1.1rem 0 0.4rem;
+  line-height: 1.3;
+}
+
+.pf-markdown h1 {
+  font-size: 1.2rem;
+}
+
+.pf-markdown h2 {
+  font-size: 1.1rem;
+}
+
+.pf-markdown h3,
+.pf-markdown h4 {
+  font-size: 1rem;
+}
+
+.pf-markdown ul,
+.pf-markdown ol {
+  padding-left: 1.4rem;
+}
+
+.pf-markdown li + li {
+  margin-top: 0.2rem;
+}
+
+.pf-markdown code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: var(--pf-selected);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.pf-markdown pre {
+  overflow-x: auto;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+  background: var(--pf-panel);
+}
+
+.pf-markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.pf-markdown a {
+  color: var(--pf-accent);
+}
+
+.pf-markdown blockquote {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-markdown table {
+  border-collapse: collapse;
+}
+
+.pf-markdown th,
+.pf-markdown td {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--pf-border);
+  text-align: left;
+}
+
+.pf-work-package__none {
+  margin: 0.5rem 0 0;
+  color: var(--pf-muted);
+}
+
+.pf-work-package__links {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+.pf-work-package__link-group {
+  display: contents;
+}
+
+.pf-work-package__link-group dt {
+  color: var(--pf-muted);
+}
+
+.pf-work-package__link-group dd {
+  grid-column: 2;
+  margin: 0;
+}
+
+.pf-deliverable {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+  background: var(--pf-panel);
+}
+
+.pf-deliverable__heading {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.pf-deliverable__description,
+.pf-deliverable__done-when {
+  margin: 0.35rem 0 0;
+}
+
+.pf-badge--deliverable-kind {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+/* Acceptance criteria in a deliverable. */
+.pf-criteria {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-criterion {
+  padding: 0.5rem 0 0;
+  border-top: 1px solid var(--pf-border);
+}
+
+.pf-criterion + .pf-criterion {
+  margin-top: 0.5rem;
+}
+
+.pf-criterion__heading,
+.pf-criterion__text,
+.pf-criterion__note,
+.pf-criterion__starting {
+  margin: 0.25rem 0 0;
+}
+
+.pf-criterion__heading {
+  margin-top: 0;
+}
+
+.pf-criterion__id {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.pf-criterion__starting {
+  color: var(--pf-muted);
+  font-size: 0.8rem;
+}
+
+.pf-badge--change {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-badge--change-add {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #116329;
+}
+
+.pf-badge--change-change {
+  background: #ddf4ff;
+  border-color: #b6e3ff;
+  color: #0550ae;
+}
+
+.pf-badge--change-remove {
+  background: #ffebe9;
+  border-color: #ffcecb;
+  color: #a40e26;
+}
+
+.pf-badge--change-unknown {
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+/* Text with the differences between two versions marked. */
+.pf-difference__removed {
+  background: #ffebe9;
+  color: #a40e26;
+  text-decoration: line-through;
+}
+
+.pf-difference__added {
+  background: #dafbe1;
+  color: #116329;
+  text-decoration: underline;
+}
+.pf-deliverable__changes {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+.pf-deliverable__changes > summary {
+  color: var(--pf-muted);
+  cursor: pointer;
+}
+/* Out-of-date work packages, deliverables and criteria. */
+.pf-badge--out-of-date {
+  background: var(--pf-warning-bg);
+  border-color: #eac54f;
+  color: var(--pf-warning-text);
+}
+
+.pf-work-package__out-of-date {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+.pf-criterion__out-of-date {
+  margin: 0.4rem 0 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid #eac54f;
+  background: var(--pf-warning-bg);
+}
+
+.pf-criterion__out-of-date p {
+  margin: 0.2rem 0 0;
+}
+
+.pf-criterion__out-of-date p:first-child {
+  margin-top: 0;
+}
+/* The deliverables that hold an acceptance criterion. */
+.pf-planning {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.pf-planning__none {
+  margin: 0.5rem 0 0;
+  color: var(--pf-muted);
+}
+/* Delivery status of work packages and deliverables. */
+.pf-badge--status-not_started {
+  border-color: var(--pf-border);
+  color: var(--pf-muted);
+}
+
+.pf-work-packages__progress {
+  white-space: nowrap;
+}
+
+.pf-work-package__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  color: var(--pf-muted);
+}
+
+.pf-deliverable__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: normal;
+}
+
+.pf-deliverable__status-reason,
+.pf-deliverable__evidence p {
+  margin: 0.35rem 0 0;
+}
+
+.pf-deliverable__evidence {
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+
+.pf-deliverable__runs {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+}
+/* A result that no longer counts because its test or acceptance criterion was reworded. */
+.pf-badge--result-needs_rerun {
+  border-color: #d4a72c66;
+  background: #fff8c5;
+  color: var(--pf-warning-text);
+}
+
+.pf-platform-status--needs_rerun {
+  color: #bf8700;
+}
+/* A delivered work package is locked. */
+.pf-locked {
+  display: inline-flex;
+  align-items: center;
+  color: var(--pf-muted);
+}
+
+.pf-work-package__locked p {
+  margin: 0;
+}
+
+.pf-work-package__locked .pf-deliverable__evidence {
+  margin-top: 0.35rem;
+}
+
+/* A deprecated deliverable no longer counts. */
+.pf-deliverable--deprecated {
+  opacity: 0.75;
+}
+
+.pf-deliverable--deprecated .pf-deliverable__name {
+  text-decoration: line-through;
+}
+
+.pf-deliverable__deprecated {
+  margin: 0.35rem 0 0;
+}

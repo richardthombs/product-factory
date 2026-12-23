@@ -1,0 +1,19 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-360
+  - AC-361
+  - AC-362
+  - AC-363
+  - AC-364
+  - AC-365
+  - AC-366
+  - AC-367
+  - AC-368
+  - AC-369
+description: The system shall let acceptance criteria be added to, removed from and moved between criteria deliverables, recording for each criterion its starting revision and target revision with a copy of its text at each, and showing whether it is to be added, changed or removed.
+feature_id: FEAT-046
+id: REQ-126
+last_event_id: EVT-20261222-0030
+revision: 11

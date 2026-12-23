@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-368
+description: Move a criterion to another criteria deliverable after its text has changed; it keeps the revision and text recorded when it was added.
+id: TEST-402
+last_event_id: EVT-20261222-0090
+revision: 1

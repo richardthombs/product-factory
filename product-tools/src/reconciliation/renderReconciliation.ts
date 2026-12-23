@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { ReconciliationConflict, ReconciliationReport } from "./types.js";
+import { isRuleConflict, type ReconciliationConflict, type ReconciliationReport } from "./types.js";
 
 export function renderReconciliationDocument(report: ReconciliationReport): string {
   const lines: string[] = [
@@ -43,6 +43,17 @@ export function renderReconciliationDocument(report: ReconciliationReport): stri
 }
 
 function renderConflict(conflict: ReconciliationConflict): string[] {
+  if (isRuleConflict(conflict)) {
+    return [
+      `## ${conflict.event_id} — ${conflict.event_type}`,
+      "",
+      `- File: ${conflict.file_path}`,
+      `- Entity: ${conflict.entity_type} ${conflict.entity_id}`,
+      `- Rule broken: ${conflict.rule}`,
+      `- Resolution: ${conflict.resolution}`,
+      "",
+    ];
+  }
   const lines = [
     `## ${conflict.event_id} — ${conflict.event_type}`,
     "",

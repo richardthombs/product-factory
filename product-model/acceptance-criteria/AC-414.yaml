@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-414
+last_event_id: EVT-20261222-0195
+requirement_id: REQ-137
+revision: 2
+tests:
+  - TEST-429
+text: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown.

@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261222-0236
+type: WorkPackageAdded
+occurred_at: 2026-12-22T19:31:47.725Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-011
+  name: Statuses in the model and MCP
+  brief: "Show deliverable and work package statuses and evidence in the model
+    files, and through MCP: `get_entity` returns status, evidence and a test
+    status worked out from current results, and `list_entities` filters work
+    packages and deliverables by status."
+  size: small

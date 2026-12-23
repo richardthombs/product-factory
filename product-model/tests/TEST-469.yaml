@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-439
+description: Through MCP, get_entity for a delivered work package and for a done deliverable returns its status, its evidence and its test status; list_entities lists work packages and deliverables with a given status, and refuses a status they cannot have.
+id: TEST-469
+last_event_id: EVT-20261223-0099
+revision: 1

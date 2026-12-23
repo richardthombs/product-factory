@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-384
+  - AC-385
+  - AC-386
+  - AC-387
+description: For each changed entity, the delta page shall show its name, description or text at the merge-base and on the branch, with the differences marked.
+feature_id: FEAT-048
+id: REQ-132
+last_event_id: EVT-20261222-0059
+revision: 5

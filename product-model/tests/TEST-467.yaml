@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-363
+description: Deliver two work packages in turn whose deliverables held AC-001 at different targets, and deprecate a third deliverable that held it later; adding AC-001 to a new deliverable without a base branch records the target of the deliverable delivered last, naming it and its work package, and the review UI compares the criterion with what that deliverable delivered.
+id: TEST-467
+last_event_id: EVT-20261223-0094
+revision: 1

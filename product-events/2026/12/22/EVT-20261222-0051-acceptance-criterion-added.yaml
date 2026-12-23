@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0051
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T12:09:43.814Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-131
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-380
+  requirement_id: REQ-131
+  text: Given a branch with no product events since the merge-base, when the delta
+    page is opened, then it says there are no changes since the branch left
+    main.

@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-392
+  - AC-393
+  - AC-394
+  - AC-395
+description: "The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves."
+feature_id: FEAT-048
+id: REQ-135
+last_event_id: EVT-20261222-0070
+revision: 5

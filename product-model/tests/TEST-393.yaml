@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-356
+description: Remove a dependency and a context reference; the model file no longer lists either.
+id: TEST-393
+last_event_id: EVT-20261222-0079
+revision: 1

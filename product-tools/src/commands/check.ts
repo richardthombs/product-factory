@@ -6,7 +6,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { projectValidatedModel } from "../projection/projectModel.js";
 import { reconcileEvents } from "../reconciliation/reconcileEvents.js";
-import type { ReconciliationReport } from "../reconciliation/types.js";
+import { isRuleConflict, type ReconciliationReport } from "../reconciliation/types.js";
 import { listFilesRecursive } from "../util/fs.js";
 import { validateEvents } from "../validation/validateEvents.js";
 
@@ -76,9 +76,10 @@ export async function check(options: CheckOptions): Promise<CheckResult> {
       status: "failed",
       passed: ["events", "model"],
       failed: "reconcile",
-      details: reconciliation.conflicts.map(
-        (conflict) =>
-          `${conflict.event_id} expects ${conflict.entity_id} at revision ${conflict.expected_revision}, but ${options.baseBranch} has revision ${conflict.actual_revision}`,
+      details: reconciliation.conflicts.map((conflict) =>
+        isRuleConflict(conflict)
+          ? `${conflict.event_id} cannot be applied on top of ${options.baseBranch}: ${conflict.rule}`
+          : `${conflict.event_id} expects ${conflict.entity_id} at revision ${conflict.expected_revision}, but ${options.baseBranch} has revision ${conflict.actual_revision}`,
       ),
       reconciliation,
     };

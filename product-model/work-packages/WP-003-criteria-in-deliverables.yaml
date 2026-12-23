@@ -1,0 +1,84 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Show each criterion in a criteria deliverable: the acceptance criterion's id, its change (add, change, remove, none or unknown), and its text at the starting point and at the target. Say when the starting point is unknown, and show the reason for deprecation for a criterion to be removed.
+
+  Write the word-by-word comparison that marks differences as its own module with its own tests, so WP-004 and FEAT-048 can reuse it. Choosing a criterion's id switches to the product model view with that acceptance criterion selected.
+context:
+  - WP-001
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-402
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criterion whose change is change, when its work package is selected, then it shows the starting and target text with the differences marked.
+      - acceptance_criterion_id: AC-403
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criterion to be added, when its work package is selected, then it shows only the target text; given one to be removed, then it shows the reason it was deprecated.
+      - acceptance_criterion_id: AC-404
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criterion whose starting point is unknown, when its work package is selected, then it says the starting point is unknown.
+      - acceptance_criterion_id: AC-405
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected.
+    description: Each criterion in a deliverable with its change and its starting and target text.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
+    id: DEL-003
+    kind: criteria
+    last_event_id: EVT-20261223-0013
+    name: Criteria and their changes
+    out_of_date: false
+    revision: 6
+    status: done
+depends_on:
+  - WP-002
+evidence:
+  commit: 26d0ddbe03188dcfbc6c595221a4d6b23623d83f
+  runs:
+    - commit: dec277e4f4f2c894d6598fb70236e559081e2420
+      dirty: true
+      platform: windows
+      run_id: 20261223T091049610Z-dca334
+      source: local
+id: WP-003
+last_event_id: EVT-20261223-0080
+name: Criteria in deliverables
+out_of_date: false
+revision: 5
+size: medium
+status: delivered

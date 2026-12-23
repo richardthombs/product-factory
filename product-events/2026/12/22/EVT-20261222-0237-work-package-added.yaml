@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20261222-0237
+type: WorkPackageAdded
+occurred_at: 2026-12-22T19:31:51.555Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-012
+  name: Statuses in the review UI
+  brief: >-
+    Show statuses in the work packages view: in the list and the details, each
+    work package's and deliverable's status, with the test status alongside so
+    that Done or Delivered next to Failed stands out; a delivered work package
+    marked as locked; the evidence of a done deliverable; and deprecated
+    deliverables with their reason, left out of the count.
+
+
+    Then describe the lifecycle in AGENTS.md, the README and the agent
+    instructions `init` writes, and ask the product owner to try it by
+    delivering FEAT-047's work packages with the new commands.
+  size: medium

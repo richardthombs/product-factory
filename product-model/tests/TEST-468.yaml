@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-438
+description: Rebuild the model of a store with work packages not started, in progress, done and delivered, holding deliverables not started, in progress with a reason, done with evidence and deprecated; each work package file shows each status, the reason and the evidence, and the delivered work package's evidence.
+id: TEST-468
+last_event_id: EVT-20261223-0097
+revision: 1

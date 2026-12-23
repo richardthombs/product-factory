@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0308
+type: TestCreated
+occurred_at: 2026-12-22T20:30:04.764Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-422
+        expected_revision: 1
+payload:
+  test_id: TEST-445
+  acceptance_criterion_id: AC-422
+  description: Set to done a criteria deliverable whose scenarios passed in two
+    runs; the event records the current commit and both runs, each with its id,
+    source, platform, commit and whether it had uncommitted changes.

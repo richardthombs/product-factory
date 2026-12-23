@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0168
+type: TestCreated
+occurred_at: 2026-12-22T14:25:46.088Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-410
+        expected_revision: 1
+payload:
+  test_id: TEST-415
+  acceptance_criterion_id: AC-410
+  description: Run create-work-package and change-work-package with --brief-file
+    naming a file whose brief has several paragraphs and Windows line endings;
+    the brief recorded is the file's contents with each line break kept.

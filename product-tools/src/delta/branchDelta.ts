@@ -230,6 +230,24 @@ function buildChangedEntities(
       case "TestDeprecated":
         changedEntities.tests.deprecated.push({ test_id: event.payload.test_id, reason: event.payload.reason });
         break;
+      case "WorkPackageAdded":
+      case "WorkPackageChanged":
+      case "WorkPackageDependencyAdded":
+      case "WorkPackageDependencyRemoved":
+      case "WorkPackageContextAdded":
+      case "WorkPackageContextRemoved":
+      case "DeliverableAdded":
+      case "DeliverableChanged":
+      case "DeliverableMovedToWorkPackage":
+      case "DeliverableCriterionAdded":
+      case "DeliverableCriterionRemoved":
+      case "DeliverableCriterionMoved":
+      case "DeliverableCriterionUpdated":
+      case "DeliverableStatusChanged":
+      case "WorkPackageDelivered":
+      case "DeliverableDeprecated":
+        // Work packages plan the delivery of product changes; they change no product entity.
+        break;
       default:
         assertNever(event);
     }
@@ -833,6 +851,23 @@ function inferChangeCategories(
       case "FeatureStatusChanged":
       case "CapabilityStatusChanged":
         break;
+      case "WorkPackageAdded":
+      case "WorkPackageChanged":
+      case "WorkPackageDependencyAdded":
+      case "WorkPackageDependencyRemoved":
+      case "WorkPackageContextAdded":
+      case "WorkPackageContextRemoved":
+      case "DeliverableAdded":
+      case "DeliverableChanged":
+      case "DeliverableMovedToWorkPackage":
+      case "DeliverableCriterionAdded":
+      case "DeliverableCriterionRemoved":
+      case "DeliverableCriterionMoved":
+      case "DeliverableCriterionUpdated":
+      case "DeliverableStatusChanged":
+      case "WorkPackageDelivered":
+      case "DeliverableDeprecated":
+        break;
       case "ProductCreated":
         categories.add("extend");
         break;
@@ -966,6 +1001,23 @@ function entityRefsForEvent(event: Awaited<ReturnType<typeof validateEvents>>["e
         ...emptyEntityRefs(),
         test_ids: [event.payload.test_id],
       };
+    case "WorkPackageAdded":
+    case "WorkPackageChanged":
+    case "WorkPackageDependencyAdded":
+    case "WorkPackageDependencyRemoved":
+    case "WorkPackageContextAdded":
+    case "WorkPackageContextRemoved":
+    case "DeliverableAdded":
+    case "DeliverableChanged":
+    case "DeliverableMovedToWorkPackage":
+    case "DeliverableCriterionAdded":
+    case "DeliverableCriterionRemoved":
+    case "DeliverableCriterionMoved":
+    case "DeliverableCriterionUpdated":
+    case "DeliverableStatusChanged":
+    case "WorkPackageDelivered":
+    case "DeliverableDeprecated":
+      return emptyEntityRefs();
     default:
       return assertNever(event);
   }

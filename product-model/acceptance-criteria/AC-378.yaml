@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-378
+last_event_id: EVT-20261222-0104
+requirement_id: REQ-130
+revision: 2
+tests:
+  - TEST-414
+text: Given a work package or deliverable changed on the branch, and changed on the base branch after the branch left it, when reconcile-events runs, then it reports a conflict, as it does for product entities.

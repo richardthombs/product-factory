@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-406
+  - AC-407
+description: The review UI shall show which work packages, deliverables and criteria are out of date, and, for an out-of-date criterion, how its current text differs from its target.
+feature_id: FEAT-047
+id: REQ-139
+last_event_id: EVT-20261222-0121
+revision: 3

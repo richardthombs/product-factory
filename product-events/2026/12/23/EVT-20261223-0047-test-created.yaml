@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0047
+type: TestCreated
+occurred_at: 2026-12-23T08:21:43.474Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-447
+        expected_revision: 1
+payload:
+  test_id: TEST-453
+  acceptance_criterion_id: AC-447
+  description: Project results where a scenario passed locally on Windows and in
+    an imported Linux run, then was invalidated; on both platforms its latest
+    outcome is Needs re-run, it counts as not passed, and the review UI labels
+    it Needs re-run, not Failed.

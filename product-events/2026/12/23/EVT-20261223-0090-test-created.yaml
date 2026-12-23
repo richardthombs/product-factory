@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0090
+type: TestCreated
+occurred_at: 2026-12-23T09:34:39.584Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-435
+        expected_revision: 1
+payload:
+  test_id: TEST-465
+  acceptance_criterion_id: AC-435
+  description: Deprecate a deliverable holding AC-001, then add AC-001 to another
+    deliverable; it is added, and the event history is valid.

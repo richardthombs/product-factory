@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261223-0077
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T09:17:41.290Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-010
+        expected_revision: 8
+payload:
+  deliverable_id: DEL-010
+  status: done
+  evidence:
+    commit: bb8465b3b6694b01602c446c0e4ea8ffd5dbcc0d
+    runs:
+      - run_id: 20261223T091049610Z-dca334
+        source: local
+        platform: windows
+        commit: dec277e4f4f2c894d6598fb70236e559081e2420
+        dirty: true

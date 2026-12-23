@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0069
+type: TestCreated
+occurred_at: 2026-12-23T09:00:19.430Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-427
+        expected_revision: 1
+payload:
+  test_id: TEST-456
+  acceptance_criterion_id: AC-427
+  description: Deliver, on a branch other than main, a work package whose criteria
+    deliverable and task are done and whose scenarios passed locally; one
+    WorkPackageDelivered event records the commit and the local run used, and
+    the model shows the work package as delivered with that evidence.

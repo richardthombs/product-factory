@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-449
+last_event_id: EVT-20261223-0051
+requirement_id: REQ-142
+revision: 2
+tests:
+  - TEST-455
+text: Given a criteria deliverable with a test scenario whose latest local result is not a pass, including one that needs a re-run or has never run, when it is set to done, then the command refuses and names each such scenario and its result.

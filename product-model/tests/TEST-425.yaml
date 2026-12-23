@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-402
+description: Select a work package whose criteria deliverable holds a criterion reworded since the merge-base; it shows the criterion's text with the removed words marked as deleted and the added words marked as inserted, and the unchanged words unmarked.
+id: TEST-425
+last_event_id: EVT-20261222-0189
+revision: 1

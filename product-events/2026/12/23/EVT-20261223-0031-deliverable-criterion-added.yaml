@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261223-0031
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T07:03:49.279Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-017
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-017
+  acceptance_criterion_id: AC-443
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+  target:
+    revision: 2
+    text: Given work packages in each status, when the work packages view is opened,
+      then each row shows the work package's status, how many of its
+      deliverables are done out of how many, and its test status, instead of its
+      size.

@@ -6,7 +6,8 @@ import { compareLoadedEvents, validateEvents, validateLoadedEvents } from "../va
 import type { LoadedEvent } from "../validation/types.js";
 import type { ProductModelState } from "../projection/types.js";
 import type { ConcurrencyPrecondition } from "../schemas/events.js";
-import type { ReconcileEventsOptions, ReconciliationConflict, ReconciliationReport } from "./types.js";
+import type { ReconcileEventsOptions, ReconciliationConflict, ReconciliationReport, RuleConflict } from "./types.js";
+import { planningRuleBroken } from "../domain/workPackages.js";
 
 export async function reconcileEvents(options: ReconcileEventsOptions): Promise<ReconciliationReport> {
   const cwd = options.cwd ?? process.cwd();
@@ -43,6 +44,10 @@ export async function reconcileEvents(options: ReconcileEventsOptions): Promise<
   for (const loaded of branchOnlyEvents) {
     checkedEventCount += 1;
     const eventConflicts = reconcilePreconditions(loaded, replayState, baseState, cwd);
+    const ruleConflict = eventConflicts.length === 0 && replayState ? reconcileRules(loaded, replayState, cwd) : null;
+    if (ruleConflict) {
+      eventConflicts.push(ruleConflict);
+    }
     if (eventConflicts.length > 0) {
       conflicts.push(...eventConflicts);
       break;
@@ -70,6 +75,22 @@ export async function reconcileEvents(options: ReconcileEventsOptions): Promise<
     conflicts,
     next_action: conflicts.length > 0 ? "manual_reconcile_required" : "none",
   };
+}
+
+/** A conflict when the event would break a rule once applied on top of what has been applied so far. */
+function reconcileRules(loaded: LoadedEvent, replayState: ProductModelState, cwd: string): RuleConflict | null {
+  const broken = planningRuleBroken(loaded.event, replayState);
+  return broken
+    ? {
+      event_id: loaded.event.id,
+      event_type: loaded.event.type,
+      file_path: path.relative(cwd, loaded.path).replaceAll("\\", "/"),
+      entity_type: broken.entityType,
+      entity_id: broken.entityId,
+      rule: broken.rule,
+      resolution: "manual_reconcile_required",
+    }
+    : null;
 }
 
 function reconcilePreconditions(

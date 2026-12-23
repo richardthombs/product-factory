@@ -13,6 +13,8 @@ import type {
   ProductModelState,
   ProjectionSummary,
 } from "./types.js";
+import { criterionChange, isCriterionOutOfDate, snapshotToPayload, startingToPayload } from "../domain/deliverables.js";
+import { liveDeliverables, workPackageStatus } from "../domain/workPackages.js";
 
 export const DEFAULT_MODEL_ROOT = path.resolve(process.cwd(), "product-model");
 
@@ -44,6 +46,7 @@ export async function projectValidatedModel(events: LoadedEvent[], modelRoot = D
     writeRequirementFiles(modelRoot, state),
     writeAcceptanceCriterionFiles(modelRoot, state),
     writeTestFiles(modelRoot, state),
+    writeWorkPackageFiles(modelRoot, state),
     writeIndexes(modelRoot, state, summary),
   ]);
 
@@ -285,6 +288,74 @@ async function writeIndexes(modelRoot: string, state: ProductModelState, summary
     writeGeneratedYaml(path.join(modelRoot, "indexes", "tests.yaml"), testCatalog),
     writeGeneratedYaml(path.join(modelRoot, "indexes", "readiness.yaml"), readiness),
   ]);
+}
+
+/** One file for each work package, with its links and brief. */
+async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState): Promise<void> {
+  await Promise.all(
+    sortById([...state.workPackages.values()]).map(async (workPackage) => {
+      const revision = requireEntityRevision(state, "work_package", workPackage.id);
+      const document = {
+        id: workPackage.id,
+        name: workPackage.name,
+        ...(workPackage.size !== undefined ? { size: workPackage.size } : {}),
+        revision: revision.revision,
+        last_event_id: revision.lastEventId,
+        depends_on: workPackage.dependsOn,
+        context: workPackage.context,
+        brief: workPackage.brief,
+        status: workPackageStatus(
+          liveDeliverables(state, workPackage.id),
+          workPackage.delivered !== undefined,
+        ),
+        ...(workPackage.delivered !== undefined ? { evidence: workPackage.delivered } : {}),
+        ...deliverablesAndOutOfDate(state, workPackage.deliverableIds),
+      };
+
+      await writeGeneratedYaml(
+        path.join(modelRoot, "work-packages", `${workPackage.id}-${slugify(workPackage.name)}.yaml`),
+        document,
+      );
+    }),
+  );
+}
+
+/** One deliverable as its work package's file shows it, with its criteria, what each is to become, and whether any is out of date. */
+function deliverableDocument(state: ProductModelState, deliverableId: string) {
+  const deliverable = state.deliverables.get(deliverableId);
+  if (!deliverable) {
+    throw new Error(`Missing deliverable '${deliverableId}' while writing work packages`);
+  }
+  const revision = requireEntityRevision(state, "deliverable", deliverable.id);
+  const criteria = deliverable.criteria.map((criterion) => ({
+    acceptance_criterion_id: criterion.acceptanceCriterionId,
+    change: criterionChange(criterion),
+    out_of_date: isCriterionOutOfDate(state, criterion),
+    starting: startingToPayload(criterion.starting),
+    target: snapshotToPayload(criterion.target),
+  }));
+  return {
+    id: deliverable.id,
+    kind: deliverable.kind,
+    name: deliverable.name,
+    description: deliverable.description,
+    ...(deliverable.doneWhen !== undefined ? { done_when: deliverable.doneWhen } : {}),
+    status: deliverable.status,
+    ...(deliverable.statusReason !== undefined ? { status_reason: deliverable.statusReason } : {}),
+    ...(deliverable.evidence !== undefined ? { evidence: deliverable.evidence } : {}),
+    ...(deliverable.deprecatedReason !== undefined ? { deprecated: true, deprecated_reason: deliverable.deprecatedReason } : {}),
+    revision: revision.revision,
+    last_event_id: revision.lastEventId,
+    out_of_date: criteria.some((criterion) => criterion.out_of_date),
+    ...(deliverable.kind === "criteria" ? { criteria } : {}),
+  };
+}
+
+/** A work package's deliverables, and whether any of them is out of date. */
+function deliverablesAndOutOfDate(state: ProductModelState, deliverableIds: string[]) {
+  const deliverables = deliverableIds.map((deliverableId) => deliverableDocument(state, deliverableId));
+  // A deprecated deliverable no longer counts towards its work package.
+  return { out_of_date: deliverables.some((deliverable) => deliverable.out_of_date && !("deprecated" in deliverable)), deliverables };
 }
 
 function buildFeatureTraceability(state: ProductModelState, featureId: string) {

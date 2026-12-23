@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-405
+last_event_id: EVT-20261222-0192
+requirement_id: REQ-138
+revision: 2
+tests:
+  - TEST-428
+text: Given a criterion is shown, when the user chooses its id, then the product model view opens with that acceptance criterion selected.

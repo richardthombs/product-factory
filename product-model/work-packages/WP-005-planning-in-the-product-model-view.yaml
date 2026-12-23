@@ -1,0 +1,88 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  In the product model view, show on an acceptance criterion's details the deliverable and work package it is in, or that it is in none. Choosing either opens the work packages view with that work package selected.
+
+  Then describe the work packages view in README.md's review UI section (DEL-006), ask the product owner to review it in a browser (DEL-007), and set FEAT-047 to implemented.
+context:
+  - WP-001
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-408
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected.
+      - acceptance_criterion_id: AC-409
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given an acceptance criterion in no deliverable, when it is selected in the product model view, then it says it is not in any deliverable.
+    description: An acceptance criterion's deliverable and work package in the product model view.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
+    id: DEL-005
+    kind: criteria
+    last_event_id: EVT-20261223-0015
+    name: Planning on acceptance criteria
+    out_of_date: false
+    revision: 4
+    status: done
+  - description: Describe the work packages view in README.md's review UI section.
+    done_when: README.md's review UI section describes the work packages view, and how to open it from an acceptance criterion.
+    evidence:
+      commit: d0f541436f1bda0e0eb6469d95c56cf3b8a1b860
+    id: DEL-006
+    kind: task
+    last_event_id: EVT-20261222-0302
+    name: Document the work packages view
+    out_of_date: false
+    revision: 2
+    status: done
+  - description: The product owner looks through this branch's own work packages in the review UI.
+    done_when: The product owner has looked through the work packages for FEAT-047 in the review UI and has said the view is fine, or what to change.
+    evidence:
+      commit: d0f541436f1bda0e0eb6469d95c56cf3b8a1b860
+    id: DEL-007
+    kind: owner_action
+    last_event_id: EVT-20261222-0303
+    name: Review the work packages view
+    out_of_date: false
+    revision: 2
+    status: done
+    status_reason: The product owner reviewed the work packages view in a browser and said it is fine.
+depends_on:
+  - WP-001
+  - WP-004
+evidence:
+  commit: 26d0ddbe03188dcfbc6c595221a4d6b23623d83f
+  runs:
+    - commit: dec277e4f4f2c894d6598fb70236e559081e2420
+      dirty: true
+      platform: windows
+      run_id: 20261223T091049610Z-dca334
+      source: local
+id: WP-005
+last_event_id: EVT-20261223-0082
+name: Planning in the product model view
+out_of_date: false
+revision: 6
+size: small
+status: delivered

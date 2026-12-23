@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261223-0074
+type: TestCreated
+occurred_at: 2026-12-23T09:00:32.499Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-431
+        expected_revision: 1
+payload:
+  test_id: TEST-461
+  acceptance_criterion_id: AC-431
+  description: After delivering WP-001, make WP-002 depend on it and refer to it
+    for context; both links are added.

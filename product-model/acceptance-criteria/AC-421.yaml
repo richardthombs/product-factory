@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Declared platforms do not block done: a passing local run is enough; replaced by AC-442."
+id: AC-421
+last_event_id: EVT-20261223-0002
+requirement_id: REQ-142
+revision: 3
+tests:
+  - TEST-444
+text: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.

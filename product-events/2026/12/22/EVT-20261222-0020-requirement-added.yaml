@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0020
+type: RequirementAdded
+occurred_at: 2026-12-22T11:31:06.839Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-046
+        expected_revision: 4
+payload:
+  requirement_id: REQ-126
+  feature_id: FEAT-046
+  description: The system shall let acceptance criteria be added to, removed from
+    and moved between criteria deliverables, recording for each criterion its
+    starting revision and target revision with a copy of its text at each, and
+    showing whether it is to be added, changed or removed.

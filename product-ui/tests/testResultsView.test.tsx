@@ -425,3 +425,35 @@ describe("test results in the review UI", () => {
     });
   });
 });
+
+describe("results that need a re-run", () => {
+  it("labels an invalidated result Needs re-run, not Failed, and colours its platform icon as not failed [TEST-453]", () => {
+    const projection = createProjectionFixture();
+    const ac001 = projection.capabilities[0].features[0].requirements[0].acceptanceCriteria[0];
+    const invalidated = { at: ago(1), productEventId: "EVT-20260601-0099" };
+    ac001.tests[0].results = [
+      { ...neverRun()[0], platform: "linux", lastResult: result({ status: "failed", platform: "linux", message: "old failure" }), failingSince: ago(72), invalidated },
+      { ...neverRun()[0], platform: "windows", lastResult: result({ platform: "windows" }), lastPassed: result({ platform: "windows" }), invalidated },
+    ];
+    ac001.tests[0].testStatus = nodeStatus("covered", [onPlatform("linux", { needsRerun: 1 }), onPlatform("windows", { needsRerun: 1 })]);
+    projection.testResults = { ...projection.testResults, received: true, runCount: 2, recordedPlatforms: ["linux", "windows"] };
+
+    const details = renderAndSelect(projection, "TEST-001");
+
+    const badges = [...details.querySelectorAll<HTMLElement>("[data-result]")];
+    expect(badges.map((badge) => [badge.closest("[data-platform]")?.getAttribute("data-platform"), badge.dataset.result, badge.textContent])).toEqual([
+      ["linux", "needs_rerun", "Linux: Needs re-run"],
+      ["windows", "needs_rerun", "Windows: Needs re-run"],
+    ]);
+    expect(tooltipOf(badges[0])).toContain(TEST_RESULT_DESCRIPTIONS.needs_rerun);
+    expect(details.textContent).not.toMatch(/Failed|Failing/);
+    expect(details.textContent).not.toContain("old failure");
+    // The tree row shows the test's platform icons.
+    const icons = [...document.querySelectorAll<HTMLElement>('.pf-review__tree [data-entity-id="TEST-001"] .pf-platform-status')];
+    expect(icons.map((icon) => [icon.dataset.platform, icon.dataset.outcome, icon.className.includes("pf-platform-status--none_passed")])).toEqual([
+      ["linux", "needs_rerun", false],
+      ["windows", "needs_rerun", false],
+    ]);
+    expect(tooltipOf(icons[0])).toContain("Linux: needs re-run");
+  });
+});

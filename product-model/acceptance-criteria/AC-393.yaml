@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-393
+last_event_id: EVT-20261222-0068
+requirement_id: REQ-135
+revision: 1
+tests: []
+text: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.

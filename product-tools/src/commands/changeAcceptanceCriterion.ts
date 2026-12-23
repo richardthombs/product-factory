@@ -13,6 +13,7 @@ import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvent
 import type { ProductEvent } from "../schemas/events.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { EVENT_FORMAT_VERSION } from "../schemas/events.js";
+import { invalidateResults, liveTestsOf } from "./invalidateResults.js";
 
 export type ChangeAcceptanceCriterionOptions = {
   acceptanceCriterionId: string;
@@ -23,6 +24,8 @@ export type ChangeAcceptanceCriterionOptions = {
   conversationId?: string;
   eventsRoot?: string;
   modelRoot?: string;
+  /** Where to record that the criterion's test results no longer count. Defaults to the repository's configured test-events folder. */
+  testEventsDir?: string;
   occurredAt?: string;
 };
 
@@ -30,6 +33,8 @@ export type ChangeAcceptanceCriterionResult = {
   acceptanceCriterionId: string;
   eventId: string;
   file: string;
+  /** The criterion's scenarios whose results no longer count until they run again. */
+  invalidatedTestIds: string[];
 };
 
 export async function changeAcceptanceCriterion(options: ChangeAcceptanceCriterionOptions): Promise<ChangeAcceptanceCriterionResult> {
@@ -78,11 +83,20 @@ export async function changeAcceptanceCriterion(options: ChangeAcceptanceCriteri
     await writeFile(file, YAML.stringify(event), { encoding: "utf8", flag: "wx" });
     await projectModel(eventsRoot, modelRoot);
     await notifyEventsAppended(eventsRoot, [event.id]);
+    // Its scenarios proved the old wording, so their results stop counting until they run again.
+    const invalidatedTestIds = invalidateResults({
+      eventsRoot,
+      testEventsDir: options.testEventsDir,
+      testIds: liveTestsOf(state, acceptanceCriterion.id),
+      productEventId: event.id,
+      at: event.occurred_at,
+    });
 
     return {
       acceptanceCriterionId: acceptanceCriterion.id,
       eventId: event.id,
       file,
+      invalidatedTestIds,
     };
   } catch (error) {
     await rm(file, { force: true });

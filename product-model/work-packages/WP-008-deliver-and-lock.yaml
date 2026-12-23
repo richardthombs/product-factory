@@ -1,0 +1,102 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: Add `deliver-work-package`, which records a work package as delivered, on any branch, when its deliverables are all done or deprecated and the test check still passes, recording the commit and runs. Then make every work package and deliverable command refuse changes to a delivered work package or its deliverables, while still letting other work packages depend on it or refer to it. Change "unfinished" to mean neither deprecated nor in a delivered work package, in the commands and in reconcile's rule check.
+context:
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-427
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package whose deliverables are all done or deprecated, and whose tests all pass on the same terms as for done, when deliver-work-package is run on any branch, then one event records it as delivered, with the commit and the runs used.
+      - acceptance_criterion_id: AC-428
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package with a deliverable that is not done, when deliver-work-package is run, then the command refuses and names that deliverable.
+      - acceptance_criterion_id: AC-429
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package whose tests no longer all pass, when deliver-work-package is run, then the command refuses and names each scenario that is not passing.
+      - acceptance_criterion_id: AC-430
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered.
+      - acceptance_criterion_id: AC-431
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a delivered work package, when another work package is made to depend on it or refer to it for context, then the link is added.
+      - acceptance_criterion_id: AC-432
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criterion in a deliverable of a delivered work package, when it is added to a new deliverable, then it is added.
+    description: deliver-work-package, the lock on delivered work, and what unfinished means.
+    evidence:
+      commit: bb8465b3b6694b01602c446c0e4ea8ffd5dbcc0d
+      runs:
+        - commit: dec277e4f4f2c894d6598fb70236e559081e2420
+          dirty: true
+          platform: windows
+          run_id: 20261223T091049610Z-dca334
+          source: local
+    id: DEL-010
+    kind: criteria
+    last_event_id: EVT-20261223-0077
+    name: Delivering and locking
+    out_of_date: false
+    revision: 9
+    status: done
+depends_on:
+  - WP-007
+  - WP-014
+evidence:
+  commit: 26d0ddbe03188dcfbc6c595221a4d6b23623d83f
+  runs:
+    - commit: dec277e4f4f2c894d6598fb70236e559081e2420
+      dirty: true
+      platform: windows
+      run_id: 20261223T091049610Z-dca334
+      source: local
+id: WP-008
+last_event_id: EVT-20261223-0085
+name: Deliver and lock
+out_of_date: false
+revision: 5
+size: medium
+status: delivered

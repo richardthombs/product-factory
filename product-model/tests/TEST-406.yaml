@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-370
+description: Reword a criterion after adding it to a deliverable, then update it with a reason; its target becomes the current revision and text, the event records the reason, and its starting point is kept.
+id: TEST-406
+last_event_id: EVT-20261222-0096
+revision: 1

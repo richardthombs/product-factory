@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0116
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T14:16:08.062Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-138
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-403
+  requirement_id: REQ-138
+  text: Given a criterion to be added, when its work package is selected, then it
+    shows only the target text; given one to be removed, then it shows the
+    reason it was deprecated.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-366
+last_event_id: EVT-20261222-0088
+requirement_id: REQ-126
+revision: 2
+tests:
+  - TEST-400
+text: Given a task or owner action deliverable, when an acceptance criterion is added to it, then the command stops.

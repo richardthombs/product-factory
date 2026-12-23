@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261222-0177
+type: TestCreated
+occurred_at: 2026-12-22T16:54:37.422Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-400
+        expected_revision: 1
+payload:
+  test_id: TEST-421
+  acceptance_criterion_id: AC-400
+  description: Select a work package that depends on one work package, is depended
+    on by another and refers to a third for context; its details list each by id
+    and name under depends on, needed by and context, and choosing one selects
+    that work package.

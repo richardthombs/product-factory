@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-395
+last_event_id: EVT-20261222-0070
+requirement_id: REQ-135
+revision: 1
+tests: []
+text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.

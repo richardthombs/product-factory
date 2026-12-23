@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0093
+type: AcceptanceCriterionChanged
+occurred_at: 2026-12-22T13:19:37.546Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-362
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-362
+  text: Given a base branch on which the criterion did not exist when the current
+    branch left it, when the criterion is added with that base branch named,
+    then it is recorded with no starting revision and shown as to be added.

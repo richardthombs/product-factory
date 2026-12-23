@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-359
+description: Move a deliverable holding a criterion to another work package; it keeps its id, name, description and criterion, and only the new work package lists it.
+id: TEST-396
+last_event_id: EVT-20261222-0084
+revision: 1

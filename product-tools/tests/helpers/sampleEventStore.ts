@@ -21,7 +21,20 @@ import { moveAcceptanceCriterion } from "../../src/commands/moveAcceptanceCriter
 import { moveTest } from "../../src/commands/moveTest.js";
 import { setCapabilityStatus } from "../../src/commands/setCapabilityStatus.js";
 import { setFeatureStatus } from "../../src/commands/setFeatureStatus.js";
+import { addWorkPackageLink, changeWorkPackage, createWorkPackage, removeWorkPackageLink } from "../../src/commands/workPackages.js";
+import {
+  addDeliverableCriterion,
+  changeDeliverable,
+  createDeliverable,
+  moveDeliverable,
+  moveDeliverableCriterion,
+  removeDeliverableCriterion,
+  updateDeliverableCriterion,
+  deprecateDeliverable,
+} from "../../src/commands/deliverables.js";
 import { projectModel } from "../../src/projection/projectModel.js";
+import { setDeliverableStatus } from "../../src/commands/deliverableStatus.js";
+import { deliverWorkPackage } from "../../src/commands/deliverWorkPackage.js";
 import { createFeatureWithRequirement, createRequirementWithCriteria } from "./specify.js";
 
 export type SampleEventStore = {
@@ -74,6 +87,18 @@ const at = (minute: number) => `2026-06-01T09:${String(minute).padStart(2, "0")}
  *   EVT-0031 AcceptanceCriterionDeprecated AC-005; EVT-0032 RequirementDeprecated REQ-004 (all under deprecated FEAT-003)
  * - EVT-0033 AcceptanceCriterionMovedToRequirement AC-004 from REQ-003 to REQ-002 (both in FEAT-002)
  * - EVT-0034 TestMovedToAcceptanceCriterion TEST-002 from AC-002 to AC-001 (both in FEAT-001)
+ * - EVT-0035/0036 WorkPackageAdded WP-001, WP-002; EVT-0037 WorkPackageChanged WP-002 (size)
+ * - EVT-0038 WorkPackageDependencyAdded and EVT-0039 WorkPackageContextAdded, WP-002 on WP-001;
+ *   EVT-0040 WorkPackageDependencyRemoved and EVT-0041 WorkPackageContextRemoved, the same links
+ * - EVT-0042 DeliverableAdded DEL-001 (criteria) and EVT-0043 DEL-002 (task) in WP-001; EVT-0044 DeliverableChanged DEL-002;
+ *   EVT-0045 DeliverableMovedToWorkPackage DEL-002 to WP-002; EVT-0046 DeliverableAdded DEL-003 (criteria) in WP-002
+ * - EVT-0047/0048 DeliverableCriterionAdded AC-001 and AC-005 (deprecated) to DEL-001;
+ *   EVT-0049 DeliverableCriterionMoved AC-001 to DEL-003; EVT-0050 DeliverableCriterionRemoved AC-005 from DEL-001
+ * - EVT-0051 DeliverableCriterionAdded AC-004 to DEL-003; EVT-0052 AcceptanceCriterionChanged AC-004;
+ *   EVT-0053 DeliverableCriterionUpdated AC-004 in DEL-003; EVT-0054 DeliverableStatusChanged DEL-002 to in progress
+ * - EVT-0055 WorkPackageAdded WP-003; EVT-0056 DeliverableAdded DEL-004 (owner action) in WP-003;
+ *   EVT-0057 DeliverableStatusChanged DEL-004 to done; EVT-0058 WorkPackageDelivered WP-003;
+ *   EVT-0059 DeliverableDeprecated DEL-002
  *
  * The product model is projected into modelRoot.
  */
@@ -153,6 +178,32 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
   await deprecateRequirement({ requirementId: "REQ-004", reason: "The idea was dropped.", occurredAt: at(23), ...common });
   await moveAcceptanceCriterion({ acceptanceCriterionId: "AC-004", requirementId: "REQ-002", occurredAt: at(24), ...common });
   await moveTest({ testId: "TEST-002", acceptanceCriterionId: "AC-001", occurredAt: at(25), ...common });
+  await createWorkPackage({ name: "Plan writing", brief: "Build plan writing.", size: "small", occurredAt: at(26), ...common });
+  await createWorkPackage({ name: "Release publishing", brief: "Build release publishing.", occurredAt: at(27), ...common });
+  await changeWorkPackage({ workPackageId: "WP-002", size: "large", occurredAt: at(28), ...common });
+  const link = { workPackageId: "WP-002", linkedWorkPackageId: "WP-001", ...common };
+  await addWorkPackageLink("dependency", { ...link, occurredAt: at(29) });
+  await addWorkPackageLink("context", { ...link, occurredAt: at(30) });
+  await removeWorkPackageLink("dependency", { ...link, occurredAt: at(31) });
+  await removeWorkPackageLink("context", { ...link, occurredAt: at(32) });
+  await createDeliverable({ workPackageId: "WP-001", kind: "criteria", name: "Plan criteria", description: "The criteria for plans.", occurredAt: at(33), ...common });
+  await createDeliverable({ workPackageId: "WP-001", kind: "task", name: "Docs", description: "Update the docs.", doneWhen: "The README describes plans.", occurredAt: at(34), ...common });
+  await changeDeliverable({ deliverableId: "DEL-002", description: "Update the user docs.", occurredAt: at(35), ...common });
+  await moveDeliverable({ deliverableId: "DEL-002", workPackageId: "WP-002", occurredAt: at(36), ...common });
+  await createDeliverable({ workPackageId: "WP-002", kind: "criteria", name: "Release criteria", description: "The criteria for releases.", occurredAt: at(37), ...common });
+  await addDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-001", occurredAt: at(38), ...common });
+  await addDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-005", occurredAt: at(39), ...common });
+  await moveDeliverableCriterion({ deliverableId: "DEL-003", acceptanceCriterionId: "AC-001", occurredAt: at(40), ...common });
+  await removeDeliverableCriterion({ deliverableId: "DEL-001", acceptanceCriterionId: "AC-005", occurredAt: at(41), ...common });
+  await addDeliverableCriterion({ deliverableId: "DEL-003", acceptanceCriterionId: "AC-004", occurredAt: at(42), ...common });
+  await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-004", text: "Given saved plans, when they are listed, then each appears once, newest first.", occurredAt: at(43), ...common });
+  await updateDeliverableCriterion({ acceptanceCriterionId: "AC-004", reason: "Listing order was agreed.", occurredAt: at(44), ...common });
+  await setDeliverableStatus({ deliverableId: "DEL-002", status: "in-progress", occurredAt: at(45), ...common });
+  await createWorkPackage({ name: "Launch", brief: "Announce plans.", occurredAt: at(46), ...common });
+  await createDeliverable({ workPackageId: "WP-003", kind: "owner-action", name: "Announce", description: "Tell users.", doneWhen: "Users have been told.", occurredAt: at(47), ...common });
+  await setDeliverableStatus({ deliverableId: "DEL-004", status: "done", commit: null, occurredAt: at(48), ...common });
+  await deliverWorkPackage({ workPackageId: "WP-003", commit: null, occurredAt: at(49), ...common });
+  await deprecateDeliverable({ deliverableId: "DEL-002", reason: "The docs are written elsewhere.", occurredAt: at(50), ...common });
   await projectModel(eventsRoot, modelRoot);
 
   return { root, eventsRoot, modelRoot };
@@ -160,12 +211,12 @@ export async function createSampleEventStore(prefix = "sample-event-store-"): Pr
 
 /** The projection summary of the sample store. */
 export const SAMPLE_SUMMARY = {
-  eventCount: 34,
+  eventCount: 59,
   capabilityCount: 2,
   featureCount: 3,
   requirementCount: 4,
   acceptanceCriterionCount: 5,
   testCount: 3,
-  lastEventId: "EVT-20260601-0034",
-  lastOccurredAt: at(25),
+  lastEventId: "EVT-20260601-0059",
+  lastOccurredAt: at(50),
 } as const;

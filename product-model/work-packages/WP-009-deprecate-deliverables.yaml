@@ -1,0 +1,81 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: Add `deprecate-deliverable --deliverable DEL-001 --reason TEXT`. A deprecated deliverable stays in its work package, the model and its history; every command that would change it, give it a status or change its criteria refuses; its criteria are free to be added elsewhere; and it is left out of its work package's status and out-of-date state.
+context:
+  - WP-006
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-433
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable, when deprecate-deliverable is run with a reason, then the deliverable is marked deprecated with that reason, and it stays in its work package, in the model and in its history.
+      - acceptance_criterion_id: AC-434
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deprecated deliverable, when it is changed, moved, given a status, deprecated again, or has criteria added, removed, moved or updated, then the command refuses and says the deliverable is deprecated.
+      - acceptance_criterion_id: AC-435
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a criterion in a deprecated deliverable, when it is added to another deliverable, then it is added.
+      - acceptance_criterion_id: AC-436
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out.
+    description: deprecate-deliverable and what a deprecated deliverable no longer allows or counts towards.
+    evidence:
+      commit: a8a2e959035af52432f5b5d332d3c5fcadc12ad5
+      runs:
+        - commit: cc393dfcc26268ef4df961df3a0118e97792da41
+          dirty: true
+          platform: windows
+          run_id: 20261223T093759504Z-8fb3b6
+          source: local
+    id: DEL-011
+    kind: criteria
+    last_event_id: EVT-20261223-0093
+    name: Deprecated deliverables
+    out_of_date: false
+    revision: 7
+    status: done
+depends_on:
+  - WP-006
+evidence:
+  commit: 9e0e95ae503517f96a4ad89c7ff37a8d498f2d1e
+  runs:
+    - commit: a7cb48d737676bc31b487977e6ac6b2afec11ca5
+      dirty: true
+      platform: windows
+      run_id: 20261223T102102183Z-21bcbc
+      source: local
+id: WP-009
+last_event_id: EVT-20261223-0106
+name: Deprecate deliverables
+out_of_date: false
+revision: 4
+size: small
+status: delivered

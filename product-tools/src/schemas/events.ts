@@ -27,6 +27,23 @@ const featureIdSchema = z.string().regex(/^FEAT-[A-Z0-9-]+$/);
 const requirementIdSchema = z.string().regex(/^REQ-[A-Z0-9-]+$/);
 const acceptanceCriterionIdSchema = z.string().regex(/^AC-[A-Z0-9-]+$/);
 const testIdSchema = z.string().regex(/^TEST-[A-Z0-9-]+$/);
+const workPackageIdSchema = z.string().regex(/^WP-[A-Z0-9-]+$/);
+const deliverableIdSchema = z.string().regex(/^DEL-[A-Z0-9-]+$/);
+
+/** How big a piece of delivery work is, as its planner judges it. */
+export const WORK_PACKAGE_SIZES = ["small", "medium", "large"] as const;
+export type WorkPackageSize = (typeof WORK_PACKAGE_SIZES)[number];
+
+/**
+ * What a deliverable is: a group of acceptance-criterion changes, a task with
+ * no specification behind it, or something only a person can do.
+ */
+export const DELIVERABLE_KINDS = ["criteria", "task", "owner_action"] as const;
+export type DeliverableKind = (typeof DELIVERABLE_KINDS)[number];
+
+/** How far a deliverable has got. Moving back is allowed until its work package is delivered. */
+export const DELIVERABLE_STATUSES = ["not_started", "in_progress", "done"] as const;
+export type DeliverableStatus = (typeof DELIVERABLE_STATUSES)[number];
 
 export const ENTITY_TYPES = [
   "product",
@@ -35,6 +52,8 @@ export const ENTITY_TYPES = [
   "requirement",
   "acceptance_criterion",
   "test",
+  "work_package",
+  "deliverable",
 ] as const;
 
 export const entityTypeSchema = z.enum(ENTITY_TYPES);
@@ -288,6 +307,207 @@ export const testChangedPayloadSchema = z
  */
 export const EVENT_FORMAT_VERSION = 1;
 
+// Work packages: briefs for pieces of delivery work, kept apart from the product model's tree.
+
+export const workPackageAddedPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    name: z.string().min(1),
+    brief: z.string().min(1),
+    size: z.enum(WORK_PACKAGE_SIZES).optional(),
+  })
+  .strict();
+
+export const workPackageChangedPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    name: z.string().min(1).optional(),
+    brief: z.string().min(1).optional(),
+    size: z.enum(WORK_PACKAGE_SIZES).optional(),
+  })
+  .strict()
+  .refine((value) => value.name !== undefined || value.brief !== undefined || value.size !== undefined, {
+    message: "a WorkPackageChanged event must change the name, the brief, the size or more than one of them",
+  });
+
+/** A dependency of one work package on another: the first cannot be finished before the second. */
+export const workPackageDependencyPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    depends_on_work_package_id: workPackageIdSchema,
+  })
+  .strict();
+
+/** A work package referred to for context, such as a shared design, without depending on it. */
+export const workPackageContextPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    context_work_package_id: workPackageIdSchema,
+  })
+  .strict();
+
+/** Tasks and owner actions say what done means; a criteria deliverable is done when its criteria are. */
+function checkDoneWhen(value: { kind?: DeliverableKind; done_when?: string }, context: z.RefinementCtx) {
+  if (value.kind === "criteria" && value.done_when !== undefined) {
+    context.addIssue({ code: "custom", path: ["done_when"], message: "a criteria deliverable has no done_when: it is done when its criteria are" });
+  }
+  if ((value.kind === "task" || value.kind === "owner_action") && value.done_when === undefined) {
+    context.addIssue({ code: "custom", path: ["done_when"], message: `a ${value.kind === "task" ? "task" : "owner action"} must say what done means` });
+  }
+}
+
+export const deliverableAddedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    work_package_id: workPackageIdSchema,
+    kind: z.enum(DELIVERABLE_KINDS),
+    name: z.string().min(1),
+    description: z.string().min(1),
+    done_when: z.string().min(1).optional(),
+  })
+  .strict()
+  .superRefine(checkDoneWhen);
+
+export const deliverableChangedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    name: z.string().min(1).optional(),
+    description: z.string().min(1).optional(),
+    done_when: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine((value) => value.name !== undefined || value.description !== undefined || value.done_when !== undefined, {
+    message: "a DeliverableChanged event must change the name, the description, what done means or more than one of them",
+  });
+
+export const deliverableMovedToWorkPackagePayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    work_package_id: workPackageIdSchema,
+  })
+  .strict();
+
+/** An acceptance criterion as it was at one revision: its text, and why it was deprecated if it was. */
+export const criterionSnapshotSchema = z
+  .object({
+    revision: z.number().int().positive(),
+    text: z.string().min(1),
+    deprecated_reason: z.string().min(1).optional(),
+  })
+  .strict();
+
+/**
+ * Where the work on a criterion starts from: not known, or the criterion as it
+ * was at the merge-base of the current branch and a base branch, with no
+ * criterion when it did not exist there.
+ */
+export const criterionStartingPointSchema = z.discriminatedUnion("source", [
+  z.object({ source: z.literal("unknown") }).strict(),
+  z
+    .object({
+      source: z.literal("merge_base"),
+      base_branch: z.string().min(1),
+      commit: z.string().regex(/^[0-9a-f]{40,64}$/, "must be a full commit id"),
+      criterion: criterionSnapshotSchema.optional(),
+    })
+    .strict(),
+  // The target recorded by the most recently delivered deliverable that held the criterion.
+  z
+    .object({
+      source: z.literal("delivered"),
+      deliverable_id: deliverableIdSchema,
+      work_package_id: workPackageIdSchema,
+      criterion: criterionSnapshotSchema,
+    })
+    .strict(),
+]);
+
+export const deliverableCriterionAddedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+    starting: criterionStartingPointSchema,
+    target: criterionSnapshotSchema,
+  })
+  .strict();
+
+/** A criterion in a deliverable brought up to date: its target becomes the criterion as it is now. */
+export const deliverableCriterionUpdatedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+    target: criterionSnapshotSchema,
+    reason: z.string().min(1),
+  })
+  .strict();
+
+export const deliverableCriterionRemovedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+  })
+  .strict();
+
+export const deliverableCriterionMovedPayloadSchema = z
+  .object({
+    acceptance_criterion_id: acceptanceCriterionIdSchema,
+    from_deliverable_id: deliverableIdSchema,
+    to_deliverable_id: deliverableIdSchema,
+  })
+  .strict();
+
+/** A test run used as evidence: where it ran, at which commit, and whether it had uncommitted changes. */
+export const evidenceRunSchema = z
+  .object({
+    run_id: z.string().min(1),
+    /** "local", or the name of the configured source it was imported from. */
+    source: z.string().min(1),
+    platform: z.string().min(1).optional(),
+    commit: z.string().min(1).optional(),
+    dirty: z.boolean(),
+  })
+  .strict();
+
+/** What shows a deliverable is done: the commit, when known, and the test runs whose results were used. */
+export const deliveryEvidenceSchema = z
+  .object({
+    commit: z.string().min(1).optional(),
+    runs: z.array(evidenceRunSchema).optional(),
+  })
+  .strict();
+
+export const deliverableStatusChangedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    status: z.enum(DELIVERABLE_STATUSES),
+    reason: z.string().min(1).optional(),
+    evidence: deliveryEvidenceSchema.optional(),
+  })
+  .strict()
+  .refine((value) => value.evidence === undefined || value.status === "done", {
+    message: "only a DeliverableStatusChanged event that sets done records evidence",
+    path: ["evidence"],
+  });
+
+/** Records a work package as delivered, locking it and its deliverables, with the commit and the test runs used. */
+export const workPackageDeliveredPayloadSchema = z
+  .object({
+    work_package_id: workPackageIdSchema,
+    evidence: deliveryEvidenceSchema,
+  })
+  .strict();
+
+/** Retires a deliverable that is no longer wanted. It stays in its work package and its history. */
+export const deliverableDeprecatedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    reason: z.string().min(1),
+  })
+  .strict();
+
+export type EvidenceRun = z.infer<typeof evidenceRunSchema>;
+export type DeliveryEvidence = z.infer<typeof deliveryEvidenceSchema>;
+
 /** Every event type this release knows. */
 export const EVENT_TYPES = [
   "ProductCreated",
@@ -312,6 +532,22 @@ export const EVENT_TYPES = [
   "TestDeprecated",
   "AcceptanceCriterionMovedToRequirement",
   "TestMovedToAcceptanceCriterion",
+  "WorkPackageAdded",
+  "WorkPackageChanged",
+  "WorkPackageDependencyAdded",
+  "WorkPackageDependencyRemoved",
+  "WorkPackageContextAdded",
+  "WorkPackageContextRemoved",
+  "DeliverableAdded",
+  "DeliverableChanged",
+  "DeliverableMovedToWorkPackage",
+  "DeliverableCriterionAdded",
+  "DeliverableCriterionRemoved",
+  "DeliverableCriterionMoved",
+  "DeliverableCriterionUpdated",
+  "DeliverableStatusChanged",
+  "WorkPackageDelivered",
+  "DeliverableDeprecated",
 ] as const;
 
 const baseEventSchema = z
@@ -416,6 +652,70 @@ export const eventSchema = z.discriminatedUnion("type", [
     type: z.literal("TestDeprecated"),
     payload: testDeprecatedPayloadSchema,
   }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageAdded"),
+    payload: workPackageAddedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageChanged"),
+    payload: workPackageChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageDependencyAdded"),
+    payload: workPackageDependencyPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageDependencyRemoved"),
+    payload: workPackageDependencyPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageContextAdded"),
+    payload: workPackageContextPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageContextRemoved"),
+    payload: workPackageContextPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableAdded"),
+    payload: deliverableAddedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableChanged"),
+    payload: deliverableChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableMovedToWorkPackage"),
+    payload: deliverableMovedToWorkPackagePayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableCriterionAdded"),
+    payload: deliverableCriterionAddedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableCriterionRemoved"),
+    payload: deliverableCriterionRemovedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableCriterionMoved"),
+    payload: deliverableCriterionMovedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableCriterionUpdated"),
+    payload: deliverableCriterionUpdatedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableStatusChanged"),
+    payload: deliverableStatusChangedPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("WorkPackageDelivered"),
+    payload: workPackageDeliveredPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableDeprecated"),
+    payload: deliverableDeprecatedPayloadSchema,
+  }),
 ]);
 
 function entityIdSchemaForType(entityType: EntityType) {
@@ -432,6 +732,10 @@ function entityIdSchemaForType(entityType: EntityType) {
       return acceptanceCriterionIdSchema;
     case "test":
       return testIdSchema;
+    case "work_package":
+      return workPackageIdSchema;
+    case "deliverable":
+      return deliverableIdSchema;
     default:
       return assertNever(entityType);
   }

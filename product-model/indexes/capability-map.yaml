@@ -24,9 +24,6 @@ capabilities:
       - FEAT-005
       - FEAT-006
       - FEAT-007
-      - FEAT-012
-      - FEAT-013
-      - FEAT-015
       - FEAT-019
     status: delivered
     status_reason: All 8 of its features are implemented.
@@ -77,4 +74,16 @@ capabilities:
       - FEAT-045
     status: delivered
     status_reason: "All four features are implemented: /mcp on the review server, looking up, searching and changing the product model."
+  - capability_id: CAP-007
+    capability_name: Plan delivery of product changes
+    feature_ids:
+      - FEAT-012
+      - FEAT-013
+      - FEAT-015
+      - FEAT-046
+      - FEAT-047
+      - FEAT-048
+      - FEAT-049
+    status: partially_delivered
+    status_reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.
 product_id: PROD-001

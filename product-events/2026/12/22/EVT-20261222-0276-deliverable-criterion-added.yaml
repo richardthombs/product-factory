@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261222-0276
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-22T19:34:24.423Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-011
+        expected_revision: 3
+payload:
+  deliverable_id: DEL-011
+  acceptance_criterion_id: AC-435
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+  target:
+    revision: 1
+    text: Given a criterion in a deprecated deliverable, when it is added to another
+      deliverable, then it is added.

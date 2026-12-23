@@ -5,7 +5,7 @@ import {
 } from "../../../product-tools/src/domain/status.js";
 import { getEntityRevision } from "../../../product-tools/src/projection/replay.js";
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
-import type { EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
+import type { DeliverableStatus, DeliveryEvidence, EntityType, ProductEvent } from "../../../product-tools/src/schemas/events.js";
 import type { LoadedEvent } from "../../../product-tools/src/validation/types.js";
 import type { GitFacts } from "../../../product-tools/src/testResults/gitFacts.js";
 import {
@@ -28,7 +28,22 @@ import {
   type NodeTestStatusView,
   type PlatformResultsView,
   type TestView,
+  type CriterionSnapshotView,
+  type DeliverableView,
+  type DeliveryEvidenceView,
+  type PlannedCriterionView,
+  type WorkPackageView,
 } from "../contract/projectionViewModel.js";
+import { criterionChange, isCriterionOutOfDate } from "../../../product-tools/src/domain/deliverables.js";
+import type { CriterionSnapshot } from "../../../product-tools/src/projection/types.js";
+import { markdownToHtml } from "./markdown.js";
+import { liveDeliverables, workPackageStatus } from "../../../product-tools/src/domain/workPackages.js";
+import type { NodeTestStatus } from "../../../product-tools/src/testResults/projectResults.js";
+
+/** A recorded criterion as the view model shows it, or null when there is none. */
+function snapshotView(snapshot: CriterionSnapshot | undefined): CriterionSnapshotView | null {
+  return snapshot ? { revision: snapshot.revision, text: snapshot.text, deprecatedReason: snapshot.deprecatedReason ?? null } : null;
+}
 
 export type BuildProjectionViewModelOptions = {
   branch?: string | null;
@@ -58,6 +73,7 @@ export function buildProjectionViewModel(
   }
 
   const eventsById = new Map(events.map(({ event }) => [event.id, event]));
+  const deliverableChanges = deliverableChangesByWorkPackage(events);
   const revisionOf = (entityType: EntityType, entityId: string): RevisionView | null => {
     const revision = getEntityRevision(state, entityType, entityId);
     return revision ? { revision: revision.revision, lastEventId: revision.lastEventId } : null;
@@ -110,12 +126,12 @@ export function buildProjectionViewModel(
       skippedSince: result.skippedSince,
       runningSince: result.running?.startedAt ?? null,
       stale: result.stale,
+      // Only an invalidation after a result matters: without one, the test is simply never run.
+      invalidated: result.lastResult && result.invalidated ? { ...result.invalidated } : null,
     }));
   const testStatusOf = (id: string): NodeTestStatusView => {
     const status = testResults.testStatuses.get(id);
-    return status
-      ? { coverage: status.coverage, neverRun: status.neverRun, platforms: status.platforms.map((platform) => ({ ...platform })) }
-      : { coverage: "no_tests", neverRun: false, platforms: [] };
+    return status ? nodeTestStatusView(status) : { coverage: "no_tests", neverRun: false, platforms: [] };
   };
 
   const testsByAcceptanceCriterion = new Map<string, TestView[]>();
@@ -219,6 +235,63 @@ export function buildProjectionViewModel(
       testStatus: testStatusOf(state.product.id),
     },
     capabilities,
+    workPackages: [...state.workPackages.values()].sort(byId).map((workPackage): WorkPackageView => {
+      const deliverables = workPackage.deliverableIds.map((deliverableId): DeliverableView => {
+        const deliverable = required(state.deliverables.get(deliverableId), "deliverable", deliverableId);
+        const criteria = deliverable.criteria.map((criterion): PlannedCriterionView => ({
+          acceptanceCriterionId: criterion.acceptanceCriterionId,
+          change: criterionChange(criterion),
+          outOfDate: isCriterionOutOfDate(state, criterion),
+          starting: criterion.starting.source === "unknown"
+            ? { source: "unknown", baseBranch: null, commit: null, deliverableId: null, workPackageId: null, criterion: null }
+            : criterion.starting.source === "delivered"
+              ? { source: "delivered", baseBranch: null, commit: null, deliverableId: criterion.starting.deliverableId, workPackageId: criterion.starting.workPackageId, criterion: snapshotView(criterion.starting.criterion) }
+              : { source: "merge_base", baseBranch: criterion.starting.baseBranch, commit: criterion.starting.commit, deliverableId: null, workPackageId: null, criterion: snapshotView(criterion.starting.criterion) },
+          target: snapshotView(criterion.target)!,
+        }));
+        return {
+          kind: "deliverable",
+          id: deliverable.id,
+          workPackageId: deliverable.workPackageId,
+          deliverableKind: deliverable.kind,
+          name: deliverable.name,
+          description: deliverable.description,
+          doneWhen: deliverable.doneWhen ?? null,
+          status: deliverable.status,
+          statusReason: deliverable.statusReason ?? null,
+          evidence: evidenceView(deliverable.evidence),
+          deprecatedReason: deliverable.deprecatedReason ?? null,
+          testStatus: nodeTestStatusView(testResults.testStatusOfAcceptanceCriteria(deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
+          outOfDate: criteria.some((criterion) => criterion.outOfDate),
+          revision: revisionOf("deliverable", deliverable.id),
+          changes: changesOf("deliverable", deliverable.id),
+          criteria,
+        };
+      });
+      return {
+        kind: "work_package",
+        id: workPackage.id,
+        name: workPackage.name,
+        brief: workPackage.brief,
+        briefHtml: markdownToHtml(workPackage.brief),
+        size: workPackage.size ?? null,
+        status: workPackageStatus(
+          liveDeliverables(state, workPackage.id),
+          workPackage.delivered !== undefined,
+        ),
+        evidence: evidenceView(workPackage.delivered),
+        testStatus: nodeTestStatusView(
+          testResults.testStatusOfAcceptanceCriteria(deliverables.flatMap((deliverable) => deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId))),
+        ),
+        dependsOn: workPackage.dependsOn,
+        context: workPackage.context,
+        // A deprecated deliverable no longer counts towards its work package.
+        outOfDate: deliverables.some((deliverable) => deliverable.outOfDate && state.deliverables.get(deliverable.id)?.deprecatedReason === undefined),
+        revision: revisionOf("work_package", workPackage.id),
+        changes: withDeliverableChanges(changesOf("work_package", workPackage.id), deliverableChanges.get(workPackage.id) ?? [], events),
+        deliverables,
+      };
+    }),
     testResults: {
       received: testResults.runCount > 0,
       runCount: testResults.runCount,
@@ -233,6 +306,60 @@ export function buildProjectionViewModel(
 }
 
 /** Describes an event from the point of view of one entity it affected. */
+/** A test status as the view model carries it. */
+function nodeTestStatusView(status: NodeTestStatus): NodeTestStatusView {
+  return { coverage: status.coverage, neverRun: status.neverRun, platforms: status.platforms.map((platform) => ({ ...platform })) };
+}
+
+/**
+ * For each work package, the deliverables added to it and moved into or out of
+ * it, oldest first. These events count towards the deliverable's revision, not
+ * the work package's, but belong in the work package's changelog.
+ */
+function deliverableChangesByWorkPackage(events: LoadedEvent[]): Map<string, ChangeView[]> {
+  const changes = new Map<string, ChangeView[]>();
+  const add = (workPackageId: string, event: ProductEvent, summary: string, detail: string | null) => {
+    const list = changes.get(workPackageId) ?? [];
+    list.push({ eventId: event.id, eventType: event.type, occurredAt: event.occurred_at, actor: { type: event.actor.type, id: event.actor.id }, summary, detail });
+    changes.set(workPackageId, list);
+  };
+  const holder = new Map<string, string>();
+  for (const { event } of events) {
+    if (event.type === "DeliverableAdded") {
+      holder.set(event.payload.deliverable_id, event.payload.work_package_id);
+      add(event.payload.work_package_id, event, `Deliverable ${event.payload.deliverable_id} added`, event.payload.name);
+    } else if (event.type === "DeliverableMovedToWorkPackage") {
+      const { deliverable_id: deliverableId, work_package_id: to } = event.payload;
+      const from = holder.get(deliverableId);
+      holder.set(deliverableId, to);
+      if (from) {
+        add(from, event, `Deliverable ${deliverableId} moved to ${to}`, null);
+      }
+      add(to, event, from ? `Deliverable ${deliverableId} moved here from ${from}` : `Deliverable ${deliverableId} moved here`, null);
+    }
+  }
+  return changes;
+}
+
+/** A work package's own changes and those of its deliverables, newest first, in the order the events were replayed. */
+function withDeliverableChanges(own: ChangeView[], deliverables: ChangeView[], events: LoadedEvent[]): ChangeView[] {
+  const position = new Map(events.map(({ event }, index) => [event.id, index]));
+  return [...own, ...deliverables].sort((a, b) => (position.get(b.eventId) ?? 0) - (position.get(a.eventId) ?? 0));
+}
+
+/** The commit and test runs that showed a deliverable done or a work package delivered, or null when there are none. */
+function evidenceView(evidence: DeliveryEvidence | undefined): DeliveryEvidenceView | null {
+  return evidence
+    ? {
+      commit: evidence.commit ?? null,
+      runs: (evidence.runs ?? []).map((run) => ({ runId: run.run_id, source: run.source, platform: run.platform ?? null, commit: run.commit ?? null, dirty: run.dirty })),
+    }
+    : null;
+}
+
+/** How deliverable statuses read in a changelog. */
+const DELIVERABLE_STATUS_LABELS: Record<DeliverableStatus, string> = { not_started: "Not started", in_progress: "In progress", done: "Done" };
+
 export function describeChange(event: ProductEvent, entityId: string): ChangeView {
   const [summary, detail] = summarise(event, entityId);
   return {
@@ -323,6 +450,44 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       }
       return ["Excluded platforms changed", exclusionText];
     }
+    case "WorkPackageAdded":
+      return ["Work package added", event.payload.name];
+    case "WorkPackageChanged": {
+      const fields = [event.payload.name !== undefined ? "name" : null, event.payload.brief !== undefined ? "brief" : null, event.payload.size !== undefined ? "size" : null]
+        .filter((field): field is string => field !== null);
+      const label = fields.length === 1 ? fields[0] : `${fields.slice(0, -1).join(", ")} and ${fields.at(-1)}`;
+      return [`${label.charAt(0).toUpperCase()}${label.slice(1)} changed`, event.payload.name ?? event.payload.size ?? null];
+    }
+    case "WorkPackageDependencyAdded":
+      return [`Now depends on ${event.payload.depends_on_work_package_id}`, null];
+    case "WorkPackageDependencyRemoved":
+      return [`No longer depends on ${event.payload.depends_on_work_package_id}`, null];
+    case "WorkPackageContextAdded":
+      return [`Refers to ${event.payload.context_work_package_id} for context`, null];
+    case "WorkPackageContextRemoved":
+      return [`No longer refers to ${event.payload.context_work_package_id} for context`, null];
+    case "DeliverableAdded":
+      return ["Deliverable added", event.payload.name];
+    case "DeliverableChanged":
+      return ["Deliverable changed", event.payload.name ?? null];
+    case "DeliverableMovedToWorkPackage":
+      return [`Moved to ${event.payload.work_package_id}`, null];
+    case "DeliverableCriterionAdded":
+      return [`Acceptance criterion ${event.payload.acceptance_criterion_id} added`, event.payload.target.text];
+    case "DeliverableCriterionRemoved":
+      return [`Acceptance criterion ${event.payload.acceptance_criterion_id} removed`, null];
+    case "DeliverableCriterionMoved":
+      return entityId === event.payload.to_deliverable_id
+        ? [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved in`, null]
+        : [`Acceptance criterion ${event.payload.acceptance_criterion_id} moved out`, null];
+    case "DeliverableCriterionUpdated":
+      return [`Acceptance criterion ${event.payload.acceptance_criterion_id} updated`, event.payload.reason];
+    case "DeliverableStatusChanged":
+      return [`Status set to ${DELIVERABLE_STATUS_LABELS[event.payload.status]}`, event.payload.reason ?? (event.payload.evidence?.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null)];
+    case "DeliverableDeprecated":
+      return ["Deprecated", event.payload.reason];
+    case "WorkPackageDelivered":
+      return ["Delivered", event.payload.evidence.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null];
   }
 }
 

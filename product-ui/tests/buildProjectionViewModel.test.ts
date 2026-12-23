@@ -95,7 +95,7 @@ describe("buildProjectionViewModel", () => {
           },
         ],
         // Built without test results, so the test has never run.
-        results: [{ platform: null, excluded: false, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false }],
+        results: [{ platform: null, excluded: false, lastResult: null, lastPassed: null, failingSince: null, skippedSince: null, runningSince: null, stale: false, invalidated: null }],
         testStatus: { coverage: "covered", neverRun: true, platforms: [] },
       },
     ]);

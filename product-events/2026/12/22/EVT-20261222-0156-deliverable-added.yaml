@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261222-0156
+type: DeliverableAdded
+occurred_at: 2026-12-22T14:19:49.998Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-005
+  work_package_id: WP-005
+  kind: criteria
+  name: Planning on acceptance criteria
+  description: An acceptance criterion's deliverable and work package in the
+    product model view.

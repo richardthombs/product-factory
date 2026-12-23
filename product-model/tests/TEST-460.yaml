@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-430
+description: Reconcile a branch that adds a deliverable to a work package, or changes one of its deliverables, after the base branch delivered it; each is reported as a rule conflict saying the work package is delivered.
+id: TEST-460
+last_event_id: EVT-20261223-0073
+revision: 1

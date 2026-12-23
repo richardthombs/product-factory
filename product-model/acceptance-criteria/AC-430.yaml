@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-430
+last_event_id: EVT-20261223-0073
+requirement_id: REQ-144
+revision: 3
+tests:
+  - TEST-459
+  - TEST-460
+text: Given a delivered work package, when a command would change it or its deliverables (status, name, brief, size, its own links, deliverables added, moved in or out, or deprecated, and criteria added, removed, moved or updated), then the command refuses and says the work package is delivered.

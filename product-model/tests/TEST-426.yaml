@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-403
+description: Select a work package with a criterion to be added and one to be removed; the added one shows only its target text, with nothing marked as deleted, and the removed one shows the reason it was deprecated.
+id: TEST-426
+last_event_id: EVT-20261222-0190
+revision: 1

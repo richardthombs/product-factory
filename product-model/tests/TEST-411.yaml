@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-375
+description: Call MCP get_entity with a work package id and a deliverable id; each returns the entity with its contents and every change to it, newest first.
+id: TEST-411
+last_event_id: EVT-20261222-0101
+revision: 1

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0193
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T18:03:43.291Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-137
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-414
+  requirement_id: REQ-137
+  text: Given a deliverable added to a work package, or moved into or out of it,
+    when the work package is selected, then its changelog shows that change, and
+    each deliverable's own changes can be shown.

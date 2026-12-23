@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-367
+description: Add a criterion that is already in another deliverable; the command stops, names that deliverable, and writes no event.
+id: TEST-401
+last_event_id: EVT-20261222-0089
+revision: 1

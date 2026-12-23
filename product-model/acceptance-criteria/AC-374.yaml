@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-374
+last_event_id: EVT-20261222-0100
+requirement_id: REQ-129
+revision: 2
+tests:
+  - TEST-410
+text: Given work package events, when the model is rebuilt, then each work package has its own file in product-model/work-packages/ listing its deliverables, links and criteria.

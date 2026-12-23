@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-376
+description: Call MCP list_entities for work packages and for deliverables with a page size of one; following the cursors lists each once, in id order.
+id: TEST-412
+last_event_id: EVT-20261222-0102
+revision: 1

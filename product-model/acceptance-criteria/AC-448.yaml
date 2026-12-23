@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-448
+last_event_id: EVT-20261223-0048
+requirement_id: REQ-148
+revision: 2
+tests:
+  - TEST-454
+text: Given an invalidated scenario, when a later run records a result for it on a platform, then that result becomes its latest outcome on that platform, and other platforms stay at Needs re-run until they run it.

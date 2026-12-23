@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-434
+description: After deprecating a deliverable, change it, move it, set its status, deprecate it again, add a criterion to it, and remove, move and update its criterion; each is refused, saying the deliverable is deprecated, and no event is written.
+id: TEST-464
+last_event_id: EVT-20261223-0089
+revision: 1

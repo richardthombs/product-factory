@@ -1,0 +1,28 @@
+format_version: 1
+id: EVT-20261223-0033
+type: WorkPackageChanged
+occurred_at: 2026-12-23T07:03:55.308Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-012
+        expected_revision: 5
+payload:
+  work_package_id: WP-012
+  brief: >-
+    Show what delivery adds to the work packages view: a delivered work package
+    marked as locked, with Delivered as its status; and deprecated deliverables,
+    with their reason, left out of the count of deliverables and of the
+    progress.
+
+
+    Then describe the lifecycle in AGENTS.md, the README and the agent
+    instructions `init` writes, and ask the product owner to try it by
+    delivering FEAT-047's work packages with the new commands.
+
+
+    Statuses, progress, evidence and test status are shown already, by WP-013.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-425
+last_event_id: EVT-20261222-0300
+requirement_id: REQ-143
+revision: 2
+tests:
+  - TEST-439
+text: Given a work package with at least one deliverable in progress or done, but not all done, when its status is worked out, then it is in progress.

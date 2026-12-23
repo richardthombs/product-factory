@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-424
+  - AC-425
+  - AC-426
+description: The system shall work out each work package's status from its deliverables that are not deprecated.
+feature_id: FEAT-049
+id: REQ-143
+last_event_id: EVT-20261222-0211
+revision: 4

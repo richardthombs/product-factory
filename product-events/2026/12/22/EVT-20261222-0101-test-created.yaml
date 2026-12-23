@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0101
+type: TestCreated
+occurred_at: 2026-12-22T13:38:52.966Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-375
+        expected_revision: 1
+payload:
+  test_id: TEST-411
+  acceptance_criterion_id: AC-375
+  description: Call MCP get_entity with a work package id and a deliverable id;
+    each returns the entity with its contents and every change to it, newest
+    first.

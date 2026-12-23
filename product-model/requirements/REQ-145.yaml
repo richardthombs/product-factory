@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-432
+description: A criterion shall be in only one unfinished deliverable, where unfinished means neither deprecated nor in a delivered work package.
+feature_id: FEAT-049
+id: REQ-145
+last_event_id: EVT-20261222-0219
+revision: 2

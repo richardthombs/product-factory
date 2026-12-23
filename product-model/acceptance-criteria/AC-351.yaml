@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-351
+last_event_id: EVT-20261222-0074
+requirement_id: REQ-123
+revision: 2
+tests:
+  - TEST-388
+text: Given a size other than small, medium or large, when create-work-package or change-work-package runs, then it stops and lists the allowed sizes.

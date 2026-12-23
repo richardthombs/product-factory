@@ -8,6 +8,7 @@ const GENERATED_DIRECTORIES = [
   "requirements",
   "acceptance-criteria",
   "tests",
+  "work-packages",
   "indexes",
 ] as const;
 

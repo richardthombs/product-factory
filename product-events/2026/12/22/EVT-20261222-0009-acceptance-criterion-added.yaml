@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0009
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T11:30:19.268Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-123
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-351
+  requirement_id: REQ-123
+  text: Given a size other than small, medium or large, when create-work-package
+    or change-work-package runs, then it stops and lists the allowed sizes.

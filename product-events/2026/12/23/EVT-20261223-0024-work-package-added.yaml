@@ -1,0 +1,38 @@
+format_version: 1
+id: EVT-20261223-0024
+type: WorkPackageAdded
+occurred_at: 2026-12-23T07:03:29.376Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-013
+  name: Status and progress in the work packages view
+  brief: >-
+    Show completeness in the work packages view, ahead of delivering and
+    locking, using the statuses WP-006 records and the evidence WP-007 adds.
+
+
+    - **The list.** Each row shows the work package's status (not started, in
+    progress, done), how many of its deliverables are done out of how many, its
+    out-of-date badge, and its test status beside the status. Size moves to the
+    details only.
+
+    - **The details.** The status and progress at the top; each deliverable with
+    its status badge and any reason, and when done, its short commit and the
+    runs used, each with platform, local or imported, and whether it had
+    uncommitted changes.
+
+    - **Test status.** For each criteria deliverable and work package, worked
+    out from current results of the tests under its criteria, platform by
+    platform, as the product model view does, with the same pills; each
+    criterion shows its own. Done next to Failed must stand out (AC-437).
+
+    - The view model gains each deliverable's status, reason, evidence and test
+    status, and each work package's status, progress and test status. The
+    renderer still imports only React and the contract.
+
+
+    Delivered work packages and deprecated deliverables are shown later, in
+    WP-012.
+  size: medium

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:b86dac7cac90314e -->
+<!-- BEGIN product-factory agent-instructions version 1 sha256:381da1bc2d380cef -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -20,16 +20,21 @@ This repository records how its product is meant to behave with [Product Factory
 
 ### Commands
 
-Run `npx product-factory <command> --help` for each command's options.
+Run `npx product-factory <command> --help` for each command's options. Give a work package brief of more than one line with `--brief-file`: on Windows, `npx` cuts an argument off at its first line break.
 
 - Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
 - Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
 - Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
+- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`, `set-deliverable-status`, `deprecate-deliverable`, `deliver-work-package`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
+
+### Delivery
+
+A work package groups deliverables: acceptance criteria to build, tasks and owner actions. Set each deliverable to in progress and then done with `set-deliverable-status`, after committing the work: done for criteria needs every test scenario under them passing in a local test run. Retire a deliverable no longer wanted with `deprecate-deliverable`. When every deliverable is done, `deliver-work-package` records the work package as delivered and locks it.
 
 ### Tests
 
@@ -143,6 +148,8 @@ Use this before merging to check that branch events are not stale. It replays br
 - Conflicts: exits non-zero and writes `branch-delta/reconciliation.yaml` and `branch-delta/reconciliation.md`.
 
 `expected_last_entity_event_id` means the most recent accepted event that affected that specific entity, not the most recent event in the whole stream.
+
+It also reports a branch event that would break a rule once applied on top of the base branch, even when every entity it expected is unchanged: an acceptance criterion added to a deliverable when the base branch has put it in another, or a work package dependency that makes a loop with one added on the base branch. Such a conflict names the rule broken instead of revisions.
 
 ### Derive work packages from the branch delta
 
@@ -498,9 +505,41 @@ Then mark the test code that implements the scenario with its TEST id (see "Test
 npm run change-test -- --test TEST-071 --description "A clearer description of the scenario."
 ```
 
-This writes a `TestChanged` event. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
+This writes a `TestChanged` event. Rewording a scenario, or its acceptance criterion with `change-acceptance-criterion`, also writes a `results_invalidated` test result event to `test-events/`: the scenarios' earlier results show as Needs re-run and count as not passed until the tests run again. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
 
 If a scenario cannot apply to a platform, for example because it tests something only Linux and macOS have, exclude that platform with `--exclude-platform windows` on `create-test`, or on `change-test` for an existing scenario (`--no-excluded-platforms` removes exclusions). Do not leave such a test simply skipped: a skip counts as not passed, while an excluded platform is not counted at all. Keep the test code's own skip in line with the exclusion.
+
+---
+
+## 15. Record work packages
+
+A work package is a brief for one piece of delivery work. It sits outside the product tree, and its events never change a product entity.
+
+```bash
+npm run create-work-package -- --name "Work packages and links" --brief "What to build, for whoever builds it." --size medium
+npm run change-work-package -- --work-package WP-001 --brief "A clearer brief."
+npm run add-work-package-dependency -- --work-package WP-002 --depends-on WP-001
+npm run add-work-package-context -- --work-package WP-002 --context WP-001
+```
+
+`remove-work-package-dependency` and `remove-work-package-context` undo a link. Sizes are `small`, `medium` and `large`. The commands refuse links to itself and dependency loops.
+
+A brief is Markdown and usually has more than one line. Write it to a file and pass `--brief-file brief.md` instead of `--brief`, or use the MCP `create_work_package` and `change_work_package` tools: on Windows, `npx` and `npm run` go through a batch file that cuts an argument off at its first line break.
+
+A work package holds deliverables: `criteria` (acceptance criteria to implement), `task` or `owner-action` (both need `--done-when`).
+
+```bash
+npm run create-deliverable -- --work-package WP-001 --kind criteria --name "REQ-123 Work packages" --description "Creating and changing work packages."
+npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterion AC-350 --base main
+```
+
+`--base` records where the work starts from: the criterion at the merge-base with that branch. Without it, the work starts from what the most recently delivered deliverable holding the criterion recorded as its target, or is unknown when none did. `change-deliverable`, `move-deliverable`, `move-deliverable-criterion` and `remove-deliverable-criterion` adjust them. A criterion can be in only one deliverable. When a planned criterion's text or deprecation changes, it shows `out_of_date: true`; `update-deliverable-criterion --acceptance-criterion AC-350 --reason "..."` brings it up to date. Each work package has a file in `product-model/work-packages/`, listing its deliverables. See `docs/feat046_implementation_plan.md` for what is still to come.
+
+`set-deliverable-status --deliverable DEL-002 --status not-started|in-progress|done [--reason "..."]` records how far a deliverable has got, in either direction; done records the current commit, so commit the work first. A criteria deliverable can be done only when local test runs show every test scenario under its criteria passing: each scenario's latest local result must be a pass, not invalidated since by rewording the scenario or its criterion. Declared platforms and runs imported from CI do not block it; the local runs used are recorded as evidence. A work package's status is worked out from its deliverables: not started, in progress, or done when all are.
+
+`deliver-work-package --work-package WP-001` records a work package as delivered, on any branch, once every deliverable is done and the same local test check still passes; it records the commit and the runs used, so commit first. Delivered locks the work package and its deliverables: every command that would change them refuses, though other work packages can still depend on it or refer to it, and its criteria can be planned again in new deliverables. A criterion can be in only one unfinished deliverable: one neither deprecated nor in a delivered work package.
+
+`deprecate-deliverable --deliverable DEL-002 --reason "..."` retires a deliverable that is no longer wanted. It stays in its work package, the model and its history, but no command can change it, give it a status or change its criteria; it no longer counts towards its work package's status, out-of-date state or delivery; and its criteria can be added to other deliverables.
 
 ---
 
@@ -553,6 +592,14 @@ Use:
 - `set-capability-status`
 - `create-test`
 - `change-test`
+- `create-work-package`, `change-work-package`
+- `add-work-package-dependency`, `remove-work-package-dependency`
+- `add-work-package-context`, `remove-work-package-context`
+- `create-deliverable`, `change-deliverable`, `move-deliverable`
+- `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`
+- `set-deliverable-status`
+- `deprecate-deliverable`
+- `deliver-work-package`
 
 Always use these. Never write, edit or delete event files by hand.
 
@@ -638,6 +685,22 @@ The current vertical slice supports:
 - `RequirementDeprecated`
 - `AcceptanceCriterionDeprecated`
 - `TestDeprecated`
+- `WorkPackageAdded`
+- `WorkPackageChanged`
+- `WorkPackageDependencyAdded`
+- `WorkPackageDependencyRemoved`
+- `WorkPackageContextAdded`
+- `WorkPackageContextRemoved`
+- `DeliverableAdded`
+- `DeliverableChanged`
+- `DeliverableMovedToWorkPackage`
+- `DeliverableCriterionAdded`
+- `DeliverableCriterionRemoved`
+- `DeliverableCriterionMoved`
+- `DeliverableCriterionUpdated`
+- `DeliverableStatusChanged`
+- `WorkPackageDelivered`
+- `DeliverableDeprecated`
 
 The current model depth is:
 

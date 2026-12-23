@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-362
+last_event_id: EVT-20261222-0095
+requirement_id: REQ-126
+revision: 3
+tests:
+  - TEST-405
+text: Given a base branch on which the criterion did not exist when the current branch left it, when the criterion is added with that base branch named, then it is recorded with no starting revision and shown as to be added.

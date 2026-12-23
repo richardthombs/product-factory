@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-408
+last_event_id: EVT-20261222-0291
+requirement_id: REQ-140
+revision: 2
+tests:
+  - TEST-432
+text: Given an acceptance criterion in a deliverable, when it is selected in the product model view, then it shows that deliverable and its work package, and choosing either opens the work packages view with that work package selected.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-446
+last_event_id: EVT-20261223-0066
+requirement_id: REQ-148
+revision: 3
+tests:
+  - TEST-452
+text: Given a test scenario, when change-test rewords it, then one results_invalidated test result event naming that scenario and the product event is written to the test-events folder.

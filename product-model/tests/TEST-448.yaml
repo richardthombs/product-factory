@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-443
+description: Render the work packages view with work packages not started, in progress and done, given out of id order, one with a failing test; each row, in id order, shows its id, name, status, deliverables done out of all, and test status, and no size.
+id: TEST-448
+last_event_id: EVT-20261223-0020
+revision: 1

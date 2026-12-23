@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-437
+  - AC-438
+  - AC-439
+  - AC-440
+  - AC-443
+  - AC-444
+description: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
+feature_id: FEAT-049
+id: REQ-147
+last_event_id: EVT-20261223-0018
+revision: 7

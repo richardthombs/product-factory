@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261222-0188
+type: WorkPackageChanged
+occurred_at: 2026-12-22T17:19:39.160Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-002
+        expected_revision: 3
+payload:
+  work_package_id: WP-002
+  brief: "Show the selected work package's details: its brief rendered from
+    Markdown, its size, the work packages it depends on, those that depend on it
+    (worked out in the renderer from the others' dependencies), those it refers
+    to for context, and its deliverables with their kind, name, description and,
+    for tasks and owner actions, what done means. Choosing a linked work package
+    selects it. The criteria inside deliverables come in WP-003."

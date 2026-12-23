@@ -1,0 +1,91 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: "Show the selected work package's details: its brief rendered from Markdown, its size, the work packages it depends on, those that depend on it (worked out in the renderer from the others' dependencies), those it refers to for context, and its deliverables with their kind, name, description and, for tasks and owner actions, what done means. Choosing a linked work package selects it. The criteria inside deliverables come in WP-003."
+context:
+  - WP-001
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-400
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package that depends on others and refers to others, when it is selected, then it lists the work packages it depends on, those that depend on it and those it refers to, each by id and name, and choosing one selects it.
+      - acceptance_criterion_id: AC-401
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a work package with deliverables of each kind, when it is selected, then each deliverable shows its id, kind, name and description, and tasks and owner actions also show what done means.
+      - acceptance_criterion_id: AC-412
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a work package whose brief is Markdown with headings, lists, emphasis, code and links, when it is selected, then its brief is shown formatted as Markdown.
+      - acceptance_criterion_id: AC-413
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a brief that contains HTML, when it is shown, then the HTML appears as text and is not run.
+      - acceptance_criterion_id: AC-414
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a deliverable added to a work package, or moved into or out of it, when the work package is selected, then its changelog shows that change, and each deliverable's own changes can be shown.
+    description: A selected work package's brief, links and deliverables.
+    evidence:
+      commit: 7a9d07ae2faa8c7fbcf6029f5ab8420a6819188a
+      runs:
+        - commit: 5549ecea4625855db069410a45b878018edcf85d
+          dirty: true
+          platform: windows
+          run_id: 20261223T064235443Z-1eb40d
+          source: local
+    id: DEL-002
+    kind: criteria
+    last_event_id: EVT-20261223-0012
+    name: Work package details
+    out_of_date: false
+    revision: 9
+    status: done
+depends_on:
+  - WP-001
+evidence:
+  commit: 26d0ddbe03188dcfbc6c595221a4d6b23623d83f
+  runs:
+    - commit: dec277e4f4f2c894d6598fb70236e559081e2420
+      dirty: true
+      platform: windows
+      run_id: 20261223T091049610Z-dca334
+      source: local
+id: WP-002
+last_event_id: EVT-20261223-0079
+name: Work package details
+out_of_date: false
+revision: 5
+size: small
+status: delivered

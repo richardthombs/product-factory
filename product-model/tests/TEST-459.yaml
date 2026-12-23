@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-430
+description: "After delivering a work package, run each command that would change it or its deliverables: status, name, brief, size, its own links, adding, moving in or out of deliverables, and adding, removing, moving or updating criteria; each is refused, saying the work package is delivered, and no event is written."
+id: TEST-459
+last_event_id: EVT-20261223-0072
+revision: 1

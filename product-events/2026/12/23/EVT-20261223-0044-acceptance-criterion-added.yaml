@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0044
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T08:21:34.777Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-148
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-448
+  requirement_id: REQ-148
+  text: Given an invalidated scenario, when a later run records a result for it on
+    a platform, then that result becomes its latest outcome on that platform,
+    and other platforms stay at Needs re-run until they run it.

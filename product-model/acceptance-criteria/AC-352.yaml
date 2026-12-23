@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-352
+last_event_id: EVT-20261222-0075
+requirement_id: REQ-123
+revision: 2
+tests:
+  - TEST-389
+text: Given values that match the current ones, when change-work-package runs, then it stops and explains that nothing would change.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-357
+description: Create a criteria deliverable in a work package; it gets DEL-001, one DeliverableAdded event is written and the work package's model file lists it.
+id: TEST-394
+last_event_id: EVT-20261222-0082
+revision: 1

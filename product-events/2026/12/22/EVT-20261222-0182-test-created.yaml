@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0182
+type: TestCreated
+occurred_at: 2026-12-22T17:19:00.750Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-412
+        expected_revision: 1
+payload:
+  test_id: TEST-423
+  acceptance_criterion_id: AC-412
+  description: Select a work package whose brief has headings, a list, emphasis,
+    inline code, a code block and a link; its details show them as a heading, a
+    list, emphasis, code and a link, not as Markdown symbols.

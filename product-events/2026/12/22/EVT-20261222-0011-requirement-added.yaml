@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261222-0011
+type: RequirementAdded
+occurred_at: 2026-12-22T11:30:28.024Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-046
+        expected_revision: 2
+payload:
+  requirement_id: REQ-124
+  feature_id: FEAT-046
+  description: The system shall let a work package depend on other work packages,
+    and refer to other work packages for context.

@@ -11,6 +11,8 @@ export type OptionSpec = {
   required?: boolean;
   /** The option may be given more than once. */
   repeatable?: boolean;
+  /** Only for the command line, such as an option naming a file to read; MCP tools do not take it. */
+  commandLineOnly?: boolean;
 };
 
 /** A value given by position rather than by name. */

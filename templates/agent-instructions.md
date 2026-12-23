@@ -18,16 +18,21 @@ This repository records how its product is meant to behave with [Product Factory
 
 ### Commands
 
-Run `npx product-factory <command> --help` for each command's options.
+Run `npx product-factory <command> --help` for each command's options. Give a work package brief of more than one line with `--brief-file`: on Windows, `npx` cuts an argument off at its first line break.
 
 - Add: `create-product`, `create-capability`, `create-feature`, `create-requirement`, `create-acceptance-criterion`, `create-test`
 - Change: `change-product`, `change-capability`, `change-feature`, `change-requirement`, `change-acceptance-criterion`, `change-test`
 - Move: `move-feature`, `move-requirement`, `move-acceptance-criterion`, `move-test`
 - Retire: `deprecate-feature`, `deprecate-requirement`, `deprecate-acceptance-criterion`, `deprecate-test`
 - Status: `set-feature-status`, `set-capability-status`
+- Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`, `set-deliverable-status`, `deprecate-deliverable`, `deliver-work-package`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
 - Tests: `test-results`, `fetch-test-results`
 - Review: `review` serves a review UI for people
+
+### Delivery
+
+A work package groups deliverables: acceptance criteria to build, tasks and owner actions. Set each deliverable to in progress and then done with `set-deliverable-status`, after committing the work: done for criteria needs every test scenario under them passing in a local test run. Retire a deliverable no longer wanted with `deprecate-deliverable`. When every deliverable is done, `deliver-work-package` records the work package as delivered and locks it.
 
 ### Tests
 

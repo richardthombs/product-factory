@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261222-0283
+type: DeliverableAdded
+occurred_at: 2026-12-22T19:34:51.252Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-014
+  work_package_id: WP-012
+  kind: criteria
+  name: Statuses in the review UI
+  description: Statuses, test status alongside, locking and deprecated
+    deliverables in the work packages view.

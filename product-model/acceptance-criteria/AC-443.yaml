@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-443
+last_event_id: EVT-20261223-0020
+requirement_id: REQ-147
+revision: 2
+tests:
+  - TEST-448
+text: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size.

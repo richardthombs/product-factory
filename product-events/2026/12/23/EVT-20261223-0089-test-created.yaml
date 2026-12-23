@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0089
+type: TestCreated
+occurred_at: 2026-12-23T09:34:36.774Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-434
+        expected_revision: 1
+payload:
+  test_id: TEST-464
+  acceptance_criterion_id: AC-434
+  description: After deprecating a deliverable, change it, move it, set its
+    status, deprecate it again, add a criterion to it, and remove, move and
+    update its criterion; each is refused, saying the deliverable is deprecated,
+    and no event is written.

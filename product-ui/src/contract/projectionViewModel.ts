@@ -100,6 +100,8 @@ export type TestResultsView = {
   runningSince: string | null;
   /** The acceptance criterion changed after the commit the last result came from. */
   stale: boolean;
+  /** Set when the scenario or its acceptance criterion was reworded after the last result, which then needs a re-run to count. */
+  invalidated: { at: string; productEventId: string } | null;
 };
 
 /**
@@ -118,7 +120,7 @@ export const TEST_STATUSES = ["failed", "incomplete", "partial_coverage", "no_te
 export type TestStatus = (typeof TEST_STATUSES)[number];
 
 /** A single test's latest outcome on one platform. Only passed counts as a pass; not applicable does not count. */
-export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "never_run" | "not_applicable";
+export type TestOutcomeView = "passed" | "failed" | "incomplete" | "skipped" | "needs_rerun" | "never_run" | "not_applicable";
 
 /** Whether the acceptance criteria beneath a node have tests. The same on every platform. */
 export type CoverageView = "no_tests" | "partial_coverage" | "covered";
@@ -140,6 +142,8 @@ export type PlatformTestStatusView = {
   failed: number;
   incomplete: number;
   skipped: number;
+  /** Tests whose last result no longer counts, because they or their acceptance criterion were reworded since. */
+  needsRerun: number;
   neverRun: number;
   /** Tests beneath the node excluded from this platform. They are not in the total. */
   notApplicable: number;
@@ -255,6 +259,108 @@ export type ProjectionViewModel = {
   product: ProductView;
   capabilities: CapabilityView[];
   testResults: TestResultsSourceView;
+  /** Briefs for pieces of delivery work, outside the product tree, in id order. Absent from documents that predate them. */
+  workPackages?: WorkPackageView[];
+};
+
+/** An acceptance criterion as recorded at one revision. */
+export type CriterionSnapshotView = {
+  revision: number;
+  text: string;
+  deprecatedReason: string | null;
+};
+
+/** A test run used as evidence that a deliverable is done. */
+export type EvidenceRunView = {
+  runId: string;
+  /** "local", or the name of the source it was imported from. */
+  source: string;
+  platform: string | null;
+  commit: string | null;
+  /** True when the run had uncommitted changes. */
+  dirty: boolean;
+};
+
+export type DeliveryEvidenceView = {
+  commit: string | null;
+  runs: EvidenceRunView[];
+};
+
+/** An acceptance criterion in a criteria deliverable. */
+export type PlannedCriterionView = {
+  acceptanceCriterionId: string;
+  /** What is to happen to its behaviour: add, change, remove, none or unknown. */
+  change: string;
+  /** Its text, or whether it is deprecated, now differs from the target. */
+  outOfDate: boolean;
+  /**
+   * Where the work starts from: unknown, the merge-base with a base branch, or
+   * what a delivered deliverable recorded. baseBranch and commit are set only
+   * for a merge-base, deliverableId and workPackageId only for delivered work;
+   * criterion is null when unknown or when it did not exist.
+   */
+  starting: {
+    source: string;
+    baseBranch: string | null;
+    commit: string | null;
+    deliverableId: string | null;
+    workPackageId: string | null;
+    criterion: CriterionSnapshotView | null;
+  };
+  target: CriterionSnapshotView;
+};
+
+export type DeliverableView = {
+  kind: "deliverable";
+  id: string;
+  workPackageId: string;
+  /** criteria, task or owner_action. */
+  deliverableKind: string;
+  name: string;
+  description: string;
+  /** What done means, for a task or an owner action. */
+  doneWhen: string | null;
+  /** not_started, in_progress or done. */
+  status: string;
+  /** Why its status was last set, when a reason was given. */
+  statusReason: string | null;
+  /** What showed it was done, while it is done. */
+  evidence: DeliveryEvidenceView | null;
+  /** Why it was deprecated, when it is; a deprecated deliverable no longer counts. Otherwise null. */
+  deprecatedReason: string | null;
+  /** Worked out from the current results of the tests under its criteria; no tests for a task or an owner action. */
+  testStatus: NodeTestStatusView;
+  outOfDate: boolean;
+  revision: RevisionView | null;
+  changes: ChangeView[];
+  /** Empty unless it is a criteria deliverable. */
+  criteria: PlannedCriterionView[];
+};
+
+export type WorkPackageView = {
+  kind: "work_package";
+  id: string;
+  name: string;
+  /** Markdown. */
+  brief: string;
+  /**
+   * The brief as HTML, made on the server with raw HTML switched off, so it is
+   * safe to put into the page as it is.
+   */
+  briefHtml: string;
+  size: string | null;
+  /** Worked out from its deliverables that are not deprecated: not_started, in_progress or done; or delivered once recorded. */
+  status: string;
+  /** The commit and runs recorded when it was delivered; null until then. */
+  evidence: DeliveryEvidenceView | null;
+  /** Worked out from the current results of the tests under all its deliverables' criteria. */
+  testStatus: NodeTestStatusView;
+  dependsOn: string[];
+  context: string[];
+  outOfDate: boolean;
+  revision: RevisionView | null;
+  changes: ChangeView[];
+  deliverables: DeliverableView[];
 };
 
 export type EntityView =

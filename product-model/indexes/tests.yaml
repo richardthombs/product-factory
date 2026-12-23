@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 386
+test_count: 470
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1306,3 +1306,255 @@ tests:
   - acceptance_criterion_id: AC-333
     description: Call several tools that create entities at the same moment; when all have finished, each wrote one event, every new id is different, and the event stream is valid.
     id: TEST-386
+  - acceptance_criterion_id: AC-350
+    description: Create a work package with a name, a brief and a size; it gets WP-001, one WorkPackageAdded event is written and the model has its file.
+    id: TEST-387
+  - acceptance_criterion_id: AC-351
+    description: Create or change a work package with the size huge; each command stops, lists small, medium and large, and writes no event.
+    id: TEST-388
+  - acceptance_criterion_id: AC-352
+    description: Change a work package to the name, brief and size it already has; the command stops, explains that nothing would change, and writes no event.
+    id: TEST-389
+  - acceptance_criterion_id: AC-353
+    description: Make one work package depend on another; the model file of the one that depends lists the dependency, and the other's does not.
+    id: TEST-390
+  - acceptance_criterion_id: AC-354
+    description: Add a dependency that closes a loop of three work packages; the command stops, names the three in loop order, and writes no event.
+    id: TEST-391
+  - acceptance_criterion_id: AC-355
+    description: Make a work package depend on itself, and refer to itself for context; both commands stop and write no event.
+    id: TEST-392
+  - acceptance_criterion_id: AC-356
+    description: Remove a dependency and a context reference; the model file no longer lists either.
+    id: TEST-393
+  - acceptance_criterion_id: AC-357
+    description: Create a criteria deliverable in a work package; it gets DEL-001, one DeliverableAdded event is written and the work package's model file lists it.
+    id: TEST-394
+  - acceptance_criterion_id: AC-358
+    description: Create a task, and an owner action, without saying what done means; both commands stop and write no event.
+    id: TEST-395
+  - acceptance_criterion_id: AC-359
+    description: Move a deliverable holding a criterion to another work package; it keeps its id, name, description and criterion, and only the new work package lists it.
+    id: TEST-396
+  - acceptance_criterion_id: AC-360
+    description: Add an acceptance criterion to a criteria deliverable; the criterion's current revision and text are recorded as its target, and the criterion's own revision does not change.
+    id: TEST-397
+  - acceptance_criterion_id: AC-364
+    description: Add a criterion with no base branch named and no delivered deliverable; its starting point is recorded as unknown.
+    id: TEST-398
+  - acceptance_criterion_id: AC-365
+    description: Add a deprecated criterion to a criteria deliverable; it is shown as to be removed.
+    id: TEST-399
+  - acceptance_criterion_id: AC-366
+    description: Add a criterion to a task deliverable and to an owner action deliverable; both refusals write no event.
+    id: TEST-400
+  - acceptance_criterion_id: AC-367
+    description: Add a criterion that is already in another deliverable; the command stops, names that deliverable, and writes no event.
+    id: TEST-401
+  - acceptance_criterion_id: AC-368
+    description: Move a criterion to another criteria deliverable after its text has changed; it keeps the revision and text recorded when it was added.
+    id: TEST-402
+  - acceptance_criterion_id: AC-369
+    description: Remove a criterion from a deliverable; the deliverable no longer lists it and it can then be added to another deliverable.
+    id: TEST-403
+  - acceptance_criterion_id: AC-361
+    description: On a branch that rewords a criterion after leaving main, add it to a deliverable naming main; its revision and text at the merge-base are recorded as its starting point, with the base branch and merge-base commit, and it is shown as to be changed.
+    id: TEST-404
+  - acceptance_criterion_id: AC-362
+    description: On a branch that adds a criterion after leaving main, and after main gained other criteria, add it to a deliverable naming main; it is recorded with no starting revision and shown as to be added.
+    id: TEST-405
+  - acceptance_criterion_id: AC-370
+    description: Reword a criterion after adding it to a deliverable, then update it with a reason; its target becomes the current revision and text, the event records the reason, and its starting point is kept.
+    id: TEST-406
+  - acceptance_criterion_id: AC-371
+    description: Update a criterion whose text and deprecation still match its target, even though a test scenario has since raised its revision; the command stops, explains that nothing would change, and writes no event.
+    id: TEST-407
+  - acceptance_criterion_id: AC-372
+    description: Reword a criterion after adding it to a deliverable; the criterion, its deliverable and its work package are shown as out of date, and adding a test scenario under another criterion does not mark anything out of date.
+    id: TEST-408
+  - acceptance_criterion_id: AC-373
+    description: Deprecate a criterion after adding it to a deliverable as to be changed; the criterion, its deliverable and its work package are shown as out of date.
+    id: TEST-409
+  - acceptance_criterion_id: AC-374
+    description: Rebuild a model with two work packages, one depending on and referring to the other, holding a criteria deliverable with a criterion and a task; each work package has one file listing its links, deliverables and criteria.
+    id: TEST-410
+  - acceptance_criterion_id: AC-375
+    description: Call MCP get_entity with a work package id and a deliverable id; each returns the entity with its contents and every change to it, newest first.
+    id: TEST-411
+  - acceptance_criterion_id: AC-376
+    description: Call MCP list_entities for work packages and for deliverables with a page size of one; following the cursors lists each once, in id order.
+    id: TEST-412
+  - acceptance_criterion_id: AC-377
+    description: Add a criterion to a deliverable on a branch while main adds it to another deliverable after the branch left; reconcile-events reports a conflict naming both deliverables and fails.
+    id: TEST-413
+  - acceptance_criterion_id: AC-378
+    description: Change a work package on a branch and on main, and separately a deliverable on both; reconcile-events reports each as a conflict with its expected and actual revisions.
+    id: TEST-414
+  - acceptance_criterion_id: AC-410
+    description: Run create-work-package and change-work-package with --brief-file naming a file whose brief has several paragraphs and Windows line endings; the brief recorded is the file's contents with each line break kept.
+    id: TEST-415
+  - acceptance_criterion_id: AC-411
+    description: Run create-work-package and change-work-package with both --brief and --brief-file; each refuses, saying to give only one, and writes no event.
+    id: TEST-416
+  - acceptance_criterion_id: AC-396
+    description: Render the review page with three work packages given out of id order, one with a size and two deliverables, and switch to the work packages view; it lists them in id order, each with its id, name, size and number of deliverables.
+    id: TEST-417
+  - acceptance_criterion_id: AC-397
+    description: Render the review page with no work packages and switch to the work packages view; it says there are none and names create-work-package.
+    id: TEST-418
+  - acceptance_criterion_id: AC-398
+    description: Render the review page on the work packages view, then give it a new projection with a work package added and another's deliverable added; the view lists the new work package and the new count without being reloaded, and stays on the work packages view.
+    id: TEST-419
+  - acceptance_criterion_id: AC-399
+    description: Select a work package whose brief has several paragraphs and a list; its details show the brief as written, with each line break kept, and its size.
+    id: TEST-420
+  - acceptance_criterion_id: AC-400
+    description: Select a work package that depends on one work package, is depended on by another and refers to a third for context; its details list each by id and name under depends on, needed by and context, and choosing one selects that work package.
+    id: TEST-421
+  - acceptance_criterion_id: AC-401
+    description: Select a work package with a criteria deliverable, a task and an owner action; each deliverable shows its id, kind, name and description, and the task and the owner action also show what done means.
+    id: TEST-422
+  - acceptance_criterion_id: AC-412
+    description: Select a work package whose brief has headings, a list, emphasis, inline code, a code block and a link; its details show them as a heading, a list, emphasis, code and a link, not as Markdown symbols.
+    id: TEST-423
+  - acceptance_criterion_id: AC-413
+    description: "Build the view model for a brief holding a script element, an image with an onerror handler and a javascript: link; the HTML shows the elements as text and has no script, event handler or javascript: link."
+    id: TEST-424
+  - acceptance_criterion_id: AC-402
+    description: Select a work package whose criteria deliverable holds a criterion reworded since the merge-base; it shows the criterion's text with the removed words marked as deleted and the added words marked as inserted, and the unchanged words unmarked.
+    id: TEST-425
+  - acceptance_criterion_id: AC-403
+    description: Select a work package with a criterion to be added and one to be removed; the added one shows only its target text, with nothing marked as deleted, and the removed one shows the reason it was deprecated.
+    id: TEST-426
+  - acceptance_criterion_id: AC-404
+    description: Select a work package with a criterion whose starting point is unknown; it says the starting point is unknown, and shows the target text without marking any differences.
+    id: TEST-427
+  - acceptance_criterion_id: AC-405
+    description: In the work packages view, choose a criterion's id; the product model view opens with that acceptance criterion selected and shown in the tree.
+    id: TEST-428
+  - acceptance_criterion_id: AC-414
+    description: Build the view model from events that add two deliverables to one work package, move one to another work package and add a criterion to the other, then select each work package; the first's changelog shows both added and one moved to the second, the second's shows it moved in from the first, and opening a deliverable's changes shows its criterion being added.
+    id: TEST-429
+  - acceptance_criterion_id: AC-406
+    description: Show the work packages view with a criterion out of date in one deliverable of one work package; the criterion, its deliverable and its work package are each marked out of date, in the details and in the list, and the other work package and deliverable are not.
+    id: TEST-430
+  - acceptance_criterion_id: AC-407
+    description: Select work packages holding a criterion reworded since its target and one deprecated since; the first shows the target text and current text with the differences marked, the second says it has been deprecated since with the reason, and both name update-deliverable-criterion.
+    id: TEST-431
+  - acceptance_criterion_id: AC-408
+    description: Select in the product model view an acceptance criterion held by a deliverable; its details name the deliverable and its work package, and choosing either opens the work packages view with that work package selected.
+    id: TEST-432
+  - acceptance_criterion_id: AC-409
+    description: Select in the product model view an acceptance criterion held by no deliverable; its details say it is not in any deliverable.
+    id: TEST-433
+  - acceptance_criterion_id: AC-415
+    description: Create a deliverable and rebuild the model; its status is not started.
+    id: TEST-434
+  - acceptance_criterion_id: AC-416
+    description: Set a task deliverable to in progress, then done, then back to in progress with a reason; each writes one DeliverableStatusChanged event with the status and reason, and the model shows the latest.
+    id: TEST-435
+  - acceptance_criterion_id: AC-417
+    description: Set a deliverable to the status it already has, including not started for a new one; the command refuses, saying nothing would change, and writes no event.
+    id: TEST-436
+  - acceptance_criterion_id: AC-423
+    description: Set a task and an owner action to done with no test results anywhere; both are done, and the event records the current commit when there is one.
+    id: TEST-437
+  - acceptance_criterion_id: AC-424
+    description: Work out the status of a work package with no deliverables and of one whose deliverables are all not started; both are not started.
+    id: TEST-438
+  - acceptance_criterion_id: AC-425
+    description: Work out the status of a work package with one deliverable in progress and one not started, and of one with one done and one not started; both are in progress.
+    id: TEST-439
+  - acceptance_criterion_id: AC-426
+    description: Work out the status of a work package whose deliverables are all done; it is done.
+    id: TEST-440
+  - acceptance_criterion_id: AC-418
+    description: Set to done a criteria deliverable one of whose criteria has no test scenario; the command refuses, naming that criterion, and writes no event.
+    id: TEST-441
+  - acceptance_criterion_id: AC-419
+    description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest result, no result at all, and a passing result made stale by rewording the criterion; each time the command refuses, naming the scenario, the platform and the result.
+    id: TEST-442
+  - acceptance_criterion_id: AC-420
+    description: Set to done a criteria deliverable whose every scenario passed in a local run, with no CI results; it is done.
+    id: TEST-443
+  - acceptance_criterion_id: AC-421
+    description: With Linux and Windows declared as platforms, set to done a criteria deliverable whose scenarios passed only on Windows; the command refuses, naming Linux, and accepts once they have passed on Linux too.
+    id: TEST-444
+  - acceptance_criterion_id: AC-422
+    description: Set to done a criteria deliverable whose scenarios passed in two runs; the event records the current commit and both runs, each with its id, source, platform, commit and whether it had uncommitted changes.
+    id: TEST-445
+  - acceptance_criterion_id: AC-441
+    description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest local result, no local result at all, a passing local result made stale by rewording the criterion, and a local pass with a failure imported from CI; the first three are refused, naming the scenario and result, and the last is done.
+    id: TEST-446
+  - acceptance_criterion_id: AC-442
+    description: With Linux, Windows and macOS declared, set to done a criteria deliverable whose scenarios passed only in a local run on Windows; it is done, with that run as evidence.
+    id: TEST-447
+  - acceptance_criterion_id: AC-443
+    description: Render the work packages view with work packages not started, in progress and done, given out of id order, one with a failing test; each row, in id order, shows its id, name, status, deliverables done out of all, and test status, and no size.
+    id: TEST-448
+  - acceptance_criterion_id: AC-444
+    description: Select a work package with a deliverable not started, one in progress with a reason, and one done with a commit and two runs, one with uncommitted changes; each shows its status, the reason, and for the done one the short commit and each run's platform, source and uncommitted changes.
+    id: TEST-449
+  - acceptance_criterion_id: AC-437
+    description: Select a work package whose done deliverable has a criterion with a failing test; the deliverable shows Done beside a failed test status, and the work package does the same in the list.
+    id: TEST-450
+  - acceptance_criterion_id: AC-445
+    description: Reword a criterion with two scenarios, one deprecated, in a store with a test-events folder; one results_invalidated test result event naming the live scenario and the AcceptanceCriterionChanged event is written there, and no product event or model file mentions it.
+    id: TEST-451
+  - acceptance_criterion_id: AC-446
+    description: Reword a scenario with change-test; one results_invalidated test result event naming it and the TestChanged event is written to the test-events folder.
+    id: TEST-452
+  - acceptance_criterion_id: AC-447
+    description: Project results where a scenario passed locally on Windows and in an imported Linux run, then was invalidated; on both platforms its latest outcome is Needs re-run, it counts as not passed, and the review UI labels it Needs re-run, not Failed.
+    id: TEST-453
+  - acceptance_criterion_id: AC-448
+    description: After invalidating a scenario, record a passing local run on Windows; Windows shows passed while Linux stays at Needs re-run.
+    id: TEST-454
+  - acceptance_criterion_id: AC-449
+    description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest local result, no local result, a local pass then an invalidation, and a local pass after the invalidation with a later CI failure; the first three are refused, naming the scenario and result, and the last is done.
+    id: TEST-455
+  - acceptance_criterion_id: AC-427
+    description: Deliver, on a branch other than main, a work package whose criteria deliverable and task are done and whose scenarios passed locally; one WorkPackageDelivered event records the commit and the local run used, and the model shows the work package as delivered with that evidence.
+    id: TEST-456
+  - acceptance_criterion_id: AC-428
+    description: Deliver a work package with one deliverable done and one in progress; it is refused, naming the one in progress, and no event is written.
+    id: TEST-457
+  - acceptance_criterion_id: AC-429
+    description: Deliver a work package whose done deliverable's scenario has since failed locally, then one whose criterion has since been reworded; each is refused, naming the scenario and its result.
+    id: TEST-458
+  - acceptance_criterion_id: AC-430
+    description: "After delivering a work package, run each command that would change it or its deliverables: status, name, brief, size, its own links, adding, moving in or out of deliverables, and adding, removing, moving or updating criteria; each is refused, saying the work package is delivered, and no event is written."
+    id: TEST-459
+  - acceptance_criterion_id: AC-430
+    description: Reconcile a branch that adds a deliverable to a work package, or changes one of its deliverables, after the base branch delivered it; each is reported as a rule conflict saying the work package is delivered.
+    id: TEST-460
+  - acceptance_criterion_id: AC-431
+    description: After delivering WP-001, make WP-002 depend on it and refer to it for context; both links are added.
+    id: TEST-461
+  - acceptance_criterion_id: AC-432
+    description: After delivering the work package holding AC-001, add AC-001 to a deliverable in another work package; it is added, and the delivered deliverable still holds it.
+    id: TEST-462
+  - acceptance_criterion_id: AC-433
+    description: Deprecate a deliverable with a reason; one DeliverableDeprecated event is written, and the deliverable stays in its work package, its model file shows it deprecated with the reason, and its history keeps every earlier event.
+    id: TEST-463
+  - acceptance_criterion_id: AC-434
+    description: After deprecating a deliverable, change it, move it, set its status, deprecate it again, add a criterion to it, and remove, move and update its criterion; each is refused, saying the deliverable is deprecated, and no event is written.
+    id: TEST-464
+  - acceptance_criterion_id: AC-435
+    description: Deprecate a deliverable holding AC-001, then add AC-001 to another deliverable; it is added, and the event history is valid.
+    id: TEST-465
+  - acceptance_criterion_id: AC-436
+    description: In a work package with one deliverable done and another, out of date, deprecated, the work package is done, is not out of date, and can be delivered; a work package whose only deliverable is deprecated is not started.
+    id: TEST-466
+  - acceptance_criterion_id: AC-363
+    description: Deliver two work packages in turn whose deliverables held AC-001 at different targets, and deprecate a third deliverable that held it later; adding AC-001 to a new deliverable without a base branch records the target of the deliverable delivered last, naming it and its work package, and the review UI compares the criterion with what that deliverable delivered.
+    id: TEST-467
+  - acceptance_criterion_id: AC-438
+    description: Rebuild the model of a store with work packages not started, in progress, done and delivered, holding deliverables not started, in progress with a reason, done with evidence and deprecated; each work package file shows each status, the reason and the evidence, and the delivered work package's evidence.
+    id: TEST-468
+  - acceptance_criterion_id: AC-439
+    description: Through MCP, get_entity for a delivered work package and for a done deliverable returns its status, its evidence and its test status; list_entities lists work packages and deliverables with a given status, and refuses a status they cannot have.
+    id: TEST-469
+  - acceptance_criterion_id: AC-440
+    description: Open the work packages view with work packages not started, in progress, done and delivered; the list and the details show each status, the delivered one is marked as locked in both, with the commit it was delivered at, and a deprecated deliverable shows Deprecated with its reason and is left out of the count of deliverables done.
+    id: TEST-470

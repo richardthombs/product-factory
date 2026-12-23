@@ -15,7 +15,7 @@ export function toolName(command: string): string {
 
 /** The options of a command that its tool takes as arguments. */
 export function toolOptions(spec: ChangeCommandSpec): OptionSpec[] {
-  return spec.options.filter((option) => !SUPPLIED_BY_SERVER.has(option.name));
+  return spec.options.filter((option) => !SUPPLIED_BY_SERVER.has(option.name) && !option.commandLineOnly);
 }
 
 /** A tool argument for each option: a string, a list for an option that may repeat, or true or false for a flag. */

@@ -5,9 +5,24 @@ export * from "../contract/projectionViewModel.js";
 export { StatusBadge, UNTESTED_DESCRIPTION, UntestedBadge, type StatusBadgeProps } from "./Badges.js";
 export { EntityDetails, type EntityDetailsProps } from "./EntityDetails.js";
 export { ModelTree, type ModelTreeProps } from "./ModelTree.js";
-export { ProductModelView, type ProductModelViewProps } from "./ProductModelView.js";
+export { ProductModelView, type ProductModelViewProps, type ReviewView } from "./ProductModelView.js";
+export { WorkPackagesView, workPackagesInOrder, type WorkPackagesViewProps } from "./WorkPackagesView.js";
+export {
+  CRITERION_CHANGE_LABELS,
+  DELIVERABLE_KIND_LABELS,
+  deliverableProgress,
+  LockedMark,
+  OutOfDateBadge,
+  WorkPackageDetails,
+  workPackagesNeeding,
+  type CurrentCriterion,
+  type WorkPackageDetailsProps,
+} from "./WorkPackageDetails.js";
+export { compareWords, type TextPart } from "./compareWords.js";
+export { TextDifference, type TextDifferenceProps } from "./TextDifference.js";
 export {
   childrenOf,
+  deliverablesHolding,
   ENTITY_KIND_LABELS,
   entityStatus,
   entitySummary,

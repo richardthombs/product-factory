@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-439
+last_event_id: EVT-20261223-0099
+requirement_id: REQ-147
+revision: 2
+tests:
+  - TEST-469
+text: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-365
+last_event_id: EVT-20261222-0087
+requirement_id: REQ-126
+revision: 2
+tests:
+  - TEST-399
+text: Given a deprecated acceptance criterion, when it is added to a criteria deliverable, then it is shown as to be removed, meaning its behaviour and tests are to be taken out.

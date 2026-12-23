@@ -1,0 +1,18 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables users to turn the product changes proposed on a branch into a plan for delivering them, starting from a branch that reconciles cleanly with the base branch, without prescribing how the changes are implemented.
+feature_ids:
+  - FEAT-012
+  - FEAT-013
+  - FEAT-015
+  - FEAT-046
+  - FEAT-047
+  - FEAT-048
+  - FEAT-049
+id: CAP-007
+last_event_id: EVT-20261223-0111
+name: Plan delivery of product changes
+revision: 10
+status: partially_delivered
+status_reason: Recording, reviewing and tracking the delivery of work packages are implemented (FEAT-046, FEAT-047, FEAT-049); FEAT-048 is still being defined.

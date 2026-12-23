@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-350
+description: Create a work package with a name, a brief and a size; it gets WP-001, one WorkPackageAdded event is written and the model has its file.
+id: TEST-387
+last_event_id: EVT-20261222-0073
+revision: 1

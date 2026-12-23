@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-422
+description: Set to done a criteria deliverable whose scenarios passed in two runs; the event records the current commit and both runs, each with its id, source, platform, commit and whether it had uncommitted changes.
+id: TEST-445
+last_event_id: EVT-20261222-0308
+revision: 1

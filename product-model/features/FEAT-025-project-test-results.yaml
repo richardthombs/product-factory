@@ -4,7 +4,7 @@
 capability_id: CAP-004
 description: Builds a view of the latest result for every TEST id from the test-events folder, and rolls the results up to acceptance criteria, requirements and features.
 id: FEAT-025
-last_event_id: EVT-20261219-0445
+last_event_id: EVT-20261223-0064
 name: Project test results
 requirement_ids:
   - REQ-044
@@ -13,6 +13,7 @@ requirement_ids:
   - REQ-053
   - REQ-055
   - REQ-057
-revision: 17
+  - REQ-148
+revision: 20
 status: implemented
-status_reason: No tests and Partial coverage are distinguished.
+status_reason: Rewording a scenario or its criterion now invalidates its results until it runs again (REQ-148, WP-014).

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261222-0025
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-22T11:31:27.847Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-126
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-364
+  requirement_id: REQ-126
+  text: Given no base branch named and no delivered deliverable that contained the
+    criterion, when the criterion is added, then its starting revision is
+    recorded as unknown.

@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-379
+  - AC-380
+  - AC-381
+  - AC-382
+  - AC-383
+description: The review UI shall show a page with the net product changes on the current branch since it left main, worked out from the product events in the working folder and the list of event files at the merge-base of the current branch and main, where main means origin/main when it exists and the local main otherwise.
+feature_id: FEAT-048
+id: REQ-131
+last_event_id: EVT-20261222-0054
+revision: 6

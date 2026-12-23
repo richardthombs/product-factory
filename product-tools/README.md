@@ -70,6 +70,7 @@ What the helper does in its current version:
 - derives entity-specific revisions and last accepted entity event ids by deterministic replay
 - replays branch-only events against the latest base state
 - fails when any branch event precondition no longer matches the relevant entity state on the base branch
+- fails when a branch event would break a rule once applied on top of the base branch, such as an acceptance criterion in two deliverables or a loop of work package dependencies, naming the rule
 - writes gitignored reconciliation artifacts under `branch-delta/` by default
 
 Important concurrency semantics:
@@ -329,7 +330,7 @@ To reword a scenario without changing its TEST id:
 npm run change-test -- --test TEST-071 --description "A clearer description."
 ```
 
-This verifies the test exists and writes a `TestChanged` event.
+This verifies the test exists and writes a `TestChanged` event. A new description also makes the scenario's earlier results stop counting until it runs again (see below); changing only its excluded platforms does not.
 
 A scenario that cannot apply to some platform, such as a test of Unix socket files on Windows, can exclude it. Give `--exclude-platform windows` (repeatable) to `create-test`, or to `change-test` to replace a scenario's exclusions; `change-test --no-excluded-platforms` makes it apply everywhere again. An excluded test counts towards nothing on that platform, results it reports there are ignored, and the review UI shows that platform as not applicable, with a grey icon. The test code should still skip itself there.
 
@@ -339,7 +340,7 @@ To see the latest results:
 npm run test-results
 ```
 
-This reads `test-events/` and works out each test's last result and last pass on each platform. Every node in the product tree then gets, for each platform, a count of the tests beneath it and of those whose latest outcome there is a pass: all passed, some passed or none passed. A failure, an incomplete run, a skip or no run at all counts as not passed. Results from different platforms are never combined. A node with no tests beneath it is No tests, and one with some tests but at least one acceptance criterion without any is also marked Partial coverage. Stale, flaky, skipped and running results are labelled in a test's own details, not carried up. Deprecated features and capabilities are left out. A result is stale when its acceptance criterion changed in a commit after the one the result came from. For each platform, the report counts tests by outcome and names the features recorded as `implemented` whose tests have not all passed there. `verified` is never a recorded status. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
+This reads `test-events/` and works out each test's last result and last pass on each platform. Every node in the product tree then gets, for each platform, a count of the tests beneath it and of those whose latest outcome there is a pass: all passed, some passed or none passed. A failure, an incomplete run, a skip or no run at all counts as not passed. Results from different platforms are never combined. A node with no tests beneath it is No tests, and one with some tests but at least one acceptance criterion without any is also marked Partial coverage. Stale, flaky, skipped and running results are labelled in a test's own details, not carried up. Deprecated features and capabilities are left out. A result is stale when its acceptance criterion changed in a commit after the one the result came from; Stale is only a label. Rewording a scenario with `change-test`, or its acceptance criterion with `change-acceptance-criterion`, writes a `results_invalidated` test result event to `test-events/`, naming the scenarios that are not deprecated: their earlier results, local or imported, then show as Needs re-run on every platform and count as not passed, until a later result arrives on that platform. It is a test result event, not a product event, and the next run clears it without a commit. For each platform, the report counts tests by outcome and names the features recorded as `implemented` whose tests have not all passed there. `verified` is never a recorded status. It writes nothing. Use `--test-events-dir` or `--events-root` to read other folders.
 
 Each run records the operating system it ran on (`linux`, `windows` or `macos`), its processor architecture and its runtime. If `product-factory.config.json` declares platforms, every node is counted on each of them, runs on other platforms are ignored and counted in the report, and results from runs that recorded no platform count on every declared platform. Without declared platforms, a node is counted only on the platforms that ran its tests, results without a platform appear as `unrecorded`, and a node whose tests have never run anywhere is Never run. In the review UI, each platform is an icon coloured green, yellow or red, with the numbers in its tooltip. See [`docs/configuration.md`](../docs/configuration.md).
 
@@ -352,6 +353,82 @@ npm run fetch-test-results
 Runs are copied unchanged into `test-events/imported/<source name>/`, once each. Files that are not valid run files are skipped and reported. A GitHub Actions source fetches the artifacts kept by runs of the configured workflow for the checked-out commit, using the token in the environment variable the configuration names. If any source fails, the others are still fetched and the command exits with code 1.
 
 Each run is labelled with the branch it ran on. A pull request's CI run is labelled with the pull request's branch, even though it tests that branch merged into `main`. After merging, wait for the CI run that the push to `main` starts, then fetch again so that `main` has its own results.
+
+### Work packages
+
+A work package is a brief for one piece of delivery work, handed to one person or agent. Work packages are recorded by events in the same folder as the product model's, but they sit outside its tree: their events never change a product entity or its revision.
+
+```bash
+npm run create-work-package -- \
+  --name "Work packages and links" \
+  --brief "Introduce work packages as a new kind of entity." \
+  --size medium
+
+npm run change-work-package -- --work-package WP-001 --size large
+```
+
+`create-work-package` allocates the next `WP-*` id and writes a `WorkPackageAdded` event. `--size` is optional and must be `small`, `medium` or `large`. `change-work-package` takes `--name`, `--brief`, `--size` or more than one, records only the values that differ, and writes a `WorkPackageChanged` event; it stops, explaining that nothing would change, when they all match. Both commands take `--brief-file FILE` in place of `--brief`, for a brief of more than one line: on Windows, `npx` cuts an argument off at its first line break. Windows line endings in the file become plain line breaks.
+
+One work package can depend on another, which must be finished first, or refer to another for context, such as a design they share, without depending on it:
+
+```bash
+npm run add-work-package-dependency -- --work-package WP-002 --depends-on WP-001
+npm run add-work-package-context -- --work-package WP-002 --context WP-001
+npm run remove-work-package-dependency -- --work-package WP-002 --depends-on WP-001
+npm run remove-work-package-context -- --work-package WP-002 --context WP-001
+```
+
+Each writes one `WorkPackageDependencyAdded`, `WorkPackageContextAdded`, `WorkPackageDependencyRemoved` or `WorkPackageContextRemoved` event, recorded against the work package that depends or refers. They refuse a link from a work package to itself, a link it already has or does not have, and a dependency that would make a loop, naming the work packages in it. `validate-events` checks the same rules, however the events were written.
+
+A work package holds deliverables of three kinds: `criteria`, a group of acceptance criteria to implement; `task`, work with no specification behind it; and `owner-action`, something only a person can do. A task or an owner action says what done means; a criteria deliverable is done when its criteria are.
+
+```bash
+npm run create-deliverable -- --work-package WP-001 --kind criteria --name "REQ-123 Work packages" --description "Creating and changing work packages."
+npm run create-deliverable -- --work-package WP-001 --kind task --name "Docs" --description "Describe the commands." --done-when "The README describes them."
+npm run change-deliverable -- --deliverable DEL-002 --done-when "The README and AGENTS.md describe them."
+npm run move-deliverable -- --deliverable DEL-002 --work-package WP-002
+
+npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterion AC-350
+npm run move-deliverable-criterion -- --deliverable DEL-003 --acceptance-criterion AC-350
+npm run remove-deliverable-criterion -- --deliverable DEL-003 --acceptance-criterion AC-350
+```
+
+`add-deliverable-criterion` records the criterion's current revision and text, and why it was deprecated if it was, as its **target**. With `--base main`, it records where the work starts from as the criterion was at the **merge-base** of the current branch and `main`, the version this branch's code is built on, or no criterion if it did not exist then; it reads only the list of event files at the merge-base from Git. Without `--base`, the work starts from the target recorded by the most recently delivered deliverable that held the criterion (`source: delivered`, naming that deliverable and its work package), leaving out deprecated deliverables; when no delivered deliverable held it, the starting point is `unknown`. A criterion can be in only one unfinished deliverable at a time; moving it keeps what was recorded. Deliverable events change only the deliverable's revision: never the work package's, and never the criterion's.
+
+When a planned criterion's text, or whether it is deprecated, changes, the criterion, its deliverable and its work package show `out_of_date: true`. Revisions are not compared, because creating or moving a test scenario, or moving the criterion, changes its revision without changing what it asks for. Bring it up to date with:
+
+```bash
+npm run update-deliverable-criterion -- --acceptance-criterion AC-350 --reason "The wording was clarified."
+```
+
+This records the criterion as it is now as the target, with the reason, and keeps the starting point. It stops when the text and deprecation still match.
+
+To record how far a deliverable has got:
+
+```bash
+npm run set-deliverable-status -- --deliverable DEL-002 --status in-progress
+npm run set-deliverable-status -- --deliverable DEL-002 --status done
+```
+
+The status is `not-started`, `in-progress` or `done`, and can move in either direction; `--reason` is recorded with it. It writes a `DeliverableStatusChanged` event and stops when the deliverable already has that status. Done records the current commit as evidence, so commit the work first. A criteria deliverable can be done only when local test runs, those recorded in this clone's `test-events/` rather than imported, show every test scenario under its criteria passing: each criterion that is not deprecated needs at least one scenario, and each scenario's latest local result must be a pass, not invalidated since by rewording the scenario or its criterion. A scenario excluded from this machine's platform is left out. Declared platforms and runs imported with `fetch-test-results` never block done; a CI failure shows instead as the test status beside the deliverable. Otherwise it stops and lists each criterion without a scenario and each scenario whose latest local result failed, is missing, was skipped or needs a re-run. The local runs used are recorded with the commit, each with its id, source, platform, commit and whether it had uncommitted changes. A work package's `status` is worked out from its deliverables: `not_started` while all are, or when it has none; `done` when all are; `in_progress` otherwise; `delivered` once recorded.
+
+To retire a deliverable that is no longer wanted:
+
+```bash
+npm run deprecate-deliverable -- --deliverable DEL-002 --reason "The docs are written elsewhere."
+```
+
+This writes a `DeliverableDeprecated` event. The deliverable stays in its work package and its history, and its entry in the work package's file shows `deprecated: true` and `deprecated_reason`. No command can then change it, move it, give it a status or change its criteria. It is left out of its work package's status and `out_of_date`, and out of delivery, and its criteria can be added to other deliverables.
+
+To record a work package as delivered:
+
+```bash
+npm run deliver-work-package -- --work-package WP-001
+```
+
+This works on any branch. Every deliverable that is not deprecated must be done, and the test check that done needs must still pass for every criterion in its criteria deliverables; otherwise it stops and lists the deliverables not done, or the scenarios not passing. It writes a `WorkPackageDelivered` event recording the current commit and the local runs used, so commit first, and the work package's file shows `status: delivered` and the `evidence`. A delivered work package and its deliverables are locked: every command that would change them, including their statuses, links from it, and the criteria in its deliverables, refuses and says it is delivered. Other work packages can still depend on it or refer to it, and its criteria can be added to new deliverables: a criterion can be in only one unfinished deliverable, one neither deprecated nor in a delivered work package. `reconcile-events` reports a branch event that changes a work package delivered on the base branch, or delivers one whose deliverables are no longer all done there, as a rule conflict.
+
+`product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context`, brief, `out_of_date` and deliverables. Each criterion in a deliverable shows `change`: `add` (not at the starting point), `change` (its text differs), `remove` (its target is deprecated), `none` (start and target ask for the same) or `unknown` (no starting point). MCP offers each of these commands as a tool.
 
 ## Setting up another repository, and checking before a push
 

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-398
+description: Render the review page on the work packages view, then give it a new projection with a work package added and another's deliverable added; the view lists the new work package and the new count without being reloaded, and stays on the work packages view.
+id: TEST-419
+last_event_id: EVT-20261222-0175
+revision: 1
