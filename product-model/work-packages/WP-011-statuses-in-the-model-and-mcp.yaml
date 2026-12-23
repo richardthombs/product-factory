@@ -27,13 +27,21 @@ deliverables:
           revision: 1
           text: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
     description: Statuses and evidence in the model files and through MCP.
+    evidence:
+      commit: b456b58ee42c07b1a6ae1d342b5db0f6bd65f07a
+      runs:
+        - commit: 04de78ace554585c9bbbad2ddbb1008aada5f24c
+          dirty: true
+          platform: windows
+          run_id: 20261223T100316782Z-38578e
+          source: local
     id: DEL-013
     kind: criteria
-    last_event_id: EVT-20261223-0098
+    last_event_id: EVT-20261223-0100
     name: Statuses in the model and MCP
     out_of_date: false
-    revision: 4
-    status: in_progress
+    revision: 5
+    status: done
 depends_on:
   - WP-008
   - WP-009
@@ -43,4 +51,4 @@ name: Statuses in the model and MCP
 out_of_date: false
 revision: 4
 size: small
-status: in_progress
+status: done
