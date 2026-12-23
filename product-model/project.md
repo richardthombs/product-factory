@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 148
 - Acceptance Criteria: 449
 - Tests: 467
-- Projected from events: 1742
-- Last event: EVT-20261223-0095 @ 2026-12-23T09:56:28.180Z
+- Projected from events: 1743
+- Last event: EVT-20261223-0096 @ 2026-12-23T09:56:41.939Z
 
 # Capabilities
 

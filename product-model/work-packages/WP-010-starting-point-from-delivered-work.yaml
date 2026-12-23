@@ -17,13 +17,21 @@ deliverables:
           revision: 1
           text: Given no base branch named and a delivered deliverable that contained the criterion, when the criterion is added, then the target revision recorded by the most recently delivered such deliverable is recorded as its starting revision.
     description: A criterion's starting point taken from its delivered deliverable.
+    evidence:
+      commit: e23530b79c211994a487badba42d913097c375a6
+      runs:
+        - commit: ba22202f572be3d9c55b541d4dca7eb03090036e
+          dirty: true
+          platform: windows
+          run_id: 20261223T094933843Z-3169db
+          source: local
     id: DEL-012
     kind: criteria
-    last_event_id: EVT-20261223-0095
+    last_event_id: EVT-20261223-0096
     name: Starting point from delivered work
     out_of_date: false
-    revision: 3
-    status: in_progress
+    revision: 4
+    status: done
 depends_on:
   - WP-008
 id: WP-010
@@ -32,4 +40,4 @@ name: Starting point from delivered work
 out_of_date: false
 revision: 3
 size: small
-status: in_progress
+status: done

@@ -2548,7 +2548,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1742
-  last_event_id: EVT-20261223-0095
-  last_occurred_at: 2026-12-23T09:56:28.180Z
+  event_count: 1743
+  last_event_id: EVT-20261223-0096
+  last_occurred_at: 2026-12-23T09:56:41.939Z
   test_count: 467
