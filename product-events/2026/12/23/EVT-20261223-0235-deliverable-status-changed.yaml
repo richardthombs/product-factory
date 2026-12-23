@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0235
+type: DeliverableStatusChanged
+occurred_at: 2026-12-23T14:38:48.037Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-025
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-025
+  status: done
+  reason: "The product owner has used the Branch delta tab on this branch, asked
+    for the changes since made, and said: 'I'm happy with what we've done.'"
+  evidence:
+    commit: f187428d94c94700d9966943b02f4c1c57282a89

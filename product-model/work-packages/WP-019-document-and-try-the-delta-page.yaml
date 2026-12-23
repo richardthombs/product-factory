@@ -18,13 +18,16 @@ deliverables:
     status: not_started
   - description: The product owner tries the Branch delta tab on a real branch.
     done_when: The product owner has opened the Branch delta tab on a branch with product changes and said whether it works or what to change.
+    evidence:
+      commit: f187428d94c94700d9966943b02f4c1c57282a89
     id: DEL-025
     kind: owner_action
-    last_event_id: EVT-20261223-0140
+    last_event_id: EVT-20261223-0235
     name: Try the delta page
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
+    status_reason: "The product owner has used the Branch delta tab on this branch, asked for the changes since made, and said: 'I'm happy with what we've done.'"
 depends_on:
   - WP-016
   - WP-017
@@ -37,4 +40,4 @@ name: Document and try the delta page
 out_of_date: false
 revision: 6
 size: small
-status: not_started
+status: in_progress
