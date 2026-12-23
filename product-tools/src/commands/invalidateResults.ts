@@ -15,7 +15,7 @@ export function liveTestsOf(state: ProductModelState, acceptanceCriterionId: str
 
 /**
  * Makes earlier results of the scenarios stop counting until they run again,
- * by writing an invalidation record to the test-events folder: the given one,
+ * by writing a results_invalidated test result event to the test-events folder: the given one,
  * otherwise the configured one of the repository holding the events. Never a
  * product event. Returns the scenarios invalidated, none when there are none.
  */

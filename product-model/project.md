@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 148
 - Acceptance Criteria: 449
 - Tests: 455
-- Projected from events: 1711
-- Last event: EVT-20261223-0064 @ 2026-12-23T08:49:00.246Z
+- Projected from events: 1715
+- Last event: EVT-20261223-0068 @ 2026-12-23T08:52:25.282Z
 
 # Capabilities
 
@@ -612,8 +612,8 @@ Requirements:
 
 - **REQ-148**: The system shall invalidate a test scenario's results when the acceptance criterion it belongs to, or the scenario itself, is reworded, until the scenario next has a result.
   - Acceptance criteria:
-    - **AC-445**: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one invalidation record, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model. `TEST-451`.
-    - **AC-446**: Given a test scenario, when change-test rewords it, then one invalidation record naming that scenario and the product event is written to the test-events folder. `TEST-452`.
+    - **AC-445**: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one results_invalidated test result event, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model. `TEST-451`.
+    - **AC-446**: Given a test scenario, when change-test rewords it, then one results_invalidated test result event naming that scenario and the product event is written to the test-events folder. `TEST-452`.
     - **AC-447**: Given an invalidated scenario, when results are worked out, then its latest outcome on every platform, including platforms whose results were imported from CI, is Needs re-run, which counts as not passed and is shown as Needs re-run, not as failed. `TEST-453`.
     - **AC-448**: Given an invalidated scenario, when a later run records a result for it on a platform, then that result becomes its latest outcome on that platform, and other platforms stay at Needs re-run until they run it. `TEST-454`.
 

@@ -16,7 +16,7 @@ deliverables:
   - criteria:
       - acceptance_criterion_id: AC-445
         change: add
-        out_of_date: false
+        out_of_date: true
         starting:
           base_branch: origin/main
           commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
@@ -26,7 +26,7 @@ deliverables:
           text: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one invalidation record, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model.
       - acceptance_criterion_id: AC-446
         change: add
-        out_of_date: false
+        out_of_date: true
         starting:
           base_branch: origin/main
           commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
@@ -77,7 +77,7 @@ deliverables:
     kind: criteria
     last_event_id: EVT-20261223-0063
     name: Invalidated results
-    out_of_date: false
+    out_of_date: true
     revision: 8
     status: done
 depends_on:
@@ -85,7 +85,7 @@ depends_on:
 id: WP-014
 last_event_id: EVT-20261223-0054
 name: Invalidate results when tests or criteria change
-out_of_date: false
+out_of_date: true
 revision: 3
 size: medium
 status: done

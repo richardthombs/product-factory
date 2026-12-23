@@ -1051,11 +1051,11 @@ capabilities:
               - acceptance_criterion_id: AC-445
                 tests:
                   - TEST-451
-                text: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one invalidation record, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model.
+                text: Given an acceptance criterion with test scenarios, when change-acceptance-criterion rewords it, then one results_invalidated test result event, naming each of its scenarios that is not deprecated and the product event that changed the criterion, is written to the test-events folder, and nothing is added to the product events or the product model.
               - acceptance_criterion_id: AC-446
                 tests:
                   - TEST-452
-                text: Given a test scenario, when change-test rewords it, then one invalidation record naming that scenario and the product event is written to the test-events folder.
+                text: Given a test scenario, when change-test rewords it, then one results_invalidated test result event naming that scenario and the product event is written to the test-events folder.
               - acceptance_criterion_id: AC-447
                 tests:
                   - TEST-453
@@ -2536,7 +2536,7 @@ capabilities:
         status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1711
-  last_event_id: EVT-20261223-0064
-  last_occurred_at: 2026-12-23T08:49:00.246Z
+  event_count: 1715
+  last_event_id: EVT-20261223-0068
+  last_occurred_at: 2026-12-23T08:52:25.282Z
   test_count: 455

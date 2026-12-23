@@ -84,7 +84,7 @@ async function project(store: Store, platforms: string[]) {
 }
 
 describe("invalidating test results", () => {
-  it("records one invalidation of the criterion's live scenarios in the test-events folder, and nothing in the product [TEST-451]", async () => {
+  it("writes one results_invalidated test result event for the criterion's live scenarios, and nothing in the product [TEST-451]", async () => {
     const store = await newStore();
     await deprecateTest({ testId: "TEST-002", reason: "Covered by TEST-001.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
 
@@ -104,7 +104,7 @@ describe("invalidating test results", () => {
     expect(await productFiles(store)).not.toMatch(/invalidat/i);
   });
 
-  it("records an invalidation of a reworded scenario, and none when only its platforms change [TEST-452]", async () => {
+  it("writes a results_invalidated test result event for a reworded scenario, and none when only its platforms change [TEST-452]", async () => {
     const store = await newStore();
     const folders = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot, testEventsDir: store.testEventsDir };
 

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-446
-description: Reword a scenario with change-test; one invalidation record naming it and the TestChanged event is written to the test-events folder.
+description: Reword a scenario with change-test; one results_invalidated test result event naming it and the TestChanged event is written to the test-events folder.
 id: TEST-452
-last_event_id: EVT-20261223-0046
-revision: 1
+last_event_id: EVT-20261223-0068
+revision: 2

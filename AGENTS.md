@@ -501,7 +501,7 @@ Then mark the test code that implements the scenario with its TEST id (see "Test
 npm run change-test -- --test TEST-071 --description "A clearer description of the scenario."
 ```
 
-This writes a `TestChanged` event. Rewording a scenario, or its acceptance criterion with `change-acceptance-criterion`, also writes a `results_invalidated` record to `test-events/`: the scenarios' earlier results show as Needs re-run and count as not passed until the tests run again. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
+This writes a `TestChanged` event. Rewording a scenario, or its acceptance criterion with `change-acceptance-criterion`, also writes a `results_invalidated` test result event to `test-events/`: the scenarios' earlier results show as Needs re-run and count as not passed until the tests run again. A test may implement one scenario per acceptance criterion it checks; one acceptance criterion may have several scenarios.
 
 If a scenario cannot apply to a platform, for example because it tests something only Linux and macOS have, exclude that platform with `--exclude-platform windows` on `create-test`, or on `change-test` for an existing scenario (`--no-excluded-platforms` removes exclusions). Do not leave such a test simply skipped: a skip counts as not passed, while an excluded platform is not counted at all. Keep the test code's own skip in line with the exclusion.
 

@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 acceptance_criterion_id: AC-445
-description: Reword a criterion with two scenarios, one deprecated, in a store with a test-events folder; one invalidation record naming the live scenario and the AcceptanceCriterionChanged event is written there, and no product event or model file mentions it.
+description: Reword a criterion with two scenarios, one deprecated, in a store with a test-events folder; one results_invalidated test result event naming the live scenario and the AcceptanceCriterionChanged event is written there, and no product event or model file mentions it.
 id: TEST-451
-last_event_id: EVT-20261223-0045
-revision: 1
+last_event_id: EVT-20261223-0067
+revision: 2

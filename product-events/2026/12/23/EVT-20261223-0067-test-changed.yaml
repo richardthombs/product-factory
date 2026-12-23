@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0067
+type: TestChanged
+occurred_at: 2026-12-23T08:52:22.453Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-451
+        expected_revision: 1
+payload:
+  test_id: TEST-451
+  description: Reword a criterion with two scenarios, one deprecated, in a store
+    with a test-events folder; one results_invalidated test result event naming
+    the live scenario and the AcceptanceCriterionChanged event is written there,
+    and no product event or model file mentions it.

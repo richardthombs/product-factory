@@ -1499,10 +1499,10 @@ tests:
     description: Select a work package whose done deliverable has a criterion with a failing test; the deliverable shows Done beside a failed test status, and the work package does the same in the list.
     id: TEST-450
   - acceptance_criterion_id: AC-445
-    description: Reword a criterion with two scenarios, one deprecated, in a store with a test-events folder; one invalidation record naming the live scenario and the AcceptanceCriterionChanged event is written there, and no product event or model file mentions it.
+    description: Reword a criterion with two scenarios, one deprecated, in a store with a test-events folder; one results_invalidated test result event naming the live scenario and the AcceptanceCriterionChanged event is written there, and no product event or model file mentions it.
     id: TEST-451
   - acceptance_criterion_id: AC-446
-    description: Reword a scenario with change-test; one invalidation record naming it and the TestChanged event is written to the test-events folder.
+    description: Reword a scenario with change-test; one results_invalidated test result event naming it and the TestChanged event is written to the test-events folder.
     id: TEST-452
   - acceptance_criterion_id: AC-447
     description: Project results where a scenario passed locally on Windows and in an imported Linux run, then was invalidated; on both platforms its latest outcome is Needs re-run, it counts as not passed, and the review UI labels it Needs re-run, not Failed.
