@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-435
+description: Deprecate a deliverable holding AC-001, then add AC-001 to another deliverable; it is added, and the event history is valid.
+id: TEST-465
+last_event_id: EVT-20261223-0090
+revision: 1

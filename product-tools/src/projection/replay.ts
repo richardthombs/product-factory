@@ -489,6 +489,12 @@ function applyLoadedEvent(state: ReplayAccumulator, { event, path }: LoadedEvent
       touchEntity(state.entityRevisions, "deliverable", event.payload.deliverable_id, event.id);
       break;
     }
+    case "DeliverableDeprecated": {
+      const deliverable = requireDeliverable(state, event.payload.deliverable_id, event.type, path);
+      deliverable.deprecatedReason = event.payload.reason;
+      touchEntity(state.entityRevisions, "deliverable", deliverable.id, event.id);
+      break;
+    }
     case "WorkPackageDelivered": {
       const workPackage = requireWorkPackage(state, event.payload.work_package_id, event.type, path);
       workPackage.delivered = event.payload.evidence;

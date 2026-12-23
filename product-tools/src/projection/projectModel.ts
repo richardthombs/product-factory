@@ -14,7 +14,7 @@ import type {
   ProjectionSummary,
 } from "./types.js";
 import { criterionChange, isCriterionOutOfDate, snapshotToPayload, startingToPayload } from "../domain/deliverables.js";
-import { workPackageStatus } from "../domain/workPackages.js";
+import { liveDeliverables, workPackageStatus } from "../domain/workPackages.js";
 
 export const DEFAULT_MODEL_ROOT = path.resolve(process.cwd(), "product-model");
 
@@ -305,7 +305,7 @@ async function writeWorkPackageFiles(modelRoot: string, state: ProductModelState
         context: workPackage.context,
         brief: workPackage.brief,
         status: workPackageStatus(
-          workPackage.deliverableIds.map((deliverableId) => ({ status: state.deliverables.get(deliverableId)?.status ?? "not_started" })),
+          liveDeliverables(state, workPackage.id),
           workPackage.delivered !== undefined,
         ),
         ...(workPackage.delivered !== undefined ? { evidence: workPackage.delivered } : {}),
@@ -343,6 +343,7 @@ function deliverableDocument(state: ProductModelState, deliverableId: string) {
     status: deliverable.status,
     ...(deliverable.statusReason !== undefined ? { status_reason: deliverable.statusReason } : {}),
     ...(deliverable.evidence !== undefined ? { evidence: deliverable.evidence } : {}),
+    ...(deliverable.deprecatedReason !== undefined ? { deprecated: true, deprecated_reason: deliverable.deprecatedReason } : {}),
     revision: revision.revision,
     last_event_id: revision.lastEventId,
     out_of_date: criteria.some((criterion) => criterion.out_of_date),
@@ -353,7 +354,8 @@ function deliverableDocument(state: ProductModelState, deliverableId: string) {
 /** A work package's deliverables, and whether any of them is out of date. */
 function deliverablesAndOutOfDate(state: ProductModelState, deliverableIds: string[]) {
   const deliverables = deliverableIds.map((deliverableId) => deliverableDocument(state, deliverableId));
-  return { out_of_date: deliverables.some((deliverable) => deliverable.out_of_date), deliverables };
+  // A deprecated deliverable no longer counts towards its work package.
+  return { out_of_date: deliverables.some((deliverable) => deliverable.out_of_date && !("deprecated" in deliverable)), deliverables };
 }
 
 function buildFeatureTraceability(state: ProductModelState, featureId: string) {

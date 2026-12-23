@@ -488,6 +488,14 @@ export const workPackageDeliveredPayloadSchema = z
   })
   .strict();
 
+/** Retires a deliverable that is no longer wanted. It stays in its work package and its history. */
+export const deliverableDeprecatedPayloadSchema = z
+  .object({
+    deliverable_id: deliverableIdSchema,
+    reason: z.string().min(1),
+  })
+  .strict();
+
 export type EvidenceRun = z.infer<typeof evidenceRunSchema>;
 export type DeliveryEvidence = z.infer<typeof deliveryEvidenceSchema>;
 
@@ -530,6 +538,7 @@ export const EVENT_TYPES = [
   "DeliverableCriterionUpdated",
   "DeliverableStatusChanged",
   "WorkPackageDelivered",
+  "DeliverableDeprecated",
 ] as const;
 
 const baseEventSchema = z
@@ -693,6 +702,10 @@ export const eventSchema = z.discriminatedUnion("type", [
   baseEventSchema.extend({
     type: z.literal("WorkPackageDelivered"),
     payload: workPackageDeliveredPayloadSchema,
+  }),
+  baseEventSchema.extend({
+    type: z.literal("DeliverableDeprecated"),
+    payload: deliverableDeprecatedPayloadSchema,
   }),
 ]);
 

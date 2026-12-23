@@ -76,6 +76,7 @@
     "update-deliverable-criterion": "node product-tools/scripts/run-built.mjs update-deliverable-criterion",
     "set-deliverable-status": "node product-tools/scripts/run-built.mjs set-deliverable-status",
     "deliver-work-package": "node product-tools/scripts/run-built.mjs deliver-work-package",
+    "deprecate-deliverable": "node product-tools/scripts/run-built.mjs deprecate-deliverable",
     "test-results": "node product-tools/scripts/run-built.mjs test-results",
     "fetch-test-results": "node product-tools/scripts/run-built.mjs fetch-test-results",
     "review-ui": "tsx product-ui/src/server/cli.ts",

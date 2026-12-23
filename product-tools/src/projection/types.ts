@@ -132,6 +132,8 @@ export type DeliverableState = {
   statusReason?: string;
   /** What showed it was done, while it is done. */
   evidence?: DeliveryEvidence;
+  /** Why it was deprecated, when it is. A deprecated deliverable is kept, but nothing can change it and it no longer counts. */
+  deprecatedReason?: string;
 };
 
 export type ProductModelState = {

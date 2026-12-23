@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-436
+description: In a work package with one deliverable done and another, out of date, deprecated, the work package is done, is not out of date, and can be delivered; a work package whose only deliverable is deprecated is not started.
+id: TEST-466
+last_event_id: EVT-20261223-0091
+revision: 1

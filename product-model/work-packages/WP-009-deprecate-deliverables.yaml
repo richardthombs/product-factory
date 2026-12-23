@@ -49,11 +49,11 @@ deliverables:
     description: deprecate-deliverable and what a deprecated deliverable no longer allows or counts towards.
     id: DEL-011
     kind: criteria
-    last_event_id: EVT-20261222-0277
+    last_event_id: EVT-20261223-0092
     name: Deprecated deliverables
     out_of_date: false
-    revision: 5
-    status: not_started
+    revision: 6
+    status: in_progress
 depends_on:
   - WP-006
 id: WP-009
@@ -62,4 +62,4 @@ name: Deprecate deliverables
 out_of_date: false
 revision: 3
 size: small
-status: not_started
+status: in_progress

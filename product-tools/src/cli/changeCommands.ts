@@ -37,6 +37,7 @@ import {
   removeDeliverableCriterionCommand,
   setDeliverableStatusCommand,
   deliverWorkPackageCommand,
+  deprecateDeliverableCommand,
   updateDeliverableCriterionCommand,
 } from "./deliverableCommands.js";
 
@@ -86,6 +87,7 @@ export const CHANGE_COMMANDS: readonly ChangeCommandSpec[] = [
   updateDeliverableCriterionCommand,
   setDeliverableStatusCommand,
   deliverWorkPackageCommand,
+  deprecateDeliverableCommand,
 ].map((spec) => {
   if (!spec.execute) {
     throw new Error(`${spec.name} cannot make its change without printing`);

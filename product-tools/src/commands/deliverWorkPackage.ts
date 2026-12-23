@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { checkCriteriaTests, describeTestCheckProblems, repositoryOf } from "../delivery/testCheck.js";
-import { deliverablesNotDone, isDelivered } from "../domain/workPackages.js";
+import { deliverablesNotDone, isDelivered, liveDeliverables } from "../domain/workPackages.js";
 import type { DeliveryEvidence } from "../schemas/events.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
 import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
@@ -21,7 +21,7 @@ export type DeliverWorkPackageResult = { workPackageId: string; evidence: Delive
 
 /**
  * Records a work package as delivered, on any branch, which locks it and its
- * deliverables. Every deliverable must be done, and the test check that done
+ * deliverables. Every deliverable that is not deprecated must be done, and the test check that done
  * needs must still pass for every criterion in its criteria deliverables. The
  * commit and the local runs used are recorded as evidence.
  */
@@ -32,8 +32,9 @@ export async function deliverWorkPackage(options: DeliverWorkPackageOptions): Pr
   if (isDelivered(state, workPackage.id)) {
     throw new Error(`Nothing would change: ${workPackage.id} is already delivered.`);
   }
-  if (workPackage.deliverableIds.length === 0) {
-    throw new Error(`${workPackage.id} cannot be delivered: it has no deliverables.`);
+  const live = liveDeliverables(state, workPackage.id);
+  if (live.length === 0) {
+    throw new Error(`${workPackage.id} cannot be delivered: it has no deliverables that are not deprecated.`);
   }
   const notDone = deliverablesNotDone(state, workPackage.id);
   if (notDone.length > 0) {
@@ -42,10 +43,9 @@ export async function deliverWorkPackage(options: DeliverWorkPackageOptions): Pr
     );
   }
 
-  const criteria = workPackage.deliverableIds.flatMap((id) => {
-    const deliverable = state.deliverables.get(id)!;
-    return deliverable.kind === "criteria" ? deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId) : [];
-  });
+  // Deprecated deliverables no longer count, so their criteria need not pass.
+  const criteria = live.flatMap((deliverable) =>
+    deliverable.kind === "criteria" ? deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId) : []);
   const check = await checkCriteriaTests(criteria, { state, events: validation.events, eventsRoot, testEventsDir: options.testEventsDir, platform: options.platform });
   if (check.problems.length > 0) {
     throw new Error(

@@ -5,6 +5,7 @@ import {
   addDeliverableCriterion,
   changeDeliverable,
   createDeliverable,
+  deprecateDeliverable,
   moveDeliverable,
   moveDeliverableCriterion,
   removeDeliverableCriterion,
@@ -159,10 +160,19 @@ export const setDeliverableStatusCommand = deliverableCommand({
   ],
 });
 
+export const deprecateDeliverableCommand = deliverableCommand({
+  name: "deprecate-deliverable",
+  summary: "Deprecate a deliverable that is no longer wanted.",
+  details: "It stays in its work package, the model and its history, but no command can change it, give it a status or change its criteria. It no longer counts towards its work package's status or out-of-date state, and its criteria can be added to other deliverables.",
+  options: [DELIVERABLE, { name: "reason", value: "TEXT", description: "Why it is no longer wanted.", required: true }],
+  execute: (args) => deprecateDeliverable({ deliverableId: requiredArg(args, "deliverable"), reason: requiredArg(args, "reason"), ...writerOptions(args) }),
+  report: (result) => ["Deprecated deliverable.", `- deliverable: ${result.deliverableId}`, `- work package: ${result.workPackageId}`],
+});
+
 export const deliverWorkPackageCommand = deliverableCommand({
   name: "deliver-work-package",
   summary: "Record a work package as delivered, which locks it and its deliverables.",
-  details: "Works on any branch. Every deliverable must be done, and local test runs must still show every test scenario under its criteria passing, as for done. Records the current commit and the local runs used, so commit the work first. Afterwards no command changes the work package or its deliverables, though other work packages can still depend on it or refer to it, and its criteria can be added to new deliverables.",
+  details: "Works on any branch. Every deliverable that is not deprecated must be done, and local test runs must still show every test scenario under its criteria passing, as for done. Records the current commit and the local runs used, so commit the work first. Afterwards no command changes the work package or its deliverables, though other work packages can still depend on it or refer to it, and its criteria can be added to new deliverables.",
   options: [{ name: "work-package", value: "ID", description: "The work package, such as WP-001.", required: true }],
   execute: (args) => deliverWorkPackage({ workPackageId: requiredArg(args, "work-package"), ...writerOptions(args) }),
   report: (result) => [

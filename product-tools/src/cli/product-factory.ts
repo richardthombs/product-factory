@@ -47,6 +47,7 @@ const SUB_COMMANDS: Record<string, () => Promise<CommandModule>> = {
   "update-deliverable-criterion": () => import("./update-deliverable-criterion.js"),
   "set-deliverable-status": () => import("./set-deliverable-status.js"),
   "deliver-work-package": () => import("./deliver-work-package.js"),
+  "deprecate-deliverable": () => import("./deprecate-deliverable.js"),
   "validate-events": () => import("./validate-events.js"),
   rebuild: () => import("./rebuild.js"),
   "project-model": () => import("./project-model.js"),

@@ -198,7 +198,7 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
   const workPackageDependencies = new Map<string, Set<string>>();
   const workPackageContext = new Map<string, Set<string>>();
   // Each deliverable's kind and work package, and the deliverable each acceptance criterion is in.
-  const deliverables = new Map<string, { kind: string; workPackageId: string; status: string }>();
+  const deliverables = new Map<string, { kind: string; workPackageId: string; status: string; deprecated?: boolean }>();
   // The unfinished deliverable each acceptance criterion is in: criteria in delivered work packages are released.
   const criterionDeliverables = new Map<string, string>();
   // Delivered work packages, which nothing may change, apart from links to them from others.
@@ -220,6 +220,7 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         break;
       case "DeliverableChanged":
       case "DeliverableStatusChanged":
+      case "DeliverableDeprecated":
       case "DeliverableCriterionAdded":
       case "DeliverableCriterionRemoved":
       case "DeliverableCriterionUpdated":
@@ -230,6 +231,22 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         break;
     }
     return ids.find((id): id is string => id !== undefined && deliveredWorkPackages.has(id));
+  };
+  // The deprecated deliverable an event would change, if any.
+  const deprecatedBy = (event: ProductEvent): string | undefined => {
+    switch (event.type) {
+      case "DeliverableChanged":
+      case "DeliverableStatusChanged":
+      case "DeliverableMovedToWorkPackage":
+      case "DeliverableCriterionAdded":
+      case "DeliverableCriterionRemoved":
+      case "DeliverableCriterionUpdated":
+        return deliverables.get(event.payload.deliverable_id)?.deprecated ? event.payload.deliverable_id : undefined;
+      case "DeliverableCriterionMoved":
+        return [event.payload.from_deliverable_id, event.payload.to_deliverable_id].find((id) => deliverables.get(id)?.deprecated);
+      default:
+        return undefined;
+    }
   };
   let productCreated: LoadedEvent | null = null;
   let productCount = 0;
@@ -251,6 +268,10 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
     const locked = lockedBy(loaded.event);
     if (locked) {
       errors.push({ path: loaded.path, message: `${loaded.event.type} changes work package '${locked}' or its deliverables, which are locked because it is delivered` });
+    }
+    const deprecatedDeliverable = deprecatedBy(loaded.event);
+    if (deprecatedDeliverable) {
+      errors.push({ path: loaded.path, message: `${loaded.event.type} changes deliverable '${deprecatedDeliverable}', which is deprecated` });
     }
 
     switch (loaded.event.type) {
@@ -901,6 +922,26 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
         recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
         break;
       }
+      case "DeliverableDeprecated": {
+        const id = loaded.event.payload.deliverable_id;
+        const deliverable = deliverables.get(id);
+        if (!deliverable) {
+          errors.push({ path: loaded.path, message: `DeliverableDeprecated references missing deliverable '${id}'` });
+          break;
+        }
+        if (deliverable.deprecated) {
+          errors.push({ path: loaded.path, message: `DeliverableDeprecated: deliverable '${id}' is already deprecated` });
+        }
+        deliverable.deprecated = true;
+        // Its criteria are free to be planned again in other deliverables.
+        for (const [criterionId, deliverableId] of [...criterionDeliverables]) {
+          if (deliverableId === id) {
+            criterionDeliverables.delete(criterionId);
+          }
+        }
+        recordEventImpact(eventHistory, "deliverable", id, loaded.event.id);
+        break;
+      }
       case "WorkPackageDelivered": {
         const id = loaded.event.payload.work_package_id;
         if (!entityIds.work_package.has(id)) {
@@ -911,10 +952,10 @@ async function validateRepositoryRules(events: LoadedEvent[], eventsRoot: string
           errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' is already delivered` });
           break;
         }
-        const own = [...deliverables].filter(([, deliverable]) => deliverable.workPackageId === id);
+        const own = [...deliverables].filter(([, deliverable]) => deliverable.workPackageId === id && !deliverable.deprecated);
         const notDone = own.filter(([, deliverable]) => deliverable.status !== "done").map(([deliverableId]) => deliverableId);
         if (own.length === 0) {
-          errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' has no deliverables` });
+          errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' has no deliverables that are not deprecated` });
         } else if (notDone.length > 0) {
           errors.push({ path: loaded.path, message: `WorkPackageDelivered: work package '${id}' has deliverables that are not done: ${notDone.join(", ")}` });
         }
@@ -1101,6 +1142,7 @@ export function summarizeEvents(events: LoadedEvent[]): Record<ProductEvent["typ
       DeliverableCriterionUpdated: 0,
       DeliverableStatusChanged: 0,
       WorkPackageDelivered: 0,
+      DeliverableDeprecated: 0,
     },
   );
 }

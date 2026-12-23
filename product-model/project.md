@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 148
 - Acceptance Criteria: 449
-- Tests: 462
-- Projected from events: 1734
-- Last event: EVT-20261223-0087 @ 2026-12-23T09:20:34.446Z
+- Tests: 466
+- Projected from events: 1739
+- Last event: EVT-20261223-0092 @ 2026-12-23T09:34:50.724Z
 
 # Capabilities
 
@@ -1335,10 +1335,10 @@ Requirements:
 
 - **REQ-146**: The system shall let a deliverable that is no longer wanted be deprecated, with a reason.
   - Acceptance criteria:
-    - **AC-433**: Given a deliverable, when deprecate-deliverable is run with a reason, then the deliverable is marked deprecated with that reason, and it stays in its work package, in the model and in its history.
-    - **AC-434**: Given a deprecated deliverable, when it is changed, moved, given a status, deprecated again, or has criteria added, removed, moved or updated, then the command refuses and says the deliverable is deprecated.
-    - **AC-435**: Given a criterion in a deprecated deliverable, when it is added to another deliverable, then it is added.
-    - **AC-436**: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out.
+    - **AC-433**: Given a deliverable, when deprecate-deliverable is run with a reason, then the deliverable is marked deprecated with that reason, and it stays in its work package, in the model and in its history. `TEST-463`.
+    - **AC-434**: Given a deprecated deliverable, when it is changed, moved, given a status, deprecated again, or has criteria added, removed, moved or updated, then the command refuses and says the deliverable is deprecated. `TEST-464`.
+    - **AC-435**: Given a criterion in a deprecated deliverable, when it is added to another deliverable, then it is added. `TEST-465`.
+    - **AC-436**: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out. `TEST-466`.
 
 - **REQ-147**: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
   - Acceptance criteria:

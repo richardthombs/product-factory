@@ -59,6 +59,7 @@ export type WorkPackageStatus = "not_started" | "in_progress" | "done" | "delive
 /**
  * Delivered once recorded; otherwise not started while every deliverable is,
  * or when there are none; done when every deliverable is; in progress otherwise.
+ * Give it only the deliverables that are not deprecated.
  */
 export function workPackageStatus(deliverables: Array<{ status: DeliverableStatus }>, delivered = false): WorkPackageStatus {
   if (delivered) {
@@ -81,6 +82,10 @@ export function planningRuleBroken(event: ProductEvent, state: ProductModelState
   const locked = deliveredWorkPackageChanged(event, state);
   if (locked) {
     return { entityType: "work_package", entityId: locked, rule: deliveredMessage(locked) };
+  }
+  const deprecated = deprecatedDeliverableChanged(event, state);
+  if (deprecated) {
+    return { entityType: "deliverable", entityId: deprecated.id, rule: deprecatedMessage(deprecated) };
   }
   if (event.type === "WorkPackageDelivered") {
     const notDone = deliverablesNotDone(state, event.payload.work_package_id);
@@ -122,9 +127,16 @@ export function isDelivered(state: ProductModelState, workPackageId: string): bo
   return state.workPackages.get(workPackageId)?.delivered !== undefined;
 }
 
-/** Whether a deliverable is unfinished: not in a delivered work package. */
+/** Whether a deliverable is unfinished: neither deprecated nor in a delivered work package. */
 export function isUnfinished(state: ProductModelState, deliverable: DeliverableState): boolean {
-  return !isDelivered(state, deliverable.workPackageId);
+  return deliverable.deprecatedReason === undefined && !isDelivered(state, deliverable.workPackageId);
+}
+
+/** A work package's deliverables that are not deprecated, which are the ones that count, in id order. */
+export function liveDeliverables(state: ProductModelState, workPackageId: string): DeliverableState[] {
+  return (state.workPackages.get(workPackageId)?.deliverableIds ?? [])
+    .map((id) => state.deliverables.get(id))
+    .filter((deliverable): deliverable is DeliverableState => deliverable !== undefined && deliverable.deprecatedReason === undefined);
 }
 
 /** The unfinished deliverable holding an acceptance criterion, if any. There is at most one. */
@@ -133,11 +145,37 @@ export function unfinishedDeliverableContaining(state: ProductModelState, accept
     isUnfinished(state, deliverable) && deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
 }
 
-/** The deliverables of a work package that are not done, in id order. */
+/** The deliverables of a work package that are neither done nor deprecated, in id order. */
 export function deliverablesNotDone(state: ProductModelState, workPackageId: string): DeliverableState[] {
-  return (state.workPackages.get(workPackageId)?.deliverableIds ?? [])
-    .map((id) => state.deliverables.get(id))
-    .filter((deliverable): deliverable is DeliverableState => deliverable !== undefined && deliverable.status !== "done");
+  return liveDeliverables(state, workPackageId).filter((deliverable) => deliverable.status !== "done");
+}
+
+/** What a command says when it would change a deprecated deliverable. */
+export function deprecatedMessage(deliverable: Pick<DeliverableState, "id" | "deprecatedReason">): string {
+  return `${deliverable.id} is deprecated (${deliverable.deprecatedReason}), so it cannot be changed.`;
+}
+
+/** The deprecated deliverable an event would change, give a status or change the criteria of, if any. */
+export function deprecatedDeliverableChanged(typeAndPayload: Pick<ProductEvent, "type" | "payload">, state: ProductModelState): DeliverableState | null {
+  const event = typeAndPayload as ProductEvent;
+  let ids: string[] = [];
+  switch (event.type) {
+    case "DeliverableChanged":
+    case "DeliverableStatusChanged":
+    case "DeliverableMovedToWorkPackage":
+    case "DeliverableDeprecated":
+    case "DeliverableCriterionAdded":
+    case "DeliverableCriterionRemoved":
+    case "DeliverableCriterionUpdated":
+      ids = [event.payload.deliverable_id];
+      break;
+    case "DeliverableCriterionMoved":
+      ids = [event.payload.from_deliverable_id, event.payload.to_deliverable_id];
+      break;
+    default:
+      return null;
+  }
+  return ids.map((id) => state.deliverables.get(id)).find((deliverable): deliverable is DeliverableState => deliverable?.deprecatedReason !== undefined) ?? null;
 }
 
 /** What a command says when it would change a delivered work package. */
@@ -169,6 +207,7 @@ export function deliveredWorkPackageChanged(typeAndPayload: Pick<ProductEvent, "
       break;
     case "DeliverableChanged":
     case "DeliverableStatusChanged":
+    case "DeliverableDeprecated":
     case "DeliverableCriterionAdded":
     case "DeliverableCriterionRemoved":
     case "DeliverableCriterionUpdated":

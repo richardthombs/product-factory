@@ -87,6 +87,7 @@ export const FIXTURE_COMMANDS = [
   ["create-deliverable", "--work-package", "WP-003", "--kind", "owner-action", "--name", "Announce", "--description", "Tell users.", "--done-when", "Users have been told."],
   ["set-deliverable-status", "--deliverable", "DEL-004", "--status", "done"],
   ["deliver-work-package", "--work-package", "WP-003"],
+  ["deprecate-deliverable", "--deliverable", "DEL-002", "--reason", "The docs are written elsewhere."],
 ];
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

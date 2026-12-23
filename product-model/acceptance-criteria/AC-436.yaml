@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-436
-last_event_id: EVT-20261222-0224
+last_event_id: EVT-20261223-0091
 requirement_id: REQ-146
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-466
 text: Given a deprecated deliverable, when its work package's status and out-of-date state are worked out, then the deprecated deliverable is left out.

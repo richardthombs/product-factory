@@ -36,7 +36,7 @@ import {
 import { criterionChange, isCriterionOutOfDate } from "../../../product-tools/src/domain/deliverables.js";
 import type { CriterionSnapshot } from "../../../product-tools/src/projection/types.js";
 import { markdownToHtml } from "./markdown.js";
-import { workPackageStatus } from "../../../product-tools/src/domain/workPackages.js";
+import { liveDeliverables, workPackageStatus } from "../../../product-tools/src/domain/workPackages.js";
 import type { NodeTestStatus } from "../../../product-tools/src/testResults/projectResults.js";
 
 /** A recorded criterion as the view model shows it, or null when there is none. */
@@ -277,7 +277,7 @@ export function buildProjectionViewModel(
         briefHtml: markdownToHtml(workPackage.brief),
         size: workPackage.size ?? null,
         status: workPackageStatus(
-          workPackage.deliverableIds.map((deliverableId) => required(state.deliverables.get(deliverableId), "deliverable", deliverableId)),
+          liveDeliverables(state, workPackage.id),
           workPackage.delivered !== undefined,
         ),
         testStatus: nodeTestStatusView(
@@ -285,7 +285,8 @@ export function buildProjectionViewModel(
         ),
         dependsOn: workPackage.dependsOn,
         context: workPackage.context,
-        outOfDate: deliverables.some((deliverable) => deliverable.outOfDate),
+        // A deprecated deliverable no longer counts towards its work package.
+        outOfDate: deliverables.some((deliverable) => deliverable.outOfDate && state.deliverables.get(deliverable.id)?.deprecatedReason === undefined),
         revision: revisionOf("work_package", workPackage.id),
         changes: withDeliverableChanges(changesOf("work_package", workPackage.id), deliverableChanges.get(workPackage.id) ?? [], events),
         deliverables,
@@ -473,6 +474,8 @@ function summarise(event: ProductEvent, entityId: string): [string, string | nul
       return [`Acceptance criterion ${event.payload.acceptance_criterion_id} updated`, event.payload.reason];
     case "DeliverableStatusChanged":
       return [`Status set to ${DELIVERABLE_STATUS_LABELS[event.payload.status]}`, event.payload.reason ?? (event.payload.evidence?.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null)];
+    case "DeliverableDeprecated":
+      return ["Deprecated", event.payload.reason];
     case "WorkPackageDelivered":
       return ["Delivered", event.payload.evidence.commit ? `At commit ${event.payload.evidence.commit.slice(0, 7)}` : null];
   }

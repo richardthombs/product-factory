@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-434
-last_event_id: EVT-20261222-0222
+last_event_id: EVT-20261223-0089
 requirement_id: REQ-146
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-464
 text: Given a deprecated deliverable, when it is changed, moved, given a status, deprecated again, or has criteria added, removed, moved or updated, then the command refuses and says the deliverable is deprecated.

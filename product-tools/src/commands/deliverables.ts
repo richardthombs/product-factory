@@ -9,7 +9,7 @@ import { DEFAULT_EVENTS_ROOT } from "../validation/validateEvents.js";
 import type { LoadedEvent } from "../validation/types.js";
 import { DELIVERABLE_KINDS, type DeliverableKind } from "../schemas/events.js";
 import { currentState, nonEmpty, requireWorkPackage, writeEvent, type WorkPackageWriterOptions } from "./workPackages.js";
-import { deliveredMessage, unfinishedDeliverableContaining } from "../domain/workPackages.js";
+import { deliveredMessage, deprecatedMessage, unfinishedDeliverableContaining } from "../domain/workPackages.js";
 
 /** How each kind of deliverable is named to people, and on the command line. */
 const KIND_LABELS: Record<DeliverableKind, { label: string; option: string }> = {
@@ -50,9 +50,10 @@ function requireHolder(state: ProductModelState, acceptanceCriterionId: string):
   if (holder) {
     return holder;
   }
-  const delivered = [...state.deliverables.values()].find((deliverable) => deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
-  if (delivered) {
-    throw new Error(`Acceptance criterion ${acceptanceCriterionId} is only in ${delivered.id}, and ${deliveredMessage(delivered.workPackageId)} Add it to a new deliverable with add-deliverable-criterion.`);
+  const finished = [...state.deliverables.values()].find((deliverable) => deliverable.criteria.some((criterion) => criterion.acceptanceCriterionId === acceptanceCriterionId));
+  if (finished) {
+    const why = finished.deprecatedReason !== undefined ? deprecatedMessage(finished) : deliveredMessage(finished.workPackageId);
+    throw new Error(`Acceptance criterion ${acceptanceCriterionId} is only in ${finished.id}, and ${why} Add it to a new deliverable with add-deliverable-criterion.`);
   }
   throw new Error(`Acceptance criterion ${acceptanceCriterionId} is not in a deliverable; add it with add-deliverable-criterion.`);
 }
@@ -261,6 +262,22 @@ export async function moveDeliverableCriterion(options: DeliverableCriterionOpti
     payload: { acceptance_criterion_id: options.acceptanceCriterionId, from_deliverable_id: from.id, to_deliverable_id: target.id },
   });
   return { deliverableId: target.id, fromDeliverableId: from.id, acceptanceCriterionId: options.acceptanceCriterionId, ...written };
+}
+
+/**
+ * Deprecates a deliverable that is no longer wanted. It stays in its work
+ * package and its history, but nothing can change it, it no longer counts
+ * towards its work package's status, and its criteria can be planned elsewhere.
+ */
+export async function deprecateDeliverable(options: WorkPackageWriterOptions & { deliverableId: string; reason: string }): Promise<DeliverableResult> {
+  const reason = nonEmpty(options.reason, "reason")!;
+  const { validation, state } = await currentState(options.eventsRoot ?? DEFAULT_EVENTS_ROOT, "deprecate deliverable");
+  const deliverable = requireDeliverable(state, options.deliverableId);
+  const written = await writeEvent(options, validation.events, state, [["deliverable", deliverable.id]], {
+    type: "DeliverableDeprecated",
+    payload: { deliverable_id: deliverable.id, reason },
+  });
+  return { deliverableId: deliverable.id, workPackageId: deliverable.workPackageId, ...written };
 }
 
 function capitalise(text: string): string {

@@ -7,7 +7,7 @@ import { allocateOccurredAt } from "../util/eventTime.js";
 import { DEFAULT_EVENTS_ROOT, validateEvents } from "../validation/validateEvents.js";
 import type { LoadedEvent } from "../validation/types.js";
 import { EVENT_FORMAT_VERSION, type EntityType, type ProductEvent, type WorkPackageSize } from "../schemas/events.js";
-import { deliveredMessage, deliveredWorkPackageChanged, dependencyLoop, describeLoop, isWorkPackageSize, sizeNotAllowedMessage } from "../domain/workPackages.js";
+import { deliveredMessage, deliveredWorkPackageChanged, deprecatedDeliverableChanged, deprecatedMessage, dependencyLoop, describeLoop, isWorkPackageSize, sizeNotAllowedMessage } from "../domain/workPackages.js";
 import { buildConcurrencyMetadata, currentEntityPrecondition } from "./concurrency.js";
 import { appendEvent, eventSource } from "./nameAndDescription.js";
 
@@ -80,6 +80,11 @@ export async function writeEvent(
   const locked = deliveredWorkPackageChanged(typeAndPayload, state);
   if (locked) {
     throw new Error(deliveredMessage(locked));
+  }
+  // Nor a deprecated deliverable.
+  const deprecated = deprecatedDeliverableChanged(typeAndPayload, state);
+  if (deprecated) {
+    throw new Error(deprecatedMessage(deprecated));
   }
   const occurredAt = allocateOccurredAt(events, options.occurredAt);
   const source = eventSource(options.changeProposalId, options.conversationId);
