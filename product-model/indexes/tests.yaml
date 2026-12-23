@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 493
+test_count: 497
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1627,3 +1627,15 @@ tests:
   - acceptance_criterion_id: AC-387
     description: On a branch, move a test scenario to another acceptance criterion; on the delta page, its details show the criterion it was under at the merge-base and the one it is under on the branch, each by id and text.
     id: TEST-493
+  - acceptance_criterion_id: AC-388
+    description: Open the delta page on a branch whose events all apply cleanly on top of main; it says the branch reconciles cleanly with main, naming main's commit.
+    id: TEST-494
+  - acceptance_criterion_id: AC-389
+    description: Reword an acceptance criterion on main after the branch left it, and reword the same criterion on the branch; the delta page says the branch does not reconcile, and the criterion shows the conflict with the revision the branch expected, the revision main has, and main's event that changed it.
+    id: TEST-495
+  - acceptance_criterion_id: AC-390
+    description: On a branch, reword an acceptance criterion planned in an unfinished deliverable; the delta page shows that deliverable and its work package for the criterion.
+    id: TEST-496
+  - acceptance_criterion_id: AC-391
+    description: On a branch, reword an acceptance criterion that is in no unfinished deliverable; the delta page marks it as not planned and says how many changed criteria are not planned.
+    id: TEST-497

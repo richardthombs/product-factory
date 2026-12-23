@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type {
   BranchDeltaChangeView,
+  BranchDeltaConflictView,
   BranchDeltaDeliverableView,
+  BranchDeltaReconciliationView,
+  DeliverableView,
+  WorkPackageView,
   BranchDeltaEntityView,
   BranchDeltaView,
   BranchDeltaWorkPackageView,
@@ -124,7 +128,11 @@ export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOp
   }
 
   const workPackages = delta.workPackages ?? [];
-  const tree: TreeContext = { projection, index, selectedId, onSelect, isExpanded, toggle };
+  const conflicts = conflictsByEntity(delta.reconciliation);
+  const planning = planningOf(projection);
+  const changedCriteria = changedCriterionIds(delta.entities);
+  const unplanned = changedCriteria.filter((id) => !planning(id));
+  const tree: TreeContext = { projection, index, selectedId, onSelect, isExpanded, toggle, conflicts, planning };
   return (
     <div className="pf-review__body pf-delta">
       <nav className="pf-review__tree" aria-label="Branch delta">
@@ -135,6 +143,14 @@ export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOp
           </code>
           , the merge-base.
         </p>
+        {delta.reconciliation ? <ReconciliationSummary reconciliation={delta.reconciliation} baseBranch={delta.baseBranch} onSelect={onSelect} /> : null}
+        {changedCriteria.length > 0 ? (
+          <p className={`pf-delta__planning${unplanned.length > 0 ? " pf-delta__planning--unplanned" : ""}`} data-unplanned={unplanned.length}>
+            {unplanned.length === 0
+              ? `All ${changedCriteria.length === 1 ? "the changed acceptance criterion is" : `${changedCriteria.length} changed acceptance criteria are`} planned in unfinished deliverables.`
+              : `${unplanned.length} of ${changedCriteria.length} changed acceptance ${changedCriteria.length === 1 ? "criterion is" : "criteria are"} not planned in any unfinished deliverable.`}
+          </p>
+        ) : null}
         {delta.entities.length === 0 && workPackages.length === 0 ? (
           <p className="pf-message pf-delta__empty" data-delta-status="empty">
             There are no changes since this branch left {delta.baseBranch}.
@@ -170,7 +186,7 @@ export function DeltaView({ projection, selectedId, onSelect, onOpenEntity, onOp
         <SelectedDetails
           projection={projection}
           index={index}
-          filter={changesOnly(delta)}
+          filter={changesOnly(delta, conflicts, planning, onSelect)}
           selectedId={selectedId}
           onSelect={onSelect}
           onOpenEntity={onOpenEntity}
@@ -188,7 +204,123 @@ type TreeContext = {
   onSelect: (id: string) => void;
   isExpanded: (id: string, kind: TreeKind) => boolean;
   toggle: (id: string, kind: TreeKind) => void;
+  conflicts: ReadonlyMap<string, BranchDeltaConflictView[]>;
+  planning: Planning;
 };
+
+/** The unfinished deliverable an acceptance criterion is planned in, with its work package, or null when there is none. */
+type Planning = (criterionId: string) => { deliverable: DeliverableView; workPackage: WorkPackageView } | null;
+
+/** Finds where criteria are planned: in a deliverable that is not deprecated, of a work package not yet delivered. */
+function planningOf(projection: ProjectionViewModel): Planning {
+  const plannedIn = new Map<string, { deliverable: DeliverableView; workPackage: WorkPackageView }>();
+  for (const workPackage of projection.workPackages ?? []) {
+    if (workPackage.status === "delivered") continue;
+    for (const deliverable of workPackage.deliverables) {
+      if (deliverable.deprecatedReason !== null) continue;
+      for (const criterion of deliverable.criteria) plannedIn.set(criterion.acceptanceCriterionId, { deliverable, workPackage });
+    }
+  }
+  return (criterionId) => plannedIn.get(criterionId) ?? null;
+}
+
+/** The acceptance criteria the branch changed in any way, in the tree's order. */
+function changedCriterionIds(entities: BranchDeltaEntityView[]): string[] {
+  return entities.flatMap((entity) => [
+    ...(entity.kind === "acceptance_criterion" && entity.changes.length > 0 ? [entity.id] : []),
+    ...changedCriterionIds(entity.children),
+  ]);
+}
+
+/** The conflicts found, by the entity each is on. */
+function conflictsByEntity(reconciliation: BranchDeltaReconciliationView | undefined): Map<string, BranchDeltaConflictView[]> {
+  const byEntity = new Map<string, BranchDeltaConflictView[]>();
+  if (reconciliation?.status === "conflicts") {
+    for (const conflict of reconciliation.conflicts) byEntity.set(conflict.entityId, [...(byEntity.get(conflict.entityId) ?? []), conflict]);
+  }
+  return byEntity;
+}
+
+/** Says whether the branch reconciles with the base branch's latest commit, listing any conflicts. */
+function ReconciliationSummary({ reconciliation, baseBranch, onSelect }: { reconciliation: BranchDeltaReconciliationView; baseBranch: string; onSelect: (id: string) => void }) {
+  if (reconciliation.status === "unavailable") {
+    return (
+      <p className="pf-delta__reconciliation pf-delta__reconciliation--unavailable" data-reconciliation="unavailable">
+        Whether it reconciles with {baseBranch} could not be checked: {reconciliation.message}
+      </p>
+    );
+  }
+  const at = (
+    <>
+      <code>{baseBranch}</code> at <code title={reconciliation.baseCommit}>{shortCommit(reconciliation.baseCommit)}</code>
+    </>
+  );
+  if (reconciliation.status === "clean") {
+    return (
+      <p className="pf-delta__reconciliation pf-delta__reconciliation--clean" data-reconciliation="clean">
+        Reconciles cleanly with {at}.
+      </p>
+    );
+  }
+  return (
+    <div className="pf-delta__reconciliation pf-delta__reconciliation--conflicts" data-reconciliation="conflicts">
+      <p>
+        Does not reconcile with {at}: {reconciliation.conflicts.length === 1 ? "1 conflict" : `${reconciliation.conflicts.length} conflicts`}.
+      </p>
+      <ul>
+        {reconciliation.conflicts.map((conflict) => (
+          <li key={`${conflict.eventId} ${conflict.entityId}`}>
+            <button type="button" className="pf-link" onClick={() => onSelect(conflict.entityId)}>
+              {conflict.entityId}
+            </button>{" "}
+            <ConflictWords conflict={conflict} baseBranch={baseBranch} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** One conflict in words: what the branch event expected and what the base branch has, or the rule it breaks. */
+function ConflictWords({ conflict, baseBranch }: { conflict: BranchDeltaConflictView; baseBranch: string }) {
+  if (conflict.rule !== null) {
+    return (
+      <span className="pf-delta__conflict-words">
+        <code>{conflict.eventId}</code> ({conflict.eventType}) would break a rule on {baseBranch}: {conflict.rule}
+      </span>
+    );
+  }
+  return (
+    <span className="pf-delta__conflict-words">
+      <code>{conflict.eventId}</code> ({conflict.eventType}) expected revision {conflict.expectedRevision}, but {baseBranch} has revision {conflict.actualRevision}
+      {conflict.baseEvents.length > 0 ? (
+        <>
+          , changed by{" "}
+          {conflict.baseEvents.map((event, position) => (
+            <span key={event.id}>
+              {position > 0 ? ", " : null}
+              <code>{event.id}</code> ({event.type})
+            </span>
+          ))}
+        </>
+      ) : null}
+      .
+    </span>
+  );
+}
+
+/** Flags on a row beside its change labels: a conflict on it, and for a changed criterion, that it is not planned. */
+function RowFlags({ id, kind, changed, tree }: { id: string; kind: TreeKind; changed: boolean; tree: TreeContext }) {
+  const conflict = tree.conflicts.has(id);
+  const unplanned = kind === "acceptance_criterion" && changed && !tree.planning(id);
+  if (!conflict && !unplanned) return null;
+  return (
+    <span className="pf-delta__flags">
+      {conflict ? <span className="pf-badge pf-badge--conflict" data-conflict="true">Conflict</span> : null}
+      {unplanned ? <span className="pf-badge pf-badge--unplanned" data-unplanned="true">Not planned</span> : null}
+    </span>
+  );
+}
 
 /** What a row of the delta tree holds. */
 type TreeKind = BranchDeltaEntityView["kind"] | "work_package" | "deliverable";
@@ -265,6 +397,7 @@ function DeltaEntity({ entity, tree }: { entity: BranchDeltaEntityView; tree: Tr
         after={
           <>
             <ChangeBadges changes={entity.changes} />
+            <RowFlags id={entity.id} kind={entity.kind} changed={entity.changes.length > 0} tree={tree} />
             {current ? <NodeStatus entity={current} projection={tree.projection} /> : null}
           </>
         }
@@ -312,6 +445,7 @@ function DeltaWorkPackage({ workPackage, tree }: { workPackage: BranchDeltaWorkP
         after={
           <>
             <ChangeBadges changes={workPackage.changes} />
+            <RowFlags id={workPackage.id} kind="work_package" changed={false} tree={tree} />
             {current ? (
               <span className="pf-node-status">
                 <StatusBadge status={current.status} />
@@ -357,6 +491,7 @@ function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliv
         after={
           <>
             <ChangeBadges changes={deliverable.changes} />
+            <RowFlags id={deliverable.id} kind="deliverable" changed={false} tree={tree} />
             <span className="pf-node-status">
               <span className="pf-badge pf-badge--deliverable-kind">{DELIVERABLE_KIND_LABELS[deliverable.deliverableKind] ?? deliverable.deliverableKind}</span>
               {current ? <StatusBadge status={current.deprecatedReason !== null ? "deprecated" : current.status} /> : null}
@@ -377,7 +512,12 @@ function DeltaDeliverable({ deliverable, tree }: { deliverable: BranchDeltaDeliv
  * What the details panel shows beneath the selected item: only what the branch
  * added or modified, and the parents on the way to it, each with its change labels.
  */
-function changesOnly(delta: Extract<BranchDeltaView, { status: "ok" }>): DetailsFilter {
+function changesOnly(
+  delta: Extract<BranchDeltaView, { status: "ok" }>,
+  conflicts: ReadonlyMap<string, BranchDeltaConflictView[]>,
+  planning: Planning,
+  onSelect: (id: string) => void,
+): DetailsFilter {
   const changes = new Map<string, BranchDeltaChangeView[]>();
   const entities = new Map<string, BranchDeltaEntityView>();
   const visit = (entity: BranchDeltaEntityView) => {
@@ -398,7 +538,35 @@ function changesOnly(delta: Extract<BranchDeltaView, { status: "ok" }>): Details
     },
     note: (id) => {
       const entity = entities.get(id);
-      return entity ? <BeforeAndAfter entity={entity} /> : null;
+      if (!entity) return null;
+      const planned = entity.kind === "acceptance_criterion" && entity.changes.length > 0 ? planning(entity.id) : undefined;
+      return (
+        <>
+          {(conflicts.get(id) ?? []).map((conflict) => (
+            <p key={conflict.eventId} className="pf-delta__conflict" data-conflict-on={id}>
+              <strong>Conflict with {delta.baseBranch}:</strong> <ConflictWords conflict={conflict} baseBranch={delta.baseBranch} />
+            </p>
+          ))}
+          <BeforeAndAfter entity={entity} />
+          {planned === undefined ? null : planned ? (
+            <p className="pf-delta__planned" data-planned-in={planned.deliverable.id}>
+              Planned in{" "}
+              <button type="button" className="pf-link" onClick={() => onSelect(planned.deliverable.id)}>
+                {planned.deliverable.id}
+              </button>{" "}
+              {planned.deliverable.name}, of{" "}
+              <button type="button" className="pf-link" onClick={() => onSelect(planned.workPackage.id)}>
+                {planned.workPackage.id}
+              </button>{" "}
+              {planned.workPackage.name}.
+            </p>
+          ) : (
+            <p className="pf-delta__planned pf-delta__planned--none" data-planned-in="">
+              Not planned in any unfinished deliverable.
+            </p>
+          )}
+        </>
+      );
     },
   };
 }

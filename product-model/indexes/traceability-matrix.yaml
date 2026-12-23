@@ -2400,19 +2400,23 @@ capabilities:
             requirement_id: REQ-132
           - acceptance_criteria:
               - acceptance_criterion_id: AC-388
-                tests: []
+                tests:
+                  - TEST-494
                 text: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
               - acceptance_criterion_id: AC-389
-                tests: []
+                tests:
+                  - TEST-495
                 text: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
             description: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
             requirement_id: REQ-133
           - acceptance_criteria:
               - acceptance_criterion_id: AC-390
-                tests: []
+                tests:
+                  - TEST-496
                 text: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
               - acceptance_criterion_id: AC-391
-                tests: []
+                tests:
+                  - TEST-497
                 text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
             description: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
             requirement_id: REQ-134
@@ -2619,7 +2623,7 @@ capabilities:
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
 product_id: PROD-001
 projected_from:
-  event_count: 1893
-  last_event_id: EVT-20261223-0246
-  last_occurred_at: 2026-12-23T14:55:42.096Z
-  test_count: 493
+  event_count: 1899
+  last_event_id: EVT-20261223-0252
+  last_occurred_at: 2026-12-23T14:57:38.665Z
+  test_count: 497

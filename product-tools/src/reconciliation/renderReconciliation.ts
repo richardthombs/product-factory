@@ -70,6 +70,10 @@ function renderConflict(conflict: ReconciliationConflict): string[] {
     );
   }
 
+  if (conflict.base_event_ids.length > 0) {
+    lines.push(`- Base branch events that changed it since: ${conflict.base_event_ids.join(", ")}`);
+  }
+
   lines.push(`- Resolution: ${conflict.resolution}`, "");
   return lines;
 }

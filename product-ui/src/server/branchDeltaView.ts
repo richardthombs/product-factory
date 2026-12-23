@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { BranchDeltaChangedEntities } from "../../../product-tools/src/delta/types.js";
-import type { MergeBaseDelta } from "../../../product-tools/src/delta/mergeBaseDelta.js";
+import type { MergeBaseDelta, MergeBaseReconciliation } from "../../../product-tools/src/delta/mergeBaseDelta.js";
+import { isRuleConflict } from "../../../product-tools/src/reconciliation/types.js";
 import type { ProductModelState } from "../../../product-tools/src/projection/types.js";
 import type { DeliverableChange, WorkPackageChange } from "../../../product-tools/src/delta/workPackageDelta.js";
 import type {
   BranchDeltaChangeView,
   BranchDeltaDeliverableView,
   BranchDeltaEntityView,
+  BranchDeltaReconciliationView,
   BranchDeltaVersionView,
   BranchDeltaView,
   BranchDeltaWorkPackageView,
@@ -58,6 +60,33 @@ export function buildBranchDeltaView(delta: MergeBaseDelta, state: ProductModelS
     eventCount: delta.branchOnlyEvents.length,
     entities,
     workPackages: delta.workPackageChanges.map((change) => workPackageView(change, state)),
+    reconciliation: reconciliationView(delta.reconciliation),
+  };
+}
+
+function reconciliationView(reconciliation: MergeBaseReconciliation): BranchDeltaReconciliationView {
+  if (reconciliation.status === "unavailable") {
+    return reconciliation;
+  }
+  const { result, baseCommit, baseEvents } = reconciliation;
+  if (result.status === "clean") {
+    return { status: "clean", baseCommit };
+  }
+  return {
+    status: "conflicts",
+    baseCommit,
+    conflicts: result.conflicts.map((conflict) => ({
+      eventId: conflict.event_id,
+      eventType: conflict.event_type,
+      entityType: conflict.entity_type,
+      entityId: conflict.entity_id,
+      expectedRevision: isRuleConflict(conflict) ? null : conflict.expected_revision,
+      actualRevision: isRuleConflict(conflict) ? null : conflict.actual_revision,
+      rule: isRuleConflict(conflict) ? conflict.rule : null,
+      baseEvents: isRuleConflict(conflict)
+        ? []
+        : conflict.base_event_ids.map((id) => ({ id, type: baseEvents[id]?.type ?? "", occurredAt: baseEvents[id]?.occurredAt ?? "" })),
+    })),
   };
 }
 

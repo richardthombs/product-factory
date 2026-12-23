@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-391
+description: On a branch, reword an acceptance criterion that is in no unfinished deliverable; the delta page marks it as not planned and says how many changed criteria are not planned.
+id: TEST-497
+last_event_id: EVT-20261223-0250
+revision: 1

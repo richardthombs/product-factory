@@ -317,6 +317,30 @@ export type BranchDeltaEntityView = {
   children: BranchDeltaEntityView[];
 };
 
+/** Whether a branch's events apply on top of its base branch's latest commit, and if not, why. */
+export type BranchDeltaReconciliationView =
+  | { status: "clean"; baseCommit: string }
+  | { status: "conflicts"; baseCommit: string; conflicts: BranchDeltaConflictView[] }
+  /** It could not be checked, for example because the base branch's events could not be read. */
+  | { status: "unavailable"; message: string };
+
+/** One branch event that does not apply on top of the base branch. */
+export type BranchDeltaConflictView = {
+  /** The branch event, and its type. */
+  eventId: string;
+  eventType: string;
+  /** The entity the conflict is on, such as acceptance_criterion and AC-001. */
+  entityType: string;
+  entityId: string;
+  /** For a stale revision: what the branch event expected, and what the base branch has. Null for a broken rule. */
+  expectedRevision: number | null;
+  actualRevision: number | null;
+  /** For a broken rule, the rule in words. Null for a stale revision. */
+  rule: string | null;
+  /** The base branch's events that changed the entity after the revision the branch expected, oldest first. */
+  baseEvents: Array<{ id: string; type: string; occurredAt: string }>;
+};
+
 /** An entity as it was at one point: its name, if it has one, its description or text, and its parent. */
 export type BranchDeltaVersionView = {
   name: string | null;
@@ -340,6 +364,8 @@ export type BranchDeltaView =
       entities: BranchDeltaEntityView[];
       /** The work packages the branch changed, or changed deliverables in, in id order. Absent from documents that predate them. */
       workPackages?: BranchDeltaWorkPackageView[];
+      /** Whether the branch's events apply on top of the base branch's latest commit. Absent from documents that predate it. */
+      reconciliation?: BranchDeltaReconciliationView;
     }
   /** None of the branches looked for exists. */
   | { status: "no_base"; lookedFor: string[] }

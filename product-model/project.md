@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 49
 - Requirements: 149
 - Acceptance Criteria: 463
-- Tests: 493
-- Projected from events: 1893
-- Last event: EVT-20261223-0246 @ 2026-12-23T14:55:42.096Z
+- Tests: 497
+- Projected from events: 1899
+- Last event: EVT-20261223-0252 @ 2026-12-23T14:57:38.665Z
 
 # Capabilities
 
@@ -1282,13 +1282,13 @@ Requirements:
 
 - **REQ-133**: The delta page shall show whether the branch reconciles cleanly with main and, for each conflict, the entity, the expected and actual revisions, and the main events that caused the conflict.
   - Acceptance criteria:
-    - **AC-388**: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
-    - **AC-389**: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
+    - **AC-388**: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so. `TEST-494`.
+    - **AC-389**: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it. `TEST-495`.
 
 - **REQ-134**: For each changed acceptance criterion, the delta page shall show the unfinished deliverable it is in, or that it is not planned yet.
   - Acceptance criteria:
-    - **AC-390**: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
-    - **AC-391**: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+    - **AC-390**: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package. `TEST-496`.
+    - **AC-391**: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned. `TEST-497`.
 
 - **REQ-135**: The delta page shall update without being reloaded: the delta when the branch's product events change or the merge-base moves, and the reconciliation result also when main moves.
   - Acceptance criteria:

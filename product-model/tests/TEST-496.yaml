@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-390
+description: On a branch, reword an acceptance criterion planned in an unfinished deliverable; the delta page shows that deliverable and its work package for the criterion.
+id: TEST-496
+last_event_id: EVT-20261223-0249
+revision: 1

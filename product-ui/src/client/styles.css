@@ -1307,3 +1307,71 @@ code {
 .pf-delta__deprecated {
   color: #a40e26;
 }
+/* Reconciliation and planning on the delta page. */
+.pf-delta__reconciliation,
+.pf-delta__planning {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pf-delta__reconciliation p,
+.pf-delta__reconciliation ul {
+  margin: 0;
+}
+
+.pf-delta__reconciliation ul {
+  padding-left: 1.1rem;
+}
+
+.pf-delta__reconciliation--clean {
+  color: #116329;
+}
+
+.pf-delta__reconciliation--conflicts {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ffcecb;
+  border-radius: 6px;
+  background: #ffebe9;
+  color: #82071e;
+}
+
+.pf-delta__reconciliation--unavailable,
+.pf-delta__planning--unplanned {
+  color: var(--pf-warning-text);
+}
+
+.pf-delta__flags {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.pf-badge--conflict {
+  background: #ffebe9;
+  border-color: #ff8182;
+  color: #a40e26;
+  font-weight: 600;
+}
+
+.pf-badge--unplanned {
+  background: var(--pf-warning-bg);
+  color: var(--pf-warning-text);
+}
+
+.pf-delta__conflict {
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid #ff8182;
+  background: #fff5f5;
+  font-size: 0.92rem;
+}
+
+.pf-delta__planned {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--pf-muted);
+}
+
+.pf-delta__planned--none {
+  color: var(--pf-warning-text);
+}

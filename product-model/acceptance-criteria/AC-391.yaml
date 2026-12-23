@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-391
-last_event_id: EVT-20261222-0065
+last_event_id: EVT-20261223-0250
 requirement_id: REQ-134
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-497
 text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import path from "node:path";
 import { productChanges, type ProductChanges } from "./branchDelta.js";
-import { eventsRootInRepository, gitPathOfEvent, gitRunner, listEventFiles } from "./gitEvents.js";
+import { eventsRootInRepository, gitPathOfEvent, gitRunner, listEventFiles, loadGitBranchEvents } from "./gitEvents.js";
+import { reconcileLoadedEvents, type LoadedReconciliation } from "../reconciliation/reconcileEvents.js";
+import { validateLoadedEvents } from "../validation/validateEvents.js";
 import type { ProductModelState } from "../projection/types.js";
 import type { LoadedEvent } from "../validation/types.js";
 
@@ -16,10 +18,24 @@ export type MergeBaseDelta =
       baseBranch: string;
       /** The commit where the current branch left it. */
       mergeBase: string;
+      /** Whether the branch's events apply on top of the base branch as it is now. */
+      reconciliation: MergeBaseReconciliation;
     } & ProductChanges)
   /** None of the base branches looked for exists. */
   | { status: "no_base"; lookedFor: string[] }
   /** The delta could not be worked out, for example outside a Git repository or with no history in common. */
+  | { status: "unavailable"; message: string };
+
+/** Whether a branch's events apply on top of its base branch's latest commit. */
+export type MergeBaseReconciliation =
+  | {
+      status: "checked";
+      /** The base branch's commit the events were checked against. */
+      baseCommit: string;
+      result: LoadedReconciliation;
+      /** The base branch's events each conflict names, by id. */
+      baseEvents: Record<string, { type: string; occurredAt: string }>;
+    }
   | { status: "unavailable"; message: string };
 
 /**
@@ -30,10 +46,12 @@ export type MergeBaseDelta =
 export type MergeBaseDeltaCache = {
   mergeBases: Map<string, string | null>;
   eventFiles: Map<string, Set<string>>;
+  /** The base branch's events at a commit, as checked against the merge-base. */
+  baseEvents: Map<string, LoadedEvent[]>;
 };
 
 export function createMergeBaseDeltaCache(): MergeBaseDeltaCache {
-  return { mergeBases: new Map(), eventFiles: new Map() };
+  return { mergeBases: new Map(), eventFiles: new Map(), baseEvents: new Map() };
 }
 
 export type MergeBaseDeltaOptions = {
@@ -104,7 +122,8 @@ export async function mergeBaseDelta(events: LoadedEvent[], eventsRoot: string, 
       remember(cache.eventFiles, filesKey, atMergeBase);
     }
     const baseEvents = events.filter((loaded) => atMergeBase.has(gitPathOfEvent(eventsRoot, eventsRootRelative, loaded.path)));
-    return { status: "ok", baseBranch, mergeBase, ...productChanges(baseEvents, events, options.state) };
+    const reconciliation = await reconcileWithBase(events, eventsRoot, path.resolve(repoRoot), baseBranch, baseCommit, mergeBase, cache, options);
+    return { status: "ok", baseBranch, mergeBase, reconciliation, ...productChanges(baseEvents, events, options.state) };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (/not a git repository/i.test(message)) {
@@ -114,6 +133,45 @@ export async function mergeBaseDelta(events: LoadedEvent[], eventsRoot: string, 
       return { status: "unavailable", message: "This branch has no commits yet." };
     }
     return { status: "unavailable", message };
+  }
+}
+
+/**
+ * Checks the branch's events against the base branch's latest commit, as
+ * reconcile-events does. The base branch's events are read from Git only when
+ * that commit or the merge-base has moved since the last check.
+ */
+async function reconcileWithBase(
+  events: LoadedEvent[],
+  eventsRoot: string,
+  repoRoot: string,
+  baseBranch: string,
+  baseCommit: string,
+  mergeBase: string,
+  cache: MergeBaseDeltaCache,
+  options: MergeBaseDeltaOptions,
+): Promise<MergeBaseReconciliation> {
+  try {
+    const key = `${baseCommit} ${mergeBase}`;
+    let baseEvents = cache.baseEvents.get(key);
+    if (!baseEvents) {
+      const loaded = await loadGitBranchEvents(baseCommit, eventsRoot, repoRoot, { onGitCommand: options.onGitCommand });
+      const validation = loaded.length === 0 ? { events: [] as LoadedEvent[], errors: [] } : await validateLoadedEvents(loaded, `${baseBranch}:${eventsRoot}`);
+      if (validation.errors.length > 0) {
+        return { status: "unavailable", message: `${baseBranch} has invalid product events: ${validation.errors[0].message}` };
+      }
+      baseEvents = validation.events;
+      remember(cache.baseEvents, key, baseEvents);
+    }
+    const result = reconcileLoadedEvents(baseEvents, events, repoRoot);
+    const named = new Set(result.conflicts.flatMap((conflict) => ("base_event_ids" in conflict ? conflict.base_event_ids : [])));
+    const baseEventsById: Record<string, { type: string; occurredAt: string }> = {};
+    for (const { event } of baseEvents) {
+      if (named.has(event.id)) baseEventsById[event.id] = { type: event.type, occurredAt: event.occurred_at };
+    }
+    return { status: "checked", baseCommit, result, baseEvents: baseEventsById };
+  } catch (error) {
+    return { status: "unavailable", message: error instanceof Error ? error.message : String(error) };
   }
 }
 

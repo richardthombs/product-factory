@@ -305,6 +305,31 @@ describe("work packages in the branch delta view", () => {
     expect(workPackageOutline(page)).toEqual(["WP-002", "  DEL-004 Deprecated"]);
   });
 
+  describe("planning", () => {
+    it("shows the unfinished deliverable and work package a changed criterion is planned in [TEST-496]", async () => {
+      const repo = await planned();
+      await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-002", text: "Given a saved plan, when it is opened, then it is shown." });
+      const page = openDelta(await repo.project());
+      expect(page.querySelector('nav [data-entity-id="AC-002"] [data-unplanned]')).toBeNull();
+
+      fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: /^AC-002 / }));
+      const details = screen.getByRole("region", { name: "Change details" });
+      expect(details.querySelector('[data-planned-in="DEL-001"]')!.textContent).toBe("Planned in DEL-001 Keeping, of WP-001 Keep plans.");
+    });
+
+    it("marks a changed criterion in no unfinished deliverable as not planned, and counts them [TEST-497]", async () => {
+      const repo = await planned();
+      await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-002", text: "Given a saved plan, when it is opened, then it is shown." });
+      await changeAcceptanceCriterion({ ...repo.common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-003", text: "Given a plan, when it is shared, then everyone invited sees it." });
+      const page = openDelta(await repo.project());
+      expect(page.querySelector("[data-unplanned='1']")!.textContent).toBe("1 of 2 changed acceptance criteria are not planned in any unfinished deliverable.");
+      expect(page.querySelector('nav [data-entity-id="AC-003"] [data-unplanned]')!.textContent).toBe("Not planned");
+
+      fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: /^AC-003 / }));
+      const details = screen.getByRole("region", { name: "Change details" });
+      expect(details.querySelector('[data-planned-in=""]')!.textContent).toBe("Not planned in any unfinished deliverable.");
+    });
+  });
   describe("laid out like the product model view", () => {
     /** On the planned repository's branch: AC-002 reworded, WP-001's brief changed and DEL-001 renamed. */
     async function changed() {
@@ -507,5 +532,47 @@ describe("before and after in the branch delta view", () => {
       "At the merge-base, under AC-001 Given a plan, when it is saved, then it is kept.",
       "On this branch, under AC-002 Given a saved plan, when it is opened, then it is shown.",
     ]);
+  });
+});
+
+describe("reconciliation in the branch delta view", () => {
+  it("says the branch reconciles cleanly with main, naming main's commit [TEST-494]", async () => {
+    const repo = await repository();
+    const main = repo.git("rev-parse", "main");
+    repo.git("checkout", "--quiet", "-b", "feature");
+    await createCapability({ ...repo.common, name: "Ship", description: "Shipping." });
+
+    const page = openDelta(await repo.project());
+    expect(page.querySelector("[data-reconciliation]")!.textContent).toBe(`Reconciles cleanly with main at ${main.slice(0, 7)}.`);
+    expect(page.querySelector("[data-conflict]")).toBeNull();
+  });
+
+  it("shows a conflict on the entity main changed since the branch left it, with main's event [TEST-495]", async () => {
+    const repo = await repository();
+    const { common } = repo;
+    await createFeatureWithRequirement({
+      ...common, capabilityId: "CAP-001", name: "Plans", description: "Plans.", requirementDescription: "Plans are kept.",
+      acceptanceCriterionTexts: ["Given a plan, when it is saved, then it is kept."],
+      occurredAt: "2026-06-01T09:10:00.000Z",
+    });
+    repo.commit("feature");
+    repo.git("checkout", "--quiet", "-b", "feature");
+    // main rewords the criterion after the branch left it; on another day, so the two events' ids differ.
+    repo.git("checkout", "--quiet", "main");
+    await changeAcceptanceCriterion({ ...common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-001", text: "Given a plan, when it is saved, then it is kept safe.", occurredAt: "2026-06-02T09:00:00.000Z" });
+    repo.commit("main rewords AC-001");
+    repo.git("checkout", "--quiet", "feature");
+    await changeAcceptanceCriterion({ ...common, testEventsDir: repo.testEventsDir, acceptanceCriterionId: "AC-001", text: "Given a plan, when it is saved, then it is kept for a year.", occurredAt: "2026-06-03T09:00:00.000Z" });
+
+    const page = openDelta(await repo.project());
+    const summary = page.querySelector("[data-reconciliation='conflicts']")!;
+    expect(summary.querySelector("p")!.textContent).toBe(`Does not reconcile with main at ${repo.git("rev-parse", "main").slice(0, 7)}: 1 conflict.`);
+    expect(page.querySelector('nav [data-entity-id="AC-001"] [data-conflict]')!.textContent).toBe("Conflict");
+
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Branch delta" })).getByRole("button", { name: /^AC-001 / }));
+    const details = screen.getByRole("region", { name: "Change details" });
+    expect(details.querySelector('[data-conflict-on="AC-001"]')!.textContent).toBe(
+      "Conflict with main: EVT-20260603-0001 (AcceptanceCriterionChanged) expected revision 1, but main has revision 2, changed by EVT-20260602-0001 (AcceptanceCriterionChanged).",
+    );
   });
 });

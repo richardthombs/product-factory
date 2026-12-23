@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261223-0248
+type: TestCreated
+occurred_at: 2026-12-23T14:57:16.904Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-389
+        expected_revision: 1
+payload:
+  test_id: TEST-495
+  acceptance_criterion_id: AC-389
+  description: Reword an acceptance criterion on main after the branch left it,
+    and reword the same criterion on the branch; the delta page says the branch
+    does not reconcile, and the criterion shows the conflict with the revision
+    the branch expected, the revision main has, and main's event that changed
+    it.
