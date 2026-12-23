@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0017
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T07:02:58.600Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-147
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-443
+  requirement_id: REQ-147
+  text: Given work packages in each status, when the work packages view is opened,
+    then each row shows the work package's status, how many of its deliverables
+    are done out of how many, and its test status, instead of its size.

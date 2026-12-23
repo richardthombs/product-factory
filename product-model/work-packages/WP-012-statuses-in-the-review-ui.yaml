@@ -2,24 +2,16 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 brief: |-
-  Show statuses in the work packages view: in the list and the details, each work package's and deliverable's status, with the test status alongside so that Done or Delivered next to Failed stands out; a delivered work package marked as locked; the evidence of a done deliverable; and deprecated deliverables with their reason, left out of the count.
+  Show what delivery adds to the work packages view: a delivered work package marked as locked, with Delivered as its status; and deprecated deliverables, with their reason, left out of the count of deliverables and of the progress.
 
   Then describe the lifecycle in AGENTS.md, the README and the agent instructions `init` writes, and ask the product owner to try it by delivering FEAT-047's work packages with the new commands.
+
+  Statuses, progress, evidence and test status are shown already, by WP-013.
 context:
   - WP-001
   - WP-006
 deliverables:
   - criteria:
-      - acceptance_criterion_id: AC-437
-        change: add
-        out_of_date: false
-        starting:
-          base_branch: origin/main
-          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
-          source: merge_base
-        target:
-          revision: 1
-          text: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side.
       - acceptance_criterion_id: AC-440
         change: add
         out_of_date: false
@@ -33,10 +25,10 @@ deliverables:
     description: Statuses, test status alongside, locking and deprecated deliverables in the work packages view.
     id: DEL-014
     kind: criteria
-    last_event_id: EVT-20261222-0285
+    last_event_id: EVT-20261223-0030
     name: Statuses in the review UI
     out_of_date: false
-    revision: 3
+    revision: 4
     status: not_started
   - description: Describe the delivery lifecycle and its commands in AGENTS.md, the README and the agent instructions init writes.
     done_when: AGENTS.md, the README and the init template describe set-deliverable-status, deliver-work-package and deprecate-deliverable, and the lifecycle from not started to delivered.
@@ -58,10 +50,11 @@ deliverables:
     status: not_started
 depends_on:
   - WP-011
+  - WP-013
 id: WP-012
-last_event_id: EVT-20261222-0251
+last_event_id: EVT-20261223-0033
 name: Statuses in the review UI
 out_of_date: false
-revision: 4
+revision: 6
 size: medium
 status: not_started

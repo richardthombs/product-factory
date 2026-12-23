@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261223-0019
+occurred_at: 2026-12-23T07:03:03.160Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-396
+        expected_revision: 2
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-396
+  reason: Size is of little use in the list; AC-443 shows status, progress and
+    test status instead.

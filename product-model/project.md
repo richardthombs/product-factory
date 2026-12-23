@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 147
-- Acceptance Criteria: 442
-- Tests: 447
-- Projected from events: 1663
-- Last event: EVT-20261223-0016 @ 2026-12-23T06:59:56.542Z
+- Acceptance Criteria: 444
+- Tests: 450
+- Projected from events: 1681
+- Last event: EVT-20261223-0034 @ 2026-12-23T07:03:58.190Z
 
 # Capabilities
 
@@ -1212,7 +1212,7 @@ Requirements:
 
 - **REQ-136**: The review UI shall have a work packages view, alongside the product model view, that lists every work package with its id, name, size and whether it is out of date.
   - Acceptance criteria:
-    - **AC-396**: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables. `TEST-417`.
+    - **AC-396** *(deprecated: Size is of little use in the list; AC-443 shows status, progress and test status instead.)*: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables. `TEST-417`.
     - **AC-397**: Given no work packages exist, when the work packages view is opened, then it says there are none and names the create-work-package command. `TEST-418`.
     - **AC-398**: Given the work packages view is open, when a work package or deliverable is created or changed, then the view shows the change without being reloaded. `TEST-419`.
 
@@ -1285,7 +1285,7 @@ Requirements:
 ### FEAT-049 — Track delivery of work packages (in_delivery)
 
 Records when each deliverable is done, with test evidence, and when a whole work package is delivered, which locks it.
-Status reason: Building WP-006 Deliverable statuses.
+Status reason: Building status and progress in the work packages view next, ahead of WP-008.
 
 
 Requirements:
@@ -1334,7 +1334,9 @@ Requirements:
 
 - **REQ-147**: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
   - Acceptance criteria:
-    - **AC-437**: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side.
+    - **AC-437**: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side. `TEST-450`.
     - **AC-438**: Given work packages and deliverables in each status, when the model is rebuilt, then each file shows the statuses and the evidence.
     - **AC-439**: Given a deliverable or work package, when MCP get_entity is called with its id, then the result includes its status, its evidence and its test status, and list_entities can filter by status.
     - **AC-440**: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
+    - **AC-443**: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size. `TEST-448`.
+    - **AC-444**: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes. `TEST-449`.

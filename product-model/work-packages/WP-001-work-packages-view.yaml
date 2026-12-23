@@ -22,7 +22,7 @@ deliverables:
   - criteria:
       - acceptance_criterion_id: AC-396
         change: add
-        out_of_date: false
+        out_of_date: true
         starting:
           base_branch: origin/main
           commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
@@ -63,14 +63,14 @@ deliverables:
     kind: criteria
     last_event_id: EVT-20261223-0011
     name: Work packages list
-    out_of_date: false
+    out_of_date: true
     revision: 5
     status: done
 depends_on: []
 id: WP-001
 last_event_id: EVT-20261222-0187
 name: Work packages view
-out_of_date: false
+out_of_date: true
 revision: 3
 size: medium
 status: done

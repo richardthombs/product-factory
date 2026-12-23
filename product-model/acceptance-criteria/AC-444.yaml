@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-444
+last_event_id: EVT-20261223-0021
+requirement_id: REQ-147
+revision: 2
+tests:
+  - TEST-449
+text: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes.

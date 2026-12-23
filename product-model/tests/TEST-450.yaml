@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-437
+description: Select a work package whose done deliverable has a criterion with a failing test; the deliverable shows Done beside a failed test status, and the work package does the same in the list.
+id: TEST-450
+last_event_id: EVT-20261223-0022
+revision: 1

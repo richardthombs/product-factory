@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261223-0018
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-23T07:03:00.780Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-147
+        expected_revision: 6
+payload:
+  acceptance_criterion_id: AC-444
+  requirement_id: REQ-147
+  text: Given a deliverable, when its work package is selected, then the
+    deliverable shows its status and any reason, and when it is done, its commit
+    and the runs used, each with platform, source, and whether it had
+    uncommitted changes.

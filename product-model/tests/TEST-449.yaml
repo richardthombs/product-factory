@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-444
+description: Select a work package with a deliverable not started, one in progress with a reason, and one done with a commit and two runs, one with uncommitted changes; each shows its status, the reason, and for the done one the short commit and each run's platform, source and uncommitted changes.
+id: TEST-449
+last_event_id: EVT-20261223-0021
+revision: 1

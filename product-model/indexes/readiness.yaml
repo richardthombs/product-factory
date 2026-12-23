@@ -221,6 +221,6 @@ features:
   - capability_id: CAP-007
     feature_id: FEAT-049
     status: in_delivery
-    status_reason: Building WP-006 Deliverable statuses.
+    status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 implementation_ready_features: []
 product_id: PROD-001

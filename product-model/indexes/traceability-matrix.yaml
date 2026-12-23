@@ -2214,6 +2214,8 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-396
+                deprecated: true
+                deprecated_reason: Size is of little use in the list; AC-443 shows status, progress and test status instead.
                 tests:
                   - TEST-417
                 text: Given work packages exist, when the work packages view is opened, then it lists every work package in id order, with its id, name, size and number of deliverables.
@@ -2483,7 +2485,8 @@ capabilities:
             requirement_id: REQ-146
           - acceptance_criteria:
               - acceptance_criterion_id: AC-437
-                tests: []
+                tests:
+                  - TEST-450
                 text: Given a done or delivered deliverable whose test now fails, when it is shown, then its status and Failed are shown side by side.
               - acceptance_criterion_id: AC-438
                 tests: []
@@ -2494,13 +2497,21 @@ capabilities:
               - acceptance_criterion_id: AC-440
                 tests: []
                 text: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables.
+              - acceptance_criterion_id: AC-443
+                tests:
+                  - TEST-448
+                text: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size.
+              - acceptance_criterion_id: AC-444
+                tests:
+                  - TEST-449
+                text: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes.
             description: The system shall show each deliverable's and work package's status and evidence, with a test status worked out from current results alongside, in the model, through MCP and in the review UI.
             requirement_id: REQ-147
         status: in_delivery
-        status_reason: Building WP-006 Deliverable statuses.
+        status_reason: Building status and progress in the work packages view next, ahead of WP-008.
 product_id: PROD-001
 projected_from:
-  event_count: 1663
-  last_event_id: EVT-20261223-0016
-  last_occurred_at: 2026-12-23T06:59:56.542Z
-  test_count: 447
+  event_count: 1681
+  last_event_id: EVT-20261223-0034
+  last_occurred_at: 2026-12-23T07:03:58.190Z
+  test_count: 450
