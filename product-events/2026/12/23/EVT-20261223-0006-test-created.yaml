@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261223-0006
+type: TestCreated
+occurred_at: 2026-12-23T06:39:34.527Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-442
+        expected_revision: 1
+payload:
+  test_id: TEST-447
+  acceptance_criterion_id: AC-442
+  description: With Linux, Windows and macOS declared, set to done a criteria
+    deliverable whose scenarios passed only in a local run on Windows; it is
+    done, with that run as evidence.

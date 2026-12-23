@@ -16,16 +16,6 @@ deliverables:
         target:
           revision: 1
           text: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion.
-      - acceptance_criterion_id: AC-419
-        change: add
-        out_of_date: false
-        starting:
-          base_branch: origin/main
-          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
-          source: merge_base
-        target:
-          revision: 1
-          text: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result.
       - acceptance_criterion_id: AC-420
         change: add
         out_of_date: false
@@ -36,16 +26,6 @@ deliverables:
         target:
           revision: 1
           text: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done.
-      - acceptance_criterion_id: AC-421
-        change: add
-        out_of_date: false
-        starting:
-          base_branch: origin/main
-          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
-          source: merge_base
-        target:
-          revision: 1
-          text: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform.
       - acceptance_criterion_id: AC-422
         change: add
         out_of_date: false
@@ -56,13 +36,33 @@ deliverables:
         target:
           revision: 1
           text: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes.
+      - acceptance_criterion_id: AC-441
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a criteria deliverable with a test scenario whose latest local result is not a pass, is stale, or does not exist, when it is set to done, then the command refuses and names each such scenario and its result.
+      - acceptance_criterion_id: AC-442
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: e45b79fb78e97b1f3909e5ff7fcdad9175b2502b
+          source: merge_base
+        target:
+          revision: 2
+          text: Given platforms declared in the configuration, and scenarios that have passed in a local run but have no results from the other declared platforms, when the deliverable is set to done, then it is done.
     description: Done for criteria deliverables only with every test passing, and the evidence recorded.
     id: DEL-009
     kind: criteria
-    last_event_id: EVT-20261222-0265
+    last_event_id: EVT-20261223-0010
     name: The done gate
     out_of_date: false
-    revision: 6
+    revision: 10
     status: not_started
 depends_on:
   - WP-006

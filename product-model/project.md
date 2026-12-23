@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 7
 - Features: 49
 - Requirements: 147
-- Acceptance Criteria: 440
-- Tests: 445
-- Projected from events: 1647
-- Last event: EVT-20261222-0308 @ 2026-12-22T20:30:04.764Z
+- Acceptance Criteria: 442
+- Tests: 447
+- Projected from events: 1657
+- Last event: EVT-20261223-0010 @ 2026-12-23T06:39:56.933Z
 
 # Capabilities
 
@@ -1299,11 +1299,13 @@ Requirements:
 - **REQ-142**: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
   - Acceptance criteria:
     - **AC-418**: Given a criteria deliverable with a criterion that has no test scenario, when it is set to done, then the command refuses and names the criterion. `TEST-441`.
-    - **AC-419**: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result. `TEST-442`.
+    - **AC-419** *(deprecated: Done is judged on local runs, not on each platform a scenario counts on; replaced by AC-441.)*: Given a criteria deliverable with a test scenario whose latest result, on a platform it counts on, is not a pass or is stale, when it is set to done, then the command refuses and names each such scenario, platform and result. `TEST-442`.
     - **AC-420**: Given a criteria deliverable whose scenarios have passed only in local runs, when it is set to done, then it is done. `TEST-443`.
-    - **AC-421**: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform. `TEST-444`.
+    - **AC-421** *(deprecated: Declared platforms do not block done: a passing local run is enough; replaced by AC-442.)*: Given platforms declared in the configuration, and a scenario that has not run on one of them, when the deliverable is set to done, then the command refuses and names that platform. `TEST-444`.
     - **AC-422**: Given a deliverable set to done, when the event is written, then it records the commit, and for a criteria deliverable it also records each run whose results were used, with its source, platform, commit, and whether it had uncommitted changes. `TEST-445`.
     - **AC-423**: Given a task or an owner action, when it is set to done, then it is done without needing any test results. `TEST-437`.
+    - **AC-441**: Given a criteria deliverable with a test scenario whose latest local result is not a pass, is stale, or does not exist, when it is set to done, then the command refuses and names each such scenario and its result. `TEST-446`.
+    - **AC-442**: Given platforms declared in the configuration, and scenarios that have passed in a local run but have no results from the other declared platforms, when the deliverable is set to done, then it is done. `TEST-447`.
 
 - **REQ-143**: The system shall work out each work package's status from its deliverables that are not deprecated.
   - Acceptance criteria:

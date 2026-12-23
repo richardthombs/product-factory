@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-442
+last_event_id: EVT-20261223-0006
+requirement_id: REQ-142
+revision: 2
+tests:
+  - TEST-447
+text: Given platforms declared in the configuration, and scenarios that have passed in a local run but have no results from the other declared platforms, when the deliverable is set to done, then it is done.

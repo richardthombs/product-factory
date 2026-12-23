@@ -30,8 +30,8 @@ export type SetDeliverableStatusOptions = WorkPackageWriterOptions & {
   commit?: string | null;
   /** The test-events folder the done check reads. Defaults to the configured one. */
   testEventsDir?: string;
-  /** The platforms the done check expects results from. Default to the configured ones. */
-  platforms?: string[];
+  /** This machine's operating system, for leaving out scenarios excluded from it. Defaults to the one running. */
+  platform?: string;
 };
 
 export type SetDeliverableStatusResult = DeliverableResult & { status: DeliverableStatus; evidence?: DeliveryEvidence };
@@ -60,11 +60,11 @@ export async function setDeliverableStatus(options: SetDeliverableStatusOptions)
       }
       const check = await checkCriteriaTests(
         deliverable.criteria.map((criterion) => criterion.acceptanceCriterionId),
-        { state, events: validation.events, eventsRoot, testEventsDir: options.testEventsDir, platforms: options.platforms },
+        { state, events: validation.events, eventsRoot, testEventsDir: options.testEventsDir, platform: options.platform },
       );
       if (check.problems.length > 0) {
         throw new Error(
-          `${deliverable.id} cannot be done until the test results show every test scenario under its criteria passing:\n${describeTestCheckProblems(check.problems).map((line) => `- ${line}`).join("\n")}`,
+          `${deliverable.id} cannot be done until local test runs show every test scenario under its criteria passing:\n${describeTestCheckProblems(check.problems).map((line) => `- ${line}`).join("\n")}`,
         );
       }
       runs = check.runs;

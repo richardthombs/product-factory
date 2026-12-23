@@ -143,7 +143,7 @@ export const moveDeliverableCriterionCommand = deliverableCommand({
 export const setDeliverableStatusCommand = deliverableCommand({
   name: "set-deliverable-status",
   summary: "Set a deliverable's status: not started, in progress or done.",
-  details: "A status can move in either direction. Done records the current commit as evidence, so commit the work first. A criteria deliverable can be done only when the test results (test-results shows them) have every test scenario under its criteria passing, not stale, on every platform it counts on; the runs used are recorded too.",
+  details: "A status can move in either direction. Done records the current commit as evidence, so commit the work first. A criteria deliverable can be done only when local test runs have every test scenario under its criteria passing, with a latest local result that is a pass and not stale; declared platforms and runs imported from CI do not block it. The local runs used are recorded too.",
   options: [
     DELIVERABLE,
     { name: "status", value: "not-started|in-progress|done", description: "The new status.", required: true },

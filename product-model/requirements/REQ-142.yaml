@@ -8,8 +8,10 @@ acceptance_criterion_ids:
   - AC-421
   - AC-422
   - AC-423
+  - AC-441
+  - AC-442
 description: A deliverable shall be set to done only when the test results show every test scenario under its criteria passing, and the done event shall record the evidence.
 feature_id: FEAT-049
 id: REQ-142
-last_event_id: EVT-20261222-0207
-revision: 7
+last_event_id: EVT-20261223-0004
+revision: 9

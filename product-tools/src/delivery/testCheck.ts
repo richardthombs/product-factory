@@ -5,7 +5,8 @@ import { deprecationOf } from "../domain/deprecation.js";
 import type { ProductModelState } from "../projection/types.js";
 import type { EvidenceRun } from "../schemas/events.js";
 import { createGitFacts } from "../testResults/gitFacts.js";
-import { latestOutcome, projectTestResults, type TestOutcome, type TestResult } from "../testResults/projectResults.js";
+import { latestOutcome, projectTestResults, type PlatformResultState, type TestOutcome, type TestResult } from "../testResults/projectResults.js";
+import { operatingSystemName } from "../testResults/events.js";
 import { readTestEvents } from "../testResults/reader.js";
 import { repositoryRootForEvents } from "../util/repositoryRoot.js";
 import type { LoadedEvent } from "../validation/types.js";
@@ -29,31 +30,34 @@ export type TestCheckOptions = {
   eventsRoot: string;
   /** The test-events folder. Defaults to the configured one of the repository holding the events. */
   testEventsDir?: string;
-  /** Declared platforms. Default to the configured ones. */
-  platforms?: string[];
+  /** This machine's operating system, such as windows. Defaults to the one running. */
+  platform?: string;
 };
 
 /**
- * Checks that the test results show every test scenario under the given
- * acceptance criteria passing, using the same projection of test-events/ the
- * review UI shows: every criterion that is not deprecated has at least one
- * scenario that is not deprecated, and every such scenario's latest result
- * passed, and is not stale, on every platform it counts on. Those are the
- * declared platforms when any are declared, otherwise every platform that has
- * run it. Local runs count as much as imported ones.
+ * Checks that local test runs show every test scenario under the given
+ * acceptance criteria passing: every criterion that is not deprecated has at
+ * least one scenario that is not deprecated, and every such scenario's latest
+ * local result is a pass that is not stale. Only runs recorded in this
+ * test-events folder count; runs imported from CI never block, whatever
+ * platforms are declared. A scenario excluded from this machine's platform is
+ * left out, since it cannot run here.
  */
 export async function checkCriteriaTests(acceptanceCriterionIds: string[], options: TestCheckOptions): Promise<TestCheckResult> {
   const repoRoot = repositoryRootForEvents(options.eventsRoot);
   const workspace = workspaceAt(repoRoot);
   const read = await readTestEvents(options.testEventsDir ?? workspace.testEvents);
+  const localRuns = new Map([...read.runs].filter(([, run]) => run.importedFrom === null));
   const results = projectTestResults({
-    read,
+    read: { ...read, runs: localRuns, events: read.events.filter(({ event }) => localRuns.has(event.run_id)) },
     state: options.state,
     productEvents: options.events,
     repoRoot,
     git: createGitFacts(repoRoot),
-    platforms: options.platforms ?? workspace.config.testResults.platforms,
+    // Each platform that ran a scenario locally keeps its own result; the latest of them counts.
+    platforms: [],
   });
+  const here = options.platform ?? operatingSystemName(process.platform);
 
   const problems: TestCheckProblem[] = [];
   const runs = new Map<string, EvidenceRun>();
@@ -62,36 +66,39 @@ export async function checkCriteriaTests(acceptanceCriterionIds: string[], optio
     if (deprecationOf(options.state, "acceptance_criterion", criterionId)) {
       continue;
     }
-    const testIds = [...options.state.tests.values()]
+    const tests = [...options.state.tests.values()]
       .filter((test) => test.acceptanceCriterionId === criterionId && !deprecationOf(options.state, "test", test.id))
-      .map((test) => test.id)
-      .sort();
-    if (testIds.length === 0) {
+      .sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+    if (tests.length === 0) {
       problems.push({ kind: "no_tests", acceptanceCriterionId: criterionId });
       continue;
     }
-    for (const testId of testIds) {
-      const onPlatforms = (results.tests.get(testId) ?? []).filter((result) => !result.excluded);
-      if (onPlatforms.length === 0) {
-        problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId, platform: null, result: "never_run" });
+    for (const test of tests) {
+      if (test.excludedPlatforms?.includes(here)) {
         continue;
       }
-      for (const result of onPlatforms) {
-        const outcome = latestOutcome(result);
-        if (outcome === "not_applicable") {
-          continue;
-        }
-        if (outcome !== "passed") {
-          problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId, platform: result.platform, result: outcome });
-        } else if (result.stale) {
-          problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId, platform: result.platform, result: "stale" });
-        } else if (result.lastResult && !runs.has(result.lastResult.runId)) {
-          runs.set(result.lastResult.runId, evidenceRun(result.lastResult));
-        }
+      const latest = latestLocal((results.tests.get(test.id) ?? []).filter((result) => !result.excluded && result.platform !== null));
+      if (!latest) {
+        problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId: test.id, platform: null, result: "never_run" });
+        continue;
+      }
+      const outcome = latestOutcome(latest);
+      if (outcome !== "passed") {
+        problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId: test.id, platform: latest.platform, result: outcome === "not_applicable" ? "never_run" : outcome });
+      } else if (latest.stale) {
+        problems.push({ kind: "not_passing", acceptanceCriterionId: criterionId, testId: test.id, platform: latest.platform, result: "stale" });
+      } else if (latest.lastResult && !runs.has(latest.lastResult.runId)) {
+        runs.set(latest.lastResult.runId, evidenceRun(latest.lastResult));
       }
     }
   }
   return { problems, runs: [...runs.values()] };
+}
+
+/** Of a scenario's local results on each platform, the one that happened last, or undefined when it has none. */
+function latestLocal(results: PlatformResultState[]): PlatformResultState | undefined {
+  const when = (result: PlatformResultState) => [result.lastResult?.finishedAt ?? "", result.skippedSince ?? ""].sort().at(-1)!;
+  return results.filter((result) => when(result) !== "").sort((a, b) => when(b).localeCompare(when(a)))[0];
 }
 
 function evidenceRun(result: TestResult): EvidenceRun {

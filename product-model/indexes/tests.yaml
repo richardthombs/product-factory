@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 445
+test_count: 447
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1483,3 +1483,9 @@ tests:
   - acceptance_criterion_id: AC-422
     description: Set to done a criteria deliverable whose scenarios passed in two runs; the event records the current commit and both runs, each with its id, source, platform, commit and whether it had uncommitted changes.
     id: TEST-445
+  - acceptance_criterion_id: AC-441
+    description: Set to done a criteria deliverable whose scenarios have, in turn, a failed latest local result, no local result at all, a passing local result made stale by rewording the criterion, and a local pass with a failure imported from CI; the first three are refused, naming the scenario and result, and the last is done.
+    id: TEST-446
+  - acceptance_criterion_id: AC-442
+    description: With Linux, Windows and macOS declared, set to done a criteria deliverable whose scenarios passed only in a local run on Windows; it is done, with that run as evidence.
+    id: TEST-447

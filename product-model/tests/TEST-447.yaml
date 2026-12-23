@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-442
+description: With Linux, Windows and macOS declared, set to done a criteria deliverable whose scenarios passed only in a local run on Windows; it is done, with that run as evidence.
+id: TEST-447
+last_event_id: EVT-20261223-0006
+revision: 1

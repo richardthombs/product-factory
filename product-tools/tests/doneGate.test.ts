@@ -51,32 +51,35 @@ async function newStore(criteria: string[] = ["AC-001"]): Promise<Store> {
   return store;
 }
 
-type Run = { runId: string; os?: string; commit?: string; dirty?: boolean; minute?: number; outcomes: Record<string, "passed" | "failed"> };
+type Run = { runId: string; os?: string; commit?: string; dirty?: boolean; minute?: number; importedFrom?: string; outcomes: Record<string, "passed" | "failed"> };
 
-/** Writes a finished local run in which each listed test has the outcome given. */
+/** Writes a finished run in which each listed test has the outcome given: local, or imported from CI into imported/<source>/. */
 async function writeRun(store: Store, run: Run): Promise<void> {
   let sequence = 0;
   const line = (body: Record<string, unknown>) =>
     JSON.stringify({ schema_version: 1, run_id: run.runId, sequence: ++sequence, occurred_at: new Date(Date.UTC(2026, 5, 1, 10, run.minute ?? 0, sequence)).toISOString(), ...body });
   const lines = [
-    line({ type: "run_started", commit: run.commit ?? null, branch: "main", dirty: run.dirty ?? false, source: "local", platform: { os: run.os ?? "linux", arch: "x64", runtime: "node", runtime_version: "24.0.0" } }),
+    line({ type: "run_started", commit: run.commit ?? null, branch: "main", dirty: run.dirty ?? false, source: run.importedFrom ? "ci" : "local", platform: { os: run.os ?? "linux", arch: "x64", runtime: "node", runtime_version: "24.0.0" } }),
   ];
   for (const [testId, status] of Object.entries(run.outcomes)) {
     lines.push(line({ type: "test_started", test_id: testId }));
     lines.push(line({ type: "test_finished", test_id: testId, status, duration_ms: 5, ...(status === "failed" ? { message: `${testId} failed` } : {}) }));
   }
   lines.push(line({ type: "run_finished" }));
-  await writeFile(path.join(store.testEventsDir, `${run.runId}.jsonl`), `${lines.join("\n")}\n`, "utf8");
+  const folder = run.importedFrom ? path.join(store.testEventsDir, "imported", run.importedFrom) : store.testEventsDir;
+  await mkdir(folder, { recursive: true });
+  await writeFile(path.join(folder, `${run.runId}.jsonl`), `${lines.join("\n")}\n`, "utf8");
 }
 
-const setDone = (store: Store, options: { platforms?: string[]; commit?: string | null } = {}) =>
+/** Sets DEL-001 to done as if on a Linux machine, recording no commit unless one is given. */
+const setDone = (store: Store, options: { commit?: string | null; platform?: string } = {}) =>
   setDeliverableStatus({
     deliverableId: "DEL-001",
     status: "done",
     eventsRoot: store.eventsRoot,
     modelRoot: store.modelRoot,
     testEventsDir: store.testEventsDir,
-    platforms: options.platforms ?? [],
+    platform: options.platform ?? "linux",
     commit: options.commit === undefined ? null : options.commit,
   });
 
@@ -98,11 +101,11 @@ describe("the done gate", () => {
     const store = await newStore(["AC-001", "AC-002"]);
     await writeRun(store, { runId: "run-1", outcomes: { "TEST-001": "passed" } });
 
-    await expect(setDone(store)).rejects.toThrow(/DEL-001 cannot be done until the test results show every test scenario under its criteria passing:\n- AC-002 has no test scenario$/);
+    await expect(setDone(store)).rejects.toThrow(/DEL-001 cannot be done until local test runs show every test scenario under its criteria passing:\n- AC-002 has no test scenario$/);
     expect(await statusEvents(store)).toEqual([]);
   });
 
-  it("refuses a scenario that failed, has never run or passed only before its criterion changed, naming scenario, platform and result [TEST-442]", async () => {
+  it("refuses a scenario whose latest local result failed, is missing or is stale, and ignores CI failures [TEST-446]", async () => {
     const store = await newStore();
     const git = await gitRepo(store);
     const specified = await git("rev-parse", "HEAD");
@@ -114,15 +117,22 @@ describe("the done gate", () => {
     await writeRun(store, { runId: "run-2", commit: specified, minute: 1, outcomes: { "TEST-001": "passed" } });
     await expect(setDone(store)).rejects.toThrow(/- TEST-002 \(AC-001\): never run$/);
 
-    await writeRun(store, { runId: "run-3", commit: specified, minute: 2, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
+    // A run imported from CI does not count as local.
+    await writeRun(store, { runId: "run-ci", importedFrom: "github", commit: specified, minute: 2, outcomes: { "TEST-002": "passed" } });
+    await expect(setDone(store)).rejects.toThrow(/- TEST-002 \(AC-001\): never run$/);
+
+    await writeRun(store, { runId: "run-3", commit: specified, minute: 3, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
     await changeAcceptanceCriterion({ acceptanceCriterionId: "AC-001", text: "Given a plan, when saved, then it is kept with its date.", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
     await git("add", "product-events");
     await git("commit", "--quiet", "-m", "Reworded");
-    const refused = setDone(store);
-    await expect(refused).rejects.toThrow("- TEST-001 (AC-001) on linux: stale, because it passed before its criterion last changed");
-    await expect(setDone(store)).rejects.toThrow("- TEST-002 (AC-001) on linux: stale, because it passed before its criterion last changed");
-
+    const reworded = await git("rev-parse", "HEAD");
+    await expect(setDone(store)).rejects.toThrow("- TEST-001 (AC-001) on linux: stale, because it passed before its criterion last changed");
     expect(await statusEvents(store)).toEqual([]);
+
+    // Passing locally after the change is enough, even with a later failure imported from CI on another platform.
+    await writeRun(store, { runId: "run-4", commit: reworded, minute: 4, outcomes: { "TEST-001": "passed", "TEST-002": "passed" } });
+    await writeRun(store, { runId: "run-ci-2", importedFrom: "github", os: "macos", commit: reworded, minute: 5, outcomes: { "TEST-001": "failed", "TEST-002": "passed" } });
+    expect((await setDone(store)).evidence?.runs?.map((run) => run.run_id)).toEqual(["run-4"]);
   });
 
   it("accepts a criteria deliverable whose scenarios passed only in local runs [TEST-443]", async () => {
@@ -135,17 +145,15 @@ describe("the done gate", () => {
     expect(result.evidence?.runs).toEqual([{ run_id: "run-1", source: "local", platform: "linux", dirty: false }]);
   });
 
-  it("refuses until scenarios have passed on every declared platform, naming the missing one [TEST-444]", async () => {
+  it("accepts a local pass on one platform when others are declared, recording that run [TEST-447]", async () => {
     const store = await newStore();
-    await writeFile(path.join(store.root, "product-factory.config.json"), JSON.stringify({ testResults: { platforms: ["linux", "windows"] } }), "utf8");
+    await writeFile(path.join(store.root, "product-factory.config.json"), JSON.stringify({ testResults: { platforms: ["linux", "windows", "macos"] } }), "utf8");
     await writeRun(store, { runId: "run-windows", os: "windows", outcomes: { "TEST-001": "passed" } });
-    const done = () =>
-      setDeliverableStatus({ deliverableId: "DEL-001", status: "done", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot, testEventsDir: store.testEventsDir, commit: null });
 
-    await expect(done()).rejects.toThrow(/- TEST-001 \(AC-001\) on linux: never run$/);
+    const result = await setDone(store, { platform: "windows" });
 
-    await writeRun(store, { runId: "run-linux", os: "linux", minute: 1, outcomes: { "TEST-001": "passed" } });
-    expect((await done()).evidence?.runs?.map((run) => run.platform)).toEqual(["linux", "windows"]);
+    expect(result.status).toBe("done");
+    expect(result.evidence?.runs).toEqual([{ run_id: "run-windows", source: "local", platform: "windows", dirty: false }]);
   });
 
   it("records the current commit and every run used, with source, platform, commit and uncommitted changes [TEST-445]", async () => {
@@ -156,7 +164,7 @@ describe("the done gate", () => {
     await writeRun(store, { runId: "run-1", commit: head, dirty: true, outcomes: { "TEST-001": "passed" } });
     await writeRun(store, { runId: "run-2", os: "windows", commit: head, minute: 1, outcomes: { "TEST-002": "passed" } });
 
-    await setDeliverableStatus({ deliverableId: "DEL-001", status: "done", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot, testEventsDir: store.testEventsDir, platforms: [] });
+    await setDeliverableStatus({ deliverableId: "DEL-001", status: "done", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot, testEventsDir: store.testEventsDir, platform: "linux" });
 
     expect(await statusEvents(store)).toEqual([
       {
@@ -171,5 +179,15 @@ describe("the done gate", () => {
         },
       },
     ]);
+  });
+
+  it("leaves out a scenario excluded from this machine's platform", async () => {
+    const store = await newStore();
+    await createTest({ acceptanceCriterionId: "AC-001", description: "Use a Unix socket.", excludedPlatforms: ["windows"], eventsRoot: store.eventsRoot, modelRoot: store.modelRoot });
+    await writeRun(store, { runId: "run-windows", os: "windows", outcomes: { "TEST-001": "passed" } });
+
+    expect((await setDone(store, { platform: "windows" })).status).toBe("done");
+    await expect(setDeliverableStatus({ deliverableId: "DEL-001", status: "not-started", eventsRoot: store.eventsRoot, modelRoot: store.modelRoot })).resolves.toBeTruthy();
+    await expect(setDone(store, { platform: "linux" })).rejects.toThrow("- TEST-002 (AC-001): never run");
   });
 });
