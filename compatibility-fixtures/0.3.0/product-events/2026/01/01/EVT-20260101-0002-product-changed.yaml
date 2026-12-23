@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0002
+type: ProductChanged
+occurred_at: 2026-01-01T00:01:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: product
+        entity_id: PROD-001
+        expected_revision: 1
+payload:
+  product_id: PROD-001
+  description: A sample product history that every later release must keep reading.

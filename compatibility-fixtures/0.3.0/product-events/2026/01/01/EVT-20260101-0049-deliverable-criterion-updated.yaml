@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20260101-0049
+type: DeliverableCriterionUpdated
+occurred_at: 2026-01-01T00:48:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-003
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-003
+  acceptance_criterion_id: AC-001
+  target:
+    revision: 5
+    text: Given a goal, when a plan is created, then it is saved with the goal and a
+      date.
+  reason: Plans now record when they were created.

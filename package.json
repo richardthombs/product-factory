@@ -1,6 +1,6 @@
 {
   "name": "@richardthombs/product-factory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Event-sourced product model tooling: record how a product should behave as events, generate a readable model, review it in a live UI and trace test results back to acceptance criteria.",
   "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT-0",
   "repository": {

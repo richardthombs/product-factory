@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20260101-0043
+type: DeliverableAdded
+occurred_at: 2026-01-01T00:42:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  deliverable_id: DEL-003
+  work_package_id: WP-002
+  kind: criteria
+  name: Naming criteria
+  description: The criteria for naming.

@@ -1,0 +1,11 @@
+format_version: 1
+id: EVT-20260101-0051
+type: WorkPackageAdded
+occurred_at: 2026-01-01T00:50:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  work_package_id: WP-003
+  name: Plan release
+  brief: Release plans.
