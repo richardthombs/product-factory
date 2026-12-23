@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261223-0140
+type: DeliverableAdded
+occurred_at: 2026-12-23T11:01:50.285Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-025
+  work_package_id: WP-019
+  kind: owner_action
+  name: Try the delta page
+  description: The product owner tries the Branch delta tab on a real branch.
+  done_when: The product owner has opened the Branch delta tab on a branch with
+    product changes and said whether it works or what to change.

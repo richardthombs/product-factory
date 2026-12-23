@@ -1,0 +1,32 @@
+format_version: 1
+id: EVT-20261223-0114
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T11:00:22.483Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-019
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-019
+  acceptance_criterion_id: AC-379
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+    criterion:
+      revision: 1
+      text: "Given a branch with product events that were not on main at the
+        merge-base, when the delta page is opened, then it lists each changed
+        entity under its parents, labelled with how it changed: added, changed,
+        moved, deprecated or status changed."
+  target:
+    revision: 1
+    text: "Given a branch with product events that were not on main at the
+      merge-base, when the delta page is opened, then it lists each changed
+      entity under its parents, labelled with how it changed: added, changed,
+      moved, deprecated or status changed."

@@ -1,0 +1,28 @@
+format_version: 1
+id: EVT-20261223-0127
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T11:01:06.824Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-021
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-021
+  acceptance_criterion_id: AC-388
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+    criterion:
+      revision: 1
+      text: Given a branch that reconciles cleanly with main, when the delta page is
+        opened, then it says so.
+  target:
+    revision: 1
+    text: Given a branch that reconciles cleanly with main, when the delta page is
+      opened, then it says so.

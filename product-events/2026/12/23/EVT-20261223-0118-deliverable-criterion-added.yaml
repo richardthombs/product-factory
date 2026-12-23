@@ -1,0 +1,32 @@
+format_version: 1
+id: EVT-20261223-0118
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-23T11:00:36.446Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-019
+        expected_revision: 5
+payload:
+  deliverable_id: DEL-019
+  acceptance_criterion_id: AC-383
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+    criterion:
+      revision: 1
+      text: Given a branch event whose recorded time is earlier than events already on
+        main at the merge-base, when the delta page is opened, then that event
+        is still counted as a branch change, because branch changes are
+        identified by the event files present at the merge-base and not by time.
+  target:
+    revision: 1
+    text: Given a branch event whose recorded time is earlier than events already on
+      main at the merge-base, when the delta page is opened, then that event is
+      still counted as a branch change, because branch changes are identified by
+      the event files present at the merge-base and not by time.

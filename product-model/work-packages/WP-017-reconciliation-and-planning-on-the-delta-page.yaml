@@ -1,0 +1,90 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Show on the delta page whether the branch reconciles with main, and where each changed acceptance criterion is planned.
+
+  - **Reconciliation (REQ-133).** Run the same reconciliation as `reconcile-events`, against the base branch the delta page chose: its tip, not the merge-base. When it is clean, say so (AC-388). Show each conflict on the affected entity, with the expected and actual revisions and the main events that changed the entity after the expected revision (AC-389). The report names only the last of those events today, so list them from the base branch's events. A rule conflict shows the rule broken.
+  - **Planning (REQ-134).** For each changed acceptance criterion, show the unfinished deliverable it is in and its work package, linking to the work packages view (AC-390). Otherwise mark it as not planned, and show how many changed criteria are not planned (AC-391). Unfinished means neither deprecated nor in a delivered work package, as everywhere else.
+context:
+  - WP-008
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-388
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a branch that reconciles cleanly with main, when the delta page is opened, then it says so.
+      - acceptance_criterion_id: AC-389
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a branch event whose expected revision no longer matches main, when the delta page is opened, then it shows the conflict on the affected entity, with the main events that changed it.
+    description: Whether the branch reconciles with main, and each conflict on the entity it affects.
+    id: DEL-021
+    kind: criteria
+    last_event_id: EVT-20261223-0128
+    name: Reconciliation
+    out_of_date: false
+    revision: 3
+    status: not_started
+  - criteria:
+      - acceptance_criterion_id: AC-390
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a changed acceptance criterion in an unfinished deliverable, when the delta page is opened, then it shows that deliverable and its work package.
+      - acceptance_criterion_id: AC-391
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a changed acceptance criterion in no unfinished deliverable, when the delta page is opened, then it is marked as not planned, and the page shows how many changed criteria are not planned.
+    description: The deliverable and work package each changed acceptance criterion is planned in, or that it is not planned.
+    id: DEL-022
+    kind: criteria
+    last_event_id: EVT-20261223-0131
+    name: Planning
+    out_of_date: false
+    revision: 3
+    status: not_started
+depends_on:
+  - WP-015
+id: WP-017
+last_event_id: EVT-20261223-0149
+name: Reconciliation and planning on the delta page
+out_of_date: false
+revision: 3
+size: medium
+status: not_started

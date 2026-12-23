@@ -1,0 +1,29 @@
+format_version: 1
+id: EVT-20261223-0132
+type: WorkPackageAdded
+occurred_at: 2026-12-23T11:01:23.445Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-018
+  name: Live updates on the delta page
+  brief: >-
+    Keep the delta page current without a reload (REQ-135), as the rest of the
+    review UI already is when product events change.
+
+
+    - **Branch events.** The server already rebuilds when product event files
+    change; rebuild the delta too (AC-392).
+
+    - **Git.** Also notice changes to the Git references that decide the delta
+    and the reconciliation: `HEAD`, the current branch, `main` and
+    `origin/main`, including `packed-refs`. A rebase that moves the merge-base
+    (AC-393), a fetch that moves main (AC-394: a new reconciliation, the same
+    delta) and checking out another branch (AC-395) each push a new delta and
+    reconciliation to open pages.
+
+    - **Cost.** Git commands are slow, especially on Windows. Work out the
+    merge-base and the reconciliation again only when an event file or one of
+    those references changes, not on every request.
+  size: medium

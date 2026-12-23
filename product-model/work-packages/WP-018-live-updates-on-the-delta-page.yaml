@@ -1,0 +1,82 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Keep the delta page current without a reload (REQ-135), as the rest of the review UI already is when product events change.
+
+  - **Branch events.** The server already rebuilds when product event files change; rebuild the delta too (AC-392).
+  - **Git.** Also notice changes to the Git references that decide the delta and the reconciliation: `HEAD`, the current branch, `main` and `origin/main`, including `packed-refs`. A rebase that moves the merge-base (AC-393), a fetch that moves main (AC-394: a new reconciliation, the same delta) and checking out another branch (AC-395) each push a new delta and reconciliation to open pages.
+  - **Cost.** Git commands are slow, especially on Windows. Work out the merge-base and the reconciliation again only when an event file or one of those references changes, not on every request.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-392
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the delta page is open, when a product event is added on the branch, then the page shows the new delta.
+      - acceptance_criterion_id: AC-393
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the delta page is open, when the merge-base moves, for example after a rebase onto main, then the page shows the delta since the new merge-base.
+      - acceptance_criterion_id: AC-394
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the delta page is open, when main gains events, for example after a fetch, then the page shows the new reconciliation result and the delta is unchanged.
+      - acceptance_criterion_id: AC-395
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the delta page is open, when another branch is checked out, then the page shows that branch's delta and reconciliation result.
+    description: The delta page follows new branch events, rebases, fetches and checkouts without a reload.
+    id: DEL-023
+    kind: criteria
+    last_event_id: EVT-20261223-0137
+    name: Live updates
+    out_of_date: false
+    revision: 5
+    status: not_started
+depends_on:
+  - WP-015
+  - WP-017
+id: WP-018
+last_event_id: EVT-20261223-0144
+name: Live updates on the delta page
+out_of_date: false
+revision: 3
+size: medium
+status: not_started

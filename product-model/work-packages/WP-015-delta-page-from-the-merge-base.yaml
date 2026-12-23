@@ -1,0 +1,97 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Add a **Branch delta** tab to the review UI, beside Product model and Work packages, showing the net product change on the current branch since it left main (REQ-131).
+
+  - **Base and merge-base.** Use `origin/main` when it exists and the local `main` otherwise. When neither exists, say so and name both (AC-381). Find the merge-base of `HEAD` and that branch.
+  - **Branch events.** The events at the merge-base are the working folder's events whose files were listed at the merge-base, as `loadMergeBaseEvents` already works out for a deliverable's starting point. Every other event in the working folder is a branch change, whatever its recorded time (AC-383). Do not read the base branch's tip: the delta is what this branch adds, not what main has gained since.
+  - **Reuse.** `branch-delta` compares with the base branch's tip. Reuse its change detection (`buildChangedEntities` and the contextual changes) on these two sets of events rather than writing it again, and leave the command's own behaviour unchanged.
+  - **The page.** Each changed entity under its parents, labelled added, changed, moved, deprecated or status changed (AC-379), with unchanged parents shown only as context. Name the base branch and the short merge-base commit (AC-382). With no branch events, say there are no changes since the branch left main (AC-380).
+  - The server works the delta out and adds it to what it sends the page. The renderer still imports only React and the contract.
+
+  Before and after, reconciliation, planning and live updates follow in later work packages.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-379
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: "Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed."
+          source: merge_base
+        target:
+          revision: 1
+          text: "Given a branch with product events that were not on main at the merge-base, when the delta page is opened, then it lists each changed entity under its parents, labelled with how it changed: added, changed, moved, deprecated or status changed."
+      - acceptance_criterion_id: AC-380
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a branch with no product events since the merge-base, when the delta page is opened, then it says there are no changes since the branch left main.
+      - acceptance_criterion_id: AC-381
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given that neither origin/main nor main can be found, when the delta page is opened, then it says so and names the branches it looked for, instead of showing an empty delta.
+      - acceptance_criterion_id: AC-382
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the delta page is open, when it shows the delta, then it names the base branch it used and the merge-base commit.
+      - acceptance_criterion_id: AC-383
+        change: none
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: f27a6e41f55963dd9c9a3de79a5f9abf81d61d55
+          criterion:
+            revision: 1
+            text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a branch event whose recorded time is earlier than events already on main at the merge-base, when the delta page is opened, then that event is still counted as a branch change, because branch changes are identified by the event files present at the merge-base and not by time.
+    description: The Branch delta tab, listing what the branch changed since it left main.
+    id: DEL-019
+    kind: criteria
+    last_event_id: EVT-20261223-0118
+    name: Delta from the merge-base
+    out_of_date: false
+    revision: 6
+    status: not_started
+depends_on: []
+id: WP-015
+last_event_id: EVT-20261223-0112
+name: Delta page from the merge-base
+out_of_date: false
+revision: 1
+size: large
+status: not_started

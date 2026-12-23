@@ -1,0 +1,38 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Describe the Branch delta tab in the README, beside the Product model and Work packages tabs: what it compares and against which branch, before and after, reconciliation, planning, and that it updates itself.
+
+  Then ask the product owner to try it on a branch with product changes.
+context: []
+deliverables:
+  - description: The README describes the Branch delta tab.
+    done_when: The README describes what the Branch delta tab compares and against which branch, before and after, reconciliation, planning and live updates.
+    id: DEL-024
+    kind: task
+    last_event_id: EVT-20261223-0139
+    name: Document the delta page
+    out_of_date: false
+    revision: 1
+    status: not_started
+  - description: The product owner tries the Branch delta tab on a real branch.
+    done_when: The product owner has opened the Branch delta tab on a branch with product changes and said whether it works or what to change.
+    id: DEL-025
+    kind: owner_action
+    last_event_id: EVT-20261223-0140
+    name: Try the delta page
+    out_of_date: false
+    revision: 1
+    status: not_started
+depends_on:
+  - WP-016
+  - WP-017
+  - WP-018
+id: WP-019
+last_event_id: EVT-20261223-0147
+name: Document and try the delta page
+out_of_date: false
+revision: 4
+size: small
+status: not_started
