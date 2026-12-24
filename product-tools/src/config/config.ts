@@ -15,7 +15,16 @@ export const DEFAULT_FOLDERS = {
   productModel: "product-model",
   testEvents: "test-events",
   branchDelta: "branch-delta",
+  todoEvents: "todo-events",
 } as const;
+
+/** The files Product Factory generates, relative to the repository root, when the configuration names none. */
+export const DEFAULT_FILES = {
+  todoList: "TODO.md",
+} as const;
+
+export type FileName = keyof typeof DEFAULT_FILES;
+const FILE_NAMES = Object.keys(DEFAULT_FILES) as FileName[];
 
 export type FolderName = keyof typeof DEFAULT_FOLDERS;
 const FOLDER_NAMES = Object.keys(DEFAULT_FOLDERS) as FolderName[];
@@ -50,6 +59,8 @@ export type ProductFactoryConfig = {
   file: string | null;
   /** Each folder relative to the repository root, with forward slashes. */
   folders: Record<FolderName, string>;
+  /** Each generated file relative to the repository root, with forward slashes. */
+  files: Record<FileName, string>;
   testResults: {
     /** Platforms results are expected from. Empty when none are listed. */
     platforms: Platform[];
@@ -120,7 +131,11 @@ export function validateConfig(value: unknown): string[] {
     return [...new Set(messages)];
   }
 
-  const problems: string[] = [...folderProblems((value as { folders?: Partial<Record<FolderName, string>> }).folders ?? {})];
+  const settings = value as { folders?: Partial<Record<FolderName, string>>; files?: Partial<Record<FileName, string>> };
+  const problems: string[] = [...folderProblems(settings.folders ?? {})];
+  if (problems.length === 0) {
+    problems.push(...fileProblems(settings.files ?? {}, resolvedFolders(settings.folders ?? {})));
+  }
   const sources = (value as { testResults?: { sources?: Array<{ name: string }> } }).testResults?.sources ?? [];
   const seen = new Set<string>();
   sources.forEach((source, index) => {
@@ -175,6 +190,42 @@ function folderProblems(folders: Partial<Record<FolderName, string>>): string[] 
       } else if (otherLower.startsWith(`${lower}/`) || lower.startsWith(`${otherLower}/`)) {
         const [outer, inner] = otherLower.startsWith(`${lower}/`) ? [name, otherName] : [otherName, name];
         problems.push(`folders.${inner}: must not be inside folders.${outer}`);
+      }
+    }
+  }
+  return problems;
+}
+
+/** Each folder's setting, or its default, normalised. Only for folders that passed folderProblems. */
+function resolvedFolders(folders: Partial<Record<FolderName, string>>): Record<FolderName, string> {
+  return Object.fromEntries(FOLDER_NAMES.map((name) => [name, folders[name] === undefined ? DEFAULT_FOLDERS[name] : normaliseFolder(folders[name]!)])) as Record<FolderName, string>;
+}
+
+/**
+ * Generated files must be inside the repository and outside every folder:
+ * rebuilding clears the product model folder, and the events folders hold only events.
+ */
+function fileProblems(files: Partial<Record<FileName, string>>, folders: Record<FolderName, string>): string[] {
+  const problems: string[] = [];
+  for (const name of FILE_NAMES) {
+    const file = files[name];
+    if (file === undefined) {
+      continue;
+    }
+    const normalised = normaliseFolder(file);
+    if (path.isAbsolute(file) || path.win32.isAbsolute(file) || /^[A-Za-z]:/.test(file)) {
+      problems.push(`files.${name}: '${file}' must be relative to the repository root`);
+    } else if (normalised === ".." || normalised.startsWith("../")) {
+      problems.push(`files.${name}: '${file}' is outside the repository`);
+    } else if (normalised === "." || normalised === "") {
+      problems.push(`files.${name}: '${file}' is the repository root; name a file`);
+    } else {
+      const lower = normalised.toLowerCase();
+      for (const folderName of FOLDER_NAMES) {
+        const folder = folders[folderName].toLowerCase();
+        if (lower === folder || lower.startsWith(`${folder}/`)) {
+          problems.push(`files.${name}: must not be inside folders.${folderName}`);
+        }
       }
     }
   }
@@ -246,12 +297,15 @@ export function loadConfigSync(repositoryRoot: string): ProductFactoryConfig {
     throw new ConfigError(file, problems);
   }
 
-  const parsed = value as { folders?: Partial<Record<FolderName, string>>; testResults?: { platforms?: Platform[]; sources?: TestResultSourceConfig[] } };
+  const parsed = value as {
+    folders?: Partial<Record<FolderName, string>>;
+    files?: Partial<Record<FileName, string>>;
+    testResults?: { platforms?: Platform[]; sources?: TestResultSourceConfig[] };
+  };
   return {
     file,
-    folders: Object.fromEntries(
-      FOLDER_NAMES.map((name) => [name, parsed.folders?.[name] === undefined ? DEFAULT_FOLDERS[name] : normaliseFolder(parsed.folders[name]!)]),
-    ) as Record<FolderName, string>,
+    folders: resolvedFolders(parsed.folders ?? {}),
+    files: Object.fromEntries(FILE_NAMES.map((name) => [name, parsed.files?.[name] === undefined ? DEFAULT_FILES[name] : normaliseFolder(parsed.files[name]!)])) as Record<FileName, string>,
     testResults: {
       platforms: parsed.testResults?.platforms ?? [],
       sources: parsed.testResults?.sources ?? [],
@@ -260,5 +314,5 @@ export function loadConfigSync(repositoryRoot: string): ProductFactoryConfig {
 }
 
 export function defaultConfig(): ProductFactoryConfig {
-  return { file: null, folders: { ...DEFAULT_FOLDERS }, testResults: { platforms: [], sources: [] } };
+  return { file: null, folders: { ...DEFAULT_FOLDERS }, files: { ...DEFAULT_FILES }, testResults: { platforms: [], sources: [] } };
 }

@@ -77,16 +77,6 @@ deliverables:
         target:
           revision: 2
           text: Given an empty title, when add-todo runs, then it refuses and writes no event.
-      - acceptance_criterion_id: AC-480
-        change: add
-        out_of_date: false
-        starting:
-          base_branch: origin/main
-          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
-          source: merge_base
-        target:
-          revision: 2
-          text: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status.
       - acceptance_criterion_id: AC-481
         change: add
         out_of_date: false
@@ -100,10 +90,10 @@ deliverables:
     description: add-todo, list-todos and the todo projection.
     id: DEL-032
     kind: criteria
-    last_event_id: EVT-20261224-0092
+    last_event_id: EVT-20261224-0148
     name: Add and list todos
     out_of_date: false
-    revision: 5
+    revision: 6
     status: not_started
   - criteria:
       - acceptance_criterion_id: AC-482

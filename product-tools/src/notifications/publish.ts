@@ -43,6 +43,14 @@ export function publishNotification(notification: Notification, options: Publish
   });
 }
 
+/** Announces todo events that a todo command has written, after it regenerated the todo list. */
+export function notifyTodoEventsAppended(repositoryRoot: string, eventIds: string[], options: PublishOptions = {}): Promise<boolean> {
+  return publishNotification(
+    { schema_version: NOTIFICATION_SCHEMA_VERSION, type: "todo_events_appended", repository_root: repositoryRoot, event_ids: eventIds },
+    options,
+  );
+}
+
 /** Announces events that a command has written and projected. */
 export function notifyEventsAppended(eventsRoot: string, eventIds: string[], options: PublishOptions = {}): Promise<boolean> {
   return publishNotification(
