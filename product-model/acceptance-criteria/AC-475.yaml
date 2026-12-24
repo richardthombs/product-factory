@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-475
+last_event_id: EVT-20261224-0026
+requirement_id: REQ-153
+revision: 2
+tests:
+  - TEST-513
+text: Given a done todo, when reopen-todo runs, then the todo is open.

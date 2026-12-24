@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-475
+description: reopen-todo on a done todo writes one event and the projected todo is open.
+id: TEST-513
+last_event_id: EVT-20261224-0026
+revision: 1

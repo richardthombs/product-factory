@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-482
+description: TODO.md generated from open, done and dropped todos has the generated header and puts each todo, with its body beneath its id and title, in the section for its status.
+id: TEST-520
+last_event_id: EVT-20261224-0045
+revision: 1

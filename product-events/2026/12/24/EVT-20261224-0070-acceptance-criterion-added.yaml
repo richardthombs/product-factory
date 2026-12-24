@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0070
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:48:55.576Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-161
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-492
+  requirement_id: REQ-161
+  text: Given a change that the command would refuse, such as an empty title, when
+    it is made in the panel, then the panel shows the reason and no event is
+    written.

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-474
+last_event_id: EVT-20261224-0024
+requirement_id: REQ-153
+revision: 2
+tests:
+  - TEST-512
+text: Given an open todo, when complete-todo runs, then the todo is done.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-466
+description: "Rebuild a product model from an event store with and without todo events and compare: the product model is identical."
+id: TEST-504
+last_event_id: EVT-20261224-0005
+revision: 1

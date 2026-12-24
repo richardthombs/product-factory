@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-487
+last_event_id: EVT-20261224-0058
+requirement_id: REQ-159
+revision: 2
+tests:
+  - TEST-525
+text: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given.

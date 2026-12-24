@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-484
+  - AC-485
+  - AC-486
+description: The MCP server shall offer add_todo, change_todo, complete_todo, reopen_todo, drop_todo and recover_todo, which make the same changes as the commands, with the same checks, and, like the other change tools, are offered only on a loopback address.
+feature_id: FEAT-052
+id: REQ-158
+last_event_id: EVT-20261224-0054
+revision: 4

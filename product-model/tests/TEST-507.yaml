@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-469
+description: add-todo with a title and a Markdown body writes one TodoAdded event with the next TODO id, and the projected todo is open with that title and body.
+id: TEST-507
+last_event_id: EVT-20261224-0012
+revision: 1

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-472
+last_event_id: EVT-20261224-0019
+requirement_id: REQ-152
+revision: 2
+tests:
+  - TEST-510
+text: Given a todo with a body, when change-todo removes the body, then the todo has no body.

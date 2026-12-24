@@ -8,13 +8,13 @@ Event-sourced product knowledge system for agent-driven software delivery.
 # Summary
 
 - Product ID: PROD-001
-- Capabilities: 7
-- Features: 49
-- Requirements: 149
-- Acceptance Criteria: 465
-- Tests: 503
-- Projected from events: 1931
-- Last event: EVT-20261223-0284 @ 2026-12-23T20:29:38.217Z
+- Capabilities: 8
+- Features: 53
+- Requirements: 163
+- Acceptance Criteria: 496
+- Tests: 534
+- Projected from events: 2013
+- Last event: EVT-20261224-0082 @ 2026-12-24T11:49:46.740Z
 
 # Capabilities
 
@@ -884,6 +884,7 @@ Requirements:
     - **AC-261**: Given text between the delimiters in .gitattributes that was edited by hand, when init would replace it, then it is left unchanged unless replacement is explicitly requested. `TEST-297`.
     - **AC-262**: Given a configuration naming other folders for the product events and product model, when init writes the rules, then they name those folders. `TEST-298`.
     - **AC-263**: Given a clone with core.autocrlf=true and the rules in place, when commands write product events and rebuild the product model and the result is committed and checked out again, then Git gives no line-ending warnings and the files are byte-for-byte as the commands wrote them. `TEST-299`.
+    - **AC-496**: Given todo events and TODO.md, when init writes the line-ending rules, then they also keep the todo events folder and TODO.md with LF line endings, wherever the configuration puts them. `TEST-534`.
 
 - **REQ-099**: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
   - Acceptance criteria:
@@ -1367,3 +1368,105 @@ Requirements:
     - **AC-440**: Given work packages in each status, when the work packages view is opened, then the list and the details show each status, a delivered work package is marked as locked, and a deprecated deliverable is shown with its reason and left out of the count of deliverables. `TEST-470`.
     - **AC-443**: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size. `TEST-448`.
     - **AC-444**: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes. `TEST-449`.
+
+## CAP-008 — Keep a todo list (scoped)
+
+Lets users note reminders they don't want to forget but aren't ready to work on. Todos are recorded as events in their own event store, separate from the product events, and projected into their own todo list. They never change the product model.
+Status reason: Features, requirements, acceptance criteria and test scenarios agreed with the product owner.
+
+
+### FEAT-050 — Record todos
+
+Records todos as events in a todo event store, separate from the product events, with commands to add, change, complete, reopen, drop and recover them.
+
+Requirements:
+
+- **REQ-150**: The system shall keep todo events in a todo-events folder at the repository root, which the configuration file can move, committed with the branch like product events. It shall never use them when validating, projecting, reconciling or comparing the product model.
+  - Acceptance criteria:
+    - **AC-466**: Given a repository with todo events, when the product model is rebuilt, then the product model is the same as without them. `TEST-504`.
+    - **AC-467**: Given a branch that adds only todo events, when its branch delta is worked out, then it reports no product changes. `TEST-505`.
+    - **AC-468**: Given a configuration that sets the todo events folder, when a todo command runs, then it writes its event to that folder. `TEST-506`.
+
+- **REQ-151**: The system shall provide add-todo, which takes a title and an optional Markdown body, allocates the next TODO-nnn id and records the todo as open.
+  - Acceptance criteria:
+    - **AC-469**: Given a title and a body, when add-todo runs, then one TodoAdded event is written with the next TODO id, and the todo is open. `TEST-507`.
+    - **AC-470**: Given an empty title, when add-todo runs, then it refuses and writes no event. `TEST-508`.
+
+- **REQ-152**: The system shall provide change-todo, which changes a todo's title, body or both, or removes its body, and refuses when nothing would change.
+  - Acceptance criteria:
+    - **AC-471**: Given a todo, when change-todo gives a new title, then one TodoChanged event records only the title. `TEST-509`.
+    - **AC-472**: Given a todo with a body, when change-todo removes the body, then the todo has no body. `TEST-510`.
+    - **AC-473**: Given values that match the todo's current ones, when change-todo runs, then it refuses and writes no event. `TEST-511`.
+
+- **REQ-153**: The system shall provide complete-todo, which moves a todo from open to done; reopen-todo, from done to open; drop-todo, from open to dropped; and recover-todo, from dropped to open. Each refuses a todo that is not in the status it starts from.
+  - Acceptance criteria:
+    - **AC-474**: Given an open todo, when complete-todo runs, then the todo is done. `TEST-512`.
+    - **AC-475**: Given a done todo, when reopen-todo runs, then the todo is open. `TEST-513`.
+    - **AC-476**: Given an open todo, when drop-todo runs, then the todo is dropped. `TEST-514`.
+    - **AC-477**: Given a dropped todo, when recover-todo runs, then the todo is open. `TEST-515`.
+    - **AC-478**: Given a todo in a status other than the one a status command starts from, when that command runs, then it refuses, says the todo's status, and writes no event. `TEST-516`.
+
+- **REQ-154**: The system shall validate todo events against their schemas and status rules, and check shall include that validation.
+  - Acceptance criteria:
+    - **AC-479**: Given a todo event that breaks a status rule, when check runs, then it fails and names the event. `TEST-517`.
+
+- **REQ-155**: The system shall provide list-todos, which lists open todos by default and every todo with --all.
+  - Acceptance criteria:
+    - **AC-480**: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status. `TEST-518`.
+
+### FEAT-051 — Project the todo list
+
+Projects todo events into the current todo list and a generated Markdown file.
+
+Requirements:
+
+- **REQ-156**: The system shall replay todo events in timestamp order into the current todo list: each todo's id, title, body, status, and when it was added and last changed.
+  - Acceptance criteria:
+    - **AC-481**: Given todo events, when they are projected twice, then the results are identical. `TEST-519`.
+
+- **REQ-157**: The system shall write a generated TODO.md at the repository root, which the configuration file can move. It shall have a header saying it is generated and not to be edited, then Open, Done and Dropped sections, with each todo as a heading of its id and title followed by its body. Every todo command and rebuild regenerates it, and check fails when the committed file is out of date.
+  - Acceptance criteria:
+    - **AC-482**: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading. `TEST-520`.
+    - **AC-483**: Given a TODO.md that does not match the todo events, when check runs, then it fails. `TEST-521`.
+
+### FEAT-052 — Manage todos through MCP
+
+Lets AI agents list and manage todos through the review server's MCP endpoint.
+
+Requirements:
+
+- **REQ-158**: The MCP server shall offer add_todo, change_todo, complete_todo, reopen_todo, drop_todo and recover_todo, which make the same changes as the commands, with the same checks, and, like the other change tools, are offered only on a loopback address.
+  - Acceptance criteria:
+    - **AC-484**: Given the MCP server on a loopback address, when add_todo is called, then the same event is written as add-todo would write. `TEST-522`.
+    - **AC-485**: Given a call that the command would refuse, when it is made through MCP, then it is refused with the same reason. `TEST-523`.
+    - **AC-486**: Given the MCP server on a non-loopback address, when its tools are listed, then no todo change tools are offered. `TEST-524`.
+
+- **REQ-159**: The MCP server shall offer list_todos, which lists open todos by default, or those with a given status.
+  - Acceptance criteria:
+    - **AC-487**: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given. `TEST-525`.
+
+### FEAT-053 — Manage todos in the review UI
+
+Shows the todo list in the review UI and lets users add and manage todos there.
+
+Requirements:
+
+- **REQ-160**: The review UI shall have a Todos panel listing open todos with their bodies rendered as Markdown, with done and dropped todos in separate groups that start collapsed.
+  - Acceptance criteria:
+    - **AC-488**: Given open, done and dropped todos, when the Todos panel opens, then the open todos are shown and the done and dropped groups are collapsed. `TEST-526`.
+    - **AC-489**: Given a todo whose body has Markdown, when it is shown, then the Markdown is rendered. `TEST-527`.
+
+- **REQ-161**: The Todos panel shall let users add a todo, and change, complete, reopen, drop or recover one, offering only the actions the todo's status allows. Each action makes the same change as the command, with the same checks, and shows the reason when one is refused.
+  - Acceptance criteria:
+    - **AC-490**: Given the Todos panel, when a user adds a todo with a title and a body, then the same event is written as add-todo would write, and the todo appears as open. `TEST-528`.
+    - **AC-491**: Given an open todo, when it is shown, then it offers change, complete and drop, but not reopen or recover; a done todo offers change and reopen, and a dropped todo offers change and recover. `TEST-529`.
+    - **AC-492**: Given a change that the command would refuse, such as an empty title, when it is made in the panel, then the panel shows the reason and no event is written. `TEST-530`.
+
+- **REQ-162**: The review server shall accept todo changes only when it is running on a loopback address, and only from its own pages, checked by the Host and Origin headers as for MCP. When it is not on a loopback address, the Todos panel is read-only.
+  - Acceptance criteria:
+    - **AC-493**: Given the review server on a loopback address, when a request to change a todo comes from another origin, then it is refused and no event is written. `TEST-531`.
+    - **AC-494**: Given the review server on a non-loopback address, when the Todos panel opens, then it shows no actions and the server refuses todo changes. `TEST-532`.
+
+- **REQ-163**: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
+  - Acceptance criteria:
+    - **AC-495**: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading. `TEST-533`.

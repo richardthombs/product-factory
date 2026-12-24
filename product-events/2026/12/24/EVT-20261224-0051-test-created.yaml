@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0051
+type: TestCreated
+occurred_at: 2026-12-24T11:47:49.043Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-484
+        expected_revision: 1
+payload:
+  test_id: TEST-522
+  acceptance_criterion_id: AC-484
+  description: add_todo through MCP on a loopback address writes the same
+    TodoAdded event as add-todo, and each other todo tool changes the todo as
+    its command does.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-481
+description: Projecting the same todo events twice, given in different orders, gives identical todo lists with each todo's id, title, body, status and times.
+id: TEST-519
+last_event_id: EVT-20261224-0042
+revision: 1

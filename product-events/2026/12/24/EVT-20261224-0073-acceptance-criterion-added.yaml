@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0073
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:49:06.889Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-162
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-493
+  requirement_id: REQ-162
+  text: Given the review server on a loopback address, when a request to change a
+    todo comes from another origin, then it is refused and no event is written.

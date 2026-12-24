@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-493
+last_event_id: EVT-20261224-0074
+requirement_id: REQ-162
+revision: 2
+tests:
+  - TEST-531
+text: Given the review server on a loopback address, when a request to change a todo comes from another origin, then it is refused and no event is written.

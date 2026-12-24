@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-485
+last_event_id: EVT-20261224-0053
+requirement_id: REQ-158
+revision: 2
+tests:
+  - TEST-523
+text: Given a call that the command would refuse, when it is made through MCP, then it is refused with the same reason.

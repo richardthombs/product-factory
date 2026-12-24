@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0053
+type: TestCreated
+occurred_at: 2026-12-24T11:47:56.262Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-485
+        expected_revision: 1
+payload:
+  test_id: TEST-523
+  acceptance_criterion_id: AC-485
+  description: A todo tool call that its command would refuse, such as completing
+    a done todo, is refused through MCP with the command's reason and writes no
+    event.

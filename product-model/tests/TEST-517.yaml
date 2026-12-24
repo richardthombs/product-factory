@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-479
+description: check fails on a todo event store holding a status change that breaks a status rule, naming that event.
+id: TEST-517
+last_event_id: EVT-20261224-0035
+revision: 1

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-496
+last_event_id: EVT-20261224-0081
+requirement_id: REQ-097
+revision: 2
+tests:
+  - TEST-534
+text: Given todo events and TODO.md, when init writes the line-ending rules, then they also keep the todo events folder and TODO.md with LF line endings, wherever the configuration puts them.

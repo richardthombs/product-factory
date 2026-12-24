@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-489
+description: A todo body with a heading, a list and a link is rendered as Markdown in the Todos panel.
+id: TEST-527
+last_event_id: EVT-20261224-0064
+revision: 1

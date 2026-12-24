@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-486
+description: The MCP server on a non-loopback address lists list_todos but none of the todo change tools.
+id: TEST-524
+last_event_id: EVT-20261224-0055
+revision: 1

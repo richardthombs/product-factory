@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-491
+last_event_id: EVT-20261224-0069
+requirement_id: REQ-161
+revision: 2
+tests:
+  - TEST-529
+text: Given an open todo, when it is shown, then it offers change, complete and drop, but not reopen or recover; a done todo offers change and reopen, and a dropped todo offers change and recover.

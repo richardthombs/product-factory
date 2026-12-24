@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-468
+description: With the todo events folder moved by the configuration file, add-todo writes its event to that folder and nothing to todo-events.
+id: TEST-506
+last_event_id: EVT-20261224-0009
+revision: 1

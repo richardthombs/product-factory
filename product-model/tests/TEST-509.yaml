@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-471
+description: change-todo with only a new title writes one TodoChanged event holding the title and no body.
+id: TEST-509
+last_event_id: EVT-20261224-0017
+revision: 1

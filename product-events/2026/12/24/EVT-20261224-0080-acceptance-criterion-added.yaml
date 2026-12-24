@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0080
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:49:40.535Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-097
+        expected_revision: 8
+payload:
+  acceptance_criterion_id: AC-496
+  requirement_id: REQ-097
+  text: Given todo events and TODO.md, when init writes the line-ending rules,
+    then they also keep the todo events folder and TODO.md with LF line endings,
+    wherever the configuration puts them.

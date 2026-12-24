@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0013
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:45:27.258Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-151
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-470
+  requirement_id: REQ-151
+  text: Given an empty title, when add-todo runs, then it refuses and writes no
+    event.

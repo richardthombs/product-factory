@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0003
+type: RequirementAdded
+occurred_at: 2026-12-24T11:44:48.707Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 1
+payload:
+  requirement_id: REQ-150
+  feature_id: FEAT-050
+  description: The system shall keep todo events in a todo-events folder at the
+    repository root, which the configuration file can move, committed with the
+    branch like product events. It shall never use them when validating,
+    projecting, reconciling or comparing the product model.

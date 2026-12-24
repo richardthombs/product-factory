@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-469
+last_event_id: EVT-20261224-0012
+requirement_id: REQ-151
+revision: 2
+tests:
+  - TEST-507
+text: Given a title and a body, when add-todo runs, then one TodoAdded event is written with the next TODO id, and the todo is open.

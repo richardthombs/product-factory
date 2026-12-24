@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-466
+last_event_id: EVT-20261224-0005
+requirement_id: REQ-150
+revision: 2
+tests:
+  - TEST-504
+text: Given a repository with todo events, when the product model is rebuilt, then the product model is the same as without them.

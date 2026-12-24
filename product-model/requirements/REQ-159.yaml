@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-487
+description: The MCP server shall offer list_todos, which lists open todos by default, or those with a given status.
+feature_id: FEAT-052
+id: REQ-159
+last_event_id: EVT-20261224-0057
+revision: 2

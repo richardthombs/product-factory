@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-495
+description: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
+feature_id: FEAT-053
+id: REQ-163
+last_event_id: EVT-20261224-0078
+revision: 2

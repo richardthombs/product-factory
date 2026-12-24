@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0062
+type: TestCreated
+occurred_at: 2026-12-24T11:48:27.929Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-488
+        expected_revision: 1
+payload:
+  test_id: TEST-526
+  acceptance_criterion_id: AC-488
+  description: The Todos panel shows the open todos, and the done and dropped
+    todos in groups that start collapsed.

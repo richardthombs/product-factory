@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-493
+  - AC-494
+description: The review server shall accept todo changes only when it is running on a loopback address, and only from its own pages, checked by the Host and Origin headers as for MCP. When it is not on a loopback address, the Todos panel is read-only.
+feature_id: FEAT-053
+id: REQ-162
+last_event_id: EVT-20261224-0075
+revision: 3

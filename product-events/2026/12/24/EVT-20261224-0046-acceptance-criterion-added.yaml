@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0046
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:47:31.856Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-157
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-483
+  requirement_id: REQ-157
+  text: Given a TODO.md that does not match the todo events, when check runs, then
+    it fails.

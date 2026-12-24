@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-487
+description: list_todos returns only open todos by default, and only done or only dropped todos when given that status.
+id: TEST-525
+last_event_id: EVT-20261224-0058
+revision: 1

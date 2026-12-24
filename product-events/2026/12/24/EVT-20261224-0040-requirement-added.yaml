@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0040
+type: RequirementAdded
+occurred_at: 2026-12-24T11:47:08.775Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-051
+        expected_revision: 1
+payload:
+  requirement_id: REQ-156
+  feature_id: FEAT-051
+  description: "The system shall replay todo events in timestamp order into the
+    current todo list: each todo's id, title, body, status, and when it was
+    added and last changed."

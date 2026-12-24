@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0052
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:47:52.525Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-158
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-485
+  requirement_id: REQ-158
+  text: Given a call that the command would refuse, when it is made through MCP,
+    then it is refused with the same reason.

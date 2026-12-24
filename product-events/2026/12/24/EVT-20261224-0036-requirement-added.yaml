@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0036
+type: RequirementAdded
+occurred_at: 2026-12-24T11:46:53.315Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 6
+payload:
+  requirement_id: REQ-155
+  feature_id: FEAT-050
+  description: The system shall provide list-todos, which lists open todos by
+    default and every todo with --all.

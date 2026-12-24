@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0077
+type: RequirementAdded
+occurred_at: 2026-12-24T11:49:20.966Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-053
+        expected_revision: 4
+payload:
+  requirement_id: REQ-163
+  feature_id: FEAT-053
+  description: The Todos panel shall update without reloading when todo events
+    change, whether the change came from the panel, a command or MCP.

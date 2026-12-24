@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0060
+type: RequirementAdded
+occurred_at: 2026-12-24T11:48:21.277Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-053
+        expected_revision: 1
+payload:
+  requirement_id: REQ-160
+  feature_id: FEAT-053
+  description: The review UI shall have a Todos panel listing open todos with
+    their bodies rendered as Markdown, with done and dropped todos in separate
+    groups that start collapsed.

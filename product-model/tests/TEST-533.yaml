@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-495
+description: With the Todos panel open, a todo added by add-todo on the command line appears within five seconds without reloading.
+id: TEST-533
+last_event_id: EVT-20261224-0079
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-467
+description: On a branch that adds only todo events, branch-delta reports no product changes.
+id: TEST-505
+last_event_id: EVT-20261224-0007
+revision: 1

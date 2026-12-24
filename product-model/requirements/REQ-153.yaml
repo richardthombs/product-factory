@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-474
+  - AC-475
+  - AC-476
+  - AC-477
+  - AC-478
+description: The system shall provide complete-todo, which moves a todo from open to done; reopen-todo, from done to open; drop-todo, from open to dropped; and recover-todo, from dropped to open. Each refuses a todo that is not in the status it starts from.
+feature_id: FEAT-050
+id: REQ-153
+last_event_id: EVT-20261224-0031
+revision: 6

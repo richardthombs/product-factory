@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20261224-0043
+type: RequirementAdded
+occurred_at: 2026-12-24T11:47:20.264Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-051
+        expected_revision: 2
+payload:
+  requirement_id: REQ-157
+  feature_id: FEAT-051
+  description: The system shall write a generated TODO.md at the repository root,
+    which the configuration file can move. It shall have a header saying it is
+    generated and not to be edited, then Open, Done and Dropped sections, with
+    each todo as a heading of its id and title followed by its body. Every todo
+    command and rebuild regenerates it, and check fails when the committed file
+    is out of date.

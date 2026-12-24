@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0037
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:46:56.888Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-155
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-480
+  requirement_id: REQ-155
+  text: Given open, done and dropped todos, when list-todos runs, then only the
+    open ones are listed; with --all, all are listed with their status.

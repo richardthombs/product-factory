@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-478
+last_event_id: EVT-20261224-0032
+requirement_id: REQ-153
+revision: 2
+tests:
+  - TEST-516
+text: Given a todo in a status other than the one a status command starts from, when that command runs, then it refuses, says the todo's status, and writes no event.

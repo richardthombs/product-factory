@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0015
+type: RequirementAdded
+occurred_at: 2026-12-24T11:45:34.579Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 3
+payload:
+  requirement_id: REQ-152
+  feature_id: FEAT-050
+  description: The system shall provide change-todo, which changes a todo's title,
+    body or both, or removes its body, and refuses when nothing would change.

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0067
+type: TestCreated
+occurred_at: 2026-12-24T11:48:45.387Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-490
+        expected_revision: 1
+payload:
+  test_id: TEST-528
+  acceptance_criterion_id: AC-490
+  description: Adding a todo with a title and a body in the Todos panel writes the
+    same TodoAdded event as add-todo, and the todo appears as open.

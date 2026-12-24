@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-008
+description: Projects todo events into the current todo list and a generated Markdown file.
+id: FEAT-051
+last_event_id: EVT-20261224-0043
+name: Project the todo list
+requirement_ids:
+  - REQ-156
+  - REQ-157
+revision: 3
+status: active

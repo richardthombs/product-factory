@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-470
+description: add-todo with an empty or blank title is refused and writes no event.
+id: TEST-508
+last_event_id: EVT-20261224-0014
+revision: 1

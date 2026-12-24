@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0022
+type: RequirementAdded
+occurred_at: 2026-12-24T11:45:59.947Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 4
+payload:
+  requirement_id: REQ-153
+  feature_id: FEAT-050
+  description: The system shall provide complete-todo, which moves a todo from
+    open to done; reopen-todo, from done to open; drop-todo, from open to
+    dropped; and recover-todo, from dropped to open. Each refuses a todo that is
+    not in the status it starts from.

@@ -86,4 +86,13 @@ capabilities:
       - FEAT-049
     status: delivered
     status_reason: "All its features are implemented: branch delta, reconciliation, derived work packages, and recording, reviewing and tracking delivery of work packages, with the Branch delta tab (FEAT-048)."
+  - capability_id: CAP-008
+    capability_name: Keep a todo list
+    feature_ids:
+      - FEAT-050
+      - FEAT-051
+      - FEAT-052
+      - FEAT-053
+    status: scoped
+    status_reason: Features, requirements, acceptance criteria and test scenarios agreed with the product owner.
 product_id: PROD-001

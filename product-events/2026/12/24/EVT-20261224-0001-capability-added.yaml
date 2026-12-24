@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261224-0001
+type: CapabilityAdded
+occurred_at: 2026-12-24T11:44:07.367Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  capability_id: CAP-008
+  name: Keep a todo list
+  description: Lets users note reminders they don't want to forget but aren't
+    ready to work on. Todos are recorded as events in their own event store,
+    separate from the product events, and projected into their own todo list.
+    They never change the product model.

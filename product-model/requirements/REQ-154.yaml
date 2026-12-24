@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-479
+description: The system shall validate todo events against their schemas and status rules, and check shall include that validation.
+feature_id: FEAT-050
+id: REQ-154
+last_event_id: EVT-20261224-0034
+revision: 2

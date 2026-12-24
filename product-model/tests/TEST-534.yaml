@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-496
+description: init's line-ending rules in .gitattributes keep the todo events folder and TODO.md with LF line endings, at their default places and where the configuration moves them.
+id: TEST-534
+last_event_id: EVT-20261224-0081
+revision: 1

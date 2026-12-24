@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-477
+description: recover-todo on a dropped todo writes one event and the projected todo is open.
+id: TEST-515
+last_event_id: EVT-20261224-0030
+revision: 1

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-473
+description: change-todo giving the todo's current title and body is refused, says nothing would change, and writes no event.
+id: TEST-511
+last_event_id: EVT-20261224-0021
+revision: 1

@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-008
+description: Shows the todo list in the review UI and lets users add and manage todos there.
+id: FEAT-053
+last_event_id: EVT-20261224-0077
+name: Manage todos in the review UI
+requirement_ids:
+  - REQ-160
+  - REQ-161
+  - REQ-162
+  - REQ-163
+revision: 5
+status: active

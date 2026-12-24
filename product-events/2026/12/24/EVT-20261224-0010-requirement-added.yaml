@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0010
+type: RequirementAdded
+occurred_at: 2026-12-24T11:45:15.898Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 2
+payload:
+  requirement_id: REQ-151
+  feature_id: FEAT-050
+  description: The system shall provide add-todo, which takes a title and an
+    optional Markdown body, allocates the next TODO-nnn id and records the todo
+    as open.

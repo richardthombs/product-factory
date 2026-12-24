@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-494
+description: With the review server on a non-loopback address, the Todos panel shows no actions and a todo change request is refused.
+id: TEST-532
+last_event_id: EVT-20261224-0076
+revision: 1

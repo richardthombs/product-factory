@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-495
+last_event_id: EVT-20261224-0079
+requirement_id: REQ-163
+revision: 2
+tests:
+  - TEST-533
+text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.

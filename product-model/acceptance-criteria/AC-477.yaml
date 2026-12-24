@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-477
+last_event_id: EVT-20261224-0030
+requirement_id: REQ-153
+revision: 2
+tests:
+  - TEST-515
+text: Given a dropped todo, when recover-todo runs, then the todo is open.

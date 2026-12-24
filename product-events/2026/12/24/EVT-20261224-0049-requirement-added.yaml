@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0049
+type: RequirementAdded
+occurred_at: 2026-12-24T11:47:42.045Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-052
+        expected_revision: 1
+payload:
+  requirement_id: REQ-158
+  feature_id: FEAT-052
+  description: The MCP server shall offer add_todo, change_todo, complete_todo,
+    reopen_todo, drop_todo and recover_todo, which make the same changes as the
+    commands, with the same checks, and, like the other change tools, are
+    offered only on a loopback address.
