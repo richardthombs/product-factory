@@ -9,8 +9,9 @@ acceptance_criterion_ids:
   - AC-261
   - AC-262
   - AC-263
+  - AC-496
 description: The system shall add Product Factory's line-ending rules to .gitattributes between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules keep the product events and product model folders, wherever the configuration puts them, with LF line endings on every platform, as the commands write them.
 feature_id: FEAT-031
 id: REQ-097
-last_event_id: EVT-20261220-0198
-revision: 8
+last_event_id: EVT-20261224-0080
+revision: 9

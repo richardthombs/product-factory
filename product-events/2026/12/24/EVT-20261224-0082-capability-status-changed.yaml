@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0082
+type: CapabilityStatusChanged
+occurred_at: 2026-12-24T11:49:46.740Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-008
+        expected_revision: 5
+payload:
+  capability_id: CAP-008
+  status: scoped
+  reason: Features, requirements, acceptance criteria and test scenarios agreed
+    with the product owner.

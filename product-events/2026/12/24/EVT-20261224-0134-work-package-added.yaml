@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0134
+type: WorkPackageAdded
+occurred_at: 2026-12-24T11:56:24.345Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-028
+  name: Document and try the todo list
+  brief: >-
+    Documents the todo list and has the product owner try it (CAP-008).
+
+
+    - Document the todo commands, the todo events folder, TODO.md and their
+    settings, the MCP tools and the Todos view in the README and AGENTS.md.
+
+    - The product owner tries the todo list on the command line, through MCP and
+    in the review UI.
+  size: small

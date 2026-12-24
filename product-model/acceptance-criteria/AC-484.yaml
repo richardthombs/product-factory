@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-484
+last_event_id: EVT-20261224-0051
+requirement_id: REQ-158
+revision: 2
+tests:
+  - TEST-522
+text: Given the MCP server on a loopback address, when add_todo is called, then the same event is written as add-todo would write.

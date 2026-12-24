@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-480
+description: list-todos lists only the open todos; list-todos --all lists open, done and dropped todos, each with its status.
+id: TEST-518
+last_event_id: EVT-20261224-0038
+revision: 1

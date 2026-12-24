@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0069
+type: TestCreated
+occurred_at: 2026-12-24T11:48:52.658Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-491
+        expected_revision: 1
+payload:
+  test_id: TEST-529
+  acceptance_criterion_id: AC-491
+  description: The Todos panel offers change, complete and drop for an open todo,
+    change and reopen for a done one, and change and recover for a dropped one,
+    and no other actions.

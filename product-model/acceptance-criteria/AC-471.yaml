@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-471
+last_event_id: EVT-20261224-0017
+requirement_id: REQ-152
+revision: 2
+tests:
+  - TEST-509
+text: Given a todo, when change-todo gives a new title, then one TodoChanged event records only the title.

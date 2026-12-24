@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-481
+description: "The system shall replay todo events in timestamp order into the current todo list: each todo's id, title, body, status, and when it was added and last changed."
+feature_id: FEAT-051
+id: REQ-156
+last_event_id: EVT-20261224-0041
+revision: 2

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0068
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:48:49.042Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-161
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-491
+  requirement_id: REQ-161
+  text: Given an open todo, when it is shown, then it offers change, complete and
+    drop, but not reopen or recover; a done todo offers change and reopen, and a
+    dropped todo offers change and recover.

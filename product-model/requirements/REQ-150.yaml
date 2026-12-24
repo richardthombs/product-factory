@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-466
+  - AC-467
+  - AC-468
+description: The system shall keep todo events in a todo-events folder at the repository root, which the configuration file can move, committed with the branch like product events. It shall never use them when validating, projecting, reconciling or comparing the product model.
+feature_id: FEAT-050
+id: REQ-150
+last_event_id: EVT-20261224-0008
+revision: 4

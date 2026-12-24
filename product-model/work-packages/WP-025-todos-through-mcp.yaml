@@ -1,0 +1,89 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Delivers the todo tools on the review server's MCP endpoint (REQ-158, REQ-159).
+
+  - **Change tools** add_todo, change_todo, complete_todo, reopen_todo, drop_todo and recover_todo, made from the todo commands' own specs as the product change tools are, so they make the same changes with the same refusals (AC-484, AC-485).
+  - **Only on a loopback address**, like the other change tools (AC-486).
+  - **list_todos**, with an optional status, returning open todos by default (AC-487).
+
+  Reuse `registerChangeTools`' pattern and the shared change queue, so todo and product changes are made one at a time. The tools take the server's todo events folder, not an argument. list_todos reads the todo list from the in-memory projection.
+
+  The UI panel comes in later packages.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-484
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the MCP server on a loopback address, when add_todo is called, then the same event is written as add-todo would write.
+      - acceptance_criterion_id: AC-485
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a call that the command would refuse, when it is made through MCP, then it is refused with the same reason.
+      - acceptance_criterion_id: AC-486
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the MCP server on a non-loopback address, when its tools are listed, then no todo change tools are offered.
+      - acceptance_criterion_id: AC-487
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given.
+    description: The todo change tools and list_todos on the MCP endpoint.
+    evidence:
+      commit: 1f3d8b83aee9ca09298a915f26eb786e98752973
+      runs:
+        - commit: 271715c3a3c0740c26a5c71dd6655180217368ec
+          dirty: true
+          platform: windows
+          run_id: 20261224T123438543Z-d1c744
+          source: local
+    id: DEL-037
+    kind: criteria
+    last_event_id: EVT-20261224-0160
+    name: Todo tools
+    out_of_date: false
+    revision: 6
+    status: done
+depends_on:
+  - WP-024
+evidence:
+  commit: ba0cfd72879817f4a251f16622ac8c1439e4197c
+  runs:
+    - commit: 883f2aa232f5a1029bf304fbe4ef6d1f589e90b5
+      dirty: true
+      platform: windows
+      run_id: 20261224T131824663Z-d1d8af
+      source: local
+id: WP-025
+last_event_id: EVT-20261224-0190
+name: Todos through MCP
+out_of_date: false
+revision: 3
+size: small
+status: delivered

@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-490
+  - AC-491
+  - AC-492
+  - AC-499
+  - AC-500
+description: The Todos panel shall let users add a todo, and change, complete, reopen, drop or recover one, offering only the actions the todo's status allows. Each action makes the same change as the command, with the same checks, and shows the reason when one is refused.
+feature_id: FEAT-053
+id: REQ-161
+last_event_id: EVT-20261224-0174
+revision: 6

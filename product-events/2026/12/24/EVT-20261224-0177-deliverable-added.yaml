@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261224-0177
+type: DeliverableAdded
+occurred_at: 2026-12-24T13:13:18.755Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-042
+  work_package_id: WP-029
+  kind: criteria
+  name: Todo tree and editor
+  description: The todo tree on the left, and the selected todo or the editor on the right.

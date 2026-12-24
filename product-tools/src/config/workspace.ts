@@ -15,6 +15,9 @@ export type Workspace = {
   /** PRODUCT_TEST_EVENTS_DIR when set, otherwise the configured folder. */
   testEvents: string;
   branchDelta: string;
+  todoEvents: string;
+  /** The generated todo list file. */
+  todoList: string;
 };
 
 /**
@@ -40,5 +43,7 @@ export function workspaceAt(root: string, cwd: string = root, env: NodeJS.Proces
     productModel: at(config.folders.productModel),
     testEvents: override && override.trim().length > 0 ? path.resolve(cwd, override) : at(config.folders.testEvents),
     branchDelta: at(config.folders.branchDelta),
+    todoEvents: at(config.folders.todoEvents),
+    todoList: at(config.files.todoList),
   };
 }

@@ -1,0 +1,18 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-008
+description: Records todos as events in a todo event store, separate from the product events, with commands to add, change, complete, reopen, drop and recover them.
+id: FEAT-050
+last_event_id: EVT-20261224-0157
+name: Record todos
+requirement_ids:
+  - REQ-150
+  - REQ-151
+  - REQ-152
+  - REQ-153
+  - REQ-154
+  - REQ-155
+revision: 9
+status: implemented
+status_reason: Built in WP-023 and WP-024.

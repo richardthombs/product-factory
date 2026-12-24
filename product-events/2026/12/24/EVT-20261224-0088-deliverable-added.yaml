@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261224-0088
+type: DeliverableAdded
+occurred_at: 2026-12-24T11:52:30.567Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-032
+  work_package_id: WP-023
+  kind: criteria
+  name: Add and list todos
+  description: add-todo, list-todos and the todo projection.

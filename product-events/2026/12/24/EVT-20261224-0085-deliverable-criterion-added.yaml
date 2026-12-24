@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261224-0085
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:52:14.929Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-031
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-031
+  acceptance_criterion_id: AC-466
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given a repository with todo events, when the product model is rebuilt,
+      then the product model is the same as without them.

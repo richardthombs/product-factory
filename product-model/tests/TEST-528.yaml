@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-490
+description: Adding a todo with a title and a body in the Todos panel writes the same TodoAdded event as add-todo, and the todo appears as open.
+id: TEST-528
+last_event_id: EVT-20261224-0067
+revision: 1

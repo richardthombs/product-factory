@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-482
+last_event_id: EVT-20261224-0045
+requirement_id: REQ-157
+revision: 2
+tests:
+  - TEST-520
+text: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading.

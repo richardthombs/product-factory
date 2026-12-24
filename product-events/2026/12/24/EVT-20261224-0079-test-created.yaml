@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0079
+type: TestCreated
+occurred_at: 2026-12-24T11:49:28.423Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-495
+        expected_revision: 1
+payload:
+  test_id: TEST-533
+  acceptance_criterion_id: AC-495
+  description: With the Todos panel open, a todo added by add-todo on the command
+    line appears within five seconds without reloading.

@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0072
+type: RequirementAdded
+occurred_at: 2026-12-24T11:49:03.176Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-053
+        expected_revision: 3
+payload:
+  requirement_id: REQ-162
+  feature_id: FEAT-053
+  description: The review server shall accept todo changes only when it is running
+    on a loopback address, and only from its own pages, checked by the Host and
+    Origin headers as for MCP. When it is not on a loopback address, the Todos
+    panel is read-only.

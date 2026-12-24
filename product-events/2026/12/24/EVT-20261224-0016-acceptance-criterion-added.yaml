@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0016
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:45:37.791Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-152
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-471
+  requirement_id: REQ-152
+  text: Given a todo, when change-todo gives a new title, then one TodoChanged
+    event records only the title.

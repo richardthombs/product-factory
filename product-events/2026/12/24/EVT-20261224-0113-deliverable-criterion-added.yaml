@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261224-0113
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:54:43.731Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-037
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-037
+  acceptance_criterion_id: AC-484
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given the MCP server on a loopback address, when add_todo is called, then
+      the same event is written as add-todo would write.

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0011
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:45:19.754Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-151
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-469
+  requirement_id: REQ-151
+  text: Given a title and a body, when add-todo runs, then one TodoAdded event is
+    written with the next TODO id, and the todo is open.

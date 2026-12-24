@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-476
+description: drop-todo on an open todo writes one event and the projected todo is dropped.
+id: TEST-514
+last_event_id: EVT-20261224-0028
+revision: 1

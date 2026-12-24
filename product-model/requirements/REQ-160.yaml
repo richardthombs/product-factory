@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-488
+  - AC-489
+  - AC-497
+  - AC-498
+description: The review UI shall have a Todos panel listing open todos with their bodies rendered as Markdown, with done and dropped todos in separate groups that start collapsed.
+feature_id: FEAT-053
+id: REQ-160
+last_event_id: EVT-20261224-0170
+revision: 5

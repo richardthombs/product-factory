@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0038
+type: TestCreated
+occurred_at: 2026-12-24T11:47:00.539Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-480
+        expected_revision: 1
+payload:
+  test_id: TEST-518
+  acceptance_criterion_id: AC-480
+  description: list-todos lists only the open todos; list-todos --all lists open,
+    done and dropped todos, each with its status.

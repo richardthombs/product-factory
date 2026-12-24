@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0081
+type: TestCreated
+occurred_at: 2026-12-24T11:49:42.883Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-496
+        expected_revision: 1
+payload:
+  test_id: TEST-534
+  acceptance_criterion_id: AC-496
+  description: init's line-ending rules in .gitattributes keep the todo events
+    folder and TODO.md with LF line endings, at their default places and where
+    the configuration moves them.

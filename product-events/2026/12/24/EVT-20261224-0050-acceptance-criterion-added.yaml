@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0050
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:47:45.792Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-158
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-484
+  requirement_id: REQ-158
+  text: Given the MCP server on a loopback address, when add_todo is called, then
+    the same event is written as add-todo would write.

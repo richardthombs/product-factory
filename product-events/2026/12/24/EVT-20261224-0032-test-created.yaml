@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0032
+type: TestCreated
+occurred_at: 2026-12-24T11:46:38.292Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-478
+        expected_revision: 1
+payload:
+  test_id: TEST-516
+  acceptance_criterion_id: AC-478
+  description: complete-todo, reopen-todo, drop-todo and recover-todo each refuse
+    a todo in any status they do not start from, name its status, and write no
+    event.

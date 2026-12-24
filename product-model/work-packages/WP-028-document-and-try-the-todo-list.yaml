@@ -1,0 +1,50 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Documents the todo list and has the product owner try it (CAP-008).
+
+  - Document the todo commands, the todo events folder, TODO.md and their settings, the MCP tools and the Todos view in the README and AGENTS.md.
+  - The product owner tries the todo list on the command line, through MCP and in the review UI.
+context: []
+deliverables:
+  - description: The todo commands, folder, file, settings, MCP tools and Todos view in the README and AGENTS.md.
+    done_when: The README and AGENTS.md describe the todo commands, the todo events folder and TODO.md with their settings, the MCP todo tools and the Todos view.
+    evidence:
+      commit: 58460f524b52eff66bc9f820a218d5f5bece13f1
+    id: DEL-040
+    kind: task
+    last_event_id: EVT-20261224-0166
+    name: Document the todo list
+    out_of_date: false
+    revision: 2
+    status: done
+    status_reason: The README, product-tools/README.md, docs/configuration.md and AGENTS.md describe the todo list.
+  - description: The product owner tries the todo list.
+    done_when: The product owner has tried the todo list on the command line, through MCP and in the review UI, and said whether it works or what to change.
+    evidence:
+      commit: ecc005afdc268929d0bcd31e79acf53df72e9dba
+    id: DEL-041
+    kind: owner_action
+    last_event_id: EVT-20261224-0187
+    name: Try the todo list
+    out_of_date: false
+    revision: 2
+    status: done
+    status_reason: The product owner tried the todo list and is happy with it.
+depends_on:
+  - WP-023
+  - WP-024
+  - WP-025
+  - WP-026
+  - WP-027
+  - WP-029
+evidence:
+  commit: ba0cfd72879817f4a251f16622ac8c1439e4197c
+id: WP-028
+last_event_id: EVT-20261224-0194
+name: Document and try the todo list
+out_of_date: false
+revision: 8
+size: small
+status: delivered

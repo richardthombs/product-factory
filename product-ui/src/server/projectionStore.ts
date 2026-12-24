@@ -58,7 +58,7 @@ export type ProjectionStore = {
  * it only when something it was built from has changed.
  *
  * Before every answer it checks, cheaply, whether anything changed:
- * - the timestamps of the event and test result folders and the folders inside
+ * - the timestamps of the event, test result and todo event folders and the folders inside
  *   them, which change whenever a file in them is added, removed or replaced,
  *   as Git does when switching branch;
  * - the configuration file, and Git's HEAD and the branch it points to;
@@ -73,6 +73,7 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
   const caches = createProjectionCaches();
   const watchers = new Map<string, FSWatcher>();
   let testEventsFolder = options.testEventsDir ? path.resolve(options.testEventsDir) : configuredTestEvents();
+  let todoEventsFolder = configuredTodoEvents();
   let snapshot: ProjectionSnapshot | undefined;
   let lastSignature: string | undefined;
   let dirty = true;
@@ -126,8 +127,16 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
     }
   }
 
+  function configuredTodoEvents(): string | undefined {
+    try {
+      return workspaceAt(repoRoot).todoEvents;
+    } catch {
+      return undefined;
+    }
+  }
+
   function watchedFolders(): string[] {
-    return [eventsRoot, ...(testEventsFolder ? [testEventsFolder] : [])];
+    return [eventsRoot, ...(testEventsFolder ? [testEventsFolder] : []), ...(todoEventsFolder ? [todoEventsFolder] : [])];
   }
 
   /** Watches each folder that exists and is not yet watched. A folder that does not exist yet is caught by the signature. */
@@ -254,6 +263,7 @@ export function createProjectionStore(options: ProjectionStoreOptions): Projecti
     if (!options.testEventsDir) {
       testEventsFolder = configuredTestEvents() ?? testEventsFolder;
     }
+    todoEventsFolder = configuredTodoEvents() ?? todoEventsFolder;
     const response = await loadProjection(eventsRoot, options.testEventsDir, { caches, onFileRead: options.onFileRead });
     const built = { response, index: response.status === "ok" ? buildEntityIndex(response.projection) : undefined };
     snapshot = built;

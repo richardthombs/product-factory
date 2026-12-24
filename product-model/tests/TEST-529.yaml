@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-491
+description: The Todos panel offers change, complete and drop for an open todo, change and reopen for a done one, and change and recover for a dropped one, and no other actions.
+id: TEST-529
+last_event_id: EVT-20261224-0069
+revision: 1

@@ -1,0 +1,194 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Delivers changing todos and moving them between statuses, with validation and the line-ending rules (REQ-152, REQ-153, REQ-154, and AC-496 under REQ-097).
+
+  - **change-todo** with `--title`, `--body` or `--body-file`, and `--no-body` to remove the body. It records only what differs in a `TodoChanged` event, and refuses when nothing would change (AC-471, AC-472, AC-473). It works on a todo in any status.
+  - **complete-todo, reopen-todo, drop-todo, recover-todo**: open to done, done to open, open to dropped, and dropped to open, as `TodoCompleted`, `TodoReopened`, `TodoDropped` and `TodoRecovered` events. Each refuses a todo in any other status, naming its status (AC-474 to AC-478).
+  - **Validation** of todo events against their schemas and these status rules, also run by check, which names the event that breaks a rule (AC-479).
+  - **Line-ending rules**: init's .gitattributes block also keeps the todo events folder and TODO.md with LF line endings, wherever the configuration puts them (AC-496). Bump the block's version.
+
+  Reuse the todo store, projection and TODO.md writer from WP-023. Each command rewrites TODO.md and publishes the notification as add-todo does.
+
+  Later packages add the MCP tools and the UI panel.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-471
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a todo, when change-todo gives a new title, then one TodoChanged event records only the title.
+      - acceptance_criterion_id: AC-472
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a todo with a body, when change-todo removes the body, then the todo has no body.
+      - acceptance_criterion_id: AC-473
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given values that match the todo's current ones, when change-todo runs, then it refuses and writes no event.
+    description: change-todo, changing a todo's title or body.
+    evidence:
+      commit: 0936c79899d78acf86006f37bbc1d5ae71f07e30
+      runs:
+        - commit: cdb833ad3d2e26a056715be8784b25d744cc7268
+          dirty: true
+          platform: windows
+          run_id: 20261224T122053372Z-5ffaed
+          source: local
+    id: DEL-034
+    kind: criteria
+    last_event_id: EVT-20261224-0153
+    name: Change todos
+    out_of_date: false
+    revision: 5
+    status: done
+  - criteria:
+      - acceptance_criterion_id: AC-474
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an open todo, when complete-todo runs, then the todo is done.
+      - acceptance_criterion_id: AC-475
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a done todo, when reopen-todo runs, then the todo is open.
+      - acceptance_criterion_id: AC-476
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an open todo, when drop-todo runs, then the todo is dropped.
+      - acceptance_criterion_id: AC-477
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a dropped todo, when recover-todo runs, then the todo is open.
+      - acceptance_criterion_id: AC-478
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a todo in a status other than the one a status command starts from, when that command runs, then it refuses, says the todo's status, and writes no event.
+      - acceptance_criterion_id: AC-479
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a todo event that breaks a status rule, when check runs, then it fails and names the event.
+      - acceptance_criterion_id: AC-480
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status.
+    description: complete-todo, reopen-todo, drop-todo and recover-todo, with validation of the status rules.
+    evidence:
+      commit: 0936c79899d78acf86006f37bbc1d5ae71f07e30
+      runs:
+        - commit: cdb833ad3d2e26a056715be8784b25d744cc7268
+          dirty: true
+          platform: windows
+          run_id: 20261224T122053372Z-5ffaed
+          source: local
+    id: DEL-035
+    kind: criteria
+    last_event_id: EVT-20261224-0154
+    name: Todo statuses
+    out_of_date: false
+    revision: 9
+    status: done
+  - criteria:
+      - acceptance_criterion_id: AC-496
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given todo events and TODO.md, when init writes the line-ending rules, then they also keep the todo events folder and TODO.md with LF line endings, wherever the configuration puts them.
+    description: init keeps the todo events and TODO.md with LF line endings.
+    evidence:
+      commit: 0936c79899d78acf86006f37bbc1d5ae71f07e30
+      runs:
+        - commit: cdb833ad3d2e26a056715be8784b25d744cc7268
+          dirty: true
+          platform: windows
+          run_id: 20261224T122053372Z-5ffaed
+          source: local
+    id: DEL-036
+    kind: criteria
+    last_event_id: EVT-20261224-0155
+    name: Line-ending rules for todos
+    out_of_date: false
+    revision: 3
+    status: done
+depends_on:
+  - WP-023
+evidence:
+  commit: ba0cfd72879817f4a251f16622ac8c1439e4197c
+  runs:
+    - commit: 883f2aa232f5a1029bf304fbe4ef6d1f589e90b5
+      dirty: true
+      platform: windows
+      run_id: 20261224T131824663Z-d1d8af
+      source: local
+id: WP-024
+last_event_id: EVT-20261224-0189
+name: Change todos and their status
+out_of_date: false
+revision: 3
+size: medium
+status: delivered

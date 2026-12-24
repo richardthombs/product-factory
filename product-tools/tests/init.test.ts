@@ -54,7 +54,7 @@ const AGENTS: BlockCase = { file: "AGENTS.md", template: "agent-instructions.md"
 const GITATTRIBUTES: BlockCase = { file: ".gitattributes", template: "gitattributes.txt", name: "line-endings", style: "hash", label: "line-ending rules", comment: (text) => `# ${text}` };
 const GITIGNORE: BlockCase = { file: ".gitignore", template: "gitignore.txt", name: "ignore-rules", style: "hash", label: "ignore rules", comment: (text) => `# ${text}` };
 
-const DEFAULT_FOLDERS = { productEvents: "product-events", productModel: "product-model", testEvents: "test-events", branchDelta: "branch-delta" };
+const DEFAULT_FOLDERS = { productEvents: "product-events", productModel: "product-model", testEvents: "test-events", branchDelta: "branch-delta", todoEvents: "todo-events", todoList: "TODO.md" };
 
 /** The block init writes for a case, with the default folders, from BEGIN to END. */
 async function currentBlock(block: BlockCase, eol = "\n"): Promise<string> {
@@ -73,7 +73,7 @@ async function createsFile(block: BlockCase, expected: string[]): Promise<void> 
   await init({ cwd: root });
   const text = await read(root, block.file);
   const lines = text.split("\n");
-  const prefix = `${block.style === "html" ? "<!-- " : "# "}BEGIN product-factory ${block.name} version 1 sha256:`;
+  const prefix = `${block.style === "html" ? "<!-- " : "# "}BEGIN product-factory ${block.name} version ${(await blockSpec(block, DEFAULT_FOLDERS)).version} sha256:`;
   expect(lines[0].startsWith(prefix), lines[0]).toBe(true);
   expect(text.trimEnd().split("\n").at(-1)).toBe(block.comment(`END product-factory ${block.name}`));
   for (const part of expected) {

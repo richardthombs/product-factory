@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0034
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:46:46.051Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-154
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-479
+  requirement_id: REQ-154
+  text: Given a todo event that breaks a status rule, when check runs, then it
+    fails and names the event.

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-478
+description: complete-todo, reopen-todo, drop-todo and recover-todo each refuse a todo in any status they do not start from, name its status, and write no event.
+id: TEST-516
+last_event_id: EVT-20261224-0032
+revision: 1

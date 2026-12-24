@@ -1375,3 +1375,87 @@ code {
 .pf-delta__planned--none {
   color: var(--pf-warning-text);
 }
+/* The todo list: reminders kept outside the product model, laid out like the other views. */
+.pf-todos__add {
+  display: block;
+  margin: 0 0 0.75rem;
+}
+
+.pf-todos__add[aria-pressed="true"] {
+  background: var(--pf-selected);
+}
+
+.pf-tree__item--todo-group > .pf-tree__row {
+  font-weight: 600;
+}
+
+.pf-todos__empty {
+  color: var(--pf-muted);
+}
+
+.pf-tree__children > .pf-todos__empty {
+  padding: 0.2rem 0.35rem 0.2rem 1.45rem;
+}
+
+.pf-todos--invalid {
+  padding: 1rem 1.5rem;
+}
+
+/* The selected todo: its actions sit on the title's first line, their text on the same baseline as the title's. */
+.pf-todo__header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.pf-todo__header > .pf-details__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.pf-todo__actions {
+  flex: none;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pf-todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pf-todo-form__label {
+  margin-top: 0.5rem;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}
+
+.pf-todo-form__title,
+.pf-todo-form__body {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.pf-todo-form__body {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.pf-todo-form__actions {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.pf-todos__refusal {
+  margin: 0.5rem 0;
+  color: #cf222e;
+}

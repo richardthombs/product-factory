@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-482
+  - AC-483
+description: The system shall write a generated TODO.md at the repository root, which the configuration file can move. It shall have a header saying it is generated and not to be edited, then Open, Done and Dropped sections, with each todo as a heading of its id and title followed by its body. Every todo command and rebuild regenerates it, and check fails when the committed file is out of date.
+feature_id: FEAT-051
+id: REQ-157
+last_event_id: EVT-20261224-0046
+revision: 3

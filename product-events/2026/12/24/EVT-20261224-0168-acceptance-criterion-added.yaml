@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0168
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T13:12:27.180Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-160
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-497
+  requirement_id: REQ-160
+  text: Given todos, when the Todos tab opens, then the left lists each todo's id
+    and title in a tree of Open, Done and Dropped groups, with Open expanded and
+    Done and Dropped collapsed, and selecting a todo shows its full content,
+    with its body rendered, on the right.

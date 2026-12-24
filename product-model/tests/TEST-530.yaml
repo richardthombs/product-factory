@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-492
+description: Saving a todo with an empty title in the Todos panel shows the command's reason and writes no event.
+id: TEST-530
+last_event_id: EVT-20261224-0071
+revision: 1

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0008
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:45:08.788Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-150
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-468
+  requirement_id: REQ-150
+  text: Given a configuration that sets the todo events folder, when a todo
+    command runs, then it writes its event to that folder.

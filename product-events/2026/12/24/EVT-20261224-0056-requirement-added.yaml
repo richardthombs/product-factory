@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0056
+type: RequirementAdded
+occurred_at: 2026-12-24T11:48:07.079Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-052
+        expected_revision: 2
+payload:
+  requirement_id: REQ-159
+  feature_id: FEAT-052
+  description: The MCP server shall offer list_todos, which lists open todos by
+    default, or those with a given status.

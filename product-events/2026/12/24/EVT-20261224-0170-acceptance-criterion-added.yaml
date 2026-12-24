@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0170
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T13:12:35.955Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-160
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-498
+  requirement_id: REQ-160
+  text: Given a selected todo whose changes are allowed, when it is shown on the
+    right, then its actions sit on the line of its id and title, aligned with
+    them.

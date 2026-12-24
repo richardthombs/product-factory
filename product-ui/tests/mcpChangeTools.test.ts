@@ -54,7 +54,8 @@ describe("MCP tools that change the product model", () => {
     const server = await serve(store);
     const tools = new Map((await (await client(server)).listTools()).tools.map((tool) => [tool.name, tool]));
 
-    const commands = SUB_COMMAND_NAMES.filter((name) => /^(create|change|move|deprecate|add|remove|update|deliver)-|^set-.+-status$/.test(name));
+    // Todo commands change the todo list, not the product model; their tools are checked with the todo tools.
+    const commands = SUB_COMMAND_NAMES.filter((name) => /^(create|change|move|deprecate|add|remove|update|deliver)-|^set-.+-status$/.test(name) && !/-todos?$/.test(name));
     expect(commands).toHaveLength(38);
     expect(CHANGE_COMMANDS.map((spec) => spec.name).sort()).toEqual([...commands].sort());
     for (const command of commands) {

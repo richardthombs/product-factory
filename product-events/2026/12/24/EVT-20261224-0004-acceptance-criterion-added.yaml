@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0004
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:44:52.855Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-150
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-466
+  requirement_id: REQ-150
+  text: Given a repository with todo events, when the product model is rebuilt,
+    then the product model is the same as without them.

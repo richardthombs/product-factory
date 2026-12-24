@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 503
+test_count: 538
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1657,3 +1657,108 @@ tests:
   - acceptance_criterion_id: AC-465
     description: "Open the delta page on a branch that changed a work package's deliverable: the work package's row is collapsed and its deliverable hidden; selecting the deliverable expands the work package and shows it."
     id: TEST-503
+  - acceptance_criterion_id: AC-466
+    description: "Rebuild a product model from an event store with and without todo events and compare: the product model is identical."
+    id: TEST-504
+  - acceptance_criterion_id: AC-467
+    description: On a branch that adds only todo events, branch-delta reports no product changes.
+    id: TEST-505
+  - acceptance_criterion_id: AC-468
+    description: With the todo events folder moved by the configuration file, add-todo writes its event to that folder and nothing to todo-events.
+    id: TEST-506
+  - acceptance_criterion_id: AC-469
+    description: add-todo with a title and a Markdown body writes one TodoAdded event with the next TODO id, and the projected todo is open with that title and body.
+    id: TEST-507
+  - acceptance_criterion_id: AC-470
+    description: add-todo with an empty or blank title is refused and writes no event.
+    id: TEST-508
+  - acceptance_criterion_id: AC-471
+    description: change-todo with only a new title writes one TodoChanged event holding the title and no body.
+    id: TEST-509
+  - acceptance_criterion_id: AC-472
+    description: change-todo removing the body of a todo leaves the projected todo with no body.
+    id: TEST-510
+  - acceptance_criterion_id: AC-473
+    description: change-todo giving the todo's current title and body is refused, says nothing would change, and writes no event.
+    id: TEST-511
+  - acceptance_criterion_id: AC-474
+    description: complete-todo on an open todo writes one event and the projected todo is done.
+    id: TEST-512
+  - acceptance_criterion_id: AC-475
+    description: reopen-todo on a done todo writes one event and the projected todo is open.
+    id: TEST-513
+  - acceptance_criterion_id: AC-476
+    description: drop-todo on an open todo writes one event and the projected todo is dropped.
+    id: TEST-514
+  - acceptance_criterion_id: AC-477
+    description: recover-todo on a dropped todo writes one event and the projected todo is open.
+    id: TEST-515
+  - acceptance_criterion_id: AC-478
+    description: complete-todo, reopen-todo, drop-todo and recover-todo each refuse a todo in any status they do not start from, name its status, and write no event.
+    id: TEST-516
+  - acceptance_criterion_id: AC-479
+    description: check fails on a todo event store holding a status change that breaks a status rule, naming that event.
+    id: TEST-517
+  - acceptance_criterion_id: AC-480
+    description: list-todos lists only the open todos; list-todos --all lists open, done and dropped todos, each with its status.
+    id: TEST-518
+  - acceptance_criterion_id: AC-481
+    description: Projecting the same todo events twice, given in different orders, gives identical todo lists with each todo's id, title, body, status and times.
+    id: TEST-519
+  - acceptance_criterion_id: AC-482
+    description: TODO.md generated from open, done and dropped todos has the generated header and puts each todo, with its body beneath its id and title, in the section for its status.
+    id: TEST-520
+  - acceptance_criterion_id: AC-483
+    description: check fails when the committed TODO.md does not match the todo events, and passes once rebuild regenerates it.
+    id: TEST-521
+  - acceptance_criterion_id: AC-484
+    description: add_todo through MCP on a loopback address writes the same TodoAdded event as add-todo, and each other todo tool changes the todo as its command does.
+    id: TEST-522
+  - acceptance_criterion_id: AC-485
+    description: A todo tool call that its command would refuse, such as completing a done todo, is refused through MCP with the command's reason and writes no event.
+    id: TEST-523
+  - acceptance_criterion_id: AC-486
+    description: The MCP server on a non-loopback address lists list_todos but none of the todo change tools.
+    id: TEST-524
+  - acceptance_criterion_id: AC-487
+    description: list_todos returns only open todos by default, and only done or only dropped todos when given that status.
+    id: TEST-525
+  - acceptance_criterion_id: AC-488
+    description: The Todos panel shows the open todos, and the done and dropped todos in groups that start collapsed.
+    id: TEST-526
+  - acceptance_criterion_id: AC-489
+    description: A todo body with a heading, a list and a link is rendered as Markdown in the Todos panel.
+    id: TEST-527
+  - acceptance_criterion_id: AC-490
+    description: Adding a todo with a title and a body in the Todos panel writes the same TodoAdded event as add-todo, and the todo appears as open.
+    id: TEST-528
+  - acceptance_criterion_id: AC-491
+    description: The Todos panel offers change, complete and drop for an open todo, change and reopen for a done one, and change and recover for a dropped one, and no other actions.
+    id: TEST-529
+  - acceptance_criterion_id: AC-492
+    description: Saving a todo with an empty title in the Todos panel shows the command's reason and writes no event.
+    id: TEST-530
+  - acceptance_criterion_id: AC-493
+    description: A todo change request to the review server with another site's Origin, or another Host, is refused and writes no event.
+    id: TEST-531
+  - acceptance_criterion_id: AC-494
+    description: With the review server on a non-loopback address, the Todos panel shows no actions and a todo change request is refused.
+    id: TEST-532
+  - acceptance_criterion_id: AC-495
+    description: With the Todos panel open, a todo added by add-todo on the command line appears within five seconds without reloading.
+    id: TEST-533
+  - acceptance_criterion_id: AC-496
+    description: init's line-ending rules in .gitattributes keep the todo events folder and TODO.md with LF line endings, at their default places and where the configuration moves them.
+    id: TEST-534
+  - acceptance_criterion_id: AC-497
+    description: The Todos tab lists todos by id and title in Open, Done and Dropped tree groups on the left, Open expanded and the others collapsed, and selecting one shows its title and rendered body on the right.
+    id: TEST-535
+  - acceptance_criterion_id: AC-498
+    description: A selected todo's action buttons are in the same row as its id and title, aligned on the text baseline, so their text lines up with the title's first line.
+    id: TEST-536
+  - acceptance_criterion_id: AC-499
+    description: Choosing Add todo on the left opens an empty title and body editor on the right; saving runs add-todo and then shows the new todo.
+    id: TEST-537
+  - acceptance_criterion_id: AC-500
+    description: Choosing Change on a selected todo opens the editor on the right with its title and body; saving runs change-todo with the new values.
+    id: TEST-538

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-484
+description: add_todo through MCP on a loopback address writes the same TodoAdded event as add-todo, and each other todo tool changes the todo as its command does.
+id: TEST-522
+last_event_id: EVT-20261224-0051
+revision: 1

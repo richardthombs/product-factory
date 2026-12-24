@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-474
+description: complete-todo on an open todo writes one event and the projected todo is done.
+id: TEST-512
+last_event_id: EVT-20261224-0024
+revision: 1

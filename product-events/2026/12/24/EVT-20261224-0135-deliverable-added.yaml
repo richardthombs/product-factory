@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261224-0135
+type: DeliverableAdded
+occurred_at: 2026-12-24T11:56:28.581Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-040
+  work_package_id: WP-028
+  kind: task
+  name: Document the todo list
+  description: The todo commands, folder, file, settings, MCP tools and Todos view
+    in the README and AGENTS.md.
+  done_when: The README and AGENTS.md describe the todo commands, the todo events
+    folder and TODO.md with their settings, the MCP todo tools and the Todos
+    view.

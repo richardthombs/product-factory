@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0075
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:49:13.787Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-162
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-494
+  requirement_id: REQ-162
+  text: Given the review server on a non-loopback address, when the Todos panel
+    opens, then it shows no actions and the server refuses todo changes.

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0174
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T13:12:51.387Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-161
+        expected_revision: 5
+payload:
+  acceptance_criterion_id: AC-500
+  requirement_id: REQ-161
+  text: Given a selected todo, when the user chooses Change, then the right shows
+    the editor with its title and body, and saving it changes the todo.

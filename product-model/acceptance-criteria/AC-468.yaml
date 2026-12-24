@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-468
+last_event_id: EVT-20261224-0009
+requirement_id: REQ-150
+revision: 2
+tests:
+  - TEST-506
+text: Given a configuration that sets the todo events folder, when a todo command runs, then it writes its event to that folder.

@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-471
+  - AC-472
+  - AC-473
+description: The system shall provide change-todo, which changes a todo's title, body or both, or removes its body, and refuses when nothing would change.
+feature_id: FEAT-050
+id: REQ-152
+last_event_id: EVT-20261224-0020
+revision: 4

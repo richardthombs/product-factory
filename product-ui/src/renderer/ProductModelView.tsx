@@ -7,9 +7,10 @@ import { indexProjection } from "./projectionIndex.js";
 import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
 import { WorkPackagesView } from "./WorkPackagesView.js";
 import { changedEntityCount, DeltaView } from "./DeltaView.js";
+import { openTodoCount, TodosView, type TodoAction } from "./TodosView.js";
 
 /** The views of the review page. */
-export type ReviewView = "product_model" | "work_packages" | "branch_delta";
+export type ReviewView = "product_model" | "work_packages" | "branch_delta" | "todos";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -22,6 +23,8 @@ export type ProductModelViewProps = {
   now?: string;
   /** Controls shown at the top of the header, such as a refresh button. */
   headerActions?: ReactNode;
+  /** Adds and changes todos; without it the Todos view only shows them. */
+  onTodoAction?: TodoAction;
 };
 
 /**
@@ -29,12 +32,13 @@ export type ProductModelViewProps = {
  * and a details panel for the selected entity. Its only input is the projection
  * view model; it never reads the event store, file system or server.
  */
-export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt, headerActions }: ProductModelViewProps) {
+export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt, headerActions, onTodoAction }: ProductModelViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
   const [view, setView] = useState<ReviewView>("product_model");
   const [selectedWorkPackageId, setSelectedWorkPackageId] = useState<string | undefined>();
   const [selectedDeltaId, setSelectedDeltaId] = useState<string | undefined>();
+  const [selectedTodoId, setSelectedTodoId] = useState<string | undefined>();
 
   const requestedId = selectedId ?? internalSelectedId;
   const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
@@ -81,9 +85,12 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
           <ViewButton view="product_model" current={view} onChoose={setView} label="Product model" />
           <ViewButton view="work_packages" current={view} onChoose={setView} label={`Work packages (${projection.workPackages?.length ?? 0})`} />
           <ViewButton view="branch_delta" current={view} onChoose={setView} label={`Branch delta (${changedEntityCount(projection.branchDelta)})`} />
+          <ViewButton view="todos" current={view} onChoose={setView} label={`Todos (${openTodoCount(projection)})`} />
         </div>
       </header>
-      {view === "branch_delta" ? (
+      {view === "todos" ? (
+        <TodosView projection={projection} selectedId={selectedTodoId} onSelect={setSelectedTodoId} onTodoAction={onTodoAction} />
+      ) : view === "branch_delta" ? (
         <DeltaView
           projection={projection}
           selectedId={selectedDeltaId}

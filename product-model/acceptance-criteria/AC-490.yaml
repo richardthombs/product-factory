@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-490
+last_event_id: EVT-20261224-0067
+requirement_id: REQ-161
+revision: 2
+tests:
+  - TEST-528
+text: Given the Todos panel, when a user adds a todo with a title and a body, then the same event is written as add-todo would write, and the todo appears as open.

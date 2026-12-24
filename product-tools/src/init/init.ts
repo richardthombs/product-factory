@@ -345,7 +345,7 @@ function relativeFolder(root: string, folder: string): string {
 }
 
 /** The repository's folders, relative to its root, as the templates name them. */
-function repositoryFolders(root: string): Record<"productEvents" | "productModel" | "testEvents" | "branchDelta", string> {
+function repositoryFolders(root: string): Record<"productEvents" | "productModel" | "testEvents" | "branchDelta" | "todoEvents" | "todoList", string> {
   const workspace = workspaceAt(root);
   return {
     productEvents: relativeFolder(root, workspace.productEvents),
@@ -353,6 +353,8 @@ function repositoryFolders(root: string): Record<"productEvents" | "productModel
     // The configured folder, not PRODUCT_TEST_EVENTS_DIR, which only redirects one run.
     testEvents: relativeFolder(root, path.resolve(root, workspace.config.folders.testEvents)),
     branchDelta: relativeFolder(root, workspace.branchDelta),
+    todoEvents: relativeFolder(root, workspace.todoEvents),
+    todoList: relativeFolder(root, workspace.todoList),
   };
 }
 

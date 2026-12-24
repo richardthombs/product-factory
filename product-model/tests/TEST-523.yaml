@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-485
+description: A todo tool call that its command would refuse, such as completing a done todo, is refused through MCP with the command's reason and writes no event.
+id: TEST-523
+last_event_id: EVT-20261224-0053
+revision: 1

@@ -23,7 +23,8 @@ describe("configuration file", () => {
     const root = await tempRepository();
     expect(await loadConfig(root)).toEqual({
       file: null,
-      folders: { productEvents: "product-events", productModel: "product-model", testEvents: "test-events", branchDelta: "branch-delta" },
+      folders: { productEvents: "product-events", productModel: "product-model", testEvents: "test-events", branchDelta: "branch-delta", todoEvents: "todo-events" },
+      files: { todoList: "TODO.md" },
       testResults: { platforms: [], sources: [] },
     });
 

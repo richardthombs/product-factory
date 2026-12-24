@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-480
+description: The system shall provide list-todos, which lists open todos by default and every todo with --all.
+feature_id: FEAT-050
+id: REQ-155
+last_event_id: EVT-20261224-0037
+revision: 2

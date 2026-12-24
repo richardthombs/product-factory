@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-486
+last_event_id: EVT-20261224-0055
+requirement_id: REQ-158
+revision: 2
+tests:
+  - TEST-524
+text: Given the MCP server on a non-loopback address, when its tools are listed, then no todo change tools are offered.

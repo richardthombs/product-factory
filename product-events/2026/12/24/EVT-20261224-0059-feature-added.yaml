@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0059
+type: FeatureAdded
+occurred_at: 2026-12-24T11:48:17.720Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-008
+        expected_revision: 4
+payload:
+  feature_id: FEAT-053
+  capability_id: CAP-008
+  name: Manage todos in the review UI
+  description: Shows the todo list in the review UI and lets users add and manage
+    todos there.

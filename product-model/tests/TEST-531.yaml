@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-493
+description: A todo change request to the review server with another site's Origin, or another Host, is refused and writes no event.
+id: TEST-531
+last_event_id: EVT-20261224-0074
+revision: 1

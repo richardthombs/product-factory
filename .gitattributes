@@ -1,9 +1,11 @@
-# BEGIN product-factory line-endings version 1 sha256:b77ed065e953dde0
+# BEGIN product-factory line-endings version 2 sha256:1b95799d62cb29fc
 # SPDX-License-Identifier: MIT-0
-# Product Factory writes the product events and product model with LF line
-# endings on every platform; keep them that way in every clone.
+# Product Factory writes the product events, product model, todo events and
+# todo list with LF line endings on every platform; keep them that way in every clone.
 /product-events/** text eol=lf
 /product-model/** text eol=lf
+/todo-events/** text eol=lf
+/TODO.md text eol=lf
 # Git hooks are shell scripts, which need LF line endings to run.
 /.githooks/** text eol=lf
 # END product-factory line-endings

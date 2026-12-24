@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-499
+description: Choosing Add todo on the left opens an empty title and body editor on the right; saving runs add-todo and then shows the new todo.
+id: TEST-537
+last_event_id: EVT-20261224-0173
+revision: 1

@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-473
+last_event_id: EVT-20261224-0021
+requirement_id: REQ-152
+revision: 2
+tests:
+  - TEST-511
+text: Given values that match the todo's current ones, when change-todo runs, then it refuses and writes no event.

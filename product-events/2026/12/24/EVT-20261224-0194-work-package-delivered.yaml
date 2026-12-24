@@ -1,0 +1,23 @@
+format_version: 1
+id: EVT-20261224-0194
+type: WorkPackageDelivered
+occurred_at: 2026-12-24T13:34:43.982Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-028
+        expected_revision: 7
+      - entity_type: deliverable
+        entity_id: DEL-040
+        expected_revision: 2
+      - entity_type: deliverable
+        entity_id: DEL-041
+        expected_revision: 2
+payload:
+  work_package_id: WP-028
+  evidence:
+    commit: ba0cfd72879817f4a251f16622ac8c1439e4197c

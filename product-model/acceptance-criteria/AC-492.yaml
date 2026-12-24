@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-492
+last_event_id: EVT-20261224-0071
+requirement_id: REQ-161
+revision: 2
+tests:
+  - TEST-530
+text: Given a change that the command would refuse, such as an empty title, when it is made in the panel, then the panel shows the reason and no event is written.

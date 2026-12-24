@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0033
+type: RequirementAdded
+occurred_at: 2026-12-24T11:46:42.433Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 5
+payload:
+  requirement_id: REQ-154
+  feature_id: FEAT-050
+  description: The system shall validate todo events against their schemas and
+    status rules, and check shall include that validation.

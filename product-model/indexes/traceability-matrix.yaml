@@ -1601,6 +1601,10 @@ capabilities:
                 tests:
                   - TEST-299
                 text: Given a clone with core.autocrlf=true and the rules in place, when commands write product events and rebuild the product model and the result is committed and checked out again, then Git gives no line-ending warnings and the files are byte-for-byte as the commands wrote them.
+              - acceptance_criterion_id: AC-496
+                tests:
+                  - TEST-534
+                text: Given todo events and TODO.md, when init writes the line-ending rules, then they also keep the todo events folder and TODO.md with LF line endings, wherever the configuration puts them.
             description: The system shall add Product Factory's line-ending rules to .gitattributes between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules keep the product events and product model folders, wherever the configuration puts them, with LF line endings on every platform, as the commands write them.
             requirement_id: REQ-097
           - acceptance_criteria:
@@ -1631,7 +1635,7 @@ capabilities:
             description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
             requirement_id: REQ-099
         status: implemented
-        status_reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
+        status_reason: AC-496 built in WP-024.
       - feature_id: FEAT-032
         feature_name: Serve the review UI from the package
         requirements:
@@ -2633,9 +2637,210 @@ capabilities:
             requirement_id: REQ-147
         status: implemented
         status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
+  - capability_id: CAP-008
+    capability_name: Keep a todo list
+    features:
+      - feature_id: FEAT-050
+        feature_name: Record todos
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-466
+                tests:
+                  - TEST-504
+                text: Given a repository with todo events, when the product model is rebuilt, then the product model is the same as without them.
+              - acceptance_criterion_id: AC-467
+                tests:
+                  - TEST-505
+                text: Given a branch that adds only todo events, when its branch delta is worked out, then it reports no product changes.
+              - acceptance_criterion_id: AC-468
+                tests:
+                  - TEST-506
+                text: Given a configuration that sets the todo events folder, when a todo command runs, then it writes its event to that folder.
+            description: The system shall keep todo events in a todo-events folder at the repository root, which the configuration file can move, committed with the branch like product events. It shall never use them when validating, projecting, reconciling or comparing the product model.
+            requirement_id: REQ-150
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-469
+                tests:
+                  - TEST-507
+                text: Given a title and a body, when add-todo runs, then one TodoAdded event is written with the next TODO id, and the todo is open.
+              - acceptance_criterion_id: AC-470
+                tests:
+                  - TEST-508
+                text: Given an empty title, when add-todo runs, then it refuses and writes no event.
+            description: The system shall provide add-todo, which takes a title and an optional Markdown body, allocates the next TODO-nnn id and records the todo as open.
+            requirement_id: REQ-151
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-471
+                tests:
+                  - TEST-509
+                text: Given a todo, when change-todo gives a new title, then one TodoChanged event records only the title.
+              - acceptance_criterion_id: AC-472
+                tests:
+                  - TEST-510
+                text: Given a todo with a body, when change-todo removes the body, then the todo has no body.
+              - acceptance_criterion_id: AC-473
+                tests:
+                  - TEST-511
+                text: Given values that match the todo's current ones, when change-todo runs, then it refuses and writes no event.
+            description: The system shall provide change-todo, which changes a todo's title, body or both, or removes its body, and refuses when nothing would change.
+            requirement_id: REQ-152
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-474
+                tests:
+                  - TEST-512
+                text: Given an open todo, when complete-todo runs, then the todo is done.
+              - acceptance_criterion_id: AC-475
+                tests:
+                  - TEST-513
+                text: Given a done todo, when reopen-todo runs, then the todo is open.
+              - acceptance_criterion_id: AC-476
+                tests:
+                  - TEST-514
+                text: Given an open todo, when drop-todo runs, then the todo is dropped.
+              - acceptance_criterion_id: AC-477
+                tests:
+                  - TEST-515
+                text: Given a dropped todo, when recover-todo runs, then the todo is open.
+              - acceptance_criterion_id: AC-478
+                tests:
+                  - TEST-516
+                text: Given a todo in a status other than the one a status command starts from, when that command runs, then it refuses, says the todo's status, and writes no event.
+            description: The system shall provide complete-todo, which moves a todo from open to done; reopen-todo, from done to open; drop-todo, from open to dropped; and recover-todo, from dropped to open. Each refuses a todo that is not in the status it starts from.
+            requirement_id: REQ-153
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-479
+                tests:
+                  - TEST-517
+                text: Given a todo event that breaks a status rule, when check runs, then it fails and names the event.
+            description: The system shall validate todo events against their schemas and status rules, and check shall include that validation.
+            requirement_id: REQ-154
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-480
+                tests:
+                  - TEST-518
+                text: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status.
+            description: The system shall provide list-todos, which lists open todos by default and every todo with --all.
+            requirement_id: REQ-155
+        status: implemented
+        status_reason: Built in WP-023 and WP-024.
+      - feature_id: FEAT-051
+        feature_name: Project the todo list
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-481
+                tests:
+                  - TEST-519
+                text: Given todo events, when they are projected twice, then the results are identical.
+            description: "The system shall replay todo events in timestamp order into the current todo list: each todo's id, title, body, status, and when it was added and last changed."
+            requirement_id: REQ-156
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-482
+                tests:
+                  - TEST-520
+                text: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading.
+              - acceptance_criterion_id: AC-483
+                tests:
+                  - TEST-521
+                text: Given a TODO.md that does not match the todo events, when check runs, then it fails.
+            description: The system shall write a generated TODO.md at the repository root, which the configuration file can move. It shall have a header saying it is generated and not to be edited, then Open, Done and Dropped sections, with each todo as a heading of its id and title followed by its body. Every todo command and rebuild regenerates it, and check fails when the committed file is out of date.
+            requirement_id: REQ-157
+        status: implemented
+        status_reason: Built in WP-023.
+      - feature_id: FEAT-052
+        feature_name: Manage todos through MCP
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-484
+                tests:
+                  - TEST-522
+                text: Given the MCP server on a loopback address, when add_todo is called, then the same event is written as add-todo would write.
+              - acceptance_criterion_id: AC-485
+                tests:
+                  - TEST-523
+                text: Given a call that the command would refuse, when it is made through MCP, then it is refused with the same reason.
+              - acceptance_criterion_id: AC-486
+                tests:
+                  - TEST-524
+                text: Given the MCP server on a non-loopback address, when its tools are listed, then no todo change tools are offered.
+            description: The MCP server shall offer add_todo, change_todo, complete_todo, reopen_todo, drop_todo and recover_todo, which make the same changes as the commands, with the same checks, and, like the other change tools, are offered only on a loopback address.
+            requirement_id: REQ-158
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-487
+                tests:
+                  - TEST-525
+                text: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given.
+            description: The MCP server shall offer list_todos, which lists open todos by default, or those with a given status.
+            requirement_id: REQ-159
+        status: implemented
+        status_reason: Built in WP-025.
+      - feature_id: FEAT-053
+        feature_name: Manage todos in the review UI
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-488
+                tests:
+                  - TEST-526
+                text: Given open, done and dropped todos, when the Todos panel opens, then the open todos are shown and the done and dropped groups are collapsed.
+              - acceptance_criterion_id: AC-489
+                tests:
+                  - TEST-527
+                text: Given a todo whose body has Markdown, when it is shown, then the Markdown is rendered.
+              - acceptance_criterion_id: AC-497
+                tests:
+                  - TEST-535
+                text: Given todos, when the Todos tab opens, then the left lists each todo's id and title in a tree of Open, Done and Dropped groups, with Open expanded and Done and Dropped collapsed, and selecting a todo shows its full content, with its body rendered, on the right.
+              - acceptance_criterion_id: AC-498
+                tests:
+                  - TEST-536
+                text: Given a selected todo whose changes are allowed, when it is shown on the right, then its actions sit on the line of its id and title, aligned with them.
+            description: The review UI shall have a Todos panel listing open todos with their bodies rendered as Markdown, with done and dropped todos in separate groups that start collapsed.
+            requirement_id: REQ-160
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-490
+                tests:
+                  - TEST-528
+                text: Given the Todos panel, when a user adds a todo with a title and a body, then the same event is written as add-todo would write, and the todo appears as open.
+              - acceptance_criterion_id: AC-491
+                tests:
+                  - TEST-529
+                text: Given an open todo, when it is shown, then it offers change, complete and drop, but not reopen or recover; a done todo offers change and reopen, and a dropped todo offers change and recover.
+              - acceptance_criterion_id: AC-492
+                tests:
+                  - TEST-530
+                text: Given a change that the command would refuse, such as an empty title, when it is made in the panel, then the panel shows the reason and no event is written.
+              - acceptance_criterion_id: AC-499
+                tests:
+                  - TEST-537
+                text: Given the Todos tab, when the user chooses Add todo on the left, then the right shows an empty editor for a title and a body, and saving it adds the todo and shows it.
+              - acceptance_criterion_id: AC-500
+                tests:
+                  - TEST-538
+                text: Given a selected todo, when the user chooses Change, then the right shows the editor with its title and body, and saving it changes the todo.
+            description: The Todos panel shall let users add a todo, and change, complete, reopen, drop or recover one, offering only the actions the todo's status allows. Each action makes the same change as the command, with the same checks, and shows the reason when one is refused.
+            requirement_id: REQ-161
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-493
+                tests:
+                  - TEST-531
+                text: Given the review server on a loopback address, when a request to change a todo comes from another origin, then it is refused and no event is written.
+              - acceptance_criterion_id: AC-494
+                tests:
+                  - TEST-532
+                text: Given the review server on a non-loopback address, when the Todos panel opens, then it shows no actions and the server refuses todo changes.
+            description: The review server shall accept todo changes only when it is running on a loopback address, and only from its own pages, checked by the Host and Origin headers as for MCP. When it is not on a loopback address, the Todos panel is read-only.
+            requirement_id: REQ-162
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-495
+                tests:
+                  - TEST-533
+                text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.
+            description: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
+            requirement_id: REQ-163
+        status: implemented
+        status_reason: The Todos tab's tree and editor layout is built in WP-029.
 product_id: PROD-001
 projected_from:
-  event_count: 1931
-  last_event_id: EVT-20261223-0284
-  last_occurred_at: 2026-12-23T20:29:38.217Z
-  test_count: 503
+  event_count: 2126
+  last_event_id: EVT-20261224-0195
+  last_occurred_at: 2026-12-24T13:34:53.175Z
+  test_count: 538

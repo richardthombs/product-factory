@@ -1,0 +1,34 @@
+format_version: 1
+id: EVT-20261224-0111
+type: WorkPackageAdded
+occurred_at: 2026-12-24T11:54:33.849Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-025
+  name: Todos through MCP
+  brief: >-
+    Delivers the todo tools on the review server's MCP endpoint (REQ-158,
+    REQ-159).
+
+
+    - **Change tools** add_todo, change_todo, complete_todo, reopen_todo,
+    drop_todo and recover_todo, made from the todo commands' own specs as the
+    product change tools are, so they make the same changes with the same
+    refusals (AC-484, AC-485).
+
+    - **Only on a loopback address**, like the other change tools (AC-486).
+
+    - **list_todos**, with an optional status, returning open todos by default
+    (AC-487).
+
+
+    Reuse `registerChangeTools`' pattern and the shared change queue, so todo
+    and product changes are made one at a time. The tools take the server's todo
+    events folder, not an argument. list_todos reads the todo list from the
+    in-memory projection.
+
+
+    The UI panel comes in later packages.
+  size: small

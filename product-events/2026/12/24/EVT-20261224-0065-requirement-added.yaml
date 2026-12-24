@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0065
+type: RequirementAdded
+occurred_at: 2026-12-24T11:48:38.547Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-053
+        expected_revision: 2
+payload:
+  requirement_id: REQ-161
+  feature_id: FEAT-053
+  description: The Todos panel shall let users add a todo, and change, complete,
+    reopen, drop or recover one, offering only the actions the todo's status
+    allows. Each action makes the same change as the command, with the same
+    checks, and shows the reason when one is refused.

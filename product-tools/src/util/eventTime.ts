@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { LoadedEvent } from "../validation/types.js";
+/** Anything with a timestamp: a loaded product event or todo event. */
+type WithOccurredAt = { event: { occurred_at: string } };
 
 // Product event timestamps are always UTC instants written with a trailing Z,
 // such as 2026-06-01T09:00:00.000Z. Mixing time zones would break replay order.
@@ -36,7 +37,7 @@ export function compareTimestamps(a: string, b: string): number {
  * order comes from their sequentially allocated event ids.
  */
 export function allocateOccurredAt(
-  existingEvents: LoadedEvent[],
+  existingEvents: WithOccurredAt[],
   requested?: string,
   now: Date = new Date(),
 ): string {
@@ -50,7 +51,7 @@ export function allocateOccurredAt(
   return latest !== undefined && compareTimestamps(latest, current) > 0 ? latest : current;
 }
 
-export function latestOccurredAt(events: LoadedEvent[]): string | undefined {
+export function latestOccurredAt(events: WithOccurredAt[]): string | undefined {
   let latest: string | undefined;
   for (const { event } of events) {
     if (latest === undefined || compareTimestamps(event.occurred_at, latest) > 0) {

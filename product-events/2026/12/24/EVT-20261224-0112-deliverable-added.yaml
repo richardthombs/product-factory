@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261224-0112
+type: DeliverableAdded
+occurred_at: 2026-12-24T11:54:38.527Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-037
+  work_package_id: WP-025
+  kind: criteria
+  name: Todo tools
+  description: The todo change tools and list_todos on the MCP endpoint.

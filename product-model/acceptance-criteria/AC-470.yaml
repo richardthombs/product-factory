@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-470
+last_event_id: EVT-20261224-0014
+requirement_id: REQ-151
+revision: 2
+tests:
+  - TEST-508
+text: Given an empty title, when add-todo runs, then it refuses and writes no event.

@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Lets users note reminders they don't want to forget but aren't ready to work on. Todos are recorded as events in their own event store, separate from the product events, and projected into their own todo list. They never change the product model.
+feature_ids:
+  - FEAT-050
+  - FEAT-051
+  - FEAT-052
+  - FEAT-053
+id: CAP-008
+last_event_id: EVT-20261224-0195
+name: Keep a todo list
+revision: 9
+status: delivered
+status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.

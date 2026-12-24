@@ -27,7 +27,15 @@ export type TestRunsImportedNotification = {
   run_ids: string[];
 };
 
-export type Notification = EventsAppendedNotification | TestRunFinishedNotification | TestRunsImportedNotification;
+/** Sent after a todo command has written todo events and regenerated the todo list. */
+export type TodoEventsAppendedNotification = {
+  schema_version: typeof NOTIFICATION_SCHEMA_VERSION;
+  type: "todo_events_appended";
+  repository_root: string;
+  event_ids: string[];
+};
+
+export type Notification = EventsAppendedNotification | TestRunFinishedNotification | TestRunsImportedNotification | TodoEventsAppendedNotification;
 
 /** Sent by a subscriber when it connects, so the hub forwards notifications to it. */
 export type SubscribeMessage = {
@@ -69,10 +77,11 @@ export function parseMessage(line: string): ChannelMessage | undefined {
     case "subscribed":
       return { schema_version: NOTIFICATION_SCHEMA_VERSION, type: message.type };
     case "events_appended":
+    case "todo_events_appended":
       return typeof message.repository_root === "string"
         && Array.isArray(message.event_ids)
         && message.event_ids.every((id) => typeof id === "string")
-        ? (message as EventsAppendedNotification)
+        ? (message as EventsAppendedNotification | TodoEventsAppendedNotification)
         : undefined;
     case "test_run_finished":
       return typeof message.repository_root === "string" && typeof message.run_id === "string"

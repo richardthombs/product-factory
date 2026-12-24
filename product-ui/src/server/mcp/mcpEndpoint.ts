@@ -9,6 +9,8 @@ import type { ProjectionStore } from "../projectionStore.js";
 import { registerQueryTools } from "./queryTools.js";
 import { registerSearchTool } from "./searchTool.js";
 import { createChangeQueue, registerChangeTools } from "./changeTools.js";
+import { registerTodoTools } from "./todoTools.js";
+import { TODO_CHANGE_COMMANDS } from "../../../../product-tools/src/cli/todoCommands.js";
 
 /** Where the review server serves MCP. */
 export const MCP_PATH = "/mcp";
@@ -27,6 +29,8 @@ export type McpEndpointOptions = {
   modelRoot?: string;
   /** The address the review server listens on. */
   host: string;
+  /** Runs changes one at a time; the review server shares one with its own todo changes. Defaults to a queue of its own. */
+  queue?: <T>(work: () => Promise<T>) => Promise<T>;
 };
 
 export type McpEndpoint = {
@@ -52,7 +56,8 @@ export function createMcpEndpoint(options: McpEndpointOptions): McpEndpoint {
   const allowedHostnames = [...new Set([...localhostAllowedHostnames(), listening.toLowerCase()])];
   const version = packageInfo().version;
   // One queue for every request, so that changes are made one at a time.
-  const queue = createChangeQueue();
+  const queue = options.queue ?? createChangeQueue();
+  const root = repositoryRootForEvents(options.eventsRoot);
   const folders = () => ({
     eventsRoot: options.eventsRoot,
     modelRoot: options.modelRoot ?? workspaceAt(repositoryRootForEvents(options.eventsRoot)).productModel,
@@ -65,6 +70,13 @@ export function createMcpEndpoint(options: McpEndpointOptions): McpEndpoint {
       if (changesAllowed) {
         registerChangeTools(server, { store: options.store, folders, queue });
       }
+      registerTodoTools(server, {
+        root,
+        todoEventsRoot: () => workspaceAt(root).todoEvents,
+        commands: changesAllowed ? TODO_CHANGE_COMMANDS : [],
+        queue,
+        onChange: () => options.store.invalidate(),
+      });
       return server;
     },
     // The default response mode: JSON or a short event stream, as the client accepts. Choosing JSON only prints a warning.

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0061
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:48:24.668Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-160
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-488
+  requirement_id: REQ-160
+  text: Given open, done and dropped todos, when the Todos panel opens, then the
+    open todos are shown and the done and dropped groups are collapsed.

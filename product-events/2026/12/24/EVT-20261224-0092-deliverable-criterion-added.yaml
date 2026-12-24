@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261224-0092
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:52:53.519Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-032
+        expected_revision: 4
+payload:
+  deliverable_id: DEL-032
+  acceptance_criterion_id: AC-481
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given todo events, when they are projected twice, then the results are
+      identical.

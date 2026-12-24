@@ -18,7 +18,16 @@
         "productEvents": { "$ref": "#/$defs/folder", "description": "The product events, the history of the product. Defaults to product-events." },
         "productModel": { "$ref": "#/$defs/folder", "description": "The product model generated from the events. Defaults to product-model." },
         "testEvents": { "$ref": "#/$defs/folder", "description": "Test run results; not committed. Defaults to test-events. The PRODUCT_TEST_EVENTS_DIR environment variable, when set, takes precedence." },
-        "branchDelta": { "$ref": "#/$defs/folder", "description": "Reports written by branch-delta, derive-work-packages and reconcile-events; not committed. Defaults to branch-delta." }
+        "branchDelta": { "$ref": "#/$defs/folder", "description": "Reports written by branch-delta, derive-work-packages and reconcile-events; not committed. Defaults to branch-delta." },
+        "todoEvents": { "$ref": "#/$defs/folder", "description": "The todo events, the history of the todo list, kept apart from the product events. Defaults to todo-events." }
+      }
+    },
+    "files": {
+      "description": "Where Product Factory writes the files it generates, each relative to the repository root. Leave out a file to use its default. No file may be outside the repository or inside one of the folders.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "todoList": { "$ref": "#/$defs/folder", "description": "The todo list generated from the todo events. Defaults to TODO.md." }
       }
     },
     "testResults": {

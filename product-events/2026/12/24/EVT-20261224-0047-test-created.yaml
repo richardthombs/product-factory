@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0047
+type: TestCreated
+occurred_at: 2026-12-24T11:47:35.301Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-483
+        expected_revision: 1
+payload:
+  test_id: TEST-521
+  acceptance_criterion_id: AC-483
+  description: check fails when the committed TODO.md does not match the todo
+    events, and passes once rebuild regenerates it.

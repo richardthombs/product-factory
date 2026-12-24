@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261224-0120
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:55:17.686Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-038
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-038
+  acceptance_criterion_id: AC-488
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given open, done and dropped todos, when the Todos panel opens, then the
+      open todos are shown and the done and dropped groups are collapsed.

@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261224-0084
+type: DeliverableAdded
+occurred_at: 2026-12-24T11:52:09.635Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-031
+  work_package_id: WP-023
+  kind: criteria
+  name: Todo event store
+  description: A todo event store of its own, which the product model never uses.

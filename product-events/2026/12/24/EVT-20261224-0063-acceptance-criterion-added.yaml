@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0063
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T11:48:31.659Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-160
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-489
+  requirement_id: REQ-160
+  text: Given a todo whose body has Markdown, when it is shown, then the Markdown
+    is rendered.

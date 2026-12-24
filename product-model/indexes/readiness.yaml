@@ -23,6 +23,9 @@ capabilities:
   - capability_id: CAP-007
     status: delivered
     status_reason: "All its features are implemented: branch delta, reconciliation, derived work packages, and recording, reviewing and tracking delivery of work packages, with the Branch delta tab (FEAT-048)."
+  - capability_id: CAP-008
+    status: delivered
+    status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001
@@ -149,7 +152,7 @@ features:
   - capability_id: CAP-005
     feature_id: FEAT-031
     status: implemented
-    status_reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
+    status_reason: AC-496 built in WP-024.
   - capability_id: CAP-005
     feature_id: FEAT-032
     status: implemented
@@ -222,5 +225,21 @@ features:
     feature_id: FEAT-049
     status: implemented
     status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
+  - capability_id: CAP-008
+    feature_id: FEAT-050
+    status: implemented
+    status_reason: Built in WP-023 and WP-024.
+  - capability_id: CAP-008
+    feature_id: FEAT-051
+    status: implemented
+    status_reason: Built in WP-023.
+  - capability_id: CAP-008
+    feature_id: FEAT-052
+    status: implemented
+    status_reason: Built in WP-025.
+  - capability_id: CAP-008
+    feature_id: FEAT-053
+    status: implemented
+    status_reason: The Todos tab's tree and editor layout is built in WP-029.
 implementation_ready_features: []
 product_id: PROD-001

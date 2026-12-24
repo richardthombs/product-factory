@@ -543,6 +543,24 @@ npm run add-deliverable-criterion -- --deliverable DEL-001 --acceptance-criterio
 
 ---
 
+## 16. Keep a todo list
+
+Todos are reminders that are not part of the product model: things the user doesn't want to forget but doesn't want to work on yet, or to see in the branch's product model. They live in their own event store, `todo-events/`, and are projected into `TODO.md`. Never edit either by hand.
+
+```bash
+npm run add-todo -- --title "Tidy the README" --body-file body.md
+npm run change-todo -- --todo TODO-001 --title "Tidy the README and AGENTS.md"
+npm run complete-todo -- --todo TODO-001    # open -> done
+npm run reopen-todo -- --todo TODO-001      # done -> open
+npm run drop-todo -- --todo TODO-002        # open -> dropped
+npm run recover-todo -- --todo TODO-002     # dropped -> open
+npm run list-todos -- --all
+```
+
+Each writes one todo event and regenerates `TODO.md`; `rebuild` regenerates it too and `check` checks it. `change-todo` takes `--no-body` to remove the body. The MCP server offers the same as `list_todos`, `add_todo`, `change_todo`, `complete_todo`, `reopen_todo`, `drop_todo` and `recover_todo`, and the review UI's Todos tab can make the same changes. Todo events never appear in the branch delta, reconciliation or work packages.
+
+---
+
 ## Agent Workflow Expectations
 
 When asked to create or change product structure, follow this sequence.
