@@ -2824,7 +2824,7 @@ capabilities:
         status_reason: Being built in WP-026 and WP-027.
 product_id: PROD-001
 projected_from:
-  event_count: 2093
-  last_event_id: EVT-20261224-0162
-  last_occurred_at: 2026-12-24T12:35:55.317Z
+  event_count: 2094
+  last_event_id: EVT-20261224-0163
+  last_occurred_at: 2026-12-24T12:41:41.001Z
   test_count: 534

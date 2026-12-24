@@ -45,13 +45,21 @@ deliverables:
           revision: 2
           text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.
     description: The Todos view, with Markdown bodies and live updates.
+    evidence:
+      commit: 0e400c4b2e1c8ba89f5dd3be892cc019541feb63
+      runs:
+        - commit: 223b90c4be6717ed0caf0384106ede204da91ca6
+          dirty: true
+          platform: windows
+          run_id: 20261224T123933020Z-93c2af
+          source: local
     id: DEL-038
     kind: criteria
-    last_event_id: EVT-20261224-0122
+    last_event_id: EVT-20261224-0163
     name: Todos view
     out_of_date: false
-    revision: 4
-    status: not_started
+    revision: 5
+    status: done
 depends_on:
   - WP-023
 id: WP-026
@@ -60,4 +68,4 @@ name: Todos view
 out_of_date: false
 revision: 2
 size: medium
-status: not_started
+status: done
