@@ -1634,8 +1634,8 @@ capabilities:
                 text: Given a configuration naming other folders for the test events and branch-delta output, when init writes the rules, then they name those folders.
             description: The system shall add Product Factory's ignore rules to .gitignore between delimiter comments that name the rules' version, so later versions can find and replace exactly that block. The rules ignore the test events and branch-delta folders, wherever the configuration puts them.
             requirement_id: REQ-099
-        status: in_delivery
-        status_reason: AC-496 adds the todo events folder and TODO.md to init's line-ending rules, built in WP-024.
+        status: implemented
+        status_reason: AC-496 built in WP-024.
       - feature_id: FEAT-032
         feature_name: Serve the review UI from the package
         requirements:
@@ -2721,8 +2721,8 @@ capabilities:
                 text: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status.
             description: The system shall provide list-todos, which lists open todos by default and every todo with --all.
             requirement_id: REQ-155
-        status: in_delivery
-        status_reason: Being built in WP-023 and WP-024.
+        status: implemented
+        status_reason: Built in WP-023 and WP-024.
       - feature_id: FEAT-051
         feature_name: Project the todo list
         requirements:
@@ -2744,8 +2744,8 @@ capabilities:
                 text: Given a TODO.md that does not match the todo events, when check runs, then it fails.
             description: The system shall write a generated TODO.md at the repository root, which the configuration file can move. It shall have a header saying it is generated and not to be edited, then Open, Done and Dropped sections, with each todo as a heading of its id and title followed by its body. Every todo command and rebuild regenerates it, and check fails when the committed file is out of date.
             requirement_id: REQ-157
-        status: in_delivery
-        status_reason: Being built in WP-023.
+        status: implemented
+        status_reason: Built in WP-023.
       - feature_id: FEAT-052
         feature_name: Manage todos through MCP
         requirements:
@@ -2771,8 +2771,8 @@ capabilities:
                 text: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given.
             description: The MCP server shall offer list_todos, which lists open todos by default, or those with a given status.
             requirement_id: REQ-159
-        status: implementation_ready
-        status_reason: Planned in WP-025.
+        status: in_delivery
+        status_reason: Being built in WP-025.
       - feature_id: FEAT-053
         feature_name: Manage todos in the review UI
         requirements:
@@ -2824,7 +2824,7 @@ capabilities:
         status_reason: Planned in WP-026 and WP-027.
 product_id: PROD-001
 projected_from:
-  event_count: 2083
-  last_event_id: EVT-20261224-0152
-  last_occurred_at: 2026-12-24T12:16:48.065Z
+  event_count: 2090
+  last_event_id: EVT-20261224-0159
+  last_occurred_at: 2026-12-24T12:31:59.628Z
   test_count: 534

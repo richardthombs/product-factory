@@ -4,11 +4,11 @@
 capability_id: CAP-008
 description: Projects todo events into the current todo list and a generated Markdown file.
 id: FEAT-051
-last_event_id: EVT-20261224-0143
+last_event_id: EVT-20261224-0158
 name: Project the todo list
 requirement_ids:
   - REQ-156
   - REQ-157
-revision: 4
-status: in_delivery
-status_reason: Being built in WP-023.
+revision: 5
+status: implemented
+status_reason: Built in WP-023.

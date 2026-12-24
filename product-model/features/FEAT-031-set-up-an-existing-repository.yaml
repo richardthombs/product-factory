@@ -4,7 +4,7 @@
 capability_id: CAP-005
 description: "Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive."
 id: FEAT-031
-last_event_id: EVT-20261224-0152
+last_event_id: EVT-20261224-0156
 name: Set up an existing repository
 requirement_ids:
   - REQ-064
@@ -17,6 +17,6 @@ requirement_ids:
   - REQ-096
   - REQ-097
   - REQ-099
-revision: 19
-status: in_delivery
-status_reason: AC-496 adds the todo events folder and TODO.md to init's line-ending rules, built in WP-024.
+revision: 20
+status: implemented
+status_reason: AC-496 built in WP-024.

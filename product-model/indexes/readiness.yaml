@@ -151,8 +151,8 @@ features:
     status_reason: Commands, the review UI and the test reporter find the repository root from any subfolder and use the folders named in product-factory.config.json.
   - capability_id: CAP-005
     feature_id: FEAT-031
-    status: in_delivery
-    status_reason: AC-496 adds the todo events folder and TODO.md to init's line-ending rules, built in WP-024.
+    status: implemented
+    status_reason: AC-496 built in WP-024.
   - capability_id: CAP-005
     feature_id: FEAT-032
     status: implemented
@@ -227,21 +227,20 @@ features:
     status_reason: Every work package delivered (WP-006 to WP-014), and the product owner says the lifecycle performs as expected.
   - capability_id: CAP-008
     feature_id: FEAT-050
-    status: in_delivery
-    status_reason: Being built in WP-023 and WP-024.
+    status: implemented
+    status_reason: Built in WP-023 and WP-024.
   - capability_id: CAP-008
     feature_id: FEAT-051
-    status: in_delivery
-    status_reason: Being built in WP-023.
+    status: implemented
+    status_reason: Built in WP-023.
   - capability_id: CAP-008
     feature_id: FEAT-052
-    status: implementation_ready
-    status_reason: Planned in WP-025.
+    status: in_delivery
+    status_reason: Being built in WP-025.
   - capability_id: CAP-008
     feature_id: FEAT-053
     status: implementation_ready
     status_reason: Planned in WP-026 and WP-027.
 implementation_ready_features:
-  - FEAT-052
   - FEAT-053
 product_id: PROD-001

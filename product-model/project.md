@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 163
 - Acceptance Criteria: 496
 - Tests: 534
-- Projected from events: 2083
-- Last event: EVT-20261224-0152 @ 2026-12-24T12:16:48.065Z
+- Projected from events: 2090
+- Last event: EVT-20261224-0159 @ 2026-12-24T12:31:59.628Z
 
 # Capabilities
 
@@ -808,10 +808,10 @@ Requirements:
     - **AC-192**: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured. `TEST-219`.
     - **AC-193**: Given the published configuration schema, when each configuration example in the documentation is checked against it, then it is valid; and when a configuration with an unknown setting or a value of the wrong type is checked, then it is invalid. `TEST-220`, `TEST-221`.
 
-### FEAT-031 — Set up an existing repository (in_delivery)
+### FEAT-031 — Set up an existing repository (implemented)
 
 Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
-Status reason: AC-496 adds the todo events folder and TODO.md to init's line-ending rules, built in WP-024.
+Status reason: AC-496 built in WP-024.
 
 
 Requirements:
@@ -1375,10 +1375,10 @@ Lets users note reminders they don't want to forget but aren't ready to work on.
 Status reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
 
 
-### FEAT-050 — Record todos (in_delivery)
+### FEAT-050 — Record todos (implemented)
 
 Records todos as events in a todo event store, separate from the product events, with commands to add, change, complete, reopen, drop and recover them.
-Status reason: Being built in WP-023 and WP-024.
+Status reason: Built in WP-023 and WP-024.
 
 
 Requirements:
@@ -1416,10 +1416,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-480**: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status. `TEST-518`.
 
-### FEAT-051 — Project the todo list (in_delivery)
+### FEAT-051 — Project the todo list (implemented)
 
 Projects todo events into the current todo list and a generated Markdown file.
-Status reason: Being built in WP-023.
+Status reason: Built in WP-023.
 
 
 Requirements:
@@ -1433,10 +1433,10 @@ Requirements:
     - **AC-482**: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading. `TEST-520`.
     - **AC-483**: Given a TODO.md that does not match the todo events, when check runs, then it fails. `TEST-521`.
 
-### FEAT-052 — Manage todos through MCP (implementation_ready)
+### FEAT-052 — Manage todos through MCP (in_delivery)
 
 Lets AI agents list and manage todos through the review server's MCP endpoint.
-Status reason: Planned in WP-025.
+Status reason: Being built in WP-025.
 
 
 Requirements:

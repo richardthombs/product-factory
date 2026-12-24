@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261224-0157
+type: FeatureStatusChanged
+occurred_at: 2026-12-24T12:31:52.171Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-050
+        expected_revision: 8
+payload:
+  feature_id: FEAT-050
+  status: implemented
+  reason: Built in WP-023 and WP-024.
