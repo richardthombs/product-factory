@@ -430,6 +430,28 @@ This works on any branch. Every deliverable that is not deprecated must be done,
 
 `product-model/work-packages/` has one file for each work package, with its size, revision, `depends_on`, `context`, brief, `out_of_date` and deliverables. Each criterion in a deliverable shows `change`: `add` (not at the starting point), `change` (its text differs), `remove` (its target is deprecated), `none` (start and target ask for the same) or `unknown` (no starting point). MCP offers each of these commands as a tool.
 
+### Todos
+
+A todo is a reminder kept outside the product model: something not to forget, but not to work on yet or to see in the branch's product model. Todos have their own event store, the `todo-events/` folder, committed with the branch; the product events never read it, so todos never change the product model, the branch delta or reconciliation.
+
+```bash
+npm run add-todo -- --title "Tidy the README" --body "Mention the **todo list**."
+npm run change-todo -- --todo TODO-001 --title "Tidy the README and AGENTS.md" --no-body
+npm run complete-todo -- --todo TODO-001
+npm run reopen-todo -- --todo TODO-001
+npm run drop-todo -- --todo TODO-001
+npm run recover-todo -- --todo TODO-001
+npm run list-todos -- --all
+```
+
+- `add-todo` allocates the next `TODO-*` id and writes a `TodoAdded` event; the todo starts open. `--title` is required and must not be blank. `--body`, or `--body-file FILE` for a body of more than one line, is optional Markdown.
+- `change-todo` takes `--title`, `--body` or `--body-file`, or `--no-body` to remove the body, records only what differs in a `TodoChanged` event, and refuses when nothing would change. It works whatever the todo's status.
+- `complete-todo` moves an open todo to done, `reopen-todo` a done one to open, `drop-todo` an open one to dropped and `recover-todo` a dropped one to open, writing `TodoCompleted`, `TodoReopened`, `TodoDropped` or `TodoRecovered`. Each refuses a todo in any other status and says what status it is in.
+- `list-todos` lists the open todos, or with `--all` every todo with its status.
+- Every todo command takes `--actor-type`, `--actor-id` and `--occurred-at` as the product commands do, and `--repository-root` to work on another repository's todos.
+
+Each command writes `TODO.md` at the repository root from the todo events: a header saying it is generated, then Open, Done and Dropped sections, each todo as a heading of its id and title followed by its body, with the body's own headings moved down beneath it. `rebuild` writes it too; a repository with no todo events gets none. `check` validates the todo events, including the status rules, and fails when the committed `TODO.md` differs from what they project to. `folders.todoEvents` and `files.todoList` in the configuration file move them. The MCP server and the review UI's Todos tab offer the same changes.
+
 ## Setting up another repository, and checking before a push
 
 `product-factory init` adds Product Factory to an existing Git repository without disturbing its files:
@@ -452,7 +474,7 @@ npx product-factory init --name "My product" --description "What it is for."
 - Anything it leaves for a person to do is listed under "To do by hand".
 - Running `init` again changes nothing. The templates are in `templates/`, and what `init` writes from them is MIT-0.
 
-`product-factory check --base origin/main` validates the events, compares the model they project to with the model committed in `HEAD`, and reconciles against the base branch. It changes nothing, names the first check that fails and exits non-zero. With no product events yet, it passes.
+`product-factory check --base origin/main` validates the events, compares the model they project to with the model committed in `HEAD`, does the same for the todo events and `TODO.md`, and reconciles against the base branch. It changes nothing, names the first check that fails and exits non-zero. With no product events and no todo events yet, it passes.
 
 ## Current scope
 

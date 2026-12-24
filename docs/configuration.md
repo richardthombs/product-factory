@@ -10,7 +10,7 @@ Commands, the review UI and the test reporter can run from any folder in the rep
 
 ## Folders
 
-Product Factory keeps four folders at the repository root. Name any of them in `folders` to keep it somewhere else:
+Product Factory keeps five folders at the repository root. Name any of them in `folders` to keep it somewhere else:
 
 | Setting | Holds | Default | Committed |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Product Factory keeps four folders at the repository root. Name any of them in `
 | `productModel` | The product model generated from the events | `product-model` | Yes |
 | `testEvents` | Test run results | `test-events` | No |
 | `branchDelta` | Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` | `branch-delta` | No |
+| `todoEvents` | The todo events, the todo list's history, kept apart from the product events | `todo-events` | Yes |
 
 ```json
 {
@@ -32,6 +33,24 @@ Product Factory keeps four folders at the repository root. Name any of them in `
 Each folder must be inside the repository and must not be the repository root. No folder may contain another, because rebuilding replaces the whole product model folder. The `--events-root` and `--model-root` options of a command still take precedence for that command, and the `PRODUCT_TEST_EVENTS_DIR` environment variable takes precedence over `testEvents`.
 
 If you move a folder that is already committed, move its files with `git mv` in the same commit as the change to `folders`.
+
+## Files
+
+Product Factory also writes one file it generates outside those folders: the todo list, `TODO.md` at the repository root, generated from the todo events. Name it in `files` to write it somewhere else:
+
+| Setting | Holds | Default | Committed |
+|---|---|---|---|
+| `todoList` | The todo list generated from the todo events | `TODO.md` | Yes |
+
+```json
+{
+  "$schema": "./product-tools/schemas/product-factory.config.v1.schema.json",
+  "folders": { "todoEvents": "docs/todos/events" },
+  "files": { "todoList": "docs/todos/TODO.md" }
+}
+```
+
+The file must be inside the repository and outside every folder in `folders`: rebuilding replaces the product model folder, and the events folders hold only events. Run `init` again after moving it, so the line-ending rules name the new place.
 
 ## Platforms
 

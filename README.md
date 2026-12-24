@@ -90,6 +90,8 @@ The page updates by itself, without reloading, whenever a command adds product e
 
 Updates travel over a local channel for each repository folder: a named pipe on Windows, or a socket file in the temporary folder on macOS and Linux. The review server listens on it, and the commands, the test reporter and `fetch-test-results` send a one-line message after they finish. If no review server is running, they carry on without waiting more than 200 milliseconds. If you start a second review server for the same folder, it receives updates through the first.
 
+The **Todos** tab shows the todo list: reminders you don't want to forget but aren't ready to work on, kept outside the product model (see [Keep a todo list](#keep-a-todo-list)). Open todos come first, with their bodies formatted from Markdown; done and dropped todos are in groups that start collapsed. Add a todo with the form at the top, and use the buttons on each todo to change its title and body, or to complete, drop, reopen or recover it: each todo offers only what its status allows. Each change runs the todo command's own code, so a refused change, such as an empty title, shows the command's reason. The page can change todos only when the review server listens on a loopback address, as it does by default; it accepts changes only from its own pages, checked by the `Host` and `Origin` headers as for MCP. On any other address the tab only shows the list.
+
 ### Query the product model from an AI agent (MCP)
 
 The review server also serves an [MCP](https://modelcontextprotocol.io) server at `/mcp`, using Streamable HTTP, on the same port. It prints the address when it starts:
@@ -114,6 +116,8 @@ or with Claude Code: `claude mcp add --transport http product-factory http://127
 | `search` | Finds entities whose name, description or text contains every word of a query, in any order and ignoring case; a word may be part of a longer word, so `move` finds "moved". Entities whose name contains every word come first. Each result gives the id, type, parent ids and an extract with the matching words marked. Optionally only some types; deprecated entities only when asked. |
 
 There is also one tool for each command that creates, changes, moves or deprecates an entity or sets a status, named as the command with underscores: `create_feature`, `change_requirement`, `move_test`, `deprecate_acceptance_criterion`, `set_feature_status` and so on. Each takes the command's options as arguments, with underscores (`--acceptance-criterion` becomes `acceptance_criterion`, and a flag becomes true or false), runs the command's own code, and so writes the same event, with the same checks and refusals, and rebuilds `product-model/`. Every change is recorded as made by an agent, named by `actor_id` when given. Changes are made one at a time, and open review pages update straight away. The review server writes to the configured folders, or to those given by `--events-root` and `--model-root`.
+
+For the todo list there is `list_todos`, which lists the open todos, or those with the `status` given, and one tool for each todo command: `add_todo`, `change_todo`, `complete_todo`, `reopen_todo`, `drop_todo` and `recover_todo`. Like the other change tools, they run the commands' own code and are offered only on a loopback address.
 
 The tools answer from one projection that the server keeps in memory and shares with the page. Before each answer it checks, in a few milliseconds, whether any event file, test result, the configuration or Git's checked-out branch has changed, and rebuilds only if something has, so answers always reflect the files on disk, including after a `git pull` or `git checkout`.
 
@@ -214,14 +218,24 @@ Run from anywhere in the repository. Arguments after `--` are passed to the tool
 
 A deliverable moves from not started to in progress to done, in either direction, with `set-deliverable-status`. Done records the current commit, so commit first; a criteria deliverable can be done only when local test runs show every test scenario under its criteria passing, and the runs used are recorded too. Results from CI never block it; rewording a criterion or scenario makes its results need a re-run. A work package's status is worked out from its deliverables, leaving out deprecated ones. When they are all done, `deliver-work-package` checks the tests again and records it as delivered, with the commit and runs, on any branch. A delivered work package and its deliverables are locked: no command can change them, though other work packages can still depend on them, and their criteria can be planned again in new deliverables, starting from what was delivered.
 
+**Keep a todo list**
+
+| Command | What it does |
+| --- | --- |
+| `npm run add-todo` | Add an open todo with `--title`, and optionally a Markdown body with `--body` or `--body-file` |
+| `npm run change-todo` | Change a todo's title or body, or remove its body with `--no-body`, whatever its status |
+| `npm run complete-todo`, `reopen-todo` | Mark an open todo as done, or a done one as open again |
+| `npm run drop-todo`, `recover-todo` | Drop an open todo that no longer needs doing, or make a dropped one open again |
+| `npm run list-todos` | List the open todos, or every todo and its status with `--all` |
+
 **Validate, generate and compare**
 
 | Command | What it does |
 | --- | --- |
 | `npm run validate-events` | Check every event file against its schema and the repository's rules |
 | `npm run project-model` | Regenerate `product-model/` from events |
-| `npm run rebuild` | Validate and regenerate in one step — run this after any change |
-| `npm run check -- --base main` | Check that the events are valid, the committed model is up to date and the events reconcile with a base branch; changes nothing |
+| `npm run rebuild` | Validate and regenerate in one step, including `TODO.md` from the todo events — run this after any change |
+| `npm run check -- --base main` | Check that the events are valid, the committed model is up to date, the todo events are valid and `TODO.md` is up to date, and the events reconcile with a base branch; changes nothing |
 | `npm run init` | Add Product Factory to another Git repository (`product-factory init` once the package is installed there) |
 | `npm run branch-delta -- --base main` | Report the product change on this branch compared with the base |
 | `npm run derive-work-packages -- --base main` | Group the branch delta into implementation work packages |
@@ -232,6 +246,12 @@ A deliverable moves from not started to in progress to done, in either direction
 | `npm run review-ui` | Browse the product model and the latest test results in a web browser at `http://127.0.0.1:5180/`, and query them from an AI agent through MCP at `http://127.0.0.1:5180/mcp` |
 
 Full options and examples for each command are in [`product-tools/README.md`](product-tools/README.md). Reports from `branch-delta`, `derive-work-packages` and `reconcile-events` are written to the git-ignored `branch-delta/` folder.
+
+### Keep a todo list
+
+The todo list holds reminders you don't want to forget but aren't ready to work on, without adding them to the product model. Each todo has a title, an optional Markdown body, and a status: open, done or dropped. A done todo can be reopened, and a dropped one recovered.
+
+Todos are event-sourced like the product, but in a store of their own: the `todo-events/` folder, committed with the branch, which the product events never read. So todos never change the product model, the branch delta or reconciliation. Each todo command writes one todo event and regenerates `TODO.md` at the repository root, the todo list with its Open, Done and Dropped sections; `rebuild` regenerates it too, and `check` fails when the committed one is out of date. A repository with no todo events has no `TODO.md`. Both places can be moved in `product-factory.config.json` (see [docs/configuration.md](docs/configuration.md)).
 
 ### Test results from other platforms
 
@@ -244,6 +264,8 @@ To bring CI results to your machine, set `GITHUB_TOKEN` to a GitHub token that c
 ```text
 product-events/   Event history — the source of truth (product-events/YYYY/MM/DD/EVT-*.yaml)
 product-model/    Generated current-state model — read it, never edit it
+todo-events/      Todo event history, apart from the product (created by the first todo command)
+TODO.md           Generated todo list — read it, never edit it
 product-tools/    TypeScript command-line tools and their tests
 product-ui/       Web UI for reviewing the product model (React renderer and local server)
 bin/              The product-factory command of the package (npm run build compiles into dist/)
