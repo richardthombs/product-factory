@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 163
 - Acceptance Criteria: 500
 - Tests: 538
-- Projected from events: 2118
-- Last event: EVT-20261224-0187 @ 2026-12-24T13:34:05.249Z
+- Projected from events: 2126
+- Last event: EVT-20261224-0195 @ 2026-12-24T13:34:53.175Z
 
 # Capabilities
 
@@ -1369,10 +1369,10 @@ Requirements:
     - **AC-443**: Given work packages in each status, when the work packages view is opened, then each row shows the work package's status, how many of its deliverables are done out of how many, and its test status, instead of its size. `TEST-448`.
     - **AC-444**: Given a deliverable, when its work package is selected, then the deliverable shows its status and any reason, and when it is done, its commit and the runs used, each with platform, source, and whether it had uncommitted changes. `TEST-449`.
 
-## CAP-008 — Keep a todo list (scoped)
+## CAP-008 — Keep a todo list (delivered)
 
 Lets users note reminders they don't want to forget but aren't ready to work on. Todos are recorded as events in their own event store, separate from the product events, and projected into their own todo list. They never change the product model.
-Status reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
+Status reason: Every feature is implemented and WP-023 to WP-029 are delivered.
 
 
 ### FEAT-050 — Record todos (implemented)

@@ -8,8 +8,8 @@ feature_ids:
   - FEAT-052
   - FEAT-053
 id: CAP-008
-last_event_id: EVT-20261224-0147
+last_event_id: EVT-20261224-0195
 name: Keep a todo list
-revision: 8
-status: scoped
-status_reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
+revision: 9
+status: delivered
+status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.

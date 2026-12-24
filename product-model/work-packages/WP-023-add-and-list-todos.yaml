@@ -149,10 +149,18 @@ deliverables:
     revision: 4
     status: done
 depends_on: []
+evidence:
+  commit: ba0cfd72879817f4a251f16622ac8c1439e4197c
+  runs:
+    - commit: 883f2aa232f5a1029bf304fbe4ef6d1f589e90b5
+      dirty: true
+      platform: windows
+      run_id: 20261224T131824663Z-d1d8af
+      source: local
 id: WP-023
-last_event_id: EVT-20261224-0083
+last_event_id: EVT-20261224-0188
 name: Add and list todos
 out_of_date: false
-revision: 1
+revision: 2
 size: large
-status: done
+status: delivered

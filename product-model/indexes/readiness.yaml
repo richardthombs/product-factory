@@ -24,8 +24,8 @@ capabilities:
     status: delivered
     status_reason: "All its features are implemented: branch delta, reconciliation, derived work packages, and recording, reviewing and tracking delivery of work packages, with the Branch delta tab (FEAT-048)."
   - capability_id: CAP-008
-    status: scoped
-    status_reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
+    status: delivered
+    status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001

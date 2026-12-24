@@ -93,6 +93,6 @@ capabilities:
       - FEAT-051
       - FEAT-052
       - FEAT-053
-    status: scoped
-    status_reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
+    status: delivered
+    status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.
 product_id: PROD-001

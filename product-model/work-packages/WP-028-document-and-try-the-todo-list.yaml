@@ -39,10 +39,12 @@ depends_on:
   - WP-026
   - WP-027
   - WP-029
+evidence:
+  commit: ba0cfd72879817f4a251f16622ac8c1439e4197c
 id: WP-028
-last_event_id: EVT-20261224-0183
+last_event_id: EVT-20261224-0194
 name: Document and try the todo list
 out_of_date: false
-revision: 7
+revision: 8
 size: small
-status: done
+status: delivered

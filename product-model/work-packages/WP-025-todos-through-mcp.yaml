@@ -72,10 +72,18 @@ deliverables:
     status: done
 depends_on:
   - WP-024
+evidence:
+  commit: ba0cfd72879817f4a251f16622ac8c1439e4197c
+  runs:
+    - commit: 883f2aa232f5a1029bf304fbe4ef6d1f589e90b5
+      dirty: true
+      platform: windows
+      run_id: 20261224T131824663Z-d1d8af
+      source: local
 id: WP-025
-last_event_id: EVT-20261224-0117
+last_event_id: EVT-20261224-0190
 name: Todos through MCP
 out_of_date: false
-revision: 2
+revision: 3
 size: small
-status: done
+status: delivered
