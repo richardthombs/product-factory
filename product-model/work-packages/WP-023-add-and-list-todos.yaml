@@ -49,13 +49,21 @@ deliverables:
           revision: 2
           text: Given a configuration that sets the todo events folder, when a todo command runs, then it writes its event to that folder.
     description: A todo event store of its own, which the product model never uses.
+    evidence:
+      commit: 567b5baaf4a3978a8b7cc4dc34dec7e7828138cb
+      runs:
+        - commit: 6bae4beb23374b5940f63dc9483504cd2cb31464
+          dirty: true
+          platform: windows
+          run_id: 20261224T120716147Z-6b2147
+          source: local
     id: DEL-031
     kind: criteria
-    last_event_id: EVT-20261224-0087
+    last_event_id: EVT-20261224-0149
     name: Todo event store
     out_of_date: false
-    revision: 4
-    status: not_started
+    revision: 5
+    status: done
   - criteria:
       - acceptance_criterion_id: AC-469
         change: add
@@ -88,13 +96,21 @@ deliverables:
           revision: 2
           text: Given todo events, when they are projected twice, then the results are identical.
     description: add-todo, list-todos and the todo projection.
+    evidence:
+      commit: 567b5baaf4a3978a8b7cc4dc34dec7e7828138cb
+      runs:
+        - commit: 6bae4beb23374b5940f63dc9483504cd2cb31464
+          dirty: true
+          platform: windows
+          run_id: 20261224T120716147Z-6b2147
+          source: local
     id: DEL-032
     kind: criteria
-    last_event_id: EVT-20261224-0148
+    last_event_id: EVT-20261224-0150
     name: Add and list todos
     out_of_date: false
-    revision: 6
-    status: not_started
+    revision: 7
+    status: done
   - criteria:
       - acceptance_criterion_id: AC-482
         change: add
@@ -117,13 +133,21 @@ deliverables:
           revision: 2
           text: Given a TODO.md that does not match the todo events, when check runs, then it fails.
     description: The generated TODO.md, and check comparing it with the todo events.
+    evidence:
+      commit: 567b5baaf4a3978a8b7cc4dc34dec7e7828138cb
+      runs:
+        - commit: 6bae4beb23374b5940f63dc9483504cd2cb31464
+          dirty: true
+          platform: windows
+          run_id: 20261224T120716147Z-6b2147
+          source: local
     id: DEL-033
     kind: criteria
-    last_event_id: EVT-20261224-0095
+    last_event_id: EVT-20261224-0151
     name: TODO.md
     out_of_date: false
-    revision: 3
-    status: not_started
+    revision: 4
+    status: done
 depends_on: []
 id: WP-023
 last_event_id: EVT-20261224-0083
@@ -131,4 +155,4 @@ name: Add and list todos
 out_of_date: false
 revision: 1
 size: large
-status: not_started
+status: done
