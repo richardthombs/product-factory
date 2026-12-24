@@ -2,6 +2,7 @@
 import { defineCommand, hasFlag, type CommandSpec, type ParsedArgs, requiredArg, singleArg } from "./args.js";
 import { bodyArg, bodyOptions, TODO_WRITER_OPTIONS, todoActor, todoPlaces } from "./todoArgs.js";
 import { changeTodo, moveTodo } from "../todos/todoCommands.js";
+import { command as addTodoCommand } from "./add-todo.js";
 import { TODO_STATUS_MOVES, type TodoStatusEventType } from "../todos/statuses.js";
 
 const TODO_OPTION = { name: "todo", value: "ID", description: "The todo, such as TODO-001.", required: true };
@@ -53,6 +54,21 @@ export const completeTodoCommand = statusCommand("TodoCompleted", "Mark an open 
 export const reopenTodoCommand = statusCommand("TodoReopened", "Reopen a done todo.");
 export const dropTodoCommand = statusCommand("TodoDropped", "Drop an open todo that no longer needs doing.");
 export const recoverTodoCommand = statusCommand("TodoRecovered", "Recover a dropped todo, making it open again.");
+
+/** Every command that changes the todo list. The MCP server and the review UI offer each of them. */
+export const TODO_CHANGE_COMMANDS: ReadonlyArray<CommandSpec & { execute: NonNullable<CommandSpec["execute"]> }> = [
+  addTodoCommand,
+  changeTodoCommand,
+  completeTodoCommand,
+  reopenTodoCommand,
+  dropTodoCommand,
+  recoverTodoCommand,
+].map((spec) => {
+  if (!spec.execute) {
+    throw new Error(`${spec.name} cannot make its change without printing`);
+  }
+  return spec as CommandSpec & { execute: NonNullable<CommandSpec["execute"]> };
+});
 
 function report(heading: string, result: { todoId: string; eventId: string; file: string }): void {
   console.log(heading);

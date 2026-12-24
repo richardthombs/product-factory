@@ -6,7 +6,7 @@ import { CHANGE_COMMANDS, type ChangeCommandSpec } from "../../../../product-too
 import type { ProjectionStore } from "../projectionStore.js";
 
 /** Options a change tool does not take: the server supplies the folders, and every change made through MCP is made by an agent. */
-const SUPPLIED_BY_SERVER = new Set(["events-root", "model-root", "actor-type", "help"]);
+const SUPPLIED_BY_SERVER = new Set(["events-root", "model-root", "repository-root", "actor-type", "help"]);
 
 /** The tool for a command: its name with underscores, such as create_feature for create-feature. */
 export function toolName(command: string): string {
@@ -19,7 +19,7 @@ export function toolOptions(spec: ChangeCommandSpec): OptionSpec[] {
 }
 
 /** A tool argument for each option: a string, a list for an option that may repeat, or true or false for a flag. */
-function inputSchemaOf(spec: ChangeCommandSpec) {
+export function inputSchemaOf(spec: ChangeCommandSpec) {
   const shape: Record<string, z.ZodType> = {};
   for (const option of toolOptions(spec)) {
     const base = !option.value ? z.boolean() : option.repeatable ? z.array(z.string()) : z.string();
@@ -29,22 +29,22 @@ function inputSchemaOf(spec: ChangeCommandSpec) {
   return z.object(shape);
 }
 
-/** The arguments given to a tool, as the command's parsed options. */
-function parsedArgsOf(spec: ChangeCommandSpec, input: Record<string, unknown>, folders: { eventsRoot: string; modelRoot: string }): ParsedArgs {
+/** The arguments given to a tool, as the command's parsed options, with the options the server supplies. */
+export function parsedArgsOf(spec: ChangeCommandSpec, input: Record<string, unknown>, supplied: Record<string, string>): ParsedArgs {
   const args = { _: [] as string[] } as ParsedArgs;
   for (const option of toolOptions(spec)) {
     const value = input[toolName(option.name)];
     if (value === undefined || value === false) continue;
     args[option.name] = value === true ? [] : Array.isArray(value) ? value.map(String) : [String(value)];
   }
-  args["events-root"] = [folders.eventsRoot];
-  args["model-root"] = [folders.modelRoot];
-  args["actor-type"] = ["agent"];
+  for (const [name, value] of Object.entries(supplied)) {
+    args[name] = [value];
+  }
   return args;
 }
 
 /** A command's result with snake_case names, as the query tools use: featureId becomes feature_id. */
-function snakeCase(result: object): Record<string, unknown> {
+export function snakeCase(result: object): Record<string, unknown> {
   return Object.fromEntries(Object.entries(result).map(([key, value]) => [key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`), value]));
 }
 
@@ -82,7 +82,8 @@ export function registerChangeTools(server: McpServer, options: ChangeToolsOptio
       },
       async (input: Record<string, unknown>) => {
         try {
-          const result = await options.queue(() => spec.execute(parsedArgsOf(spec, input, options.folders())));
+          const folders = options.folders();
+          const result = await options.queue(() => spec.execute(parsedArgsOf(spec, input, { "events-root": folders.eventsRoot, "model-root": folders.modelRoot, "actor-type": "agent" })));
           options.store.invalidate();
           const value = snakeCase(result);
           return { content: [{ type: "text" as const, text: JSON.stringify(value) }], structuredContent: value };

@@ -120,7 +120,7 @@ describe("the MCP endpoint", () => {
     const client = await connectClient({ url: "http://192.0.2.10/mcp", fetch: endpoint.fetch });
     cleanups.push(() => client.close());
     const names = (await client.listTools()).tools.map((tool) => tool.name).sort();
-    expect(names).toEqual(["get_entity", "list_entities", "search"]);
+    expect(names).toEqual(["get_entity", "list_entities", "list_todos", "search"]);
     // Depending on the protocol version, an unknown tool is a protocol error or an error result; either way it is refused.
     const refusal = await client.callTool({ name: "create_feature", arguments: { capability: "CAP-001", name: "Sneaky", description: "Added remotely." } }).then(
       (result) => (result.isError ? JSON.stringify(result.content) : "not refused"),
