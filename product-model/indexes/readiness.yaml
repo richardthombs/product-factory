@@ -235,12 +235,11 @@ features:
     status_reason: Built in WP-023.
   - capability_id: CAP-008
     feature_id: FEAT-052
-    status: in_delivery
-    status_reason: Being built in WP-025.
+    status: implemented
+    status_reason: Built in WP-025.
   - capability_id: CAP-008
     feature_id: FEAT-053
-    status: implementation_ready
-    status_reason: Planned in WP-026 and WP-027.
-implementation_ready_features:
-  - FEAT-053
+    status: in_delivery
+    status_reason: Being built in WP-026 and WP-027.
+implementation_ready_features: []
 product_id: PROD-001

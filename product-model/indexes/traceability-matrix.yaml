@@ -2771,8 +2771,8 @@ capabilities:
                 text: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given.
             description: The MCP server shall offer list_todos, which lists open todos by default, or those with a given status.
             requirement_id: REQ-159
-        status: in_delivery
-        status_reason: Being built in WP-025.
+        status: implemented
+        status_reason: Built in WP-025.
       - feature_id: FEAT-053
         feature_name: Manage todos in the review UI
         requirements:
@@ -2820,11 +2820,11 @@ capabilities:
                 text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.
             description: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
             requirement_id: REQ-163
-        status: implementation_ready
-        status_reason: Planned in WP-026 and WP-027.
+        status: in_delivery
+        status_reason: Being built in WP-026 and WP-027.
 product_id: PROD-001
 projected_from:
-  event_count: 2090
-  last_event_id: EVT-20261224-0159
-  last_occurred_at: 2026-12-24T12:31:59.628Z
+  event_count: 2093
+  last_event_id: EVT-20261224-0162
+  last_occurred_at: 2026-12-24T12:35:55.317Z
   test_count: 534

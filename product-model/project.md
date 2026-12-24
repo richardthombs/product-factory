@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 163
 - Acceptance Criteria: 496
 - Tests: 534
-- Projected from events: 2090
-- Last event: EVT-20261224-0159 @ 2026-12-24T12:31:59.628Z
+- Projected from events: 2093
+- Last event: EVT-20261224-0162 @ 2026-12-24T12:35:55.317Z
 
 # Capabilities
 
@@ -1433,10 +1433,10 @@ Requirements:
     - **AC-482**: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading. `TEST-520`.
     - **AC-483**: Given a TODO.md that does not match the todo events, when check runs, then it fails. `TEST-521`.
 
-### FEAT-052 — Manage todos through MCP (in_delivery)
+### FEAT-052 — Manage todos through MCP (implemented)
 
 Lets AI agents list and manage todos through the review server's MCP endpoint.
-Status reason: Being built in WP-025.
+Status reason: Built in WP-025.
 
 
 Requirements:
@@ -1451,10 +1451,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-487**: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given. `TEST-525`.
 
-### FEAT-053 — Manage todos in the review UI (implementation_ready)
+### FEAT-053 — Manage todos in the review UI (in_delivery)
 
 Shows the todo list in the review UI and lets users add and manage todos there.
-Status reason: Planned in WP-026 and WP-027.
+Status reason: Being built in WP-026 and WP-027.
 
 
 Requirements:
