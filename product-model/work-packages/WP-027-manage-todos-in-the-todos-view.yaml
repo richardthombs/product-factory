@@ -65,13 +65,21 @@ deliverables:
           revision: 2
           text: Given the review server on a non-loopback address, when the Todos panel opens, then it shows no actions and the server refuses todo changes.
     description: Adding and managing todos from the Todos view, only on a loopback address.
+    evidence:
+      commit: 503b9ca84e981599f7456a18824b1443282061be
+      runs:
+        - commit: bcde9b1a78a6236a1ac564478566f73803d1e80f
+          dirty: true
+          platform: windows
+          run_id: 20261224T124657987Z-6dc781
+          source: local
     id: DEL-039
     kind: criteria
-    last_event_id: EVT-20261224-0130
+    last_event_id: EVT-20261224-0164
     name: Todo actions
     out_of_date: false
-    revision: 6
-    status: not_started
+    revision: 7
+    status: done
 depends_on:
   - WP-024
   - WP-026
@@ -81,4 +89,4 @@ name: Manage todos in the Todos view
 out_of_date: false
 revision: 4
 size: medium
-status: not_started
+status: done
