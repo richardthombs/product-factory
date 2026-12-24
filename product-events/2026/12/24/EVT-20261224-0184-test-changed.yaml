@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0184
+type: TestChanged
+occurred_at: 2026-12-24T13:16:36.094Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-536
+        expected_revision: 1
+payload:
+  test_id: TEST-536
+  description: A selected todo's action buttons are in the same row as its id and
+    title, aligned on the text baseline, so their text lines up with the title's
+    first line.

@@ -2840,7 +2840,7 @@ capabilities:
         status_reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
 product_id: PROD-001
 projected_from:
-  event_count: 2114
-  last_event_id: EVT-20261224-0183
-  last_occurred_at: 2026-12-24T13:13:47.265Z
+  event_count: 2115
+  last_event_id: EVT-20261224-0184
+  last_occurred_at: 2026-12-24T13:16:36.094Z
   test_count: 538

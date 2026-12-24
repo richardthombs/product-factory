@@ -38,6 +38,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
   const [view, setView] = useState<ReviewView>("product_model");
   const [selectedWorkPackageId, setSelectedWorkPackageId] = useState<string | undefined>();
   const [selectedDeltaId, setSelectedDeltaId] = useState<string | undefined>();
+  const [selectedTodoId, setSelectedTodoId] = useState<string | undefined>();
 
   const requestedId = selectedId ?? internalSelectedId;
   const entry = index.entries.get(requestedId) ?? index.entries.get(projection.product.id)!;
@@ -88,7 +89,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
         </div>
       </header>
       {view === "todos" ? (
-        <TodosView projection={projection} onTodoAction={onTodoAction} />
+        <TodosView projection={projection} selectedId={selectedTodoId} onSelect={setSelectedTodoId} onTodoAction={onTodoAction} />
       ) : view === "branch_delta" ? (
         <DeltaView
           projection={projection}

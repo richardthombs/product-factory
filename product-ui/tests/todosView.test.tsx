@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -45,38 +45,83 @@ function showTodos(todos: TodoListView) {
   return screen.getByRole("region", { name: "Todos" });
 }
 
+/** The ids of the todos listed in a group of the tree; empty when the group is collapsed. */
+function idsInGroup(view: HTMLElement, group: string): string[] {
+  return [...view.querySelectorAll(`[data-todo-group="${group}"] [data-todo-id]`)].map((item) => item.getAttribute("data-todo-id") ?? "");
+}
+
+function selectTodo(view: HTMLElement, id: string) {
+  fireEvent.click(view.querySelector(`nav [data-todo-id="${id}"] .pf-tree__label`)!);
+  return within(view).getByRole("region", { name: "Todo details" });
+}
+
+const MIXED = [{ title: "Still to do", body: "Some **detail**." }, { title: "Finished", status: "done" as const }, { title: "Not needed", status: "dropped" as const }, { title: "Also to do" }];
+
 describe("the Todos view", () => {
   it("shows the open todos, and the done and dropped todos in groups that start collapsed [TEST-526]", async () => {
-    const todos = await todoList([{ title: "Still to do" }, { title: "Finished", status: "done" }, { title: "Not needed", status: "dropped" }, { title: "Also to do" }]);
+    const todos = await todoList(MIXED);
     render(<ProductModelView projection={{ ...createProjectionFixture(), todos }} />);
     expect(screen.getByRole("button", { name: "Todos (2)" })).toBeTruthy();
     cleanup();
 
     const view = showTodos(todos);
-    expect(within(view).getByRole("heading", { name: "Open (2)" })).toBeTruthy();
-    const open = [...view.querySelectorAll(":scope > ul > li")].map((item) => item.getAttribute("data-todo-id"));
-    expect(open).toEqual(["TODO-001", "TODO-004"]);
-
-    const done = view.querySelector<HTMLDetailsElement>('details[data-todo-group="done"]')!;
-    const dropped = view.querySelector<HTMLDetailsElement>('details[data-todo-group="dropped"]')!;
-    expect(done.open).toBe(false);
-    expect(dropped.open).toBe(false);
-    expect(done.querySelector("summary")!.textContent).toBe("Done (1)");
-    expect(dropped.querySelector("summary")!.textContent).toBe("Dropped (1)");
-    expect(done.querySelector('[data-todo-id="TODO-002"]')).not.toBeNull();
-    expect(dropped.querySelector('[data-todo-id="TODO-003"]')).not.toBeNull();
+    expect(idsInGroup(view, "open")).toEqual(["TODO-001", "TODO-004"]);
+    expect(idsInGroup(view, "done")).toEqual([]);
+    expect(idsInGroup(view, "dropped")).toEqual([]);
+    expect(within(view).getByRole("button", { name: "Expand Done" }).getAttribute("aria-expanded")).toBe("false");
+    expect(within(view).getByRole("button", { name: "Expand Dropped" }).getAttribute("aria-expanded")).toBe("false");
+    expect(view.querySelector('[data-todo-group="done"] .pf-tree__summary')!.textContent).toBe("Done (1)");
+    expect(view.querySelector('[data-todo-group="dropped"] .pf-tree__summary')!.textContent).toBe("Dropped (1)");
   });
 
   it("renders a todo's body as Markdown [TEST-527]", async () => {
     const todos = await todoList([{ title: "With Markdown", body: "# Why\n\n- first\n- second\n\nSee [the guide](https://example.com/guide).\n\n<script>alert(1)</script>" }]);
-    const view = showTodos(todos);
-    const item = view.querySelector('[data-todo-id="TODO-001"]')!;
-    const body = item.querySelector(".pf-todo__body")!;
+    const details = selectTodo(showTodos(todos), "TODO-001");
+    const body = details.querySelector(".pf-todo__body")!;
     expect(body.querySelector("h1")!.textContent).toBe("Why");
     expect([...body.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["first", "second"]);
     expect(body.querySelector("a")!.getAttribute("href")).toBe("https://example.com/guide");
     // Raw HTML is shown as text, never run.
     expect(body.querySelector("script")).toBeNull();
     expect(body.textContent).toContain("<script>alert(1)</script>");
+  });
+
+  it("lists todos by id and title in Open, Done and Dropped groups, Open expanded, and shows the selected one on the right [TEST-535]", async () => {
+    const view = showTodos(await todoList(MIXED));
+    const groups = [...view.querySelectorAll("nav [data-todo-group]")].map((group) => group.getAttribute("data-todo-group"));
+    expect(groups).toEqual(["open", "done", "dropped"]);
+    expect(within(view).getByRole("button", { name: "Collapse Open" }).getAttribute("aria-expanded")).toBe("true");
+    const first = view.querySelector('nav [data-todo-id="TODO-001"]')!;
+    expect(first.querySelector(".pf-tree__id")!.textContent).toBe("TODO-001");
+    expect(first.querySelector(".pf-tree__summary")!.textContent).toBe("Still to do");
+    expect(within(view).getByRole("region", { name: "Todo details" }).textContent).toBe("Choose a todo to see it.");
+
+    let details = selectTodo(view, "TODO-001");
+    expect(within(details).getByRole("heading", { level: 2 }).textContent).toBe("TODO-001 Still to do");
+    expect(details.querySelector(".pf-todo__body strong")!.textContent).toBe("detail");
+
+    fireEvent.click(within(view).getByRole("button", { name: "Expand Done" }));
+    expect(idsInGroup(view, "done")).toEqual(["TODO-002"]);
+    details = selectTodo(view, "TODO-002");
+    expect(within(details).getByRole("heading", { level: 2 }).textContent).toBe("TODO-002 Finished");
+    fireEvent.click(within(view).getByRole("button", { name: "Collapse Open" }));
+    expect(idsInGroup(view, "open")).toEqual([]);
+  });
+
+  it("puts a selected todo's actions on its title's line, aligned on the text baseline [TEST-536]", async () => {
+    const projection: ProjectionViewModel = { ...createProjectionFixture(), todos: await todoList(MIXED), todoChangesAllowed: true };
+    render(<ProductModelView projection={projection} onTodoAction={async () => ({})} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Todos \(/ }));
+    const details = selectTodo(screen.getByRole("region", { name: "Todos" }), "TODO-001");
+    const title = within(details).getByRole("heading", { level: 2 });
+    const actions = within(details).getByRole("group", { name: "Actions for TODO-001" });
+    const row = title.parentElement!;
+    expect(row.className).toBe("pf-todo__header");
+    expect(actions.parentElement).toBe(row);
+
+    const styles = await readFile(path.join(import.meta.dirname, "..", "src", "client", "styles.css"), "utf8");
+    const rule = /\.pf-todo__header \{([^}]*)\}/.exec(styles)![1];
+    expect(rule).toMatch(/display: flex;/);
+    expect(rule).toMatch(/align-items: baseline;/);
   });
 });

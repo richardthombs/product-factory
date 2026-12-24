@@ -1754,7 +1754,7 @@ tests:
     description: The Todos tab lists todos by id and title in Open, Done and Dropped tree groups on the left, Open expanded and the others collapsed, and selecting one shows its title and rendered body on the right.
     id: TEST-535
   - acceptance_criterion_id: AC-498
-    description: A selected todo's action buttons are in the same row as its id and title, which centres them on the title's line.
+    description: A selected todo's action buttons are in the same row as its id and title, aligned on the text baseline, so their text lines up with the title's first line.
     id: TEST-536
   - acceptance_criterion_id: AC-499
     description: Choosing Add todo on the left opens an empty title and body editor on the right; saving runs add-todo and then shows the new todo.
