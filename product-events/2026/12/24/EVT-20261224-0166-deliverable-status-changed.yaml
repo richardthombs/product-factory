@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261224-0166
+type: DeliverableStatusChanged
+occurred_at: 2026-12-24T12:57:13.935Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-040
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-040
+  status: done
+  reason: The README, product-tools/README.md, docs/configuration.md and AGENTS.md
+    describe the todo list.
+  evidence:
+    commit: 58460f524b52eff66bc9f820a218d5f5bece13f1
