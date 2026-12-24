@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0175
+type: TestCreated
+occurred_at: 2026-12-24T13:12:55.433Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-500
+        expected_revision: 1
+payload:
+  test_id: TEST-538
+  acceptance_criterion_id: AC-500
+  description: Choosing Change on a selected todo opens the editor on the right
+    with its title and body; saving runs change-todo with the new values.

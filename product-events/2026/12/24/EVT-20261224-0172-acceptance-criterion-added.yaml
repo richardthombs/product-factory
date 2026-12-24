@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261224-0172
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-24T13:12:44.025Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-161
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-499
+  requirement_id: REQ-161
+  text: Given the Todos tab, when the user chooses Add todo on the left, then the
+    right shows an empty editor for a title and a body, and saving it adds the
+    todo and shows it.

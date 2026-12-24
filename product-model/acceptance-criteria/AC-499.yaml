@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-499
+last_event_id: EVT-20261224-0173
+requirement_id: REQ-161
+revision: 2
+tests:
+  - TEST-537
+text: Given the Todos tab, when the user chooses Add todo on the left, then the right shows an empty editor for a title and a body, and saving it adds the todo and shows it.

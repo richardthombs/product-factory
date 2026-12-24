@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-497
+last_event_id: EVT-20261224-0169
+requirement_id: REQ-160
+revision: 2
+tests:
+  - TEST-535
+text: Given todos, when the Todos tab opens, then the left lists each todo's id and title in a tree of Open, Done and Dropped groups, with Open expanded and Done and Dropped collapsed, and selecting a todo shows its full content, with its body rendered, on the right.

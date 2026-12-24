@@ -35,10 +35,11 @@ depends_on:
   - WP-025
   - WP-026
   - WP-027
+  - WP-029
 id: WP-028
-last_event_id: EVT-20261224-0141
+last_event_id: EVT-20261224-0183
 name: Document and try the todo list
 out_of_date: false
-revision: 6
+revision: 7
 size: small
 status: in_progress

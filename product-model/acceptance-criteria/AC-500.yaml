@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-500
+last_event_id: EVT-20261224-0175
+requirement_id: REQ-161
+revision: 2
+tests:
+  - TEST-538
+text: Given a selected todo, when the user chooses Change, then the right shows the editor with its title and body, and saving it changes the todo.

@@ -2785,6 +2785,14 @@ capabilities:
                 tests:
                   - TEST-527
                 text: Given a todo whose body has Markdown, when it is shown, then the Markdown is rendered.
+              - acceptance_criterion_id: AC-497
+                tests:
+                  - TEST-535
+                text: Given todos, when the Todos tab opens, then the left lists each todo's id and title in a tree of Open, Done and Dropped groups, with Open expanded and Done and Dropped collapsed, and selecting a todo shows its full content, with its body rendered, on the right.
+              - acceptance_criterion_id: AC-498
+                tests:
+                  - TEST-536
+                text: Given a selected todo whose changes are allowed, when it is shown on the right, then its actions sit on the line of its id and title, aligned with them.
             description: The review UI shall have a Todos panel listing open todos with their bodies rendered as Markdown, with done and dropped todos in separate groups that start collapsed.
             requirement_id: REQ-160
           - acceptance_criteria:
@@ -2800,6 +2808,14 @@ capabilities:
                 tests:
                   - TEST-530
                 text: Given a change that the command would refuse, such as an empty title, when it is made in the panel, then the panel shows the reason and no event is written.
+              - acceptance_criterion_id: AC-499
+                tests:
+                  - TEST-537
+                text: Given the Todos tab, when the user chooses Add todo on the left, then the right shows an empty editor for a title and a body, and saving it adds the todo and shows it.
+              - acceptance_criterion_id: AC-500
+                tests:
+                  - TEST-538
+                text: Given a selected todo, when the user chooses Change, then the right shows the editor with its title and body, and saving it changes the todo.
             description: The Todos panel shall let users add a todo, and change, complete, reopen, drop or recover one, offering only the actions the todo's status allows. Each action makes the same change as the command, with the same checks, and shows the reason when one is refused.
             requirement_id: REQ-161
           - acceptance_criteria:
@@ -2820,11 +2836,11 @@ capabilities:
                 text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.
             description: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
             requirement_id: REQ-163
-        status: implemented
-        status_reason: Built in WP-026 and WP-027.
+        status: in_delivery
+        status_reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
 product_id: PROD-001
 projected_from:
-  event_count: 2097
-  last_event_id: EVT-20261224-0166
-  last_occurred_at: 2026-12-24T12:57:13.935Z
-  test_count: 534
+  event_count: 2114
+  last_event_id: EVT-20261224-0183
+  last_occurred_at: 2026-12-24T13:13:47.265Z
+  test_count: 538

@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261224-0179
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T13:13:28.834Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-042
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-042
+  acceptance_criterion_id: AC-498
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given a selected todo whose changes are allowed, when it is shown on the
+      right, then its actions sit on the line of its id and title, aligned with
+      them.

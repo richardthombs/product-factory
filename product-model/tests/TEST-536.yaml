@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-498
+description: A selected todo's action buttons are in the same row as its id and title, which centres them on the title's line.
+id: TEST-536
+last_event_id: EVT-20261224-0171
+revision: 1

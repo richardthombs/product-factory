@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-500
+description: Choosing Change on a selected todo opens the editor on the right with its title and body; saving runs change-todo with the new values.
+id: TEST-538
+last_event_id: EVT-20261224-0175
+revision: 1

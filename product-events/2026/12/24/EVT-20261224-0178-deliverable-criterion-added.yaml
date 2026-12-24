@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261224-0178
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T13:13:23.717Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-042
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-042
+  acceptance_criterion_id: AC-497
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given todos, when the Todos tab opens, then the left lists each todo's id
+      and title in a tree of Open, Done and Dropped groups, with Open expanded
+      and Done and Dropped collapsed, and selecting a todo shows its full
+      content, with its body rendered, on the right.

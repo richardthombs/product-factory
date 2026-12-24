@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-497
+description: The Todos tab lists todos by id and title in Open, Done and Dropped tree groups on the left, Open expanded and the others collapsed, and selecting one shows its title and rendered body on the right.
+id: TEST-535
+last_event_id: EVT-20261224-0169
+revision: 1

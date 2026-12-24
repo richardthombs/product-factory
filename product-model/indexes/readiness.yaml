@@ -239,7 +239,7 @@ features:
     status_reason: Built in WP-025.
   - capability_id: CAP-008
     feature_id: FEAT-053
-    status: implemented
-    status_reason: Built in WP-026 and WP-027.
+    status: in_delivery
+    status_reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
 implementation_ready_features: []
 product_id: PROD-001

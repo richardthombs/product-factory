@@ -1,0 +1,36 @@
+format_version: 1
+id: EVT-20261224-0176
+type: WorkPackageAdded
+occurred_at: 2026-12-24T13:13:14.277Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-029
+  name: Todos tab laid out like the other tabs
+  brief: >-
+    Lays the Todos tab out like the other tabs: a tree of todos on the left, the
+    selected todo or the editor on the right (REQ-160, REQ-161).
+
+
+    - **Tree on the left** with Open, Done and Dropped groups, using the product
+    model tree's classes (`pf-tree__row`, `pf-tree__toggle`, `pf-tree__label`).
+    Each todo shows its id and title. Open starts expanded, Done and Dropped
+    collapsed (AC-497, still AC-488).
+
+    - **Details on the right**, laid out like a work package's details
+    (`pf-details__kind`, `pf-details__title`, `pf-markdown`). The actions the
+    status allows sit on the title's line, centred on it (AC-498, still AC-491).
+
+    - **Add todo** is a button above the tree; it opens an empty editor on the
+    right. Saving runs add-todo and selects the new todo once it appears
+    (AC-499, still AC-490).
+
+    - **Change** on a selected todo opens the same editor on the right with its
+    title and body; saving runs change-todo (AC-500). A refused save keeps the
+    editor open and shows the reason (still AC-492).
+
+
+    Keep `TodoAction`, the server API and the read-only behaviour off loopback
+    (AC-494) as they are.
+  size: medium

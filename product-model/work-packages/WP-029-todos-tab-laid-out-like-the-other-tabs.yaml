@@ -1,0 +1,72 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Lays the Todos tab out like the other tabs: a tree of todos on the left, the selected todo or the editor on the right (REQ-160, REQ-161).
+
+  - **Tree on the left** with Open, Done and Dropped groups, using the product model tree's classes (`pf-tree__row`, `pf-tree__toggle`, `pf-tree__label`). Each todo shows its id and title. Open starts expanded, Done and Dropped collapsed (AC-497, still AC-488).
+  - **Details on the right**, laid out like a work package's details (`pf-details__kind`, `pf-details__title`, `pf-markdown`). The actions the status allows sit on the title's line, centred on it (AC-498, still AC-491).
+  - **Add todo** is a button above the tree; it opens an empty editor on the right. Saving runs add-todo and selects the new todo once it appears (AC-499, still AC-490).
+  - **Change** on a selected todo opens the same editor on the right with its title and body; saving runs change-todo (AC-500). A refused save keeps the editor open and shows the reason (still AC-492).
+
+  Keep `TodoAction`, the server API and the read-only behaviour off loopback (AC-494) as they are.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-497
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given todos, when the Todos tab opens, then the left lists each todo's id and title in a tree of Open, Done and Dropped groups, with Open expanded and Done and Dropped collapsed, and selecting a todo shows its full content, with its body rendered, on the right.
+      - acceptance_criterion_id: AC-498
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a selected todo whose changes are allowed, when it is shown on the right, then its actions sit on the line of its id and title, aligned with them.
+      - acceptance_criterion_id: AC-499
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the Todos tab, when the user chooses Add todo on the left, then the right shows an empty editor for a title and a body, and saving it adds the todo and shows it.
+      - acceptance_criterion_id: AC-500
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a selected todo, when the user chooses Change, then the right shows the editor with its title and body, and saving it changes the todo.
+    description: The todo tree on the left, and the selected todo or the editor on the right.
+    id: DEL-042
+    kind: criteria
+    last_event_id: EVT-20261224-0181
+    name: Todo tree and editor
+    out_of_date: false
+    revision: 5
+    status: not_started
+depends_on:
+  - WP-027
+id: WP-029
+last_event_id: EVT-20261224-0182
+name: Todos tab laid out like the other tabs
+out_of_date: false
+revision: 2
+size: medium
+status: not_started

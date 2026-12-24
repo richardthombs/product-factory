@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 534
+test_count: 538
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1750,3 +1750,15 @@ tests:
   - acceptance_criterion_id: AC-496
     description: init's line-ending rules in .gitattributes keep the todo events folder and TODO.md with LF line endings, at their default places and where the configuration moves them.
     id: TEST-534
+  - acceptance_criterion_id: AC-497
+    description: The Todos tab lists todos by id and title in Open, Done and Dropped tree groups on the left, Open expanded and the others collapsed, and selecting one shows its title and rendered body on the right.
+    id: TEST-535
+  - acceptance_criterion_id: AC-498
+    description: A selected todo's action buttons are in the same row as its id and title, which centres them on the title's line.
+    id: TEST-536
+  - acceptance_criterion_id: AC-499
+    description: Choosing Add todo on the left opens an empty title and body editor on the right; saving runs add-todo and then shows the new todo.
+    id: TEST-537
+  - acceptance_criterion_id: AC-500
+    description: Choosing Change on a selected todo opens the editor on the right with its title and body; saving runs change-todo with the new values.
+    id: TEST-538

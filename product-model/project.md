@@ -11,10 +11,10 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Capabilities: 8
 - Features: 53
 - Requirements: 163
-- Acceptance Criteria: 496
-- Tests: 534
-- Projected from events: 2097
-- Last event: EVT-20261224-0166 @ 2026-12-24T12:57:13.935Z
+- Acceptance Criteria: 500
+- Tests: 538
+- Projected from events: 2114
+- Last event: EVT-20261224-0183 @ 2026-12-24T13:13:47.265Z
 
 # Capabilities
 
@@ -1451,10 +1451,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-487**: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given. `TEST-525`.
 
-### FEAT-053 — Manage todos in the review UI (implemented)
+### FEAT-053 — Manage todos in the review UI (in_delivery)
 
 Shows the todo list in the review UI and lets users add and manage todos there.
-Status reason: Built in WP-026 and WP-027.
+Status reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
 
 
 Requirements:
@@ -1463,12 +1463,16 @@ Requirements:
   - Acceptance criteria:
     - **AC-488**: Given open, done and dropped todos, when the Todos panel opens, then the open todos are shown and the done and dropped groups are collapsed. `TEST-526`.
     - **AC-489**: Given a todo whose body has Markdown, when it is shown, then the Markdown is rendered. `TEST-527`.
+    - **AC-497**: Given todos, when the Todos tab opens, then the left lists each todo's id and title in a tree of Open, Done and Dropped groups, with Open expanded and Done and Dropped collapsed, and selecting a todo shows its full content, with its body rendered, on the right. `TEST-535`.
+    - **AC-498**: Given a selected todo whose changes are allowed, when it is shown on the right, then its actions sit on the line of its id and title, aligned with them. `TEST-536`.
 
 - **REQ-161**: The Todos panel shall let users add a todo, and change, complete, reopen, drop or recover one, offering only the actions the todo's status allows. Each action makes the same change as the command, with the same checks, and shows the reason when one is refused.
   - Acceptance criteria:
     - **AC-490**: Given the Todos panel, when a user adds a todo with a title and a body, then the same event is written as add-todo would write, and the todo appears as open. `TEST-528`.
     - **AC-491**: Given an open todo, when it is shown, then it offers change, complete and drop, but not reopen or recover; a done todo offers change and reopen, and a dropped todo offers change and recover. `TEST-529`.
     - **AC-492**: Given a change that the command would refuse, such as an empty title, when it is made in the panel, then the panel shows the reason and no event is written. `TEST-530`.
+    - **AC-499**: Given the Todos tab, when the user chooses Add todo on the left, then the right shows an empty editor for a title and a body, and saving it adds the todo and shows it. `TEST-537`.
+    - **AC-500**: Given a selected todo, when the user chooses Change, then the right shows the editor with its title and body, and saving it changes the todo. `TEST-538`.
 
 - **REQ-162**: The review server shall accept todo changes only when it is running on a loopback address, and only from its own pages, checked by the Host and Origin headers as for MCP. When it is not on a loopback address, the Todos panel is read-only.
   - Acceptance criteria:
