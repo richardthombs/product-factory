@@ -22,13 +22,16 @@ deliverables:
     status_reason: The README, product-tools/README.md, docs/configuration.md and AGENTS.md describe the todo list.
   - description: The product owner tries the todo list.
     done_when: The product owner has tried the todo list on the command line, through MCP and in the review UI, and said whether it works or what to change.
+    evidence:
+      commit: ecc005afdc268929d0bcd31e79acf53df72e9dba
     id: DEL-041
     kind: owner_action
-    last_event_id: EVT-20261224-0136
+    last_event_id: EVT-20261224-0187
     name: Try the todo list
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
+    status_reason: The product owner tried the todo list and is happy with it.
 depends_on:
   - WP-023
   - WP-024
@@ -42,4 +45,4 @@ name: Document and try the todo list
 out_of_date: false
 revision: 7
 size: small
-status: in_progress
+status: done
