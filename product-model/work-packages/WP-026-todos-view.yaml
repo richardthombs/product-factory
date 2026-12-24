@@ -1,0 +1,63 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Delivers a Todos view in the review UI that shows the todo list and updates by itself (REQ-160, REQ-163).
+
+  - **Todos view**: a fourth view button, "Todos (n)" with n the open todos. It lists the open todos, then Done and Dropped groups that start collapsed (AC-488).
+  - **Markdown bodies**, rendered on the server with `markdownToHtml` into the view model, as briefs are (AC-489).
+  - **Live updates**: the projection store also watches the todo events folder and includes it in its signature, and the server pushes a new projection on a `todo_events_appended` notification. A todo added on the command line appears within five seconds (AC-495).
+
+  Add the todos to the projection view model in the contract, with each todo's raw body too, for editing later. Invalid todo events must not stop the product model showing: report them in the Todos view instead.
+
+  Adding and changing todos in the panel comes in the next package.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-488
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given open, done and dropped todos, when the Todos panel opens, then the open todos are shown and the done and dropped groups are collapsed.
+      - acceptance_criterion_id: AC-489
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a todo whose body has Markdown, when it is shown, then the Markdown is rendered.
+      - acceptance_criterion_id: AC-495
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.
+    description: The Todos view, with Markdown bodies and live updates.
+    id: DEL-038
+    kind: criteria
+    last_event_id: EVT-20261224-0122
+    name: Todos view
+    out_of_date: false
+    revision: 4
+    status: not_started
+depends_on:
+  - WP-023
+id: WP-026
+last_event_id: EVT-20261224-0123
+name: Todos view
+out_of_date: false
+revision: 2
+size: medium
+status: not_started

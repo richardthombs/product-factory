@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261224-0127
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:55:51.389Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-039
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-039
+  acceptance_criterion_id: AC-491
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given an open todo, when it is shown, then it offers change, complete and
+      drop, but not reopen or recover; a done todo offers change and reopen, and
+      a dropped todo offers change and recover.

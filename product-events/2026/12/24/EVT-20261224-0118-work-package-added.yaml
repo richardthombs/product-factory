@@ -1,0 +1,35 @@
+format_version: 1
+id: EVT-20261224-0118
+type: WorkPackageAdded
+occurred_at: 2026-12-24T11:55:08.045Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-026
+  name: Todos view
+  brief: >-
+    Delivers a Todos view in the review UI that shows the todo list and updates
+    by itself (REQ-160, REQ-163).
+
+
+    - **Todos view**: a fourth view button, "Todos (n)" with n the open todos.
+    It lists the open todos, then Done and Dropped groups that start collapsed
+    (AC-488).
+
+    - **Markdown bodies**, rendered on the server with `markdownToHtml` into the
+    view model, as briefs are (AC-489).
+
+    - **Live updates**: the projection store also watches the todo events folder
+    and includes it in its signature, and the server pushes a new projection on
+    a `todo_events_appended` notification. A todo added on the command line
+    appears within five seconds (AC-495).
+
+
+    Add the todos to the projection view model in the contract, with each todo's
+    raw body too, for editing later. Invalid todo events must not stop the
+    product model showing: report them in the Todos view instead.
+
+
+    Adding and changing todos in the panel comes in the next package.
+  size: medium

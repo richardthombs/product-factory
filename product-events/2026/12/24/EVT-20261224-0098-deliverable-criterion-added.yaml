@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261224-0098
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:53:24.220Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-034
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-034
+  acceptance_criterion_id: AC-471
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given a todo, when change-todo gives a new title, then one TodoChanged
+      event records only the title.

@@ -4,7 +4,7 @@
 capability_id: CAP-008
 description: Records todos as events in a todo event store, separate from the product events, with commands to add, change, complete, reopen, drop and recover them.
 id: FEAT-050
-last_event_id: EVT-20261224-0036
+last_event_id: EVT-20261224-0142
 name: Record todos
 requirement_ids:
   - REQ-150
@@ -13,5 +13,6 @@ requirement_ids:
   - REQ-153
   - REQ-154
   - REQ-155
-revision: 7
-status: active
+revision: 8
+status: in_delivery
+status_reason: Being built in WP-023 and WP-024.

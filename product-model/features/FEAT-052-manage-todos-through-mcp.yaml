@@ -4,10 +4,11 @@
 capability_id: CAP-008
 description: Lets AI agents list and manage todos through the review server's MCP endpoint.
 id: FEAT-052
-last_event_id: EVT-20261224-0056
+last_event_id: EVT-20261224-0144
 name: Manage todos through MCP
 requirement_ids:
   - REQ-158
   - REQ-159
-revision: 3
-status: active
+revision: 4
+status: implementation_ready
+status_reason: Planned in WP-025.

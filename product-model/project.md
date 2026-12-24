@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 163
 - Acceptance Criteria: 496
 - Tests: 534
-- Projected from events: 2013
-- Last event: EVT-20261224-0082 @ 2026-12-24T11:49:46.740Z
+- Projected from events: 2078
+- Last event: EVT-20261224-0147 @ 2026-12-24T11:57:43.189Z
 
 # Capabilities
 
@@ -1372,12 +1372,14 @@ Requirements:
 ## CAP-008 — Keep a todo list (scoped)
 
 Lets users note reminders they don't want to forget but aren't ready to work on. Todos are recorded as events in their own event store, separate from the product events, and projected into their own todo list. They never change the product model.
-Status reason: Features, requirements, acceptance criteria and test scenarios agreed with the product owner.
+Status reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
 
 
-### FEAT-050 — Record todos
+### FEAT-050 — Record todos (in_delivery)
 
 Records todos as events in a todo event store, separate from the product events, with commands to add, change, complete, reopen, drop and recover them.
+Status reason: Being built in WP-023 and WP-024.
+
 
 Requirements:
 
@@ -1414,9 +1416,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-480**: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status. `TEST-518`.
 
-### FEAT-051 — Project the todo list
+### FEAT-051 — Project the todo list (in_delivery)
 
 Projects todo events into the current todo list and a generated Markdown file.
+Status reason: Being built in WP-023.
+
 
 Requirements:
 
@@ -1429,9 +1433,11 @@ Requirements:
     - **AC-482**: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading. `TEST-520`.
     - **AC-483**: Given a TODO.md that does not match the todo events, when check runs, then it fails. `TEST-521`.
 
-### FEAT-052 — Manage todos through MCP
+### FEAT-052 — Manage todos through MCP (implementation_ready)
 
 Lets AI agents list and manage todos through the review server's MCP endpoint.
+Status reason: Planned in WP-025.
+
 
 Requirements:
 
@@ -1445,9 +1451,11 @@ Requirements:
   - Acceptance criteria:
     - **AC-487**: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given. `TEST-525`.
 
-### FEAT-053 — Manage todos in the review UI
+### FEAT-053 — Manage todos in the review UI (implementation_ready)
 
 Shows the todo list in the review UI and lets users add and manage todos there.
+Status reason: Planned in WP-026 and WP-027.
+
 
 Requirements:
 

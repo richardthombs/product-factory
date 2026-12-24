@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20261224-0101
+type: DeliverableAdded
+occurred_at: 2026-12-24T11:53:39.998Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-035
+  work_package_id: WP-024
+  kind: criteria
+  name: Todo statuses
+  description: complete-todo, reopen-todo, drop-todo and recover-todo, with
+    validation of the status rules.

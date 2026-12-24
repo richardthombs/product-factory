@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261224-0106
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-24T11:54:08.771Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-035
+        expected_revision: 5
+payload:
+  deliverable_id: DEL-035
+  acceptance_criterion_id: AC-478
+  starting:
+    source: merge_base
+    base_branch: origin/main
+    commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+  target:
+    revision: 2
+    text: Given a todo in a status other than the one a status command starts from,
+      when that command runs, then it refuses, says the todo's status, and
+      writes no event.

@@ -1,0 +1,36 @@
+format_version: 1
+id: EVT-20261224-0124
+type: WorkPackageAdded
+occurred_at: 2026-12-24T11:55:36.871Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  work_package_id: WP-027
+  name: Manage todos in the Todos view
+  brief: >-
+    Delivers adding and managing todos in the review UI's Todos view (REQ-161,
+    REQ-162).
+
+
+    - **Add, change, complete, reopen, drop and recover** from the panel. Each
+    calls the todo command's own code through the review server, so it writes
+    the same events with the same checks (AC-490).
+
+    - **Only the actions the status allows**: open offers change, complete and
+    drop; done offers change and reopen; dropped offers change and recover
+    (AC-491).
+
+    - **Refusals shown**: a refused change, such as an empty title, shows the
+    command's reason, and no event is written (AC-492).
+
+    - **Safety**: the server accepts todo changes only on a loopback address,
+    and only when the Host and Origin headers name the server, as MCP checks
+    them. On a non-loopback address the panel shows no actions (AC-493, AC-494).
+
+
+    Decisions: changes are POSTed as JSON to `/api/todos/<command>`, through the
+    same change queue as MCP. The projection tells the page whether changes are
+    allowed. Requiring a JSON content type also makes browsers ask before
+    sending a request from another site.
+  size: medium

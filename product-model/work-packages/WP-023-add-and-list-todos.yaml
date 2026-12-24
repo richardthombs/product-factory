@@ -1,0 +1,144 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Delivers the thinnest working todo list: add a todo, list todos, and the generated TODO.md, in a todo event store of its own (REQ-150, REQ-151, REQ-155, REQ-156, REQ-157).
+
+  - **Todo event store** in `todo-events/`, which `folders.todoEvents` in the configuration file can move, committed with the branch. Product events code never reads it, so rebuild, branch-delta and reconcile are unchanged (AC-466, AC-467, AC-468).
+  - **add-todo** with `--title`, and `--body` or `--body-file` for Markdown. It allocates the next `TODO-nnn` id, writes a `TodoAdded` event and refuses a blank title (AC-469, AC-470).
+  - **list-todos** lists open todos, and every todo with `--all`, each with its status (AC-480).
+  - **Projection**: replays todo events by time, then id, into each todo's id, title, body, status, and added and changed times (AC-481).
+  - **TODO.md** at the repository root, which `files.todoList` in the configuration file can move. It has a generated header, then Open, Done and Dropped sections, each todo as `## TODO-001 Title` with its body beneath. add-todo and rebuild write it, and check fails when the committed file differs (AC-482, AC-483).
+
+  Reuse the product events' patterns: the event envelope (format_version, id, type, occurred_at, actor, payload), `allocateOccurredAt`, `nextEventId` and the file layout `YYYY/MM/DD/EVT-…-todo-added.yaml`, `EVENT_WRITER_OPTIONS`-style actor options, and `committedFiles` in check. Keep the todo code in `product-tools/src/todos/`. Add the settings to the configuration schema and to `Workspace`; todoEvents follows the same folder rules as the other folders.
+
+  Decisions: todo event ids use the EVT-date-number form, numbered within the todo store. After writing, a command publishes a new `todo_events_appended` notification, so later packages can update open pages. check also checks todo events when there are no product events.
+
+  Later packages add change-todo and the status commands, MCP tools and the UI panel.
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-466
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a repository with todo events, when the product model is rebuilt, then the product model is the same as without them.
+      - acceptance_criterion_id: AC-467
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a branch that adds only todo events, when its branch delta is worked out, then it reports no product changes.
+      - acceptance_criterion_id: AC-468
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a configuration that sets the todo events folder, when a todo command runs, then it writes its event to that folder.
+    description: A todo event store of its own, which the product model never uses.
+    id: DEL-031
+    kind: criteria
+    last_event_id: EVT-20261224-0087
+    name: Todo event store
+    out_of_date: false
+    revision: 4
+    status: not_started
+  - criteria:
+      - acceptance_criterion_id: AC-469
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a title and a body, when add-todo runs, then one TodoAdded event is written with the next TODO id, and the todo is open.
+      - acceptance_criterion_id: AC-470
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an empty title, when add-todo runs, then it refuses and writes no event.
+      - acceptance_criterion_id: AC-480
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given open, done and dropped todos, when list-todos runs, then only the open ones are listed; with --all, all are listed with their status.
+      - acceptance_criterion_id: AC-481
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given todo events, when they are projected twice, then the results are identical.
+    description: add-todo, list-todos and the todo projection.
+    id: DEL-032
+    kind: criteria
+    last_event_id: EVT-20261224-0092
+    name: Add and list todos
+    out_of_date: false
+    revision: 5
+    status: not_started
+  - criteria:
+      - acceptance_criterion_id: AC-482
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given open, done and dropped todos, when TODO.md is generated, then each todo is in the section for its status, with its body beneath its heading.
+      - acceptance_criterion_id: AC-483
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a TODO.md that does not match the todo events, when check runs, then it fails.
+    description: The generated TODO.md, and check comparing it with the todo events.
+    id: DEL-033
+    kind: criteria
+    last_event_id: EVT-20261224-0095
+    name: TODO.md
+    out_of_date: false
+    revision: 3
+    status: not_started
+depends_on: []
+id: WP-023
+last_event_id: EVT-20261224-0083
+name: Add and list todos
+out_of_date: false
+revision: 1
+size: large
+status: not_started

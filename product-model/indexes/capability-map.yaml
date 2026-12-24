@@ -94,5 +94,5 @@ capabilities:
       - FEAT-052
       - FEAT-053
     status: scoped
-    status_reason: Features, requirements, acceptance criteria and test scenarios agreed with the product owner.
+    status_reason: Nothing is delivered yet; WP-023 to WP-028 are planned.
 product_id: PROD-001

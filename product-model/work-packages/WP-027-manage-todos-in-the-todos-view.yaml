@@ -1,0 +1,84 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: |-
+  Delivers adding and managing todos in the review UI's Todos view (REQ-161, REQ-162).
+
+  - **Add, change, complete, reopen, drop and recover** from the panel. Each calls the todo command's own code through the review server, so it writes the same events with the same checks (AC-490).
+  - **Only the actions the status allows**: open offers change, complete and drop; done offers change and reopen; dropped offers change and recover (AC-491).
+  - **Refusals shown**: a refused change, such as an empty title, shows the command's reason, and no event is written (AC-492).
+  - **Safety**: the server accepts todo changes only on a loopback address, and only when the Host and Origin headers name the server, as MCP checks them. On a non-loopback address the panel shows no actions (AC-493, AC-494).
+
+  Decisions: changes are POSTed as JSON to `/api/todos/<command>`, through the same change queue as MCP. The projection tells the page whether changes are allowed. Requiring a JSON content type also makes browsers ask before sending a request from another site.
+context:
+  - WP-025
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-490
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the Todos panel, when a user adds a todo with a title and a body, then the same event is written as add-todo would write, and the todo appears as open.
+      - acceptance_criterion_id: AC-491
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given an open todo, when it is shown, then it offers change, complete and drop, but not reopen or recover; a done todo offers change and reopen, and a dropped todo offers change and recover.
+      - acceptance_criterion_id: AC-492
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given a change that the command would refuse, such as an empty title, when it is made in the panel, then the panel shows the reason and no event is written.
+      - acceptance_criterion_id: AC-493
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the review server on a loopback address, when a request to change a todo comes from another origin, then it is refused and no event is written.
+      - acceptance_criterion_id: AC-494
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: origin/main
+          commit: efce7b0c143c280cdf1699e4b378d4251e1b7952
+          source: merge_base
+        target:
+          revision: 2
+          text: Given the review server on a non-loopback address, when the Todos panel opens, then it shows no actions and the server refuses todo changes.
+    description: Adding and managing todos from the Todos view, only on a loopback address.
+    id: DEL-039
+    kind: criteria
+    last_event_id: EVT-20261224-0130
+    name: Todo actions
+    out_of_date: false
+    revision: 6
+    status: not_started
+depends_on:
+  - WP-024
+  - WP-026
+id: WP-027
+last_event_id: EVT-20261224-0133
+name: Manage todos in the Todos view
+out_of_date: false
+revision: 4
+size: medium
+status: not_started

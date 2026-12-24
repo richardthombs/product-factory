@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261224-0146
+type: CapabilityStatusChanged
+occurred_at: 2026-12-24T11:57:22.931Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-008
+        expected_revision: 6
+payload:
+  capability_id: CAP-008
+  status: partially_delivered
+  reason: "Delivery has started: WP-023 to WP-028 are planned."

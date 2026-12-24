@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20261224-0119
+type: DeliverableAdded
+occurred_at: 2026-12-24T11:55:12.596Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+payload:
+  deliverable_id: DEL-038
+  work_package_id: WP-026
+  kind: criteria
+  name: Todos view
+  description: The Todos view, with Markdown bodies and live updates.
