@@ -2836,11 +2836,11 @@ capabilities:
                 text: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading.
             description: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
             requirement_id: REQ-163
-        status: in_delivery
-        status_reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
+        status: implemented
+        status_reason: The Todos tab's tree and editor layout is built in WP-029.
 product_id: PROD-001
 projected_from:
-  event_count: 2115
-  last_event_id: EVT-20261224-0184
-  last_occurred_at: 2026-12-24T13:16:36.094Z
+  event_count: 2117
+  last_event_id: EVT-20261224-0186
+  last_occurred_at: 2026-12-24T13:26:26.553Z
   test_count: 538

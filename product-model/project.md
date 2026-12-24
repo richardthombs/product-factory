@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 163
 - Acceptance Criteria: 500
 - Tests: 538
-- Projected from events: 2115
-- Last event: EVT-20261224-0184 @ 2026-12-24T13:16:36.094Z
+- Projected from events: 2117
+- Last event: EVT-20261224-0186 @ 2026-12-24T13:26:26.553Z
 
 # Capabilities
 
@@ -1451,10 +1451,10 @@ Requirements:
   - Acceptance criteria:
     - **AC-487**: Given open, done and dropped todos, when list_todos is called, then it returns the open todos, or those with the status it is given. `TEST-525`.
 
-### FEAT-053 — Manage todos in the review UI (in_delivery)
+### FEAT-053 — Manage todos in the review UI (implemented)
 
 Shows the todo list in the review UI and lets users add and manage todos there.
-Status reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
+Status reason: The Todos tab's tree and editor layout is built in WP-029.
 
 
 Requirements:

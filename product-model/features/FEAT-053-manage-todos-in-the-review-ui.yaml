@@ -4,13 +4,13 @@
 capability_id: CAP-008
 description: Shows the todo list in the review UI and lets users add and manage todos there.
 id: FEAT-053
-last_event_id: EVT-20261224-0167
+last_event_id: EVT-20261224-0186
 name: Manage todos in the review UI
 requirement_ids:
   - REQ-160
   - REQ-161
   - REQ-162
   - REQ-163
-revision: 9
-status: in_delivery
-status_reason: The Todos tab is being laid out like the other tabs, at the product owner's request.
+revision: 10
+status: implemented
+status_reason: The Todos tab's tree and editor layout is built in WP-029.
