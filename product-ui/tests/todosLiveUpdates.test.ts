@@ -21,7 +21,9 @@ describe("the Todos view's live updates", () => {
     await stream.next((response) => response.status === "ok" && response.projection.todos?.status === "ok");
 
     const addedAt = Date.now();
-    const run = await runCli("product-tools/src/cli/add-todo.ts", ["--title", "Pushed to the page"], store.root);
+    // The folder is given, as the other live-update tests give theirs: on macOS the temporary folder is reached
+    // through a link, so the command's own current folder would name the repository differently from the server.
+    const run = await runCli("product-tools/src/cli/add-todo.ts", ["--title", "Pushed to the page", "--repository-root", store.root], store.root);
     expect(run.code, run.stderr).toBe(0);
     const pushed = await stream.next(
       (response) => response.status === "ok" && response.projection.todos?.status === "ok" && response.projection.todos.todos.some((todo) => todo.title === "Pushed to the page"),
