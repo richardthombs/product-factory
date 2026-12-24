@@ -10,6 +10,7 @@ import { createEventFileCache, validateEvents, type EventFileCache } from "../..
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { buildProjectionViewModel } from "./buildProjectionViewModel.js";
 import { buildBranchDeltaView } from "./branchDeltaView.js";
+import { buildTodoListView } from "./todoListView.js";
 import { createMergeBaseDeltaCache, mergeBaseDelta, type MergeBaseDeltaCache } from "../../../product-tools/src/delta/mergeBaseDelta.js";
 
 /**
@@ -82,6 +83,7 @@ export async function loadProjection(eventsRoot: string, testEventsDir?: string,
       projection: {
         ...buildProjectionViewModel(state, validation.events, { branch, testResults, testEventsFolder: folder, git }),
         branchDelta: buildBranchDeltaView(delta, state),
+        todos: await buildTodoListView(workspace.todoEvents),
       },
     };
   } catch (error) {

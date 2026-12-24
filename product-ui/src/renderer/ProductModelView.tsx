@@ -7,9 +7,10 @@ import { indexProjection } from "./projectionIndex.js";
 import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
 import { WorkPackagesView } from "./WorkPackagesView.js";
 import { changedEntityCount, DeltaView } from "./DeltaView.js";
+import { openTodoCount, TodosView } from "./TodosView.js";
 
 /** The views of the review page. */
-export type ReviewView = "product_model" | "work_packages" | "branch_delta";
+export type ReviewView = "product_model" | "work_packages" | "branch_delta" | "todos";
 
 export type ProductModelViewProps = {
   projection: ProjectionViewModel;
@@ -81,9 +82,12 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
           <ViewButton view="product_model" current={view} onChoose={setView} label="Product model" />
           <ViewButton view="work_packages" current={view} onChoose={setView} label={`Work packages (${projection.workPackages?.length ?? 0})`} />
           <ViewButton view="branch_delta" current={view} onChoose={setView} label={`Branch delta (${changedEntityCount(projection.branchDelta)})`} />
+          <ViewButton view="todos" current={view} onChoose={setView} label={`Todos (${openTodoCount(projection)})`} />
         </div>
       </header>
-      {view === "branch_delta" ? (
+      {view === "todos" ? (
+        <TodosView projection={projection} />
+      ) : view === "branch_delta" ? (
         <DeltaView
           projection={projection}
           selectedId={selectedDeltaId}

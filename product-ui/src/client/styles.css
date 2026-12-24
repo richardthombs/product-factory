@@ -1375,3 +1375,59 @@ code {
 .pf-delta__planned--none {
   color: var(--pf-warning-text);
 }
+/* The todo list: reminders kept outside the product model. */
+.pf-todos {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.pf-todos__heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.pf-todos__group > summary {
+  cursor: pointer;
+}
+
+.pf-todos__empty {
+  color: var(--pf-muted);
+}
+
+.pf-todos__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-todo {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--pf-panel);
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+}
+
+.pf-todo--done .pf-todo__title,
+.pf-todo--dropped .pf-todo__title {
+  color: var(--pf-muted);
+}
+
+.pf-todo__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pf-todo__id {
+  margin-right: 0.35rem;
+  color: var(--pf-muted);
+  font-weight: 400;
+}
+
+.pf-todo__body {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}

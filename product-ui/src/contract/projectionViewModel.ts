@@ -263,7 +263,31 @@ export type ProjectionViewModel = {
   workPackages?: WorkPackageView[];
   /** What the current branch changed since it left its base branch. Absent when it was not worked out. */
   branchDelta?: BranchDeltaView;
+  /** The todo list, from the todo events, which are kept apart from the product events. Absent from documents that predate it. */
+  todos?: TodoListView;
 };
+
+/** Where a todo is: still to do, done, or dropped without being done. */
+export type TodoStatusView = "open" | "done" | "dropped";
+
+/** A reminder kept outside the product model. */
+export type TodoView = {
+  id: string;
+  title: string;
+  /** The body as Markdown, for editing; absent when the todo has none. */
+  body?: string;
+  /**
+   * The body as HTML, made on the server with raw HTML switched off, so it is
+   * safe to insert as it is; absent when the todo has no body.
+   */
+  bodyHtml?: string;
+  status: TodoStatusView;
+  addedAt: string;
+  changedAt: string;
+};
+
+/** The todo list in id order, or the problems that stop it being read. Invalid todo events never stop the product model being shown. */
+export type TodoListView = { status: "ok"; todos: TodoView[] } | { status: "invalid"; errors: ProjectionValidationError[] };
 
 /** How an entity, work package or deliverable changed on the branch. Only a work package can be delivered. */
 export type BranchDeltaChangeView = "added" | "changed" | "moved" | "deprecated" | "status_changed" | "delivered";
