@@ -19,7 +19,7 @@ export {
   type CurrentCriterion,
   type WorkPackageDetailsProps,
 } from "./WorkPackageDetails.js";
-export { openTodoCount, TodosView, type TodosViewProps } from "./TodosView.js";
+export { openTodoCount, TODO_STATUS_ACTIONS, TodosView, type TodoAction, type TodosViewProps } from "./TodosView.js";
 export { compareWords, type TextPart } from "./compareWords.js";
 export { TextDifference, type TextDifferenceProps } from "./TextDifference.js";
 export {

@@ -7,7 +7,7 @@ import { indexProjection } from "./projectionIndex.js";
 import { TestResultsNotice, TestStatusPills } from "./TestResults.js";
 import { WorkPackagesView } from "./WorkPackagesView.js";
 import { changedEntityCount, DeltaView } from "./DeltaView.js";
-import { openTodoCount, TodosView } from "./TodosView.js";
+import { openTodoCount, TodosView, type TodoAction } from "./TodosView.js";
 
 /** The views of the review page. */
 export type ReviewView = "product_model" | "work_packages" | "branch_delta" | "todos";
@@ -23,6 +23,8 @@ export type ProductModelViewProps = {
   now?: string;
   /** Controls shown at the top of the header, such as a refresh button. */
   headerActions?: ReactNode;
+  /** Adds and changes todos; without it the Todos view only shows them. */
+  onTodoAction?: TodoAction;
 };
 
 /**
@@ -30,7 +32,7 @@ export type ProductModelViewProps = {
  * and a details panel for the selected entity. Its only input is the projection
  * view model; it never reads the event store, file system or server.
  */
-export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt, headerActions }: ProductModelViewProps) {
+export function ProductModelView({ projection, selectedId, defaultSelectedId, onSelect, now = projection.generatedAt, headerActions, onTodoAction }: ProductModelViewProps) {
   const index = useMemo(() => indexProjection(projection), [projection]);
   const [internalSelectedId, setInternalSelectedId] = useState(defaultSelectedId ?? projection.product.id);
   const [view, setView] = useState<ReviewView>("product_model");
@@ -86,7 +88,7 @@ export function ProductModelView({ projection, selectedId, defaultSelectedId, on
         </div>
       </header>
       {view === "todos" ? (
-        <TodosView projection={projection} />
+        <TodosView projection={projection} onTodoAction={onTodoAction} />
       ) : view === "branch_delta" ? (
         <DeltaView
           projection={projection}

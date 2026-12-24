@@ -1431,3 +1431,50 @@ code {
   margin-top: 0.5rem;
   font-size: 0.95rem;
 }
+
+.pf-todo__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pf-todo__actions {
+  flex: none;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pf-todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pf-todos > .pf-todo-form {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--pf-panel);
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+}
+
+.pf-todo-form__title,
+.pf-todo-form__body {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.pf-todo-form__actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pf-todos__refusal {
+  margin: 0.5rem 0 0;
+  color: #cf222e;
+}

@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ProjectionResponse, ProjectionValidationError, ProjectionViewModel } from "../contract/projectionViewModel.js";
+import type { ProjectionResponse, ProjectionValidationError, ProjectionViewModel, TodoCommandName } from "../contract/projectionViewModel.js";
 import { ProductModelView } from "../renderer/index.js";
 
 export const PROJECTION_URL = "/api/projection";
 export const PROJECTION_STREAM_URL = "/api/projection/stream";
 export const PROJECTION_STREAM_EVENT = "projection";
+export const TODO_API_URL = "/api/todos/";
 
 export type ProjectionStreamHandlers = {
   onProjection(response: ProjectionResponse): void;
@@ -21,6 +22,8 @@ export type ProjectionSource = {
    * notification. Returns undefined if streaming is unavailable.
    */
   subscribe(handlers: ProjectionStreamHandlers): { close(): void } | undefined;
+  /** Runs a todo command on the server; rejects with the command's reason when it is refused. */
+  todoAction?(command: TodoCommandName, args: Record<string, string | boolean>): Promise<unknown>;
 };
 
 export const serverProjectionSource: ProjectionSource = {
@@ -41,6 +44,14 @@ export const serverProjectionSource: ProjectionSource = {
     source.addEventListener("open", onOpen);
     source.addEventListener("error", onError);
     return { close: () => source.close() };
+  },
+  async todoAction(command, args) {
+    const response = await fetch(`${TODO_API_URL}${command}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(args) });
+    const result = (await response.json().catch(() => ({}))) as { error?: string };
+    if (!response.ok) {
+      throw new Error(result.error ?? `The server refused the change (${response.status}).`);
+    }
+    return result;
   },
 };
 
@@ -135,7 +146,7 @@ export function ReviewApp({ source = serverProjectionSource }: ReviewAppProps) {
           Could not refresh the projection: {failure}
         </p>
       ) : null}
-      <ProductModelView projection={projection} headerActions={actions} />
+      <ProductModelView projection={projection} headerActions={actions} onTodoAction={source.todoAction ? (command, args) => source.todoAction!(command, args) : undefined} />
     </>
   );
 }

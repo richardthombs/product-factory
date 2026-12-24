@@ -11,6 +11,8 @@ import { repositoryRootForEvents } from "../../../product-tools/src/notification
 import { receiveNotifications, type NotificationReceiver } from "../../../product-tools/src/notifications/hub.js";
 import type { ProjectionResponse } from "../contract/projectionViewModel.js";
 import { createMcpEndpoint, MCP_PATH } from "./mcp/mcpEndpoint.js";
+import { createChangeQueue } from "./mcp/changeTools.js";
+import { createTodoApi, TODO_API_PATH } from "./todoApi.js";
 import { createProjectionStore, type ProjectionStoreOptions } from "./projectionStore.js";
 
 export const DEFAULT_REVIEW_PORT = 5180;
@@ -148,7 +150,13 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
     onGitChange: (options.liveUpdates ?? true) ? () => pushProjection() : undefined,
     ...options.projectionHooks,
   });
-  const mcp = createMcpEndpoint({ store, host, eventsRoot, modelRoot: options.modelRoot ? path.resolve(options.modelRoot) : undefined });
+  // One queue for every change, from MCP or the page, so that changes are made one at a time.
+  const queue = createChangeQueue();
+  const mcp = createMcpEndpoint({ store, host, eventsRoot, modelRoot: options.modelRoot ? path.resolve(options.modelRoot) : undefined, queue });
+  const todoApi = createTodoApi({ root: repositoryRootForEvents(eventsRoot), host, queue, onChange: () => pushProjection() });
+  /** The projection as the page receives it, saying whether it may change todos. */
+  const forPage = (body: ProjectionResponse): ProjectionResponse =>
+    body.status === "ok" ? { ...body, projection: { ...body.projection, todoChangesAllowed: todoApi.changesAllowed } } : body;
 
   // Re-projects once per burst of notifications: a notification that arrives
   // while a projection is being built causes exactly one more.
@@ -165,7 +173,7 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
         projectAgain = false;
         const body = (await store.current()).response;
         for (const stream of streams) {
-          sendStreamEvent(stream, body);
+          sendStreamEvent(stream, forPage(body));
         }
       } while (projectAgain);
     })().finally(() => {
@@ -198,7 +206,12 @@ export async function startReviewServer(options: ReviewServerOptions = {}): Prom
       }
 
       const body = (await store.current()).response;
-      sendJson(response, body.status === "ok" ? 200 : 422, body);
+      sendJson(response, body.status === "ok" ? 200 : 422, forPage(body));
+      return;
+    }
+
+    if (pathname.startsWith(TODO_API_PATH)) {
+      await todoApi.handle(request, response);
       return;
     }
 

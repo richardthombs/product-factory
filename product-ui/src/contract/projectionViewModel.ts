@@ -265,7 +265,13 @@ export type ProjectionViewModel = {
   branchDelta?: BranchDeltaView;
   /** The todo list, from the todo events, which are kept apart from the product events. Absent from documents that predate it. */
   todos?: TodoListView;
+  /** Whether the page may add and change todos, which the review server allows only on a loopback address. Absent means it may not. */
+  todoChangesAllowed?: boolean;
 };
+
+/** The commands the review page can run on the todo list, each at /api/todos/ followed by its name. */
+export const TODO_COMMANDS = ["add-todo", "change-todo", "complete-todo", "reopen-todo", "drop-todo", "recover-todo"] as const;
+export type TodoCommandName = (typeof TODO_COMMANDS)[number];
 
 /** Where a todo is: still to do, done, or dropped without being done. */
 export type TodoStatusView = "open" | "done" | "dropped";
