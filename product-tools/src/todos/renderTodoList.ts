@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import type { Todo, TodoStatus } from "./replayTodos.js";
+import type { Todo } from "./replayTodos.js";
+import type { TodoStatus } from "./statuses.js";
 
 const SECTIONS: Array<[TodoStatus, string]> = [
   ["open", "Open"],

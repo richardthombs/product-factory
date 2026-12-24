@@ -13,8 +13,8 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Requirements: 163
 - Acceptance Criteria: 496
 - Tests: 534
-- Projected from events: 2082
-- Last event: EVT-20261224-0151 @ 2026-12-24T12:16:24.066Z
+- Projected from events: 2083
+- Last event: EVT-20261224-0152 @ 2026-12-24T12:16:48.065Z
 
 # Capabilities
 
@@ -808,10 +808,10 @@ Requirements:
     - **AC-192**: Given a repository without product-factory.config.json, when any command runs, then every setting has its default and no expected platforms or test result sources are configured. `TEST-219`.
     - **AC-193**: Given the published configuration schema, when each configuration example in the documentation is checked against it, then it is valid; and when a configuration with an unknown setting or a value of the wrong type is checked, then it is invalid. `TEST-220`, `TEST-221`.
 
-### FEAT-031 — Set up an existing repository (implemented)
+### FEAT-031 — Set up an existing repository (in_delivery)
 
 Adds Product Factory to an existing Git repository with product-factory init: folders, ignore rules, line-ending rules, agent instructions, a pre-push check and a pinned version, and, only if chosen, expected platforms and a CI pipeline for GitHub Actions or Azure Pipelines with a matching test result source. Choices are given as options, or as answers to questions with --interactive.
-Status reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
+Status reason: AC-496 adds the todo events folder and TODO.md to init's line-ending rules, built in WP-024.
 
 
 Requirements:

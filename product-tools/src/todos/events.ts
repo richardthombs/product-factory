@@ -30,6 +30,18 @@ const todoAddedPayloadSchema = z
   })
   .strict();
 
+/** What a change sets: a new title, a new body, or null to remove the body. At least one of them. */
+const todoChangedPayloadSchema = z
+  .object({
+    todo_id: todoIdSchema,
+    title: titleSchema.optional(),
+    body: bodySchema.nullable().optional(),
+  })
+  .strict()
+  .refine((payload) => payload.title !== undefined || payload.body !== undefined, { message: "must change the title, the body or both" });
+
+const todoStatusPayloadSchema = z.object({ todo_id: todoIdSchema }).strict();
+
 function todoEventSchema<Type extends string, Payload extends z.ZodTypeAny>(type: Type, payload: Payload) {
   return z
     .object({
@@ -44,8 +56,20 @@ function todoEventSchema<Type extends string, Payload extends z.ZodTypeAny>(type
 }
 
 export const todoAddedEventSchema = todoEventSchema("TodoAdded", todoAddedPayloadSchema);
+export const todoChangedEventSchema = todoEventSchema("TodoChanged", todoChangedPayloadSchema);
+export const todoCompletedEventSchema = todoEventSchema("TodoCompleted", todoStatusPayloadSchema);
+export const todoReopenedEventSchema = todoEventSchema("TodoReopened", todoStatusPayloadSchema);
+export const todoDroppedEventSchema = todoEventSchema("TodoDropped", todoStatusPayloadSchema);
+export const todoRecoveredEventSchema = todoEventSchema("TodoRecovered", todoStatusPayloadSchema);
 
-export const anyTodoEventSchema = z.discriminatedUnion("type", [todoAddedEventSchema]);
+export const anyTodoEventSchema = z.discriminatedUnion("type", [
+  todoAddedEventSchema,
+  todoChangedEventSchema,
+  todoCompletedEventSchema,
+  todoReopenedEventSchema,
+  todoDroppedEventSchema,
+  todoRecoveredEventSchema,
+]);
 
 export type TodoEvent = z.infer<typeof anyTodoEventSchema>;
 export type TodoEventType = TodoEvent["type"];

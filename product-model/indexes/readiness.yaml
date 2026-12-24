@@ -151,8 +151,8 @@ features:
     status_reason: Commands, the review UI and the test reporter find the repository root from any subfolder and use the folders named in product-factory.config.json.
   - capability_id: CAP-005
     feature_id: FEAT-031
-    status: implemented
-    status_reason: init no longer pins Product Factory in its own package (AC-303). TEST-279 and TEST-282 wait for FEAT-039, Azure Pipelines test results (decision D1).
+    status: in_delivery
+    status_reason: AC-496 adds the todo events folder and TODO.md to init's line-ending rules, built in WP-024.
   - capability_id: CAP-005
     feature_id: FEAT-032
     status: implemented

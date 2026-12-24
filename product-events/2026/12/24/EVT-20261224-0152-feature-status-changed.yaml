@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261224-0152
+type: FeatureStatusChanged
+occurred_at: 2026-12-24T12:16:48.065Z
+actor:
+  type: agent
+  id: claude-opus-5.5
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-031
+        expected_revision: 18
+payload:
+  feature_id: FEAT-031
+  status: in_delivery
+  reason: AC-496 adds the todo events folder and TODO.md to init's line-ending
+    rules, built in WP-024.

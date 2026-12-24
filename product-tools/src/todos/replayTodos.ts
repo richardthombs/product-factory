@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { LoadedTodoEvent } from "./events.js";
+import { TODO_STATUS_MOVES, type TodoStatus } from "./statuses.js";
 import { compareTodoEvents } from "./validateTodoEvents.js";
 
-/** Where a todo is: still to do, done, or dropped without being done. */
-export const TODO_STATUSES = ["open", "done", "dropped"] as const;
-export type TodoStatus = (typeof TODO_STATUSES)[number];
+export { TODO_STATUSES, type TodoStatus } from "./statuses.js";
 
 export type Todo = {
   id: string;
@@ -40,6 +39,23 @@ export function replayTodos(events: LoadedTodoEvent[]): Todo[] {
           lastEventId: event.id,
         });
         break;
+      case "TodoChanged": {
+        const todo = todos.get(event.payload.todo_id);
+        if (!todo) break;
+        if (event.payload.title !== undefined) todo.title = event.payload.title;
+        if (event.payload.body === null) delete todo.body;
+        else if (event.payload.body !== undefined) todo.body = event.payload.body;
+        todo.changedAt = event.occurred_at;
+        todo.lastEventId = event.id;
+        break;
+      }
+      default: {
+        const todo = todos.get(event.payload.todo_id);
+        if (!todo) break;
+        todo.status = TODO_STATUS_MOVES[event.type].to;
+        todo.changedAt = event.occurred_at;
+        todo.lastEventId = event.id;
+      }
     }
   }
   return [...todos.values()].sort((a, b) => todoNumber(a.id) - todoNumber(b.id));

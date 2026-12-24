@@ -7,6 +7,7 @@ import { listFilesRecursive } from "../util/fs.js";
 import { compareEventIds } from "../validation/validateEvents.js";
 import type { ValidationError } from "../validation/types.js";
 import { parseTodoEvent, type LoadedTodoEvent } from "./events.js";
+import { statusMoveRefusal, TODO_STATUS_MOVES, type TodoStatus } from "./statuses.js";
 
 export type TodoValidationResult = {
   /** Every todo event that could be read, in replay order. */
@@ -52,24 +53,37 @@ export async function validateTodoEvents(todoEventsRoot: string): Promise<TodoVa
   return { events, errors };
 }
 
-/** Rules across events: each event id is used once, and each todo is added once, before anything else happens to it. */
+/**
+ * Rules across events: each event id is used once, each todo is added once,
+ * before anything else happens to it, and each status move starts from the only
+ * status it can: complete and drop from open, reopen from done, recover from dropped.
+ */
 function todoStoreRuleErrors(events: LoadedTodoEvent[]): ValidationError[] {
   const errors: ValidationError[] = [];
   const eventIds = new Set<string>();
-  const todos = new Set<string>();
+  const statuses = new Map<string, TodoStatus>();
   for (const { path, event } of events) {
     if (eventIds.has(event.id)) {
       errors.push({ path, message: `event id ${event.id} is used by more than one todo event` });
     }
     eventIds.add(event.id);
     const todoId = event.payload.todo_id;
+    const status = statuses.get(todoId);
     if (event.type === "TodoAdded") {
-      if (todos.has(todoId)) {
+      if (status !== undefined) {
         errors.push({ path, message: `${event.id} adds ${todoId}, which was already added` });
+      } else {
+        statuses.set(todoId, "open");
       }
-      todos.add(todoId);
-    } else if (!todos.has(todoId)) {
+    } else if (status === undefined) {
       errors.push({ path, message: `${event.id} refers to ${todoId}, which has not been added` });
+    } else if (event.type !== "TodoChanged") {
+      const move = TODO_STATUS_MOVES[event.type];
+      if (status !== move.from) {
+        errors.push({ path, message: `${event.id} breaks a status rule. ${statusMoveRefusal(todoId, status, move)}` });
+      } else {
+        statuses.set(todoId, move.to);
+      }
     }
   }
   return errors;

@@ -11,7 +11,7 @@ import { init } from "../src/init/init.js";
 import type { LoadedTodoEvent } from "../src/todos/events.js";
 import { renderTodoList } from "../src/todos/renderTodoList.js";
 import { replayTodos, type Todo } from "../src/todos/replayTodos.js";
-import { addTodo, type TodoPlaces } from "../src/todos/todoCommands.js";
+import { addTodo, changeTodo, moveTodo, type TodoPlaces } from "../src/todos/todoCommands.js";
 import { validateTodoEvents } from "../src/todos/validateTodoEvents.js";
 import { listFilesRecursive } from "../src/util/fs.js";
 import { runCli, runTool, snapshotFiles } from "./helpers/cli.js";
@@ -230,5 +230,187 @@ describe("TODO.md", () => {
     await commitAll(root, "Rebuild");
     const fixed = await check();
     expect(fixed.code, fixed.stderr).toBe(0);
+  });
+});
+
+async function todoEvents(root: string) {
+  const { events, errors } = await validateTodoEvents(path.join(root, "todo-events"));
+  expect(errors).toEqual([]);
+  return events;
+}
+
+async function todoNamed(root: string, id: string): Promise<Todo> {
+  return replayTodos(await todoEvents(root)).find((todo) => todo.id === id)!;
+}
+
+describe("change-todo", () => {
+  it("records only a new title when only the title changes [TEST-509]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Old title", body: "Keep this body." });
+
+    const run = await runTool("change-todo", ["--todo", "TODO-001", "--title", "New title"], root);
+    expect(run.code, run.stderr).toBe(0);
+
+    const events = await todoEvents(root);
+    expect(events).toHaveLength(2);
+    expect(events[1].event.type).toBe("TodoChanged");
+    expect(events[1].event.payload).toEqual({ todo_id: "TODO-001", title: "New title" });
+    expect(await todoNamed(root, "TODO-001")).toMatchObject({ title: "New title", body: "Keep this body.", status: "open" });
+  });
+
+  it("removes a todo's body [TEST-510]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "With a body", body: "Some detail." });
+
+    const run = await runTool("change-todo", ["--todo", "TODO-001", "--no-body"], root);
+    expect(run.code, run.stderr).toBe(0);
+
+    const todo = await todoNamed(root, "TODO-001");
+    expect(todo.title).toBe("With a body");
+    expect(todo).not.toHaveProperty("body");
+    expect(await readFile(path.join(root, "TODO.md"), "utf8")).not.toContain("Some detail.");
+  });
+
+  it("refuses values that match the todo's current ones, writing no event [TEST-511]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Same", body: "Same body." });
+
+    const run = await runTool("change-todo", ["--todo", "TODO-001", "--title", "Same", "--body", "Same body."], root);
+    expect(run.code).not.toBe(0);
+    expect(run.stderr).toContain("Nothing would change: TODO-001 already has that title and body.");
+    await expect(changeTodo({ ...places(root), todoId: "TODO-001", title: "Same" })).rejects.toThrow("Nothing would change");
+    expect(await todoEvents(root)).toHaveLength(1);
+  });
+});
+
+describe("todo statuses", () => {
+  it("completes an open todo [TEST-512]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Finish me" });
+    const run = await runTool("complete-todo", ["--todo", "TODO-001"], root);
+    expect(run.code, run.stderr).toBe(0);
+    expect(run.stdout).toContain("TODO-001 is now done.");
+    expect((await todoEvents(root)).map(({ event }) => event.type)).toEqual(["TodoAdded", "TodoCompleted"]);
+    expect((await todoNamed(root, "TODO-001")).status).toBe("done");
+  });
+
+  it("reopens a done todo [TEST-513]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Not finished after all" });
+    await moveTodo("TodoCompleted", { ...places(root), todoId: "TODO-001" });
+    const run = await runTool("reopen-todo", ["--todo", "TODO-001"], root);
+    expect(run.code, run.stderr).toBe(0);
+    expect((await todoEvents(root)).map(({ event }) => event.type)).toEqual(["TodoAdded", "TodoCompleted", "TodoReopened"]);
+    expect((await todoNamed(root, "TODO-001")).status).toBe("open");
+  });
+
+  it("drops an open todo [TEST-514]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Not needed" });
+    const run = await runTool("drop-todo", ["--todo", "TODO-001"], root);
+    expect(run.code, run.stderr).toBe(0);
+    expect((await todoEvents(root)).map(({ event }) => event.type)).toEqual(["TodoAdded", "TodoDropped"]);
+    expect((await todoNamed(root, "TODO-001")).status).toBe("dropped");
+  });
+
+  it("recovers a dropped todo [TEST-515]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Needed after all" });
+    await moveTodo("TodoDropped", { ...places(root), todoId: "TODO-001" });
+    const run = await runTool("recover-todo", ["--todo", "TODO-001"], root);
+    expect(run.code, run.stderr).toBe(0);
+    expect((await todoEvents(root)).map(({ event }) => event.type)).toEqual(["TodoAdded", "TodoDropped", "TodoRecovered"]);
+    expect((await todoNamed(root, "TODO-001")).status).toBe("open");
+  });
+
+  it("refuses a todo in any status a command does not start from, naming its status, writing no event [TEST-516]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Open" });
+    await addTodo({ ...places(root), title: "Done" });
+    await addTodo({ ...places(root), title: "Dropped" });
+    await moveTodo("TodoCompleted", { ...places(root), todoId: "TODO-002" });
+    await moveTodo("TodoDropped", { ...places(root), todoId: "TODO-003" });
+    const before = (await todoEvents(root)).length;
+
+    const refusals: Array<[string, string, string]> = [
+      ["complete-todo", "TODO-002", "Cannot complete TODO-002: it is done, and only an open todo can be completed."],
+      ["complete-todo", "TODO-003", "Cannot complete TODO-003: it is dropped, and only an open todo can be completed."],
+      ["reopen-todo", "TODO-001", "Cannot reopen TODO-001: it is open, and only a done todo can be reopened."],
+      ["reopen-todo", "TODO-003", "Cannot reopen TODO-003: it is dropped, and only a done todo can be reopened."],
+      ["drop-todo", "TODO-002", "Cannot drop TODO-002: it is done, and only an open todo can be dropped."],
+      ["drop-todo", "TODO-003", "Cannot drop TODO-003: it is dropped, and only an open todo can be dropped."],
+      ["recover-todo", "TODO-001", "Cannot recover TODO-001: it is open, and only a dropped todo can be recovered."],
+      ["recover-todo", "TODO-002", "Cannot recover TODO-002: it is done, and only a dropped todo can be recovered."],
+    ];
+    const types = { "complete-todo": "TodoCompleted", "reopen-todo": "TodoReopened", "drop-todo": "TodoDropped", "recover-todo": "TodoRecovered" } as const;
+    for (const [command, todoId, message] of refusals) {
+      await expect(moveTodo(types[command as keyof typeof types], { ...places(root), todoId }), command).rejects.toThrow(message);
+    }
+    const run = await runTool("reopen-todo", ["--todo", "TODO-001"], root);
+    expect(run.code).not.toBe(0);
+    expect(run.stderr).toContain("Cannot reopen TODO-001: it is open");
+
+    expect(await todoEvents(root)).toHaveLength(before);
+  });
+
+  it("fails check on a todo event that breaks a status rule, naming the event [TEST-517]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Open", occurredAt: "2026-07-01T10:00:00.000Z" });
+    await commitAll(root, "Add a todo");
+    // A todo reopened while open, as a hand-made event would do.
+    const file = path.join(root, "todo-events", "2026", "07", "01", "EVT-20260701-0002-todo-reopened.yaml");
+    await writeFile(file, YAML.stringify({ format_version: 1, id: "EVT-20260701-0002", type: "TodoReopened", occurred_at: "2026-07-01T10:05:00.000Z", actor: { type: "human", id: "someone" }, payload: { todo_id: "TODO-001" } }), "utf8");
+    await commitAll(root, "Break a rule");
+
+    const run = await runCli("product-tools/src/cli/check.ts", ["--base", "main"], root);
+    expect(run.code).not.toBe(0);
+    expect(run.stderr).toContain("Check failed: the todo events are not valid.");
+    expect(run.stderr).toContain("todo-events/2026/07/01/EVT-20260701-0002-todo-reopened.yaml: EVT-20260701-0002 breaks a status rule. Cannot reopen TODO-001: it is open");
+  });
+});
+
+describe("list-todos", () => {
+  it("lists only open todos, and every todo with its status with --all [TEST-518]", async () => {
+    const root = await repository();
+    await addTodo({ ...places(root), title: "Still to do" });
+    await addTodo({ ...places(root), title: "Finished" });
+    await addTodo({ ...places(root), title: "Not needed" });
+    await moveTodo("TodoCompleted", { ...places(root), todoId: "TODO-002" });
+    await moveTodo("TodoDropped", { ...places(root), todoId: "TODO-003" });
+
+    const open = await runTool("list-todos", [], root);
+    expect(open.code, open.stderr).toBe(0);
+    expect(open.stdout.trim().split(/\r?\n/)).toEqual(["TODO-001 [open] Still to do"]);
+
+    const all = await runTool("list-todos", ["--all"], root);
+    expect(all.code, all.stderr).toBe(0);
+    expect(all.stdout.trim().split(/\r?\n/)).toEqual(["TODO-001 [open] Still to do", "TODO-002 [done] Finished", "TODO-003 [dropped] Not needed"]);
+  });
+});
+
+describe("line-ending rules for todos", () => {
+  it("keep the todo events folder and TODO.md with LF line endings, where they are by default and where the configuration moves them [TEST-534]", async () => {
+    const eol = async (root: string, files: string[]) => {
+      const { stdout } = await execFileAsync("git", ["check-attr", "eol", "--", ...files], { cwd: root });
+      return stdout.trim().split(/\r?\n/);
+    };
+
+    const root = await repository();
+    expect(await readFile(path.join(root, ".gitattributes"), "utf8")).toContain("/todo-events/** text eol=lf\n/TODO.md text eol=lf\n");
+    expect(await eol(root, ["todo-events/2026/07/01/EVT-20260701-0001-todo-added.yaml", "TODO.md"])).toEqual([
+      "todo-events/2026/07/01/EVT-20260701-0001-todo-added.yaml: eol: lf",
+      "TODO.md: eol: lf",
+    ]);
+
+    const moved = await mkdtemp(path.join(os.tmpdir(), "todos-"));
+    tempDirs.push(moved);
+    await git(moved, ["init", "-q", "-b", "main"]);
+    await writeFile(path.join(moved, "product-factory.config.json"), JSON.stringify({ folders: { todoEvents: "notes/todos" }, files: { todoList: "notes/TODO-LIST.md" } }), "utf8");
+    await init({ cwd: moved });
+    expect(await eol(moved, ["notes/todos/x.yaml", "notes/TODO-LIST.md", "TODO.md"])).toEqual([
+      "notes/todos/x.yaml: eol: lf",
+      "notes/TODO-LIST.md: eol: lf",
+      "TODO.md: eol: unspecified",
+    ]);
   });
 });
