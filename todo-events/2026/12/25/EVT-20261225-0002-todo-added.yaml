@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261225-0002
+occurred_at: 2026-12-25T06:23:06.356Z
+actor:
+  type: human
+  id: review-ui
+type: TodoAdded
+payload:
+  todo_id: TODO-004
+  title: Test performance and workflow
+  body: >-
+    1. A full test run is quite slow at the moment, taking 10 minutes to
+    complete
+
+    2. The workflow to merge a feature branch into main appears to run the test
+    suite twice, once to validate the PR and then again to validate main.
+
+    3. I think the release workflow is similarly impacted, meaning that when
+    merging a PR and then releasing afterwards involves multiple test runs of
+    what is essentially the same codebase.

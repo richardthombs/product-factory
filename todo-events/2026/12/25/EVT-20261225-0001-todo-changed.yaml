@@ -1,0 +1,42 @@
+format_version: 1
+id: EVT-20261225-0001
+occurred_at: 2026-12-25T06:20:46.824Z
+actor:
+  type: human
+  id: review-ui
+type: TodoChanged
+payload:
+  todo_id: TODO-002
+  body: >-
+    Allow easy creation, switching and management of branches, so multiple
+    distinct capabilities can be in-flight at any one time.
+
+
+    Currently the review server and the cli are launched from a clone and
+    operate on the checkout out branch.
+
+
+    I want to provide a worktree-aware layer on top of the current
+    branch-specific functionality. This layer would reside only in the review
+    server - cli tools would still be expected to operate inside their
+    respective checked out branches.
+
+
+    The server itself will become responsible for managing a group of worktrees,
+    providing a way to switch the existing UI to show the state of any worktree
+    or the main branch. Behind the scenes it must maintain projected state for
+    each of the worktrees it is aware of.
+
+
+    The MCP tools will have to offer a way for agents to specify which worktree
+    they want to manipulate, and they will also have to be extended so that
+    agents can list and manage worktrees.
+
+
+    I see the worktrees as being a tree. main at the top, then feature branches
+    and/or work-package branches and possibly deliverable branches below that.
+
+
+    So perhaps:
+
+    - main -> my-new-feature -> work package -> deliverable

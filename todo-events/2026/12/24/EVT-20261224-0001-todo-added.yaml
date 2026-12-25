@@ -1,0 +1,11 @@
+format_version: 1
+id: EVT-20261224-0001
+occurred_at: 2026-12-24T13:09:55.967Z
+actor:
+  type: human
+  id: review-ui
+type: TodoAdded
+payload:
+  todo_id: TODO-001
+  title: Test todo
+  body: Blah blah blah

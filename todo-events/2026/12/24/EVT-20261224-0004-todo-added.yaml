@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261224-0004
+occurred_at: 2026-12-24T13:30:38.883Z
+actor:
+  type: human
+  id: review-ui
+type: TodoAdded
+payload:
+  todo_id: TODO-003
+  title: Built-in agent harness
+  body: >-
+    An agent harness built into the UI. One persistent agent session per-branch.
+
+    Eg as I switch between branches via TODO-002, the UI gets reconnected to
+    that agent.
