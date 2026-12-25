@@ -65,7 +65,7 @@ The hook is the one `product-factory init` writes into every repository, between
    ```
 
    `check` validates the product events, rebuilds the product model into a temporary folder, fails if it differs from the committed `product-model/`, and reconciles against the remote's `main`. If it fails, the hook stops and the push is blocked.
-3. **After the block** (this repository only): `npm test` runs the full test suite. It only runs for pushes to `main`, because the block has already let any other push through.
+The hook does not run the test suite. CI runs it on Linux, Windows and macOS after every push, and running it here as well made each push to `main` take several minutes.
 
 If any step fails, the push is blocked.
 
@@ -73,7 +73,7 @@ If any step fails, the push is blocked.
 
 Use this to stop local pushes to `main` when:
 
-- tests fail
+- product events are invalid
 - generated product-model output is stale
 - reconciliation against the latest remote `main` is not clean
 
@@ -97,7 +97,6 @@ When merging into local `main`, it runs:
 
 ```bash
 git fetch origin main --quiet
-npm test
 npm run rebuild
 git diff --exit-code --ignore-cr-at-eol -- product-model
 npm run reconcile-events -- --base origin/main
@@ -107,13 +106,14 @@ The `git diff` step compares the rebuilt model with the staged merge result, so 
 
 `pre-merge-commit` only runs when `git merge` creates a merge commit without conflicts. It does not run for fast-forward merges, for merges where conflicts are resolved and committed manually, or for rebases. `pre-push` still checks those changes when they are pushed to `main`.
 
+Like `pre-push`, it leaves the test suite to CI.
+
 If any step fails, the merge commit is blocked.
 
 ### Intended use
 
 Use this to stop local merges into `main` when:
 
-- tests fail
 - product-model regeneration is stale or broken
 - reconciliation against the latest accepted `origin/main` is not clean
 

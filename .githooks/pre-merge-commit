@@ -12,7 +12,7 @@ fi
 printf '%s\n' "pre-merge-commit: gating merge commit on ${CURRENT_BRANCH} against ${REMOTE_NAME}/${TARGET_BRANCH}" >&2
 
 git fetch "${REMOTE_NAME}" "${TARGET_BRANCH}" --quiet
-npm test
+# The full test suite is left to CI, which runs it after every push.
 npm run rebuild
 git diff --exit-code --ignore-cr-at-eol -- product-model || {
   printf '%s\n' "pre-merge-commit: product-model/ in the merge result is out of date with product-events/. Run 'npm run rebuild', stage product-model/, and commit the merge." >&2

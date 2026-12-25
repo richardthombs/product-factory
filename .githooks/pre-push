@@ -35,6 +35,5 @@ echo "pre-push: checking the push to $default_branch with product-factory check"
 npx --no -- product-factory check --base "$base" || exit 1
 # END product-factory pre-push
 
-# This repository's own step: the full test suite. It runs only for pushes to
-# the default branch, because the block above exits early for any other push.
-npm test </dev/null
+# The full test suite is left to CI, which runs it on Linux, Windows and macOS
+# after every push. Running it here as well made each push to main take minutes.
