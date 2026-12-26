@@ -2,11 +2,13 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-009
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 description: Enables the Pi Roam view to follow the review server's projection stream, so events recorded while it is open — by agents or commands — appear without reloading, and a projection the server reports invalid is shown as such.
 id: FEAT-057
-last_event_id: EVT-20261226-0010
+last_event_id: EVT-20261226-0049
 name: Keep the Pi Roam view up to date live
 requirement_ids:
   - REQ-167
-revision: 2
-status: active
+revision: 3
+status: deprecated
+status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."

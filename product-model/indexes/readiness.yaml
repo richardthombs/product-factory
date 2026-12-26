@@ -247,16 +247,24 @@ features:
     feature_id: FEAT-054
     status: active
   - capability_id: CAP-009
+    deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
     feature_id: FEAT-055
-    status: active
+    status: deprecated
+    status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
   - capability_id: CAP-009
+    deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
     feature_id: FEAT-056
-    status: active
+    status: deprecated
+    status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
   - capability_id: CAP-009
+    deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
     feature_id: FEAT-057
-    status: active
+    status: deprecated
+    status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
   - capability_id: CAP-009
+    deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
     feature_id: FEAT-058
-    status: active
+    status: deprecated
+    status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 implementation_ready_features: []
 product_id: PROD-001

@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261226-0040
+occurred_at: 2026-12-26T10:34:44.448Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-515
+        expected_revision: 1
+type: AcceptanceCriterionDeprecated
+payload:
+  acceptance_criterion_id: AC-515
+  reason: "Moved to the pi-product-model repository's own product model: the
+    plugin's behaviour is specified by the repository that provides it."

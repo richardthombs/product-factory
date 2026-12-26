@@ -6,8 +6,10 @@ acceptance_criterion_ids:
   - AC-515
   - AC-516
   - AC-517
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 description: The plugin shall let the person set the review server's address in the page's settings, default it to http://127.0.0.1:5180, and show a clear not-running state with guidance when the server cannot be reached.
 feature_id: FEAT-058
 id: REQ-168
-last_event_id: EVT-20261226-0028
-revision: 5
+last_event_id: EVT-20261226-0046
+revision: 6

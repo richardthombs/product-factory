@@ -1,9 +1,11 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 id: AC-511
-last_event_id: EVT-20261226-0022
+last_event_id: EVT-20261226-0036
 requirement_id: REQ-167
-revision: 1
+revision: 2
 tests: []
 text: Given the page is open and connected to the projection stream, when a command or agent records an event, then the tree and any open details update without reloading, and the page shows that updates are arriving.

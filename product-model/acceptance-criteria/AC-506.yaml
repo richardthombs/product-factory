@@ -1,9 +1,11 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 id: AC-506
-last_event_id: EVT-20261226-0017
+last_event_id: EVT-20261226-0031
 requirement_id: REQ-165
-revision: 1
+revision: 2
 tests: []
 text: Given a deprecated entity in the tree, when it is drawn, then it is marked as deprecated and its reason is available where its details show.

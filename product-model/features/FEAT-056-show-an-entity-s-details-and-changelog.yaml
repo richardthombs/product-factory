@@ -2,11 +2,13 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 capability_id: CAP-009
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 description: Enables people to select any item in the model tree and see its full text, its subtree, its status and test coverage, and a changelog of every event that changed it, newest first.
 id: FEAT-056
-last_event_id: EVT-20261226-0009
+last_event_id: EVT-20261226-0048
 name: Show an entity's details and changelog
 requirement_ids:
   - REQ-166
-revision: 2
-status: active
+revision: 3
+status: deprecated
+status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."

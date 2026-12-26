@@ -1,9 +1,11 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 id: AC-504
-last_event_id: EVT-20261226-0015
+last_event_id: EVT-20261226-0029
 requirement_id: REQ-165
-revision: 1
+revision: 2
 tests: []
 text: Given the review server is reachable, when the person opens the page, then it shows the product's capabilities as a tree with features, requirements, acceptance criteria and tests nested beneath, each named by its id and name or text.

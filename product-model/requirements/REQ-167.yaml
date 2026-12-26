@@ -5,8 +5,10 @@ acceptance_criterion_ids:
   - AC-511
   - AC-512
   - AC-513
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 description: The page shall follow the review server's projection stream, so changes recorded while it is open appear without reloading.
 feature_id: FEAT-057
 id: REQ-167
-last_event_id: EVT-20261226-0024
-revision: 4
+last_event_id: EVT-20261226-0045
+revision: 5

@@ -1,9 +1,11 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 id: AC-512
-last_event_id: EVT-20261226-0023
+last_event_id: EVT-20261226-0037
 requirement_id: REQ-167
-revision: 1
+revision: 2
 tests: []
 text: Given the stream connection drops, when the page notices, then it shows that updates are not arriving and recovers on its own when the server is reachable again, without a reload.

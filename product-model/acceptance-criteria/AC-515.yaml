@@ -1,9 +1,11 @@
 # Generated from /product-events.
 # Do not edit directly.
 # To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 id: AC-515
-last_event_id: EVT-20261226-0026
+last_event_id: EVT-20261226-0040
 requirement_id: REQ-168
-revision: 1
+revision: 2
 tests: []
 text: Given the person sets an address in the page's settings, when it is saved, then the page connects to that address without reloading Pi Roam.

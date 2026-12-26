@@ -1,0 +1,15 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+description: Enables consumers outside this repository — such as a Pi Roam plugin — to view the product model natively, by exporting the projection view-model contract from the package so they can type against the review server's projection API. The views themselves are specified by each consumer's own product model.
+feature_ids:
+  - FEAT-054
+  - FEAT-055
+  - FEAT-056
+  - FEAT-057
+  - FEAT-058
+id: CAP-009
+last_event_id: EVT-20261226-0051
+name: Enable native views of the product model
+revision: 7
+status: active
