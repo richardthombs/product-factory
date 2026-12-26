@@ -36,27 +36,45 @@ deliverables:
           revision: 1
           text: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.
     description: The packed package exports the projection view-model types and schema version from its built output, and the review UI still builds against the same contract.
+    evidence:
+      commit: 036868fb365066b3adb5bdca2615044856412583
+      runs:
+        - commit: 919548d7abc52a66596d5a06ab06e561ae606e9f
+          dirty: true
+          platform: windows
+          run_id: 20261226T125502011Z-c3e0d7
+          source: local
     id: DEL-043
     kind: criteria
-    last_event_id: EVT-20261226-0056
+    last_event_id: EVT-20261226-0061
     name: The contract export
     out_of_date: false
-    revision: 4
-    status: not_started
+    revision: 5
+    status: done
   - description: "Type-check a small consumer snippet against the export: import the contract from the packed/built package and check the projection document shape against it, as part of the test suite."
     done_when: A test imports the contract from the package's exports and type-checks a projection document against it; npm test passes.
+    evidence:
+      commit: 036868fb365066b3adb5bdca2615044856412583
     id: DEL-044
     kind: task
-    last_event_id: EVT-20261226-0057
+    last_event_id: EVT-20261226-0062
     name: Prove the export from a consumer's view
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
 depends_on: []
+evidence:
+  commit: 036868fb365066b3adb5bdca2615044856412583
+  runs:
+    - commit: 919548d7abc52a66596d5a06ab06e561ae606e9f
+      dirty: true
+      platform: windows
+      run_id: 20261226T125502011Z-c3e0d7
+      source: local
 id: WP-030
-last_event_id: EVT-20261226-0052
+last_event_id: EVT-20261226-0063
 name: Export the projection contract from the package
 out_of_date: false
-revision: 1
+revision: 2
 size: small
-status: not_started
+status: delivered
