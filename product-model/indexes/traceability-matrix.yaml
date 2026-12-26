@@ -2838,9 +2838,12 @@ capabilities:
             requirement_id: REQ-163
         status: implemented
         status_reason: The Todos tab's tree and editor layout is built in WP-029.
+  - capability_id: CAP-009
+    capability_name: Show the product model as a native Pi Roam view
+    features: []
 product_id: PROD-001
 projected_from:
-  event_count: 2126
-  last_event_id: EVT-20261224-0195
-  last_occurred_at: 2026-12-24T13:34:53.175Z
+  event_count: 2127
+  last_event_id: EVT-20261226-0001
+  last_occurred_at: 2026-12-26T09:08:40.364Z
   test_count: 538

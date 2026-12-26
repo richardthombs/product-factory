@@ -26,6 +26,8 @@ capabilities:
   - capability_id: CAP-008
     status: delivered
     status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.
+  - capability_id: CAP-009
+    status: active
 features:
   - capability_id: CAP-001
     feature_id: FEAT-001

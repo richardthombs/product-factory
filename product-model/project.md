@@ -8,13 +8,13 @@ Event-sourced product knowledge system for agent-driven software delivery.
 # Summary
 
 - Product ID: PROD-001
-- Capabilities: 8
+- Capabilities: 9
 - Features: 53
 - Requirements: 163
 - Acceptance Criteria: 500
 - Tests: 538
-- Projected from events: 2126
-- Last event: EVT-20261224-0195 @ 2026-12-24T13:34:53.175Z
+- Projected from events: 2127
+- Last event: EVT-20261226-0001 @ 2026-12-26T09:08:40.364Z
 
 # Capabilities
 
@@ -1482,3 +1482,9 @@ Requirements:
 - **REQ-163**: The Todos panel shall update without reloading when todo events change, whether the change came from the panel, a command or MCP.
   - Acceptance criteria:
     - **AC-495**: Given an open Todos panel, when add-todo runs on the command line, then the new todo appears without reloading. `TEST-533`.
+
+## CAP-009 — Show the product model as a native Pi Roam view
+
+Enables people to view the product model — its capabilities, features, requirements, acceptance criteria, tests and their statuses — inside Pi Roam, drawn natively by a Pi Roam plugin from the review server's projection API, instead of opening the product-factory review UI in a browser.
+
+- No features defined.
