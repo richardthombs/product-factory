@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 9
-- Features: 53
+- Features: 58
 - Requirements: 163
 - Acceptance Criteria: 500
 - Tests: 538
-- Projected from events: 2127
-- Last event: EVT-20261226-0001 @ 2026-12-26T09:08:40.364Z
+- Projected from events: 2132
+- Last event: EVT-20261226-0006 @ 2026-12-26T09:10:42.590Z
 
 # Capabilities
 
@@ -1487,4 +1487,32 @@ Requirements:
 
 Enables people to view the product model — its capabilities, features, requirements, acceptance criteria, tests and their statuses — inside Pi Roam, drawn natively by a Pi Roam plugin from the review server's projection API, instead of opening the product-factory review UI in a browser.
 
-- No features defined.
+### FEAT-054 — Export the projection contract from the package
+
+Enables a Pi Roam plugin to type against the review server's projection API: the @richardthombs/product-factory package exports the projection view-model types (contract/projectionViewModel) from its built output, so consumers share the server's types instead of mirroring them.
+
+- No requirements defined.
+
+### FEAT-055 — Show the product model as a Pi Roam page
+
+Enables people to open the product model in Pi Roam as a page of its own, reached from the rail, showing the whole hierarchy — capabilities, features, requirements, acceptance criteria and tests — drawn with Pi Roam's own components from the review server's projection API.
+
+- No requirements defined.
+
+### FEAT-056 — Show an entity's details and changelog
+
+Enables people to select any item in the model tree and see its full text, its subtree, its status and test coverage, and a changelog of every event that changed it, newest first.
+
+- No requirements defined.
+
+### FEAT-057 — Keep the Pi Roam view up to date live
+
+Enables the Pi Roam view to follow the review server's projection stream, so events recorded while it is open — by agents or commands — appear without reloading, and a projection the server reports invalid is shown as such.
+
+- No requirements defined.
+
+### FEAT-058 — Connect to the review server with settings
+
+Enables people to set the review server's address in the page's settings, defaulting to http://127.0.0.1:5180, and see a clear not-running state with guidance when the server cannot be reached.
+
+- No requirements defined.

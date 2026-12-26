@@ -2840,10 +2840,30 @@ capabilities:
         status_reason: The Todos tab's tree and editor layout is built in WP-029.
   - capability_id: CAP-009
     capability_name: Show the product model as a native Pi Roam view
-    features: []
+    features:
+      - feature_id: FEAT-054
+        feature_name: Export the projection contract from the package
+        requirements: []
+        status: active
+      - feature_id: FEAT-055
+        feature_name: Show the product model as a Pi Roam page
+        requirements: []
+        status: active
+      - feature_id: FEAT-056
+        feature_name: Show an entity's details and changelog
+        requirements: []
+        status: active
+      - feature_id: FEAT-057
+        feature_name: Keep the Pi Roam view up to date live
+        requirements: []
+        status: active
+      - feature_id: FEAT-058
+        feature_name: Connect to the review server with settings
+        requirements: []
+        status: active
 product_id: PROD-001
 projected_from:
-  event_count: 2127
-  last_event_id: EVT-20261226-0001
-  last_occurred_at: 2026-12-26T09:08:40.364Z
+  event_count: 2132
+  last_event_id: EVT-20261226-0006
+  last_occurred_at: 2026-12-26T09:10:42.590Z
   test_count: 538

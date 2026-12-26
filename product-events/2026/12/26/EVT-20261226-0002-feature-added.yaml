@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261226-0002
+type: FeatureAdded
+occurred_at: 2026-12-26T09:10:34.634Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-009
+        expected_revision: 1
+payload:
+  feature_id: FEAT-054
+  capability_id: CAP-009
+  name: Export the projection contract from the package
+  description: "Enables a Pi Roam plugin to type against the review server's
+    projection API: the @richardthombs/product-factory package exports the
+    projection view-model types (contract/projectionViewModel) from its built
+    output, so consumers share the server's types instead of mirroring them."

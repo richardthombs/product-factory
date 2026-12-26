@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261226-0005
+type: FeatureAdded
+occurred_at: 2026-12-26T09:10:40.605Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-009
+        expected_revision: 4
+payload:
+  feature_id: FEAT-057
+  capability_id: CAP-009
+  name: Keep the Pi Roam view up to date live
+  description: Enables the Pi Roam view to follow the review server's projection
+    stream, so events recorded while it is open — by agents or commands — appear
+    without reloading, and a projection the server reports invalid is shown as
+    such.

@@ -243,5 +243,20 @@ features:
     feature_id: FEAT-053
     status: implemented
     status_reason: The Todos tab's tree and editor layout is built in WP-029.
+  - capability_id: CAP-009
+    feature_id: FEAT-054
+    status: active
+  - capability_id: CAP-009
+    feature_id: FEAT-055
+    status: active
+  - capability_id: CAP-009
+    feature_id: FEAT-056
+    status: active
+  - capability_id: CAP-009
+    feature_id: FEAT-057
+    status: active
+  - capability_id: CAP-009
+    feature_id: FEAT-058
+    status: active
 implementation_ready_features: []
 product_id: PROD-001

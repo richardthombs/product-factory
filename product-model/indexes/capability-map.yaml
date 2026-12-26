@@ -97,6 +97,11 @@ capabilities:
     status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.
   - capability_id: CAP-009
     capability_name: Show the product model as a native Pi Roam view
-    feature_ids: []
+    feature_ids:
+      - FEAT-054
+      - FEAT-055
+      - FEAT-056
+      - FEAT-057
+      - FEAT-058
     status: active
 product_id: PROD-001

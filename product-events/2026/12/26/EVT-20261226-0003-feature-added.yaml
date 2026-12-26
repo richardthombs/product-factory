@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261226-0003
+type: FeatureAdded
+occurred_at: 2026-12-26T09:10:36.691Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-009
+        expected_revision: 2
+payload:
+  feature_id: FEAT-055
+  capability_id: CAP-009
+  name: Show the product model as a Pi Roam page
+  description: Enables people to open the product model in Pi Roam as a page of
+    its own, reached from the rail, showing the whole hierarchy — capabilities,
+    features, requirements, acceptance criteria and tests — drawn with Pi Roam's
+    own components from the review server's projection API.

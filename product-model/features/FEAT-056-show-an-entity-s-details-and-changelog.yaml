@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-009
+description: Enables people to select any item in the model tree and see its full text, its subtree, its status and test coverage, and a changelog of every event that changed it, newest first.
+id: FEAT-056
+last_event_id: EVT-20261226-0004
+name: Show an entity's details and changelog
+requirement_ids: []
+revision: 1
+status: active

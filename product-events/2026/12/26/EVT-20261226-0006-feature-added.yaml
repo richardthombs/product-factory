@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261226-0006
+type: FeatureAdded
+occurred_at: 2026-12-26T09:10:42.590Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-009
+        expected_revision: 5
+payload:
+  feature_id: FEAT-058
+  capability_id: CAP-009
+  name: Connect to the review server with settings
+  description: Enables people to set the review server's address in the page's
+    settings, defaulting to http://127.0.0.1:5180, and see a clear not-running
+    state with guidance when the server cannot be reached.
