@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261226-0056
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-26T11:01:18.866Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-043
+        expected_revision: 3
+payload:
+  deliverable_id: DEL-043
+  acceptance_criterion_id: AC-503
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given the contract's schema version changes incompatibly in a later
+      package version, when a consumer keeps the older contract, then the
+      consumer's own type-check still passes against a document built with the
+      older shape, or the mismatch is reported rather than silently accepted.

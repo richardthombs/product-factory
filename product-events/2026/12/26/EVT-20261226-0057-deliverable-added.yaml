@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261226-0057
+type: DeliverableAdded
+occurred_at: 2026-12-26T11:01:20.778Z
+actor:
+  type: agent
+  id: pi
+payload:
+  deliverable_id: DEL-044
+  work_package_id: WP-030
+  kind: task
+  name: Prove the export from a consumer's view
+  description: "Type-check a small consumer snippet against the export: import the
+    contract from the packed/built package and check the projection document
+    shape against it, as part of the test suite."
+  done_when: A test imports the contract from the package's exports and
+    type-checks a projection document against it; npm test passes.

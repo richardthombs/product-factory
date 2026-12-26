@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261226-0054
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-26T11:01:14.494Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-043
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-043
+  acceptance_criterion_id: AC-501
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given the package is installed from its packed output, when a consumer
+      imports the projection contract, then it receives the projection
+      view-model types and the package's schema version constant, with no types
+      duplicated in the consumer.
