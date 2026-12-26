@@ -10,11 +10,11 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Product ID: PROD-001
 - Capabilities: 9
 - Features: 58
-- Requirements: 163
-- Acceptance Criteria: 500
+- Requirements: 168
+- Acceptance Criteria: 517
 - Tests: 538
-- Projected from events: 2132
-- Last event: EVT-20261226-0006 @ 2026-12-26T09:10:42.590Z
+- Projected from events: 2154
+- Last event: EVT-20261226-0028 @ 2026-12-26T10:23:12.131Z
 
 # Capabilities
 
@@ -1491,28 +1491,60 @@ Enables people to view the product model — its capabilities, features, require
 
 Enables a Pi Roam plugin to type against the review server's projection API: the @richardthombs/product-factory package exports the projection view-model types (contract/projectionViewModel) from its built output, so consumers share the server's types instead of mirroring them.
 
-- No requirements defined.
+Requirements:
+
+- **REQ-164**: The @richardthombs/product-factory package shall export the projection view-model contract from its built output, so that consumers can type against the review server's projection API without duplicating the type definitions.
+  - Acceptance criteria:
+    - **AC-501**: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer.
+    - **AC-502**: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type.
+    - **AC-503**: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.
 
 ### FEAT-055 — Show the product model as a Pi Roam page
 
 Enables people to open the product model in Pi Roam as a page of its own, reached from the rail, showing the whole hierarchy — capabilities, features, requirements, acceptance criteria and tests — drawn with Pi Roam's own components from the review server's projection API.
 
-- No requirements defined.
+Requirements:
+
+- **REQ-165**: The plugin shall offer a page, reached from the rail, that draws the whole product hierarchy — capabilities, features, requirements, acceptance criteria and tests — with Pi Roam's own components and styling.
+  - Acceptance criteria:
+    - **AC-504**: Given the review server is reachable, when the person opens the page, then it shows the product's capabilities as a tree with features, requirements, acceptance criteria and tests nested beneath, each named by its id and name or text.
+    - **AC-505**: Given the model tree is shown, when a capability or feature carries a status other than active, then its row shows that status, and selecting it reveals the status reason.
+    - **AC-506**: Given a deprecated entity in the tree, when it is drawn, then it is marked as deprecated and its reason is available where its details show.
+    - **AC-507**: Given the page is drawn, when the projection declares test platforms, then each tree row shows each platform's test status as its own mark, never combining platforms.
 
 ### FEAT-056 — Show an entity's details and changelog
 
 Enables people to select any item in the model tree and see its full text, its subtree, its status and test coverage, and a changelog of every event that changed it, newest first.
 
-- No requirements defined.
+Requirements:
+
+- **REQ-166**: When an item in the model tree is selected, the page shall show its complete text, the tree below it, its status and test coverage, and a changelog of every event that changed it, newest first.
+  - Acceptance criteria:
+    - **AC-508**: Given any item selected in the tree, when its details show, then its complete text is shown without truncation, together with the full tree below it.
+    - **AC-509**: Given a selected item with a history, when its changelog shows, then every event that changed it is listed newest first with its event id, type, time, actor and summary.
+    - **AC-510**: Given an acceptance criterion with tests, when its details show, then each test shows its description and its latest result per platform, including when a result is stale or invalidated by a rewording.
 
 ### FEAT-057 — Keep the Pi Roam view up to date live
 
 Enables the Pi Roam view to follow the review server's projection stream, so events recorded while it is open — by agents or commands — appear without reloading, and a projection the server reports invalid is shown as such.
 
-- No requirements defined.
+Requirements:
+
+- **REQ-167**: The page shall follow the review server's projection stream, so changes recorded while it is open appear without reloading.
+  - Acceptance criteria:
+    - **AC-511**: Given the page is open and connected to the projection stream, when a command or agent records an event, then the tree and any open details update without reloading, and the page shows that updates are arriving.
+    - **AC-512**: Given the stream connection drops, when the page notices, then it shows that updates are not arriving and recovers on its own when the server is reachable again, without a reload.
+    - **AC-513**: Given an update arrives that would make the event stream invalid, when the page receives it, then it keeps showing the last valid model under a notice listing the errors, instead of showing a broken tree.
 
 ### FEAT-058 — Connect to the review server with settings
 
 Enables people to set the review server's address in the page's settings, defaulting to http://127.0.0.1:5180, and see a clear not-running state with guidance when the server cannot be reached.
 
-- No requirements defined.
+Requirements:
+
+- **REQ-168**: The plugin shall let the person set the review server's address in the page's settings, default it to http://127.0.0.1:5180, and show a clear not-running state with guidance when the server cannot be reached.
+  - Acceptance criteria:
+    - **AC-514**: Given the person has not set an address, when the page connects, then it uses http://127.0.0.1:5180 as the review server's address.
+    - **AC-515**: Given the person sets an address in the page's settings, when it is saved, then the page connects to that address without reloading Pi Roam.
+    - **AC-516**: Given the review server is not running or unreachable, when the page loads, then it shows a not-running state that names the address it tried and says how to start the review server, instead of a raw error.
+    - **AC-517**: Given the page is showing the not-running state, when the server becomes reachable, then the page connects and shows the model without a reload.

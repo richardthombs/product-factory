@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0011
+type: RequirementAdded
+occurred_at: 2026-12-26T10:22:18.211Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-058
+        expected_revision: 1
+payload:
+  requirement_id: REQ-168
+  feature_id: FEAT-058
+  description: The plugin shall let the person set the review server's address in
+    the page's settings, default it to http://127.0.0.1:5180, and show a clear
+    not-running state with guidance when the server cannot be reached.

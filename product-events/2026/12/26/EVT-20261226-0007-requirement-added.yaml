@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261226-0007
+type: RequirementAdded
+occurred_at: 2026-12-26T10:22:09.748Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-054
+        expected_revision: 1
+payload:
+  requirement_id: REQ-164
+  feature_id: FEAT-054
+  description: The @richardthombs/product-factory package shall export the
+    projection view-model contract from its built output, so that consumers can
+    type against the review server's projection API without duplicating the type
+    definitions.

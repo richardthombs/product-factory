@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0023
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:23:02.011Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-167
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-512
+  requirement_id: REQ-167
+  text: Given the stream connection drops, when the page notices, then it shows
+    that updates are not arriving and recovers on its own when the server is
+    reachable again, without a reload.

@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-504
+  - AC-505
+  - AC-506
+  - AC-507
+description: The plugin shall offer a page, reached from the rail, that draws the whole product hierarchy — capabilities, features, requirements, acceptance criteria and tests — with Pi Roam's own components and styling.
+feature_id: FEAT-055
+id: REQ-165
+last_event_id: EVT-20261226-0018
+revision: 5

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-506
+last_event_id: EVT-20261226-0017
+requirement_id: REQ-165
+revision: 1
+tests: []
+text: Given a deprecated entity in the tree, when it is drawn, then it is marked as deprecated and its reason is available where its details show.

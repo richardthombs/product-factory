@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261226-0015
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:22:45.665Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-165
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-504
+  requirement_id: REQ-165
+  text: Given the review server is reachable, when the person opens the page, then
+    it shows the product's capabilities as a tree with features, requirements,
+    acceptance criteria and tests nested beneath, each named by its id and name
+    or text.

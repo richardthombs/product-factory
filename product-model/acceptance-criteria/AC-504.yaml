@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-504
+last_event_id: EVT-20261226-0015
+requirement_id: REQ-165
+revision: 1
+tests: []
+text: Given the review server is reachable, when the person opens the page, then it shows the product's capabilities as a tree with features, requirements, acceptance criteria and tests nested beneath, each named by its id and name or text.

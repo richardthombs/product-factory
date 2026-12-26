@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-515
+last_event_id: EVT-20261226-0026
+requirement_id: REQ-168
+revision: 1
+tests: []
+text: Given the person sets an address in the page's settings, when it is saved, then the page connects to that address without reloading Pi Roam.

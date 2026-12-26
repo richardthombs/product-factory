@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-501
+  - AC-502
+  - AC-503
+description: The @richardthombs/product-factory package shall export the projection view-model contract from its built output, so that consumers can type against the review server's projection API without duplicating the type definitions.
+feature_id: FEAT-054
+id: REQ-164
+last_event_id: EVT-20261226-0014
+revision: 4

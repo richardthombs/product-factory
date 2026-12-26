@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0027
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:23:10.155Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-168
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-516
+  requirement_id: REQ-168
+  text: Given the review server is not running or unreachable, when the page
+    loads, then it shows a not-running state that names the address it tried and
+    says how to start the review server, instead of a raw error.

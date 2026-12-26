@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-516
+last_event_id: EVT-20261226-0027
+requirement_id: REQ-168
+revision: 1
+tests: []
+text: Given the review server is not running or unreachable, when the page loads, then it shows a not-running state that names the address it tried and says how to start the review server, instead of a raw error.

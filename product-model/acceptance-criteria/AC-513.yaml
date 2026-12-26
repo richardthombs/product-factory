@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-513
+last_event_id: EVT-20261226-0024
+requirement_id: REQ-167
+revision: 1
+tests: []
+text: Given an update arrives that would make the event stream invalid, when the page receives it, then it keeps showing the last valid model under a notice listing the errors, instead of showing a broken tree.

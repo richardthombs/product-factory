@@ -4,8 +4,9 @@
 capability_id: CAP-009
 description: Enables the Pi Roam view to follow the review server's projection stream, so events recorded while it is open — by agents or commands — appear without reloading, and a projection the server reports invalid is shown as such.
 id: FEAT-057
-last_event_id: EVT-20261226-0005
+last_event_id: EVT-20261226-0010
 name: Keep the Pi Roam view up to date live
-requirement_ids: []
-revision: 1
+requirement_ids:
+  - REQ-167
+revision: 2
 status: active

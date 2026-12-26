@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-514
+last_event_id: EVT-20261226-0025
+requirement_id: REQ-168
+revision: 1
+tests: []
+text: Given the person has not set an address, when the page connects, then it uses http://127.0.0.1:5180 as the review server's address.

@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-507
+last_event_id: EVT-20261226-0018
+requirement_id: REQ-165
+revision: 1
+tests: []
+text: Given the page is drawn, when the projection declares test platforms, then each tree row shows each platform's test status as its own mark, never combining platforms.

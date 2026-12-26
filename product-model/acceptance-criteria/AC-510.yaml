@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-510
+last_event_id: EVT-20261226-0021
+requirement_id: REQ-166
+revision: 1
+tests: []
+text: Given an acceptance criterion with tests, when its details show, then each test shows its description and its latest result per platform, including when a result is stale or invalidated by a rewording.

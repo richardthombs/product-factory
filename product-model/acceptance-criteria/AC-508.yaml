@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-508
+last_event_id: EVT-20261226-0019
+requirement_id: REQ-166
+revision: 1
+tests: []
+text: Given any item selected in the tree, when its details show, then its complete text is shown without truncation, together with the full tree below it.

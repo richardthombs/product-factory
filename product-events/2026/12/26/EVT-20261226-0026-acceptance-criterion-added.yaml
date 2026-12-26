@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261226-0026
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:23:08.124Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-168
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-515
+  requirement_id: REQ-168
+  text: Given the person sets an address in the page's settings, when it is saved,
+    then the page connects to that address without reloading Pi Roam.

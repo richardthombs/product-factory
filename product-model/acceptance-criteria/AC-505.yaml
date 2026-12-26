@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-505
+last_event_id: EVT-20261226-0016
+requirement_id: REQ-165
+revision: 1
+tests: []
+text: Given the model tree is shown, when a capability or feature carries a status other than active, then its row shows that status, and selecting it reveals the status reason.

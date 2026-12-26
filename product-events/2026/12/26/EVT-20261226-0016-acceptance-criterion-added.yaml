@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0016
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:22:47.721Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-165
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-505
+  requirement_id: REQ-165
+  text: Given the model tree is shown, when a capability or feature carries a
+    status other than active, then its row shows that status, and selecting it
+    reveals the status reason.

@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261226-0010
+type: RequirementAdded
+occurred_at: 2026-12-26T10:22:16.214Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-057
+        expected_revision: 1
+payload:
+  requirement_id: REQ-167
+  feature_id: FEAT-057
+  description: The page shall follow the review server's projection stream, so
+    changes recorded while it is open appear without reloading.

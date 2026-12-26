@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-509
+last_event_id: EVT-20261226-0020
+requirement_id: REQ-166
+revision: 1
+tests: []
+text: Given a selected item with a history, when its changelog shows, then every event that changed it is listed newest first with its event id, type, time, actor and summary.

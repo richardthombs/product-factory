@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-508
+  - AC-509
+  - AC-510
+description: When an item in the model tree is selected, the page shall show its complete text, the tree below it, its status and test coverage, and a changelog of every event that changed it, newest first.
+feature_id: FEAT-056
+id: REQ-166
+last_event_id: EVT-20261226-0021
+revision: 4

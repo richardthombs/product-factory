@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0020
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:22:55.856Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-166
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-509
+  requirement_id: REQ-166
+  text: Given a selected item with a history, when its changelog shows, then every
+    event that changed it is listed newest first with its event id, type, time,
+    actor and summary.

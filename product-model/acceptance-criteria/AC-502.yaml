@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-502
+last_event_id: EVT-20261226-0013
+requirement_id: REQ-164
+revision: 1
+tests: []
+text: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type.
