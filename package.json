@@ -12,6 +12,10 @@
     "product-factory": "bin/product-factory.js"
   },
   "exports": {
+    "./contract": {
+      "types": "./dist/product-ui/src/contract/projectionViewModel.d.ts",
+      "default": "./dist/product-ui/src/contract/projectionViewModel.js"
+    },
     "./vitest": {
       "types": "./dist/product-tools/src/testResults/vitestReporter.d.ts",
       "default": "./dist/product-tools/src/testResults/vitestReporter.js"
