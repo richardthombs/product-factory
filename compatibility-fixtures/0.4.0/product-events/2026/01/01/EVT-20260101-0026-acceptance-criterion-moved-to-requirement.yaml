@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20260101-0026
+type: AcceptanceCriterionMovedToRequirement
+occurred_at: 2026-01-01T00:25:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-002
+        expected_revision: 2
+      - entity_type: requirement
+        entity_id: REQ-002
+        expected_revision: 2
+      - entity_type: requirement
+        entity_id: REQ-001
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-002
+  requirement_id: REQ-001

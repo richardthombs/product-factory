@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20260101-0015
+type: RequirementAdded
+occurred_at: 2026-01-01T00:14:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-001
+        expected_revision: 4
+payload:
+  requirement_id: REQ-003
+  feature_id: FEAT-001
+  description: The system shall name each plan.

@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20260101-0044
+type: DeliverableCriterionAdded
+occurred_at: 2026-01-01T00:43:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-001
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-001
+  acceptance_criterion_id: AC-001
+  starting:
+    source: unknown
+  target:
+    revision: 4
+    text: Given a goal, when a plan is created, then it is saved with the goal.

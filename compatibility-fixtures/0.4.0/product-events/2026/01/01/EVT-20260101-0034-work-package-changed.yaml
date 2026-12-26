@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0034
+type: WorkPackageChanged
+occurred_at: 2026-01-01T00:33:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-002
+        expected_revision: 1
+payload:
+  work_package_id: WP-002
+  size: medium
