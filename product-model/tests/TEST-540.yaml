@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-503
+description: A consumer document that does not match the contract — an unknown entity kind, or pinned to a schema version the package does not ship — fails its consumer's type-check with a genuine type error rather than being silently accepted.
+id: TEST-540
+last_event_id: EVT-20261226-0059
+revision: 1

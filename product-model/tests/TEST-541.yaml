@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-502
+description: The document the installed package's review server serves at its projection API type-checks against the contract's projection view-model type imported by the consumer.
+id: TEST-541
+last_event_id: EVT-20261226-0060
+revision: 1

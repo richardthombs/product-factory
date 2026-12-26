@@ -12,9 +12,9 @@ Event-sourced product knowledge system for agent-driven software delivery.
 - Features: 58
 - Requirements: 168
 - Acceptance Criteria: 517
-- Tests: 538
-- Projected from events: 2183
-- Last event: EVT-20261226-0057 @ 2026-12-26T11:01:20.778Z
+- Tests: 541
+- Projected from events: 2186
+- Last event: EVT-20261226-0060 @ 2026-12-26T12:54:55.449Z
 
 # Capabilities
 
@@ -1495,9 +1495,9 @@ Requirements:
 
 - **REQ-164**: The @richardthombs/product-factory package shall export the projection view-model contract from its built output, so that consumers can type against the review server's projection API without duplicating the type definitions.
   - Acceptance criteria:
-    - **AC-501**: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer.
-    - **AC-502**: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type.
-    - **AC-503**: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.
+    - **AC-501**: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer. `TEST-539`.
+    - **AC-502**: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type. `TEST-541`.
+    - **AC-503**: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted. `TEST-540`.
 
 ### FEAT-055 — Show the product model as a Pi Roam page (deprecated)
 

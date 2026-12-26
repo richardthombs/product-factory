@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-503
-last_event_id: EVT-20261226-0014
+last_event_id: EVT-20261226-0059
 requirement_id: REQ-164
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-540
 text: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.

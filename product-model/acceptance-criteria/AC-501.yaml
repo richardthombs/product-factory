@@ -2,8 +2,9 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 id: AC-501
-last_event_id: EVT-20261226-0012
+last_event_id: EVT-20261226-0058
 requirement_id: REQ-164
-revision: 1
-tests: []
+revision: 2
+tests:
+  - TEST-539
 text: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer.

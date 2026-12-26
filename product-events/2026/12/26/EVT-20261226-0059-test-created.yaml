@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261226-0059
+type: TestCreated
+occurred_at: 2026-12-26T12:54:53.454Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-503
+        expected_revision: 1
+payload:
+  test_id: TEST-540
+  acceptance_criterion_id: AC-503
+  description: A consumer document that does not match the contract — an unknown
+    entity kind, or pinned to a schema version the package does not ship — fails
+    its consumer's type-check with a genuine type error rather than being
+    silently accepted.

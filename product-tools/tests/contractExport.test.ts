@@ -82,7 +82,7 @@ export const document: ProjectionViewModel = {
 
 describe("the projection contract exported from the package", () => {
   it(
-    "lets a consumer import the projection view-model types and schema version from the package's exports",
+    "lets a consumer import the projection view-model types and schema version from the package's exports [TEST-539]",
     async () => {
       await writeFile(path.join(installed.root, "contract.ts"), CONTRACT_CONSUMER, "utf8");
       const check = await typeCheck("contract.ts");
@@ -108,7 +108,7 @@ describe("the projection contract exported from the package", () => {
   );
 
   it(
-    "refuses a consumer document that does not match the contract, instead of silently accepting it",
+    "refuses a consumer document that does not match the contract, instead of silently accepting it [TEST-540]",
     async () => {
       // A document whose entity kind is not one the contract declares.
       await writeFile(
@@ -141,7 +141,7 @@ export const pinnedToThree: 3 = PROJECTION_VIEW_MODEL_SCHEMA_VERSION;
   );
 
   it(
-    "type-checks the document the review server serves against the imported contract's projection view-model type",
+    "type-checks the document the review server serves against the imported contract's projection view-model type [TEST-541]",
     async () => {
       // A small product store in the consumer repository, served by the installed package's review server.
       const created = await installed.run(["create-product", "--name", "Consumer", "--description", "A product in a consumer repository."], installed.root);

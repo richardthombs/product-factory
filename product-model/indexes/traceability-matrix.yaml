@@ -2846,13 +2846,16 @@ capabilities:
         requirements:
           - acceptance_criteria:
               - acceptance_criterion_id: AC-501
-                tests: []
+                tests:
+                  - TEST-539
                 text: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer.
               - acceptance_criterion_id: AC-502
-                tests: []
+                tests:
+                  - TEST-541
                 text: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type.
               - acceptance_criterion_id: AC-503
-                tests: []
+                tests:
+                  - TEST-540
                 text: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.
             description: The @richardthombs/product-factory package shall export the projection view-model contract from its built output, so that consumers can type against the review server's projection API without duplicating the type definitions.
             requirement_id: REQ-164
@@ -2973,7 +2976,7 @@ capabilities:
         status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 product_id: PROD-001
 projected_from:
-  event_count: 2183
-  last_event_id: EVT-20261226-0057
-  last_occurred_at: 2026-12-26T11:01:20.778Z
-  test_count: 538
+  event_count: 2186
+  last_event_id: EVT-20261226-0060
+  last_occurred_at: 2026-12-26T12:54:55.449Z
+  test_count: 541
