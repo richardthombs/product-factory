@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261226-0048
+type: FeatureDeprecated
+occurred_at: 2026-12-26T10:35:00.486Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-056
+        expected_revision: 2
+payload:
+  feature_id: FEAT-056
+  reason: "Moved to the pi-product-model repository's own product model: the
+    plugin's behaviour is specified by the repository that provides it."

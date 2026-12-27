@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BEGIN product-factory agent-instructions version 1 sha256:381da1bc2d380cef -->
+<!-- BEGIN product-factory agent-instructions version 2 sha256:c8e10eaf52c71341 -->
 ## Product Factory
 
 <!-- SPDX-License-Identifier: MIT-0 -->
@@ -29,7 +29,7 @@ Run `npx product-factory <command> --help` for each command's options. Give a wo
 - Status: `set-feature-status`, `set-capability-status`
 - Plan delivery: `create-work-package`, `change-work-package`, `add-work-package-dependency`, `remove-work-package-dependency`, `add-work-package-context`, `remove-work-package-context`, `create-deliverable`, `change-deliverable`, `move-deliverable`, `add-deliverable-criterion`, `remove-deliverable-criterion`, `move-deliverable-criterion`, `update-deliverable-criterion`, `set-deliverable-status`, `deprecate-deliverable`, `deliver-work-package`
 - Check: `validate-events`, `rebuild`, `check`, `branch-delta`, `reconcile-events`, `derive-work-packages`
-- Tests: `test-results`, `fetch-test-results`
+- Tests: `test-results`, `record-test-run`, `fetch-test-results`
 - Review: `review` serves a review UI for people
 
 ### Delivery

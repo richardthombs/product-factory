@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0005
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-27T08:30:21.170Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-169
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-519
+  requirement_id: REQ-169
+  text: Given recorded events from a non-vitest runner, when product-factory
+    commands read the results, then they load without error and report the
+    framework as what ran, not as vitest.

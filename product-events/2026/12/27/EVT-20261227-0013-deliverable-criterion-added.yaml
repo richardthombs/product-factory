@@ -1,0 +1,26 @@
+format_version: 1
+id: EVT-20261227-0013
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-27T08:31:58.457Z
+actor:
+  type: agent
+  id: work_package_planner
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-045
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-045
+  acceptance_criterion_id: AC-518
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given a runner outside vitest has its scenarios' outcomes, when it records
+      them through the supported way, then a run's events are written to the
+      configured test-events folder with the same schema as a vitest run, one
+      event per marked scenario plus the run's start.

@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-518
+last_event_id: EVT-20261227-0020
+requirement_id: REQ-169
+revision: 4
+tests:
+  - TEST-542
+  - TEST-543
+  - TEST-544
+text: Given a runner outside vitest has its scenarios' outcomes, when it records them through the supported way, then a run's events are written to the configured test-events folder with the same schema as a vitest run, one event per marked scenario plus the run's start.

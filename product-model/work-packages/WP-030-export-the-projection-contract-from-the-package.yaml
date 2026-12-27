@@ -1,0 +1,80 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+brief: "Deliver FEAT-054 (CAP-009): the @richardthombs/product-factory package exports the projection view-model contract (product-ui/src/contract/projectionViewModel.ts, schema version 2) from its built output, so consumers such as the pi-product-model Pi Roam plugin can type against the review server's projection API (GET /api/projection) without duplicating the type definitions. Work happens on the pi-native-view branch. Note the contract currently lives under product-ui/, which is not in the package's files list — decide where the shared contract belongs (e.g. move or re-export it from a location the package ships) and keep the review UI building against it. Verified by AC-501 to AC-503."
+context: []
+deliverables:
+  - criteria:
+      - acceptance_criterion_id: AC-501
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: main
+          commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer.
+      - acceptance_criterion_id: AC-502
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: main
+          commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+          source: merge_base
+        target:
+          revision: 1
+          text: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type.
+      - acceptance_criterion_id: AC-503
+        change: add
+        out_of_date: false
+        starting:
+          base_branch: main
+          commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+          source: merge_base
+        target:
+          revision: 1
+          text: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.
+    description: The packed package exports the projection view-model types and schema version from its built output, and the review UI still builds against the same contract.
+    evidence:
+      commit: 036868fb365066b3adb5bdca2615044856412583
+      runs:
+        - commit: 919548d7abc52a66596d5a06ab06e561ae606e9f
+          dirty: true
+          platform: windows
+          run_id: 20261226T125502011Z-c3e0d7
+          source: local
+    id: DEL-043
+    kind: criteria
+    last_event_id: EVT-20261226-0061
+    name: The contract export
+    out_of_date: false
+    revision: 5
+    status: done
+  - description: "Type-check a small consumer snippet against the export: import the contract from the packed/built package and check the projection document shape against it, as part of the test suite."
+    done_when: A test imports the contract from the package's exports and type-checks a projection document against it; npm test passes.
+    evidence:
+      commit: 036868fb365066b3adb5bdca2615044856412583
+    id: DEL-044
+    kind: task
+    last_event_id: EVT-20261226-0062
+    name: Prove the export from a consumer's view
+    out_of_date: false
+    revision: 2
+    status: done
+depends_on: []
+evidence:
+  commit: 036868fb365066b3adb5bdca2615044856412583
+  runs:
+    - commit: 919548d7abc52a66596d5a06ab06e561ae606e9f
+      dirty: true
+      platform: windows
+      run_id: 20261226T125502011Z-c3e0d7
+      source: local
+id: WP-030
+last_event_id: EVT-20261226-0063
+name: Export the projection contract from the package
+out_of_date: false
+revision: 2
+size: small
+status: delivered

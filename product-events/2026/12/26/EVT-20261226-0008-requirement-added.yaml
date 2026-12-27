@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0008
+type: RequirementAdded
+occurred_at: 2026-12-26T10:22:12.170Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-055
+        expected_revision: 1
+payload:
+  requirement_id: REQ-165
+  feature_id: FEAT-055
+  description: The plugin shall offer a page, reached from the rail, that draws
+    the whole product hierarchy — capabilities, features, requirements,
+    acceptance criteria and tests — with Pi Roam's own components and styling.

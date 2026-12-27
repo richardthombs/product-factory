@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+id: AC-505
+last_event_id: EVT-20261226-0030
+requirement_id: REQ-165
+revision: 2
+tests: []
+text: Given the model tree is shown, when a capability or feature carries a status other than active, then its row shows that status, and selecting it reveals the status reason.

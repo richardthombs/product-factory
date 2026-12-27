@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261227-0012
+type: DeliverableAdded
+occurred_at: 2026-12-27T08:31:54.053Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  deliverable_id: DEL-047
+  work_package_id: WP-031
+  kind: task
+  name: Document the recording surface
+  description: Document the two recording surfaces for consumers whose scenarios
+    do not run under vitest.
+  done_when: README describes recording results from any runner through both the
+    ./recorder export and record-test-run, including a node:test example;
+    AGENTS.md lists record-test-run among the commands; product-factory --help
+    and record-test-run --help describe usage; npm run check --base main passes.

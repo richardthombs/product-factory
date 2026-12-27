@@ -354,6 +354,32 @@ Runs are copied unchanged into `test-events/imported/<source name>/`, once each.
 
 Each run is labelled with the branch it ran on. A pull request's CI run is labelled with the pull request's branch, even though it tests that branch merged into `main`. After merging, wait for the CI run that the push to `main` starts, then fetch again so that `main` has its own results.
 
+### Recording results from a runner outside vitest
+
+Consumers whose scenarios do not run under vitest — notably `node:test` suites in plugins — record their marked tests' outcomes in the same event format through either of two surfaces, and the projections, coverage and delivery done-gate treat the results exactly as vitest-recorded ones. Each run's `test-results` report names the framework it recorded, or `(not recorded)` when it recorded none.
+
+The `record-test-run` command reads one JSON document of outcomes from standard input, or from a file with `--file`, and writes the run to the test events folder. Its only option is `--file`; like the other commands it finds the test events folder from the current folder, honouring `PRODUCT_TEST_EVENTS_DIR`.
+
+```bash
+npm run record-test-run -- --file outcomes.json
+echo '{"framework":"node:test","results":[{"testId":"TEST-001","status":"passed","durationMs":12}]} ' | npm run record-test-run
+```
+
+The document is one JSON object: `framework` is optional and any non-empty string naming the framework that ran, and `results` is a list of outcomes. Each outcome needs `testId`, which must look like a TEST id such as `TEST-001`, and `status`, one of `passed`, `failed` or `skipped`; `durationMs` defaults to 0, and `name`, `message` and `flaky` are optional. A malformed document — bad JSON, a missing or unrecognisable TEST id, an unknown status — fails with a message naming every problem and writes nothing. The command never consults the product model: it records what it is given, and results are matched to scenarios when the projection reads them, so it works before the model knows the scenarios.
+
+The package's `./recorder` export is the same surface in code, and imports nothing from vitest: it exports `TestRunWriter` with its `StartTestRunOptions`, `FinishTestOptions` and `GitContext` types, `resolveTestEventsDir`, and the `TEST_ID_MARKER`, `TEST_ID_PATTERN` and `markedTestIds` helpers. A consumer without vitest installed can import and type-check against it:
+
+```js
+import { TestRunWriter, markedTestIds } from "@richardthombs/product-factory/recorder";
+
+const writer = TestRunWriter.start({ framework: "node:test" }); // writes test-events/<run_id>.jsonl
+for (const testId of markedTestIds(test.name)) {
+  writer.testStarted(testId, test.name);
+  writer.testFinished({ testId, status: result.state, durationMs: result.durationMs });
+}
+writer.finish();
+```
+
 ### Work packages
 
 A work package is a brief for one piece of delivery work, handed to one person or agent. Work packages are recorded by events in the same folder as the product model's, but they sit outside its tree: their events never change a product entity or its revision.

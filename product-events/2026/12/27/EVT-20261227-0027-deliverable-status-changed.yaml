@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261227-0027
+type: DeliverableStatusChanged
+occurred_at: 2026-12-27T09:03:26.103Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-047
+        expected_revision: 1
+payload:
+  deliverable_id: DEL-047
+  status: done
+  evidence:
+    commit: 999b989525c4d28b5d399e368ff16260def99649

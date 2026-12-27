@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-501
+description: The packed package's exports map lets a consumer import the projection view-model types and the schema version constant, and strict tsc passes on a consumer document built from them.
+id: TEST-539
+last_event_id: EVT-20261226-0058
+revision: 1

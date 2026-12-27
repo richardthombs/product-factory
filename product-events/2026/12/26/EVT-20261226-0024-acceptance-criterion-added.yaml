@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0024
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:23:04.072Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-167
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-513
+  requirement_id: REQ-167
+  text: Given an update arrives that would make the event stream invalid, when the
+    page receives it, then it keeps showing the last valid model under a notice
+    listing the errors, instead of showing a broken tree.

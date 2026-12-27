@@ -1,0 +1,13 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-004
+description: Enables repositories whose test scenarios do not run under vitest — for example Pi Roam plugins testing under node:test — to record their marked scenarios' results locally, in the same event format the vitest reporter writes, so traceability, test status and the delivery done-gate work for every consumer.
+id: FEAT-059
+last_event_id: EVT-20261227-0003
+name: Record test results from any test runner
+requirement_ids:
+  - REQ-169
+  - REQ-170
+revision: 3
+status: active

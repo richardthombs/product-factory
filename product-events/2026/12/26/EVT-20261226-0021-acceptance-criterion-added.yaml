@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0021
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:22:57.890Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-166
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-510
+  requirement_id: REQ-166
+  text: Given an acceptance criterion with tests, when its details show, then each
+    test shows its description and its latest result per platform, including
+    when a result is stale or invalidated by a rewording.

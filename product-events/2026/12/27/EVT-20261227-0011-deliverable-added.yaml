@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261227-0011
+type: DeliverableAdded
+occurred_at: 2026-12-27T08:31:50.922Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  deliverable_id: DEL-046
+  work_package_id: WP-031
+  kind: criteria
+  name: Framework-neutral evidence
+  description: "The existing projections, coverage and delivery done-gate treat
+    locally recorded non-vitest results exactly as vitest-recorded ones:
+    latest-wins superseding, unmarked ids ignored, done evidence naming run and
+    platform, reword invalidation."

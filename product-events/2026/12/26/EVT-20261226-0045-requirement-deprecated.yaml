@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20261226-0045
+occurred_at: 2026-12-26T10:34:54.466Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-167
+        expected_revision: 4
+type: RequirementDeprecated
+payload:
+  requirement_id: REQ-167
+  reason: "Moved to the pi-product-model repository's own product model: the
+    plugin's behaviour is specified by the repository that provides it."

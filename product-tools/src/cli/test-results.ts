@@ -47,6 +47,9 @@ async function main(args: ParsedArgs): Promise<void> {
 
   const imported = [...read.runs.values()].filter((run) => run.importedFrom !== null).length;
   console.log(`Test results from ${results.runCount} run(s) in ${testEventsDir}${imported > 0 ? `, ${imported} of them imported` : ""}`);
+  for (const run of results.runs) {
+    console.log(`- run ${run.runId}: framework ${run.framework ?? "(not recorded)"}`);
+  }
   if (results.declaredPlatforms.length > 0) {
     console.log(`- declared platforms: ${results.declaredPlatforms.join(", ")}`);
   } else {

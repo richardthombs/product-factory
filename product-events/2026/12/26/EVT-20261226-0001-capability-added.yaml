@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261226-0001
+type: CapabilityAdded
+occurred_at: 2026-12-26T09:08:40.364Z
+actor:
+  type: agent
+  id: richard
+payload:
+  capability_id: CAP-009
+  name: Show the product model as a native Pi Roam view
+  description: Enables people to view the product model — its capabilities,
+    features, requirements, acceptance criteria, tests and their statuses —
+    inside Pi Roam, drawn natively by a Pi Roam plugin from the review server's
+    projection API, instead of opening the product-factory review UI in a
+    browser.

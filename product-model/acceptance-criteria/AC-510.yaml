@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+deprecated: true
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+id: AC-510
+last_event_id: EVT-20261226-0035
+requirement_id: REQ-166
+revision: 2
+tests: []
+text: Given an acceptance criterion with tests, when its details show, then each test shows its description and its latest result per platform, including when a result is stale or invalidated by a rewording.

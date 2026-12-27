@@ -1,0 +1,29 @@
+format_version: 1
+id: EVT-20261226-0063
+type: WorkPackageDelivered
+occurred_at: 2026-12-26T12:55:42.315Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: work_package
+        entity_id: WP-030
+        expected_revision: 1
+      - entity_type: deliverable
+        entity_id: DEL-043
+        expected_revision: 5
+      - entity_type: deliverable
+        entity_id: DEL-044
+        expected_revision: 2
+payload:
+  work_package_id: WP-030
+  evidence:
+    commit: 036868fb365066b3adb5bdca2615044856412583
+    runs:
+      - run_id: 20261226T125502011Z-c3e0d7
+        source: local
+        platform: windows
+        commit: 919548d7abc52a66596d5a06ab06e561ae606e9f
+        dirty: true

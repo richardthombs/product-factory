@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261226-0025
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:23:06.165Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-168
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-514
+  requirement_id: REQ-168
+  text: Given the person has not set an address, when the page connects, then it
+    uses http://127.0.0.1:5180 as the review server's address.

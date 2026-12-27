@@ -34,6 +34,8 @@ export type TestResult = {
   flaky: boolean;
   /** Operating system the run recorded, or null for runs recorded before platforms were. */
   platform: string | null;
+  /** The framework the run recorded, or null for runs that recorded none. */
+  framework: string | null;
   /** The configured source the run was imported from, or null for a local run. */
   importedFrom: string | null;
 };
@@ -125,6 +127,8 @@ export type TestResultsProjection = {
   /** False when the test-events folder does not exist. */
   folderExists: boolean;
   runCount: number;
+  /** Each recorded run in run id order, with the framework it recorded, or null when it recorded none. */
+  runs: Array<{ runId: string; framework: string | null }>;
   problems: TestEventProblem[];
   /** Each test's results, one entry per platform. */
   tests: Map<string, PlatformResultState[]>;
@@ -270,6 +274,7 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
           ?? (status === "incomplete" ? "The test started but did not finish." : null),
         flaky: status === "passed" && test.finished.some((result) => result.flaky),
         platform: run.started?.platform?.os ?? null,
+        framework: run.started?.framework ?? null,
         importedFrom: runFile?.importedFrom ?? null,
         order: test.order,
       };
@@ -397,6 +402,10 @@ export function projectTestResults(options: ProjectTestResultsOptions): TestResu
   return {
     folderExists: read.folderExists,
     runCount: [...read.runs.keys()].filter((runId) => !invalidationFiles.has(runId)).length,
+    runs: [...read.runs.keys()]
+      .filter((runId) => !invalidationFiles.has(runId))
+      .sort((a, b) => a.localeCompare(b))
+      .map((runId) => ({ runId, framework: runs.get(runId)?.started?.framework ?? null })),
     problems: read.problems,
     tests,
     orphans,

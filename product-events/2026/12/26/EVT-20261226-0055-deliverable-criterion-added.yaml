@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261226-0055
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-26T11:01:16.711Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-043
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-043
+  acceptance_criterion_id: AC-502
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given a consumer builds against the contract, when the review server
+      serves its projection API, then the served document type-checks against
+      the imported contract's projection view-model type.

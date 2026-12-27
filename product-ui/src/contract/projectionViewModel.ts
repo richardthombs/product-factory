@@ -9,6 +9,9 @@
 // the renderer.
 //
 // Bump PROJECTION_VIEW_MODEL_SCHEMA_VERSION when making a breaking change.
+//
+// The package ships this module as "@richardthombs/product-factory/contract", so consumers get the
+// same view-model types and schema version the review UI is built against, with no duplication.
 
 export const PROJECTION_VIEW_MODEL_SCHEMA_VERSION = 2 as const;
 

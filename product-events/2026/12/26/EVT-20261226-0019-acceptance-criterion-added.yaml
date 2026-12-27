@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0019
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:22:53.802Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-166
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-508
+  requirement_id: REQ-166
+  text: Given any item selected in the tree, when its details show, then its
+    complete text is shown without truncation, together with the full tree below
+    it.

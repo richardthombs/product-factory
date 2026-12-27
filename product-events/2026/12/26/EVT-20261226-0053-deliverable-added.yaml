@@ -1,0 +1,15 @@
+format_version: 1
+id: EVT-20261226-0053
+type: DeliverableAdded
+occurred_at: 2026-12-26T11:01:12.313Z
+actor:
+  type: agent
+  id: pi
+payload:
+  deliverable_id: DEL-043
+  work_package_id: WP-030
+  kind: criteria
+  name: The contract export
+  description: The packed package exports the projection view-model types and
+    schema version from its built output, and the review UI still builds against
+    the same contract.

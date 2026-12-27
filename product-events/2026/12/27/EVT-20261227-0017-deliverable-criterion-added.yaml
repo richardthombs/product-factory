@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261227-0017
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-27T08:32:11.518Z
+actor:
+  type: agent
+  id: work_package_planner
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-046
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-046
+  acceptance_criterion_id: AC-522
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given a recorded pass later reworded away by changing the scenario or its
+      criterion, when the projection computes the test status, then the result
+      counts as needing a rerun, exactly as a vitest-recorded one would.

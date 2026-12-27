@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-009
+description: "Enables a Pi Roam plugin to type against the review server's projection API: the @richardthombs/product-factory package exports the projection view-model types (contract/projectionViewModel) from its built output, so consumers share the server's types instead of mirroring them."
+id: FEAT-054
+last_event_id: EVT-20261226-0007
+name: Export the projection contract from the package
+requirement_ids:
+  - REQ-164
+revision: 2
+status: active

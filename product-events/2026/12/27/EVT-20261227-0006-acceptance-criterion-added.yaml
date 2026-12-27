@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0006
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-27T08:30:23.248Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-169
+        expected_revision: 3
+payload:
+  acceptance_criterion_id: AC-520
+  requirement_id: REQ-169
+  text: Given a scenario whose result is recorded twice, when the later recording
+    supersedes the earlier one, then the projection shows only the latest
+    outcome, and an unmarked test in the same run changes nothing.

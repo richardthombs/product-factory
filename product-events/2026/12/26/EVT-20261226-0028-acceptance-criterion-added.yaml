@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20261226-0028
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:23:12.131Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-168
+        expected_revision: 4
+payload:
+  acceptance_criterion_id: AC-517
+  requirement_id: REQ-168
+  text: Given the page is showing the not-running state, when the server becomes
+    reachable, then the page connects and shows the model without a reload.

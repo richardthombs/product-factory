@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261227-0002
+type: RequirementAdded
+occurred_at: 2026-12-27T08:30:12.724Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-059
+        expected_revision: 1
+payload:
+  requirement_id: REQ-169
+  feature_id: FEAT-059
+  description: "The package shall offer a supported way to record one test run's
+    results from any runner: given the marked scenarios' ids and outcomes, it
+    writes the run's events to the configured test-events folder in the same
+    format as the vitest reporter, so later commands read them without knowing
+    which framework ran."

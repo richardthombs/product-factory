@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0022
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-26T10:22:59.959Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-167
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-511
+  requirement_id: REQ-167
+  text: Given the page is open and connected to the projection stream, when a
+    command or agent records an event, then the tree and any open details update
+    without reloading, and the page shows that updates are arriving.

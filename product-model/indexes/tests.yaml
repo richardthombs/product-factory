@@ -2,7 +2,7 @@
 # Do not edit directly.
 # To change this file, add or modify product events.
 product_id: PROD-001
-test_count: 538
+test_count: 548
 tests:
   - acceptance_criterion_id: AC-001
     description: Creates the initial product in an empty event store and rebuilds the model.
@@ -1762,3 +1762,33 @@ tests:
   - acceptance_criterion_id: AC-500
     description: Choosing Change on a selected todo opens the editor on the right with its title and body; saving runs change-todo with the new values.
     id: TEST-538
+  - acceptance_criterion_id: AC-501
+    description: The packed package's exports map lets a consumer import the projection view-model types and the schema version constant, and strict tsc passes on a consumer document built from them.
+    id: TEST-539
+  - acceptance_criterion_id: AC-503
+    description: A consumer document that does not match the contract — an unknown entity kind, or pinned to a schema version the package does not ship — fails its consumer's type-check with a genuine type error rather than being silently accepted.
+    id: TEST-540
+  - acceptance_criterion_id: AC-502
+    description: The document the installed package's review server serves at its projection API type-checks against the contract's projection view-model type imported by the consumer.
+    id: TEST-541
+  - acceptance_criterion_id: AC-518
+    description: "Recording a run through the ./recorder export writes one schema-valid run file in the vitest reporter's exact event format: a single run_started naming the framework that ran, one test_started and test_finished per marked scenario, and run_finished."
+    id: TEST-542
+  - acceptance_criterion_id: AC-518
+    description: The record-test-run command records outcomes from a JSON document given on standard input or with --file, writing the run's events to the test-events folder, and refuses a malformed document with a message naming every problem, writing nothing.
+    id: TEST-543
+  - acceptance_criterion_id: AC-518
+    description: A consumer without vitest installed imports the ./recorder export from the package, type-checks against it and records a run through it at runtime.
+    id: TEST-544
+  - acceptance_criterion_id: AC-519
+    description: Recorded events from a node:test run load without problems, and the projection and test-results report node:test as the framework that ran, not vitest; a run that recorded no framework is shown as unrecorded.
+    id: TEST-545
+  - acceptance_criterion_id: AC-520
+    description: A scenario recorded failed in an earlier run and passed in a later one shows only the pass in the projection, and an outcome whose TEST id matches no scenario in the model, recorded in the same run, changes no status anywhere.
+    id: TEST-546
+  - acceptance_criterion_id: AC-521
+    description: A criteria deliverable whose scenarios all have locally recorded passing results from a non-vitest run passes set-deliverable-status done on that evidence, and the recorded evidence names the run and its platform.
+    id: TEST-547
+  - acceptance_criterion_id: AC-522
+    description: After a pass recorded by a non-vitest runner, rewording the scenario with change-test or its criterion with change-acceptance-criterion makes the computed test status count the result as needing a re-run, exactly as a vitest-recorded pass would.
+    id: TEST-548

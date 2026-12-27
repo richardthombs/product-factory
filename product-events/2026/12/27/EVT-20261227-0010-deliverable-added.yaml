@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20261227-0010
+type: DeliverableAdded
+occurred_at: 2026-12-27T08:31:47.814Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  deliverable_id: DEL-045
+  work_package_id: WP-031
+  kind: criteria
+  name: Any-runner recording
+  description: A supported way to record one test run's outcomes from any runner —
+    a ./recorder package export and the record-test-run command — writing the
+    vitest reporter's exact event format, with framework reporting in
+    test-results.

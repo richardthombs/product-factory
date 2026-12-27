@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-519
+description: Recorded events from a node:test run load without problems, and the projection and test-results report node:test as the framework that ran, not vitest; a run that recorded no framework is shown as unrecorded.
+id: TEST-545
+last_event_id: EVT-20261227-0021
+revision: 1

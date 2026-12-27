@@ -1,0 +1,208 @@
+format_version: 1
+id: EVT-20261227-0009
+type: WorkPackageAdded
+occurred_at: 2026-12-27T08:31:42.993Z
+actor:
+  type: agent
+  id: work_package_planner
+payload:
+  work_package_id: WP-031
+  name: Record test results from any runner
+  brief: >-
+    # Record test results from any runner (FEAT-059)
+
+
+    ## Goal
+
+
+    Deliver FEAT-059 under CAP-004: consumers whose scenarios do not run under
+    vitest
+
+    (notably node:test, as Pi Roam plugins do) get a supported way to record
+    their marked
+
+    scenarios' outcomes into the configured `test-events/` folder in exactly the
+    event format
+
+    the vitest reporter writes today, feeding the existing projections, coverage
+    and delivery
+
+    done-gate unchanged.
+
+
+    Specified by REQ-169 (AC-518, AC-519, AC-520) and REQ-170 (AC-521, AC-522);
+    read their exact
+
+    text in `product-model/requirements/REQ-169*.yaml`, `REQ-170*.yaml` and
+
+    `product-model/acceptance-criteria/AC-51[89].yaml`, `AC-52[0-2].yaml`. The
+    specification lives
+
+    on branch `pi-native-view` (commit 3f56e49), not yet merged to `main`:
+    implement on a branch cut
+
+    from `pi-native-view`, or after it merges to `main`.
+
+
+    Motivating case: `C:\dev\pi-product-model` has passing TEST-001..008 runs
+    under node:test that
+
+    cannot be recorded today because the published package exports only the
+    vitest reporter
+
+    (`./vitest`). After this work package, that plugin should be able to record
+    its real runs with a
+
+    few lines.
+
+
+    ## Current state — read these first
+
+
+    - `product-tools/src/testResults/writer.ts` — `TestRunWriter` already writes
+    schema-valid run
+      events (`run_started`, `test_started`, `test_finished`, `run_finished`) for any framework: it
+      takes a `framework` option, resolves the test-events dir (honouring `PRODUCT_TEST_EVENTS_DIR`),
+      reads Git context, keeps timestamps monotonic and sequences from 1. It is not exported. This is
+      the core piece to expose, not rewrite.
+    - `product-tools/src/testResults/vitestReporter.ts` — the framework-specific
+    reporter; it owns
+      `TEST_ID_MARKER` / `markedTestIds` next to `vitest/node` types.
+    - `product-tools/src/testResults/events.ts` and
+    `product-tools/schemas/test-result-event.v1.schema.json`
+      — the event format contract (MIT-0). `reader.ts` loads any valid file without assuming a
+      framework; `projectResults.ts` computes statuses framework-blind; `delivery/testCheck.ts` (the
+      done-gate) matches local runs framework-blind and records `EvidenceRun`s with run_id and
+      platform already.
+    - `package.json` exports today: `./contract`, `./vitest`, `./package.json`.
+    There is no export a
+      non-vitest runner can use, no CLI command to record a run, and nothing anywhere reports which
+      framework produced a run — the `framework` field is written but never surfaced.
+
+    ## Design decisions baked into this plan
+
+
+    Follow these unless you find one impossible; if so, stop and ask the product
+    owner rather than
+
+    substituting a different surface.
+
+
+    1. **Expose the recording surface two ways.**
+       - **Package export `./recorder`** (new entry in `package.json` exports, built output): export
+         `TestRunWriter`, its option/result types (`StartTestRunOptions`, `FinishTestOptions`,
+         `GitContext`), `resolveTestEventsDir`, and `TEST_ID_MARKER` / `markedTestIds`. Move
+         `TEST_ID_MARKER`/`markedTestIds` out of `vitestReporter.ts` into a new framework-agnostic
+         module (e.g. `product-tools/src/testResults/recording.ts`) and re-export them from
+         `vitestReporter.ts` so `./vitest` stays source-compatible. No `vitest/node` type may leak into
+         the new export path — a consumer without vitest installed must be able to import and
+         type-check against it.
+       - **CLI sub-command `record-test-run`**, registered in `SUB_COMMANDS` in
+         `product-tools/src/cli/product-factory.ts` like every other command. It reads one JSON
+         document of outcomes from stdin (or `--file <path>`) and records the run through
+         `TestRunWriter`. Document shape:
+         `{"framework":"node:test","results":[{"testId":"TEST-001","status":"passed","durationMs":12,"name":"...","message":"...","flaky":false}]}`.
+         Per result: `testId` required and must look like a TEST id (`^TEST-[A-Z0-9-]+$`); `status`
+         one of `passed|failed|skipped`; `durationMs` defaults to 0; `name`, `message`, `flaky`
+         optional. `framework` optional, any non-empty string. Malformed input (bad JSON, unknown
+         status, missing testId) fails with a clear message and non-zero exit. Use the same
+         configuration resolution as other commands (`resolveTestEventsDir` from the current folder,
+         honouring the env override). Do not invent extra flags beyond what resolving the events dir
+         needs.
+    2. **Surface the framework.** Extend the projection so each run's last
+    results carry which
+       framework ran (`framework: string | null`, null when the run recorded none — older runs have no
+       such field), and make `test-results` report it (e.g. per-run lines naming the framework,
+       "(not recorded)" when absent). Keep this inside `projectResults.ts` / the `test-results`
+       command; do not change the review UI renderer or the UI contract in this work package.
+    3. **No supersede logic to add.** Latest-wins ordering (by occurred_at,
+    run_id, sequence) and
+       TEST-id matching already live in `projectResults.ts`; the tests below prove them through the
+       new surfaces instead of reimplementing anything.
+    4. **Event schema stays at version 1.** `framework` is already an allowed
+    optional field; no
+       change to `test-result-event.v1.schema.json` is needed or wanted. If you believe the schema
+       must change, stop and raise it.
+
+    ## Planned tests per acceptance criterion
+
+
+    These become scenario descriptions recorded later with `create-test`, and
+    `[TEST-nnn]` markers in
+
+    test names at implementation time — do not create TEST ids before
+    implementing. Write tests
+
+    against temporary event folders, never the repository's real `test-events/`.
+
+
+    - **AC-518** (one event per marked scenario plus the run's start): recording
+    a run through both
+      surfaces writes one `<run_id>.jsonl` whose every line validates against the v1 schema: a single
+      `run_started` naming the actual framework, plus the outcomes (and the run's finish). Compare the
+      emitted events' shape against what the vitest reporter produces for the same input: same
+      envelope fields, same per-scenario events.
+    - **AC-519** (framework reported as what ran): a folder holding a run
+    recorded with framework
+      `node:test` loads without problems in `test-results` and the projection, and the reported
+      framework is `node:test`, not vitest; a run with no framework field still reads cleanly and is
+      shown as unrecorded.
+    - **AC-520** (latest wins; unmarked changes nothing): record a scenario
+    failed in an earlier run
+      and passed in a later one; the projection and test statuses show only the pass. An outcome whose
+      test id matches no scenario in the model, left in the same run file, changes no status anywhere.
+    - **AC-521** (done-gate passes on non-vitest evidence): a criteria
+    deliverable whose scenarios all
+      have locally recorded passing results from a non-vitest run gets `set-deliverable-status --status
+      done`: the gate passes on that evidence and the recorded evidence names the run(s) and platform.
+      Expect this to pass once events are valid — the point of the test is to prove the end-to-end
+      chain; fix the chain, not the gate, if it does not.
+    - **AC-522** (reword invalidates like vitest): after a recorded pass, reword
+    the scenario
+      (`change-test`) or its criterion (`change-acceptance-criterion`); the computed test status shows
+      the result as needing a rerun, exactly as a vitest-recorded one would.
+
+    ## Compatibility fixtures and release surface
+
+
+    Adding the `./recorder` export and the `record-test-run` command grows the
+    package's public
+
+    surface. The compatibility fixture under `compatibility-fixtures/<version>/`
+    holds product events
+
+    written by a fixed list of product-changes commands
+    (`product-tools/scripts/write-compatibility-fixture.mjs`);
+
+    test-events files are local and git-ignored, so neither addition changes
+    fixture output. Do not
+
+    touch RELEASING.md or the fixture tooling speculatively — just confirm
+    during development that
+
+    nothing in `npm pack` / the smoke test path breaks (the new export appears
+    in `dist/` and resolves
+
+    from the packed package).
+
+
+    ## Watch-outs
+
+
+    - Never edit `product-model/` by hand; commands write events and rebuild.
+    Run
+      `npm run check -- --base main` before committing, and stay on the implementation branch.
+    - Windows: multi-line arguments get cut off through npm/npx batch wrappers —
+    pass long text via
+      files or code, and remember the repo forces LF for `product-model/**`.
+    - The vitest reporter's own behaviour must not change: `npm test` must pass
+    in full, including the
+      existing reporter and invalidation tests.
+    - Timestamps never go backwards within a run and sequence starts at 1 —
+    `TestRunWriter` handles
+      both; don't bypass it writing files directly.
+    - Keep `record-test-run` dumb: it records what it is given; it never
+    consults the product model to
+      validate scenario ids (matching happens at projection time), so it works before the model knows
+      the scenarios.
+  size: medium

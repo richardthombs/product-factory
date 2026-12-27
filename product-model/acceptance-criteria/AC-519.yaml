@@ -1,0 +1,10 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-519
+last_event_id: EVT-20261227-0021
+requirement_id: REQ-169
+revision: 2
+tests:
+  - TEST-545
+text: Given recorded events from a non-vitest runner, when product-factory commands read the results, then they load without error and report the framework as what ran, not as vitest.

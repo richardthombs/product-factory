@@ -52,6 +52,7 @@ capabilities:
       - FEAT-037
       - FEAT-038
       - FEAT-039
+      - FEAT-059
     status: partially_delivered
     status_reason: Scenario tests, the result event format, vitest reporting, the results projection and the review UI are implemented; xUnit, NUnit and Rust reporting are still being defined.
   - capability_id: CAP-005
@@ -95,4 +96,13 @@ capabilities:
       - FEAT-053
     status: delivered
     status_reason: Every feature is implemented and WP-023 to WP-029 are delivered.
+  - capability_id: CAP-009
+    capability_name: Enable native views of the product model
+    feature_ids:
+      - FEAT-054
+      - FEAT-055
+      - FEAT-056
+      - FEAT-057
+      - FEAT-058
+    status: active
 product_id: PROD-001

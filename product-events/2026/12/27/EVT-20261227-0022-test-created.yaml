@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261227-0022
+type: TestCreated
+occurred_at: 2026-12-27T08:51:43.315Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-520
+        expected_revision: 1
+payload:
+  test_id: TEST-546
+  acceptance_criterion_id: AC-520
+  description: A scenario recorded failed in an earlier run and passed in a later
+    one shows only the pass in the projection, and an outcome whose TEST id
+    matches no scenario in the model, recorded in the same run, changes no
+    status anywhere.

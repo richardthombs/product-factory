@@ -12,9 +12,17 @@
     "product-factory": "bin/product-factory.js"
   },
   "exports": {
+    "./contract": {
+      "types": "./dist/product-ui/src/contract/projectionViewModel.d.ts",
+      "default": "./dist/product-ui/src/contract/projectionViewModel.js"
+    },
     "./vitest": {
       "types": "./dist/product-tools/src/testResults/vitestReporter.d.ts",
       "default": "./dist/product-tools/src/testResults/vitestReporter.js"
+    },
+    "./recorder": {
+      "types": "./dist/product-tools/src/testResults/recorder.d.ts",
+      "default": "./dist/product-tools/src/testResults/recorder.js"
     },
     "./package.json": "./package.json"
   },
@@ -78,6 +86,7 @@
     "deliver-work-package": "node product-tools/scripts/run-built.mjs deliver-work-package",
     "deprecate-deliverable": "node product-tools/scripts/run-built.mjs deprecate-deliverable",
     "test-results": "node product-tools/scripts/run-built.mjs test-results",
+    "record-test-run": "node product-tools/scripts/run-built.mjs record-test-run",
     "add-todo": "node product-tools/scripts/run-built.mjs add-todo",
     "change-todo": "node product-tools/scripts/run-built.mjs change-todo",
     "complete-todo": "node product-tools/scripts/run-built.mjs complete-todo",

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-522
+description: After a pass recorded by a non-vitest runner, rewording the scenario with change-test or its criterion with change-acceptance-criterion makes the computed test status count the result as needing a re-run, exactly as a vitest-recorded pass would.
+id: TEST-548
+last_event_id: EVT-20261227-0024
+revision: 1

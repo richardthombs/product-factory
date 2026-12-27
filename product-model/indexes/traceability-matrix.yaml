@@ -1306,6 +1306,38 @@ capabilities:
             requirement_id: REQ-094
         status: defining
         status_reason: Specified so the design is kept; implementation is deferred.
+      - feature_id: FEAT-059
+        feature_name: Record test results from any test runner
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-518
+                tests:
+                  - TEST-542
+                  - TEST-543
+                  - TEST-544
+                text: Given a runner outside vitest has its scenarios' outcomes, when it records them through the supported way, then a run's events are written to the configured test-events folder with the same schema as a vitest run, one event per marked scenario plus the run's start.
+              - acceptance_criterion_id: AC-519
+                tests:
+                  - TEST-545
+                text: Given recorded events from a non-vitest runner, when product-factory commands read the results, then they load without error and report the framework as what ran, not as vitest.
+              - acceptance_criterion_id: AC-520
+                tests:
+                  - TEST-546
+                text: Given a scenario whose result is recorded twice, when the later recording supersedes the earlier one, then the projection shows only the latest outcome, and an unmarked test in the same run changes nothing.
+            description: "The package shall offer a supported way to record one test run's results from any runner: given the marked scenarios' ids and outcomes, it writes the run's events to the configured test-events folder in the same format as the vitest reporter, so later commands read them without knowing which framework ran."
+            requirement_id: REQ-169
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-521
+                tests:
+                  - TEST-547
+                text: Given a criteria deliverable whose scenarios all have locally recorded passing results from a non-vitest runner, when set-deliverable-status done runs, then the done-gate passes on that evidence, naming the run and its platform.
+              - acceptance_criterion_id: AC-522
+                tests:
+                  - TEST-548
+                text: Given a recorded pass later reworded away by changing the scenario or its criterion, when the projection computes the test status, then the result counts as needing a rerun, exactly as a vitest-recorded one would.
+            description: "The recorded results shall feed the existing projections unchanged: test status, coverage and the delivery done-gate treat a locally recorded pass like a vitest-recorded one."
+            requirement_id: REQ-170
+        status: active
   - capability_id: CAP-005
     capability_name: Use Product Factory in other repositories
     features:
@@ -2838,9 +2870,145 @@ capabilities:
             requirement_id: REQ-163
         status: implemented
         status_reason: The Todos tab's tree and editor layout is built in WP-029.
+  - capability_id: CAP-009
+    capability_name: Enable native views of the product model
+    features:
+      - feature_id: FEAT-054
+        feature_name: Export the projection contract from the package
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-501
+                tests:
+                  - TEST-539
+                text: Given the package is installed from its packed output, when a consumer imports the projection contract, then it receives the projection view-model types and the package's schema version constant, with no types duplicated in the consumer.
+              - acceptance_criterion_id: AC-502
+                tests:
+                  - TEST-541
+                text: Given a consumer builds against the contract, when the review server serves its projection API, then the served document type-checks against the imported contract's projection view-model type.
+              - acceptance_criterion_id: AC-503
+                tests:
+                  - TEST-540
+                text: Given the contract's schema version changes incompatibly in a later package version, when a consumer keeps the older contract, then the consumer's own type-check still passes against a document built with the older shape, or the mismatch is reported rather than silently accepted.
+            description: The @richardthombs/product-factory package shall export the projection view-model contract from its built output, so that consumers can type against the review server's projection API without duplicating the type definitions.
+            requirement_id: REQ-164
+        status: active
+      - deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+        feature_id: FEAT-055
+        feature_name: Show the product model as a Pi Roam page
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-504
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the review server is reachable, when the person opens the page, then it shows the product's capabilities as a tree with features, requirements, acceptance criteria and tests nested beneath, each named by its id and name or text.
+              - acceptance_criterion_id: AC-505
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the model tree is shown, when a capability or feature carries a status other than active, then its row shows that status, and selecting it reveals the status reason.
+              - acceptance_criterion_id: AC-506
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given a deprecated entity in the tree, when it is drawn, then it is marked as deprecated and its reason is available where its details show.
+              - acceptance_criterion_id: AC-507
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the page is drawn, when the projection declares test platforms, then each tree row shows each platform's test status as its own mark, never combining platforms.
+            deprecated: true
+            deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+            description: The plugin shall offer a page, reached from the rail, that draws the whole product hierarchy — capabilities, features, requirements, acceptance criteria and tests — with Pi Roam's own components and styling.
+            requirement_id: REQ-165
+        status: deprecated
+        status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+      - deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+        feature_id: FEAT-056
+        feature_name: Show an entity's details and changelog
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-508
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given any item selected in the tree, when its details show, then its complete text is shown without truncation, together with the full tree below it.
+              - acceptance_criterion_id: AC-509
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given a selected item with a history, when its changelog shows, then every event that changed it is listed newest first with its event id, type, time, actor and summary.
+              - acceptance_criterion_id: AC-510
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given an acceptance criterion with tests, when its details show, then each test shows its description and its latest result per platform, including when a result is stale or invalidated by a rewording.
+            deprecated: true
+            deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+            description: When an item in the model tree is selected, the page shall show its complete text, the tree below it, its status and test coverage, and a changelog of every event that changed it, newest first.
+            requirement_id: REQ-166
+        status: deprecated
+        status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+      - deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+        feature_id: FEAT-057
+        feature_name: Keep the Pi Roam view up to date live
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-511
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the page is open and connected to the projection stream, when a command or agent records an event, then the tree and any open details update without reloading, and the page shows that updates are arriving.
+              - acceptance_criterion_id: AC-512
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the stream connection drops, when the page notices, then it shows that updates are not arriving and recovers on its own when the server is reachable again, without a reload.
+              - acceptance_criterion_id: AC-513
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given an update arrives that would make the event stream invalid, when the page receives it, then it keeps showing the last valid model under a notice listing the errors, instead of showing a broken tree.
+            deprecated: true
+            deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+            description: The page shall follow the review server's projection stream, so changes recorded while it is open appear without reloading.
+            requirement_id: REQ-167
+        status: deprecated
+        status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+      - deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+        feature_id: FEAT-058
+        feature_name: Connect to the review server with settings
+        requirements:
+          - acceptance_criteria:
+              - acceptance_criterion_id: AC-514
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the person has not set an address, when the page connects, then it uses http://127.0.0.1:5180 as the review server's address.
+              - acceptance_criterion_id: AC-515
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the person sets an address in the page's settings, when it is saved, then the page connects to that address without reloading Pi Roam.
+              - acceptance_criterion_id: AC-516
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the review server is not running or unreachable, when the page loads, then it shows a not-running state that names the address it tried and says how to start the review server, instead of a raw error.
+              - acceptance_criterion_id: AC-517
+                deprecated: true
+                deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+                tests: []
+                text: Given the page is showing the not-running state, when the server becomes reachable, then the page connects and shows the model without a reload.
+            deprecated: true
+            deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+            description: The plugin shall let the person set the review server's address in the page's settings, default it to http://127.0.0.1:5180, and show a clear not-running state with guidance when the server cannot be reached.
+            requirement_id: REQ-168
+        status: deprecated
+        status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 product_id: PROD-001
 projected_from:
-  event_count: 2126
-  last_event_id: EVT-20261224-0195
-  last_occurred_at: 2026-12-24T13:34:53.175Z
-  test_count: 538
+  event_count: 2217
+  last_event_id: EVT-20261227-0028
+  last_occurred_at: 2026-12-27T09:03:28.227Z
+  test_count: 548

@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-518
+description: The record-test-run command records outcomes from a JSON document given on standard input or with --file, writing the run's events to the test-events folder, and refuses a malformed document with a message naming every problem, writing nothing.
+id: TEST-543
+last_event_id: EVT-20261227-0019
+revision: 1

@@ -1,0 +1,24 @@
+format_version: 1
+id: EVT-20261226-0061
+type: DeliverableStatusChanged
+occurred_at: 2026-12-26T12:55:36.043Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-043
+        expected_revision: 4
+payload:
+  deliverable_id: DEL-043
+  status: done
+  evidence:
+    commit: 036868fb365066b3adb5bdca2615044856412583
+    runs:
+      - run_id: 20261226T125502011Z-c3e0d7
+        source: local
+        platform: windows
+        commit: 919548d7abc52a66596d5a06ab06e561ae606e9f
+        dirty: true

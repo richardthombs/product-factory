@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261226-0004
+type: FeatureAdded
+occurred_at: 2026-12-26T09:10:38.671Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-009
+        expected_revision: 3
+payload:
+  feature_id: FEAT-056
+  capability_id: CAP-009
+  name: Show an entity's details and changelog
+  description: Enables people to select any item in the model tree and see its
+    full text, its subtree, its status and test coverage, and a changelog of
+    every event that changed it, newest first.

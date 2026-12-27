@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0009
+type: RequirementAdded
+occurred_at: 2026-12-26T10:22:14.175Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-056
+        expected_revision: 1
+payload:
+  requirement_id: REQ-166
+  feature_id: FEAT-056
+  description: When an item in the model tree is selected, the page shall show its
+    complete text, the tree below it, its status and test coverage, and a
+    changelog of every event that changed it, newest first.

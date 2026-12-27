@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261226-0058
+type: TestCreated
+occurred_at: 2026-12-26T12:54:51.440Z
+actor:
+  type: agent
+  id: pi
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-501
+        expected_revision: 1
+payload:
+  test_id: TEST-539
+  acceptance_criterion_id: AC-501
+  description: The packed package's exports map lets a consumer import the
+    projection view-model types and the schema version constant, and strict tsc
+    passes on a consumer document built from them.

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0008
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-27T08:30:27.425Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-170
+        expected_revision: 2
+payload:
+  acceptance_criterion_id: AC-522
+  requirement_id: REQ-170
+  text: Given a recorded pass later reworded away by changing the scenario or its
+    criterion, when the projection computes the test status, then the result
+    counts as needing a rerun, exactly as a vitest-recorded one would.

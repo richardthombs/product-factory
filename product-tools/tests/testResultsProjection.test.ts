@@ -166,6 +166,7 @@ describe("test results projection", () => {
       message: "TEST-001 failed",
       flaky: false,
       platform: null,
+      framework: null,
       importedFrom: null,
     });
     expect(test?.lastPassed).toMatchObject({ status: "passed", runId: "run-1", commit: COMMIT_A, finishedAt: "2026-06-02T09:00:03.000Z" });
@@ -575,8 +576,9 @@ describe("test results projection", () => {
       writeRun(store.testEventsDir, "run-windows", "2026-06-02T10:00:00Z", allTests.map((id) => [id, "passed"]), { platform: "windows" });
 
       const output = testResultsCli(store);
-      const linux = output.slice(output.indexOf("linux:"), output.indexOf("windows:"));
-      const windows = output.slice(output.indexOf("windows:"));
+      // Slice at the platform sections themselves, not at the run lines that may name the platforms too.
+      const linux = output.slice(output.indexOf("\nlinux:\n") + 1, output.indexOf("\nwindows:\n") + 1);
+      const windows = output.slice(output.indexOf("\nwindows:\n"));
       expect(linux).toContain("- implemented but not all passed: FEAT-001 (4 of 5)");
       expect(windows).not.toContain("- implemented but not all passed");
     });

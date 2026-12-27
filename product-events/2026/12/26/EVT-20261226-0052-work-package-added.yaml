@@ -1,0 +1,21 @@
+format_version: 1
+id: EVT-20261226-0052
+type: WorkPackageAdded
+occurred_at: 2026-12-26T11:01:04.511Z
+actor:
+  type: agent
+  id: pi
+payload:
+  work_package_id: WP-030
+  name: Export the projection contract from the package
+  brief: "Deliver FEAT-054 (CAP-009): the @richardthombs/product-factory package
+    exports the projection view-model contract
+    (product-ui/src/contract/projectionViewModel.ts, schema version 2) from its
+    built output, so consumers such as the pi-product-model Pi Roam plugin can
+    type against the review server's projection API (GET /api/projection)
+    without duplicating the type definitions. Work happens on the pi-native-view
+    branch. Note the contract currently lives under product-ui/, which is not in
+    the package's files list — decide where the shared contract belongs (e.g.
+    move or re-export it from a location the package ships) and keep the review
+    UI building against it. Verified by AC-501 to AC-503."
+  size: small

@@ -1,0 +1,14 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+capability_id: CAP-009
+deprecated_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+description: Enables people to set the review server's address in the page's settings, defaulting to http://127.0.0.1:5180, and see a clear not-running state with guidance when the server cannot be reached.
+id: FEAT-058
+last_event_id: EVT-20261226-0050
+name: Connect to the review server with settings
+requirement_ids:
+  - REQ-168
+revision: 3
+status: deprecated
+status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
