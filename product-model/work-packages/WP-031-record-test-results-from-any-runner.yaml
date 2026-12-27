@@ -163,13 +163,21 @@ deliverables:
           revision: 1
           text: Given a scenario whose result is recorded twice, when the later recording supersedes the earlier one, then the projection shows only the latest outcome, and an unmarked test in the same run changes nothing.
     description: A supported way to record one test run's outcomes from any runner — a ./recorder package export and the record-test-run command — writing the vitest reporter's exact event format, with framework reporting in test-results.
+    evidence:
+      commit: 999b989525c4d28b5d399e368ff16260def99649
+      runs:
+        - commit: 999b989525c4d28b5d399e368ff16260def99649
+          dirty: false
+          platform: windows
+          run_id: 20261227T085717694Z-15a028
+          source: local
     id: DEL-045
     kind: criteria
-    last_event_id: EVT-20261227-0015
+    last_event_id: EVT-20261227-0025
     name: Any-runner recording
     out_of_date: false
-    revision: 4
-    status: not_started
+    revision: 5
+    status: done
   - criteria:
       - acceptance_criterion_id: AC-521
         change: add
@@ -192,27 +200,45 @@ deliverables:
           revision: 1
           text: Given a recorded pass later reworded away by changing the scenario or its criterion, when the projection computes the test status, then the result counts as needing a rerun, exactly as a vitest-recorded one would.
     description: "The existing projections, coverage and delivery done-gate treat locally recorded non-vitest results exactly as vitest-recorded ones: latest-wins superseding, unmarked ids ignored, done evidence naming run and platform, reword invalidation."
+    evidence:
+      commit: 999b989525c4d28b5d399e368ff16260def99649
+      runs:
+        - commit: 999b989525c4d28b5d399e368ff16260def99649
+          dirty: false
+          platform: windows
+          run_id: 20261227T085717694Z-15a028
+          source: local
     id: DEL-046
     kind: criteria
-    last_event_id: EVT-20261227-0017
+    last_event_id: EVT-20261227-0026
     name: Framework-neutral evidence
     out_of_date: false
-    revision: 3
-    status: not_started
+    revision: 4
+    status: done
   - description: Document the two recording surfaces for consumers whose scenarios do not run under vitest.
     done_when: README describes recording results from any runner through both the ./recorder export and record-test-run, including a node:test example; AGENTS.md lists record-test-run among the commands; product-factory --help and record-test-run --help describe usage; npm run check --base main passes.
+    evidence:
+      commit: 999b989525c4d28b5d399e368ff16260def99649
     id: DEL-047
     kind: task
-    last_event_id: EVT-20261227-0012
+    last_event_id: EVT-20261227-0027
     name: Document the recording surface
     out_of_date: false
-    revision: 1
-    status: not_started
+    revision: 2
+    status: done
 depends_on: []
+evidence:
+  commit: 999b989525c4d28b5d399e368ff16260def99649
+  runs:
+    - commit: 999b989525c4d28b5d399e368ff16260def99649
+      dirty: false
+      platform: windows
+      run_id: 20261227T085717694Z-15a028
+      source: local
 id: WP-031
-last_event_id: EVT-20261227-0009
+last_event_id: EVT-20261227-0028
 name: Record test results from any runner
 out_of_date: false
-revision: 1
+revision: 2
 size: medium
-status: not_started
+status: delivered
