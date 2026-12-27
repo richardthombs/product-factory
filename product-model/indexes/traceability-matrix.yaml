@@ -3001,7 +3001,7 @@ capabilities:
         status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
 product_id: PROD-001
 projected_from:
-  event_count: 2197
-  last_event_id: EVT-20261227-0008
-  last_occurred_at: 2026-12-27T08:30:27.425Z
+  event_count: 2206
+  last_event_id: EVT-20261227-0017
+  last_occurred_at: 2026-12-27T08:32:11.518Z
   test_count: 541

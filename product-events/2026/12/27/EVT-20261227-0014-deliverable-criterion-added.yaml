@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261227-0014
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-27T08:32:01.791Z
+actor:
+  type: agent
+  id: work_package_planner
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-045
+        expected_revision: 2
+payload:
+  deliverable_id: DEL-045
+  acceptance_criterion_id: AC-519
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given recorded events from a non-vitest runner, when product-factory
+      commands read the results, then they load without error and report the
+      framework as what ran, not as vitest.

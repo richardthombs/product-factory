@@ -1,0 +1,25 @@
+format_version: 1
+id: EVT-20261227-0015
+type: DeliverableCriterionAdded
+occurred_at: 2026-12-27T08:32:05.052Z
+actor:
+  type: agent
+  id: work_package_planner
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-045
+        expected_revision: 3
+payload:
+  deliverable_id: DEL-045
+  acceptance_criterion_id: AC-520
+  starting:
+    source: merge_base
+    base_branch: main
+    commit: 13b143bbe6ec2641449d24f41f20d558a489562e
+  target:
+    revision: 1
+    text: Given a scenario whose result is recorded twice, when the later recording
+      supersedes the earlier one, then the projection shows only the latest
+      outcome, and an unmarked test in the same run changes nothing.
