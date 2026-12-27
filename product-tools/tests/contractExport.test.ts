@@ -4,7 +4,10 @@
 // built against. These tests install the packed package into a temporary repository,
 // as another repository would, and type-check consumers against "@richardthombs/product-factory/contract".
 import { execFile } from "node:child_process";
-import { writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { REPO_ROOT } from "./helpers/cli.js";
@@ -167,6 +170,63 @@ export const served: ProjectionResponse = ${JSON.stringify(servedDocument, null,
       );
       const check = await typeCheck("served.ts");
       expect(check.code, check.output).toBe(0);
+    },
+    SLOW,
+  );
+
+  it(
+    "lets a consumer without vitest import the recorder export, type-check it and record a run [TEST-PLACEHOLDER-518c]",
+    async () => {
+      // The consumer repository has no vitest installed: the recorder export must not pull it in.
+      expect(existsSync(path.join(installed.root, "node_modules", "vitest"))).toBe(false);
+
+      await writeFile(
+        path.join(installed.root, "recorder.ts"),
+        `import { TestRunWriter, markedTestIds, resolveTestEventsDir } from "@richardthombs/product-factory/recorder";
+import type { FinishTestOptions, GitContext, StartTestRunOptions, TestStatus } from "@richardthombs/product-factory/recorder";
+
+const git: GitContext = { commit: null, branch: null, dirty: false };
+
+export function recordOneRun(): string {
+  const options: StartTestRunOptions = { git, framework: "node:test" };
+  const writer = TestRunWriter.start(options);
+  const outcome: FinishTestOptions = { testId: "TEST-001", status: "passed" as TestStatus, durationMs: 1 };
+  writer.testStarted(outcome.testId, "a.test.ts > passes [TEST-001]");
+  writer.testFinished(outcome);
+  writer.finish(10);
+  return writer.runId + ":" + markedTestIds("covers [TEST-002]").join(",") + ":" + (resolveTestEventsDir().length > 0 ? "resolved" : "");
+}
+`,
+        "utf8",
+      );
+      const check = await typeCheck("recorder.ts");
+      expect(check.code, check.output).toBe(0);
+
+      // The same export works at runtime, recording a schema-shaped run without vitest present.
+      const eventsDir = await mkdtemp(path.join(os.tmpdir(), "recorder-consumer-"));
+      try {
+        await writeFile(
+          path.join(installed.root, "recorder-run.mjs"),
+          `import { TestRunWriter } from "@richardthombs/product-factory/recorder";
+const writer = TestRunWriter.start({ framework: "node:test" });
+writer.testStarted("TEST-001", "a.test.ts > passes [TEST-001]");
+writer.testFinished({ testId: "TEST-001", status: "passed", durationMs: 1 });
+writer.finish(10);
+console.log(writer.file);
+`,
+          "utf8",
+        );
+        const run = await new Promise<{ code: number; stdout: string; stderr: string }>((resolve, reject) => {
+          execFile(process.execPath, [path.join(installed.root, "recorder-run.mjs")], { cwd: installed.root, env: { ...process.env, PRODUCT_TEST_EVENTS_DIR: eventsDir }, encoding: "utf8" }, (error, stdout, stderr) => (error && typeof error.code !== "number" ? reject(error) : resolve({ code: error ? Number(error.code) : 0, stdout, stderr })));
+        });
+        expect(run.code, `${run.stdout}\n${run.stderr}`).toBe(0);
+        const written = path.join(run.stdout.trim());
+        const events = (await readFile(written, "utf8")).trim().split("\n").map((line) => JSON.parse(line));
+        expect(events.map((event) => event.type)).toEqual(["run_started", "test_started", "test_finished", "run_finished"]);
+        expect(events[0]).toMatchObject({ framework: "node:test" });
+      } finally {
+        await rm(eventsDir, { recursive: true, force: true });
+      }
     },
     SLOW,
   );
