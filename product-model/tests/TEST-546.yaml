@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-520
+description: A scenario recorded failed in an earlier run and passed in a later one shows only the pass in the projection, and an outcome whose TEST id matches no scenario in the model, recorded in the same run, changes no status anywhere.
+id: TEST-546
+last_event_id: EVT-20261227-0022
+revision: 1

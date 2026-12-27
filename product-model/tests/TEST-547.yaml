@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-521
+description: A criteria deliverable whose scenarios all have locally recorded passing results from a non-vitest run passes set-deliverable-status done on that evidence, and the recorded evidence names the run and its platform.
+id: TEST-547
+last_event_id: EVT-20261227-0023
+revision: 1

@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0023
+type: TestCreated
+occurred_at: 2026-12-27T08:51:45.982Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-521
+        expected_revision: 1
+payload:
+  test_id: TEST-547
+  acceptance_criterion_id: AC-521
+  description: A criteria deliverable whose scenarios all have locally recorded
+    passing results from a non-vitest run passes set-deliverable-status done on
+    that evidence, and the recorded evidence names the run and its platform.

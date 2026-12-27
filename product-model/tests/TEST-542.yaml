@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-518
+description: "Recording a run through the ./recorder export writes one schema-valid run file in the vitest reporter's exact event format: a single run_started naming the framework that ran, one test_started and test_finished per marked scenario, and run_finished."
+id: TEST-542
+last_event_id: EVT-20261227-0018
+revision: 1

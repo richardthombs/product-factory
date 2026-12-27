@@ -242,6 +242,7 @@ A deliverable moves from not started to in progress to done, in either direction
 | `npm run reconcile-events -- --base main` | Fail if branch events conflict with newer changes on the base |
 | `npm test` | Run the test suite; marked tests report their results to `test-events/` |
 | `npm run test-results` | Summarise the latest test results for every TEST, acceptance criterion and feature |
+| `npm run record-test-run` | Record one test run's outcomes from a runner outside vitest, in the same format the reporter writes |
 | `npm run fetch-test-results` | Copy test runs from the sources in `product-factory.config.json`, such as CI artifacts, into `test-events/` |
 | `npm run review-ui` | Browse the product model and the latest test results in a web browser at `http://127.0.0.1:5180/`, and query them from an AI agent through MCP at `http://127.0.0.1:5180/mcp` |
 
@@ -258,6 +259,31 @@ Todos are event-sourced like the product, but in a store of their own: the `todo
 Each test run records the operating system it ran on, and results from different platforms are never combined. This repository's `product-factory.config.json` declares Linux, Windows and macOS, so every node in the review UI shows an icon for each: green when all the tests beneath it passed on that platform, yellow when some did and red when none did. Hover over an icon to see the numbers. CI runs the tests on all three.
 
 To bring CI results to your machine, set `GITHUB_TOKEN` to a GitHub token that can read this repository's Actions artifacts, then run `npm run fetch-test-results`. It fetches the results for the commit you have checked out. Every setting, and how to use a shared folder instead of GitHub, is described in [`docs/configuration.md`](docs/configuration.md).
+
+### Recording results from any runner
+
+The `ProductTestReporter` records runs of vitest. Scenarios that run under another runner — a `node:test` suite in a plugin, say — can record their marked tests' outcomes in exactly the same format, through either of two supported surfaces.
+
+The **`record-test-run` command** reads one JSON document of outcomes from standard input, or from a file with `--file`, and writes the run to `test-events/`, naming the framework that ran:
+
+```bash
+echo '{"framework":"node:test","results":[{"testId":"TEST-001","status":"passed","durationMs":12,"name":"plans.test.ts > keeps a plan [TEST-001]"}]}' | npx product-factory record-test-run
+```
+
+Each entry of `results` needs `testId` (a TEST id such as `TEST-001`) and `status` (`passed`, `failed` or `skipped`); `durationMs` defaults to 0, and `name`, `message` and `flaky` are optional. `framework` is any non-empty string. The command records what it is given and never consults the product model, so it works before the model knows the scenarios; matching happens when the results are read.
+
+The **`./recorder` package export** is the programmatic surface, and needs nothing from vitest:
+
+```js
+import { TestRunWriter } from "@richardthombs/product-factory/recorder";
+
+const writer = TestRunWriter.start({ framework: "node:test" }); // writes test-events/<run_id>.jsonl
+writer.testStarted("TEST-001", "plans.test.ts > keeps a plan [TEST-001]");
+writer.testFinished({ testId: "TEST-001", status: "passed", durationMs: 12 });
+writer.finish(120);
+```
+
+Under `node:test`, start a writer per file and finish one result per marked test. Everything downstream — the projections, coverage and the delivery done-gate — treats these results exactly as vitest-recorded ones, and `npm run test-results` reports the framework of each run.
 
 ## Repository layout
 

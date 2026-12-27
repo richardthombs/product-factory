@@ -175,7 +175,7 @@ export const served: ProjectionResponse = ${JSON.stringify(servedDocument, null,
   );
 
   it(
-    "lets a consumer without vitest import the recorder export, type-check it and record a run [TEST-PLACEHOLDER-518c]",
+    "lets a consumer without vitest import the recorder export, type-check it and record a run [TEST-544]",
     async () => {
       // The consumer repository has no vitest installed: the recorder export must not pull it in.
       expect(existsSync(path.join(installed.root, "node_modules", "vitest"))).toBe(false);

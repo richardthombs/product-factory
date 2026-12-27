@@ -113,7 +113,7 @@ describe("recording a run from any runner", () => {
     reporterShape = shapeOf(events);
   }, 120_000);
 
-  it("writes one schema-valid run file through the recorder export, in the vitest reporter's exact event format [TEST-PLACEHOLDER-518a]", async () => {
+  it("writes one schema-valid run file through the recorder export, in the vitest reporter's exact event format [TEST-542]", async () => {
     const eventsDir = await tempDir("any-runner-writer-");
     const git = { commit: "0123456789abcdef0123456789abcdef01234567", branch: "main", dirty: false };
     const writer = TestRunWriter.start({ eventsDir, git, framework: "node:test" });
@@ -149,7 +149,7 @@ describe("recording a run from any runner", () => {
     expect(ownFinished).toEqual(reporterFinished);
   }, 120_000);
 
-  it("records outcomes from a JSON document with record-test-run, refusing malformed documents [TEST-PLACEHOLDER-518b]", async () => {
+  it("records outcomes from a JSON document with record-test-run, refusing malformed documents [TEST-543]", async () => {
     const root = await tempDir("any-runner-cli-");
     mkdirSync(path.join(root, "product-events"));
     const document = JSON.stringify({
@@ -209,7 +209,7 @@ describe("recording a run from any runner", () => {
 });
 
 describe("reading results recorded by any runner", () => {
-  it("loads node:test results without error and reports the framework as what ran, not as vitest [TEST-PLACEHOLDER-519]", async () => {
+  it("loads node:test results without error and reports the framework as what ran, not as vitest [TEST-545]", async () => {
     const store = await storeWithScenarios(1);
 
     // A run with no framework field, then one recorded by node:test: the later one is the latest result.
@@ -237,7 +237,7 @@ describe("reading results recorded by any runner", () => {
     expect(summary.stdout).not.toContain("framework vitest");
   });
 
-  it("shows only the latest outcome when a scenario is recorded twice, and ignores an id not in the model [TEST-PLACEHOLDER-520]", async () => {
+  it("shows only the latest outcome when a scenario is recorded twice, and ignores an id not in the model [TEST-546]", async () => {
     const store = await storeWithScenarios(2);
 
     // A node:test run failing TEST-001 and an id the model does not know, then a later run passing TEST-001.
@@ -274,7 +274,7 @@ describe("reading results recorded by any runner", () => {
 });
 
 describe("framework-neutral evidence in the delivery done-gate", () => {
-  it("passes set-deliverable-status done on locally recorded node:test evidence, naming the run and platform [TEST-PLACEHOLDER-521]", async () => {
+  it("passes set-deliverable-status done on locally recorded node:test evidence, naming the run and platform [TEST-547]", async () => {
     const store = await storeWithScenarios(1);
     const folders = { eventsRoot: store.eventsRoot, modelRoot: store.modelRoot };
     await createWorkPackage({ name: "Plans", brief: "Build plans.", ...folders });
@@ -303,7 +303,7 @@ describe("framework-neutral evidence in the delivery done-gate", () => {
     expect(result.evidence?.runs).toEqual([{ run_id: runId, source: "local", platform, dirty: false }]);
   });
 
-  it("counts a recorded pass reworded away as needing a re-run, for the scenario and its criterion alike [TEST-PLACEHOLDER-522]", async () => {
+  it("counts a recorded pass reworded away as needing a re-run, for the scenario and its criterion alike [TEST-548]", async () => {
     const store = await storeWithScenarios(2);
     const record = async (input: object): Promise<CliRun> =>
       runCliWithInput("product-tools/src/cli/record-test-run.ts", [], store.root, { input: JSON.stringify(input) });

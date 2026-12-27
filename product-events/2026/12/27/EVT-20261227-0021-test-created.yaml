@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0021
+type: TestCreated
+occurred_at: 2026-12-27T08:51:40.550Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-519
+        expected_revision: 1
+payload:
+  test_id: TEST-545
+  acceptance_criterion_id: AC-519
+  description: Recorded events from a node:test run load without problems, and the
+    projection and test-results report node:test as the framework that ran, not
+    vitest; a run that recorded no framework is shown as unrecorded.

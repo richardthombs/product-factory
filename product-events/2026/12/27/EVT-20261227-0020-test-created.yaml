@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0020
+type: TestCreated
+occurred_at: 2026-12-27T08:51:37.777Z
+actor:
+  type: agent
+  id: test_agent
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: acceptance_criterion
+        entity_id: AC-518
+        expected_revision: 3
+payload:
+  test_id: TEST-544
+  acceptance_criterion_id: AC-518
+  description: A consumer without vitest installed imports the ./recorder export
+    from the package, type-checks against it and records a run through it at
+    runtime.

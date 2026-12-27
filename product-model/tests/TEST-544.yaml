@@ -1,0 +1,8 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_id: AC-518
+description: A consumer without vitest installed imports the ./recorder export from the package, type-checks against it and records a run through it at runtime.
+id: TEST-544
+last_event_id: EVT-20261227-0020
+revision: 1
