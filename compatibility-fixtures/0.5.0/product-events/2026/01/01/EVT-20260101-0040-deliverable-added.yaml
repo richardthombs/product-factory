@@ -1,0 +1,14 @@
+format_version: 1
+id: EVT-20260101-0040
+type: DeliverableAdded
+occurred_at: 2026-01-01T00:39:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  deliverable_id: DEL-002
+  work_package_id: WP-001
+  kind: task
+  name: Docs
+  description: Update the docs.
+  done_when: The README describes plans.

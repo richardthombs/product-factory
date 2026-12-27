@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0050
+type: DeliverableStatusChanged
+occurred_at: 2026-01-01T00:49:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-002
+        expected_revision: 3
+payload:
+  deliverable_id: DEL-002
+  status: in_progress

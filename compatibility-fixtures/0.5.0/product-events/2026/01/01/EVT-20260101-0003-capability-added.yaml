@@ -1,0 +1,11 @@
+format_version: 1
+id: EVT-20260101-0003
+type: CapabilityAdded
+occurred_at: 2026-01-01T00:02:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  capability_id: CAP-001
+  name: Plan work
+  description: Plans the work to be done.

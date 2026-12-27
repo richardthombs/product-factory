@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0047
+type: DeliverableCriterionRemoved
+occurred_at: 2026-01-01T00:46:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: deliverable
+        entity_id: DEL-001
+        expected_revision: 4
+payload:
+  deliverable_id: DEL-001
+  acceptance_criterion_id: AC-004

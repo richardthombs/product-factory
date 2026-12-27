@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0023
+type: TestChanged
+occurred_at: 2026-01-01T00:22:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-001
+        expected_revision: 1
+payload:
+  test_id: TEST-001
+  description: Create a plan from a goal; it is saved, holding the goal.

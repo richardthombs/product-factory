@@ -1,0 +1,22 @@
+format_version: 1
+id: EVT-20260101-0027
+type: TestMovedToAcceptanceCriterion
+occurred_at: 2026-01-01T00:26:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-003
+        expected_revision: 1
+      - entity_type: acceptance_criterion
+        entity_id: AC-002
+        expected_revision: 3
+      - entity_type: acceptance_criterion
+        entity_id: AC-001
+        expected_revision: 3
+payload:
+  test_id: TEST-003
+  acceptance_criterion_id: AC-001

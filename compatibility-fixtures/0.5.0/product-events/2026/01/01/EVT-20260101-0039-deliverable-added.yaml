@@ -1,0 +1,13 @@
+format_version: 1
+id: EVT-20260101-0039
+type: DeliverableAdded
+occurred_at: 2026-01-01T00:38:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  deliverable_id: DEL-001
+  work_package_id: WP-001
+  kind: criteria
+  name: Plan criteria
+  description: The criteria for plans.

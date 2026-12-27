@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0028
+occurred_at: 2026-01-01T00:27:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: test
+        entity_id: TEST-002
+        expected_revision: 1
+type: TestDeprecated
+payload:
+  test_id: TEST-002
+  reason: Covered by the criterion's own deprecation.

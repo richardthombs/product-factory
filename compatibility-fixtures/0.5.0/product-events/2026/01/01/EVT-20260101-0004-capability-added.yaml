@@ -1,0 +1,11 @@
+format_version: 1
+id: EVT-20260101-0004
+type: CapabilityAdded
+occurred_at: 2026-01-01T00:03:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+payload:
+  capability_id: CAP-002
+  name: Track work
+  description: Tracks the work in progress.

@@ -1,0 +1,16 @@
+format_version: 1
+id: EVT-20260101-0005
+type: CapabilityChanged
+occurred_at: 2026-01-01T00:04:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-001
+        expected_revision: 1
+payload:
+  capability_id: CAP-001
+  description: Plans the work to be done and who does it.

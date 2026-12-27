@@ -1,0 +1,17 @@
+format_version: 1
+id: EVT-20260101-0012
+type: AcceptanceCriterionAdded
+occurred_at: 2026-01-01T00:11:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-002
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-002
+  requirement_id: REQ-002
+  text: Given a plan, when it is shared, then others can read it.

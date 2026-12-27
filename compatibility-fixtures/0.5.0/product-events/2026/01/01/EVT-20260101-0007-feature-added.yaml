@@ -1,0 +1,18 @@
+format_version: 1
+id: EVT-20260101-0007
+type: FeatureAdded
+occurred_at: 2026-01-01T00:06:00Z
+actor:
+  type: system
+  id: compatibility-fixture
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: capability
+        entity_id: CAP-001
+        expected_revision: 3
+payload:
+  feature_id: FEAT-001
+  capability_id: CAP-001
+  name: Create a plan
+  description: Creates a plan.
