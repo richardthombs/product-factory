@@ -9,12 +9,12 @@ Event-sourced product knowledge system for agent-driven software delivery.
 
 - Product ID: PROD-001
 - Capabilities: 9
-- Features: 58
-- Requirements: 168
-- Acceptance Criteria: 517
+- Features: 59
+- Requirements: 170
+- Acceptance Criteria: 522
 - Tests: 541
-- Projected from events: 2189
-- Last event: EVT-20261226-0063 @ 2026-12-26T12:55:42.315Z
+- Projected from events: 2197
+- Last event: EVT-20261227-0008 @ 2026-12-27T08:30:27.425Z
 
 # Capabilities
 
@@ -755,6 +755,23 @@ Requirements:
     - **AC-243**: Given an azure-pipelines source whose pipeline has runs only for other commits, when fetch-test-results runs, then nothing is imported and the source reports that no runs were found for the current commit. `TEST-272`.
     - **AC-244**: Given an azure-pipelines source whose token environment variable is not set, when fetch-test-results runs, then the source fails with a message naming the variable, without contacting Azure DevOps. `TEST-273`.
     - **AC-245**: Given an azure-pipelines source with a token in its environment variable, when fetch-test-results runs, then the token does not appear in its output, in the test-events folder or in any other file it writes. `TEST-274`.
+
+### FEAT-059 — Record test results from any test runner
+
+Enables repositories whose test scenarios do not run under vitest — for example Pi Roam plugins testing under node:test — to record their marked scenarios' results locally, in the same event format the vitest reporter writes, so traceability, test status and the delivery done-gate work for every consumer.
+
+Requirements:
+
+- **REQ-169**: The package shall offer a supported way to record one test run's results from any runner: given the marked scenarios' ids and outcomes, it writes the run's events to the configured test-events folder in the same format as the vitest reporter, so later commands read them without knowing which framework ran.
+  - Acceptance criteria:
+    - **AC-518**: Given a runner outside vitest has its scenarios' outcomes, when it records them through the supported way, then a run's events are written to the configured test-events folder with the same schema as a vitest run, one event per marked scenario plus the run's start.
+    - **AC-519**: Given recorded events from a non-vitest runner, when product-factory commands read the results, then they load without error and report the framework as what ran, not as vitest.
+    - **AC-520**: Given a scenario whose result is recorded twice, when the later recording supersedes the earlier one, then the projection shows only the latest outcome, and an unmarked test in the same run changes nothing.
+
+- **REQ-170**: The recorded results shall feed the existing projections unchanged: test status, coverage and the delivery done-gate treat a locally recorded pass like a vitest-recorded one.
+  - Acceptance criteria:
+    - **AC-521**: Given a criteria deliverable whose scenarios all have locally recorded passing results from a non-vitest runner, when set-deliverable-status done runs, then the done-gate passes on that evidence, naming the run and its platform.
+    - **AC-522**: Given a recorded pass later reworded away by changing the scenario or its criterion, when the projection computes the test status, then the result counts as needing a rerun, exactly as a vitest-recorded one would.
 
 ## CAP-005 — Use Product Factory in other repositories (delivered)
 

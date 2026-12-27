@@ -1,0 +1,20 @@
+format_version: 1
+id: EVT-20261227-0007
+type: AcceptanceCriterionAdded
+occurred_at: 2026-12-27T08:30:25.322Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: requirement
+        entity_id: REQ-170
+        expected_revision: 1
+payload:
+  acceptance_criterion_id: AC-521
+  requirement_id: REQ-170
+  text: Given a criteria deliverable whose scenarios all have locally recorded
+    passing results from a non-vitest runner, when set-deliverable-status done
+    runs, then the done-gate passes on that evidence, naming the run and its
+    platform.

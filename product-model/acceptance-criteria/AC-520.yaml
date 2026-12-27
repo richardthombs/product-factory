@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-520
+last_event_id: EVT-20261227-0006
+requirement_id: REQ-169
+revision: 1
+tests: []
+text: Given a scenario whose result is recorded twice, when the later recording supersedes the earlier one, then the projection shows only the latest outcome, and an unmarked test in the same run changes nothing.

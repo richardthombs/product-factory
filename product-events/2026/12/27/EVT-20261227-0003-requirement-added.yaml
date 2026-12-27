@@ -1,0 +1,19 @@
+format_version: 1
+id: EVT-20261227-0003
+type: RequirementAdded
+occurred_at: 2026-12-27T08:30:14.691Z
+actor:
+  type: agent
+  id: richard
+metadata:
+  concurrency:
+    preconditions:
+      - entity_type: feature
+        entity_id: FEAT-059
+        expected_revision: 2
+payload:
+  requirement_id: REQ-170
+  feature_id: FEAT-059
+  description: "The recorded results shall feed the existing projections
+    unchanged: test status, coverage and the delivery done-gate treat a locally
+    recorded pass like a vitest-recorded one."

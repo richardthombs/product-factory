@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-521
+last_event_id: EVT-20261227-0007
+requirement_id: REQ-170
+revision: 1
+tests: []
+text: Given a criteria deliverable whose scenarios all have locally recorded passing results from a non-vitest runner, when set-deliverable-status done runs, then the done-gate passes on that evidence, naming the run and its platform.

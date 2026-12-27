@@ -1,0 +1,11 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-521
+  - AC-522
+description: "The recorded results shall feed the existing projections unchanged: test status, coverage and the delivery done-gate treat a locally recorded pass like a vitest-recorded one."
+feature_id: FEAT-059
+id: REQ-170
+last_event_id: EVT-20261227-0008
+revision: 3

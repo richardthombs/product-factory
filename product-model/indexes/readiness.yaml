@@ -266,5 +266,8 @@ features:
     feature_id: FEAT-058
     status: deprecated
     status_reason: "Moved to the pi-product-model repository's own product model: the plugin's behaviour is specified by the repository that provides it."
+  - capability_id: CAP-004
+    feature_id: FEAT-059
+    status: active
 implementation_ready_features: []
 product_id: PROD-001

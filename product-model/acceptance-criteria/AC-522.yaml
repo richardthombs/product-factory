@@ -1,0 +1,9 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+id: AC-522
+last_event_id: EVT-20261227-0008
+requirement_id: REQ-170
+revision: 1
+tests: []
+text: Given a recorded pass later reworded away by changing the scenario or its criterion, when the projection computes the test status, then the result counts as needing a rerun, exactly as a vitest-recorded one would.

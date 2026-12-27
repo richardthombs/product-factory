@@ -1,0 +1,12 @@
+# Generated from /product-events.
+# Do not edit directly.
+# To change this file, add or modify product events.
+acceptance_criterion_ids:
+  - AC-518
+  - AC-519
+  - AC-520
+description: "The package shall offer a supported way to record one test run's results from any runner: given the marked scenarios' ids and outcomes, it writes the run's events to the configured test-events folder in the same format as the vitest reporter, so later commands read them without knowing which framework ran."
+feature_id: FEAT-059
+id: REQ-169
+last_event_id: EVT-20261227-0006
+revision: 4
