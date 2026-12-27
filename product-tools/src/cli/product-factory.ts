@@ -62,6 +62,7 @@ const SUB_COMMANDS: Record<string, () => Promise<CommandModule>> = {
   "reconcile-events": () => import("./reconcile-events.js"),
   "derive-work-packages": () => import("./derive-work-packages.js"),
   "test-results": () => import("./test-results.js"),
+  "record-test-run": () => import("./record-test-run.js"),
   "fetch-test-results": () => import("./fetch-test-results.js"),
   review: () => import("../../../product-ui/src/server/cli.js"),
 };

@@ -4,22 +4,13 @@ import type { Reporter, TestCase, TestModule, TestSpecification, Vitest } from "
 import { NOTIFICATION_SCHEMA_VERSION } from "../notifications/messages.js";
 import { publishNotification } from "../notifications/publish.js";
 import { findRepositoryRoot } from "../util/repositoryRoot.js";
+import { markedTestIds } from "./recording.js";
 import { TestRunWriter, type StartTestRunOptions } from "./writer.js";
 
-/**
- * A test implements a product test scenario when its own name contains the
- * scenario's TEST id in square brackets, for example:
- *
- *   it("replays events in timestamp order [TEST-067]", () => { ... });
- *
- * A test may name more than one TEST id. The test never needs to know which
- * acceptance criterion the scenario belongs to; the product model records that.
- */
-export const TEST_ID_MARKER = /\[(TEST-[A-Z0-9-]+)\]/g;
-
-export function markedTestIds(testName: string): string[] {
-  return [...new Set([...testName.matchAll(TEST_ID_MARKER)].map((match) => match[1]))];
-}
+// The TEST-id marker helpers live in a framework-agnostic module, exported to
+// every runner through "./recorder"; they are re-exported here so "./vitest"
+// keeps the same source.
+export { TEST_ID_MARKER, markedTestIds } from "./recording.js";
 
 export type ProductTestReporterOptions = Omit<StartTestRunOptions, "framework">;
 
